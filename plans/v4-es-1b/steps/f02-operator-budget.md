@@ -16,7 +16,7 @@ evidence: ""
 ---
 # Operator: set the prices, the caps and the decisions, and start the submitter
 
-Operator step. The driver checks the gate and does not start an agent. Jim does this by hand, once. It takes about 30 minutes. After it, Jim runs no script for the rest of the plan.
+Operator step. The driver checks the gate and does not start an agent. Jim does this by hand. It takes about 30 minutes.
 
 ## Actions
 
@@ -28,7 +28,7 @@ Operator step. The driver checks the gate and does not start an agent. Jim does 
    - `d1-vendors:`, `d2-caps:`, `d3-humor-provisional:`, `d4-publication-later:`, `d5-unattended-submit:`, `d6-fable-minor-to-editors:`, each `yes` or `no` with a reason after ` - ` if `no`. The decisions are in `plan.md`, section "Decisions for Jim".
    - `submitter-started: <date>`.
 3. If D2 raises the Anthropic total over USD 100, change `PROGRAM_CAP_USD` in `tools/batch.py` yourself in the same commit, with the date and the reason in the comment.
-4. Run `python3 tools/batch_submitter.py install-service` once. It starts the submitter as a service that restarts by itself. Then run `python3 tools/batch_submitter.py status` once to see that it works. This is the last command Jim runs. The approval in this step is final: the service submits, collects and retries inside the caps, and nobody asks Jim again.
+4. In the operator shell (with the keys), start the timer: `BATCH_SUBMITTER_UNATTENDED=1 python3 tools/batch_submitter.py run --once` every 10 minutes (the docstring of the tool has a cron line and a systemd user timer). Run `python3 tools/batch_submitter.py status` once to see that it works.
 5. Commit on the step branch. Do not write a key, a path or a personal name.
 
 ## Do not change

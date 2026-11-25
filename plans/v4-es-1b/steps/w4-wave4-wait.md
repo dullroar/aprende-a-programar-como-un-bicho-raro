@@ -20,8 +20,8 @@ Wave W4: round-two verification of every unit that a fix changed.
 ## If it waits too long
 
 - Under 24 hours after the last submission: wait. The completion window of both APIs is 24 hours.
-- Over 24 hours: read `python3 tools/batch_submitter.py status` (no key needed). The service runs by itself. If a ticket is held, its estimate is over the cap and `NEEDS-JIM.md` says so. Jim raises the cap in `plans/v4-es-1b/records/f02-operator-budget.md` (a commit). The service picks it up.
-- Failed requests: the service already sent them again up to three rounds. The next import step counts what is left. It goes on if at most 2 % of the requests of the wave failed. Above that it sets `status: blocked` with the counts.
+- Over 24 hours: run `python3 tools/batch_submitter.py status` in the operator shell. Check that the timer runs and that the keys are set there. If a ticket is not submitted, its estimate is probably over the cap: the status line says so. Raise the cap in `plans/v4-es-1b/records/f02-operator-budget.md` (a commit) or remove the ticket.
+- Failed requests: the next import step counts them. It fails if more than 2 % of the requests of the wave failed. Then Jim decides: resubmit as a new ticket, or accept the gap and record it in the import record.
 
 ## Record
 

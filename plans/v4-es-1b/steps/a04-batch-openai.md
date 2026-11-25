@@ -38,4 +38,4 @@ If you cannot finish, write "Resume notes" below. Keep the status `in_progress`.
 
 ## Resume notes
 
-2026-11-24: a first version of `tools/batch_openai.py` and `tools/test_batch_openai.py` exists on branch `review/openai-batch-2026-11-24` (7 tests pass). It has `build`, `submit`, `status` and `collect`. The next agent must check it against this step, run the gate and set `status: done`. The first run showed that a reasoning model needs a high `max_completion_tokens` and a low `reasoning_effort`, and that `collect` must report empty replies.
+(none)
