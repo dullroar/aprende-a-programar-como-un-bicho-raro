@@ -22,6 +22,13 @@ prices:
   - model: claude-sonnet-5-5
     provider: anthropic
     excluded: translator model
+  - model: gpt-6-luna
+    provider: openai
+    batch_input: 0.05
+    batch_output: 0.25
+    cache_read: 0.005
+    source: https://developers.openai.com/api/docs/pricing
+    read_on: 2026-11-24
   - model: gpt-6.1-terra
     provider: openai
     batch_input: 0.50
