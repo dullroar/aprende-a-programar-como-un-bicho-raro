@@ -47,4 +47,4 @@ If you cannot finish, write "Resume notes" below. Keep the status `in_progress`.
 
 ## Resume notes
 
-(none)
+2026-11-24: a first version of `tools/batch_submitter.py` and `tools/test_batch_submitter.py` exists (11 tests pass). It has `run --once`, `serve`, `install-service`, `status`, `check`, `budget` and `failed-share`, for both vendors. `translation/batch-prices.yaml` has the format that it reads (step f01 owns the file and its checker). The next agent must run the gate, add the fixtures folder if the gate needs it, and set `status: done`. Not done: a test with the real Anthropic results shape, and `serve` has no test.

@@ -1,0 +1,28 @@
+# Batch prices in USD per million tokens (plan v4-es-1b, step f01). Read by tools/batch_submitter.py.
+# Format: `- model: ID`, then indented `key: value` lines. A value that is not a number holds every ticket of that model.
+# Anthropic rows: plan.md, section "Models and prices", read 2026-11-24 (cache_read is derived).
+# Jim fills the OpenAI rows from the OpenAI pricing page (step f02). Replace every SET-BY-JIM.
+prices:
+  - model: claude-haiku-5-5
+    provider: anthropic
+    batch_input: 0.05
+    batch_output: 0.25
+    cache_read: 0.005
+  - model: claude-opus-5-5
+    provider: anthropic
+    batch_input: 2
+    batch_output: 10
+    cache_read: 0.10
+  - model: claude-fable-5-2
+    provider: anthropic
+    batch_input: 4
+    batch_output: 20
+    cache_read: 0.10
+  - model: claude-sonnet-5-5
+    provider: anthropic
+    excluded: translator model
+  - model: gpt-6.1-terra
+    provider: openai
+    batch_input: SET-BY-JIM
+    batch_output: SET-BY-JIM
+    cache_read: SET-BY-JIM
