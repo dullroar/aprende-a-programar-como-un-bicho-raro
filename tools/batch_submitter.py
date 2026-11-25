@@ -558,7 +558,7 @@ Description=Batch submitter (plan v4-es-1b)
 [Service]
 Type=simple
 Environment=BATCH_SUBMITTER_UNATTENDED=1
-ExecStart={python} -I {script} serve --work {work}
+ExecStart={python} -I {script} --work {work} serve
 Restart=always
 RestartSec=30
 
@@ -569,7 +569,8 @@ WantedBy=default.target
 
 def cmd_install(a, out, runner=subprocess.run):
     ensure(a.work)
-    script, python = os.path.abspath(__file__), sys.executable
+    script = os.path.abspath(__file__)
+    python = "/usr/bin/python3" if os.path.exists("/usr/bin/python3") else sys.executable   # not a venv of another project
     unit_dir = os.path.expanduser("~/.config/systemd/user")
     ok = False
     try:
@@ -584,8 +585,8 @@ def cmd_install(a, out, runner=subprocess.run):
         out("installed: systemd user service batch-submitter.service (it restarts by itself)")
         out("to keep it running when you are logged out: loginctl enable-linger $USER")
         return 0
-    cron = ("@reboot BATCH_SUBMITTER_UNATTENDED=1 %s -I %s run --once --work %s\n"
-            "*/10 * * * * BATCH_SUBMITTER_UNATTENDED=1 %s -I %s run --once --work %s\n"
+    cron = ("@reboot BATCH_SUBMITTER_UNATTENDED=1 %s -I %s --work %s run --once\n"
+            "*/10 * * * * BATCH_SUBMITTER_UNATTENDED=1 %s -I %s --work %s run --once\n"
             % ((python, script, a.work) * 2))
     out("systemd user units do not work here. Add these lines with `crontab -e`:")
     out(cron.rstrip())

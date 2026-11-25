@@ -197,6 +197,23 @@ class TestCommands(Base):
         self.assertEqual(S.main(["--work", self.work, "failed-share", "--wave", "W1", "--write", rec], env={}, out=lambda s: None), 0)
         self.assertIn("failed-share: 0.0000", open(rec).read())
 
+    def test_generated_commands_parse(self):
+        """The unit and the cron lines put the global options before the sub-command (a bug of the first version)."""
+        unit = S.UNIT.format(python="/usr/bin/python3", script="/x/batch_submitter.py", work="/w")
+        argv = [ln for ln in unit.splitlines() if ln.startswith("ExecStart=")][0].split()[3:]
+        a = S.parser().parse_args(argv)
+        self.assertEqual((a.cmd, a.work), ("serve", "/w"))
+        lines = []
+        os.environ["HOME"], old = self.d.name, os.environ["HOME"]
+        try:
+            S.cmd_install(type("A", (), {"work": self.work}), lines.append,
+                          runner=lambda *x, **k: type("R", (), {"returncode": 1})())
+        finally:
+            os.environ["HOME"] = old
+        cron = [x for x in lines if x.startswith("@reboot")][0]
+        a = S.parser().parse_args(cron.split()[5:])
+        self.assertEqual((a.cmd, a.once), ("run", True))
+
     def test_install_falls_back_to_cron(self):
         class R:
             returncode = 1
