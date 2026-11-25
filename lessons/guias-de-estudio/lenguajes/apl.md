@@ -25,7 +25,7 @@ sandbox/container/run-image.sh src/apl
 sandbox/container/run-image.sh src/apl-weird
 ```
 
-Edita solo copias ([Ejecutar cosas de forma segura](../../exercises.md#ejecutar-con-seguridad)). Un programa automodificable con un error puede no terminar: fija `SANDBOX_TIMEOUT=40` para cualquier cambio en `apl-weird`.
+Edita solo copias ([Ejecutar cosas de forma segura](../../exercises.md#ejecutar-con-seguridad)). Un programa automodificable con un error puede recurrir sin detenerse: fija `SANDBOX_TIMEOUT=40` para cualquier cambio en `apl-weird`.
 
 **Regla de predicción.** Antes de cada ejecución, anota qué arreglos o qué texto de función generada esperas, e indica qué salida refutaría tu predicción.
 

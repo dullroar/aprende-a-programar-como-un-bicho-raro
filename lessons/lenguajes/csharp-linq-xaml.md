@@ -59,7 +59,7 @@ Una sentencia de expresión terminada en `;` se construye con llamadas LINQ. Emp
 | Etapa | Operador | Lección |
 | --- | --- | --- |
 | 1 | `Aggregate` sobre una semana laboral fija, `ctx.Add(...)` dentro de `new Func<...>(() => {...}).Invoke()` | `Aggregate` es de **evaluación inmediata**; se ejecuta primero. |
-| tupla | `(..., ctx.SaveChanges())` ([L66-68](../../src/LinqChallenge1/Program.cs#L66-L68)) | Los elementos de la tupla se evalúan **de izquierda a derecha**. Esto sitúa el guardado después de que se rastrea cada entidad. |
+| tupla | `(..., ctx.SaveChanges())` ([L66-68](../../src/LinqChallenge1/Program.cs#L66-L68)) | Los elementos de la tupla se evalúan **de izquierda a derecha**. Esto sitúa el guardado después de que todas las entidades estén rastreadas. |
 | 2 | `Enumerable.Repeat(x, 1).SelectMany(...)` y `.AsEnumerable()` ([L72-78](../../src/LinqChallenge1/Program.cs#L72-L78)) | El límite entre `IQueryable<T>` y `IEnumerable<T>`: EF traduce `Where/OrderBy/Select` a SQL y se detiene en `AsEnumerable()`. |
 | 3-5 | `Aggregate`, `Select` construye la ventana WPF, `Select` emite pulsos y llama a `Application.Run()` | Las etapas diferidas de `Select` no hacen nada hasta que se enumeran. |
 | final | `.Aggregate(0, (count, _) => count + 1)` | Un operador de evaluación inmediata al final arrastra toda la canalización diferida. |
