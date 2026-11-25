@@ -5,7 +5,7 @@ The replies are in `review/inbox/openai-<packet>-<lens>-2026-11-24.md`. The inge
 
 ## Quality of the run
 
-- 17 of 56 replies are empty. Hidden reasoning used the whole 6000-token output limit. Resubmit them with `tools/batch_openai.py` (32000 tokens, low reasoning effort).
+- 17 of 56 replies were empty. Hidden reasoning used the whole 6000-token output limit. Resubmit them with `tools/batch_openai.py` (32000 tokens, low reasoning effort).
 - The replies name the wrong model in the header (`OpenAI o3`, `ChatGPT`). The API reports `gpt-6.1-terra`. The new tool tells the model the exact name.
 - About 300 findings were dropped because the quoted text was not an exact piece of one unit. The new tool says how to quote.
 - Canary recall is 0 % for most replies. The ingest tool rates this juror as unreliable (weight 0.25). Treat every finding as a lead, not as a fact.
@@ -45,3 +45,21 @@ The source-issue rows SI-028 to SI-039 come from a weak juror and are not verifi
 ## Changes
 
 The fixes are in the PO files and in the generated Spanish Markdown. Two of the files (`lessons/lenguajes/csharp-linq-xaml.md` and `lessons/lenguajes/forth.md`) hold generated diagram blocks that `apply.py` would reset to English. Their Markdown has the same one-line change, made by hand.
+
+## Resubmission of the 17 empty requests
+
+The 17 requests were sent again with `tools/batch_openai.py` (32000 tokens, low reasoning effort). All 17 replies have text.
+The ingest tool dropped none of the new findings, and canary recall is 70 % to 100 %. The first run had 0 % for most replies.
+The same model with these settings is a reliable juror. The new total is 79 findings: 9 critical, 24 major, 45 minor, 1 suggestion.
+
+Findings that are new from the resubmission (critical and major):
+
+| Finding | Disposition | Reason |
+| --- | --- | --- |
+| F001 (regex.md, "un grep, un entorno aislado") | stale | The packet holds an older Spanish text. The current file says "un grep, no un entorno aislado". |
+| F002 (apl study guide, `Alive` condition) | stale | The packet P-critical-05 holds an older text. The current file says "mientras el total no pase de 40". |
+| F003 (effects-errors study guide, scratch files) | stale | The current file has the sentence about half-written scratch files and the data folder. |
+| F015 (comparative-machine-design) | duplicate of F014 | Already fixed. |
+| F017 (tar-gnu README, "SQLite se encarga de cómo viaja el dato") | rejected | Approved humor wording, entry H044 of `translation/humor-register.jsonl`. |
+
+The packets in `review/packets/` are older than the current text. Check every finding against the current file before you fix anything.
