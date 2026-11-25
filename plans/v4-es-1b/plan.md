@@ -20,7 +20,7 @@ This plan keeps the goals of `v4-es-1`. It moves every review pass that a model 
 
 - **Three executors.** `script` steps build requests and import results. Batch jobs do the reading. Claude Code agents (`agent: claude`) write tools and do the fixes that need judgment. No step uses Codex, Copilot or a local model.
 - **Waves.** Batch work runs in waves W0 to W6. A wave is: a `script` step writes tickets to the outbox, the submitter sends them, a wait step (`w*`) passes when every result is collected and reconciled, and a `script` step imports the results. Each wave has a 24-hour completion window on both APIs. Most batches finish much sooner.
-- **The submitter holds the keys.** `tools/batch_submitter.py` (step s01) is the only program that reads `ANTHROPIC_API_KEY` or `OPENAI_API_KEY`. Jim runs it from the operator shell on a timer (`--once` every 10 minutes). It submits only a ticket whose estimate fits the approved cap of its wave in `records/f02-operator-budget.md`, and it refuses to go over the program cap. Agents never see a key. Do not start the Ralph driver with a key in its environment: Claude Code uses `ANTHROPIC_API_KEY` when it is set, so agent steps would bill the API account instead of the subscription (check this on the installed Claude Code version).
+- **The submitter holds the keys.** `tools/batch_submitter.py` (step s01) is the only program that reads `ANTHROPIC_API_KEY` or `OPENAI_API_KEY`. It runs by itself as a user service (or a cron fallback) that Jim installs once, with one command, in step f02. After that Jim runs nothing. The service gets each key from the keyring, not from the environment of any agent. It submits only a ticket whose estimate fits the approved cap of its wave in `records/f02-operator-budget.md`, and it refuses to go over the program cap. Agents never see a key. Do not start the Ralph driver with a key in its environment: Claude Code uses `ANTHROPIC_API_KEY` when it is set, so agent steps would bill the API account instead of the subscription (check this on the installed Claude Code version).
 - **Laptop sleep does not stop a wave.** The batch runs on the vendor side. Results stay available for days. The submitter collects them when the laptop wakes.
 - **Model separation.** The translator and the in-loop reviewer were `claude-sonnet-5-5`. Sonnet 5.5 is never a juror, an adjudicator or a fix drafter in this plan. A juror never adjudicates its own findings. Round-two verification of a fix uses a model other than the one that drafted the fix.
 - **Calibration before spend.** Wave W0 is a pilot on a small calibration set with seeded faults for each lens. A deterministic rule picks, for each lens, the cheapest model that meets the bar. The full matrix (W1) then uses that routing.
@@ -148,12 +148,22 @@ W1 is the bulk of the review: all lenses for all segments in one 24-hour window.
 
 Generated steps: j08 writes `fix-po-*` and `fix-code-*`, j10 writes `fix-r2-*`, p07 writes `fix-p-*`. Each depends on its generator. The next step in the chain does not list them in `depends_on`. Its gate runs `python3 tools/fix_steps.py --all-done plans/v4-es-1b --prefix <prefix>`.
 
+## Approval is final
+
+When Jim approves a budget (step f02), the approval stands until the work is done. Jim does not run a script, check a batch or collect a result again.
+
+- The service submits, polls, collects, retries, imports and records. It does not ask. A batch that takes the full 24 hours is normal and is not a reason to ask.
+- Spend inside the caps never needs a second approval. A request that would go over a cap is held in the outbox. The service writes the reason in `status` and in `NEEDS-JIM.md` in the work folder, and it goes on with the other tickets. It never raises a cap.
+- Failed requests are sent again, up to three rounds. A wave goes on if at most 2 % of its requests still failed after that. Above 2 % the import step sets `status: blocked` with the counts.
+- The only things that can still stop the plan are: a cap that is too low, a wave with more than 2 % failures, and the human decisions of step j06. Everything else runs without Jim.
+- One command is the minimum, because something must start the service. It is part of the approval in f02 and Jim runs it once. If the machine restarts, the service starts again by itself.
+
 ## Operator touchpoints
 
 Jim does six things. Each one is in English. The rest of his time is not needed.
 
 1. a01: confirm the operator checkout and answer A9.
-2. f02: fill the OpenAI rows of the price table, set the wave caps, answer D1 to D6, start the submitter timer.
+2. f02: fill the OpenAI rows of the price table, set the wave caps, answer D1 to D6, and run the one install command for the submitter service. This is the budget approval, and it is final.
 3. j06: decide the `needs-human` items from `review/human-decisions-<date>.md` (English: source, back-translation, claim, adjudicator view, options).
 4. p05: confirm or change the routing of the Fable findings.
 5. u01 and u03 (upstream lane, as before), and c03 (the small rehearsal batch; the submitter can do the submission).
@@ -167,7 +177,7 @@ The wait steps `w0` to `w6` need no human action. They pass when the submitter h
 - **D2. Caps.** Anthropic program cap: keep USD 100 (`PROGRAM_CAP_USD` in `batch.py`) or set a new value. OpenAI cap: proposed USD 40. Caps for each wave.
 - **D3. Humor.** The AI panel decides the humor register now, marked `provisional`. The human editors have the last word. Gate 7 accepts provisional decisions. Proposed: yes.
 - **D4. Publication.** Publication (old r02, r03) moves to a later plan, after the editors reply. Proposed: yes.
-- **D5. Unattended submission.** The submitter submits without a human action, inside the approved caps. Proposed: yes.
+- **D5. Unattended submission.** The submitter submits, collects and retries without a human action, inside the approved caps. Approval is final: nobody asks Jim again for spend inside a cap. Proposed: yes.
 - **D6. Fable minor findings.** Minor findings and suggestions from Fable go to the editors and are not fixed automatically. Proposed: yes.
 
 ## Shared facts
@@ -204,6 +214,6 @@ The wait steps `w0` to `w6` need no human action. They pass when the submitter h
 - **Fable refuses pages (A11).** The W0 probe sends two chunks with adversarial-program content. If Fable refuses, p03 sends those pages to Opus 5.5 and the report marks them.
 - **Fable invents a line number.** p04 never trusts a line number from the model. It finds the quoted text in the Spanish sources and in the PO files and computes file and line. A quote it cannot find goes to the "unverified" section.
 - **The fixes after Fable are not re-reviewed by Fable.** p08 runs the release check and the deterministic gates. The editors read the result. A later plan can run a Fable pass on the changed pages.
-- **A wave stalls.** The submitter resubmits errored and expired requests once. After the second failure the request is recorded as failed, and the wait step reports it. Jim decides.
+- **A wave stalls.** The submitter resubmits errored and expired requests, up to three rounds. After the third failure the request is recorded as failed. The import step goes on if at most 2 % of the wave failed, and it blocks above that.
 - **Batch results arrive late or twice.** Stable custom IDs and the applied ledger stop a second import. Reconcile before every import.
 - **The operator checkout is not clean (A8).** a01 checks it. Do not run the driver on a checkout where `git status --short` is not empty.
