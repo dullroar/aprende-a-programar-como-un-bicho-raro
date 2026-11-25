@@ -1,7 +1,8 @@
 # Batch prices in USD per million tokens (plan v4-es-1b, step f01). Read by tools/batch_submitter.py.
 # Format: `- model: ID`, then indented `key: value` lines. A value that is not a number holds every ticket of that model.
 # Anthropic rows: plan.md, section "Models and prices", read 2026-11-24 (cache_read is derived).
-# Jim fills the OpenAI rows from the OpenAI pricing page (step f02). Replace every SET-BY-JIM.
+# OpenAI row: Batch pricing table, short context (up to 272K input tokens), read 2026-11-24. Long context (over 272K) costs more: input 1.00, output 3.75, cached 0.05. Our requests stay near 25K tokens.
+# The submitter counts input at batch_input and cached input at cache_read. It does not add cache-write fees (a small under-count).
 prices:
   - model: claude-haiku-5-5
     provider: anthropic
@@ -23,6 +24,11 @@ prices:
     excluded: translator model
   - model: gpt-6.1-terra
     provider: openai
-    batch_input: SET-BY-JIM
-    batch_output: SET-BY-JIM
-    cache_read: SET-BY-JIM
+    batch_input: 0.50
+    batch_output: 2.50
+    cache_read: 0.025
+    cache_write_30m: 0.625
+    cache_write_12h: 1.25
+    prompt_limit_tokens: 272000
+    source: https://developers.openai.com/api/docs/pricing
+    read_on: 2026-11-24
