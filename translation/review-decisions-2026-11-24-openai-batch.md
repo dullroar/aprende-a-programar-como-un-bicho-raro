@@ -5,9 +5,9 @@ The replies are in `review/inbox/openai-<packet>-<lens>-2026-11-24.md`. The inge
 
 ## Quality of the run
 
-- 17 of 56 replies were empty. Hidden reasoning used the whole 6000-token output limit. Resubmit them with `tools/batch_openai.py` (32000 tokens, low reasoning effort).
-- The replies name the wrong model in the header (`OpenAI o3`, `ChatGPT`). The API reports `gpt-6.1-terra`. The new tool tells the model the exact name.
-- About 300 findings were dropped because the quoted text was not an exact piece of one unit. The new tool says how to quote.
+- 17 of 56 replies were empty. Hidden reasoning used the whole 6000-token output limit. They were sent again by hand with 32000 output tokens and low reasoning effort. The batch tool of plan `v4-es-1b` should do the same: set `max_completion_tokens` high, set `reasoning_effort` low, and count an empty or cut reply as a failed request.
+- The replies name the wrong model in the header (`OpenAI o3`, `ChatGPT`). The API reports `gpt-6.1-terra`. The request should tell the model the exact name to write.
+- About 300 findings were dropped because the quoted text was not an exact piece of one unit. The request should say how to quote (one contiguous piece of one line, copied exactly).
 - Canary recall is 0 % for most replies. The ingest tool rates this juror as unreliable (weight 0.25). Treat every finding as a lead, not as a fact.
 - Not triaged here: 37 minor findings and 1 suggestion. They stay in `review/findings-2026-11-24.jsonl`.
 
@@ -48,7 +48,7 @@ The fixes are in the PO files and in the generated Spanish Markdown. Two of the 
 
 ## Resubmission of the 17 empty requests
 
-The 17 requests were sent again with `tools/batch_openai.py` (32000 tokens, low reasoning effort). All 17 replies have text.
+The 17 requests were sent again by hand (32000 output tokens, low reasoning effort). All 17 replies have text.
 The ingest tool dropped none of the new findings, and canary recall is 70 % to 100 %. The first run had 0 % for most replies.
 The same model with these settings is a reliable juror. The new total is 79 findings: 9 critical, 24 major, 45 minor, 1 suggestion.
 
