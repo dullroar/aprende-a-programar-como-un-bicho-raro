@@ -1,7 +1,7 @@
 ---
 id: b01-rebuild
 status: pending
-depends_on: [c21-repo-front, h01-harvest]
+depends_on: [c21-repo-front, h01-harvest, k01-ci-pdf-gate]
 touches:
   - "*.pdf"
   - "*.epub"
@@ -36,6 +36,8 @@ Finding F07. The committed PDFs are older than the sources.
 - Run the PDF lint with the Spanish locale: `lessons/book/lint_pdf.py`.
 - Commit the six artifacts in the root.
 - `plans/v4-es-2/records/b01-rebuild.md`: the commands, the six hashes, `hashes-equal: yes|no`, `pdf-lint: pass|fail`, and the page count of each PDF.
+
+- After the commit is pushed, the CI check `pdf-release` must be green on the pull request. Step `k01` made it able to run. Write its result in the record.
 
 ## If a build fails
 

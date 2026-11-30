@@ -56,6 +56,7 @@ The Spanish Markdown is not edited directly. The source of each translated file 
 | --- | --- | --- | --- |
 | [d01-decisions](./steps/d01-decisions.md) | operator | The owner approves or changes 12 decisions. | none |
 | [d02-open-work](./steps/d02-open-work.md) | operator | Merge the review branch with the 7 fixed lines. Decide what happens to the old plan branch. | none |
+| [k01-ci-pdf-gate](./steps/k01-ci-pdf-gate.md) | agent, light | Make the CI check `pdf-release` able to run: PyYAML, the Spanish locale, the default branch. | none |
 | [r01-rules](./steps/r01-rules.md) | agent | Write the principle and the decisions into the style guide, the glossary and `decisions.md`. | d01 |
 | [r02-edition-checks](./steps/r02-edition-checks.md) | agent | `tools/edition_checks.py`: deterministic checks for the systemic findings, with tests. | r01 |
 | [u01-repin](./steps/u01-repin.md) | agent | After the English fixes merge upstream: move the pin and translate the difference. | d02, r02 |
@@ -81,7 +82,7 @@ The Spanish Markdown is not edited directly. The source of each translated file 
 | [c20-file-names](./steps/c20-file-names.md) | agent | Spanish names for the files that a student sees. | c19 |
 | [c21-repo-front](./steps/c21-repo-front.md) | agent, light | Move the translation scaffolding out of the root. | c20 |
 | [h01-harvest](./steps/h01-harvest.md) | agent, light | Triage the findings of the paid batch pilot that are still open. | d02, c19 |
-| [b01-rebuild](./steps/b01-rebuild.md) | script | Build the three PDFs and EPUBs twice. Compare the hashes. Commit. | c21, h01 |
+| [b01-rebuild](./steps/b01-rebuild.md) | script | Build the three PDFs and EPUBs twice. Compare the hashes. Commit. | c21, h01, k01 |
 | [b02-pdf-check](./steps/b02-pdf-check.md) | agent, light | Look at the title pages, the contents and 12 sample pages of each PDF. | b01 |
 | [v01-cold-read](./steps/v01-cold-read.md) | agent | A model that did not work on the text reads the three PDFs. | b02 |
 | [v02-cold-read-fixes](./steps/v02-cold-read-fixes.md) | agent | Fix the accepted findings of the cold read. Rebuild. | v01 |
@@ -98,6 +99,7 @@ The owner does three things.
 ## Parallelism
 
 - `d01` and `d02` can be done at the same time.
+- `k01` can run at once. It touches only the workflow and its records.
 - `d01`, `d02`, `r01` and `r02` do not wait for the upstream plan.
 - All `c*` steps run one after another. Many of them change the same PO files and the same generated pages.
 - `h01` can run next to `c20` and `c21`. It touches other files.
@@ -122,5 +124,6 @@ The owner does three things.
 - **A fix changes the meaning.** Each content step compares the changed sentence with the English. Step `v01` reads the result cold. Step `z01` is the last check.
 - **A model decides humor.** Every humor wording is in `d01` with a back-translation, and the native reader sees all of them in `z01`.
 - **A rename breaks links.** Steps `c15` and `c20` use `tools/pathmap.py` and the anchor tools. `r02` checks that every local link has a target.
+- **The CI check `pdf-release` is red on every pull request.** It stops at a missing Python module before it checks anything. Step `k01` fixes that early. Until then, a red `pdf-release` on a pull request of this plan is expected, and `controls` and `secret-guard` are the checks that count.
 - **The reviewer missed errors.** The review read about 15 % closely. Steps `h01`, `v01` and `z01` exist for that reason.
 - **The upstream plan is late.** Step `u01` blocks the content steps until the upstream plan merges. If the owner does not want to wait, he writes `upstream-first: no` in the `d02` record. Then `u01` is skipped and a later plan moves the pin.
