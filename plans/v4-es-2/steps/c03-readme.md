@@ -1,0 +1,45 @@
+---
+id: c03-readme
+status: pending
+depends_on: [c02-identity]
+touches:
+  - README.md
+  - translation/po/README.md.po
+  - plans/v4-es-2/steps/c03-readme.md
+lane: none
+gate: ! grep -q 'curriculum\.pdf\|curriculum\.epub\|weirder\|docs/curriculum.md\|stacked-bar-charts.md\|tarjetas de tiempo' README.md && python3 -I tools/edition_checks.py --only E02 && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py && git diff --check
+agent: claude
+tier: light
+claimed_by: ""
+claimed_at: ""
+evidence: ""
+---
+# README: links to the Spanish files, the results table, the repository map
+
+Findings F02, F13 (b, c), F09 (a).
+
+## Change
+
+- The course-plan links `([PDF](curriculum.pdf), [EPUB](curriculum.epub))` go to the Spanish files: `plan-de-estudios.pdf` and `plan-de-estudios.epub`. (Step c15 renames them if decision D4 says so.)
+- Add links to the Spanish book and study-guide files next to the mention of the lessons: `aprende-a-programar-como-un-bicho-raro.pdf`, `.epub`, `aprende-a-programar-como-un-bicho-raro-guias-de-estudio.pdf`, `.epub`. Check how the English README links its own files and use the same place.
+- Results table: "ed, weirder" becomes "ed, más raro", like the other rows.
+- Section "Estructura del repositorio": translate every comment after `#` into Spanish. Correct every path to the path that exists in this repository (`docs/plan-de-estudios.md`, `docs/graficos-de-barras-apiladas.md`, `RETO.md`). Check each path with `test -e`.
+- "tarjetas de tiempo" becomes "tarjetas de horas".
+- Add one sentence near the top, after the first paragraph: "Esta es la edición en español de [*Learn Programming the Weird Way!*](https://github.com/dullroar/learn-programming-the-weird-way)."
+
+## Done when
+
+- Every local link of the README has a target, and the README has no English sentence outside code and output.
+
+## Do not change
+
+- Files outside `touches`. The `gate` command. Any fact, number, condition or warning of the book.
+
+## Record
+
+Set `status: done`. Fill `evidence` with the gate command, the result and the date.
+If you cannot finish, write "Resume notes" below. Keep the status `in_progress`.
+
+## Resume notes
+
+(none)
