@@ -8,7 +8,7 @@ The layout follows `repo-template`. The work runs on the Ralph runner.
 1. **No private data in tracked files.** Never put PII, secrets, keys, tokens, passwords, personal paths or private host names in a file that Git tracks. This includes memory, plans, docs, logs and examples. Use placeholders. Keep working files outside the repository (see `~/repo-work` below).
 2. **Start all work on a branch.** Never commit to `main` directly. This applies in a Git worktree too. A worktree does not replace a branch: create the branch first, or create the worktree with a new branch (`git worktree add -b <branch> <path>`).
 3. **Write documents in Simplified Technical English** (ASD-STE100), or close to it. Use short sentences, one idea in each, active voice, simple words and consistent terms. This rule applies to all new English text. It does not apply to the translated book content.
-4. **Do not push, publish or force-push** without authorization from the user.
+4. **Do not push, publish or force-push** without authorization from the user. When the user says "PR it" or runs `/prit`, that is authorization to push the current branch, open a PR, merge it and delete the merged branch. It applies to the current branch only. The pre-push hook still applies: the branch name must start with `plan/` or `rollout/`, and the push needs `RALPH_PUSH=1` in the environment of the push command. See `docs/prit.md`.
 5. **Secrets are never tracked.** Run `python3 scripts/secret_guard.py` before a commit. Do not add an exception to pass a task. A new exception needs a reason and a fingerprint, and the owner reviews it.
 6. **User instructions come first.** If sources conflict, use this order: user, this file, the named plan, `memory/`, code and tests, old notes.
 7. **Do not weaken the controls.** Do not change the pin (`scripts/controls-requirements.txt`), `controls.toml` or the workflows to make a task pass. The driver checks the gate and the `touches` of each step. A change to the gate or a file outside `touches` fails the step.
@@ -61,7 +61,7 @@ Never add these files to Git:
 | `scripts/` | Scripts for agents and CI: run, test, debug, build. | `scripts/AGENTS.md` (generated) |
 | `translation/`, `tools/`, `loop/`, `review/` | Edition tooling and records. | none |
 
-**Deviation from the template.** In `repo-template`, `docs/` holds documents for humans, and `docs/README.md` is their index. Here `docs/` is book content. Do not add `docs/README.md`. The index for humans is `GUIA-DEL-REPO.md`.
+**Deviation from the template.** In `repo-template`, `docs/` holds documents for humans, and `docs/README.md` is their index. Here `docs/` is book content. Do not add `docs/README.md`. The index for humans is `GUIA-DEL-REPO.md`. One exception: `docs/prit.md` is a repository document. The `/prit` installer of `repo-template` puts it there, and it must keep that path so that a later `--update` finds it. It is not book content and no build reads it.
 
 ### How to load context
 

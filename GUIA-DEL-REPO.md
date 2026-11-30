@@ -8,3 +8,4 @@ This file is the index of repository documents for humans. The folder `docs/` is
 - [`scripts/`](./scripts/AGENTS.md): scripts for agents and CI.
 - [`translation/`](./translation/): the English source pin, the glossary and the translation records.
 - [`loop/STATE.md`](./loop/STATE.md): the state of the old private loop.
+- [`docs/prit.md`](./docs/prit.md): the `/prit` skill ("PR it"): commit check, push, pull request, merge and branch cleanup in five scripts.

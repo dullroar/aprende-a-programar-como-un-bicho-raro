@@ -1,0 +1,54 @@
+---
+id: c13-labels-and-vocabulary
+status: pending
+depends_on: [c12-diagram-labels]
+touches:
+  - lessons/cs-source/**
+  - lessons/informatica/**
+  - lessons/indice.md
+  - lessons/*.md
+  - lessons/lenguajes/**
+  - lessons/book/locale/es.yaml
+  - lessons/book/locale/en.yaml
+  - lessons/book/cs.py
+  - translation/tooling-allowlist.txt
+  - translation/po/**
+  - translation/anchors.json
+  - translation/exception-register.jsonl
+  - translation/decisions.md
+  - plans/v4-es-2/steps/c13-labels-and-vocabulary.md
+lane: none
+gate: ! grep -rq 'Más información:' lessons/cs-source lessons/informatica && ! grep -rq '| [^|]*Regular expressions' lessons/informatica lessons/indice.md lessons/objetivos.md && python3 -I tools/edition_checks.py --only E06,E14 && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py && git diff --check
+agent: claude
+tier: light
+claimed_by: ""
+claimed_at: ""
+evidence: ""
+---
+# The lead-in 'Lee más:', the language names and the order of the index
+
+Findings F09 (h), F13 (a, e), F16 (index).
+
+## Change
+
+- "**Más información:**" becomes "**Lee más:**" in the 12 concept files from `state.md` to `weird-machine.md` under `lessons/cs-source/concepts/`. Then regenerate `lessons/informatica/`.
+- The language name "Regular expressions" prints 62 times in generated tables. Its source is `lessons/cs-source/languages.txt` line 27, which is a vocabulary file shared with the English. Do not translate the file. Add a display-name map to the Spanish catalog (`lessons/book/locale/es.yaml`, for example a block `language_names:` with `regex: Expresiones regulares`) and make `lessons/book/cs.py` use the catalog name when one exists. Add the same empty block to `en.yaml`. Add `cs.py` to `translation/tooling-allowlist.txt` if it is not there. Run `python3 -I tools/scratch_proof.py` as `memory/code-localization-part2.md` says (the English output must stay byte-identical).
+- `lessons/problemas-superados.md`: the section name "Gotchas worth knowing" becomes "Trampas que conviene conocer", the heading that the entries use.
+- Index (`lessons/indice.md`, generated): an entry that starts with an article is filed under its noun. "El contador de programa" goes under C as "Contador de programa, el". Do this in the sort key of the generator for Spanish only, and keep the printed link text as it is if a change of text is hard.
+
+## Done when
+
+- The two greps of the gate find nothing and the generated pages are regenerated in Spanish.
+
+## Do not change
+
+- Files outside `touches`. The `gate` command. Any fact, number, condition or warning of the book.
+
+## Record
+
+Set `status: done`. Fill `evidence` with the gate command, the result and the date.
+If you cannot finish, write "Resume notes" below. Keep the status `in_progress`.
+
+## Resume notes
+
+(none)

@@ -19,13 +19,9 @@ Read the list. Open only the plans whose "Read me when" line matches your task.
 
 <!-- BEGIN GENERATED INDEX -->
 
-* [adopt-ralph/plan.md](./adopt-ralph/plan.md)
-  Read me when: you move the Spanish edition from its private loop onto the repo-template layout, pinned CI controls, a routing map and a Batch API tool.
 * [for-each-plan/plan.md](./for-each-plan/plan.md)
   Read me when: you want to see the format of a plan. (Template only. Copy this folder to start a plan.)
-* [v4-es-1/plan.md](./v4-es-1/plan.md)
-  Read me when: you run or change the plan that finishes the Spanish edition v4-es.1: the Jury, the humor review, the upstream package, the cookbook rehearsal, the translation pack and the release.
-* [v4-es-1b/plan.md](./v4-es-1b/plan.md)
-  Read me when: you run or change the batch-first plan that finishes the review of the Spanish edition: anomaly fixes, model calibration, the batch Jury, adjudication, fixes, the Fable PDF review and the hand-off to human editors. It supersedes v4-es-1.
+* [v4-es-2/plan.md](./v4-es-2/plan.md)
+  Read me when: you fix the Spanish edition after the review of 2026-11-30: native voice, one term for one thing, text that agrees with the programs, humor, the upstream credit, a rebuild of the three PDFs, a cold read and the hand-off to a native reader. It replaces v4-es-1b.
 
 <!-- END GENERATED INDEX -->

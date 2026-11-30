@@ -36,12 +36,13 @@ if _HERE not in sys.path:
 
 CLASSES = ("frozen", "authored", "generated", "tooling", "archival", "owned")
 
-OWNED_PREFIXES = ("loop/", "translation/", "tools/", "ralph-kit-es/", ".claude/",
+OWNED_PREFIXES = ("loop/", "translation/", "tools/", "ralph-kit-es/", ".claude/", ".agents/",
                   "tests/fixtures/", "lessons/book/locale/", "review/",
                   "memory/", "plans/", "scripts/")
 OWNED_FILES = {".gitignore", "requirements-es.txt", "lessons/book/book.es.css",
                "AGENTS.md", "CLAUDE.md", "controls.toml", "GUIA-DEL-REPO.md",
-               ".secret-guard-allow"}
+               ".secret-guard-allow",
+               "docs/prit.md"}  # the /prit document: a repository document that the installer puts in docs/
 OWNED_GLOBS = (re.compile(r"^SYNTHESIZED-TRANSLATION-PLAN-.*\.md$"),)
 
 # Tooling: adapted through the locale layer. Everything else non-Markdown is frozen.
