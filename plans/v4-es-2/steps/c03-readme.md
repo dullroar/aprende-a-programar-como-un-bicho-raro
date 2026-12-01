@@ -1,11 +1,12 @@
 ---
 id: c03-readme
-status: pending
-depends_on: [c02-identity]
+status: blocked
+depends_on: [c02-identity, k03-authored-files]
 touches:
   - README.md
   - translation/po/README.md.po
   - plans/v4-es-2/steps/c03-readme.md
+  - translation/**
 lane: none
 gate: ! grep -q 'curriculum\.pdf\|curriculum\.epub\|weirder\|docs/curriculum.md\|stacked-bar-charts.md\|tarjetas de tiempo' README.md && python3 -I tools/edition_checks.py --only E02 && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
@@ -39,6 +40,12 @@ Findings F02, F13 (b, c), F09 (a).
 
 Set `status: done`. Fill `evidence` with the gate command, the result and the date.
 If you cannot finish, write "Resume notes" below. Keep the status `in_progress`.
+
+## Notes from the plan manager (2026-11-30)
+
+- The root `README.md` is now a file that the edition writes itself (step `k03-authored-files`). Read `memory/edition-authored-files.md`. Edit `README.md` directly, in Spanish. The PO file of the README is no longer used. Items 1 to 4 of the earlier resume notes are solved by this: write the correct links, the sentence that says what this edition is (with the credit to the English book and a link to it), and a Spanish repository map with the real paths.
+- Keep every fact, command and warning that the English README has. Keep the structure where it helps the reader. Correct the old terms ("informática", "retrollamada") while you are there.
+- The voice: a Spanish speaker wrote this. Keep the humor.
 
 ## Resume notes
 

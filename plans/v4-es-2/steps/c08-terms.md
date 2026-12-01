@@ -22,6 +22,7 @@ touches:
   - translation/path-names.es.yaml
   - plans/v4-es-2/steps/c08-terms.md
   - translation/edition-blocks.yaml
+  - translation/**
 lane: none
 gate: python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude

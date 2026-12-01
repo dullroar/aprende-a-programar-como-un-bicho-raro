@@ -51,6 +51,8 @@ The Spanish Markdown is not edited directly. The source of each translated file 
 8. **If a tool refuses the edit** and the memory files do not explain why, stop. Set `status: blocked` and write the command and the message. Do not hand-edit the Markdown to pass.
 9. **Text that only the Spanish edition has** (the credit to the English source, the house-word sentence, a note that an entry prints English words) has no English segment. Do not put it inside a `msgstr`. Declare it in `translation/edition-blocks.yaml`. Follow `memory/edition-only-blocks.md` (step `k02`).
 10. **An old finding in a file that you change.** `verify.py --fast` checks every file that you touch. If it reports a finding in a segment that you did not change, and the finding is a term that step `r01` changed (check I7, for example `callback` or `computer-science`), correct that term in that file now with `translation/edition-terms.yaml`. This is inside your scope, because the file is. Write it in your record. For any other old finding, use a recorded waiver or stop.
+11. **A file that the edition writes itself.** `translation/edition-authored.yaml` lists the few front-door files that are written in Spanish directly (first: the root `README.md`). Edit such a file directly. Follow `memory/edition-authored-files.md` (step `k03`). Do not add a file to the list without a decision of the owner or the plan manager.
+12. **Files under `translation/`** (the path map, the waiver register, the anchors, the edition blocks) are in the scope of every content step. Change them only with the tools and the rules of the memory files.
 
 ## Steps
 
@@ -65,6 +67,7 @@ The Spanish Markdown is not edited directly. The source of each translated file 
 | [c01-awk-block](./steps/c01-awk-block.md) | agent, light | Regenerate the English block of the AWK lesson in Spanish. | u01 |
 | [k02-edition-blocks](./steps/k02-edition-blocks.md) | agent | Tools: a declared, checked list of blocks that only the Spanish edition has. | c01 |
 | [c02-identity](./steps/c02-identity.md) | agent | Title pages, one subtitle, the credit to the English source, the license note. | r02 |
+| [k03-authored-files](./steps/k03-authored-files.md) | agent | Tools: a declared, checked list of files that the edition writes itself. First file: the root README. | c02 |
 | [c03-readme](./steps/c03-readme.md) | agent, light | README: links to the Spanish files, the table, the repository map. | c02 |
 | [c04-english-artifacts](./steps/c04-english-artifacts.md) | agent, light | Remove the English PDFs and EPUBs from the root. | c03 |
 | [c05-style-guide-file](./steps/c05-style-guide-file.md) | agent, light | `guia-de-estilo.md` becomes the real Spanish style guide. | r01 |

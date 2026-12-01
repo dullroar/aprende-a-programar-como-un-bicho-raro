@@ -14,6 +14,7 @@ touches:
   - translation/decisions.md
   - plans/v4-es-2/steps/c17-example-comments.md
   - translation/edition-blocks.yaml
+  - translation/**
 lane: none
 gate: python3 -I tools/edition_checks.py --only E13 && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude

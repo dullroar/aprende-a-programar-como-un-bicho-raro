@@ -17,6 +17,7 @@ touches:
   - tools/pathmap.py
   - translation/decisions.md
   - plans/v4-es-2/steps/c04-english-artifacts.md
+  - translation/**
 lane: none
 gate: python3 -I tools/edition_checks.py --only E03 && python3 tools/pathmap.py --check && python3 tools/inventory.py --check && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude

@@ -17,6 +17,7 @@ touches:
   - translation/decisions.md
   - plans/v4-es-2/steps/c06-intro.md
   - translation/edition-blocks.yaml
+  - translation/**
 lane: none
 gate: ! grep -q 'Observa el monstruo\|Cómo diablos\|\[cs/\]\|\[languages/\]\|tarjetas de tiempo\|en local\|las \[metas\]' lessons/introduccion.md && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
