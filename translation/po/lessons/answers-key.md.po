@@ -247,12 +247,12 @@ msgstr "Por eso la entrada .NET debe *devolver true*, mientras que las entradas 
 #: lessons/answers-key.md:140
 msgctxt "s-4e44eacad9ef-0045"
 msgid "**pcre2grep:** ⟦CODE_0001⟧ starts a callout program with ⟦CODE_0002⟧ and ⟦CODE_0003⟧, which does not search ⟦CODE_0004⟧. A bare ⟦CODE_0005⟧ fails to start, which the engine treats exactly like a callout that returned non-zero, i.e. a vetoed branch. The run prints **nothing**, exits 0 and writes no rows."
-msgstr "**pcre2grep:** ⟦CODE_0001⟧ inicia un programa de callout con ⟦CODE_0002⟧ y ⟦CODE_0003⟧, que no busca en ⟦CODE_0004⟧. Un ⟦CODE_0005⟧ sin más no logra iniciarse. El motor lo trata igual que un callout que devolvió un valor distinto de cero: una rama vetada. La ejecución no imprime **nada**, sale con 0 y no escribe filas."
+msgstr "**pcre2grep:** ⟦CODE_0001⟧ inicia un programa de *callout* (llamada de salida) con ⟦CODE_0002⟧ y ⟦CODE_0003⟧, que no busca en ⟦CODE_0004⟧. Un ⟦CODE_0005⟧ sin más no logra iniciarse. El motor lo trata igual que un *callout* que devolvió un valor distinto de cero: una rama vetada. La ejecución no imprime **nada**, sale con 0 y no escribe filas."
 
 #: lessons/answers-key.md:141
 msgctxt "s-42f68bb80625-0046"
 msgid "**Contrast (three sentences):** In Perl, ⟦CODE_0001⟧ variables unwind on backtracking but ⟦CODE_0002⟧s and ⟦CODE_0003⟧s already happened, so the work survives a failed match. In the C PCRE2 entry, state lives in a host struct and the completion callout closes the TSV before deliberate failure. In the .NET entry, failed-match captures are unavailable to the host, so its report has zero card rows."
-msgstr "**Contraste (tres frases):** En Perl, las variables ⟦CODE_0001⟧ se deshacen durante el retroceso, pero los ⟦CODE_0002⟧ y ⟦CODE_0003⟧ ya ocurrieron, así que el trabajo sobrevive a una coincidencia fallida. En la entrada C de PCRE2, el estado vive en una estructura del anfitrión y el callout de finalización cierra el TSV antes del fallo deliberado. En la entrada .NET, el anfitrión no dispone de las capturas de una coincidencia fallida, así que su informe tiene cero filas de tarjetas."
+msgstr "**Contraste (tres frases):** En Perl, las variables ⟦CODE_0001⟧ se deshacen durante el retroceso, pero los ⟦CODE_0002⟧ y ⟦CODE_0003⟧ ya ocurrieron, así que el trabajo sobrevive a una coincidencia fallida. En la entrada C de PCRE2, el estado vive en una estructura del anfitrión y el *callout* de finalización cierra el TSV antes del fallo deliberado. En la entrada .NET, el anfitrión no dispone de las capturas de una coincidencia fallida, así que su informe tiene cero filas de tarjetas."
 
 #: lessons/answers-key.md:143
 msgctxt "s-daac4fb9908d-0047"

@@ -290,7 +290,7 @@ msgstr "**El anfitrión sigue informando**, con ⟦CODE_0001⟧ sobre las captur
 #: lessons/blocking-problems.md:79
 msgctxt "s-d2c77905029c-0056"
 msgid "State cannot live in the pattern; the total lives in SQLite and callouts reread it."
-msgstr "El estado no puede vivir en el patrón; el total vive en SQLite y los callouts lo vuelven a leer."
+msgstr "El estado no puede vivir en el patrón; el total vive en SQLite y los *callouts* (llamadas de salida) lo vuelven a leer."
 
 #: lessons/blocking-problems.md:80
 msgctxt "s-89a9e1d76b57-0057"
@@ -300,7 +300,7 @@ msgstr "Sin transacción: cada función auxiliar confirma de inmediato, así que
 #: lessons/blocking-problems.md:81
 msgctxt "s-c7c6f2550aae-0058"
 msgid "Callouts need absolute program paths."
-msgstr "Los callouts necesitan rutas absolutas de programas."
+msgstr "Los *callouts* necesitan rutas absolutas de programas."
 
 #: lessons/blocking-problems.md:82
 msgctxt "s-4eb6105036fe-0059"

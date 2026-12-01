@@ -147,12 +147,12 @@ msgstr "**Qué hace avanzar el paso siguiente.** En el código con efectos, el o
 #: lessons/study-guides/concepts/effects-errors-and-commitment.md:51
 msgctxt "s-be7829dcd9e0-0025"
 msgid "**What stops it.** An effect can stop a run by *failing*: a constraint violation (⟦CODE_0001⟧), a size error that is handled, a vetoed callout branch, a halted flag, an exit status. Stopping by failure only works if the failure is *distinguishable* from a real error."
-msgstr "**Qué lo detiene.** Un efecto puede detener una ejecución *fallando*. Por ejemplo: una violación de restricción (⟦CODE_0001⟧), un error de tamaño controlado, una rama de callout vetada, una bandera de parada o un estado de salida. Detenerse por fallo solo funciona si el fallo es *distinguible* de un error real."
+msgstr "**Qué lo detiene.** Un efecto puede detener una ejecución *fallando*. Por ejemplo: una violación de restricción (⟦CODE_0001⟧), un error de tamaño controlado, una rama de *callout* (llamada de salida) vetada, una bandera de parada o un estado de salida. Detenerse por fallo solo funciona si el fallo es *distinguible* de un error real."
 
 #: lessons/study-guides/concepts/effects-errors-and-commitment.md:53
 msgctxt "s-fe4b7e09f784-0026"
 msgid "**What commits.** Some entries issue one SQLite ⟦CODE_0001⟧ after the loop. In pcre2grep, separate SQLite connections autocommit as the helper statements finish. CMake and Make issue their final stop-rule probe after the card writes. The .NET host appends a TSV report after the match. The PCRE2 C host writes and closes a TSV in callouts before the final failure. For ed and Ex, SQLite receives the rows from the launcher after the editor finishes."
-msgstr "**Qué confirma.** Algunas entradas emiten un solo ⟦CODE_0001⟧ de SQLite después del bucle. En pcre2grep, las conexiones separadas de SQLite confirman automáticamente cuando terminan las sentencias auxiliares. CMake y Make emiten su sondeo final de la regla de parada después de las escrituras de las tarjetas. El anfitrión de .NET añade un informe TSV después de la coincidencia. El anfitrión de PCRE2 en C escribe y cierra un TSV en los callouts antes del fallo final. En ed y Ex, SQLite recibe las filas del lanzador cuando el editor termina."
+msgstr "**Qué confirma.** Algunas entradas emiten un solo ⟦CODE_0001⟧ de SQLite después del bucle. En pcre2grep, las conexiones separadas de SQLite confirman automáticamente cuando terminan las sentencias auxiliares. CMake y Make emiten su sondeo final de la regla de parada después de las escrituras de las tarjetas. El anfitrión de .NET añade un informe TSV después de la coincidencia. El anfitrión de PCRE2 en C escribe y cierra un TSV en los *callouts* antes del fallo final. En ed y Ex, SQLite recibe las filas del lanzador cuando el editor termina."
 
 #: lessons/study-guides/concepts/effects-errors-and-commitment.md:59
 msgctxt "s-15d44b3e3f28-0027"
@@ -282,7 +282,7 @@ msgstr "⟦SEP_0005⟧ ⟦CODE_0001⟧, añadir ⟦CODE_0002⟧ (B8) ⟦SEP_0006
 #: lessons/study-guides/concepts/effects-errors-and-commitment.md:91
 msgctxt "s-124b92dc882d-0052"
 msgid "⟦SEP_0002⟧ ⟦CODE_0001⟧, relative callout path (B8) ⟦SEP_0003⟧ nothing happened ⟦SEP_0004⟧ nothing ⟦SEP_0005⟧ **no output, exit 0**: a callout that cannot start looks like a vetoed branch ⟦SEP_0006⟧"
-msgstr "⟦SEP_0002⟧ ⟦CODE_0001⟧, ruta relativa del callout (B8) ⟦SEP_0003⟧ no ocurrió nada ⟦SEP_0004⟧ nada ⟦SEP_0005⟧ **sin salida, estado de salida 0**: un callout que no puede iniciarse parece una rama vetada ⟦SEP_0006⟧"
+msgstr "⟦SEP_0002⟧ ⟦CODE_0001⟧, ruta relativa del *callout* (B8) ⟦SEP_0003⟧ no ocurrió nada ⟦SEP_0004⟧ nada ⟦SEP_0005⟧ **sin salida, estado de salida 0**: un *callout* que no puede iniciarse parece una rama vetada ⟦SEP_0006⟧"
 
 #: lessons/study-guides/concepts/effects-errors-and-commitment.md:92
 msgctxt "s-1d47aba32039-0053"
@@ -322,7 +322,7 @@ msgstr "⟦SEP_0004⟧ ⟦CODE_0001⟧, un escuchador de eventos lanza una excep
 #: lessons/study-guides/concepts/effects-errors-and-commitment.md:100
 msgctxt "s-2426b7a216db-0060"
 msgid "**Reading the table.** The SQLite inserts and prints in Perl and the file writes in the C callouts survive final match failure. In .NET the engine returns only match state. A failed match leaves the host no card captures, though the host still writes its report header and summary. In the pcre2grep relative-path experiment the initial helper fails to start, so there are no rows or output."
-msgstr "**Cómo leer la tabla.** Las inserciones de SQLite, las impresiones en Perl y las escrituras de archivos en los callouts de C sobreviven al fallo final de la coincidencia. En .NET el motor solo devuelve el estado de la coincidencia. Una coincidencia fallida no deja capturas de tarjetas al anfitrión, aunque este aún escribe su encabezado de informe y su resumen. En el experimento de ruta relativa de pcre2grep, el proceso auxiliar inicial no logra iniciarse, así que no hay filas ni salida."
+msgstr "**Cómo leer la tabla.** Las inserciones de SQLite, las impresiones en Perl y las escrituras de archivos en los *callouts* de C sobreviven al fallo final de la coincidencia. En .NET el motor solo devuelve el estado de la coincidencia. Una coincidencia fallida no deja capturas de tarjetas al anfitrión, aunque este aún escribe su encabezado de informe y su resumen. En el experimento de ruta relativa de pcre2grep, el proceso auxiliar inicial no logra iniciarse, así que no hay filas ni salida."
 
 #: lessons/study-guides/concepts/effects-errors-and-commitment.md:102
 msgctxt "s-8165c922f54e-0061"
@@ -367,7 +367,7 @@ msgstr "⟦SEP_0002⟧ **⟦DNT_0001⟧** ⟦SEP_0003⟧ Un fallo significa que 
 #: lessons/study-guides/concepts/effects-errors-and-commitment.md:114
 msgctxt "s-2c2f211da1e2-0069"
 msgid "⟦SEP_0001⟧ **Portability** ⟦SEP_0002⟧ Standard I/O ⟦SEP_0003⟧ Depends on whether the failure semantics are specified (a callout's exit status, a checkpoint's) ⟦SEP_0004⟧"
-msgstr "⟦SEP_0001⟧ **Portabilidad** ⟦SEP_0002⟧ E/S estándar ⟦SEP_0003⟧ Depende de si la semántica del fallo está especificada (el estado de salida de un callout, el de un punto de control) ⟦SEP_0004⟧"
+msgstr "⟦SEP_0001⟧ **Portabilidad** ⟦SEP_0002⟧ E/S estándar ⟦SEP_0003⟧ Depende de si la semántica del fallo está especificada (el estado de salida de un *callout*, el de un punto de control) ⟦SEP_0004⟧"
 
 #: lessons/study-guides/concepts/effects-errors-and-commitment.md:115
 msgctxt "s-a441407f1dca-0070"
@@ -467,7 +467,7 @@ msgstr "⟦SEP_0001⟧ tar ignora el estado de salida del comando de punto de co
 #: lessons/study-guides/concepts/effects-errors-and-commitment.md:141
 msgctxt "s-4d905502863d-0089"
 msgid "⟦SEP_0002⟧ ⟦CODE_0001⟧ cannot tell a callout that failed to start from a vetoed branch ⟦SEP_0003⟧ **implementation-permitted** ⟦SEP_0004⟧ Its own design, and the cause of B8's silent result. ⟦SEP_0005⟧"
-msgstr "⟦SEP_0002⟧ ⟦CODE_0001⟧ no puede distinguir un callout que no logró iniciarse de una rama vetada ⟦SEP_0003⟧ **permitido por la implementación** ⟦SEP_0004⟧ Es su propio diseño y la causa del resultado silencioso de B8. ⟦SEP_0005⟧"
+msgstr "⟦SEP_0002⟧ ⟦CODE_0001⟧ no puede distinguir un *callout* que no logró iniciarse de una rama vetada ⟦SEP_0003⟧ **permitido por la implementación** ⟦SEP_0004⟧ Es su propio diseño y la causa del resultado silencioso de B8. ⟦SEP_0005⟧"
 
 #: lessons/study-guides/concepts/effects-errors-and-commitment.md:142
 msgctxt "s-44bd1906e5e9-0090"
@@ -487,7 +487,7 @@ msgstr "**Informar éxito por un trabajo parcial.** La línea de resumen dice �
 #: lessons/study-guides/concepts/effects-errors-and-commitment.md:147
 msgctxt "s-449019236c03-0093"
 msgid "**Silent failure.** A callout that does not start, a failed ⟦CODE_0001⟧, a clock that is too short, a recipe that expands to nothing: all stop quietly."
-msgstr "**Fallo silencioso.** Un callout que no se inicia, un ⟦CODE_0001⟧ fallido, un reloj demasiado corto, una receta que se expande a nada: todos se detienen en silencio."
+msgstr "**Fallo silencioso.** Un *callout* que no se inicia, un ⟦CODE_0001⟧ fallido, un reloj demasiado corto, una receta que se expande a nada: todos se detienen en silencio."
 
 #: lessons/study-guides/concepts/effects-errors-and-commitment.md:148
 msgctxt "s-3f96940216af-0094"

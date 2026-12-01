@@ -1,6 +1,6 @@
 ---
 name: "PCRE2"
-teaches: "que los callouts de regex pueden servir como un conjunto diminuto de instrucciones."
+teaches: "que los *callouts* (llamadas de salida) de regex pueden servir como un conjunto diminuto de instrucciones."
 kind: weird
 languages: [c, pcre2, regex]
 lesson: "lenguajes/regex.md#pcre2-los-callouts-como-conjunto-de-instrucciones"
@@ -12,9 +12,9 @@ machine: "Una búsqueda con retroceso y ganchos"
 state: "Una struct de C que nunca retrocede"
 tags: [backtracking, callback, compiler-optimization, computation-versus-orchestration, cut, domain-specific-language, interpreter-and-virtual-machine, regular-expression, side-effect, state]
 ---
-# Reto de regex, ruta 2: callouts de PCRE2 como un DSL minúsculo
+# Reto de regex, ruta 2: *callouts* de PCRE2 como un DSL minúsculo
 
-**Te enseña:** que los callouts de regex pueden servir como un conjunto diminuto de instrucciones.
+**Te enseña:** que los *callouts* (llamadas de salida) de regex pueden servir como un conjunto diminuto de instrucciones.
 
 Una sola llamada a `pcre2_match` ejecuta toda la demostración de la tarjeta de horas y luego informa **sin coincidencia**. Sigue el plan del reto de regex (ya se eliminó; está en el historial de git como `plans/regex.md`). **DEMO ONLY**: los registros son ficticios y van a un archivo temporal, sin conexión con ningún sistema real de registro de horas.
 
@@ -53,11 +53,11 @@ Construye el [`Dockerfile`](Dockerfile) de esta carpeta y ejecuta el resultado s
 
 ```mermaid
 sequenceDiagram
-    accTitle: regex-pcre2: el motor llama de vuelta a C en cada callout
+    accTitle: regex-pcre2: el motor llama de vuelta a C en cada *callout*
     accDescr: Un diagrama de secuencia. El anfitrión en C compila el patrón y llama a pcre2_match una sola vez. El motor llega a un callout init y el anfitrión abre el archivo temporal y escribe el encabezado. Para cada categoría, el motor llega a un callout gate, que devuelve 0 mientras el total no pase de 40. El motor busca la coincidencia del siguiente nombre de categoría en la cadena de entrada y luego llega a un callout book, donde el anfitrión sortea las horas y escribe el registro. Cuando el callout gate devuelve 1, porque el total pasa de 40, esa pasada falla y el bucle con asterisco termina. El verbo commit prohíbe reintentar con menos pasadas y un callout commit escribe el resumen y cierra el archivo. Un verbo fail final hace que la búsqueda no encuentre coincidencia y el anfitrión imprime el archivo.
     participant H as Anfitrión en C
     participant E as Motor PCRE2
-    participant K as Función de callout
+    participant K as Función de *callout*
     H->>E: pcre2_match, una vez
     E->>K: init: abre el archivo y escribe el encabezado
     loop para cada categoría en el sujeto
@@ -72,9 +72,9 @@ sequenceDiagram
     H->>H: imprime el archivo
 ```
 
-**Qué muestra:** el anfitrión en C no tiene bucle. Llama a `pcre2_match` una sola vez y el motor vuelve a llamar al anfitrión en cada callout. El nombre del callout es un código de operación. El valor de retorno es la decisión: `0` significa continuar y `1` significa hacer fallar esta rama.
+**Qué muestra:** el anfitrión en C no tiene bucle. Llama a `pcre2_match` una sola vez y el motor vuelve a llamar al anfitrión en cada *callout*. El nombre del *callout* es un código de operación. El valor de retorno es la decisión: `0` significa continuar y `1` significa hacer fallar esta rama.
 
-**Por qué importa este mecanismo:** la regla de parada es un callout que devuelve `1`, así que el cuantificador `*` termina por retroceso. `(*COMMIT)` hace que `commit` se ejecute exactamente una vez, y `(*FAIL)` hace que toda la coincidencia falle. Los callouts son llamadas síncronas del motor, no eventos en cola.
+**Por qué importa este mecanismo:** la regla de parada es un *callout* que devuelve `1`, así que el cuantificador `*` termina por retroceso. `(*COMMIT)` hace que `commit` se ejecute exactamente una vez, y `(*FAIL)` hace que toda la coincidencia falle. Los *callouts* son llamadas síncronas del motor, no eventos en cola.
 
 ## Cómo funciona el truco
 
@@ -84,7 +84,7 @@ El patrón es todo el programa:
 ^(?C"init")(?:(?C"gate")(Meetings|Coding|Debugging|Learning)(?C"book"))*(*COMMIT)(?C"commit")(*FAIL)
 ```
 
-El anfitrión en C (`timecards.c`) lo compila, registra un despachador de callouts, llama a `pcre2_match` una vez con `MeetingsCodingDebuggingLearningMeetings` (cinco nombres, para que a cuatro tarjetas de 10 horas, un total de exactamente 40, pueda seguirles una quinta) e imprime el archivo. No tiene `for`, `while`, `do` ni `goto`, ni recursión (`check.sh` los busca con grep). Las cadenas de texto de los callouts son opcodes:
+El anfitrión en C (`timecards.c`) lo compila, registra un despachador de *callouts*, llama a `pcre2_match` una vez con `MeetingsCodingDebuggingLearningMeetings` (cinco nombres, para que a cuatro tarjetas de 10 horas, un total de exactamente 40, pueda seguirles una quinta) e imprime el archivo. No tiene `for`, `while`, `do` ni `goto`, ni recursión (`check.sh` los busca con grep). Las cadenas de texto de los *callouts* son opcodes:
 
 | Opcode | Qué hace | Valor de retorno al motor |
 | --- | --- | --- |
@@ -101,7 +101,7 @@ En una terminal real, la coincidencia termina los registros, luego hace pulsar u
 
 ## La advertencia sobre el optimizador, como pide el plan
 
-Los callouts solo tienen sentido si el motor realmente los visita. Este programa se compila con `PCRE2_NO_AUTO_POSSESS | PCRE2_NO_START_OPTIMIZE | PCRE2_NO_DOTSTAR_ANCHOR`, así que el optimizador no puede omitir ni reordenar los puntos de callout. Además, **no** usa el JIT de PCRE2. Usa el intérprete, que ejecuta cada callout en orden. `check.sh` verifica que el total confirmado y el número de entradas de cada ejecución coincidan con las filas realmente escritas, y esa es la evidencia de que ningún callout se omitió en silencio. Probé con el PCRE2 del sistema (10.42 en Ubuntu 24.04); no probé sin esas banderas para ver qué callouts eliminaría el optimizador.
+Los *callouts* solo tienen sentido si el motor realmente los visita. Este programa se compila con `PCRE2_NO_AUTO_POSSESS | PCRE2_NO_START_OPTIMIZE | PCRE2_NO_DOTSTAR_ANCHOR`, así que el optimizador no puede omitir ni reordenar los puntos de *callout*. Además, **no** usa el JIT de PCRE2. Usa el intérprete, que ejecuta cada *callout* en orden. `check.sh` verifica que el total confirmado y el número de entradas de cada ejecución coincidan con las filas realmente escritas, y esa es la evidencia de que ningún *callout* se omitió en silencio. Probé con el PCRE2 del sistema (10.42 en Ubuntu 24.04); no probé sin esas banderas para ver qué *callouts* eliminaría el optimizador.
 
 ## Qué impone `check.sh`
 
@@ -110,7 +110,7 @@ Los callouts solo tienen sentido si el motor realmente los visita. Este programa
 ## Trampas que conviene conocer
 
 - El bucle `*` termina porque `gate` falla en la siguiente iteración o porque se agotan los cinco nombres de categoría. Agotar los nombres solo importa cuando el total todavía no pasa de 40 después de cuatro tarjetas. Después de cinco tarjetas, el total siempre supera ese límite. El motor controla la parada. El código en C solo responde a la pregunta "¿el total pasa de 40?" cuando el motor se lo pregunta.
-- El estado (`total`, `entries`, el archivo) vive en una struct de C que comparten los callouts, así que, a diferencia de `local` en Perl, nada de eso se revierte con el retroceso. Eso conviene a este programa: nunca se deshace nada.
+- El estado (`total`, `entries`, el archivo) vive en una struct de C que comparten los *callouts*, así que, a diferencia de `local` en Perl, nada de eso se revierte con el retroceso. Eso conviene a este programa: nunca se deshace nada.
 - El despachador es una cadena de operadores ternarios, no una tabla, para mantener el anfitrión libre de bucles y de trucos con punteros a función. Los códigos de operación desconocidos (y los errores de E/S) abortan la coincidencia con `PCRE2_ERROR_CALLOUT`, que a propósito es distinto de `-1`, que significa "no hay coincidencia". El anfitrión informa de éxito solo si `commit` se ejecutó de verdad.
 
 ---

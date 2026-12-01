@@ -76,9 +76,9 @@ Las entradas de script de Linux comparten una forma de reporte (filas, un total 
 
 ### `regex-pcre2grep`
 
-- El estado no puede vivir en el patrón; el total vive en SQLite y los callouts lo vuelven a leer.
+- El estado no puede vivir en el patrón; el total vive en SQLite y los *callouts* (llamadas de salida) lo vuelven a leer.
 - Sin transacción: cada función auxiliar confirma de inmediato, así que no se puede deshacer nada.
-- Los callouts necesitan rutas absolutas de programas.
+- Los *callouts* necesitan rutas absolutas de programas.
 - Requiere una compilación de `pcre2grep` con soporte de *callout* (la de Ubuntu no lo incluye).
 - No es seguro con concurrencia: una ejecución se identifica por `max(id)`.
 - Solo se probó con PCRE2 10.49.

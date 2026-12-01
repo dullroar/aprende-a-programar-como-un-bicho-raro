@@ -73,7 +73,7 @@ Compara en dos cortes. Empieza por identificar los papeles y luego contrasta las
 
 **Qué lo detiene.** Una bandera, una ausencia (ningún archivo, ninguna entrada de datos pendiente), la longitud de un literal, un comentario, una compresión vacía, una coincidencia fallida. La regla de parada es un valor o una estructura, pocas veces un `if` visible.
 
-**Qué confirma.** Algunas entradas confirman todas las tarjetas juntas, y otras guardan en cada paso. Los callouts de PCRE2 escriben el TSV durante la coincidencia. El anfitrión de .NET escribe su TSV a partir de las capturas devueltas. pcre2grep usa procesos de SQLite separados. El verbo de expresión regular `(*COMMIT)` descarta los reintentos por retroceso. Las transacciones de SQLite pertenecen a la función auxiliar.
+**Qué confirma.** Algunas entradas confirman todas las tarjetas juntas, y otras guardan en cada paso. Los *callouts* (llamadas de salida) de PCRE2 escriben el TSV durante la coincidencia. El anfitrión de .NET escribe su TSV a partir de las capturas devueltas. pcre2grep usa procesos de SQLite separados. El verbo de expresión regular `(*COMMIT)` descarta los reintentos por retroceso. Las transacciones de SQLite pertenecen a la función auxiliar.
 
 <!-- diagram-new: cross-language-state - groups every entry by what holds its next step and its remembered state, a relationship no single entry's diagram shows -->
 
@@ -119,7 +119,7 @@ La hoja de trabajo, completada para entradas representativas. El testigo habitua
 | `apl-weird` | funciones escritas en tiempo de ejecución | líneas "gene" del código fuente | llamadas a lo largo de una cadena |
 | `tar-gnu` | miembros del archivo tar | fila `runs` de SQLite | el recorrido de tar por los miembros |
 | `tar-gnu-weird` | `tick.sql` | una fila `fsm` | los puntos de control de tar |
-| `regex-pcre2` | un patrón con callouts | una estructura de C | el cuantificador |
+| `regex-pcre2` | un patrón con *callouts* | una estructura de C | el cuantificador |
 | `regex-dotnet` | un patrón de grupos de equilibrio | dos pilas de captura | el cuantificador |
 | `regex-sed` | un script de sustituciones | una línea de texto | saltos de vuelta a `:entry` |
 | `ed-weird` | un script de comandos de ed | `x` marcas en las líneas | un comando global |
@@ -140,7 +140,7 @@ La hoja de trabajo, completada para entradas representativas. El testigo habitua
 | `apl-weird` | `⎕FX` y `⍎` | compresión `Alive/` | `COMMIT` tras la cadena | `⎕CR` de `Card2` que muestra los genes `T←46` |
 | `tar-gnu` | el recorrido de tar | un miembro `stop-over` | el SQL del despachador | los miembros decodificados del inspector y la ejecución |
 | `tar-gnu-weird` | un punto de control | `done = total > 40` | una transacción por tic | línea final: último tic 64, 18 ociosos |
-| `regex-pcre2` | la siguiente pasada del motor | `gate` devuelve 1 | los callouts escriben | registro de callouts (compuerta 0, 0, 0 y luego 1) |
+| `regex-pcre2` | la siguiente pasada del motor | `gate` devuelve 1 | los *callouts* escriben | registro de *callouts* (compuerta 0, 0, 0 y luego 1) |
 | `regex-dotnet` | el motor | `(?(b)...\|(?!))` veta la pasada siguiente y la coincidencia tiene éxito | el anfitrión agrega el TSV a partir de las capturas | sortea `15 19 12 17 11`: tres filas, las dos últimas sin usar |
 | `regex-sed` | `b` salta | `/ tot:#{41}/` | `fd 3` en `sqlite3` | testigo alterno: la semilla documentada da `TRACE=1` totales de 15, 29, 43 marcas |
 | `ed-weird` | el comando global | qué `s` coincide | el lanzador | búfer impreso después de cada etapa |

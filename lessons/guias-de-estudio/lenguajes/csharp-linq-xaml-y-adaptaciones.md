@@ -159,10 +159,10 @@ El enumerador de categorías avanza solo cuando la prueba del total tiene éxito
 **LINQ: ejecución diferida (ejecutado).** El experimento B7 declara `q = Enumerable.Range(1, 3).Select(i => { print "effect i"; return i; })`. En un proyecto de consola imprimió:
 
 ```text
-declared q:             (no effect lines)
-q.Sum():                effect 1, effect 2, effect 3
-q.Sum() then q.ToList():  effect 1..3, then effect 1..3 again
-q.ToList() once, then Sum on the list:  effect 1..3 once
+declared q:             (sin líneas de efecto)
+q.Sum():                efecto 1, efecto 2, efecto 3
+q.Sum() y luego q.ToList():  efecto 1..3, luego efecto 1..3 otra vez
+q.ToList() una vez, luego Sum sobre la lista:  efecto 1..3 una vez
 ```
 
 Al ejecutar la [prueba de consola B7](../../solutions/b7-linq/Program.cs) con el SDK de .NET 10.0.401 se reproducen 0, 3, 6 y 3 líneas de efecto. `Select` guarda una descripción; cada enumeración la ejecuta de nuevo. Un segundo experimento es propio de esta guía. Construye un generador perezoso de tarjetas (15, 19, 12, 10, 10) y toma `TakeWhile(c => c.total - c.hours <= 40)`, que conserva la tarjeta que cruza el tope. Imprimió *cuatro* líneas `drew` para tres tarjetas conservadas. Para conservar esa tarjeta, `TakeWhile` debe mirar la tarjeta *siguiente* y ver que la prueba falla, así que el generador sorteó una tarjeta de más. El `span` de Haskell no tiene ese costo (consulta [Haskell](haskell.md)). Un tope que conserva esa tarjeta sin sortear de más necesita un iterador con estado. Un ejemplo es la bandera `over` de la máquina rara de JavaScript. Otro es un `Aggregate` que rechaza.

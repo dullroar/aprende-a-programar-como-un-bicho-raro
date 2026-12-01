@@ -40,7 +40,7 @@ msgstr "**Al terminar esta lección, podrás:**"
 #: lessons/languages/regex.md:13
 msgctxt "s-42478c31e330-0006"
 msgid "Name the feature that makes each of the five engines a computer (code blocks, callouts, exit codes, balancing groups, sed's rewriting)."
-msgstr "Nombrar la característica que convierte cada uno de los cinco motores en una computadora (bloques de código, callouts, estados de salida, grupos de equilibrio, la reescritura de sed)."
+msgstr "Nombrar la característica que convierte cada uno de los cinco motores en una computadora (bloques de código, *callouts* (llamadas de salida), estados de salida, grupos de equilibrio, la reescritura de sed)."
 
 #: lessons/languages/regex.md:14
 msgctxt "s-866fd298ee13-0007"
@@ -70,12 +70,12 @@ msgstr "⟦SEP_0007⟧ **Perl** ⟦SEP_0008⟧ una coincidencia de ⟦CODE_0001�
 #: lessons/languages/regex.md:22
 msgctxt "s-2141f90d8dbb-0012"
 msgid "⟦SEP_0005⟧ **PCRE2** ⟦SEP_0006⟧ one ⟦CODE_0001⟧ call ⟦SEP_0007⟧ Callout strings ⟦CODE_0002⟧ are opcodes for a bodiless C dispatcher ⟦SEP_0008⟧ [⟦CODE_0003⟧ L24-26](⟦DEST_0004⟧) ⟦SEP_0009⟧"
-msgstr "⟦SEP_0005⟧ **PCRE2** ⟦SEP_0006⟧ una llamada a ⟦CODE_0001⟧ ⟦SEP_0007⟧ Las cadenas de texto de callout ⟦CODE_0002⟧ son códigos de operación para un despachador sin cuerpo en C ⟦SEP_0008⟧ [⟦CODE_0003⟧ L24-26](⟦DEST_0004⟧) ⟦SEP_0009⟧"
+msgstr "⟦SEP_0005⟧ **PCRE2** ⟦SEP_0006⟧ una llamada a ⟦CODE_0001⟧ ⟦SEP_0007⟧ Las cadenas de texto de *callout* ⟦CODE_0002⟧ son códigos de operación para un despachador sin cuerpo en C ⟦SEP_0008⟧ [⟦CODE_0003⟧ L24-26](⟦DEST_0004⟧) ⟦SEP_0009⟧"
 
 #: lessons/languages/regex.md:23
 msgctxt "s-e7f3b7bfc9ad-0013"
 msgid "⟦SEP_0003⟧ **pcre2grep** ⟦SEP_0004⟧ one command line, no custom code ⟦SEP_0005⟧ Callout scripts name programs to run, and their **exit codes steer the match** ⟦SEP_0006⟧ [⟦CODE_0001⟧ L14-20](⟦DEST_0002⟧) ⟦SEP_0007⟧"
-msgstr "⟦SEP_0003⟧ **pcre2grep** ⟦SEP_0004⟧ una línea de comando, sin código personalizado ⟦SEP_0005⟧ Los scripts de callout nombran programas para ejecutar y sus **estados de salida dirigen la coincidencia** ⟦SEP_0006⟧ [⟦CODE_0001⟧ L14-20](⟦DEST_0002⟧) ⟦SEP_0007⟧"
+msgstr "⟦SEP_0003⟧ **pcre2grep** ⟦SEP_0004⟧ una línea de comando, sin código personalizado ⟦SEP_0005⟧ Los scripts de *callout* nombran programas para ejecutar y sus **estados de salida dirigen la coincidencia** ⟦SEP_0006⟧ [⟦CODE_0001⟧ L14-20](⟦DEST_0002⟧) ⟦SEP_0007⟧"
 
 #: lessons/languages/regex.md:24
 msgctxt "s-213612a80ec0-0014"
@@ -170,7 +170,7 @@ msgstr "Etiquetas: la documentación de regex de Perl establece como comportamie
 #: lessons/languages/regex.md:57
 msgctxt "s-495366efe694-0032"
 msgid "PCRE2: callouts as an instruction set"
-msgstr "PCRE2: los callouts como conjunto de instrucciones"
+msgstr "PCRE2: los *callouts* como conjunto de instrucciones"
 
 #: lessons/languages/regex.md:59
 msgctxt "s-576154fc50a4-0033"
@@ -180,12 +180,12 @@ msgstr "El patrón completo ([⟦CODE_0001⟧ L24-26](⟦DEST_0002⟧)):"
 #: lessons/languages/regex.md:65
 msgctxt "s-fe6aad18e1d3-0034"
 msgid "(Plus a pulse tail.) The C host compiles it, registers one dispatcher, calls ⟦CODE_0001⟧ once and prints the file. The callout string is an opcode: ⟦CODE_0002⟧, ⟦CODE_0003⟧ (returns 1 once the total is over 40 to fail the branch and end the loop), ⟦CODE_0004⟧, ⟦CODE_0005⟧. **PCRE2 supplies the iteration, the category walk and the backtracking.**"
-msgstr "(Además, un fragmento final que marca el pulso.) El anfitrión en C lo compila, registra un despachador, llama a ⟦CODE_0001⟧ una vez e imprime el archivo. La cadena de texto del callout es un código de operación: ⟦CODE_0002⟧, ⟦CODE_0003⟧ (devuelve 1 cuando el total pasa de 40 para que falle la rama y termine el bucle), ⟦CODE_0004⟧, ⟦CODE_0005⟧. **PCRE2 aporta la iteración, el recorrido de las categorías y el retroceso.**"
+msgstr "(Además, un fragmento final que marca el pulso.) El anfitrión en C lo compila, registra un despachador, llama a ⟦CODE_0001⟧ una vez e imprime el archivo. La cadena de texto del *callout* es un código de operación: ⟦CODE_0002⟧, ⟦CODE_0003⟧ (devuelve 1 cuando el total pasa de 40 para que falle la rama y termine el bucle), ⟦CODE_0004⟧, ⟦CODE_0005⟧. **PCRE2 aporta la iteración, el recorrido de las categorías y el retroceso.**"
 
 #: lessons/languages/regex.md:67
 msgctxt "s-2dc3c233a676-0035"
 msgid "**The optimizer caveat is the lesson.** Callouts only mean something if the engine visits them. The program compiles with ⟦CODE_0001⟧ ([L84-86](⟦DEST_0002⟧)) and avoids the JIT, which does not support callouts. This is **implementation-permitted**, and the README did not test what the optimizer would elide with the flags removed."
-msgstr "**La salvedad sobre el optimizador es la lección.** Los callouts solo tienen sentido si el motor los visita. El programa se compila con ⟦CODE_0001⟧ ([L84-86](⟦DEST_0002⟧)) y evita el JIT, que no admite callouts. Esto es **permitido por la implementación**, y el README no probó qué omitiría el optimizador si se quitaran las banderas."
+msgstr "**La salvedad sobre el optimizador es la lección.** Los *callouts* solo tienen sentido si el motor los visita. El programa se compila con ⟦CODE_0001⟧ ([L84-86](⟦DEST_0002⟧)) y evita el JIT, que no admite *callouts*. Esto es **permitido por la implementación**, y el README no probó qué omitiría el optimizador si se quitaran las banderas."
 
 #: lessons/languages/regex.md:68
 msgctxt "s-ff57e0b8ffc3-0036"
@@ -195,7 +195,7 @@ msgstr "**El estado en una estructura de C no se rebobina durante el retroceso**
 #: lessons/languages/regex.md:69
 msgctxt "s-f9caea8e3f40-0037"
 msgid "**A negative callout return aborts the match** with the callout's code, deliberately not ⟦CODE_0001⟧, which means \"no match\" and would be mistaken for the expected result."
-msgstr "**Un retorno negativo de un callout aborta la coincidencia** con el código del callout. A propósito no usa ⟦CODE_0001⟧, que significa \"sin coincidencia\" y se confundiría con el resultado esperado."
+msgstr "**Un retorno negativo de un *callout* aborta la coincidencia** con el código del *callout*. A propósito no usa ⟦CODE_0001⟧, que significa \"sin coincidencia\" y se confundiría con el resultado esperado."
 
 #: lessons/languages/regex.md:71
 msgctxt "s-5a0c2cd71a40-0038"
@@ -205,17 +205,17 @@ msgstr "pcre2grep: estados de salida como flujo de control"
 #: lessons/languages/regex.md:73
 msgctxt "s-9eb2a057aa33-0039"
 msgid "The \"host\" is a stock ⟦CODE_0001⟧ and one command line. Callout strings name programs; **their exit codes steer the match**. The stop rule is an ⟦CODE_0002⟧ into a table with ⟦CODE_0003⟧, so SQLite's constraint violation is the loop terminator."
-msgstr "El \"anfitrión\" es un ⟦CODE_0001⟧ estándar y una línea de comandos. Las cadenas de texto de los callouts nombran programas; **sus estados de salida dirigen la coincidencia**. La regla de parada es un ⟦CODE_0002⟧ en una tabla con ⟦CODE_0003⟧, por lo que la violación de la restricción de SQLite termina el bucle."
+msgstr "El \"anfitrión\" es un ⟦CODE_0001⟧ estándar y una línea de comandos. Las cadenas de texto de los *callouts* nombran programas; **sus estados de salida dirigen la coincidencia**. La regla de parada es un ⟦CODE_0002⟧ en una tabla con ⟦CODE_0003⟧, por lo que la violación de la restricción de SQLite termina el bucle."
 
 #: lessons/languages/regex.md:75
 msgctxt "s-39d2985f86b0-0040"
 msgid "**Callouts need absolute paths.** ⟦CODE_0001⟧ uses ⟦CODE_0002⟧ and ⟦CODE_0003⟧, which do not search ⟦CODE_0004⟧. A bare ⟦CODE_0005⟧ or ⟦CODE_0006⟧ is silently a failed callout, indistinguishable from a vetoed branch."
-msgstr "**Los callouts necesitan rutas absolutas.** ⟦CODE_0001⟧ usa ⟦CODE_0002⟧ y ⟦CODE_0003⟧, que no buscan en ⟦CODE_0004⟧. Un ⟦CODE_0005⟧ o ⟦CODE_0006⟧ sin ruta falla en silencio como callout y no se distingue de una rama vetada."
+msgstr "**Los *callouts* necesitan rutas absolutas.** ⟦CODE_0001⟧ usa ⟦CODE_0002⟧ y ⟦CODE_0003⟧, que no buscan en ⟦CODE_0004⟧. Un ⟦CODE_0005⟧ o ⟦CODE_0006⟧ sin ruta falla en silencio como *callout* y no se distingue de una rama vetada."
 
 #: lessons/languages/regex.md:76
 msgctxt "s-6c108edeb0df-0041"
 msgid "**No state in the pattern.** The running total lives in SQLite and each callout rereads it."
-msgstr "**Sin estado en el patrón.** El total acumulado reside en SQLite y cada callout lo vuelve a leer."
+msgstr "**Sin estado en el patrón.** El total acumulado reside en SQLite y cada *callout* lo vuelve a leer."
 
 #: lessons/languages/regex.md:77
 msgctxt "s-033e1ed54c34-0042"
@@ -225,12 +225,12 @@ msgstr "**Cada escritura se confirma por separado.** Los programas auxiliares ej
 #: lessons/languages/regex.md:78
 msgctxt "s-46c2af4bcc55-0043"
 msgid "**Ubuntu's own ⟦CODE_0001⟧ is built without callout scripts.** It needs an upstream build (the sandbox image pins 10.49). A textbook **implementation-permitted** case."
-msgstr "**El ⟦CODE_0001⟧ propio de Ubuntu se compila sin scripts de callout.** Se necesita una compilación del proyecto original (la imagen del entorno aislado fija la versión 10.49). Un caso de manual **permitido por la implementación**."
+msgstr "**El ⟦CODE_0001⟧ propio de Ubuntu se compila sin scripts de *callout*.** Se necesita una compilación del proyecto original (la imagen del entorno aislado fija la versión 10.49). Un caso de manual **permitido por la implementación**."
 
 #: lessons/languages/regex.md:79
 msgctxt "s-c2786847dcca-0044"
 msgid "**Security**: callouts that run programs are a command-execution feature. ⟦CODE_0001⟧ allows only ⟦CODE_0002⟧, ⟦CODE_0003⟧ and ⟦CODE_0004⟧."
-msgstr "**Seguridad**: los callouts que ejecutan programas son una función de ejecución de comandos. ⟦CODE_0001⟧ solo permite ⟦CODE_0002⟧, ⟦CODE_0003⟧ y ⟦CODE_0004⟧."
+msgstr "**Seguridad**: los *callouts* que ejecutan programas son una función de ejecución de comandos. ⟦CODE_0001⟧ solo permite ⟦CODE_0002⟧, ⟦CODE_0003⟧ y ⟦CODE_0004⟧."
 
 #: lessons/languages/regex.md:81
 msgctxt "s-33119b447538-0045"
@@ -340,7 +340,7 @@ msgstr "¿En qué circunstancias esta idea terrible se volvería razonable?"
 #: lessons/languages/regex.md:113
 msgctxt "s-85e54c1beee0-0066"
 msgid "Never as an application design. But callouts and code blocks are legitimate in *tools*: tokenizers, lexers, instrumented matchers, pattern debuggers and teaching aids. And understanding backtracking performance cliffs, the thing sed's pulse exploits for a clock, is the practical skill that protects production systems from ReDoS."
-msgstr "Nunca como diseño de una aplicación. Pero los callouts y los bloques de código son legítimos en *herramientas*: tokenizadores, analizadores léxicos, motores de coincidencia instrumentados, depuradores de patrones y herramientas didácticas. Comprender los precipicios de rendimiento del retroceso es la habilidad práctica que protege los sistemas de producción contra ReDoS. El pulso de sed aprovecha esos precipicios como reloj."
+msgstr "Nunca como diseño de una aplicación. Pero los *callouts* y los bloques de código son legítimos en *herramientas*: tokenizadores, analizadores léxicos, motores de coincidencia instrumentados, depuradores de patrones y herramientas didácticas. Comprender los precipicios de rendimiento del retroceso es la habilidad práctica que protege los sistemas de producción contra ReDoS. El pulso de sed aprovecha esos precipicios como reloj."
 
 #: lessons/languages/regex.md:115
 msgctxt "s-12d0b77aba94-0067"
@@ -360,12 +360,12 @@ msgstr "Se necesita ⟦CODE_0001⟧ de Perl para silenciar la advertencia \"null
 #: lessons/languages/regex.md:119
 msgctxt "s-d89136041705-0070"
 msgid "PCRE2 JIT does not support callouts; flags can change whether callouts fire."
-msgstr "PCRE2 JIT no admite callouts; las banderas pueden cambiar si se activan los callouts."
+msgstr "PCRE2 JIT no admite *callouts*; las banderas pueden cambiar si se activan los *callouts*."
 
 #: lessons/languages/regex.md:120
 msgctxt "s-d28bd89d3aba-0071"
 msgid "pcre2grep callouts fail silently if the program path is not absolute."
-msgstr "Los callouts de pcre2grep fallan en silencio si la ruta del programa no es absoluta."
+msgstr "Los *callouts* de pcre2grep fallan en silencio si la ruta del programa no es absoluta."
 
 #: lessons/languages/regex.md:121
 msgctxt "s-94a360615d37-0072"

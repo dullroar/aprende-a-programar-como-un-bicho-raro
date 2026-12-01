@@ -16,7 +16,7 @@ tags: [backtracking, chomsky-hierarchy, parsing, register-machine, regular-expre
 
 **Te enseña:** que una expresión regular puede usar una pila para contar.
 
-Una sola llamada a `Regex.Match`, sin callouts, sin código en línea y sin `MatchEvaluator`. Sigue el plan del reto de regex (ya eliminado; sigue en el historial de git como `plans/regex.md`), que preveía que esta pista chocaría con un muro. Sí chocó con algunos y se listan abajo, pero el núcleo llegó más lejos de lo que el plan predecía. **DEMO ONLY**: los registros son ficticios y van a un archivo temporal, sin conexión con ningún sistema real de registro de horas.
+Una sola llamada a `Regex.Match`, sin *callouts* (llamadas de salida), sin código en línea y sin `MatchEvaluator`. Sigue el plan del reto de regex (ya eliminado; sigue en el historial de git como `plans/regex.md`), que preveía que esta pista chocaría con un muro. Sí chocó con algunos y se listan abajo, pero el núcleo llegó más lejos de lo que el plan predecía. **DEMO ONLY**: los registros son ficticios y van a un archivo temporal, sin conexión con ningún sistema real de registro de horas.
 
 ## Ejecútalo
 

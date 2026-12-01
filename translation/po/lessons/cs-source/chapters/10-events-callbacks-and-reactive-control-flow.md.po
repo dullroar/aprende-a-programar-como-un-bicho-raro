@@ -415,7 +415,7 @@ msgstr "⟦SEP_0002⟧ ⟦MACRO_0001⟧ ⟦SEP_0003⟧ tar ejecuta un comando en
 #: lessons/cs-source/chapters/10-events-callbacks-and-reactive-control-flow.md:130
 msgctxt "s-e4f5e7207d7b-0081"
 msgid "⟦SEP_0002⟧ ⟦MACRO_0001⟧ ⟦SEP_0003⟧ The engine calls a function at every callout ⟦SEP_0004⟧ A **callback**, but a synchronous one: it is a call from the engine, not a queued event ⟦SEP_0005⟧"
-msgstr "⟦SEP_0002⟧ ⟦MACRO_0001⟧ ⟦SEP_0003⟧ El motor llama a una función en cada callout ⟦SEP_0004⟧ Una **retrollamada** síncrona. El motor la llama directamente, sin poner un evento en una cola ⟦SEP_0005⟧"
+msgstr "⟦SEP_0002⟧ ⟦MACRO_0001⟧ ⟦SEP_0003⟧ El motor llama a una función en cada *callout* (llamada de salida) ⟦SEP_0004⟧ Una **retrollamada** síncrona. El motor la llama directamente, sin poner un evento en una cola ⟦SEP_0005⟧"
 
 #: lessons/cs-source/chapters/10-events-callbacks-and-reactive-control-flow.md:131
 msgctxt "s-595f00e79791-0082"

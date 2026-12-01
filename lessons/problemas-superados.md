@@ -31,7 +31,7 @@ Algunos lenguajes no tienen variables, o tienen un lugar para ellas que no sirve
 | `forth-weird` | Sin variables ni palabras de bucle | Estado en la pila; `>in` rebobinado como contador de programa; la bandera (-1/0) como máscara | El estado propio del intérprete es accesible |
 | **GNU Make** | Sin aritmética, sin bucle, sin `$(shell)` | Números como listas de `x`; reejecución con `include` de makefiles generados | Reiniciar es un bucle |
 | **Regex de Perl** | Las sentencias no pueden vivir en un patrón | Bloques de código `(?{ })` y `(??{ })`; variables de paquete con `local` | Estado que reconoce el retroceso |
-| **pcre2grep** | No hay variables en el patrón y los callouts no buscan `PATH` | El estado vive en SQLite; rutas absolutas a los programas | Externaliza el estado |
+| **pcre2grep** | No hay variables en el patrón y los *callouts* (llamadas de salida) no buscan `PATH` | El estado vive en SQLite; rutas absolutas a los programas | Externaliza el estado |
 | **Regex de .NET** | Una regex no tiene contador | Grupos de equilibrio: una pila de capturas | Una pila es un contador |
 | **sed** | Sin aritmética y sin variables | Marcas de conteo, un registro de desplazamiento codificado como texto, reglas de sustitución | Un algoritmo de Markov calcula |
 | **m4** | Una cadena de texto que crece, en un lenguaje sin variables | `defn` devuelve el texto de una macro, así que una macro se redefine como ella misma más otro fragmento | El estado puede ser texto que se reescribe a sí mismo |
@@ -93,7 +93,7 @@ Ancho de los enteros, precisión de las marcas de tiempo, comportamiento del opt
 | **GNU Make** | Las marcas de tiempo imprecisas de WSL hicieron que un archivo de estado reescrito pareciera no haber cambiado | Un archivo nuevo por pasada: "falta" frente a "presente" no deja lugar a dudas | No confíes en mtime para el estado |
 | **GNU Make / CMake** | `wt.exe` trata `;` como su propio separador de subcomandos | Las líneas de comando no contienen `;` | Conoce las reglas de separadores del anfitrión |
 | **CMake** | Sin cuantificador `{n}`, *lookahead* ni referencia inversa | Prueba literal de 41-`x`; el sujeto y el patrón se reconstruyen a partir de las capturas del último paso | Trabaja dentro de los límites de la regex más débil |
-| **PCRE2** | El optimizador puede omitir los callouts; el JIT no los admite | `PCRE2_NO_AUTO_POSSESS`, `_NO_START_OPTIMIZE`, `_NO_DOTSTAR_ANCHOR`; sin JIT | Conoce lo que el optimizador puede omitir |
+| **PCRE2** | El optimizador puede omitir los *callouts*; el JIT no los admite | `PCRE2_NO_AUTO_POSSESS`, `_NO_START_OPTIMIZE`, `_NO_DOTSTAR_ANCHOR`; sin JIT | Conoce lo que el optimizador puede omitir |
 | **sed** | Un temporizador sin reloj | Una expresión regular con retroceso catastrófico, calibrada para unos 50 ms por cuadro | Los precipicios de rendimiento son un recurso |
 | **Lisp** | SBCL no tiene una función de semana ISO, y una escrita a mano puede ser incorrecta cerca del Año Nuevo | La aritmética del calendario se escribió a mano y se comprobó con `date(1)` en 22 fechas límite, y después con `isocalendar` de Python en 1 139 fechas | Verifica un algoritmo con un oráculo independiente |
 | **m4** | `eval` es de 32 bits, así que el `16807 * seed` de un generador se desborda sin avisar (`2147483647*4` es `-4`) | Park-Miller con el truco de Schrage mantiene cada valor intermedio en 32 bits; verificado contra Python en 20 000 valores generados | Conoce el ancho de tus enteros |
@@ -118,7 +118,7 @@ Una acrobacia solo es una lección si puedes saber cuándo falla y si una prueba
 
 | Enfoque | El obstáculo | Cómo se superó | Qué enseña |
 | --- | --- | --- | --- |
-| **PCRE2** | Un error de callout podría confundirse con "sin coincidencia" | Devuelve `PCRE2_ERROR_CALLOUT`, no `-1` | Haz que un fallo se distinga del éxito por fallo |
+| **PCRE2** | Un error de *callout* podría confundirse con "sin coincidencia" | Devuelve `PCRE2_ERROR_CALLOUT`, no `-1` | Haz que un fallo se distinga del éxito por fallo |
 | **sed** | La semilla de solo ceros dejaría atascado el registro | Se reemplazó dentro del script | Trata como casos especiales tus puntos fijos |
 | `lisp-weird` | La nota de cierre decía primero "6 métodos", al contar el método `:around` | Cuenta solo los métodos cuyos calificadores son `(or)` | La introspección informa de lo que pides, no de lo que querías decir |
 | `awk-weird` | Un archivo finito deja un último registro vacío, que se contaría como una tarjeta | `RT == "" { next }` | Protege el borde de un flujo |

@@ -32,7 +32,7 @@ Cada entrada rara te obliga a nombrar la máquina que se esconde dentro de un le
 | GNU tar | Una máquina de estados finitos que avanza con un reloj lógico de tar | Una fila de SQLite (los registros de la máquina) y el número de registros que tar ha escrito | [tar](lenguajes/tar.md#el-archivo-es-el-reloj) |
 | Go | Tres posiciones de expresión, con funciones auxiliares en ellas | Campos de una estructura anónima | [csharp-linq-xaml](lenguajes/csharp-linq-xaml.md#las-adaptaciones-de-una-sola-sentencia-mismo-truco-distinta-maquinaria) |
 | Haskell | Ordinario: una lista perezosa que un solo `span` lee hasta que la prueba falla | Las partes sin evaluar de las listas, leídas bajo demanda | [haskell](lenguajes/haskell.md) |
-| Haskell | Un reductor de grafos perezoso | Thunks: qué partes de una lista se han demandado | [haskell](lenguajes/haskell.md#la-es-perezosa-como-flujo-de-control) |
+| Haskell | Un reductor de grafos perezoso | *Thunks* (cómputos diferidos): qué partes de una lista se han demandado | [haskell](lenguajes/haskell.md#la-es-perezosa-como-flujo-de-control) |
 | Java | Tres posiciones de expresión | Campos de una clase anónima | [csharp-linq-xaml](lenguajes/csharp-linq-xaml.md#las-adaptaciones-de-una-sola-sentencia-mismo-truco-distinta-maquinaria) |
 | JavaScript | Tres espacios para expresiones | Propiedades de un objeto literal | [javascript](lenguajes/javascript.md#el-for-sin-cuerpo-en-node) |
 | JavaScript | Un conjunto de escuchadores de eventos en un solo EventEmitter, que juntos son una máquina de estados | El total acumulado y el número de tarjetas, guardados en un objeto que solo tocan los escuchadores de eventos | [javascript](lenguajes/javascript.md#escuchadores-de-eventos-hasta-el-fondo) |
@@ -42,7 +42,7 @@ Cada entrada rara te obliga a nombrar la máquina que se esconde dentro de un le
 | LINQ | Una consulta perezosa cuyo `Single()` final demanda su evaluación | Una suma acumulada hasta el día actual recalculada en cada `where`, y la base de datos; sin variable acumuladora | [csharp-linq-xaml](lenguajes/csharp-linq-xaml.md#la-ejecución-diferida-y-el-truco-de-convertir-void-en-valor) |
 | m4 | Una máquina que reescanea texto | El flujo de entrada de datos: todo el texto de macros sin leer | [m4](lenguajes/m4.md#un-bucle-hecho-de-reescaneo) |
 | PCRE2 | Una búsqueda con retroceso y ganchos | Una struct de C que nunca retrocede | [regex](lenguajes/regex.md#pcre2-los-callouts-como-conjunto-de-instrucciones) |
-| pcre2grep | Una búsqueda con retroceso que ejecuta un programa por cada callout | Filas de SQLite y el código de salida de cada callout | [regex](lenguajes/regex.md#pcre2grep-estados-de-salida-como-flujo-de-control) |
+| pcre2grep | Una búsqueda con retroceso que ejecuta un programa por cada *callout* (llamada de salida) | Filas de SQLite y el código de salida de cada *callout* | [regex](lenguajes/regex.md#pcre2grep-estados-de-salida-como-flujo-de-control) |
 | Perl | Una búsqueda con retroceso y ganchos | Variables `local` que se deshacen (los efectos no) | [regex](lenguajes/regex.md#perl-código-dentro-de-la-coincidencia) |
 | POSIX find | Un recorrido de árbol que hace crecer el árbol que recorre | La ruta desde el directorio de inicio hasta el directorio que se visita | [find](lenguajes/find.md) |
 | Python | Una función que `iter` llama hasta que devuelve el valor centinela `False` | Atributos de un objeto de estado que se pasa a la lambda | [csharp-linq-xaml](lenguajes/csharp-linq-xaml.md#las-adaptaciones-de-una-sola-sentencia-mismo-truco-distinta-maquinaria) |
@@ -85,7 +85,7 @@ No sabes para qué sirve una característica hasta que sabes qué pasa cuando la
 | GNU Make | El seguimiento de dependencias y el reinicio vienen incluidos | Es una herramienta de compilación: no tiene enteros ni E/S real, y la granularidad de las marcas de tiempo importa |
 | Haskell | La evaluación perezosa convierte "cuánto leer" en la regla de parada | La evaluación perezosa hace que "¿cuándo se ejecuta esto?" forme parte del significado cuando hay efectos |
 | m4 | Las comillas dan evaluación perezosa en un lenguaje que no tiene nada más; son ideales para generar texto | Todo es texto global: no hay ámbito ni tipos, y un solo corchete de cita que falte causa recursión infinita |
-| Motores de expresiones regulares | El retroceso es una búsqueda general; los callouts y los bloques de código lo convierten en un programa | Precipicios de rendimiento; diferencias entre motores; el fallo descarta las capturas (en .NET) |
+| Motores de expresiones regulares | El retroceso es una búsqueda general; los *callouts* (llamadas de salida) y los bloques de código lo convierten en un programa | Precipicios de rendimiento; diferencias entre motores; el fallo descarta las capturas (en .NET) |
 | Tcl | Todo es un comando de cadena de texto, así que el código se puede cargar, enganchar y generar desde cualquier lugar (incluso desde una fila de una base de datos) | Dos niveles de comillas y cadenas de texto en todas las capas: los errores aparecen tarde |
 | XAML | Un formato declarativo, así que las herramientas pueden leerlo y escribirlo | El analizador sintáctico puede ejecutar métodos arbitrarios, algo que los formatos declarativos no están pensados para hacer |
 

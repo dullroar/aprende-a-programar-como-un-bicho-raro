@@ -10,7 +10,7 @@ Las entradas responden de distintas maneras:
 - En [[entry:tar-gnu]], tar *orquesta*: recorre los miembros en orden. Un despachador pequeño *calcula*: le da sentido a cada uno de los cinco tipos de registro. Los datos del programa (los dados, el orden y el límite) están en el archivo.
 - En [[entry:tar-gnu-weird]], tar solo aporta el *tiempo*: un pulso por registro. Una sola transacción SQL calcula todo lo demás.
 - En [[entry:ed-weird]] y [[entry:ex-weird]], un lanzador se ocupa de los *extremos* (cinco dígitos al azar y una escritura en la base de datos). El editor hace los cálculos y ordena los pasos.
-- En [[entry:regex-pcre2]], el motor de expresiones regulares orquesta mediante coincidencias y retrocesos. Un despachador de C sin cuerpo calcula qué significa cada callout. [[entry:xaml]] deja que el analizador sintáctico orqueste: el orden del documento determina el orden de ejecución.
+- En [[entry:regex-pcre2]], el motor de expresiones regulares orquesta mediante coincidencias y retrocesos. Un despachador de C sin cuerpo calcula qué significa cada *callout* (llamada de salida). [[entry:xaml]] deja que el analizador sintáctico orqueste: el orden del documento determina el orden de ejecución.
 - En [[entry:javascript-weird]], el consumidor orquesta (pide la siguiente tarjeta) y tres clausuras calculan. Las partes impuras, como la base de datos, el reloj y la pantalla, quedan en el borde.
 
 Nombrar esa división te dice dónde puede estar un bicho, qué probar y de qué tomaría control un atacante. También aclara el truco. Si la parte "rara" solo orquesta mientras un programa común calcula, lo único que cambia es el disfraz.

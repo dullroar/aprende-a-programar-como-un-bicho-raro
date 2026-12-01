@@ -166,7 +166,7 @@ Criterios de aceptación:
 Criterios de aceptación:
 
 - .NET: el patrón sin mutar devuelve true, con cinco filas, un total de 50 y salida 0. El fallo forzado devuelve false, con cero filas, un total de cero y salida 1. El anfitrión sigue añadiendo el encabezado y el resumen a su TSV.
-- pcre2grep: **ninguna salida**, código de salida 0, ninguna fila; `check-demo.sh` falla. Un callout que no puede iniciarse es indistinguible de una rama vetada.
+- pcre2grep: **ninguna salida**, código de salida 0, ninguna fila; `check-demo.sh` falla. Un *callout* (llamada de salida) que no puede iniciarse es indistinguible de una rama vetada.
 - Escribe tres oraciones que contrasten qué sobrevive a una coincidencia fallida en Perl (`local` se deshace, los efectos secundarios permanecen), PCRE2 (la estructura de C persiste) y .NET (se devuelven cero capturas, y el anfitrión aun así imprime y escribe su informe vacío).
 
 ### B9. sed: observa un cálculo (verificado)

@@ -125,7 +125,7 @@ msgstr "⟦SEP_0002⟧ [Regex de .NET](⟦DEST_0001⟧) ⟦SEP_0003⟧ La regla 
 #: lessons/intro.md:37
 msgctxt "s-9aeaff761642-0023"
 msgid "⟦SEP_0002⟧ [PCRE2 in C](⟦DEST_0001⟧) ⟦SEP_0003⟧ The numeric stop rule still applies. Callouts write TSV during the match and close the file before deliberate match failure. ⟦SEP_0004⟧"
-msgstr "⟦SEP_0002⟧ [PCRE2 en C](⟦DEST_0001⟧) ⟦SEP_0003⟧ La regla de parada numérica sigue vigente. Los callouts escriben TSV durante la coincidencia y cierran el archivo antes del fallo deliberado de la coincidencia. ⟦SEP_0004⟧"
+msgstr "⟦SEP_0002⟧ [PCRE2 en C](⟦DEST_0001⟧) ⟦SEP_0003⟧ La regla de parada numérica sigue vigente. Los *callouts* (llamadas de salida) escriben TSV durante la coincidencia y cierran el archivo antes del fallo deliberado de la coincidencia. ⟦SEP_0004⟧"
 
 #: lessons/intro.md:38
 msgctxt "s-0cf7546baf47-0024"
@@ -240,7 +240,7 @@ msgstr "⟦SEP_0001⟧ **garantizado** ⟦SEP_0002⟧ Una especificación con no
 #: lessons/intro.md:78
 msgctxt "s-f99805d2bb1a-0046"
 msgid "⟦SEP_0003⟧ **implementation-permitted** ⟦SEP_0004⟧ Works because of a particular compiler, runtime, platform or version. ⟦SEP_0005⟧ GnuCOBOL still runs ⟦CODE_0001⟧. ⟦CODE_0002⟧ callout scripts need a special build. ⟦SEP_0006⟧"
-msgstr "⟦SEP_0003⟧ **permitido por la implementación** ⟦SEP_0004⟧ Funciona por un compilador, un entorno de ejecución, una plataforma o una versión concretos. ⟦SEP_0005⟧ GnuCOBOL sigue ejecutando ⟦CODE_0001⟧. Los scripts de callout de ⟦CODE_0002⟧ necesitan una compilación especial. ⟦SEP_0006⟧"
+msgstr "⟦SEP_0003⟧ **permitido por la implementación** ⟦SEP_0004⟧ Funciona por un compilador, un entorno de ejecución, una plataforma o una versión concretos. ⟦SEP_0005⟧ GnuCOBOL sigue ejecutando ⟦CODE_0001⟧. Los scripts de *callout* de ⟦CODE_0002⟧ necesitan una compilación especial. ⟦SEP_0006⟧"
 
 #: lessons/intro.md:79
 msgctxt "s-a90ae70ac013-0047"

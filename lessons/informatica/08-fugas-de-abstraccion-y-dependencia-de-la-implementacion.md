@@ -55,7 +55,7 @@ Los estándares usan tres palabras distintas para decir "el estándar no lo dice
 
 ## Portabilidad
 
-El software es portable si se ejecuta bien en más de un entorno: otro sistema operativo, otra implementación del mismo lenguaje u otra versión. La portabilidad es un objetivo porque tus usuarios no tienen todos tu misma máquina. Las herramientas habituales son un estándar escrito, una capa delgada que cubra las diferencias y pruebas en más de una plataforma. Aquí las entradas ofrecen ejemplos honestos. El subconjunto POSIX de AWK se ejecuta en todas partes. Pero usar una expresión regular como separador de registros es una extensión de gawk. En mawk, [`awk-weird`](../../src/awk-weird/README.md) lee sin parar. `close()` devuelve valores distintos según la implementación de AWK. El `pcre2grep` de Ubuntu se compila sin scripts de callout.
+El software es portable si se ejecuta bien en más de un entorno: otro sistema operativo, otra implementación del mismo lenguaje u otra versión. La portabilidad es un objetivo porque tus usuarios no tienen todos tu misma máquina. Las herramientas habituales son un estándar escrito, una capa delgada que cubra las diferencias y pruebas en más de una plataforma. Aquí las entradas ofrecen ejemplos honestos. El subconjunto POSIX de AWK se ejecuta en todas partes. Pero usar una expresión regular como separador de registros es una extensión de gawk. En mawk, [`awk-weird`](../../src/awk-weird/README.md) lee sin parar. `close()` devuelve valores distintos según la implementación de AWK. El `pcre2grep` de Ubuntu se compila sin scripts de *callout* (llamada de salida).
 
 - **Úsala cuando:** escribas para usuarios cuyo entorno no controlas. Elige un estándar y prueba al menos dos implementaciones.
 - **Evita tomarla como dogma:** si un truco requiere una implementación concreta, nómbrala, fija su versión e indícalo en el README.
@@ -78,7 +78,7 @@ El software es portable si se ejecuta bien en más de un entorno: otro sistema o
 
 ## Optimizadores
 
-Un compilador optimizador reescribe tu programa para que se ejecute más rápido o use menos memoria. Debe conservar el *comportamiento observable* que define el lenguaje (la regla "como si"). Así puedes escribir código claro y aun así obtener código rápido. La fuga está en que todo lo que el lenguaje no considera observable puede desaparecer. En [`regex-pcre2`](../../src/regex-pcre2/README.md), los callouts solo tienen efecto si el motor pasa por ellos. El optimizador puede saltárselos. Por eso el programa compila el patrón con `PCRE2_NO_AUTO_POSSESS`, `PCRE2_NO_START_OPTIMIZE` y `PCRE2_NO_DOTSTAR_ANCHOR`. No usa el JIT: usa el intérprete, que ejecuta cada callout en orden.
+Un compilador optimizador reescribe tu programa para que se ejecute más rápido o use menos memoria. Debe conservar el *comportamiento observable* que define el lenguaje (la regla "como si"). Así puedes escribir código claro y aun así obtener código rápido. La fuga está en que todo lo que el lenguaje no considera observable puede desaparecer. En [`regex-pcre2`](../../src/regex-pcre2/README.md), los *callouts* (llamadas de salida) solo tienen efecto si el motor pasa por ellos. El optimizador puede saltárselos. Por eso el programa compila el patrón con `PCRE2_NO_AUTO_POSSESS`, `PCRE2_NO_START_OPTIMIZE` y `PCRE2_NO_DOTSTAR_ANCHOR`. No usa el JIT: usa el intérprete, que ejecuta cada *callout* en orden.
 
 - **Úsalo cuando:** trabajes con código puro. Confía en el optimizador y mide antes de optimizar a mano.
 - **Evítalo cuando:** la corrección dependa de efectos que el lenguaje puede descartar.
@@ -94,7 +94,7 @@ Un compilador optimizador reescribe tu programa para que se ejecute más rápido
 | Entrada | Lenguaje | Cómo se relaciona | Qué enseña |
 | --- | --- | --- | --- |
 | [`find-gnu`](../../src/find-gnu/README.md) | find, SQLite | demuestra | Que los extras de GNU para find (profundidad de ruta, marcas de tiempo de los archivos, expresiones regulares y un perfilador integrado) pueden reemplazar una tabla entera de ramas, y que el optimizador de find no tiene nada que reordenar cuando cada rama termina en un efecto secundario. |
-| [`regex-pcre2`](../../src/regex-pcre2/README.md) | C, PCRE2, Expresiones regulares | demuestra | Que los callouts de regex pueden servir como un conjunto diminuto de instrucciones. |
+| [`regex-pcre2`](../../src/regex-pcre2/README.md) | C, PCRE2, Expresiones regulares | demuestra | Que los *callouts* (llamadas de salida) de regex pueden servir como un conjunto diminuto de instrucciones. |
 
 ## Ley de Hyrum
 

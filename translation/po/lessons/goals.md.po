@@ -145,7 +145,7 @@ msgstr "⟦SEP_0001⟧ m4 ⟦SEP_0002⟧ Las comillas dan evaluación perezosa e
 #: lessons/goals.md:88
 msgctxt "s-5fe04a8e9019-0027"
 msgid "⟦SEP_0001⟧ Regex engines ⟦SEP_0002⟧ Backtracking is a general search; callouts and code blocks make it a program ⟦SEP_0003⟧ Performance cliffs; engine differences; failure discards captures (in .NET) ⟦SEP_0004⟧"
-msgstr "⟦SEP_0001⟧ Motores de expresiones regulares ⟦SEP_0002⟧ El retroceso es una búsqueda general; los callouts y los bloques de código lo convierten en un programa ⟦SEP_0003⟧ Precipicios de rendimiento; diferencias entre motores; el fallo descarta las capturas (en .NET) ⟦SEP_0004⟧"
+msgstr "⟦SEP_0001⟧ Motores de expresiones regulares ⟦SEP_0002⟧ El retroceso es una búsqueda general; los *callouts* (llamadas de salida) y los bloques de código lo convierten en un programa ⟦SEP_0003⟧ Precipicios de rendimiento; diferencias entre motores; el fallo descarta las capturas (en .NET) ⟦SEP_0004⟧"
 
 #: lessons/goals.md:89
 msgctxt "s-131fead3b057-0028"

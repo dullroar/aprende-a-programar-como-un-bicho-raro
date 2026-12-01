@@ -40,7 +40,7 @@ msgstr "**Te enseña:** que una expresión regular puede usar una pila para cont
 #: src/regex-dotnet/README.md:19
 msgctxt "s-2b18cca01dbd-0006"
 msgid "One ⟦CODE_0001⟧ call, no callouts, no inline code, no ⟦CODE_0002⟧. It follows the regex challenge plan (since removed; it lives in git history as ⟦CODE_0003⟧), which expected this track to hit a wall. It did hit some, and they are listed below, but the core got further than the plan predicted. **⟦DNT_0004⟧**: the records are fictional and go to a scratch file, with no connection to any real time-reporting system."
-msgstr "Una sola llamada a ⟦CODE_0001⟧, sin callouts, sin código en línea y sin ⟦CODE_0002⟧. Sigue el plan del reto de regex (ya eliminado; sigue en el historial de git como ⟦CODE_0003⟧), que preveía que esta pista chocaría con un muro. Sí chocó con algunos y se listan abajo, pero el núcleo llegó más lejos de lo que el plan predecía. **⟦DNT_0004⟧**: los registros son ficticios y van a un archivo temporal, sin conexión con ningún sistema real de registro de horas."
+msgstr "Una sola llamada a ⟦CODE_0001⟧, sin *callouts* (llamadas de salida), sin código en línea y sin ⟦CODE_0002⟧. Sigue el plan del reto de regex (ya eliminado; sigue en el historial de git como ⟦CODE_0003⟧), que preveía que esta pista chocaría con un muro. Sí chocó con algunos y se listan abajo, pero el núcleo llegó más lejos de lo que el plan predecía. **⟦DNT_0004⟧**: los registros son ficticios y van a un archivo temporal, sin conexión con ningún sistema real de registro de horas."
 
 #: src/regex-dotnet/README.md:21
 msgctxt "s-958ca26c6a61-0007"

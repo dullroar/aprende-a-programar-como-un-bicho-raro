@@ -90,12 +90,12 @@ msgstr "⟦SEP_0001⟧ Perezoso / no estricto ⟦SEP_0002⟧ Un valor se calcula
 #: lessons/study-guides/languages/haskell.md:37
 msgctxt "s-fabaa20bc0e7-0014"
 msgid "⟦SEP_0001⟧ Thunk ⟦SEP_0002⟧ A suspended computation that stands in for a value until it is forced. ⟦SEP_0003⟧"
-msgstr "⟦SEP_0001⟧ Thunk ⟦SEP_0002⟧ Un cálculo suspendido que ocupa el lugar de un valor hasta que se fuerza. ⟦SEP_0003⟧"
+msgstr "⟦SEP_0001⟧ *Thunk* (cómputo diferido) ⟦SEP_0002⟧ Un cálculo suspendido que ocupa el lugar de un valor hasta que se fuerza. ⟦SEP_0003⟧"
 
 #: lessons/study-guides/languages/haskell.md:38
 msgctxt "s-2d711b8083c1-0015"
 msgid "⟦SEP_0001⟧ Forcing ⟦SEP_0002⟧ Evaluating a thunk, as far as the demanding code needs (usually to its outermost constructor). ⟦SEP_0003⟧"
-msgstr "⟦SEP_0001⟧ Forzar ⟦SEP_0002⟧ Evaluar un thunk hasta donde lo necesite el código que lo demanda (normalmente hasta su constructor más externo). ⟦SEP_0003⟧"
+msgstr "⟦SEP_0001⟧ Forzar ⟦SEP_0002⟧ Evaluar un *thunk* hasta donde lo necesite el código que lo demanda (normalmente hasta su constructor más externo). ⟦SEP_0003⟧"
 
 #: lessons/study-guides/languages/haskell.md:39
 msgctxt "s-1e38a1927966-0016"
@@ -683,7 +683,7 @@ msgstr "Lecturas adicionales"
 #: lessons/study-guides/languages/haskell.md:232
 msgctxt "s-d7e2a23c5da1-0131"
 msgid "[Lazy evaluation](⟦DEST_0001⟧) (Wikipedia): call-by-need, thunks and sharing, with the vocabulary used here."
-msgstr "[Evaluación perezosa](⟦DEST_0001⟧) (Wikipedia): llamada por necesidad, thunks y compartición, con el vocabulario que se usa aquí."
+msgstr "[Evaluación perezosa](⟦DEST_0001⟧) (Wikipedia): llamada por necesidad, *thunks* y compartición, con el vocabulario que se usa aquí."
 
 #: lessons/study-guides/languages/haskell.md:233
 msgctxt "s-a4593d6e3f61-0132"
