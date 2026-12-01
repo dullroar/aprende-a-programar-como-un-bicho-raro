@@ -114,7 +114,7 @@ Criterios de aceptación:
 - Paso 1: la salida termina en `# committed total=0 entries=0` y `make re-executed itself 0 times`: nunca se escribió una tarjeta que hubiera que rehacer, así que Make nunca se reinició. Tu explicación usa las palabras "la receta se expande a nada" y "rehacer".
 - Paso 2: las filas muestran la semana ISO `2023-W46`, que coincide con `date -u -d @1700000000 +%G-W%V`.
 
-### B5. CMake: muta el literal (verificado)
+### B5. CMake: modifica el literal (verificado)
 
 **Lección:** [CMake](lenguajes/make-cmake.md#cmake). **Entrada:** una copia de `src/cmake`.
 
@@ -154,7 +154,7 @@ Criterios de aceptación:
 
 - (a) 0, (b) 3, (c) 6, (d) 3 líneas `effect`. Nombra la propiedad de `Select` que hace que (a) sea cero y (c) sea seis.
 - Las cinco horas para la semilla 42 son `16 11 11 15 11`. Explica por qué un programa XAML con semilla 42 produce las mismas tarjetas en cada ejecución.
-- Nombra el único operador de [`LinqChallenge1/Program.cs`](../src/LinqChallenge1/Program.cs#L45) que es *ansioso* (*eager*) y fuerza las etapas perezosas. En [`ModernChallenge1`](../src/ModernChallenge1/Program.cs#L64-L68), ¿cuándo produce la consulta la suma que controla el bucle?
+- Nombra el único operador de [`LinqChallenge1/Program.cs`](../src/LinqChallenge1/Program.cs#L45) que usa *evaluación inmediata* (*eager*) y fuerza las etapas perezosas. En [`ModernChallenge1`](../src/ModernChallenge1/Program.cs#L64-L68), ¿cuándo produce la consulta la suma que controla el bucle?
 
 ### B8. Regex: qué sobrevive a una coincidencia fallida (verificado)
 
@@ -263,7 +263,7 @@ Criterios de aceptación:
 - Paso 2: el recorrido lee el carácter anterior a `Y`. Ese carácter es `x`, del grupo `stuvwx`, el cuarto grupo, así que cada tarjeta tiene 13 horas: `13 13`, `26`, `39`, `52`. Son cuatro tarjetas, y el 39 *continúa*, porque 39 no pasa de 40. Explica por qué la regla de parada necesita aquí una cuarta tarjeta.
 - Paso 3: se descartan los dos caracteres, así que las horas son 10. Cinco tarjetas: totales de 10, 20, 30, 40 y 50. El 40 continúa (un total de exactamente 40 no pasa de 40), y la quinta tarjeta vuelve a ser `Reuniones`, porque solo hay cuatro categorías.
 
-### B15. GNU find: mueve la regla de parada, lee el perfil (verificado)
+### B15. GNU find: mueve la regla de parada y lee el perfil (verificado)
 
 **Lección:** [find](lenguajes/find.md). **Entrada:** copias de `src/find-gnu`.
 
@@ -294,18 +294,18 @@ Criterios de aceptación:
 
 **Lección:** [tar](lenguajes/tar.md#el-archivo-es-el-reloj). **Entrada:** una copia de `src/tar-gnu-weird`.
 
-Con la semilla 42 las tarjetas son `Reuniones 12`, `Programación 17` y `Depuración 17`, así que el total sube a 12, 29 y 46 horas. La ejecución necesita 46 ticks.
+Con la semilla 42 las tarjetas son `Reuniones 12`, `Programación 17` y `Depuración 17`, así que el total sube a 12, 29 y 46 horas. La ejecución necesita 46 tics.
 
 1. **Predice** y luego ejecuta: `sh run-clock.sh --seed 42 --ticks 45` y después `--ticks 46`. Mira el estado de salida de cada una (`echo $?`).
-2. **Predice** cuántos *ticks* obtienes con `sh run-clock.sh --seed 42 --ticks 92 --interval 2` y con `--ticks 91 --interval 2`. Luego ejecuta ambos.
+2. **Predice** cuántos *tics* obtienes con `sh run-clock.sh --seed 42 --ticks 92 --interval 2` y con `--ticks 91 --interval 2`. Luego ejecuta ambos.
 3. **Predice** la salida de `sh run-clock.sh --seed 42 --ticks 260 --blocking 4`. ¿Cuántos registros escribe tar?
 4. Abre la cinta de la última ejecución (`tr -d '\000' < tape.tar | wc -c` cuenta los bytes que no son cero). ¿Qué hay en ella y importa el contenido?
 
 Criterios de aceptación:
 
-- Paso 1: con 45 ticks la tercera tarjeta no termina, así que ves dos tarjetas, el mensaje `the clock ran out` y el estado de salida 3. Con 46 ticks la ejecución termina con tres tarjetas y estado de salida 0.
-- Paso 2: con `--interval 2` la retrollamada (*callback*) se ejecuta una vez por cada dos registros. Una retrollamada es una función que el código llama cuando le toca. 92 registros dan 46 ticks, así que la ejecución termina. 91 registros dan 45 ticks, así que se atasca. El último `TAR_CHECKPOINT` en la ejecución terminada es 92, que es el número de registros; la máquina contó 46 llamadas.
-- Paso 3: `-b 4` hace que un registro ocupe cuatro bloques. 260 bloques forman 65 registros y 65 ticks. La ejecución termina con las mismas tres tarjetas y hay 19 ticks inactivos.
+- Paso 1: con 45 tics la tercera tarjeta no termina, así que ves dos tarjetas, el mensaje `the clock ran out` y el estado de salida 3. Con 46 tics la ejecución termina con tres tarjetas y estado de salida 0.
+- Paso 2: con `--interval 2` la retrollamada (*callback*) se ejecuta una vez por cada dos registros. Una retrollamada es una función que el código llama cuando le toca. 92 registros dan 46 tics, así que la ejecución termina. 91 registros dan 45 tics, así que se atasca. El último `TAR_CHECKPOINT` en la ejecución terminada es 92, que es el número de registros; la máquina contó 46 llamadas.
+- Paso 3: `-b 4` hace que un registro ocupe cuatro bloques. 260 bloques forman 65 registros y 65 tics. La ejecución termina con las mismas tres tarjetas y hay 19 tics inactivos.
 - Paso 4: Casi todo `tape.tar` son ceros. Los únicos otros bytes son el encabezado de 512 bytes del miembro (su nombre, su modo y demás), menos de 100 de ellos. La carga útil no importa. Su *tamaño* es el reloj.
 
 ### B18. ed: mueve la regla de parada y rompe la limpieza (verificado)
@@ -359,7 +359,7 @@ Criterios de aceptación:
 - Paso 3: el programa sigue ejecutándose e imprime las mismas tarjetas (la sentencia adicional cambia un contador que nadie lee), y la comprobación de estructura **falla** con un mensaje sobre el cuerpo. La restricción era una regla que rompiste, y la comprobación es la prueba de que era real.
 - Paso 4: `2026-W53` y `2025-W01`. La semana es la semana ISO, y el año impreso es el año ISO, que puede diferir del año calendario en Año Nuevo.
 
-### B21. JavaScript, más raro: mueve la regla de parada a una clausura (*closure*) y observa la demanda (verificado)
+### B21. JavaScript, más raro: mueve la regla de parada a una clausura y observa la demanda (verificado)
 
 **Lección:** [JavaScript](lenguajes/javascript.md#clausuras-hasta-el-fondo). **Entrada:** una copia de `src/javascript-weird`.
 
@@ -384,9 +384,9 @@ Criterios de aceptación:
 - Paso 3: `built`, luego `drawn` y luego `[ 15 ]`. Construir la canalización no sortea nada. `take(1)` pide una tarjeta, así que se sortea un valor de horas.
 - Paso 4: dos líneas `drawn` (y `[ 15, 30 ]`). El consumidor decide cuántas tarjetas existen.
 
-### B22. JavaScript, dirigido por eventos: predice la traza y luego elimina el límite (verificado)
+### B22. JavaScript, dirigido por eventos: predice la traza y luego quita el límite (verificado)
 
-**Lección:** [JavaScript](lenguajes/javascript.md#escuchadores-de-eventos-hasta-el-fondo). **Capítulo:** [Eventos, retrollamadas y flujo de control reactivo](informatica/10-eventos-retrollamadas-y-flujo-de-control-reactivo.md). **Entrada:** una copia de `src/javascript-events`.
+**Lección:** [JavaScript](lenguajes/javascript.md#oyentes-de-eventos-hasta-el-fondo). **Capítulo:** [Eventos, retrollamadas y flujo de control reactivo](informatica/10-eventos-retrollamadas-y-flujo-de-control-reactivo.md). **Entrada:** una copia de `src/javascript-events`.
 
 1. Ejecuta el laboratorio de eventos en la copia sin modificar: `node --test check.mjs`. ¿Cuántas pruebas pasan?
 2. **Predice** el orden de las tres líneas que imprime esto y luego ejecútalo:
@@ -412,7 +412,7 @@ Criterios de aceptación:
    e.emit('start');
    console.log('main is done');"
    ```
-4. En la copia, quita el límite de planificación: en el escuchador de eventos `total-updated`, reemplaza `later('generate')` por `events.emit('generate')`. Ejecuta el laboratorio de nuevo y `node check-static.mjs timecards.mjs`. Luego haz una ejecución muy larga:
+4. En la copia, quita el límite de planificación: en el oyente de eventos `total-updated`, reemplaza `later('generate')` por `events.emit('generate')`. Ejecuta el laboratorio de nuevo y `node check-static.mjs timecards.mjs`. Luego haz una ejecución muy larga:
 
    ```bash
    XDG_DATA_HOME=$(mktemp -d) node --input-type=module -e "
@@ -425,7 +425,7 @@ Criterios de aceptación:
 Criterios de aceptación:
 
 - Paso 1: pasan las 14 pruebas.
-- Paso 2: `listener`, `after emit`, `immediate`. `emit()` llama al escuchador de eventos antes de devolver el control. `setImmediate()` solo pregunta, y la función se ejecuta después de que termine el código actual.
+- Paso 2: `listener`, `after emit`, `immediate`. `emit()` llama al oyente de eventos antes de devolver el control. `setImmediate()` solo pregunta, y la función se ejecuta después de que termine el código actual.
 - Paso 3: `>start <start main is done`, luego tres turnos. Cada uno de los dos primeros es `>generate >card-created >card-saved >total-updated <total-updated <card-saved <card-created <generate`. El tercero tiene `>finished >done <done <finished` dentro del `total-updated` más interno, porque 57 horas pasa de 40. `<start` y `main is done` vienen antes del primer `>generate`: `emit('start')` retornó antes de que existiera cualquier tarjeta.
 - Paso 4: con el límite eliminado, una ejecución normal sigue funcionando (las tarjetas son las mismas), porque 40 horas solo llegan a unas pocas tarjetas de profundidad. El laboratorio **no** pasa: 12 pruebas pasan y 2 fallan, la de los eventos que se anidan dentro de un turno y la de una pila plana de más de 2000 tarjetas. `check-static.mjs` falla con un mensaje sobre `generate`. La ejecución muy larga imprime `timecards: Maximum call stack size exceeded` una vez y el estado de salida es 1: cada tarjeta añadió unos cuantos niveles a la pila. Con el límite restablecido y `limit: 30_000` se ejecuta con unas 2000 tarjetas y no imprime nada, con estado 0.
 
@@ -507,7 +507,7 @@ Criterios de aceptación:
 - `xaml` informa que escribió `xaml-demo-timecards.xml` y que el arnés cerró la ventana.
 - Nombra una entrada cuyas filas dan un total de exactamente 40 porque los datos son fijos, y otra cuyas filas son aleatorias.
 
-### E2. Cambia la semilla del intérprete XAML
+### E2. Cambia la semilla del intérprete de XAML
 
 Trabaja sobre una copia de `src\xaml`. En `strict.xaml`, la variable es el `Random` creado en [L13](../src/xaml/strict.xaml#L13): `<x:Arguments><sys:Int32>42</sys:Int32></x:Arguments>`.
 
@@ -536,7 +536,7 @@ Criterios de aceptación:
 
 ### F2. Trojan Source: oculta un carácter y luego encuéntralo (verificado)
 
-**Lección:** [Trojan Source](informatica/01-lectura-de-un-programa-adversarial.md#trojan-source-caracteres-que-no-puedes-ver). **Entrada:** ninguna. Ninguna entrada de este repositorio puede contener un carácter invisible, así que creas el archivo tú mismo en una carpeta temporal y nunca lo subes con *commit*. La afirmación que debes probar es la de [`CONTRIBUTING.md`](../CONTRIBUTING.md): "no invisible or direction-changing Unicode characters. APL glyphs and other visible Unicode are fine."
+**Lección:** [Trojan Source](informatica/01-lectura-de-un-programa-adversarial.md#trojan-source-caracteres-que-no-puedes-ver). **Entrada:** ninguna. Ninguna entrada de este repositorio puede contener un carácter invisible, así que creas el archivo tú mismo en una carpeta temporal y nunca lo subes con *commit*. La afirmación que debes probar es la de [`CONTRIBUTING.md`](../CONTRIBUTING.md): "sin caracteres Unicode invisibles ni que cambien la dirección del texto. Los glifos de APL y otros caracteres Unicode visibles están permitidos."
 
 1. En una carpeta temporal, crea un programa con un espacio de ancho cero (U+200B) después de `admin` en la primera línea:
 

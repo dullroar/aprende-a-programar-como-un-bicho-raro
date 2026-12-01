@@ -155,10 +155,10 @@ def check_curriculum(text=None, repo=REPO):
         elif label.group(1) != letter:
             add(f"diagram node {node} is labeled with the letter {label.group(1)!r}; the phase letter is {letter!r}")
 
-    # printed chapter numbers: "Ch N" (the catalog's chapter label) must be the chapter's number in the printed book (chapters.txt order, numbered from 1)
-    order = [l.strip() for l in study_guides.read(os.path.join(repo, "lessons", "book", "chapters.txt")).splitlines() if l.strip() and not l.startswith("#")]
+    # printed chapter numbers: "Ch N" (the catalog's chapter label) must be the chapter's number in the printed book (the numbers of lessons/book/build.py, step a01 of the English plan bow)
+    printed = load_book_build().printed_numbers()
     for m in re.finditer(r"\[" + re.escape(CHAPTER_LABEL) + r" (\d+)\]\(\.\./lessons/(" + re.escape(CS_DIR) + r"/[^)#]+)", text):
-        want = order.index(m.group(2)) + 1 if m.group(2) in order else None
+        want = printed.get(m.group(2))
         if want != int(m.group(1)):
             add(f"'{CHAPTER_LABEL} {m.group(1)}' links to {m.group(2)}, which is chapter {want} of the printed book")
     for m in re.finditer(r"\[(\w+\.?) (\d+)\]\(\.\./lessons/" + re.escape(CS_DIR) + "/", text):

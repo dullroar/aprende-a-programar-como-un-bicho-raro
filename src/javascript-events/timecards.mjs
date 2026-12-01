@@ -6,8 +6,8 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 // El mismo reto que ../javascript y ../javascript-weird, sin ninguna sentencia de bucle y sin cadena de clausuras.
-// El programa es el conjunto de ESCUCHADORES registrados en un solo EventEmitter. Cada escuchador hace una cosa pequeña y luego
-// emite el evento que espera el siguiente escuchador. El arranque visible es una sola línea, al final del archivo:
+// El programa es el conjunto de OYENTES registrados en un solo EventEmitter. Cada oyente hace una cosa pequeña y luego
+// emite el evento que espera el siguiente oyente. El arranque visible es una sola línea, al final del archivo:
 //
 //     program(realWorld()).emit('start');
 //
@@ -18,7 +18,7 @@ import { fileURLToPath } from 'node:url';
 //                                 +-------------------(setImmediate)----------------------+
 //   Any listener that throws --> failed
 //
-// Dos clases de flechas. Las flechas normales son emit(): Node llama a todos los escuchadores de ese evento, en el orden en que se
+// Dos clases de flechas. Las flechas normales son emit(): Node llama a todos los oyentes de ese evento, en el orden en que se
 // registraron, ANTES de que emit() devuelva el control. La pila de llamadas crece unos cuantos marcos y vuelve a deshacerse. Las flechas de setImmediate
 // son distintas: el paso siguiente se pone en la cola del bucle de eventos y se ejecuta solo después de que la pila se haya deshecho. Sin
 // ese límite, la cadena de emits sería una recursión con un nivel más por cada tarjeta.
@@ -70,8 +70,8 @@ export const program = world => {
   const events = new EventEmitter();
   const s = { db: null, insert: null, run: 0, n: 0, total: 0, frame: 0, stop: null };
 
-  // Un throw dentro de un escuchador viaja HACIA ARRIBA por emit() hasta quien lo llamó. Aquí eso es una función programada
-  // que nadie espera, así que el throw terminaría el proceso. Cada escuchador lo captura y lo informa como un evento.
+  // Un throw dentro de un oyente viaja HACIA ARRIBA por emit() hasta quien lo llamó. Aquí eso es una función programada
+  // que nadie espera, así que el throw terminaría el proceso. Cada oyente lo captura y lo informa como un evento.
   const on = (name, listener) => events.on(name, (...args) => {
     try { listener(...args); } catch (e) { events.emit('failed', e); }
   });
@@ -89,7 +89,7 @@ export const program = world => {
     later('generate');
   });
 
-  // 2. generate: crea una tarjeta. Emitir ejecuta los escuchadores de card-created AHORA MISMO, dentro de esta llamada.
+  // 2. generate: crea una tarjeta. Emitir ejecuta los oyentes de card-created AHORA MISMO, dentro de esta llamada.
   on('generate', () => {
     s.n += 1;
     events.emit('card-created', { category: CATEGORIES[(s.n - 1) % 4], hours: 10 + rng() % 10 });
@@ -131,11 +131,11 @@ export const program = world => {
     if (s.frame++ >= 2 * cycles) { s.stop(); s.stop = null; raw('\n'); events.emit('done'); }
   });
 
-  // 8. done: no queda ningún escuchador, así que nada puede mantener vivo el proceso y nada puede volver a llamarse.
+  // 8. done: no queda ningún oyente, así que nada puede mantener vivo el proceso y nada puede volver a llamarse.
   events.on('done', () => { events.removeAllListeners(); exit(0); });
 
   // 9. failed: se ejecuta una vez. Deshace lo que no se confirmó, libera todo y avisa al usuario. El último paso quita todos los
-  //    escuchadores, este también, así que un segundo fallo no encuentra a nadie a quien avisar. Eso es lo que lo hace ocurrir exactamente una vez.
+  //    oyentes, este también, así que un segundo fallo no encuentra a nadie a quien avisar. Eso es lo que lo hace ocurrir exactamente una vez.
   events.on('failed', e => {
     attempt(() => s.db?.exec('ROLLBACK'));
     attempt(() => s.db?.close());
@@ -145,7 +145,7 @@ export const program = world => {
     exit(1);
   });
 
-  // El nombre 'error' es especial en Node: emit('error', e) SIN escuchador LANZA e. Este escuchador convierte un 'error' suelto
+  // El nombre 'error' es especial en Node: emit('error', e) SIN oyente LANZA e. Este oyente convierte un 'error' suelto
   // en nuestro propio 'failed', así que el programa tiene una sola manera de fallar.
   events.on('error', e => events.emit('failed', e));
   return events;

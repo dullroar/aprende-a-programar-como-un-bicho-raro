@@ -92,7 +92,7 @@ sequenceDiagram
 
 **Qué muestra:** la demanda fluye *hacia arriba* por la canalización y las tarjetas fluyen *hacia abajo*. No se saca nada hasta que `toArray()` lo pide, y cada petición hace pasar una tarjeta por todo el recorrido: sacada, sellada, guardada. El bucle es el consumidor que vuelve a pedir. Una clausura es una función que conserva las variables del lugar donde se creó. Las tres clausuras (`cards`, `machine`, `hoursFrom`) forman aquí una sola columna, porque cada una es llamada por la anterior.
 
-**Por qué importa este mecanismo:** el estado vive en clausuras: el número del generador y el conteo, el total y la bandera de parada de la máquina. Nada más puede acceder a él. La regla de parada es una variable capturada, `over`, que se asigna en la misma llamada que crea la tarjeta que cruza. Compara [`javascript`](../javascript/README.md), donde una sentencia `for` impulsa el mismo trabajo, y [`javascript-events`](../javascript-events/README.md), donde lo hacen los escuchadores de eventos.
+**Por qué importa este mecanismo:** el estado vive en clausuras: el número del generador y el conteo, el total y la bandera de parada de la máquina. Nada más puede acceder a él. La regla de parada es una variable capturada, `over`, que se asigna en la misma llamada que crea la tarjeta que cruza. Compara [`javascript`](../javascript/README.md), donde una sentencia `for` impulsa el mismo trabajo, y [`javascript-events`](../javascript-events/README.md), donde lo hacen los oyentes de eventos.
 
 ## Cómo funciona el truco
 
@@ -160,7 +160,7 @@ No se saca nada hasta que algo lo pide. [`timecards.mjs`](timecards.mjs) constru
 | Cuando se crea una tarjeta | Cuando se ejecuta la cláusula del iterador | Cuando se ejecuta la cláusula del iterador | Cuando algo lo pide |
 | ¿Puedes ejecutarlo de nuevo? | Ejecuta el programa de nuevo | Ejecuta el programa de nuevo | Una máquina nueva lo repite; la anterior está agotada |
 
-La cuestión de **evaluación perezosa frente a evaluación ansiosa** tiene la misma forma que en otras dos entradas. En [`LinqChallenge1`](../LinqChallenge1/README.md) una consulta es una *descripción* que se ejecuta cuando algo la enumera, y enumerarla dos veces la ejecuta dos veces. En [`haskell`](../haskell/README.md) una lista se crea bajo demanda, y una lista infinita no es problema porque solo se fuerza un prefijo. Aquí el iterador se parece más a la lista de Haskell y se diferencia de la consulta de LINQ en un aspecto: **está agotado**. La máquina es una clausura con una posición, así que una segunda pasada la encuentra ya terminada. Para empezar de nuevo, crea una máquina nueva a partir de la misma semilla.
+La cuestión de **evaluación perezosa frente a evaluación inmediata** tiene la misma forma que en otras dos entradas. En [`LinqChallenge1`](../LinqChallenge1/README.md) una consulta es una *descripción* que se ejecuta cuando algo la enumera, y enumerarla dos veces la ejecuta dos veces. En [`haskell`](../haskell/README.md) una lista se crea bajo demanda, y una lista infinita no es problema porque solo se fuerza un prefijo. Aquí el iterador se parece más a la lista de Haskell y se diferencia de la consulta de LINQ en un aspecto: **está agotado**. La máquina es una clausura con una posición, así que una segunda pasada la encuentra ya terminada. Para empezar de nuevo, crea una máquina nueva a partir de la misma semilla.
 
 ### Clausuras, lambdas, `this` y continuaciones
 

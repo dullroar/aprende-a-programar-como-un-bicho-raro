@@ -262,7 +262,7 @@ msgstr "Ejecución @n: ¿qué dice la línea de la cinta?"
 #: lessons/study-guides/languages/ed-and-ex.md:90
 msgctxt "s-94f23df3c054-0048"
 msgid "@a: total is 40 or less"
-msgstr "@a: el total no pasa de 40"
+msgstr "@a: total no pasa de 40"
 
 #: lessons/study-guides/languages/ed-and-ex.md:91
 msgctxt "s-3d0c7487ebec-0049"

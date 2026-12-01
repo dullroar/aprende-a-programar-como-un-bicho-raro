@@ -69,7 +69,7 @@ Nombra la máquina antes de leer el código. Los dos programas responden las mis
 flowchart TD
     accTitle: cobol: PERFORM UNTIL con la regla de parada declarada como datos
     accDescr: Un diagrama de flujo. Set-up y open-script se ejecutan una sola vez. Después, PERFORM DRAW-CARD se repite hasta que la condición de nivel 88 OVER-FORTY, declarada sobre WS-TOTAL, sea verdadera. Cada pasada toma una tarjeta, suma sus horas al total, imprime la fila y escribe una línea INSERT. Cuando OVER-FORTY es verdadera, el bucle termina, el script se confirma con sqlite3 y la ejecución se detiene.
-    A["SET-UP, OPEN-SCRIPT: semilla, semana ISO, carpeta, archivo SQL"] --> B{{"OVER-FORTY? WS-TOTAL de 41 a 99"}}
+    A["SET-UP, OPEN-SCRIPT: semilla, semana ISO, carpeta, archivo SQL"] --> B{{"OVER-FORTY? WS-TOTAL: 41 a 99"}}
     B -->|No| C["DRAW-CARD: categoría a partir de MOD de WS-ENTRIES, horas, ADD a WS-TOTAL"]
     C --> D["Muestra la fila con DISPLAY y escribe la línea INSERT con WRITE"]
     D --> B
@@ -201,7 +201,7 @@ Etiqueta cada comportamiento según la fuerza de su promesa (consulta [Tres tipo
 | `ACCEPT ... FROM ENVIRONMENT` deja el campo en blanco cuando la variable no está definida | **permitido por la implementación** | Así se comporta el entorno de ejecución probado. El programa raro lo convierte a propósito en un subíndice de tabla (consulta más abajo). |
 | El programa necesita `mkdir` y `sqlite3` en el anfitrión | **permitido por la implementación** | Son comandos del anfitrión, no de COBOL. |
 
-Nada en las dos entradas de COBOL es simplemente *aprovechado por accidente*. `ALTER` tiene un lugar documentado en la historia del compilador, que no es lo mismo que un accidente. La etiqueta existe para programas como la [entrada de Make](make-y-cmake.md), cuyo comportamiento de reinicio nadie prometió.
+Nada en las dos entradas de COBOL es simplemente *aprovechado por accidente*. `ALTER` tiene un lugar documentado en la historia del compilador, que no es lo mismo que un accidente. La etiqueta existe para programas como la [entrada de Make](make-y-cmake.md), cuyo uso del reinicio documentado como bucle es el truco.
 
 **Costos que debes poder enunciar.**
 
@@ -218,7 +218,7 @@ Nada en las dos entradas de COBOL es simplemente *aprovechado por accidente*. `A
 - **Reglas de parada declarativas.** La regla de nivel 88 se parece a las reglas de parada de [Haskell](haskell.md) (cuánto de una lista lees) y al literal de 41 caracteres de CMake. En cada caso, la regla es *dato o estructura* y no una comparación en un bucle.
 - **Error aritmético como flujo de control.** El truco del error de tamaño es pariente de las ideas de excepción y de estado de salida de [Efectos, errores y confirmación](../conceptos/efectos-errores-y-confirmacion.md).
 - **Qué significa la etiqueta.** [Portabilidad, abstracción y costo](../conceptos/portabilidad-abstraccion-y-costo.md) explica el vocabulario del comportamiento garantizado y permitido por la implementación.
-- **En el libro.** Los capítulos de conceptos son [¿Qué cuenta como máquina?](../../informatica/02-que-cuenta-como-maquina.md), [Flujo de control y continuaciones](../../informatica/03-flujo-de-control-y-continuaciones.md), [Efectos, errores y confirmación](../../informatica/07-efectos-errores-y-confirmacion.md) y [Fugas de abstracción y dependencia de la implementación](../../informatica/08-fugas-de-abstraccion-y-dependencia-de-la-implementacion.md). La página del lenguaje es [COBOL](../../lenguajes/cobol.md).
+- **En el libro.** Los capítulos de conceptos son [¿Qué cuenta como máquina?](../../informatica/02-que-cuenta-como-maquina.md), [Flujo de control y continuaciones](../../informatica/03-flujo-de-control-y-continuaciones.md), [Efectos, errores y confirmación](../../informatica/07-efectos-errores-y-confirmacion.md) y [Fugas de abstracción y dependencia de la implementación](../../informatica/08-fugas-de-abstraccion-y-dependencia-de-la-implementacion.md). La página del libro es [COBOL](../../lenguajes/cobol.md).
 
 ## Autoevaluación
 

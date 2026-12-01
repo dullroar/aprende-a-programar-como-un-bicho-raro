@@ -9,11 +9,11 @@ Antes de decir que un motor de expresiones regulares, una herramienta de compila
 flowchart TB
     accTitle: Una máquina combina un estado y una regla para el siguiente estado. Puede prescindir de un procesador
     accDescr: Diagrama de un sistema de transición. El estado s se representa con bits, una pila, texto, rutas u otros valores. Pasa al estado s prima mediante un paso permitido: la regla de transición. Si hay una entrada de datos o un evento, alimenta el paso. El paso puede producir un efecto o un resultado observable. Un marco alrededor de ambos estados indica que el invariante se cumple tanto en s como en s prima.
-    subgraph INV["El invariante I se cumple en s y en s′"]
+    subgraph INV["Invariante I en s y en s′"]
         S["Estado s: bits, pila, texto, rutas, ..."] --> T(["Paso permitido: regla de transición"]) --> S2["Estado s′"]
     end
     IN["Entrada de datos o evento (si hay)"] -.-> T
-    T -.-> OUT["Efecto o resultado observable (si hay)"]
+    T -.-> OUT["Efecto o salida observable (si hay)"]
 ```
 
 La imagen muestra las cuatro partes sin nombrar ningún componente físico: el estado y su representación, un paso permitido y el invariante que se cumple antes y después del paso. La pila de capturas de un motor de expresiones regulares, un grafo de dependencias de Make y un búfer de editor encajan en esta plantilla. La plantilla no exige un número finito de estados, una entrada de datos y una salida explícitas ni instrucciones de máquina.

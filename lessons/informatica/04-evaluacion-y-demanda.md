@@ -6,7 +6,7 @@ Para una lectura avanzada con trazas y experimentos, consulta la [guía de estud
 
 ¿Cuándo se calcula un valor: cuando lo escribes, cuando lo necesitas por primera vez o cada vez que lo pides? Esa es la pregunta de la **estrategia de evaluación**. El código puede verse igual en distintos lenguajes y dar respuestas distintas.
 
-Haskell usa evaluación perezosa: un solo `span` sobre una lista infinita basta como regla de parada porque solo se calcula la parte necesaria. LINQ usa ejecución diferida: una canalización no hace nada hasta que alguien la enumera. APL usa evaluación inmediata y trabaja con arreglos enteros a la vez. Por eso, sortea más números de los que necesita y recorta el resultado. Cuando hay efectos, la elección deja de ser un detalle. Si una lista perezosa realiza operaciones de entrada de datos y salida, *leer la lista* es lo que hace el trabajo. Este capítulo explica el vocabulario: estrategias y cortocircuitos, iteradores y generadores, funciones de primera clase y de orden superior, funtores y `map`. También abarca monoides y pliegues (y por qué `reduce` no puede detenerse antes del final) y el flujo de datos. La tabla final reúne las estrategias de todas las entradas.
+Haskell usa evaluación perezosa: un solo `span` sobre una lista infinita basta como regla de parada porque solo se calcula la parte necesaria. LINQ usa ejecución diferida: una canalización no hace nada hasta que alguien la enumera. APL usa evaluación inmediata (*eager*) y trabaja con arreglos enteros a la vez. Por eso, sortea más números de los que necesita y recorta el resultado. Cuando hay efectos, la elección deja de ser un detalle. Si una lista perezosa realiza operaciones de entrada de datos y salida, *leer la lista* es lo que hace el trabajo. Este capítulo explica el vocabulario: estrategias y cortocircuitos, iteradores y generadores, funciones de primera clase y de orden superior, funtores y `map`. También abarca monoides y pliegues (y por qué `reduce` no puede detenerse antes del final) y el flujo de datos. La tabla final reúne las estrategias de todas las entradas.
 
 ```mermaid
 flowchart TB
@@ -228,7 +228,7 @@ Con la ejecución diferida describes ahora una consulta o una canalización. La 
 
 | Entrada | Lenguaje | Cómo se relaciona | Qué enseña |
 | --- | --- | --- | --- |
-| [`javascript-events`](../../src/javascript-events/README.md) | JavaScript, SQLite | demuestra | Que un programa puede ser un conjunto de escuchadores de eventos, cada uno con una sola tarea pequeña que termina emitiendo el evento que espera el siguiente; y que emit() llama a sus escuchadores de inmediato, así que solo un límite de planificación explícito da un turno al bucle de eventos. |
+| [`javascript-events`](../../src/javascript-events/README.md) | JavaScript, SQLite | demuestra | Que un programa puede ser un conjunto de oyentes de eventos, cada uno con una sola tarea pequeña que termina emitiendo el evento que espera el siguiente; y que emit() llama a sus oyentes de inmediato, así que solo un límite de planificación explícito da un turno al bucle de eventos. |
 | [`javascript-weird`](../../src/javascript-weird/README.md) | JavaScript, SQLite | demuestra | Que una clausura es una máquina de estados: una función más las variables junto a las que se creó, que un iterador hace avanzar un paso a la vez, con reduce como el único pliegue que no puede detenerse. |
 | [`LinqChallenge1`](../../src/LinqChallenge1/README.md) | C#, LINQ | demuestra | Que una cadena de métodos de LINQ puede expresar el programa completo. |
 | [`LinqChallenge2`](../../src/LinqChallenge2/README.md) | C#, LINQ | demuestra | Que la sintaxis de consulta de C# puede expresar el cálculo y ordenar sus efectos. |
@@ -331,9 +331,9 @@ flowchart TB
     accTitle: La programación con arreglos describe transformaciones en bloque sobre vectores completos y a menudo sustituye al flujo de control explícito
     accDescr: Una canalización de arreglos completos sin bucle. El arreglo de horas es 19, 16, 19, 11. Una suma acumulada da los totales 19, 35, 54, 65. Al comparar cada total con 40 se obtienen las banderas 1, 1, 0, 0. La suma de las banderas da 2. Añade 1 y obtienes 3 tarjetas que conservar. Si tomas 3 elementos del arreglo de horas, obtienes 19, 16, 19.
     H["horas: 19 16 19 11"] -->|"suma acumulada"| T["totales: 19 35 54 65"]
-    T -->|"compara cada total con 40"| F["40 como máximo: 1 1 0 0"]
+    T -->|"compara totales con 40"| F["40 como máximo: 1 1 0 0"]
     F -->|"suma las banderas y añade 1"| N["tarjetas que se conservan: 3"]
-    N -->|"toma 3 del arreglo de horas"| K["se conservan: 19 16 19"]
+    N -->|"toma 3 de las horas"| K["se conservan: 19 16 19"]
 ```
 
 Lee la imagen de arriba abajo. Cada paso es una operación sobre un arreglo completo. Ningún paso es un bucle. La comparación da una bandera para cada total, todas a la vez. Cada bandera indica si el total cumple la condición. Cuenta las banderas con valor 1 y añade uno. Ese es el número de tarjetas que se conservan, porque también se guarda la tarjeta con la que el total pasa de 40. [`apl`](../../src/apl/README.md) funciona así. Estos números solo son un ejemplo. La idea no depende de los símbolos de APL.

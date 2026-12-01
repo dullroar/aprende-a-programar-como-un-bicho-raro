@@ -185,7 +185,7 @@ msgstr "SET-UP, OPEN-SCRIPT: semilla, semana ISO, carpeta, archivo SQL"
 #: lessons/study-guides/languages/cobol.md:72
 msgctxt "s-2c871c0a2b8c-0033"
 msgid "OVER-FORTY? WS-TOTAL in 41 to 99"
-msgstr "OVER-FORTY? WS-TOTAL de 41 a 99"
+msgstr "OVER-FORTY? WS-TOTAL: 41 a 99"
 
 #: lessons/study-guides/languages/cobol.md:73
 msgctxt "s-1ea442a134b2-0034"
@@ -538,9 +538,9 @@ msgid "⟦SEP_0003⟧ The program needs ⟦CODE_0001⟧ and ⟦CODE_0002⟧ on t
 msgstr "⟦SEP_0003⟧ El programa necesita ⟦CODE_0001⟧ y ⟦CODE_0002⟧ en el anfitrión ⟦SEP_0004⟧ **permitido por la implementación** ⟦SEP_0005⟧ Son comandos del anfitrión, no de COBOL. ⟦SEP_0006⟧"
 
 #: lessons/study-guides/languages/cobol.md:204
-msgctxt "s-01ed67dd80a1-0104"
-msgid "Nothing in the two COBOL entries is merely *accidentally exploited*. ⟦CODE_0001⟧ has a documented place in the compiler's history, which is not the same as an accident. The label exists for programs like the [Make entry](⟦DEST_0002⟧), whose restart behavior nobody promised."
-msgstr "Nada en las dos entradas de COBOL es simplemente *aprovechado por accidente*. ⟦CODE_0001⟧ tiene un lugar documentado en la historia del compilador, que no es lo mismo que un accidente. La etiqueta existe para programas como la [entrada de Make](⟦DEST_0002⟧), cuyo comportamiento de reinicio nadie prometió."
+msgctxt "s-1e74978ccad3-0104"
+msgid "Nothing in the two COBOL entries is merely *accidentally exploited*. ⟦CODE_0001⟧ has a documented place in the compiler's history, which is not the same as an accident. The label exists for programs like the [Make entry](⟦DEST_0002⟧), whose use of the documented restart as a loop is the stunt."
+msgstr "Nada en las dos entradas de COBOL es simplemente *aprovechado por accidente*. ⟦CODE_0001⟧ tiene un lugar documentado en la historia del compilador, que no es lo mismo que un accidente. La etiqueta existe para programas como la [entrada de Make](⟦DEST_0002⟧), cuyo uso del reinicio documentado como bucle es el truco."
 
 #: lessons/study-guides/languages/cobol.md:206
 msgctxt "s-888032be3d46-0105"
@@ -605,7 +605,7 @@ msgstr "**Qué significa la etiqueta.** [Portabilidad, abstracción y costo](⟦
 #: lessons/study-guides/languages/cobol.md:221
 msgctxt "s-3af347d8d279-0117"
 msgid "**In the book.** The concept chapters are [What counts as a machine?](⟦DEST_0001⟧), [Control flow and continuations](⟦DEST_0002⟧), [Effects, errors and commitment](⟦DEST_0003⟧) and [Abstraction leaks and implementation dependence](⟦DEST_0004⟧). The language page is [COBOL](⟦DEST_0005⟧)."
-msgstr "**En el libro.** Los capítulos de conceptos son [¿Qué cuenta como máquina?](⟦DEST_0001⟧), [Flujo de control y continuaciones](⟦DEST_0002⟧), [Efectos, errores y confirmación](⟦DEST_0003⟧) y [Fugas de abstracción y dependencia de la implementación](⟦DEST_0004⟧). La página del lenguaje es [COBOL](⟦DEST_0005⟧)."
+msgstr "**En el libro.** Los capítulos de conceptos son [¿Qué cuenta como máquina?](⟦DEST_0001⟧), [Flujo de control y continuaciones](⟦DEST_0002⟧), [Efectos, errores y confirmación](⟦DEST_0003⟧) y [Fugas de abstracción y dependencia de la implementación](⟦DEST_0004⟧). La página del libro es [COBOL](⟦DEST_0005⟧)."
 
 #: lessons/study-guides/languages/cobol.md:223
 msgctxt "s-50944288ce61-0118"

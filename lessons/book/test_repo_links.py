@@ -165,7 +165,7 @@ class Identity(unittest.TestCase):
         good = {k: p.read_text(encoding="utf-8") for k, p in METADATA.items()}
         self.assertEqual(identity_problems(good, "es"), [])
         self.assertTrue(identity_problems(good, "en"), "the Spanish files must not pass as the English edition")
-        title_es, title_en = '"¡Aprende a programar como un bicho raro! v5"', '"Learn Programming the Weird Way! v5"'
+        title_es, title_en = '"¡Aprende a programar como un bicho raro! v6"', '"Learn Programming the Weird Way! v6"'
         for kind, old, new, expect in [
                 ("book", "lang: es-419", "lang: en-US", "lang is 'en-US'"),
                 ("curriculum", "lang: es-419", "lang: es-ES", "lang is 'es-ES'"),
@@ -193,6 +193,24 @@ class Identity(unittest.TestCase):
         build.set_language("en")
         self.assertEqual(repo_links.foreign_repo_links(english), [])
         self.assertEqual(repo_links.foreign_repo_links(spanish), [f"{BASE_ES}/blob/main/src/apl/README.md"])
+
+    def test_the_pointer_paragraphs_are_the_only_allowed_links_to_the_other_edition(self):
+        # Decision D1 of plan bow-es: the book prints four paragraphs (README, book, guides, curriculum) that point to the English
+        # documents. The four exact URLs pass. Any other URL of the English repository, or a longer URL, still fails.
+        build.set_language("es")
+        pointers = repo_links.IDENTITY["pointer_urls"].split()
+        self.assertEqual(len(pointers), 4)
+        for url in pointers:
+            self.assertTrue(url.startswith(BASE), url)
+            self.assertEqual(repo_links.foreign_repo_links(f'<a href="{url}">x</a>'), [], url)
+            self.assertEqual(repo_links.foreign_repo_links(f'<a href="{url}x">x</a>'), [url + "x"], url)
+        self.assertEqual(repo_links.foreign_repo_links(f'<a href="{BASE}/blob/HEAD/other.pdf">x</a>'), [f"{BASE}/blob/HEAD/other.pdf"])
+        self.assertEqual(repo_links.foreign_repo_links(f'<img src="{pointers[1]}">'), [])      # the exact URL is allowed wherever it is
+        build.set_language("en")
+        for url in repo_links.IDENTITY["pointer_urls"].split():                     # the English edition may point to the Spanish one
+            self.assertTrue(url.startswith(BASE_ES), url)
+            self.assertEqual(repo_links.foreign_repo_links(f'<a href="{url}">x</a>'), [], url)
+        build.set_language("es")
 
     def test_a_longer_repository_name_is_not_foreign(self):
         build.set_language("es")

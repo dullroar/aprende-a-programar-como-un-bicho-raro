@@ -49,3 +49,16 @@ entries:
   - {banned: "SQLite se encarga de cómo viaja el dato.", use: "SQLite es pura plomería.", scope: prose,    finding: F17}
   - {banned: "Letra pequeña, pero honesta",    use: "Letra chica, pero honesta",          scope: heading,  finding: F17}
   - {banned: "Psst, oye, chico",               use: "Pst, oye, tú",                       scope: prose,    finding: F17}
+  # Listener (decision of plan bow-es, step c02-polish-2: oyente)
+  - {banned: "escuchador",                     use: "oyente",                             scope: prose,    finding: F6 of the first page check}
+  - {banned: "escuchadores",                   use: "oyentes",                            scope: prose,    finding: F6 of the first page check}
+  - {banned: "Escuchador",                     use: "Oyente",                             scope: prose,    finding: F6 of the first page check}
+  - {banned: "Escuchadores",                   use: "Oyentes",                            scope: prose,    finding: F6 of the first page check}
+  - {banned: "escuchadora",                    use: "oyente",                             scope: prose,    finding: F6 of the first page check}
+  - {banned: "escuchadoras",                   use: "oyentes",                            scope: prose,    finding: F6 of the first page check}
+  # Eager evaluation (step c02-polish-2: one term, evaluación inmediata)
+  - {banned: "ansioso",                        use: "inmediato (evaluación inmediata)",   scope: prose,    finding: F8 of the first page check}
+  - {banned: "ansiosa",                        use: "inmediata (evaluación inmediata)",   scope: prose,    finding: F8 of the first page check}
+  - {banned: "ansiosos",                       use: "de evaluación inmediata",            scope: prose,    finding: F8 of the first page check}
+  - {banned: "ansiosas",                       use: "de evaluación inmediata",            scope: prose,    finding: F8 of the first page check}
+  - {banned: "Operadores ansiosos",            use: "Operadores de evaluación inmediata", scope: heading,  finding: F8 of the first page check}

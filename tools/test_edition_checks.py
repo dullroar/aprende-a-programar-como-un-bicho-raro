@@ -39,14 +39,40 @@ class EditionChecksTest(unittest.TestCase):
         # Step c24 (W2, CR-24): "comparados" and "comparado" are near a title but are not the title. Lower-case
         # descriptions stay free.
         failures = run("E17", "fail")
-        self.assertEqual([f[2] for f in failures], [3, 3])
+        # Plan bow-es, step c01 (X1): lines 6 to 8 are the start of a title, a near title of a guide ("Cómo leer programas
+        # adversariales") and the short title of a guide that is close to a chapter title.
+        self.assertEqual([f[2] for f in failures], [3, 3, 6, 7, 8])
 
     def test_e17_exact_titles_and_descriptions_pass(self):
         self.assertEqual(run("E17", "pass"), [])
 
-    def test_list_has_17_checks(self):
+    def test_e18_pointer_paragraphs_exact(self):
+        # Plan bow-es, step u01 (decision D1): the four English paragraphs pass by their exact text. A Spanish pointer, a changed
+        # address, a wrong language mark and an English paragraph at a fifth place all fail.
+        self.assertEqual(run("E18", "pass"), [])
+        failures = run("E18", "fail")
+        self.assertEqual(sorted((f[1], f[2]) for f in failures), [
+            ("README.md", 8), ("lessons/front-matter.md", 0), ("lessons/other.md", 1), ("lessons/study-guides/front-matter.md", 0)])
+
+    def test_e18_texts_are_the_decision(self):
+        # The four texts of the check are the `d01-...` lines of the decision record, word for word.
+        record = os.path.join(os.path.dirname(HERE), "plans", "bow-es", "records", "d01-decisions.md")
+        if not os.path.isfile(record):
+            self.skipTest("no decision record in this tree")
+        with open(record, encoding="utf-8") as fh:
+            lines = {ln.split(": ", 1)[0]: ln.split(": ", 1)[1].rstrip("\n") for ln in fh if ln.startswith("d01-")}
+        for en, (name, markdown) in edition_checks.POINTERS.items():
+            self.assertEqual(lines[name], markdown, name)
+
+    def test_e19_chapter_references_name_the_printed_number(self):
+        # Plan bow-es, step a01: the pass fixture has right numbers (and a link to a file that is not a chapter). The fail
+        # fixture has a wrong number with a label (line 3) and a wrong number in a table cell (line 6).
+        self.assertEqual(run("E19", "pass"), [])
+        self.assertEqual([f[2] for f in run("E19", "fail")], [3, 6])
+
+    def test_list_has_19_checks(self):
         ids = [cid for cid, _ in edition_checks.CHECKS]
-        self.assertEqual(ids, ["E%02d" % n for n in range(1, 18)])
+        self.assertEqual(ids, ["E%02d" % n for n in range(1, 20)])
         self.assertEqual(set(ids), set(edition_checks.FUNCS))
 
     def test_fixtures_exist(self):

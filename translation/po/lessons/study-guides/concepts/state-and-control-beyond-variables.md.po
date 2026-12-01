@@ -47,7 +47,7 @@ msgstr ""
 #: lessons/study-guides/concepts/state-and-control-beyond-variables.md:16
 msgctxt "s-0df4b1fffa4b-0005"
 msgid "**Scope limits.** The guide uses facts verified in the language guides and does not repeat their traces. It does not cover concurrency or the event loop (see [Events, callbacks and reactive control](⟦DEST_0001⟧)). Its source chapters are [What counts as a machine?](⟦DEST_0002⟧), [Control flow and continuations](⟦DEST_0003⟧) and [State beyond variables](⟦DEST_0004⟧). ⟦CODE_0005⟧ and AWK are cited here rather than given their own guide."
-msgstr "**Límites del alcance.** Esta guía usa hechos verificados en las guías de lenguaje y no repite sus trazas. No trata la concurrencia ni el bucle de eventos (consulta [Eventos, retrollamadas y control reactivo](⟦DEST_0001⟧)). Sus capítulos de origen son [¿Qué cuenta como máquina?](⟦DEST_0002⟧), [Flujo de control y continuaciones](⟦DEST_0003⟧) y [Estado más allá de las variables](⟦DEST_0004⟧). ⟦CODE_0005⟧ y AWK se citan aquí en lugar de tener su propia guía."
+msgstr "**Límites del alcance.** Esta guía usa hechos verificados en las guías de lenguaje y no repite sus trazas. No trata la concurrencia ni el bucle de eventos (consulta [Guía de estudio de eventos, retrollamadas y control reactivo](⟦DEST_0001⟧)). Sus capítulos de origen son [¿Qué cuenta como máquina?](⟦DEST_0002⟧), [Flujo de control y continuaciones](⟦DEST_0003⟧) y [Estado más allá de las variables](⟦DEST_0004⟧). ⟦CODE_0005⟧ y AWK se citan aquí en lugar de tener su propia guía."
 
 #: lessons/study-guides/concepts/state-and-control-beyond-variables.md:18
 msgctxt "s-d5bfdd7d989d-0006"
@@ -227,7 +227,7 @@ msgstr "Diagrama de un sistema de transición. El estado s se representa con bit
 #: lessons/study-guides/concepts/state-and-control-beyond-variables.md:75
 msgctxt "s-8623c5a11807-0041"
 msgid "Invariant I holds for s and for s′"
-msgstr "El invariante I se cumple en s y en s′"
+msgstr "Invariante I en s y en s′"
 
 #: lessons/study-guides/concepts/state-and-control-beyond-variables.md:76
 msgctxt "s-d7e20ddabb75-0042"
@@ -252,7 +252,7 @@ msgstr "Entrada de datos o evento (si hay)"
 #: lessons/study-guides/concepts/state-and-control-beyond-variables.md:79
 msgctxt "s-79960f292197-0046"
 msgid "observable effect or result (if any)"
-msgstr "Efecto o resultado observable (si hay)"
+msgstr "Efecto o salida observable (si hay)"
 
 #: lessons/study-guides/concepts/state-and-control-beyond-variables.md:82
 msgctxt "s-670cb045f89d-0047"
@@ -265,9 +265,9 @@ msgid "Trace one run"
 msgstr "Traza una ejecución"
 
 #: lessons/study-guides/concepts/state-and-control-beyond-variables.md:86
-msgctxt "s-a4d90e1c21cc-0049"
-msgid "With hours 15, 19, 12, here is the *same machine* in three substances. Each was verified by running a scratch copy in the sandbox."
-msgstr "Con las horas 15, 19, 12, aquí está la *misma máquina* en tres sustancias. Cada una se verificó ejecutando una copia de prueba en el entorno aislado."
+msgctxt "s-3d3d555b3ecb-0049"
+msgid "With hours 15, 19, 12, here is the *same machine* in three substrates. Each was verified by running a scratch copy in the sandbox."
+msgstr "Con las horas 15, 19, 12, aquí está la *misma máquina* en tres sustratos. Cada una se verificó ejecutando una copia de prueba en el entorno aislado."
 
 #: lessons/study-guides/concepts/state-and-control-beyond-variables.md:88
 msgctxt "s-d778df563de8-0050"
@@ -295,9 +295,9 @@ msgid "⟦SEP_0002⟧ card 3 (12) ⟦SEP_0003⟧ **FINISH-RUN**, 93 (the add ove
 msgstr "⟦SEP_0002⟧ tarjeta 3 (12) ⟦SEP_0003⟧ **FINISH-RUN**, 93 (la suma se desbordó y dejó 93) ⟦SEP_0004⟧ tres archivos, 46 ⟦SEP_0005⟧ 46, ⟦CODE_0001⟧ (un comentario: detenerse) ⟦SEP_0006⟧"
 
 #: lessons/study-guides/concepts/state-and-control-beyond-variables.md:95
-msgctxt "s-89e9682acaa6-0055"
-msgid "Read across. Three different substances hold the same facts: a jump target and a number, a set of files, a position on a tape. The invariant \"the total equals the sum of the hours\" is true in every column, but you must *compute* it differently. In COBOL it is ⟦CODE_0001⟧ until the overflow. In Make it is the length of the ⟦CODE_0002⟧ list built from the files. In Ex it is the number under the mark."
-msgstr "Lee en horizontal. Tres sustancias distintas guardan los mismos datos: un destino de salto y un número, un conjunto de archivos, una posición en una cinta. El invariante \"el total es igual a la suma de las horas\" es cierto en todas las columnas, pero hay que *calcularlo* de forma distinta. En COBOL es ⟦CODE_0001⟧ hasta el desbordamiento. En Make es la longitud de la lista ⟦CODE_0002⟧ construida a partir de los archivos. En Ex es el número que está bajo la marca."
+msgctxt "s-a1f9e0748539-0055"
+msgid "Read across. Three different substrates hold the same facts: a jump target and a number, a set of files, a position on a tape. The invariant \"the total equals the sum of the hours\" is true in every column, but you must *compute* it differently. In COBOL it is ⟦CODE_0001⟧ until the overflow. In Make it is the length of the ⟦CODE_0002⟧ list built from the files. In Ex it is the number under the mark."
+msgstr "Lee en horizontal. Tres sustratos distintos guardan los mismos datos: un destino de salto y un número, un conjunto de archivos, una posición en una cinta. El invariante \"el total es igual a la suma de las horas\" es cierto en todas las columnas, pero hay que *calcularlo* de forma distinta. En COBOL es ⟦CODE_0001⟧ hasta el desbordamiento. En Make es la longitud de la lista ⟦CODE_0002⟧ construida a partir de los archivos. En Ex es el número que está bajo la marca."
 
 #: lessons/study-guides/concepts/state-and-control-beyond-variables.md:97
 msgctxt "s-6edbaeae4c9d-0056"
@@ -382,7 +382,7 @@ msgstr "⟦SEP_0004⟧ [B4. Make: quita la operación sin efecto y sobrescribe e
 #: lessons/study-guides/concepts/state-and-control-beyond-variables.md:121
 msgctxt "s-3c1655a695e4-0072"
 msgid "⟦SEP_0003⟧ [B5. CMake: mutate the literal](⟦DEST_0001⟧) ⟦SEP_0004⟧ Shorten the 41-⟦CODE_0002⟧ literal. ⟦SEP_0005⟧ The stop rule moves, because the literal *is* the rule. ⟦SEP_0006⟧"
-msgstr "⟦SEP_0003⟧ [B5. CMake: muta el literal](⟦DEST_0001⟧) ⟦SEP_0004⟧ Acorta el literal de 41 ⟦CODE_0002⟧. ⟦SEP_0005⟧ La regla de parada se mueve, porque el literal *es* la regla. ⟦SEP_0006⟧"
+msgstr "⟦SEP_0003⟧ [B5. CMake: modifica el literal](⟦DEST_0001⟧) ⟦SEP_0004⟧ Acorta el literal de 41 ⟦CODE_0002⟧. ⟦SEP_0005⟧ La regla de parada se mueve, porque el literal *es* la regla. ⟦SEP_0006⟧"
 
 #: lessons/study-guides/concepts/state-and-control-beyond-variables.md:122
 msgctxt "s-32694e1849d2-0073"
@@ -420,9 +420,9 @@ msgid "⟦SEP_0003⟧ ⟦CODE_0001⟧ holds the parse offset and may be written 
 msgstr "⟦SEP_0003⟧ ⟦CODE_0001⟧ contiene el desplazamiento de análisis y se puede escribir ⟦SEP_0004⟧ **garantizado**: existe ⟦SEP_0005⟧ Adónde apunta después de ⟦CODE_0002⟧ depende del sistema. ⟦SEP_0006⟧"
 
 #: lessons/study-guides/concepts/state-and-control-beyond-variables.md:132
-msgctxt "s-88c9c87b7b38-0080"
-msgid "⟦SEP_0001⟧ Make re-executes itself after remaking an included makefile ⟦SEP_0002⟧ **implementation-permitted** ⟦SEP_0003⟧ GNU Make's documented behavior. ⟦SEP_0004⟧"
-msgstr "⟦SEP_0001⟧ Make se vuelve a ejecutar a sí mismo después de rehacer un makefile incluido ⟦SEP_0002⟧ **permitido por la implementación** ⟦SEP_0003⟧ Comportamiento documentado de GNU Make. ⟦SEP_0004⟧"
+msgctxt "s-556262373dba-0080"
+msgid "⟦SEP_0001⟧ Make re-executes itself after remaking an included makefile ⟦SEP_0002⟧ **guaranteed** ⟦SEP_0003⟧ GNU Make's documented behavior. The stunt is the use of the restart as a loop. ⟦SEP_0004⟧"
+msgstr "⟦SEP_0001⟧ Make se vuelve a ejecutar a sí mismo después de rehacer un makefile incluido ⟦SEP_0002⟧ **garantizado** ⟦SEP_0003⟧ Comportamiento documentado de GNU Make. El truco es usar el reinicio como bucle. ⟦SEP_0004⟧"
 
 #: lessons/study-guides/concepts/state-and-control-beyond-variables.md:133
 msgctxt "s-7a4464620cd6-0081"
@@ -487,7 +487,7 @@ msgstr "**Demanda y pereza.** [Evaluación, demanda y pereza](⟦DEST_0001⟧) p
 #: lessons/study-guides/concepts/state-and-control-beyond-variables.md:149
 msgctxt "s-07d908ea1cf1-0093"
 msgid "**Events.** [Events, callbacks and reactive control](⟦DEST_0001⟧) asks who owns the next turn."
-msgstr "**Eventos.** [Eventos, retrollamadas y control reactivo](⟦DEST_0001⟧) pregunta quién es dueño del turno siguiente."
+msgstr "**Eventos.** [Guía de estudio de eventos, retrollamadas y control reactivo](⟦DEST_0001⟧) pregunta quién es dueño del turno siguiente."
 
 #: lessons/study-guides/concepts/state-and-control-beyond-variables.md:150
 msgctxt "s-5a3756a43cfb-0094"

@@ -94,7 +94,7 @@ Consulta los [ejercicios](../exercises.md#b10-lisp-cambia-la-combinación-de-mé
 
 ## ¿En qué circunstancias esta idea terrible se volvería razonable?
 
-Cuando el "bucle" es en realidad *un conjunto de participantes registrados de manera independiente* (complementos, validadores, escuchadores de eventos) y el lenguaje te da una regla para combinarlos. Usar cinco clases vacías para contar hasta cinco es una pirueta; usar `or` para encontrar el primer escuchador de eventos que acepta un evento es el diseño previsto.
+Cuando el "bucle" es en realidad *un conjunto de participantes registrados de manera independiente* (complementos, validadores, oyentes de eventos (*listener*)) y el lenguaje te da una regla para combinarlos. Usar cinco clases vacías para contar hasta cinco es una pirueta; usar `or` para encontrar el primer oyente de eventos que acepta un evento es el diseño previsto.
 
 <!-- BEGIN GENERATED program-flow:languages/lisp.md -->
 ## Cómo se ejecuta cada programa

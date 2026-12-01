@@ -30,3 +30,5 @@ lessons/study-guides/chapters.txt  # P3B-005: entries in the Spanish layout (dat
 lessons/book/guide-dependencies.json  # P3B-005: source-path keys in the Spanish layout (data: never in the scratch-proof layer)
 lessons/book/book.es.css  # P5-004: Spanish-only print rule for the seven-column summary, added by build.py when the language is not English (book.css stays English-identical)
 lessons/book/link-hosts.txt  # c14: es.wikipedia.org added (decision D5); the Spanish edition links Spanish Wikipedia
+lessons/book/test_outline.py  # bow-es u01: the outline test in this edition's names (cs.P) and the Spanish part titles of decision D2
+lessons/book/test_chapter_references.py  # bow-es u01: chapter references with the Spanish label (Cap.) and this edition's file names

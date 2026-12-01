@@ -540,6 +540,13 @@ class TestI13(Base):
         es = "# T\n\nUsa `hacer todo` aquí.\n\n```text\nTotal: 41\n```\n"
         self.assertFires(inv.i13_text(self.EN, es, "t.md"), "I13")
 
+    def test_an_escaped_pipe_in_a_code_span_equals_a_bare_pipe(self):
+        """The layout escapes a bare pipe in a table-row span (SI-049); the span is the same code."""
+        en = "| A | B |\n| - | - |\n| x | `a|b` |\n"
+        es = "| A | B |\n| - | - |\n| x | `a\\|b` |\n"
+        self.assertEqual([], inv.i13_text(en, es, "t.md"))
+        self.assertFires(inv.i13_text(en, es.replace("a\\|b", "a\\|c"), "t.md"), "I13")
+
     def test_fail_dropped_fence(self):
         self.assertFires(inv.i13_text(self.EN, "# T\n\nUsa `make all` aquí.\n", "t.md"), "I13")
 

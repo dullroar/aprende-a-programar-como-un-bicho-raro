@@ -14,18 +14,13 @@ msgstr "¡Aprende a programar como un bicho raro!"
 
 #: lessons/README.md:3
 msgctxt "s-7548bf880648-0001"
-msgid ""
-"*Programs you shouldn't write. Language features you should understand.*"
-msgstr ""
-"*Programas que no deberías escribir. Características de los lenguajes que sí"
-" deberías entender.*"
+msgid "*Programs you shouldn't write. Language features you should understand.*"
+msgstr "*Programas que no deberías escribir. Características de los lenguajes que sí deberías entender.*"
 
 #: lessons/README.md:5
 msgctxt "s-a0d25cbe9991-0002"
 msgid "Start here: **[Intro: why these lessons exist](⟦DEST_0001⟧)**"
-msgstr ""
-"Empieza aquí: **[Introducción: por qué existen estas "
-"lecciones](⟦DEST_0001⟧)**"
+msgstr "Empieza aquí: **[Introducción: por qué existen estas lecciones](⟦DEST_0001⟧)**"
 
 #: lessons/README.md:7
 msgctxt "s-caa82d8768b6-0003"
@@ -39,91 +34,60 @@ msgstr "⟦SEP_0002⟧ Por objetivo ⟦SEP_0003⟧ [goals.md](⟦DEST_0001⟧) �
 
 #: lessons/README.md:10
 msgctxt "s-f08e38c3d757-0005"
-msgid ""
-"⟦SEP_0002⟧ By computer science concept ⟦SEP_0003⟧ [cs/](⟦DEST_0001⟧) "
-"⟦SEP_0004⟧"
-msgstr ""
-"⟦SEP_0002⟧ Por concepto de informática ⟦SEP_0003⟧ [cs/](⟦DEST_0001⟧) "
-"⟦SEP_0004⟧"
+msgid "⟦SEP_0002⟧ By computer science concept ⟦SEP_0003⟧ [cs/](⟦DEST_0001⟧) ⟦SEP_0004⟧"
+msgstr "⟦SEP_0002⟧ Por concepto de informática ⟦SEP_0003⟧ [cs/](⟦DEST_0001⟧) ⟦SEP_0004⟧"
 
 #: lessons/README.md:11
 msgctxt "s-2c5ddb782d50-0006"
 msgid "⟦SEP_0002⟧ By language ⟦SEP_0003⟧ [languages/](⟦DEST_0001⟧) ⟦SEP_0004⟧"
-msgstr ""
-"⟦SEP_0002⟧ Por lenguaje ⟦SEP_0003⟧ [languages/](⟦DEST_0001⟧) ⟦SEP_0004⟧"
+msgstr "⟦SEP_0002⟧ Por lenguaje ⟦SEP_0003⟧ [languages/](⟦DEST_0001⟧) ⟦SEP_0004⟧"
 
 #: lessons/README.md:12
 msgctxt "s-3c4b2d075381-0007"
-msgid ""
-"⟦SEP_0002⟧ By solution pattern ⟦SEP_0003⟧ [patterns.md](⟦DEST_0001⟧) "
-"⟦SEP_0004⟧"
-msgstr ""
-"⟦SEP_0002⟧ Por patrón de solución ⟦SEP_0003⟧ [patterns.md](⟦DEST_0001⟧) "
-"⟦SEP_0004⟧"
+msgid "⟦SEP_0002⟧ By solution pattern ⟦SEP_0003⟧ [patterns.md](⟦DEST_0001⟧) ⟦SEP_0004⟧"
+msgstr "⟦SEP_0002⟧ Por patrón de solución ⟦SEP_0003⟧ [patterns.md](⟦DEST_0001⟧) ⟦SEP_0004⟧"
 
 #: lessons/README.md:13
 msgctxt "s-dc32640c68df-0008"
-msgid ""
-"⟦SEP_0002⟧ Problems overcome ⟦SEP_0003⟧ [problems-overcome.md](⟦DEST_0001⟧) "
-"⟦SEP_0004⟧"
-msgstr ""
-"⟦SEP_0002⟧ Problemas superados ⟦SEP_0003⟧ [problems-"
-"overcome.md](⟦DEST_0001⟧) ⟦SEP_0004⟧"
+msgid "⟦SEP_0002⟧ Problems overcome ⟦SEP_0003⟧ [problems-overcome.md](⟦DEST_0001⟧) ⟦SEP_0004⟧"
+msgstr "⟦SEP_0002⟧ Problemas superados ⟦SEP_0003⟧ [problems-overcome.md](⟦DEST_0001⟧) ⟦SEP_0004⟧"
 
 #: lessons/README.md:14
 msgctxt "s-ece11e83a456-0009"
-msgid ""
-"⟦SEP_0002⟧ Blocking problems ⟦SEP_0003⟧ [blocking-problems.md](⟦DEST_0001⟧) "
-"⟦SEP_0004⟧"
-msgstr ""
-"⟦SEP_0002⟧ Problemas bloqueantes ⟦SEP_0003⟧ [blocking-"
-"problems.md](⟦DEST_0001⟧) ⟦SEP_0004⟧"
+msgid "⟦SEP_0002⟧ Blocking problems ⟦SEP_0003⟧ [blocking-problems.md](⟦DEST_0001⟧) ⟦SEP_0004⟧"
+msgstr "⟦SEP_0002⟧ Problemas bloqueantes ⟦SEP_0003⟧ [blocking-problems.md](⟦DEST_0001⟧) ⟦SEP_0004⟧"
 
 #: lessons/README.md:15
 msgctxt "s-56becb08d3cc-0010"
 msgid "⟦SEP_0002⟧ Exercises ⟦SEP_0003⟧ [exercises.md](⟦DEST_0001⟧) ⟦SEP_0004⟧"
-msgstr ""
-"⟦SEP_0002⟧ Ejercicios ⟦SEP_0003⟧ [exercises.md](⟦DEST_0001⟧) ⟦SEP_0004⟧"
+msgstr "⟦SEP_0002⟧ Ejercicios ⟦SEP_0003⟧ [exercises.md](⟦DEST_0001⟧) ⟦SEP_0004⟧"
 
 #: lessons/README.md:16
 msgctxt "s-44949e9a117a-0011"
-msgid ""
-"⟦SEP_0002⟧ Index of concepts, languages and entries ⟦SEP_0003⟧ "
-"[index.md](⟦DEST_0001⟧) ⟦SEP_0004⟧"
-msgstr ""
-"⟦SEP_0002⟧ Índice de conceptos, lenguajes y entradas ⟦SEP_0003⟧ "
-"[index.md](⟦DEST_0001⟧) ⟦SEP_0004⟧"
+msgid "⟦SEP_0002⟧ Index of concepts, languages and entries ⟦SEP_0003⟧ [index.md](⟦DEST_0001⟧) ⟦SEP_0004⟧"
+msgstr "⟦SEP_0002⟧ Índice de conceptos, lenguajes y entradas ⟦SEP_0003⟧ [index.md](⟦DEST_0001⟧) ⟦SEP_0004⟧"
 
 #: lessons/README.md:17
 msgctxt "s-157b20b061a0-0012"
-msgid ""
-"⟦SEP_0002⟧ **Study guides**: traces, predictions and evidence for advanced "
-"readers ⟦SEP_0003⟧ [study-guides/](⟦DEST_0001⟧) ⟦SEP_0004⟧"
-msgstr ""
-"⟦SEP_0002⟧ **Guías de estudio**: trazas, predicciones y evidencia para "
-"lectores avanzados ⟦SEP_0003⟧ [study-guides/](⟦DEST_0001⟧) ⟦SEP_0004⟧"
+msgid "⟦SEP_0002⟧ **Study guides**: traces, predictions and evidence for advanced readers ⟦SEP_0003⟧ [study-guides/](⟦DEST_0001⟧) ⟦SEP_0004⟧"
+msgstr "⟦SEP_0002⟧ **Guías de estudio**: trazas, predicciones y evidencia para lectores avanzados ⟦SEP_0003⟧ [study-guides/](⟦DEST_0001⟧) ⟦SEP_0004⟧"
 
 #: lessons/README.md:18
 msgctxt "s-926c639f471e-0013"
-msgid ""
-"⟦SEP_0002⟧ **Curriculum**: a 16-week course that sequences the chapters, "
-"guides and exercises ⟦SEP_0003⟧ [docs/curriculum.md](⟦DEST_0001⟧) ⟦SEP_0004⟧"
-msgstr ""
-"⟦SEP_0002⟧ **Programa del curso**: un curso de 16 semanas que ordena los "
-"capítulos, las guías y los ejercicios ⟦SEP_0003⟧ "
-"[docs/curriculum.md](⟦DEST_0001⟧) ⟦SEP_0004⟧"
+msgid "⟦SEP_0002⟧ **Curriculum**: a 16-week course that sequences the chapters, guides and exercises ⟦SEP_0003⟧ [docs/curriculum.md](⟦DEST_0001⟧) ⟦SEP_0004⟧"
+msgstr "⟦SEP_0002⟧ **Programa del curso**: un curso de 16 semanas que ordena los capítulos, las guías y los ejercicios ⟦SEP_0003⟧ [docs/curriculum.md](⟦DEST_0001⟧) ⟦SEP_0004⟧"
 
 #: lessons/README.md:20
-msgctxt "s-ebdc1cf86cb6-0014"
+msgctxt "s-61baa560d762-0014"
+msgid "In the printed book the pages above form four parts. Part I, Concepts: the map \"By computer science concept\" and chapters 1 to 10. Part II, Languages: the map \"By language\" and chapters 11 to 25. Part III, Patterns and problems: the map \"By solution pattern\", \"Problems overcome\" (chapter 26) and \"Blocking problems\" (chapter 27). Part IV, Practice: \"Exercises\" (chapter 28) and \"Answer key\" (chapter 29). The introduction and the maps have no chapter number."
+msgstr "En el libro impreso, las páginas anteriores forman cuatro partes. Parte I, Conceptos: el mapa \"Por concepto de informática\" y los capítulos 1 a 10. Parte II, Lenguajes: el mapa \"Por lenguaje\" y los capítulos 11 a 25. Parte III, Patrones y problemas: el mapa \"Por patrón de solución\", \"Problemas superados\" (capítulo 26) y \"Problemas de bloqueo\" (capítulo 27). Parte IV, Práctica: \"Ejercicios\" (capítulo 28) y \"Solucionario\" (capítulo 29). La introducción y los mapas no tienen número de capítulo."
+
+#: lessons/README.md:22
+msgctxt "s-ebdc1cf86cb6-0015"
 msgid "Back to the [challenge](⟦DEST_0001⟧)."
 msgstr "Vuelve al [reto](⟦DEST_0001⟧)."
 
-#: lessons/README.md:22
-msgctxt "s-af737bbdff5b-0015"
-msgid ""
-"For publication commands, see [Building the book](⟦DEST_0001⟧), [Building "
-"the study guides](⟦DEST_0002⟧) and [Building the curriculum](⟦DEST_0003⟧)."
-msgstr ""
-"Para los comandos de publicación, consulta [Construcción del "
-"libro](⟦DEST_0001⟧), [Construcción de las guías de estudio](⟦DEST_0002⟧) y "
-"[Construcción del programa del curso](⟦DEST_0003⟧)."
+#: lessons/README.md:24
+msgctxt "s-af737bbdff5b-0016"
+msgid "For publication commands, see [Building the book](⟦DEST_0001⟧), [Building the study guides](⟦DEST_0002⟧) and [Building the curriculum](⟦DEST_0003⟧)."
+msgstr "Para los comandos de publicación, consulta [Compilación del libro](⟦DEST_0001⟧), [Compilación de las guías de estudio](⟦DEST_0002⟧) y [Compilación del programa del curso](⟦DEST_0003⟧)."

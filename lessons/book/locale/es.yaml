@@ -268,6 +268,16 @@ identity:
   study_guides_stem: "aprende-a-programar-como-un-bicho-raro-guias-de-estudio"
   curriculum_stem: "programa-del-curso"
   toc_title: "Contenido"                                    # the PDF's table of contents heading
+  pointer_urls: "https://github.com/dullroar/learn-programming-the-weird-way#readme https://github.com/dullroar/learn-programming-the-weird-way/blob/HEAD/learn-programming-the-weird-way.pdf https://github.com/dullroar/learn-programming-the-weird-way/blob/HEAD/learn-programming-the-weird-way-study-guides.pdf https://github.com/dullroar/learn-programming-the-weird-way/blob/HEAD/curriculum.pdf"   # the one link to the other edition that the book prints: the four pointer paragraphs (decision D1 of plan bow-es), exact URLs
+
+# lessons/book/build.py: los títulos de las partes del índice (decisión D2 de la edición) y las dos expresiones que imprime `build.py --outline`.
+outline:
+  part_1: "Parte I: Conceptos"
+  part_2: "Parte II: Lenguajes"
+  part_3: "Parte III: Patrones y problemas"
+  part_4: "Parte IV: Práctica"
+  no_number: "sin número"
+  front_and_back: "inicio y final"
 
 # BEGIN GENERATED paths (tools/pathmap.py --write; do not edit by hand)
 paths:

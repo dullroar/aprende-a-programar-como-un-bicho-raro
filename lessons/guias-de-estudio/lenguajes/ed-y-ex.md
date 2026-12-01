@@ -87,7 +87,7 @@ flowchart TD
     C --> D["Imprime la fila: la tarjeta y el total en la línea de la cinta bajo la marca t"]
     D --> E["Copia la instrucción de esa línea de la cinta en el registro n y elimina la tarjeta usada"]
     E --> F{{"Ejecución @n: ¿qué dice la línea de la cinta?"}}
-    F -->|"@a: el total no pasa de 40"| B
+    F -->|"@a: total no pasa de 40"| B
     F -->|"una comilla: un comentario, el total pasa de 40"| G["No se ejecuta nada: el script termina y el lanzador carga las filas"]
 ```
 
@@ -104,7 +104,7 @@ En GNU ed 1.20.1 y Vim Ex 9.1, los lanzadores con `DICE="5 9 2 0 0"` reprodujero
 La copia de trabajo imprimió el búfer (`,p`) después de cada etapa:
 
 ```text
-after step 1 (categories are addresses):        after step 2 (hours as rewrite rules):
+después del paso 1 (las categorías son direcciones):        después del paso 2 (las horas como reglas de reescritura):
 Reuniones 5                                      Reuniones 15 xxxxxxxxxxxxxxx
 Programación 9                                        Programación 19 xxxxxxxxxxxxxxxxxxx
 Depuración 2                                     Depuración 12 xxxxxxxxxxxx

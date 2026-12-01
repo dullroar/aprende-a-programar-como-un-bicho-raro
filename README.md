@@ -3,7 +3,9 @@
 > **40 retos en 29 lenguajes**
 <!-- Keep this line current whenever an entry is added: challenges = the folders in src/; languages = the distinct ids that entries list under `languages:` (the same languages as the book's Índice de lenguajes). `python lessons/book/build.py --check` prints both numbers and warns when this line is stale. -->
 
-Una serie de respuestas a un reto de código que se transformó en un conjunto de ejercicios educativos sobre lenguajes de programación y sobre cómo pensar en ellos. **Nuevo: [*¡Aprende a programar como un bicho raro!*](lessons/README.md)**, un conjunto de lecciones basadas en estos ejemplos. El libro se numera desde la v3 (la v5 añade los objetivos, los resultados de cada capítulo y lección, y un eje de seguridad; la v4 añadió una imagen de cómo se ejecuta cada programa y un capítulo sobre eventos): consulta [qué añadió cada versión](lessons/book/VERSIONS.md).
+**Prefer to read in English?** This is the Spanish edition of *Learn Programming the Weird Way!* The original English project starts at its [README](https://github.com/dullroar/learn-programming-the-weird-way#readme).
+
+Una serie de respuestas a un reto de código que se transformó en un conjunto de ejercicios educativos sobre lenguajes de programación y sobre cómo pensar en ellos. **Nuevo: [*¡Aprende a programar como un bicho raro!*](lessons/README.md)**, un conjunto de lecciones basadas en estos ejemplos. El libro se numera desde la v3 (la v6 añade una estructura de cuatro partes con los mismos números de capítulo en los tres documentos; la v5 añade los objetivos, los resultados de cada capítulo y lección, y un eje de seguridad; la v4 añadió una imagen de cómo se ejecuta cada programa y un capítulo sobre eventos): consulta [qué añadió cada versión](lessons/book/VERSIONS.md).
 
 Esta es la edición en español de [*Learn Programming the Weird Way!*](https://github.com/dullroar/learn-programming-the-weird-way).
 
@@ -29,7 +31,7 @@ Sabes que quieres escribir código maravillosamente malo. **Claro que sí lo sab
 
 ## ¿Quieres aprender de él?
 
-**[¡Aprende a programar como un bicho raro!](lessons/README.md)** *Programas que no deberías escribir. Características de los lenguajes que sí deberías entender.* Lecciones por [objetivos](lessons/objetivos.md), por [concepto de informática](lessons/informatica/README.md), por [lenguaje](lessons/lenguajes/README.md) (incluidos [el `ALTER` de COBOL](lessons/lenguajes/cobol.md#alter) y [APL en la pizarra](lessons/lenguajes/apl.md)) y por [patrón de solución](lessons/patrones.md), además de [problemas superados](lessons/problemas-superados.md), [problemas bloqueantes](lessons/problemas-bloqueantes.md) y [ejercicios](lessons/exercises.md) que puedes ejecutar en un contenedor.
+**[¡Aprende a programar como un bicho raro!](lessons/README.md)** *Programas que no deberías escribir. Características de los lenguajes que sí deberías entender.* Lecciones por [objetivos](lessons/objetivos.md), por [concepto de informática](lessons/informatica/README.md), por [lenguaje](lessons/lenguajes/README.md) (incluidos [el `ALTER` de COBOL](lessons/lenguajes/cobol.md#alter) y [APL en la pizarra](lessons/lenguajes/apl.md)) y por [patrón de solución](lessons/patrones.md), además de [problemas superados](lessons/problemas-superados.md), [problemas bloqueantes](lessons/problemas-bloqueantes.md) y [ejercicios](lessons/exercises.md) que puedes ejecutar en un contenedor. El libro impreso tiene cuatro partes: Conceptos (capítulos 1 a 10), Lenguajes (capítulos 11 a 25), Patrones y problemas (capítulos 26 y 27) y Práctica (capítulos 28 y 29). La introducción y los mapas no tienen número de capítulo.
 
 Puedes leer el libro completo ([PDF](aprende-a-programar-como-un-bicho-raro.pdf), [EPUB](aprende-a-programar-como-un-bicho-raro.epub)) y sus guías de estudio ([PDF](aprende-a-programar-como-un-bicho-raro-guias-de-estudio.pdf), [EPUB](aprende-a-programar-como-un-bicho-raro-guias-de-estudio.epub)) sin conexión.
 
@@ -72,7 +74,7 @@ Cada entrada compila la misma demo pequeña: inventa algunas tarjetas de horas d
 | **Java** | Ken | Un solo `for` sin cuerpo; una clase anónima guarda el estado del bucle | El mismo truco del bucle sin cuerpo, al estilo de Java | [`src/JavaChallenge1`](src/JavaChallenge1/README.md) |
 | **JavaScript** | Jim | El `for` sin cuerpo del original, en Node.js: un objeto para el estado, `node:sqlite` y un temporizador que hace pulsar la línea DEMO ONLY en una terminal | Las cláusulas `for`, el operador coma y el bucle de eventos | [`src/javascript`](src/javascript/README.md) |
 | **JavaScript, más raro** | Jim | Sin sentencia de bucle. Tres clausuras (*closures*: funciones que conservan las variables del lugar donde se crearon) hacen las tarjetas y una canalización de iteradores las demanda una por una. `reduce` suma la lista terminada, porque no puede detenerse antes de tiempo | Clausuras, iteración perezosa y por qué `reduce` no puede detenerse | [`src/javascript-weird`](src/javascript-weird/README.md) |
-| **JavaScript, dirigido por eventos** | Jim | Sin sentencia de bucle y sin canalización. Diez escuchadores de eventos en un mismo `EventEmitter` forman todo el programa, y cada uno emite el evento que espera el siguiente. `setImmediate` da un turno al bucle de eventos entre tarjetas, así que la pila de llamadas nunca crece | Eventos, retrollamadas (*callbacks*: funciones que pasas a otro código para que las llame después), el bucle de eventos y por qué un `emit()` síncrono no es asíncrono | [`src/javascript-events`](src/javascript-events/README.md) |
+| **JavaScript, dirigido por eventos** | Jim | Sin sentencia de bucle y sin canalización. Diez oyentes de eventos en un mismo `EventEmitter` forman todo el programa, y cada uno emite el evento que espera el siguiente. `setImmediate` da un turno al bucle de eventos entre tarjetas, así que la pila de llamadas nunca crece | Eventos, retrollamadas (*callbacks*: funciones que pasas a otro código para que las llame después), el bucle de eventos y por qué un `emit()` síncrono no es asíncrono | [`src/javascript-events`](src/javascript-events/README.md) |
 | **Kotlin** | Ken | El mismo reto, construido como una secuencia | El mismo truco, con los constructores de secuencias de Kotlin | [`src/KotlinChallenge1`](src/KotlinChallenge1/README.md) |
 | **LINQ, cadena fluida** | Jim | Una sola cadena de métodos LINQ es todo el programa | Cadenas de métodos LINQ, de principio a fin | [`src/LinqChallenge1`](src/LinqChallenge1/README.md) |
 | **LINQ, expresión de consulta** | Jim | Casi todas las líneas son `from`/`where`/`let`/`select` | Sintaxis de consulta de C#, llevada hasta donde da de sí | [`src/LinqChallenge2`](src/LinqChallenge2/README.md) |
@@ -137,7 +139,7 @@ src/
   tar-gnu-weird/              # GNU tar: los puntos de control son el reloj de una máquina de estados
   javascript/                 # JavaScript (Node.js): el for sin cuerpo del original
   javascript-weird/           # JavaScript (Node.js): clausuras y un iterador perezoso, sin sentencia de bucle
-  javascript-events/          # JavaScript (Node.js): diez escuchadores en un EventEmitter, sin sentencia de bucle
+  javascript-events/          # JavaScript (Node.js): diez oyentes en un EventEmitter, sin sentencia de bucle
   forth/                      # Forth: un solo begin ... until y una tubería hacia SQLite
   forth-weird/                # Forth: sin palabras de control de flujo; el bucle rebobina >in
   lisp/                       # Common Lisp: una sola forma LOOP

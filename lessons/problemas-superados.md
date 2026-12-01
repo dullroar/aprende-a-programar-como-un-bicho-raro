@@ -18,7 +18,7 @@ El reto permite una sola sentencia. Estas filas tratan de encajar un programa co
 | **Python** | Sin bucles `;` ni expresiones de sentencia | `iter(<lambda>, False)` más tuplas y `[-1]` | Expresiones que hacen el papel de sentencias |
 | **Kotlin** | Sin `for(;;)` | `generateSequence`, que termina en null | Una secuencia es un bucle |
 | **JavaScript** (`javascript`) | Después de `let i = ...` en un encabezado `for`, una coma inicia el siguiente *declarador*; no es el operador coma, así que el inicializador no puede ejecutar además sentencias | El objeto de estado pasa por una función flecha que lo termina con el operador coma | Reconoce qué coma tienes |
-| **JavaScript** (`javascript-events`) | `emit()` ejecuta sus escuchadores de eventos (*listeners*, funciones que reaccionan a un evento) antes de retornar, así que una cadena de eventos es una recursión con un nivel más por cada tarjeta, y un throw en un escuchador de eventos llega a quien hizo la llamada | `setImmediate` entre tarjetas, así que la pila se desenrolla, y un `try` en cada escuchador de eventos que convierte un throw en un evento `failed` | Identifica qué llamadas retornan antes de que empiece la siguiente |
+| **JavaScript** (`javascript-events`) | `emit()` ejecuta sus oyentes de eventos (*listeners*, funciones que reaccionan a un evento) antes de retornar, así que una cadena de eventos es una recursión con un nivel más por cada tarjeta, y un throw en un oyente de eventos llega a quien hizo la llamada | `setImmediate` entre tarjetas, así que la pila se desenrolla, y un `try` en cada oyente de eventos que convierte un throw en un evento `failed` | Identifica qué llamadas retornan antes de que empiece la siguiente |
 
 ## ¿Sin variables? Busca otro lugar donde guardar el estado
 
@@ -71,7 +71,7 @@ Los valores perezosos, las recetas expandidas, el texto entre comillas y los sep
 
 | Enfoque | El obstáculo | Cómo se superó | Qué enseña |
 | --- | --- | --- | --- |
-| **LINQ** | Los efectos deben ejecutarse en orden dentro de etapas diferidas | La evaluación de tuplas de izquierda a derecha secuencia `SaveChanges`; un `Aggregate` ansioso final fuerza la cola | Operadores ansiosos frente a diferidos |
+| **LINQ** | Los efectos deben ejecutarse en orden dentro de etapas diferidas | La evaluación de tuplas de izquierda a derecha secuencia `SaveChanges`; un `Aggregate` final de evaluación inmediata fuerza la cola | Operadores de evaluación inmediata frente a diferidos |
 | `haskell-weird` | Los efectos deben ejecutarse por celda, en orden, sobre una lista infinita | `fixIO` nudo más `unsafeInterleaveIO` alrededor de cada celda | El orden de evaluación como significado del programa |
 | `haskell-weird` | Un `let` perezoso forzó las tarjetas después de que se cerró la tubería | `evaluate (length cards)` antes de la confirmación de la transacción | La pereza muerde dos veces |
 | **GNU Make** | La salida de `$(info)` apareció antes del encabezado de SQLite | El informe es una cadena de objetivos *phony* | Make expande una receta antes de ejecutarla |
@@ -79,8 +79,8 @@ Los valores perezosos, las recetas expandidas, el texto entre comillas y los sep
 | **m4** | Entrecomillado: un bucle que no debe evaluar su propia llamada antes de tiempo | Pon `[tc_card()]` entre corchetes, para que la llamada solo se expanda después de que `ifelse` la haya elegido | Argumentos evaluados de inmediato, entrecomillado diferido |
 | **find** | `*` en `-path` cruza `/`, así que `*/1/b*` coincidió con un `1/b...` anterior de la misma ruta y el dígito se quedó en 2 | Termina cada patrón en un nombre de ancho fijo (de `b00` a `b18`), para que el último segmento esté exactamente donde crees | Ancla el final de un patrón |
 | `awk-weird` | `RS` se aplica a cada lectura, así que `getline` desde `date` devolvió una semana vacía | Obtén la semana antes de definir `RS` y luego `close` el comando | El estado global afecta a todos los lectores |
-| `tar-gnu-weird` | tar no se detiene cuando se activa la regla de parada y sigue llamando al comando | Una bandera `done` hace que cada tick posterior cambie solo un contador `idle` | Haz inofensivo el trabajo posterior al final, porque no puedes evitar que ocurra |
-| `tar-gnu-weird` | Lo que cuenta un punto de control depende del modo (21 al crear, 10 al listar, 21 al extraer el mismo archivo) | Solo se usa la creación, y `check.sh` predice el número de ticks a partir de la disposición | Indica qué cuenta un contador |
+| `tar-gnu-weird` | tar no se detiene cuando se activa la regla de parada y sigue llamando al comando | Una bandera `done` hace que cada tic posterior cambie solo un contador `idle` | Haz inofensivo el trabajo posterior al final, porque no puedes evitar que ocurra |
+| `tar-gnu-weird` | Lo que cuenta un punto de control depende del modo (21 al crear, 10 al listar, 21 al extraer el mismo archivo) | Solo se usa la creación, y `check.sh` predice el número de tics a partir de la disposición | Indica qué cuenta un contador |
 | `ex-weird` | nvi ejecuta un registro de varias líneas de la última a la primera; Vim lo ejecuta de la primera a la última | El programa es **una sola línea**, con barras | Cuando dos implementaciones difieren, escribe lo que ambas comparten |
 | **JavaScript** | Una animación no debe retrasar ni cambiar el cálculo | El temporizador arranca en la rama falsa de la condición, después de guardar todo y solo en una terminal | Un efecto secundario que va al final no puede perturbar el trabajo |
 
@@ -93,7 +93,7 @@ Ancho de los enteros, precisión de las marcas de tiempo, comportamiento del opt
 | **GNU Make** | Las marcas de tiempo imprecisas de WSL hicieron que un archivo de estado reescrito pareciera no haber cambiado | Un archivo nuevo por pasada: "falta" frente a "presente" no deja lugar a dudas | No confíes en mtime para el estado |
 | **GNU Make / CMake** | `wt.exe` trata `;` como su propio separador de subcomandos | Las líneas de comando no contienen `;` | Conoce las reglas de separadores del anfitrión |
 | **CMake** | Sin cuantificador `{n}`, *lookahead* ni referencia inversa | Prueba literal de 41-`x`; el sujeto y el patrón se reconstruyen a partir de las capturas del último paso | Trabaja dentro de los límites de la regex más débil |
-| **PCRE2** | El optimizador puede omitir los *callouts*; el JIT no los admite | `PCRE2_NO_AUTO_POSSESS`, `_NO_START_OPTIMIZE`, `_NO_DOTSTAR_ANCHOR`; sin JIT | Conoce lo que el optimizador puede omitir |
+| **PCRE2** | El optimizador puede omitir los *callouts* | `PCRE2_NO_AUTO_POSSESS`, `_NO_START_OPTIMIZE`, `_NO_DOTSTAR_ANCHOR`; el intérprete, no el JIT | Conoce lo que el optimizador puede omitir |
 | **sed** | Un temporizador sin reloj | Una expresión regular con retroceso catastrófico, calibrada para unos 50 ms por cuadro | Los precipicios de rendimiento son un recurso |
 | **Lisp** | SBCL no tiene una función de semana ISO, y una escrita a mano puede ser incorrecta cerca del Año Nuevo | La aritmética del calendario se escribió a mano y se comprobó con `date(1)` en 22 fechas límite, y después con `isocalendar` de Python en 1 139 fechas | Verifica un algoritmo con un oráculo independiente |
 | **m4** | `eval` es de 32 bits, así que el `16807 * seed` de un generador se desborda sin avisar (`2147483647*4` es `-4`) | Park-Miller con el truco de Schrage mantiene cada valor intermedio en 32 bits; verificado contra Python en 20 000 valores generados | Conoce el ancho de tus enteros |

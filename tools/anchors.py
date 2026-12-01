@@ -324,7 +324,26 @@ def layout_text(text, rel, layer=None, root=ROOT):
     doc = stored_document(root) if layer.moved else None
     if doc is None or not rel.endswith(".md"):
         return new
-    return remap_front_matter(remap_text(new, layer.english(rel), doc, None, layer), doc, layer)
+    return escape_table_code_pipes(remap_front_matter(remap_text(new, layer.english(rel), doc, None, layer), doc, layer))
+
+
+CODE_SPAN_RE = re.compile(r"(`+)(?!`)(.+?)(?<!`)\1(?!`)")
+BARE_PIPE_RE = re.compile(r"(?<!\\)\|")
+
+
+def escape_table_code_pipes(text):
+    """In a pipe-table row, write each bare pipe inside a code span as an escaped pipe (source issue SI-049).
+    A pipe-table reader ends the cell at a bare pipe even inside a code span, so the row prints a stray backtick.
+    The escaped pipe prints as the same character. Only rows that start with a pipe change; fences stay as they are."""
+    out, fence = [], None
+    for line in text.split("\n"):
+        m = re.match(r"^ {0,3}(`{3,}|~{3,})", line)
+        if m:
+            fence = None if fence and line.strip().startswith(fence) else (fence or m.group(1))
+        if fence is None and line.startswith("|") and "`" in line and "|" in line:
+            line = CODE_SPAN_RE.sub(lambda c: c.group(1) + BARE_PIPE_RE.sub(r"\\|", c.group(2)) + c.group(1), line)
+        out.append(line)
+    return "\n".join(out)
 
 
 FM_LINK_KEYS = ("lesson", "exercise")

@@ -43,7 +43,7 @@ timecards.cob:158: error: 'NEXT-CARD' is not an alterable paragraph
 
   (cinco de estos, uno por `ALTER`). El compilador debe saber que el único contenido del párrafo es un salto cuyo destino puede modificar.
 
-## B2. Haskell: rompe la evaluación perezosa
+## B2. Haskell: rompe la pereza
 
 1. `let entries = length cards` (un enlace perezoso) termina la ejecución con:
 
@@ -85,7 +85,7 @@ Con 31 `x` (`"^xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"`), el bucle se detiene cuando el
 
 La prueba de parada debe ir **primero** en la condición porque un `MATCHES` fallido borra todos los registros `CMAKE_MATCH_n` y uno exitoso los reescribe. La coincidencia *principal* debe ejecutarse al final para que sus capturas sobrevivan a la siguiente pasada.
 
-## B6. APL: la reescritura con error de uno
+## B6. APL: la reescritura del error por uno
 
 1. `4↓` descarta solo el encabezado y *tres* líneas de genes. Por eso el cuerpo del hijo conserva el gen `T←H` del padre (el cuarto). Cada hijo reinicia su total acumulado con solo sus propias horas y `Alive←40≥T` siempre es 1. El programa recurre hasta agotar el tiempo:
 
@@ -175,7 +175,7 @@ grep -E 'tot:#{41}' trace.txt | tail -1   # el estado final: 41+ marcas de conte
 3. Con `100` siempre hay cinco filas y un total de 95 como máximo. El programa se detiene porque **se queda sin clases**, no porque se cumplió la regla; `check-demo.sh out.txt 100` falla con `final total N does not pass 100`. Cinco es el máximo que puede repartir: las tarjetas son de al menos 10 horas, así que cuatro tarjetas suman como mínimo 40 y una quinta siempre pasa de 40. Un límite de 100 necesita once clases (diez tarjetas de 10 suman exactamente 100, así que una undécima debe superar ese total). Por eso agregarías formas `defcard` y volverías a numerar.
 - **La regla de parada es `or`**, y el programa no falla sin ella porque `progn` es una combinación válida: el programa simplemente nunca se detiene antes. Un cambio silencioso de significado es todo el riesgo de la técnica.
 
-## B11. m4: entrecomilla la recursión
+## B11. m4: cita la recursión
 
 1. Misma semilla, mismas tarjetas:
 
@@ -297,7 +297,7 @@ El `mktemp` falso produce los dados. El recorrido lee el último carácter de ca
 3. La sentencia adicional es JavaScript válido y el programa se ejecuta. `check-structure.mjs` informa `FAIL: the body must be empty`. Esa es la prueba de que se comprueba la regla del truco y no solo se afirma.
 4. 2026-12-31 es jueves y 2026 empieza en jueves, así que tiene 53 semanas: `2026-W53`. 2024-12-30 es lunes, en la semana cuyo jueves es 2025-01-02, así que es `2025-W01`.
 
-## B21. JavaScript, más raro: mueve la regla de parada en una clausura y observa la demanda
+## B21. JavaScript, más raro: mueve la regla de parada a una clausura y observa la demanda
 
 1. Pasan 12 pruebas.
 2. Con `over = total > 20` y `SEED=42` los totales son 12 y 29, así que la máquina termina después de la segunda tarjeta: dos tarjetas. El laboratorio muestra entonces 7 fallos y 5 pruebas que pasan. Los fallos son las pruebas que usan el número 40 o las tres tarjetas iniciales: la tarjeta que pasa el límite, exactamente 40, el recuento de extracciones, la repetición y otras similares. Las cinco pruebas que pasan (dos entornos, `map` diferido frente a inmediato, vida de la clausura, clausura frente a `this` y clausura frente a continuación) tratan de cómo se comportan las clausuras, no de cuándo se detiene esta máquina. Las reglas de una clausura no dependen de su propósito.
@@ -307,9 +307,9 @@ El `mktemp` falso produce los dados. El recorrido lee el último carácter de ca
 ## B22. JavaScript, dirigido por eventos: predice la traza y luego quita el límite
 
 1. Pasan 14 pruebas.
-2. `listener`, `after emit`, `immediate`. `emit` es una llamada normal: ejecuta sus dos escuchadores de eventos en la pila de llamadas y luego regresa. `setImmediate` pone la función en la cola del bucle de eventos. Node la ejecuta después del código actual, aquí después del último `console.log`.
+2. `listener`, `after emit`, `immediate`. `emit` es una llamada normal: ejecuta sus dos oyentes de eventos en la pila de llamadas y luego regresa. `setImmediate` pone la función en la cola del bucle de eventos. Node la ejecuta después del código actual, aquí después del último `console.log`.
 3. `>start`, `<start`, `main is done` y luego un turno por tarjeta. Un turno empieza con `>generate` y anida dentro `card-created`, `card-saved` y `total-updated`. Por eso, cada `>` se cierra con su `<` en orden inverso. En el tercer turno, `total-updated` encuentra que el total (57) pasa de 40 y emite `finished`, que emite `done`: `>finished >done <done <finished` queda dentro de `total-updated`. `<start` aparece antes del primer `>generate`: `start` pidió la primera tarjeta con `setImmediate`, así que la tarjeta se crea en un turno posterior.
-4. Sin `later`, `total-updated` llama a `generate` dentro de sí mismo y la pila nunca se desenrolla entre tarjetas. 40 horas son tres o cuatro tarjetas, así que una ejecución normal funciona bien y las tarjetas son las mismas. El laboratorio muestra 12 pruebas aprobadas y 2 fallos. La prueba de la traza no pasa porque ahora cada `generate` queda dentro del `total-updated` anterior y no en su propio turno. Tampoco pasa la prueba de profundidad de la pila porque la pila es más profunda en cada tarjeta. El escaneo encuentra `emit('generate'` y no pasa. Con `limit: 10_000_000`, la pila se agota después de unos miles de tarjetas. Un `RangeError` va al escuchador de eventos `failed` y este imprime una línea, `timecards: Maximum call stack size exceeded`, con estado 1. Con el límite restablecido y `limit: 30_000`, la misma llamada es plana y termina con estado 0.
+4. Sin `later`, `total-updated` llama a `generate` dentro de sí mismo y la pila nunca se desenrolla entre tarjetas. 40 horas son tres o cuatro tarjetas, así que una ejecución normal funciona bien y las tarjetas son las mismas. El laboratorio muestra 12 pruebas aprobadas y 2 fallos. La prueba de la traza no pasa porque ahora cada `generate` queda dentro del `total-updated` anterior y no en su propio turno. Tampoco pasa la prueba de profundidad de la pila porque la pila es más profunda en cada tarjeta. El escaneo encuentra `emit('generate'` y no pasa. Con `limit: 10_000_000`, la pila se agota después de unos miles de tarjetas. Un `RangeError` va al oyente de eventos `failed` y este imprime una línea, `timecards: Maximum call stack size exceeded`, con estado 1. Con el límite restablecido y `limit: 30_000`, la misma llamada es plana y termina con estado 0.
 
 ## C1. Lo raro junto a lo aburrido
 

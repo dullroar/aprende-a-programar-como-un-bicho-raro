@@ -20,14 +20,14 @@ Empieza con un total de cero. Crea tarjetas de horas ficticias de 10 a 19 horas 
 flowchart TD
     accTitle: Qué hace el reto
     accDescr: Un diagrama de flujo de la tarea compartida. Inicia una ejecución de DEMO ONLY. Genera una tarjeta ficticia de 10 a 19 horas, con una categoría que alterna entre Reuniones, Programación, Depuración y Aprendizaje. Conserva la tarjeta y suma sus horas al total acumulado. Si el total no pasa de 40, genera otra tarjeta. Si el total pasa de 40, termina de guardar las tarjetas conservadas como registros DEMO ONLY en SQLite local y muestra el resultado.
-    A["Inicia una ejecución de DEMO ONLY"] --> B["Genera una tarjeta ficticia: de 10 a 19 horas, siguiente categoría"]
+    A["Inicia una ejecución DEMO ONLY"] --> B["Genera una tarjeta ficticia: de 10 a 19 horas, siguiente categoría"]
     B --> C["Conserva la tarjeta y suma sus horas al total acumulado"]
     C --> D{{"¿El total pasa de 40?"}}
     D -->|No| B
     D -->|Sí| E["Termina de guardar los registros de DEMO ONLY en SQLite local y luego muestra el resultado"]
 ```
 
-En lo que las entradas no se ponen de acuerdo es en el *cómo*. El README de cada entrada tiene una sección **Flujo del programa** con su propia imagen, y el libro la muestra en la página de la lección del lenguaje de esa entrada, bajo **Cómo se ejecuta cada programa**. Esas imágenes no son todas diagramas de flujo, porque las máquinas no son todas iguales. Un programa COBOL con un `GO TO` reescrito es un estado que cambia. Un programa Haskell es una demanda que tira del resultado. Un programa m4 es texto que se lee de nuevo. Un programa Node construido con escuchadores de eventos es una conversación. Si una imagen pudiera pegarse sin cambios en diez entradas, no enseñaría nada.
+En lo que las entradas no se ponen de acuerdo es en el *cómo*. El README de cada entrada tiene una sección **Flujo del programa** con su propia imagen, y el libro la muestra en la página de la lección del lenguaje de esa entrada, bajo **Cómo se ejecuta cada programa**. Esas imágenes no son todas diagramas de flujo, porque las máquinas no son todas iguales. Un programa COBOL con un `GO TO` reescrito es un estado que cambia. Un programa Haskell es una demanda que tira del resultado. Un programa m4 es texto que se lee de nuevo. Un programa Node construido con oyentes de eventos (*listener*) es una conversación. Si una imagen pudiera pegarse sin cambios en diez entradas, no enseñaría nada.
 
 ### Dónde difieren las entradas
 
@@ -86,7 +86,7 @@ El grado de garantía de una entrada tiene una sola etiqueta: la del comportamie
 
 Cuando termines una lección, hazte esta pregunta:
 
-> ¿En qué circunstancias esta terrible idea se convertiría en una decisión de ingeniería razonable?
+> ¿En qué circunstancias esta idea terrible se volvería razonable?
 
 A veces la respuesta es "nunca, dadas las alternativas". A veces es "cuando escribes un compilador, un depurador, un intérprete o un marco de pruebas". En ocasiones es "cuando operas un mainframe en 1978". Una característica de un lenguaje no es buena ni mala en sí misma: su valor depende del problema, del entorno y de las consecuencias. `ALTER` horroriza a los programadores modernos y también cumplió propósitos reales bajo restricciones reales. Eso no significa que debamos revivirlo. Significa que debemos entender por qué funcionaba, qué costaba y qué cambió.
 
@@ -99,6 +99,8 @@ Empareja cada programa raro con la versión pequeña e idiomática del mismo com
 - **Por concepto de informática**, si quieres ver primero la teoría: consulta [la sección de informática](informatica/README.md). Cada idea incluye una explicación breve de por qué existe, por qué la usa la gente, cuándo encaja y cuándo no, con enlaces a Wikipedia y a otras fuentes duraderas de libre reutilización.
 - **Por lenguaje**, si quieres profundizar en el que usas: consulta [la sección de lenguajes](lenguajes/README.md).
 - **Por mecanismo**, si quieres explorar una forma poco familiar de computar: consulta [la sección de patrones](patrones.md). Un lector que llega por C# puede encontrarse con la evaluación perezosa de Haskell y darse cuenta de que ambos lenguajes plantean la misma pregunta: *¿cuándo se ejecuta realmente el cálculo?* Quien llega por `ALTER`, de COBOL, se encuentra con la maquinaria de reinicio de Make y los registros de expresiones regulares de CMake, que son otras formas de mantener el estado de control fuera de las variables ordinarias. Esa polinización cruzada es la idea central.
+
+El libro tiene cuatro partes. La Parte I, Conceptos, tiene los capítulos 1 a 10. La Parte II, Lenguajes, tiene los capítulos 11 a 25. La Parte III, Patrones y problemas, tiene los capítulos 26 y 27. La Parte IV, Práctica, tiene los capítulos 28 y 29. Esta introducción, el mapa "Por objetivo" y el mapa con que abre cada parte no tienen número de capítulo. El índice final tampoco tiene número.
 
 Luego consulta los [objetivos](objetivos.md), lo que se [superó](problemas-superados.md), lo que sigue [bloqueado](problemas-bloqueantes.md) y los [ejercicios](exercises.md).
 

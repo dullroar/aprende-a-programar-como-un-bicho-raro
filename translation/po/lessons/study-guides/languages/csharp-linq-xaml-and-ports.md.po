@@ -47,7 +47,7 @@ msgstr ""
 #: lessons/study-guides/languages/csharp-linq-xaml-and-ports.md:16
 msgctxt "s-8c851ed5c3bf-0005"
 msgid "**Scope limits.** You need to read C# 9 or later and know what LINQ is. The guide does not teach WPF layout, EF Core mapping, Swing or Tk. It uses .NET 10. The book's page is [C#, LINQ and XAML (plus the one-statement ports)](⟦DEST_0001⟧). For ideas, see [Deferred execution](⟦DEST_0002⟧), [Thread safety and thread affinity](⟦DEST_0003⟧) and [Reading an adversarial program](⟦DEST_0004⟧)."
-msgstr "**Límites del alcance.** Necesitas leer C# 9 o posterior y saber qué es LINQ. La guía no enseña el diseño de WPF, el mapeo de EF Core, Swing ni Tk. Usa .NET 10. La página del libro es [C#, LINQ y XAML (más las adaptaciones de una sola sentencia)](⟦DEST_0001⟧). Para las ideas, consulta [Ejecución diferida](⟦DEST_0002⟧), [Seguridad entre hilos y afinidad de hilo](⟦DEST_0003⟧) y [Lectura de un programa adversarial](⟦DEST_0004⟧)."
+msgstr "**Límites del alcance.** Necesitas leer C# 9 o posterior y saber qué es LINQ. La guía no enseña el diseño de WPF, el mapeo de EF Core, Swing ni Tk. Usa .NET 10. La página del libro es [C#, LINQ y XAML (más las adaptaciones de una sola sentencia)](⟦DEST_0001⟧). Para las ideas, consulta [Ejecución diferida](⟦DEST_0002⟧), [Seguridad entre hilos y afinidad de hilo](⟦DEST_0003⟧) y [Cómo leer un programa adversarial](⟦DEST_0004⟧)."
 
 #: lessons/study-guides/languages/csharp-linq-xaml-and-ports.md:18
 msgctxt "s-9d7e913da9e9-0006"
@@ -112,7 +112,7 @@ msgstr "El reto compartido"
 #: lessons/study-guides/languages/csharp-linq-xaml-and-ports.md:44
 msgctxt "s-78a7d749b03d-0018"
 msgid "The [challenge specification](⟦DEST_0001⟧) calls for cards with a category and 10 to 19 whole hours. Categories cycle through ⟦DNT_0002⟧, ⟦DNT_0003⟧, ⟦DNT_0004⟧ and ⟦DNT_0005⟧. Add each card's hours to the running total. Stop when the total passes 40. Keep the **first card that takes the total over 40**. A total of exactly 40 continues. Four 10-hour cards need a fifth card, in the ⟦DNT_0006⟧ category. Conforming runs finish with 3 to 5 cards and a total of 41 to 59 hours."
-msgstr "La [especificación del reto](⟦DEST_0001⟧) pide tarjetas con una categoría y de 10 a 19 horas enteras. Las categorías se repiten en ciclo: Reuniones (`⟦DNT_0002⟧`), Programación (`⟦DNT_0003⟧`), Depuración (`⟦DNT_0004⟧`) y Aprendizaje (`⟦DNT_0005⟧`). Este programa congelado imprime los nombres entre paréntesis, en inglés. Suma las horas de cada tarjeta al total acumulado. Detente cuando el total pasa de 40. Conserva la **primera tarjeta con la que el total pasa de 40**. Un total de exactamente 40 continúa. Cuatro tarjetas de 10 horas necesitan una quinta tarjeta, de la categoría Reuniones (`⟦DNT_0006⟧`). Las ejecuciones conformes tienen de 3 a 5 tarjetas y un total de 41 a 59 horas."
+msgstr "La [especificación del reto](⟦DEST_0001⟧) pide tarjetas con una categoría y de 10 a 19 horas enteras. Las categorías se repiten en ciclo: Reuniones (`⟦DNT_0002⟧`), Programación (`⟦DNT_0003⟧`), Depuración (`⟦DNT_0004⟧`) y Aprendizaje (`⟦DNT_0005⟧`). Esta entrada imprime las categorías en inglés. Suma las horas de cada tarjeta al total acumulado. Detente cuando el total pasa de 40. Conserva la **primera tarjeta con la que el total pasa de 40**. Un total de exactamente 40 continúa. Cuatro tarjetas de 10 horas necesitan una quinta tarjeta, de la categoría Reuniones (`⟦DNT_0006⟧`). Las ejecuciones conformes tienen de 3 a 5 tarjetas y un total de 41 a 59 horas."
 
 #: lessons/study-guides/languages/csharp-linq-xaml-and-ports.md:46
 msgctxt "s-e1e0060d84b5-0019"
@@ -253,7 +253,7 @@ msgstr "SaveChanges: guarda las entidades"
 #: lessons/study-guides/languages/csharp-linq-xaml-and-ports.md:91
 msgctxt "s-04fb89b926f0-0045"
 msgid "Deferred: nothing runs until the final Aggregate asks"
-msgstr "Ejecución diferida: espera al Aggregate final"
+msgstr "Diferida"
 
 #: lessons/study-guides/languages/csharp-linq-xaml-and-ports.md:92
 msgctxt "s-4c84502cb4cf-0046"
@@ -588,7 +588,7 @@ msgstr "⟦SEP_0001⟧ Ejercicio ⟦SEP_0002⟧ Predice primero ⟦SEP_0003⟧ Q
 #: lessons/study-guides/languages/csharp-linq-xaml-and-ports.md:201
 msgctxt "s-05508265c075-0112"
 msgid "⟦SEP_0010⟧ [B7. LINQ: enumerate twice](⟦DEST_0001⟧) ⟦SEP_0011⟧ How many ⟦CODE_0002⟧ lines after (a) declaring ⟦CODE_0003⟧, (b) one ⟦CODE_0004⟧, (c) ⟦CODE_0005⟧ and ⟦CODE_0006⟧, (d) ⟦CODE_0007⟧ then ⟦CODE_0008⟧ on the list? ⟦SEP_0012⟧ 0, 3, 6, 3. ⟦CODE_0009⟧ is deferred, and each enumeration reruns it. Verified in this guide too. ⟦SEP_0013⟧"
-msgstr "⟦SEP_0010⟧ [B7. LINQ: enumerar dos veces](⟦DEST_0001⟧) ⟦SEP_0011⟧ ¿Cuántas líneas ⟦CODE_0002⟧ hay después de (a) declarar ⟦CODE_0003⟧, (b) un ⟦CODE_0004⟧, (c) ⟦CODE_0005⟧ y ⟦CODE_0006⟧, (d) ⟦CODE_0007⟧ y luego ⟦CODE_0008⟧ sobre la lista? ⟦SEP_0012⟧ 0, 3, 6, 3. ⟦CODE_0009⟧ es diferido y cada enumeración lo vuelve a ejecutar. También se verificó en esta guía. ⟦SEP_0013⟧"
+msgstr "⟦SEP_0010⟧ [B7. LINQ: enumera dos veces](⟦DEST_0001⟧) ⟦SEP_0011⟧ ¿Cuántas líneas ⟦CODE_0002⟧ hay después de (a) declarar ⟦CODE_0003⟧, (b) un ⟦CODE_0004⟧, (c) ⟦CODE_0005⟧ y ⟦CODE_0006⟧, (d) ⟦CODE_0007⟧ y luego ⟦CODE_0008⟧ sobre la lista? ⟦SEP_0012⟧ 0, 3, 6, 3. ⟦CODE_0009⟧ es diferido y cada enumeración lo vuelve a ejecutar. También se verificó en esta guía. ⟦SEP_0013⟧"
 
 #: lessons/study-guides/languages/csharp-linq-xaml-and-ports.md:202
 msgctxt "s-b4ff63f419dc-0113"
@@ -651,9 +651,9 @@ msgid "⟦SEP_0003⟧ ⟦CODE_0001⟧ operators translate to SQL until ⟦CODE_0
 msgstr "⟦SEP_0003⟧ Los operadores ⟦CODE_0001⟧ se traducen a SQL hasta ⟦CODE_0002⟧ y luego se ejecutan en memoria ⟦SEP_0004⟧ **permitido por la implementación** ⟦SEP_0005⟧ Comportamiento del proveedor: lo que EF Core puede traducir es cosa suya, y un límite mal colocado cambia dónde se ejecuta el trabajo. ⟦SEP_0006⟧"
 
 #: lessons/study-guides/languages/csharp-linq-xaml-and-ports.md:217
-msgctxt "s-c4b9f7ee29dc-0125"
-msgid "⟦SEP_0003⟧ ⟦CODE_0001⟧ runs ⟦CODE_0002⟧ methods at parse time ⟦SEP_0004⟧ **accidentally exploited** ⟦SEP_0005⟧ The XAML README classifies it so. WPF documents a declarative UI. Running a program is a side effect of how the parser constructs objects. ⟦SEP_0006⟧"
-msgstr "⟦SEP_0003⟧ ⟦CODE_0001⟧ ejecuta métodos ⟦CODE_0002⟧ en el momento del análisis sintáctico ⟦SEP_0004⟧ **aprovechado por accidente** ⟦SEP_0005⟧ El README de XAML lo clasifica así. WPF documenta una interfaz de usuario declarativa. Ejecutar un programa es un efecto secundario de cómo el analizador sintáctico construye los objetos. ⟦SEP_0006⟧"
+msgctxt "s-a868d7c0332a-0125"
+msgid "⟦SEP_0004⟧ ⟦CODE_0001⟧ runs ⟦CODE_0002⟧ methods at parse time ⟦SEP_0005⟧ **guaranteed** ⟦SEP_0006⟧ WPF documents that ⟦CODE_0003⟧ calls the named method when the XAML loads. The stunt is the use: the documentation does not show it as a program. ⟦SEP_0007⟧"
+msgstr "⟦SEP_0004⟧ ⟦CODE_0001⟧ ejecuta métodos ⟦CODE_0002⟧ en el momento del análisis sintáctico ⟦SEP_0005⟧ **garantizado** ⟦SEP_0006⟧ WPF documenta que ⟦CODE_0003⟧ llama al método indicado cuando se carga el XAML. El truco es el uso: la documentación no lo presenta como un programa. ⟦SEP_0007⟧"
 
 #: lessons/study-guides/languages/csharp-linq-xaml-and-ports.md:218
 msgctxt "s-15dffce29401-0126"
@@ -733,7 +733,7 @@ msgstr "**El mismo techo de cuatro tarjetas, ya corregido.** Las entradas de reg
 #: lessons/study-guides/languages/csharp-linq-xaml-and-ports.md:237
 msgctxt "s-7447d1bdcda9-0141"
 msgid "**Threads and callbacks.** [Events, callbacks and reactive control](⟦DEST_0001⟧) compares who owns the next turn, which is what the dispatcher decides here."
-msgstr "**Hilos y retrollamadas.** [Eventos, retrollamadas y control reactivo](⟦DEST_0001⟧) compara quién es dueño del turno siguiente, que es lo que decide aquí el despachador de WPF."
+msgstr "**Hilos y retrollamadas.** [Guía de estudio de eventos, retrollamadas y control reactivo](⟦DEST_0001⟧) compara quién es dueño del turno siguiente, que es lo que decide aquí el despachador de WPF."
 
 #: lessons/study-guides/languages/csharp-linq-xaml-and-ports.md:238
 msgctxt "s-9b59af69709e-0142"

@@ -134,7 +134,7 @@ msgstr "Ejecución @n: ¿qué dice la línea de la cinta?"
 #: src/ex-weird/README.md:69
 msgctxt "s-94f23df3c054-0024"
 msgid "@a: total is 40 or less"
-msgstr "@a: el total no pasa de 40"
+msgstr "@a: total no pasa de 40"
 
 #: src/ex-weird/README.md:70
 msgctxt "s-3d0c7487ebec-0025"

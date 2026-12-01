@@ -17,7 +17,7 @@ flowchart TB
             ix["x = 99"] ~~~ use["x + y = 99 + 20 = 119"]
         end
     end
-    use -->|"x: aparece primero aquí"| ix
+    use -->|"x: primero aquí"| ix
     use -->|"y: busca afuera"| oy
 ```
 

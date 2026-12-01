@@ -13,7 +13,7 @@ Al terminar, deberías poder:
 5. Explicar la afinidad de hilo: por qué WPF necesita un hilo STA y un despachador, y por qué el original protege el contexto de EF Core con un mutex.
 6. Etiquetar cada comportamiento como garantizado, permitido por la implementación o aprovechado por accidente, y decir qué afirmaciones se ejecutaron y cuáles solo se leyeron.
 
-**Límites del alcance.** Necesitas leer C# 9 o posterior y saber qué es LINQ. La guía no enseña el diseño de WPF, el mapeo de EF Core, Swing ni Tk. Usa .NET 10. La página del libro es [C#, LINQ y XAML (más las adaptaciones de una sola sentencia)](../../lenguajes/csharp-linq-xaml.md). Para las ideas, consulta [Ejecución diferida](../../informatica/04-evaluacion-y-demanda.md#ejecución-diferida), [Seguridad entre hilos y afinidad de hilo](../../informatica/07-efectos-errores-y-confirmacion.md#seguridad-entre-hilos-y-afinidad-de-hilo) y [Lectura de un programa adversarial](../../informatica/01-lectura-de-un-programa-adversarial.md).
+**Límites del alcance.** Necesitas leer C# 9 o posterior y saber qué es LINQ. La guía no enseña el diseño de WPF, el mapeo de EF Core, Swing ni Tk. Usa .NET 10. La página del libro es [C#, LINQ y XAML (más las adaptaciones de una sola sentencia)](../../lenguajes/csharp-linq-xaml.md). Para las ideas, consulta [Ejecución diferida](../../informatica/04-evaluacion-y-demanda.md#ejecución-diferida), [Seguridad entre hilos y afinidad de hilo](../../informatica/07-efectos-errores-y-confirmacion.md#seguridad-entre-hilos-y-afinidad-de-hilo) y [Cómo leer un programa adversarial](../../informatica/01-lectura-de-un-programa-adversarial.md).
 
 **Qué se ejecutó para esta guía.** Las partes de WPF, EF Core, XAML, Swing, Tk y GTK necesitan Windows o una pantalla, y **no se ejecutaron aquí**. Sus trazas se leen del código fuente y se marcan como "leído". Se ejecutaron dos cosas: una reducción en consola del encabezado `for` (sin WPF ni EF, con .NET 10) y el experimento de ejecución diferida del ejercicio B7. Todo lo demás está etiquetado.
 
@@ -41,7 +41,7 @@ Las adaptaciones a Go, Java, Kotlin, Python y Rust se ejecutan en el entorno ais
 
 ## El reto compartido
 
-La [especificación del reto](../../introduccion.md#qué-hace-el-reto) pide tarjetas con una categoría y de 10 a 19 horas enteras. Las categorías se repiten en ciclo: Reuniones (`Meetings`), Programación (`Coding`), Depuración (`Debugging`) y Aprendizaje (`Learning`). Este programa congelado imprime los nombres entre paréntesis, en inglés. Suma las horas de cada tarjeta al total acumulado. Detente cuando el total pasa de 40. Conserva la **primera tarjeta con la que el total pasa de 40**. Un total de exactamente 40 continúa. Cuatro tarjetas de 10 horas necesitan una quinta tarjeta, de la categoría Reuniones (`Meetings`). Las ejecuciones conformes tienen de 3 a 5 tarjetas y un total de 41 a 59 horas.
+La [especificación del reto](../../introduccion.md#qué-hace-el-reto) pide tarjetas con una categoría y de 10 a 19 horas enteras. Las categorías se repiten en ciclo: Reuniones (`Meetings`), Programación (`Coding`), Depuración (`Debugging`) y Aprendizaje (`Learning`). Esta entrada imprime las categorías en inglés. Suma las horas de cada tarjeta al total acumulado. Detente cuando el total pasa de 40. Conserva la **primera tarjeta con la que el total pasa de 40**. Un total de exactamente 40 continúa. Cuatro tarjetas de 10 horas necesitan una quinta tarjeta, de la categoría Reuniones (`Meetings`). Las ejecuciones conformes tienen de 3 a 5 tarjetas y un total de 41 a 59 horas.
 
 Las dos demos de LINQ y XAML se apartan de ese contrato. Los encabezados antiguos de cuatro nombres explican cómo afectaba antes el mismo caso límite a las adaptaciones.
 
@@ -88,7 +88,7 @@ flowchart TD
     subgraph E["Evaluación inmediata"]
         A["Aggregate: acumula días y rechaza lo que pasa de 40 h"] --> B["SaveChanges: guarda las entidades"]
     end
-    subgraph D["Ejecución diferida: espera al Aggregate final"]
+    subgraph D["Diferida"]
         C["Repeat 1 y SelectMany: EF Core y AsEnumerable"] --> F["Aggregate: reduce las filas a un informe"]
         F --> G["Select: construye y muestra la ventana WPF"]
         G --> H["Select: inicia el pulso y llama a Application.Run"]
@@ -145,7 +145,7 @@ El flujo de XAML no tiene arista de bucle. El analizador sintáctico recorre el 
 
 **`ModernChallenge1`: las ranuras del encabezado (encabezado reducido y ejecutado).** Con las horas 15, 19 y 12, las evaluaciones son:
 
-Estas entradas imprimen las categorías en inglés.
+Esta entrada imprime las categorías en inglés.
 
 | Evaluación | Condición: `Sum() <= 40 && MoveNext()` | Ranura del iterador (después del cuerpo vacío) | Suma después |
 | --- | --- | --- | ---: |
@@ -200,11 +200,11 @@ Las adaptaciones muestran que el "bucle sin cuerpo" es una *forma*, no una carac
 
 | Ejercicio | Predice primero | Qué muestra la evidencia |
 | --- | --- | --- |
-| [B7. LINQ: enumerar dos veces](../../exercises.md#b7-linq-enumera-dos-veces-verificado) | ¿Cuántas líneas `effect` hay después de (a) declarar `q`, (b) un `q.Sum()`, (c) `Sum` y `ToList`, (d) `ToList` y luego `Sum` sobre la lista? | 0, 3, 6, 3. `Select` es diferido y cada enumeración lo vuelve a ejecutar. También se verificó en esta guía. |
+| [B7. LINQ: enumera dos veces](../../exercises.md#b7-linq-enumera-dos-veces-verificado) | ¿Cuántas líneas `effect` hay después de (a) declarar `q`, (b) un `q.Sum()`, (c) `Sum` y `ToList`, (d) `ToList` y luego `Sum` sobre la lista? | 0, 3, 6, 3. `Select` es diferido y cada enumeración lo vuelve a ejecutar. También se verificó en esta guía. |
 | B7, la semilla | ¿Cuáles son las cinco horas para la semilla 42? | `16 11 11 15 11`. Un `Random` con semilla da las mismas tarjetas en cada ejecución, y por eso un archivo `.xaml` con la semilla 42 es reproducible. |
 | B7, el operador de evaluación inmediata | ¿Qué operador de `LinqChallenge1` es de evaluación inmediata y fuerza las etapas diferidas que le siguen? | `Aggregate`. |
 | [E1. Ejecuta y lee la evidencia](../../exercises.md#e1-ejecuta-y-lee-la-evidencia) (Windows) | ¿Las filas de qué entrada dan un total de exactamente 40 porque los datos son fijos? | `LinqChallenge1`. `xaml` es la aleatoria. |
-| [E2. Cambia la semilla del intérprete de XAML](../../exercises.md#e2-cambia-la-semilla-del-intérprete-xaml) (Windows) | Cambia `42` por `7` en `strict.xaml`. ¿Cambian las horas? | Sí, y la misma secuencia en cada ejecución con la misma semilla. El bucle se desenrolló cuatro veces porque XAML no tiene bucle. No se agregó una quinta pasada, así que `xaml` es la única entrada que no puede repartir una quinta tarjeta. Los portadores `x:Array` hacen el papel de variables. |
+| [E2. Cambia la semilla del intérprete de XAML](../../exercises.md#e2-cambia-la-semilla-del-intérprete-de-xaml) (Windows) | Cambia `42` por `7` en `strict.xaml`. ¿Cambian las horas? | Sí, y la misma secuencia en cada ejecución con la misma semilla. El bucle se desenrolló cuatro veces porque XAML no tiene bucle. No se agregó una quinta pasada, así que `xaml` es la única entrada que no puede repartir una quinta tarjeta. Los portadores `x:Array` hacen el papel de variables. |
 | [C1. Lo raro junto a lo aburrido](../../exercises.md#c1-lo-raro-junto-a-lo-aburrido-verificado) | Compara `ModernChallenge1` con un bucle ordinario de C#. | Mismo contrato de salida; el original expone su estado en un único objeto anónimo. |
 
 ## Modos de fallo, costos y límites
@@ -216,7 +216,7 @@ Las adaptaciones muestran que el "bucle sin cuerpo" es una *forma*, no una carac
 | Los elementos de una tupla se evalúan de izquierda a derecha | **garantizado** | Regla del lenguaje C#. Por eso `SaveChanges()` se ejecuta después de rastrear las entidades. |
 | `&&` hace cortocircuito | **garantizado** | Regla del lenguaje C#. Por eso el enumerador de categorías avanza una vez por tarjeta. |
 | Los operadores `IQueryable` se traducen a SQL hasta `AsEnumerable()` y luego se ejecutan en memoria | **permitido por la implementación** | Comportamiento del proveedor: lo que EF Core puede traducir es cosa suya, y un límite mal colocado cambia dónde se ejecuta el trabajo. |
-| `XamlReader.Load` ejecuta métodos `ObjectDataProvider` en el momento del análisis sintáctico | **aprovechado por accidente** | El README de XAML lo clasifica así. WPF documenta una interfaz de usuario declarativa. Ejecutar un programa es un efecto secundario de cómo el analizador sintáctico construye los objetos. |
+| `XamlReader.Load` ejecuta métodos `ObjectDataProvider` en el momento del análisis sintáctico | **garantizado** | WPF documenta que `ObjectDataProvider` llama al método indicado cuando se carga el XAML. El truco es el uso: la documentación no lo presenta como un programa. |
 | `Refresh` vuelve a ejecutar un proveedor, y un `x:Array` impide que el analizador sintáctico desenvuelva la llamada | **aprovechado por accidente** | Comportamiento observado en el que se apoya la entrada. |
 | Un inicializador `for` admite una declaración, así que el estado va en un objeto anónimo | **garantizado** | Una regla de la gramática de C#. |
 | `Random.Shared` admite el uso desde varios hilos | **garantizado** | Está documentado. |
@@ -236,7 +236,7 @@ Las adaptaciones muestran que el "bucle sin cuerpo" es una *forma*, no una carac
 - **La misma pregunta que en Haskell y JavaScript.** Las canalizaciones LINQ diferidas, las listas perezosas de [Haskell](haskell.md) y la iteración por demanda (pull) de [JavaScript](javascript.md) preguntan lo mismo: cuándo se ejecuta una descripción. [Evaluación, demanda y pereza](../conceptos/evaluacion-demanda-y-pereza.md) las compara. La diferencia que conviene recordar: Haskell recuerda un valor calculado y LINQ vuelve a ejecutar.
 - **El orden del documento como programa.** La entrada XAML, [tar](tar.md) y [Tcl](tcl.md) convierten datos en un programa. La guía de concepto [Lectura de programas adversariales](../conceptos/lectura-de-programas-adversariales.md) las toma como un solo caso.
 - **El mismo techo de cuatro tarjetas, ya corregido.** Las entradas de regex de [Motores de regex y sed](motores-de-regex-y-sed.md) también lo tenían y se corrigieron del mismo modo. [Diseño comparativo de máquinas](../conceptos/diseno-comparativo-de-maquinas.md) da la lista de las entradas que cumplen que un total de exactamente 40 continúa.
-- **Hilos y retrollamadas.** [Eventos, retrollamadas y control reactivo](../conceptos/eventos-retrollamadas-y-control-reactivo.md) compara quién es dueño del turno siguiente, que es lo que decide aquí el despachador de WPF.
+- **Hilos y retrollamadas.** [Guía de estudio de eventos, retrollamadas y control reactivo](../conceptos/eventos-retrollamadas-y-control-reactivo.md) compara quién es dueño del turno siguiente, que es lo que decide aquí el despachador de WPF.
 - **En el libro.** [C#, LINQ y XAML](../../lenguajes/csharp-linq-xaml.md), [Ejecución diferida](../../informatica/04-evaluacion-y-demanda.md#ejecución-diferida), [Lenguajes específicos de dominio](../../informatica/05-lenguajes-formales-como-sustratos-de-computacion.md#lenguajes-específicos-de-dominio) y [Ejecución de código arbitrario](../../informatica/01-lectura-de-un-programa-adversarial.md#ejecución-de-código-arbitrario).
 
 ## Autoevaluación

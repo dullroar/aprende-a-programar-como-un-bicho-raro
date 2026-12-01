@@ -80,7 +80,7 @@ msgstr "⟦SEP_0004⟧ **JavaScript** (⟦CODE_0001⟧) ⟦SEP_0005⟧ Después 
 #: lessons/problems-overcome.md:21
 msgctxt "s-a0f8bd5982ae-0014"
 msgid "⟦SEP_0006⟧ **JavaScript** (⟦CODE_0001⟧) ⟦SEP_0007⟧ ⟦CODE_0002⟧ runs its listeners before it returns, so a chain of events is a recursion with one more level for every card, and a throw in a listener goes to the caller ⟦SEP_0008⟧ ⟦CODE_0003⟧ between cards, so the stack unwinds, and a ⟦CODE_0004⟧ in every listener that turns a throw into one ⟦CODE_0005⟧ event ⟦SEP_0009⟧ Know which calls return before the next one starts ⟦SEP_0010⟧"
-msgstr "⟦SEP_0006⟧ **JavaScript** (⟦CODE_0001⟧) ⟦SEP_0007⟧ ⟦CODE_0002⟧ ejecuta sus escuchadores de eventos (*listeners*, funciones que reaccionan a un evento) antes de retornar, así que una cadena de eventos es una recursión con un nivel más por cada tarjeta, y un throw en un escuchador de eventos llega a quien hizo la llamada ⟦SEP_0008⟧ ⟦CODE_0003⟧ entre tarjetas, así que la pila se desenrolla, y un ⟦CODE_0004⟧ en cada escuchador de eventos que convierte un throw en un evento ⟦CODE_0005⟧ ⟦SEP_0009⟧ Identifica qué llamadas retornan antes de que empiece la siguiente ⟦SEP_0010⟧"
+msgstr "⟦SEP_0006⟧ **JavaScript** (⟦CODE_0001⟧) ⟦SEP_0007⟧ ⟦CODE_0002⟧ ejecuta sus oyentes de eventos (*listeners*, funciones que reaccionan a un evento) antes de retornar, así que una cadena de eventos es una recursión con un nivel más por cada tarjeta, y un throw en un oyente de eventos llega a quien hizo la llamada ⟦SEP_0008⟧ ⟦CODE_0003⟧ entre tarjetas, así que la pila se desenrolla, y un ⟦CODE_0004⟧ en cada oyente de eventos que convierte un throw en un evento ⟦CODE_0005⟧ ⟦SEP_0009⟧ Identifica qué llamadas retornan antes de que empiece la siguiente ⟦SEP_0010⟧"
 
 #: lessons/problems-overcome.md:23
 msgctxt "s-b35ee6e394e3-0015"
@@ -285,7 +285,7 @@ msgstr "⟦SEP_0001⟧ Enfoque ⟦SEP_0002⟧ El obstáculo ⟦SEP_0003⟧ Cómo
 #: lessons/problems-overcome.md:74
 msgctxt "s-ddeebf40652b-0055"
 msgid "⟦SEP_0003⟧ **LINQ** ⟦SEP_0004⟧ Effects must run in order inside lazy stages ⟦SEP_0005⟧ Tuple left-to-right evaluation sequences ⟦CODE_0001⟧; a final eager ⟦CODE_0002⟧ forces the tail ⟦SEP_0006⟧ Eager vs. lazy operators ⟦SEP_0007⟧"
-msgstr "⟦SEP_0003⟧ **LINQ** ⟦SEP_0004⟧ Los efectos deben ejecutarse en orden dentro de etapas diferidas ⟦SEP_0005⟧ La evaluación de tuplas de izquierda a derecha secuencia ⟦CODE_0001⟧; un ⟦CODE_0002⟧ ansioso final fuerza la cola ⟦SEP_0006⟧ Operadores ansiosos frente a diferidos ⟦SEP_0007⟧"
+msgstr "⟦SEP_0003⟧ **LINQ** ⟦SEP_0004⟧ Los efectos deben ejecutarse en orden dentro de etapas diferidas ⟦SEP_0005⟧ La evaluación de tuplas de izquierda a derecha secuencia ⟦CODE_0001⟧; un ⟦CODE_0002⟧ final de evaluación inmediata fuerza la cola ⟦SEP_0006⟧ Operadores de evaluación inmediata frente a diferidos ⟦SEP_0007⟧"
 
 #: lessons/problems-overcome.md:75
 msgctxt "s-e08bb101ff6f-0056"
@@ -325,12 +325,12 @@ msgstr "⟦SEP_0007⟧ ⟦CODE_0001⟧ ⟦SEP_0008⟧ ⟦CODE_0002⟧ se aplica 
 #: lessons/problems-overcome.md:82
 msgctxt "s-5a71d749a552-0063"
 msgid "⟦SEP_0004⟧ ⟦CODE_0001⟧ ⟦SEP_0005⟧ tar does not stop when the stop rule fires, and keeps calling the command ⟦SEP_0006⟧ A ⟦CODE_0002⟧ flag makes every later tick change only an ⟦CODE_0003⟧ counter ⟦SEP_0007⟧ Make the work after the end harmless, because you cannot make it not happen ⟦SEP_0008⟧"
-msgstr "⟦SEP_0004⟧ ⟦CODE_0001⟧ ⟦SEP_0005⟧ tar no se detiene cuando se activa la regla de parada y sigue llamando al comando ⟦SEP_0006⟧ Una bandera ⟦CODE_0002⟧ hace que cada tick posterior cambie solo un contador ⟦CODE_0003⟧ ⟦SEP_0007⟧ Haz inofensivo el trabajo posterior al final, porque no puedes evitar que ocurra ⟦SEP_0008⟧"
+msgstr "⟦SEP_0004⟧ ⟦CODE_0001⟧ ⟦SEP_0005⟧ tar no se detiene cuando se activa la regla de parada y sigue llamando al comando ⟦SEP_0006⟧ Una bandera ⟦CODE_0002⟧ hace que cada tic posterior cambie solo un contador ⟦CODE_0003⟧ ⟦SEP_0007⟧ Haz inofensivo el trabajo posterior al final, porque no puedes evitar que ocurra ⟦SEP_0008⟧"
 
 #: lessons/problems-overcome.md:83
 msgctxt "s-1b5872099447-0064"
 msgid "⟦SEP_0003⟧ ⟦CODE_0001⟧ ⟦SEP_0004⟧ What one checkpoint counts depends on the mode (21 when creating, 10 when listing, 21 when extracting the same archive) ⟦SEP_0005⟧ Only creation is used, and ⟦CODE_0002⟧ predicts the tick count from the layout ⟦SEP_0006⟧ Say what a count counts ⟦SEP_0007⟧"
-msgstr "⟦SEP_0003⟧ ⟦CODE_0001⟧ ⟦SEP_0004⟧ Lo que cuenta un punto de control depende del modo (21 al crear, 10 al listar, 21 al extraer el mismo archivo) ⟦SEP_0005⟧ Solo se usa la creación, y ⟦CODE_0002⟧ predice el número de ticks a partir de la disposición ⟦SEP_0006⟧ Indica qué cuenta un contador ⟦SEP_0007⟧"
+msgstr "⟦SEP_0003⟧ ⟦CODE_0001⟧ ⟦SEP_0004⟧ Lo que cuenta un punto de control depende del modo (21 al crear, 10 al listar, 21 al extraer el mismo archivo) ⟦SEP_0005⟧ Solo se usa la creación, y ⟦CODE_0002⟧ predice el número de tics a partir de la disposición ⟦SEP_0006⟧ Indica qué cuenta un contador ⟦SEP_0007⟧"
 
 #: lessons/problems-overcome.md:84
 msgctxt "s-e82929395668-0065"
@@ -373,9 +373,9 @@ msgid "⟦SEP_0003⟧ **CMake** ⟦SEP_0004⟧ No ⟦CODE_0001⟧ quantifier, lo
 msgstr "⟦SEP_0003⟧ **CMake** ⟦SEP_0004⟧ Sin cuantificador ⟦CODE_0001⟧, *lookahead* ni referencia inversa ⟦SEP_0005⟧ Prueba literal de 41-⟦CODE_0002⟧; el sujeto y el patrón se reconstruyen a partir de las capturas del último paso ⟦SEP_0006⟧ Trabaja dentro de los límites de la regex más débil ⟦SEP_0007⟧"
 
 #: lessons/problems-overcome.md:96
-msgctxt "s-6b8136a68527-0073"
-msgid "⟦SEP_0004⟧ **PCRE2** ⟦SEP_0005⟧ The optimizer might skip callouts; the JIT does not support them ⟦SEP_0006⟧ ⟦CODE_0001⟧, ⟦CODE_0002⟧, ⟦CODE_0003⟧; no JIT ⟦SEP_0007⟧ Know what the optimizer may elide ⟦SEP_0008⟧"
-msgstr "⟦SEP_0004⟧ **PCRE2** ⟦SEP_0005⟧ El optimizador puede omitir los *callouts*; el JIT no los admite ⟦SEP_0006⟧ ⟦CODE_0001⟧, ⟦CODE_0002⟧, ⟦CODE_0003⟧; sin JIT ⟦SEP_0007⟧ Conoce lo que el optimizador puede omitir ⟦SEP_0008⟧"
+msgctxt "s-f9ed09bf900d-0073"
+msgid "⟦SEP_0004⟧ **PCRE2** ⟦SEP_0005⟧ The optimizer might skip callouts ⟦SEP_0006⟧ ⟦CODE_0001⟧, ⟦CODE_0002⟧, ⟦CODE_0003⟧; the interpreter, not the JIT ⟦SEP_0007⟧ Know what the optimizer may elide ⟦SEP_0008⟧"
+msgstr "⟦SEP_0004⟧ **PCRE2** ⟦SEP_0005⟧ El optimizador puede omitir los *callouts* ⟦SEP_0006⟧ ⟦CODE_0001⟧, ⟦CODE_0002⟧, ⟦CODE_0003⟧; el intérprete, no el JIT ⟦SEP_0007⟧ Conoce lo que el optimizador puede omitir ⟦SEP_0008⟧"
 
 #: lessons/problems-overcome.md:97
 msgctxt "s-88954dd6247a-0074"

@@ -250,7 +250,7 @@ msgstr "¿En qué circunstancias esta idea terrible se volvería razonable?"
 #: lessons/languages/lisp.md:97
 msgctxt "s-6a4e0d9d216b-0048"
 msgid "When the \"loop\" is really *a set of independently registered participants* (plug-ins, validators, listeners) and the language gives you a combination rule for them. Using five empty classes to count to five is a stunt; using ⟦CODE_0001⟧ to find the first listener that accepts an event is the intended design."
-msgstr "Cuando el \"bucle\" es en realidad *un conjunto de participantes registrados de manera independiente* (complementos, validadores, escuchadores de eventos) y el lenguaje te da una regla para combinarlos. Usar cinco clases vacías para contar hasta cinco es una pirueta; usar ⟦CODE_0001⟧ para encontrar el primer escuchador de eventos que acepta un evento es el diseño previsto."
+msgstr "Cuando el \"bucle\" es en realidad *un conjunto de participantes registrados de manera independiente* (complementos, validadores, oyentes de eventos (*listener*)) y el lenguaje te da una regla para combinarlos. Usar cinco clases vacías para contar hasta cinco es una pirueta; usar ⟦CODE_0001⟧ para encontrar el primer oyente de eventos que acepta un evento es el diseño previsto."
 
 #: lessons/languages/lisp.md:155
 msgctxt "s-ac0e260e97bf-0049"

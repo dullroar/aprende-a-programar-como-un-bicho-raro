@@ -17,6 +17,6 @@
 # `python3 -I tools/edition_authored.py --accept FILE`.
 - file: README.md
   english: README.md
-  english_sha256: "15ff936d9b5504f9e45606054cea4ab1f0b7e06e0a648167c654ddcbd0185fa0"
+  english_sha256: "a584e0007b960a5d6ef88bf33ccbd23828c5adf14c3011c42c6ef23971022556"
   decision: k03-authored-files
   reason: The front door of the repository must link to the Spanish files and say what this edition is, so it differs in structure from the English README.

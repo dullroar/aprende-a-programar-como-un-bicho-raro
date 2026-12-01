@@ -99,7 +99,7 @@ class BrokenCurriculum(InLanguage):
         self.assertTrue(any("accDescr" in p for p in self.problems("accDescr:", "accDesc:")))
 
     def test_a_wrong_chapter_number_is_reported(self):
-        self.assertTrue(any("chapter 4 of the printed book" in p for p in self.problems("[Ch 4](../lessons/cs/01-", "[Ch 1](../lessons/cs/01-")))
+        self.assertTrue(any("chapter 1 of the printed book" in p for p in self.problems("[Ch 1](../lessons/cs/01-", "[Ch 4](../lessons/cs/01-")))
 
     def test_an_arrow_to_the_box_is_reported(self):
         self.assertTrue(any("arrow to or from the box" in p for p in self.problems("    S([\"Start: phase = W\"]) --> W", "    S([\"Start: phase = W\"]) --> weeks")))
@@ -157,8 +157,8 @@ def spanish_curriculum(**swap):
     cat = catalog.load("es")
     with open(os.path.join(HERE, "chapters.txt"), encoding="utf-8") as f:
         order = [l.strip() for l in f.read().splitlines() if l.strip() and not l.startswith("#")]
-    chapter = next(c for c in order if c.startswith(cat.lessons_path("cs") + "/"))      # entries are in the layout of the edition
-    n = order.index(chapter) + 1
+    chapter = next(c for c in order if re.match(re.escape(cat.lessons_path("cs")) + r"/\d\d-", c))      # the first concept chapter, in the layout of the edition (the map before it has no number)
+    n = cb.load_book_build().printed_numbers(order)[chapter]      # its printed number: the outline of lessons/book/build.py (plan bow, step a01)
     parts = dict(
         gloss=cat.text("acronym.gloss") + " " + cat.text("acronym.phases_note"),
         label="Cap.", chapter=chapter, n=n, usted="Lee el texto antes de ejecutarlo.",

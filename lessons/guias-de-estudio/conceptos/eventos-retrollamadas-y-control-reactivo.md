@@ -27,7 +27,7 @@ Cuando termines, deberías poder:
 | --- | --- |
 | Retrollamada | Una función que entregas a otra parte para que se llame más tarde o desde otro lugar. |
 | Evento | Un aviso de que algo ocurrió. |
-| Emisor | Un objeto que llama a los escuchadores de eventos registrados para un evento. |
+| Emisor | Un objeto que llama a los oyentes de eventos (*listener*) registrados para un evento. |
 | Turno | Una pasada del bucle de eventos. El trabajo puesto en cola con `setImmediate` se ejecuta en un turno posterior. |
 | Reentrada | Una retrollamada que se ejecuta mientras lo que la disparó sigue en curso. |
 | Contrapresión (*backpressure*) | Una forma de que un consumidor lento frene a un productor. |
@@ -40,26 +40,26 @@ En el programa de eventos la regla es una línea: `total-updated` emite `finishe
 
 ## La máquina que hay que identificar
 
-**Qué se repite.** Un ciclo de eventos: `generate`, `card-created`, `card-saved`, `total-updated` y de vuelta a `generate`. No se repite ninguna sentencia. Cada evento tiene un escuchador de eventos que hace una cosa pequeña y emite el evento siguiente.
+**Qué se repite.** Un ciclo de eventos: `generate`, `card-created`, `card-saved`, `total-updated` y de vuelta a `generate`. No se repite ninguna sentencia. Cada evento tiene un oyente de eventos que hace una cosa pequeña y emite el evento siguiente.
 
-**Dónde vive el estado.** En un objeto `s` (`n`, `total`, `db`, `frame`, `stop`) que comparten los escuchadores de eventos y en los *registros* del emisor: qué escuchadores existen forma parte del programa. Quitar todos los escuchadores al final (`removeAllListeners`) es la forma en que el programa se vuelve incapaz de ejecutarse otra vez.
+**Dónde vive el estado.** En un objeto `s` (`n`, `total`, `db`, `frame`, `stop`) que comparten los oyentes de eventos y en los *registros* del emisor: qué oyentes existen forma parte del programa. Quitar todos los oyentes al final (`removeAllListeners`) es la forma en que el programa se vuelve incapaz de ejecutarse otra vez.
 
-**Qué hace avanzar el paso siguiente.** Un `emit` simple llama a cada escuchador de eventos *ahora*, antes de regresar, en el orden de registro. `later(name)` llama a `setImmediate`, así que el paso siguiente espera a un turno nuevo. Dos tipos de flecha, dos máquinas distintas.
+**Qué hace avanzar el paso siguiente.** Un `emit` simple llama a cada oyente de eventos *ahora*, antes de regresar, en el orden de registro. `later(name)` llama a `setImmediate`, así que el paso siguiente espera a un turno nuevo. Dos tipos de flecha, dos máquinas distintas.
 
-**Qué lo detiene.** `total-updated` emite `finished` en lugar de programar otro `generate`. Después de `finished`, `done` quita todos los escuchadores de eventos.
+**Qué lo detiene.** `total-updated` emite `finished` en lugar de programar otro `generate`. Después de `finished`, `done` quita todos los oyentes de eventos.
 
-**Qué confirma.** `start` ejecuta `BEGIN`, `card-created` inserta una fila de forma síncrona (`node:sqlite` es síncrono) y `finished` ejecuta `COMMIT`. Una excepción lanzada en cualquier escuchador de eventos se captura y se emite como `failed`. Eso ejecuta `ROLLBACK` *una vez* y quita todos los escuchadores, de modo que un segundo fallo no encuentra a nadie a quien avisar.
+**Qué confirma.** `start` ejecuta `BEGIN`, `card-created` inserta una fila de forma síncrona (`node:sqlite` es síncrono) y `finished` ejecuta `COMMIT`. Una excepción lanzada en cualquier oyente de eventos se captura y se emite como `failed`. Eso ejecuta `ROLLBACK` *una vez* y quita todos los oyentes, de modo que un segundo fallo no encuentra a nadie a quien avisar.
 
 <!-- diagram-source: lessons/cs-source/chapters/10-events-callbacks-and-reactive-control-flow.md#block-1 -->
 
 ```mermaid
 sequenceDiagram
     accTitle: Un turno de eventos programados. emit anida llamadas y el bucle de eventos separa los turnos
-    accDescr: Diagrama de secuencia. El bucle de eventos inicia un turno al llamar al escuchador de eventos de generate. Ese escuchador emite card-created, así que el emisor llama al escuchador de card-created dentro de la llamada en curso. Ese escuchador emite card-saved y el emisor llama al escuchador de card-saved dentro de esa llamada. Los escuchadores retornan en orden inverso y así se vacía la pila. El último escuchador le pidió al bucle de eventos el siguiente turno con setImmediate. El bucle de eventos solo inicia ese turno cuando la pila está vacía.
+    accDescr: Diagrama de secuencia. El bucle de eventos inicia un turno al llamar al oyente de eventos de generate. Ese oyente emite card-created, así que el emisor llama al oyente de card-created dentro de la llamada en curso. Ese oyente emite card-saved y el emisor llama al oyente de card-saved dentro de esa llamada. Los oyentes retornan en orden inverso y así se vacía la pila. El último oyente le pidió al bucle de eventos el siguiente turno con setImmediate. El bucle de eventos solo inicia ese turno cuando la pila está vacía.
     participant L as Bucle de eventos
-    participant G as Escuchador de eventos de generate
-    participant C as Escuchador de eventos de card-created
-    participant S as Escuchador de eventos de card-saved
+    participant G as Oyente de eventos de generate
+    participant C as Oyente de eventos de card-created
+    participant S as Oyente de eventos de card-saved
     L->>G: Empieza un turno
     G->>C: emit card-created: llamada anidada
     C->>S: emit card-saved: otra llamada anidada
@@ -114,32 +114,32 @@ emit generate
 
 | Dimensión | Un bucle | `javascript-events` | Otras entradas con retrollamadas |
 | --- | --- | --- | --- |
-| **Representación** | Una sentencia | Escuchadores de eventos registrados en un emisor | *Callouts* de PCRE2, puntos de control de tar, disparadores de SQLite |
+| **Representación** | Una sentencia | Oyentes de eventos registrados en un emisor | *Callouts* de PCRE2, puntos de control de tar, disparadores de SQLite |
 | **Observabilidad** | Avanza el bucle paso a paso | Registra cada `emit`: el programa entero es su traza de eventos | *Callouts*: imprime en el despachador. tar: la cuenta de ticks. Disparadores: el registro de `born`. |
 | **Pruebas** | Llamar a la función | Inyectar un `world`: un `rng` falso, un `schedule` síncrono, un `out` que registra | `check.sh` con una simulación (tar), mutación (banderas de PCRE2) |
 | **Depuración** | Una traza de pila | Una excepción lanzada viaja *hacia arriba* por `emit` hasta quien la llamó, que puede ser una retrollamada programada que nadie espera | Los errores mezclan la pila del anfitrión con la del motor |
-| **Portabilidad** | Cualquier lenguaje | La semántica de `EventEmitter` de Node (orden de los escuchadores de eventos, `emit` síncrono) | Los puntos de control de GNU tar, los *callouts* de PCRE2 |
-| **Costo** | Normal | Un salto por tarjeta, una pila plana | Inicio de procesos por tick, llamadas por *callout* |
+| **Portabilidad** | Cualquier lenguaje | La semántica de `EventEmitter` de Node (orden de los oyentes de eventos, `emit` síncrono) | Los puntos de control de GNU tar, los *callouts* de PCRE2 |
+| **Costo** | Normal | Un salto por tarjeta, una pila plana | Inicio de procesos por tic, llamadas por *callout* |
 
-**Quién es dueño del turno siguiente.** En `javascript-events`, lo es el *entorno de ejecución*: después de `setImmediate`, el bucle de eventos decide cuándo se ejecuta el siguiente `generate`. Cualquier otra cosa del bucle (temporizadores, E/S) puede ejecutarse antes. En `tar-gnu-weird`, lo es *tar*: llama al tick una vez por registro, y el programa no puede detenerlo. En PCRE2, lo es el *motor*: llama a un *callout* cuando el patrón llega a ese punto. En cada caso, el programa es un conjunto de retrollamadas y el entorno sostiene el bucle.
+**Quién es dueño del turno siguiente.** En `javascript-events`, lo es el *entorno de ejecución*: después de `setImmediate`, el bucle de eventos decide cuándo se ejecuta el siguiente `generate`. Cualquier otra cosa del bucle (temporizadores, E/S) puede ejecutarse antes. En `tar-gnu-weird`, lo es *tar*: llama al tic una vez por registro, y el programa no puede detenerlo. En PCRE2, lo es el *motor*: llama a un *callout* cuando el patrón llega a ese punto. En cada caso, el programa es un conjunto de retrollamadas y el entorno sostiene el bucle.
 
 ## Qué demuestran los ejercicios
 
 | Ejercicio | Predice primero | Qué muestra la evidencia |
 | --- | --- | --- |
-| [B22. JavaScript, dirigido por eventos](../../exercises.md#b22-javascript-dirigido-por-eventos-predice-la-traza-y-luego-elimina-el-límite-verificado), paso 2 | `listener`, `after emit`, `immediate`: ¿en qué orden? | `listener`, `after emit`, `immediate`. `emit()` llama antes de regresar y `setImmediate()` solo pide. |
+| [B22. JavaScript, dirigido por eventos](../../exercises.md#b22-javascript-dirigido-por-eventos-predice-la-traza-y-luego-quita-el-límite-verificado), paso 2 | `listener`, `after emit`, `immediate`: ¿en qué orden? | `listener`, `after emit`, `immediate`. `emit()` llama antes de regresar y `setImmediate()` solo pide. |
 | B22, paso 3 | La traza de tres tarjetas de 19 horas. | `>start <start main is done`, luego tres turnos, con `<start` antes del primer `>generate`. |
 | B22, paso 4 | Reemplaza `later('generate')` por `events.emit('generate')`. | Una ejecución normal sigue funcionando. El laboratorio falla dos pruebas y una ejecución muy larga imprime `Maximum call stack size exceeded` y sale con 1. Con el límite de vuelta y `limit: 30_000`, unas 2000 tarjetas se ejecutan y no se imprime nada. |
 | [B17. tar, más raro: predice el reloj](../../exercises.md#b17-tar-más-raro-predice-el-reloj-verificado) | `--ticks 45` frente a `46`. | Retrollamadas que el programa no controla: con muy pocas, la máquina se atasca, con `the clock ran out` y estado de salida 3. |
 | [B12. Tcl: edita el programa en la base de datos](../../exercises.md#b12-tcl-edita-el-programa-en-la-base-de-datos-verificado) | `recursive_triggers = OFF`. | Se imprimió una fila, `entries=2`: la inserción propia de un disparador no vuelve a activar un disparador a menos que se habilite la recursión. La reentrada hay que activarla de forma expresa. |
-| [B21. JavaScript, más raro](../../exercises.md#b21-javascript-más-raro-mueve-la-regla-de-parada-a-una-clausura-closure-y-observa-la-demanda-verificado) | `take(1)` frente a `take(2)`. | La versión por demanda: el consumidor decide cuántas tarjetas existen. |
+| [B21. JavaScript, más raro](../../exercises.md#b21-javascript-más-raro-mueve-la-regla-de-parada-a-una-clausura-y-observa-la-demanda-verificado) | `take(1)` frente a `take(2)`. | La versión por demanda: el consumidor decide cuántas tarjetas existen. |
 
 ## Modos de fallo, costos y límites
 
 | Comportamiento | Etiqueta | Por qué |
 | --- | --- | --- |
-| `emit()` llama a los escuchadores de eventos de forma síncrona, en orden de registro, antes de regresar | **garantizado** | Comportamiento documentado de Node.js. |
-| `emit('error', e)` sin un escuchador de eventos de `error` lanza `e` | **garantizado** | Está documentado. El programa lo convierte en `failed`. |
+| `emit()` llama a los oyentes de eventos de forma síncrona, en orden de registro, antes de regresar | **garantizado** | Comportamiento documentado de Node.js. |
+| `emit('error', e)` sin un oyente de eventos de `error` lanza `e` | **garantizado** | Está documentado. El programa lo convierte en `failed`. |
 | `setImmediate` ejecuta su retrollamada en un turno posterior | **garantizado** | Planificación documentada. |
 | `node:sqlite` es síncrono | **permitido por la implementación** | Una propiedad del módulo integrado. La garantía de `card-saved` depende de ella. |
 | tar ejecuta una retrollamada por registro escrito e ignora su estado de salida | **permitido por la implementación** (la retrollamada) y **aprovechado por accidente** (el estado de salida) | Opción documentada de GNU; el comportamiento del estado de salida se observó. |
@@ -149,8 +149,8 @@ emit generate
 **Costos que hay que declarar.**
 
 - **La trampa del medio.** Un emisor síncrono *parece* eventos y se comporta como recursión. Es correcto para los tamaños que pruebas y falla con un tamaño que no pruebas.
-- **Las excepciones lanzadas no tienen quien las llame.** Una excepción lanzada dentro de una retrollamada programada terminaría el proceso. Cada escuchador de eventos la captura y emite `failed`.
-- **Orden oculto.** El orden de los escuchadores de eventos es el orden de registro. Reordenar los registros cambia el programa.
+- **Las excepciones lanzadas no tienen quien las llame.** Una excepción lanzada dentro de una retrollamada programada terminaría el proceso. Cada oyente de eventos la captura y emite `failed`.
+- **Orden oculto.** El orden de los oyentes de eventos es el orden de registro. Reordenar los registros cambia el programa.
 - **Contrapresión.** Un push no tiene freno: un productor anuncia haya o no alguien listo. El programa de eventos marca su propio ritmo (una tarjeta por turno), y el programa por demanda deja que el consumidor fije el ritmo. Consulta [Contrapresión](../../informatica/10-eventos-retrollamadas-y-flujo-de-control-reactivo.md#contrapresión).
 - **Imitaciones.** El bucle propio de una ventana (`Application.Run`, Tk, GTK) alimenta un bucle de mensajes, pero nada en la lógica se suscribe a nada. El disparador `Loaded` de XAML solo inicia una animación. Son contraejemplos del libro, no eventos.
 - **Dónde es legítimo.** Las interfaces de usuario, los servidores y las canalizaciones están dirigidos por eventos. Hacer un generador de tarjetas con un emisor es una acrobacia que muestra cómo.

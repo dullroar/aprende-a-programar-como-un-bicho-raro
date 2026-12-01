@@ -475,6 +475,21 @@ class TestCli(Base):
         self.assertEqual(sum(1 for e in self.entries().values() if e.msgstr), 3)
 
 
+    def test_a_segment_that_an_edition_block_replaces_is_never_exported_or_translated(self):
+        # Plan bow-es, step u01: a block with `replaces` prints instead of the segment, so there is nothing to translate.
+        old = tr.edition_blocks.replaced_ids
+        tr.edition_blocks.replaced_ids = lambda rel, entries=None, root=None: {self.ids[0]}
+        try:
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                self.assertEqual(tr.main(["translate.py", "--export-pending", self.md, "--po", self.po, "--limit", "1"]), 0)
+            self.assertEqual(json.loads(buf.getvalue())["segment_id"], self.ids[1])
+            res = self.run_file(self.translator(Fake(self.answers)))
+        finally:
+            tr.edition_blocks.replaced_ids = old
+        self.assertEqual(res["accepted"], len(self.ids) - 1)
+        self.assertEqual(self.entries()[self.ids[0]].msgstr, "")
+
     def test_draft_import_uses_provider_provenance_and_resume(self):
         export = ["translate.py", "--export-pending", self.md, "--po", self.po, "--limit", "1"]
         buf = io.StringIO()

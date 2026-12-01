@@ -330,12 +330,12 @@ msgstr "evalúa la longitud de las tarjetas conservadas"
 #: lessons/study-guides/languages/haskell.md:115
 msgctxt "s-b03db8b0a16b-0062"
 msgid "each cell, up to the crossing card"
-msgstr "cada celda, hasta la tarjeta que cruza el límite"
+msgstr "cada celda, hasta la tarjeta del cruce"
 
 #: lessons/study-guides/languages/haskell.md:116
 msgctxt "s-550632780deb-0063"
 msgid "the card's effect: print the row, write the INSERT"
-msgstr "el efecto de la tarjeta: imprime la fila, escribe el INSERT"
+msgstr "efecto de la tarjeta: imprime la fila, escribe el INSERT"
 
 #: lessons/study-guides/languages/haskell.md:118
 msgctxt "s-6618d5acdd64-0064"

@@ -13,7 +13,7 @@ Cuando termines, deberías poder:
 5. Enunciar un invariante de un programa y decir cómo su salida podría probarlo o refutarlo.
 6. Etiquetar cada afirmación como comportamiento garantizado, permitido por la implementación o aprovechado por accidente.
 
-**Límites del alcance.** Esta guía usa hechos verificados en las guías de lenguaje y no repite sus trazas. No trata la concurrencia ni el bucle de eventos (consulta [Eventos, retrollamadas y control reactivo](eventos-retrollamadas-y-control-reactivo.md)). Sus capítulos de origen son [¿Qué cuenta como máquina?](../../informatica/02-que-cuenta-como-maquina.md), [Flujo de control y continuaciones](../../informatica/03-flujo-de-control-y-continuaciones.md) y [Estado más allá de las variables](../../informatica/06-estado-mas-alla-de-las-variables.md). `find` y AWK se citan aquí en lugar de tener su propia guía.
+**Límites del alcance.** Esta guía usa hechos verificados en las guías de lenguaje y no repite sus trazas. No trata la concurrencia ni el bucle de eventos (consulta [Guía de estudio de eventos, retrollamadas y control reactivo](eventos-retrollamadas-y-control-reactivo.md)). Sus capítulos de origen son [¿Qué cuenta como máquina?](../../informatica/02-que-cuenta-como-maquina.md), [Flujo de control y continuaciones](../../informatica/03-flujo-de-control-y-continuaciones.md) y [Estado más allá de las variables](../../informatica/06-estado-mas-alla-de-las-variables.md). `find` y AWK se citan aquí en lugar de tener su propia guía.
 
 ## Antes de empezar
 
@@ -72,18 +72,18 @@ Usa esta hoja de trabajo para cada entrada. Las cinco respuestas de la primera c
 flowchart TB
     accTitle: Una máquina combina un estado y una regla para el siguiente estado. Puede prescindir de un procesador
     accDescr: Diagrama de un sistema de transición. El estado s se representa con bits, una pila, texto, rutas u otros valores. Pasa al estado s prima mediante un paso permitido: la regla de transición. Si hay una entrada de datos o un evento, alimenta el paso. El paso puede producir un efecto o un resultado observable. Un marco alrededor de ambos estados indica que el invariante se cumple tanto en s como en s prima.
-    subgraph INV["El invariante I se cumple en s y en s′"]
+    subgraph INV["Invariante I en s y en s′"]
         S["Estado s: bits, pila, texto, rutas, ..."] --> T(["Paso permitido: regla de transición"]) --> S2["Estado s′"]
     end
     IN["Entrada de datos o evento (si hay)"] -.-> T
-    T -.-> OUT["Efecto o resultado observable (si hay)"]
+    T -.-> OUT["Efecto o salida observable (si hay)"]
 ```
 
 La imagen del libro de una máquina: un estado, un paso permitido y un invariante que se cumple a través de él. Cada fila de la tabla anterior es una manera de llenar los recuadros.
 
 ## Traza una ejecución
 
-Con las horas 15, 19, 12, aquí está la *misma máquina* en tres sustancias. Cada una se verificó ejecutando una copia de prueba en el entorno aislado.
+Con las horas 15, 19, 12, aquí está la *misma máquina* en tres sustratos. Cada una se verificó ejecutando una copia de prueba en el entorno aislado.
 
 | Paso | `cobol-weird`: destino de `NEXT-CARD`, margen | `make-gnu`: archivos al inicio de la pasada, total | `ex-weird`: marca `t` (línea de la cinta), instrucción |
 | --- | --- | --- | --- |
@@ -92,7 +92,7 @@ Con las horas 15, 19, 12, aquí está la *misma máquina* en tres sustancias. Ca
 | tarjeta 2 (19) | Depuración, 93 | `.tc-0.mk` `.tc-1.mk`, 34 | 34, `@a` |
 | tarjeta 3 (12) | **FINISH-RUN**, 93 (la suma se desbordó y dejó 93) | tres archivos, 46 | 46, `"` (un comentario: detenerse) |
 
-Lee en horizontal. Tres sustancias distintas guardan los mismos datos: un destino de salto y un número, un conjunto de archivos, una posición en una cinta. El invariante "el total es igual a la suma de las horas" es cierto en todas las columnas, pero hay que *calcularlo* de forma distinta. En COBOL es `headroom - 59` hasta el desbordamiento. En Make es la longitud de la lista `x` construida a partir de los archivos. En Ex es el número que está bajo la marca.
+Lee en horizontal. Tres sustratos distintos guardan los mismos datos: un destino de salto y un número, un conjunto de archivos, una posición en una cinta. El invariante "el total es igual a la suma de las horas" es cierto en todas las columnas, pero hay que *calcularlo* de forma distinta. En COBOL es `headroom - 59` hasta el desbordamiento. En Make es la longitud de la lista `x` construida a partir de los archivos. En Ex es el número que está bajo la marca.
 
 **Mira el estado en que se detiene.** En COBOL, `WS-HEADROOM` contuvo 93 *dos veces*: una después de una suma exitosa y otra después de una fallida. Un campo puede tener el mismo valor en dos momentos con dos significados distintos. Eso indica que el estado del programa está en parte en otro lugar: aquí, en el destino de salto.
 
@@ -118,7 +118,7 @@ Un lenguaje puede ocultarte el estado de control de dos maneras. Puede guardarlo
 | [B1. COBOL: predice y luego rompe ALTER](../../exercises.md#b1-cobol-predice-y-luego-rompe-alter-verificado) | Empieza el margen en 49. ¿Dónde se detiene la ejecución? | Por encima de 50. Un número de los datos codifica la regla, y la comprobación propia de la entrada falla porque tiene el 40 fijo en el código. |
 | [B3. Forth: mueve el ancla](../../exercises.md#b3-forth-mueve-el-ancla-verificado) | Escribe `>in @ 0 0 step rewind?` (estado después del ancla). | No se detiene: el estado se vuelve a crear en cada pasada. El *orden* del estado y del ancla forma parte del programa. |
 | [B4. Make: quita la operación sin efecto y sobrescribe el reloj](../../exercises.md#b4-make-quita-la-operación-sin-efecto-y-sobrescribe-el-reloj-verificado) | Borra `@:`. | `entries=0`: no se ejecutó ningún comando, así que ningún archivo se "rehízo" y Make nunca se reinició. |
-| [B5. CMake: muta el literal](../../exercises.md#b5-cmake-muta-el-literal-verificado) | Acorta el literal de 41 `x`. | La regla de parada se mueve, porque el literal *es* la regla. |
+| [B5. CMake: modifica el literal](../../exercises.md#b5-cmake-modifica-el-literal-verificado) | Acorta el literal de 41 `x`. | La regla de parada se mueve, porque el literal *es* la regla. |
 | [B19. Ex: mueve el límite en la cinta y corta el bucle](../../exercises.md#b19-ex-mueve-el-límite-en-la-cinta-y-corta-el-bucle-verificado) | Quita `\|@n`. | Una tarjeta. Nada vuelve a ejecutar el registro, así que el programa nunca se reinicia solo. |
 | [C3. Un bucle cuyo estado no es una variable](../../exercises.md#c3-un-bucle-cuyo-estado-no-es-una-variable-verificado) | En awk, sin ninguna palabra clave de bucle, imprime de 1 a N para una N que elige quien llama. ¿Dónde puede vivir el estado? | En la entrada de datos: los datos de *quien llama* son el contador. |
 
@@ -129,7 +129,7 @@ Un lenguaje puede ocultarte el estado de control de dos maneras. Puede guardarlo
 | Un error de tamaño deja sin cambios el campo receptor | **garantizado** | Semántica especificada de COBOL. |
 | El compilador acepta `ALTER` | **permitido por la implementación** | Eliminado del estándar en 2002; GnuCOBOL todavía lo ejecuta. |
 | `>in` contiene el desplazamiento de análisis y se puede escribir | **garantizado**: existe | Adónde apunta después de `>in @` depende del sistema. |
-| Make se vuelve a ejecutar a sí mismo después de rehacer un makefile incluido | **permitido por la implementación** | Comportamiento documentado de GNU Make. |
+| Make se vuelve a ejecutar a sí mismo después de rehacer un makefile incluido | **garantizado** | Comportamiento documentado de GNU Make. El truco es usar el reinicio como bucle. |
 | Usar ese reinicio como un bucle, con una receta que se expande a nada y no cuenta como un rehacer | **aprovechado por accidente** | El propio ejemplo del libro. |
 | El `MATCHES` principal se ejecuta aunque la prueba de parada de CMake ya haya dicho que hay que parar | **aprovechado por accidente** | Observado, y necesario para registrar la última tarjeta. |
 | La combinación de métodos `or` se detiene en el primer método verdadero | **garantizado** | Definido por ANSI Common Lisp. |
@@ -146,7 +146,7 @@ Un lenguaje puede ocultarte el estado de control de dos maneras. Puede guardarlo
 
 - **Las guías de lenguaje.** [COBOL](../lenguajes/cobol.md), [Forth](../lenguajes/forth.md), [Make y CMake](../lenguajes/make-y-cmake.md), [Tcl](../lenguajes/tcl.md), [APL](../lenguajes/apl.md), [Common Lisp](../lenguajes/common-lisp.md), [ed y Ex](../lenguajes/ed-y-ex.md) y [tar](../lenguajes/tar.md) trazan cada una una de estas máquinas.
 - **Demanda y pereza.** [Evaluación, demanda y pereza](evaluacion-demanda-y-pereza.md) pregunta *cuándo* se ejecuta un paso; esta guía pregunta *dónde se guarda*. [Haskell](../lenguajes/haskell.md) lo guarda en una dependencia de datos.
-- **Eventos.** [Eventos, retrollamadas y control reactivo](eventos-retrollamadas-y-control-reactivo.md) pregunta quién es dueño del turno siguiente.
+- **Eventos.** [Guía de estudio de eventos, retrollamadas y control reactivo](eventos-retrollamadas-y-control-reactivo.md) pregunta quién es dueño del turno siguiente.
 - **Lectura segura.** [Lectura de programas adversariales](lectura-de-programas-adversariales.md) usa "¿dónde está el estado?" como primera pregunta.
 - **En el libro.** [¿Qué cuenta como máquina?](../../informatica/02-que-cuenta-como-maquina.md), [El contador de programa](../../informatica/03-flujo-de-control-y-continuaciones.md#el-contador-de-programa), [Código automodificable](../../informatica/03-flujo-de-control-y-continuaciones.md#código-automodificable), [Estado](../../informatica/06-estado-mas-alla-de-las-variables.md#estado) y [Grafos de dependencia](../../informatica/06-estado-mas-alla-de-las-variables.md#grafos-de-dependencias).
 

@@ -440,7 +440,7 @@ msgstr "⟦SEP_0004⟧ **Observabilidad** ⟦SEP_0005⟧ ⟦CODE_0001⟧ muestra
 #: lessons/study-guides/languages/make-and-cmake.md:165
 msgctxt "s-0db893502e2a-0084"
 msgid "⟦SEP_0003⟧ **Tests** ⟦SEP_0004⟧ Build a target; compare output. ⟦SEP_0005⟧ ⟦CODE_0001⟧ runs Make 25 times in an empty directory and requires the directory to be empty afterward. ⟦SEP_0006⟧ ⟦CODE_0002⟧ runs it 25 times and mutates the 41-character literal to 51, then expects totals to go over the legal maximum. ⟦SEP_0007⟧"
-msgstr "⟦SEP_0003⟧ **Pruebas** ⟦SEP_0004⟧ Haz la compilación de un objetivo y compara la salida. ⟦SEP_0005⟧ ⟦CODE_0001⟧ ejecuta Make 25 veces en un directorio vacío y exige que el directorio quede vacío después. ⟦SEP_0006⟧ ⟦CODE_0002⟧ lo ejecuta 25 veces y muta el literal de 41 caracteres a 51; luego espera que los totales superen el máximo legal. ⟦SEP_0007⟧"
+msgstr "⟦SEP_0003⟧ **Pruebas** ⟦SEP_0004⟧ Haz la compilación de un objetivo y compara la salida. ⟦SEP_0005⟧ ⟦CODE_0001⟧ ejecuta Make 25 veces en un directorio vacío y exige que el directorio quede vacío después. ⟦SEP_0006⟧ ⟦CODE_0002⟧ lo ejecuta 25 veces y modifica el literal de 41 caracteres a 51; luego espera que los totales superen el máximo legal. ⟦SEP_0007⟧"
 
 #: lessons/study-guides/languages/make-and-cmake.md:166
 msgctxt "s-3918f795081b-0085"
@@ -485,7 +485,7 @@ msgstr "⟦SEP_0004⟧ B4, paso 2 ⟦SEP_0005⟧ Ejecuta con ⟦CODE_0001⟧. ¿
 #: lessons/study-guides/languages/make-and-cmake.md:178
 msgctxt "s-35ba8ae8e43e-0093"
 msgid "⟦SEP_0003⟧ [B5. CMake: mutate the literal](⟦DEST_0001⟧) ⟦SEP_0004⟧ Shorten the 41-⟦CODE_0002⟧ literal to 31. What is the new stop rule? ⟦SEP_0005⟧ Stop on the first total over 30. The shared checker passes with limit 30, and the entry's own check fails. The literal *is* the stop rule. ⟦SEP_0006⟧"
-msgstr "⟦SEP_0003⟧ [B5. CMake: muta el literal](⟦DEST_0001⟧) ⟦SEP_0004⟧ Acorta el literal de 41 ⟦CODE_0002⟧ a 31. ¿Cuál es la nueva regla de parada? ⟦SEP_0005⟧ Detenerse en el primer total que pasa de 30. El verificador compartido pasa con el límite 30, y la comprobación propia de la entrada falla. El literal *es* la regla de parada. ⟦SEP_0006⟧"
+msgstr "⟦SEP_0003⟧ [B5. CMake: modifica el literal](⟦DEST_0001⟧) ⟦SEP_0004⟧ Acorta el literal de 41 ⟦CODE_0002⟧ a 31. ¿Cuál es la nueva regla de parada? ⟦SEP_0005⟧ Detenerse en el primer total que pasa de 30. El verificador compartido pasa con el límite 30, y la comprobación propia de la entrada falla. El literal *es* la regla de parada. ⟦SEP_0006⟧"
 
 #: lessons/study-guides/languages/make-and-cmake.md:179
 msgctxt "s-dc8681862915-0094"
@@ -513,9 +513,9 @@ msgid "⟦SEP_0001⟧ Behavior ⟦SEP_0002⟧ Label ⟦SEP_0003⟧ Why ⟦SEP_00
 msgstr "⟦SEP_0001⟧ Comportamiento ⟦SEP_0002⟧ Etiqueta ⟦SEP_0003⟧ Por qué ⟦SEP_0004⟧"
 
 #: lessons/study-guides/languages/make-and-cmake.md:188
-msgctxt "s-d63efc6f9e31-0099"
-msgid "⟦SEP_0002⟧ Make re-executes itself after it remakes an included makefile, and ⟦CODE_0001⟧ counts the restarts ⟦SEP_0003⟧ **implementation-permitted** ⟦SEP_0004⟧ Documented GNU Make behavior (see \"Remaking Makefiles\" in the GNU Make manual, linked below). It is a GNU feature, not POSIX. ⟦SEP_0005⟧"
-msgstr "⟦SEP_0002⟧ Make se vuelve a ejecutar tras rehacer un makefile incluido, y ⟦CODE_0001⟧ cuenta los reinicios ⟦SEP_0003⟧ **permitido por la implementación** ⟦SEP_0004⟧ Comportamiento documentado de GNU Make (mira \"Remaking Makefiles\" en el manual de GNU Make, enlazado abajo). Es una característica de GNU, no de POSIX. ⟦SEP_0005⟧"
+msgctxt "s-e27a44f79b20-0099"
+msgid "⟦SEP_0002⟧ Make re-executes itself after it remakes an included makefile, and ⟦CODE_0001⟧ counts the restarts ⟦SEP_0003⟧ **guaranteed** ⟦SEP_0004⟧ Documented GNU Make behavior (see \"How Makefiles Are Remade\" in the GNU Make manual, linked below). The stunt is the use of the restart as a loop. It is a GNU feature, not POSIX. ⟦SEP_0005⟧"
+msgstr "⟦SEP_0002⟧ Make se vuelve a ejecutar tras rehacer un makefile incluido, y ⟦CODE_0001⟧ cuenta los reinicios ⟦SEP_0003⟧ **garantizado** ⟦SEP_0004⟧ Comportamiento documentado de GNU Make (mira \"How Makefiles Are Remade\" en el manual de GNU Make, enlazado abajo). El truco es usar el reinicio como bucle. Es una característica de GNU, no de POSIX. ⟦SEP_0005⟧"
 
 #: lessons/study-guides/languages/make-and-cmake.md:189
 msgctxt "s-01e7e3934b54-0100"

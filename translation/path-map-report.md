@@ -2,9 +2,9 @@
 
 ## Summary
 
-- English paths in the map: 495
+- English paths in the map: 497
 - Renamed (file or folder): 68
-- Kept: 427
+- Kept: 429
 - Folders renamed: 6
 - Problems: 0
 
@@ -97,11 +97,13 @@ Folders below `src/`, `sandbox/` and `gradle/` are kept (frozen trees) and are n
 | `lessons/book/repo_links.py` | (same) | kept | keep-list tree lessons/book/: build tree (frozen package files and tooling); maintainer docs only |
 | `lessons/book/requirements-pdf-lint.txt` | (same) | kept | keep-list tree lessons/book/: build tree (frozen package files and tooling); maintainer docs only |
 | `lessons/book/study_guides.py` | (same) | kept | keep-list tree lessons/book/: build tree (frozen package files and tooling); maintainer docs only |
+| `lessons/book/test_chapter_references.py` | (same) | kept | keep-list tree lessons/book/: build tree (frozen package files and tooling); maintainer docs only |
 | `lessons/book/test_cs.py` | (same) | kept | keep-list tree lessons/book/: build tree (frozen package files and tooling); maintainer docs only |
 | `lessons/book/test_curriculum.py` | (same) | kept | keep-list tree lessons/book/: build tree (frozen package files and tooling); maintainer docs only |
 | `lessons/book/test_diagrams.py` | (same) | kept | keep-list tree lessons/book/: build tree (frozen package files and tooling); maintainer docs only |
 | `lessons/book/test_document_links.py` | (same) | kept | keep-list tree lessons/book/: build tree (frozen package files and tooling); maintainer docs only |
 | `lessons/book/test_editorial.py` | (same) | kept | keep-list tree lessons/book/: build tree (frozen package files and tooling); maintainer docs only |
+| `lessons/book/test_outline.py` | (same) | kept | keep-list tree lessons/book/: build tree (frozen package files and tooling); maintainer docs only |
 | `lessons/book/test_pdf_lint.py` | (same) | kept | keep-list tree lessons/book/: build tree (frozen package files and tooling); maintainer docs only |
 | `lessons/book/test_repo_identity.py` | (same) | kept | keep-list tree lessons/book/: build tree (frozen package files and tooling); maintainer docs only |
 | `lessons/book/test_repo_links.py` | (same) | kept | keep-list tree lessons/book/: build tree (frozen package files and tooling); maintainer docs only |

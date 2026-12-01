@@ -120,7 +120,7 @@ msgstr "En terminal: pulso al ritmo del retroceso de una expresión regular"
 #: src/regex-sed/README.md:55
 msgctxt "s-96957d79ba00-0022"
 msgid "Q1: sed exits 1 on purpose; sqlite3 reads fd 3"
-msgstr "Q1: sed termina a propósito con estado 1. sqlite3 lee el descriptor 3"
+msgstr "Q1: sed termina con estado 1 a propósito y sqlite3 lee el descriptor 3"
 
 #: src/regex-sed/README.md:58
 msgctxt "s-58a839c1be00-0023"

@@ -322,7 +322,7 @@ msgstr "⟦SEP_0006⟧ [B20. JavaScript](⟦DEST_0001⟧), paso 4 ⟦SEP_0007⟧
 #: lessons/study-guides/concepts/portability-abstraction-and-cost.md:105
 msgctxt "s-186081df1762-0060"
 msgid "⟦SEP_0003⟧ [B15. GNU find: move the stop rule, read the profile](⟦DEST_0001⟧) ⟦SEP_0004⟧ ⟦CODE_0002⟧: what does find print? ⟦SEP_0005⟧ A real success rate for each test, and find's own guess is far off. An optimizer's estimate is not the behavior. ⟦SEP_0006⟧"
-msgstr "⟦SEP_0003⟧ [B15. GNU find: mueve la regla de parada, lee el perfil](⟦DEST_0001⟧) ⟦SEP_0004⟧ ⟦CODE_0002⟧: ¿qué imprime find? ⟦SEP_0005⟧ Una tasa de éxito real para cada prueba; la estimación del propio find está muy lejos. La estimación de un optimizador no es el comportamiento. ⟦SEP_0006⟧"
+msgstr "⟦SEP_0003⟧ [B15. GNU find: mueve la regla de parada y lee el perfil](⟦DEST_0001⟧) ⟦SEP_0004⟧ ⟦CODE_0002⟧: ¿qué imprime find? ⟦SEP_0005⟧ Una tasa de éxito real para cada prueba; la estimación del propio find está muy lejos. La estimación de un optimizador no es el comportamiento. ⟦SEP_0006⟧"
 
 #: lessons/study-guides/concepts/portability-abstraction-and-cost.md:106
 msgctxt "s-18c57f9f8cd1-0061"

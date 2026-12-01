@@ -104,32 +104,32 @@ msgstr "Inicio: fase = {{phase.1.letter}}"
 #: docs/curriculum.md:36
 msgctxt "s-5ca1e8e823b7-0016"
 msgid "Every week: identify, trace, predict, run, prove"
-msgstr "Cada semana: identifica, traza, predice, ejecuta, demuestra"
+msgstr "Semana"
 
 #: docs/curriculum.md:37
 msgctxt "s-93fe173049a4-0017"
 msgid "W: Weird, weeks 1 to 2⟦HTML_0001⟧What can it cause?"
-msgstr "{{phase.1.letter}}: {{phase.1.name}}, semanas 1 a 2⟦HTML_0001⟧¿Qué puede causar el programa?"
+msgstr "{{phase.1.letter}}: {{phase.1.name}}, sem. 1 a 2⟦HTML_0001⟧¿Qué puede causar el programa?"
 
 #: docs/curriculum.md:37
 msgctxt "s-45bc17d7b1b4-0018"
 msgid "E: Execution, weeks 3 to 6⟦HTML_0001⟧What moves it forward?"
-msgstr "{{phase.2.letter}}: {{phase.2.name}}, semanas 3 a 6⟦HTML_0001⟧¿Qué lo hace avanzar?"
+msgstr "{{phase.2.letter}}: {{phase.2.name}}, sem. 3 a 6⟦HTML_0001⟧¿Qué lo hace avanzar?"
 
 #: docs/curriculum.md:37
 msgctxt "s-cb934c1792a2-0019"
 msgid "I: Indirect, weeks 7 to 10⟦HTML_0001⟧Who demands the work?"
-msgstr "{{phase.3.letter}}: {{phase.3.name}}, semanas 7 a 10⟦HTML_0001⟧¿Quién demanda el trabajo?"
+msgstr "{{phase.3.letter}}: {{phase.3.name}}, sem. 7 a 10⟦HTML_0001⟧¿Quién demanda el trabajo?"
 
 #: docs/curriculum.md:37
 msgctxt "s-b14772a02da4-0020"
 msgid "R: Results, weeks 11 to 13⟦HTML_0001⟧What survives failure?"
-msgstr "{{phase.4.letter}}: {{phase.4.name}}, semanas 11 a 13⟦HTML_0001⟧¿Qué sobrevive al fallo?"
+msgstr "{{phase.4.letter}}: {{phase.4.name}}, sem. 11 a 13⟦HTML_0001⟧¿Qué sobrevive al fallo?"
 
 #: docs/curriculum.md:37
 msgctxt "s-5c62e517e99f-0021"
 msgid "D: Data, weeks 14 to 15⟦HTML_0001⟧When is code just data?"
-msgstr "{{phase.5.letter}}: {{phase.5.name}}, semanas 14 a 15⟦HTML_0001⟧¿Cuándo es el código solo datos?"
+msgstr "{{phase.5.letter}}: {{phase.5.name}}, sem. 14 a 15⟦HTML_0001⟧¿Cuándo es el código solo datos?"
 
 #: docs/curriculum.md:39
 msgctxt "s-b72addfe6d27-0022"
@@ -149,7 +149,7 @@ msgstr "Confirma y detente"
 #: docs/curriculum.md:41
 msgctxt "s-c842f080c371-0025"
 msgid "no, first pass:⟦HTML_0001⟧read your own work⟦HTML_0002⟧as the adversary"
-msgstr "No, primera pasada:⟦HTML_0001⟧lee tu propio trabajo⟦HTML_0002⟧como lo haría un adversario"
+msgstr "No, primera pasada:⟦HTML_0001⟧lee tu trabajo⟦HTML_0002⟧como adversario"
 
 #: docs/curriculum.md:42
 msgctxt "s-23d02f397c8a-0026"
@@ -310,9 +310,9 @@ msgid "Week by week"
 msgstr "Semana a semana"
 
 #: docs/curriculum.md:95
-msgctxt "s-511c8ea620b5-0056"
-msgid "The links go to the book chapters, the study guides and the exercises. This curriculum changes none of them. Chapter numbers are the printed book's numbers, where the Intro is Ch 1. The first guide in bold is the required one."
-msgstr "Los enlaces llevan a los capítulos del libro, a las guías de estudio y a los ejercicios. Este programa no cambia ninguno de ellos. Los números de capítulo son los del libro impreso, donde la introducción es el capítulo 1. La primera guía en negrita es la obligatoria."
+msgctxt "s-e91d0b070dca-0056"
+msgid "The links go to the book chapters, the study guides and the exercises. This curriculum changes none of them. Chapter numbers are the printed book's numbers. The ten concept chapters are Ch 1 to Ch 10. The Intro and the index pages have no number. The first guide in bold is the required one."
+msgstr "Los enlaces llevan a los capítulos del libro, a las guías de estudio y a los ejercicios. Este programa no cambia ninguno de ellos. Los números de capítulo son los del libro impreso. Los diez capítulos de concepto son del Cap. 1 al Cap. 10. La introducción y las páginas de índice no tienen número. La primera guía en negrita es la obligatoria."
 
 #: docs/curriculum.md:97
 msgctxt "s-7bdac100ff10-0057"
@@ -325,14 +325,14 @@ msgid "⟦SEP_0001⟧ ⟦SEP_0002⟧ **W: Weird** ⟦SEP_0003⟧ ⟦SEP_0004⟧ 
 msgstr "⟦SEP_0001⟧ ⟦SEP_0002⟧ **{{phase.1.letter}}: {{phase.1.name}}** ⟦SEP_0003⟧ ⟦SEP_0004⟧ ⟦SEP_0005⟧"
 
 #: docs/curriculum.md:100
-msgctxt "s-592b76fe75bb-0059"
-msgid "⟦SEP_0005⟧ 1 ⟦SEP_0006⟧ What can a program cause before I run it? ⟦SEP_0007⟧ [Ch 4](⟦DEST_0001⟧), **[guide](⟦DEST_0002⟧)** ⟦SEP_0008⟧ [A1](⟦DEST_0003⟧), [F2](⟦DEST_0004⟧) ⟦SEP_0009⟧"
-msgstr "⟦SEP_0005⟧ 1 ⟦SEP_0006⟧ ¿Qué puede causar un programa antes de que yo lo ejecute? ⟦SEP_0007⟧ [Cap. 4](⟦DEST_0001⟧), **[guía](⟦DEST_0002⟧)** ⟦SEP_0008⟧ [A1](⟦DEST_0003⟧), [F2](⟦DEST_0004⟧) ⟦SEP_0009⟧"
+msgctxt "s-2bcda14f193d-0059"
+msgid "⟦SEP_0005⟧ 1 ⟦SEP_0006⟧ What can a program cause before I run it? ⟦SEP_0007⟧ [Ch 1](⟦DEST_0001⟧), **[guide Reading adversarial programs](⟦DEST_0002⟧)** ⟦SEP_0008⟧ [A1](⟦DEST_0003⟧), [F2](⟦DEST_0004⟧) ⟦SEP_0009⟧"
+msgstr "⟦SEP_0005⟧ 1 ⟦SEP_0006⟧ ¿Qué puede causar un programa antes de que yo lo ejecute? ⟦SEP_0007⟧ [Cap. 1](⟦DEST_0001⟧), **[guía de lectura de programas adversariales](⟦DEST_0002⟧)** ⟦SEP_0008⟧ [A1](⟦DEST_0003⟧), [F2](⟦DEST_0004⟧) ⟦SEP_0009⟧"
 
 #: docs/curriculum.md:101
-msgctxt "s-cd4548953f10-0060"
-msgid "⟦SEP_0004⟧ 2 ⟦SEP_0005⟧ What counts as a machine? COBOL: a jump is the loop. ⟦SEP_0006⟧ [Ch 5](⟦DEST_0001⟧), **[COBOL guide](⟦DEST_0002⟧)** ⟦SEP_0007⟧ [B1](⟦DEST_0003⟧) ⟦SEP_0008⟧"
-msgstr "⟦SEP_0004⟧ 2 ⟦SEP_0005⟧ ¿Qué cuenta como máquina? COBOL: un salto es el bucle. ⟦SEP_0006⟧ [Cap. 5](⟦DEST_0001⟧), **[guía de COBOL](⟦DEST_0002⟧)** ⟦SEP_0007⟧ [B1](⟦DEST_0003⟧) ⟦SEP_0008⟧"
+msgctxt "s-9c76d1550772-0060"
+msgid "⟦SEP_0004⟧ 2 ⟦SEP_0005⟧ What counts as a machine? COBOL: a jump is the loop. ⟦SEP_0006⟧ [Ch 2](⟦DEST_0001⟧), **[COBOL guide](⟦DEST_0002⟧)** ⟦SEP_0007⟧ [B1](⟦DEST_0003⟧) ⟦SEP_0008⟧"
+msgstr "⟦SEP_0004⟧ 2 ⟦SEP_0005⟧ ¿Qué cuenta como máquina? COBOL: un salto es el bucle. ⟦SEP_0006⟧ [Cap. 2](⟦DEST_0001⟧), **[guía de COBOL](⟦DEST_0002⟧)** ⟦SEP_0007⟧ [B1](⟦DEST_0003⟧) ⟦SEP_0008⟧"
 
 #: docs/curriculum.md:102
 msgctxt "s-60bc9c7bfd36-0061"
@@ -340,9 +340,9 @@ msgid "⟦SEP_0001⟧ ⟦SEP_0002⟧ **E: Execution** ⟦SEP_0003⟧ ⟦SEP_0004
 msgstr "⟦SEP_0001⟧ ⟦SEP_0002⟧ **{{phase.2.letter}}: {{phase.2.name}}** ⟦SEP_0003⟧ ⟦SEP_0004⟧ ⟦SEP_0005⟧"
 
 #: docs/curriculum.md:103
-msgctxt "s-df743378ff1e-0062"
-msgid "⟦SEP_0004⟧ 3 ⟦SEP_0005⟧ Where is the program counter? Forth: the parse position. ⟦SEP_0006⟧ [Ch 6](⟦DEST_0001⟧), **[Forth guide](⟦DEST_0002⟧)** ⟦SEP_0007⟧ [B3](⟦DEST_0003⟧) ⟦SEP_0008⟧"
-msgstr "⟦SEP_0004⟧ 3 ⟦SEP_0005⟧ ¿Dónde está el contador de programa? Forth: la posición de lectura del intérprete. ⟦SEP_0006⟧ [Cap. 6](⟦DEST_0001⟧), **[guía de Forth](⟦DEST_0002⟧)** ⟦SEP_0007⟧ [B3](⟦DEST_0003⟧) ⟦SEP_0008⟧"
+msgctxt "s-a052eb71558f-0062"
+msgid "⟦SEP_0004⟧ 3 ⟦SEP_0005⟧ Where is the program counter? Forth: the parse position. ⟦SEP_0006⟧ [Ch 3](⟦DEST_0001⟧), **[Forth guide](⟦DEST_0002⟧)** ⟦SEP_0007⟧ [B3](⟦DEST_0003⟧) ⟦SEP_0008⟧"
+msgstr "⟦SEP_0004⟧ 3 ⟦SEP_0005⟧ ¿Dónde está el contador de programa? Forth: la posición de lectura del intérprete. ⟦SEP_0006⟧ [Cap. 3](⟦DEST_0001⟧), **[guía de Forth](⟦DEST_0002⟧)** ⟦SEP_0007⟧ [B3](⟦DEST_0003⟧) ⟦SEP_0008⟧"
 
 #: docs/curriculum.md:104
 msgctxt "s-a7957bb31779-0063"
@@ -350,9 +350,9 @@ msgid "⟦SEP_0004⟧ 4 ⟦SEP_0005⟧ Who chooses the next step? Make and CMake
 msgstr "⟦SEP_0004⟧ 4 ⟦SEP_0005⟧ ¿Quién elige el siguiente paso? Make y CMake: un grafo de dependencias. ⟦SEP_0006⟧ **[guía de Make y CMake](⟦DEST_0001⟧)** ⟦SEP_0007⟧ [B4](⟦DEST_0002⟧), [B5](⟦DEST_0003⟧) ⟦SEP_0008⟧"
 
 #: docs/curriculum.md:105
-msgctxt "s-590ed0b80185-0064"
-msgid "⟦SEP_0007⟧ 5 ⟦SEP_0008⟧ Where does state live? ed and Ex: a text buffer. ⟦SEP_0009⟧ [Ch 9](⟦DEST_0001⟧), **[ed and Ex guide](⟦DEST_0002⟧)**, [state guide](⟦DEST_0003⟧) ⟦SEP_0010⟧ [B18](⟦DEST_0004⟧), [B19](⟦DEST_0005⟧), [C3](⟦DEST_0006⟧) ⟦SEP_0011⟧"
-msgstr "⟦SEP_0007⟧ 5 ⟦SEP_0008⟧ ¿Dónde vive el estado? ed y Ex: un búfer de texto. ⟦SEP_0009⟧ [Cap. 9](⟦DEST_0001⟧), **[guía de ed y Ex](⟦DEST_0002⟧)**, [guía de estado](⟦DEST_0003⟧) ⟦SEP_0010⟧ [B18](⟦DEST_0004⟧), [B19](⟦DEST_0005⟧), [C3](⟦DEST_0006⟧) ⟦SEP_0011⟧"
+msgctxt "s-aeb80af18da1-0064"
+msgid "⟦SEP_0007⟧ 5 ⟦SEP_0008⟧ Where does state live? ed and Ex: a text buffer. ⟦SEP_0009⟧ [Ch 6](⟦DEST_0001⟧), **[ed and Ex guide](⟦DEST_0002⟧)**, [state guide](⟦DEST_0003⟧) ⟦SEP_0010⟧ [B18](⟦DEST_0004⟧), [B19](⟦DEST_0005⟧), [C3](⟦DEST_0006⟧) ⟦SEP_0011⟧"
+msgstr "⟦SEP_0007⟧ 5 ⟦SEP_0008⟧ ¿Dónde vive el estado? ed y Ex: un búfer de texto. ⟦SEP_0009⟧ [Cap. 6](⟦DEST_0001⟧), **[guía de ed y Ex](⟦DEST_0002⟧)**, [guía de estado](⟦DEST_0003⟧) ⟦SEP_0010⟧ [B18](⟦DEST_0004⟧), [B19](⟦DEST_0005⟧), [C3](⟦DEST_0006⟧) ⟦SEP_0011⟧"
 
 #: docs/curriculum.md:106
 msgctxt "s-2c0c1300e4f5-0065"
@@ -365,9 +365,9 @@ msgid "⟦SEP_0001⟧ ⟦SEP_0002⟧ **I: Indirect** ⟦SEP_0003⟧ ⟦SEP_0004�
 msgstr "⟦SEP_0001⟧ ⟦SEP_0002⟧ **{{phase.3.letter}}: {{phase.3.name}}** ⟦SEP_0003⟧ ⟦SEP_0004⟧ ⟦SEP_0005⟧"
 
 #: docs/curriculum.md:108
-msgctxt "s-e6f17ab2bebc-0067"
-msgid "⟦SEP_0005⟧ 7 ⟦SEP_0006⟧ Who demands the work? Haskell: laziness. ⟦SEP_0007⟧ [Ch 7](⟦DEST_0001⟧), **[demand guide](⟦DEST_0002⟧)**, [Haskell guide](⟦DEST_0003⟧) ⟦SEP_0008⟧ [B2](⟦DEST_0004⟧) ⟦SEP_0009⟧"
-msgstr "⟦SEP_0005⟧ 7 ⟦SEP_0006⟧ ¿Quién demanda el trabajo? Haskell: pereza. ⟦SEP_0007⟧ [Cap. 7](⟦DEST_0001⟧), **[guía de la demanda](⟦DEST_0002⟧)**, [guía de Haskell](⟦DEST_0003⟧) ⟦SEP_0008⟧ [B2](⟦DEST_0004⟧) ⟦SEP_0009⟧"
+msgctxt "s-b20644783a9b-0067"
+msgid "⟦SEP_0005⟧ 7 ⟦SEP_0006⟧ Who demands the work? Haskell: laziness. ⟦SEP_0007⟧ [Ch 4](⟦DEST_0001⟧), **[demand guide](⟦DEST_0002⟧)**, [Haskell guide](⟦DEST_0003⟧) ⟦SEP_0008⟧ [B2](⟦DEST_0004⟧) ⟦SEP_0009⟧"
+msgstr "⟦SEP_0005⟧ 7 ⟦SEP_0006⟧ ¿Quién demanda el trabajo? Haskell: pereza. ⟦SEP_0007⟧ [Cap. 4](⟦DEST_0001⟧), **[guía de la demanda](⟦DEST_0002⟧)**, [guía de Haskell](⟦DEST_0003⟧) ⟦SEP_0008⟧ [B2](⟦DEST_0004⟧) ⟦SEP_0009⟧"
 
 #: docs/curriculum.md:109
 msgctxt "s-38f025d977e0-0068"
@@ -380,9 +380,9 @@ msgid "⟦SEP_0004⟧ 9 ⟦SEP_0005⟧ What does a closure remember? JavaScript.
 msgstr "⟦SEP_0004⟧ 9 ⟦SEP_0005⟧ ¿Qué recuerda una clausura? JavaScript. ⟦SEP_0006⟧ **[guía de JavaScript](⟦DEST_0001⟧)** ⟦SEP_0007⟧ [B20](⟦DEST_0002⟧), [B21](⟦DEST_0003⟧) ⟦SEP_0008⟧"
 
 #: docs/curriculum.md:111
-msgctxt "s-9372623bdaa5-0070"
-msgid "⟦SEP_0004⟧ 10 ⟦SEP_0005⟧ Who owns the next turn? Events and callbacks. ⟦SEP_0006⟧ [Ch 13](⟦DEST_0001⟧), **[events guide](⟦DEST_0002⟧)** ⟦SEP_0007⟧ [B22](⟦DEST_0003⟧) ⟦SEP_0008⟧"
-msgstr "⟦SEP_0004⟧ 10 ⟦SEP_0005⟧ ¿De quién es el siguiente turno? Eventos y retrollamadas. ⟦SEP_0006⟧ [Cap. 13](⟦DEST_0001⟧), **[guía de eventos](⟦DEST_0002⟧)** ⟦SEP_0007⟧ [B22](⟦DEST_0003⟧) ⟦SEP_0008⟧"
+msgctxt "s-e71133963d28-0070"
+msgid "⟦SEP_0004⟧ 10 ⟦SEP_0005⟧ Who owns the next turn? Events and callbacks. ⟦SEP_0006⟧ [Ch 10](⟦DEST_0001⟧), **[events guide](⟦DEST_0002⟧)** ⟦SEP_0007⟧ [B22](⟦DEST_0003⟧) ⟦SEP_0008⟧"
+msgstr "⟦SEP_0004⟧ 10 ⟦SEP_0005⟧ ¿De quién es el siguiente turno? Eventos y retrollamadas. ⟦SEP_0006⟧ [Cap. 10](⟦DEST_0001⟧), **[guía de eventos](⟦DEST_0002⟧)** ⟦SEP_0007⟧ [B22](⟦DEST_0003⟧) ⟦SEP_0008⟧"
 
 #: docs/curriculum.md:112
 msgctxt "s-088e0ee76366-0071"
@@ -390,9 +390,9 @@ msgid "⟦SEP_0001⟧ ⟦SEP_0002⟧ **R: Results** ⟦SEP_0003⟧ ⟦SEP_0004�
 msgstr "⟦SEP_0001⟧ ⟦SEP_0002⟧ **{{phase.4.letter}}: {{phase.4.name}}** ⟦SEP_0003⟧ ⟦SEP_0004⟧ ⟦SEP_0005⟧"
 
 #: docs/curriculum.md:113
-msgctxt "s-7b1743c41e99-0072"
-msgid "⟦SEP_0005⟧ 11 ⟦SEP_0006⟧ What truly commits? Effects, errors and queries. ⟦SEP_0007⟧ [Ch 10](⟦DEST_0001⟧), **[effects guide](⟦DEST_0002⟧)**, [C# and LINQ guide](⟦DEST_0003⟧) ⟦SEP_0008⟧ [B7](⟦DEST_0004⟧) ⟦SEP_0009⟧"
-msgstr "⟦SEP_0005⟧ 11 ⟦SEP_0006⟧ ¿Qué se confirma de verdad? Efectos, errores y consultas. ⟦SEP_0007⟧ [Cap. 10](⟦DEST_0001⟧), **[guía de efectos](⟦DEST_0002⟧)**, [guía de C# y LINQ](⟦DEST_0003⟧) ⟦SEP_0008⟧ [B7](⟦DEST_0004⟧) ⟦SEP_0009⟧"
+msgctxt "s-977e5abd3b55-0072"
+msgid "⟦SEP_0005⟧ 11 ⟦SEP_0006⟧ What truly commits? Effects, errors and queries. ⟦SEP_0007⟧ [Ch 7](⟦DEST_0001⟧), **[effects guide](⟦DEST_0002⟧)**, [C# and LINQ guide](⟦DEST_0003⟧) ⟦SEP_0008⟧ [B7](⟦DEST_0004⟧) ⟦SEP_0009⟧"
+msgstr "⟦SEP_0005⟧ 11 ⟦SEP_0006⟧ ¿Qué se confirma de verdad? Efectos, errores y consultas. ⟦SEP_0007⟧ [Cap. 7](⟦DEST_0001⟧), **[guía de efectos](⟦DEST_0002⟧)**, [guía de C# y LINQ](⟦DEST_0003⟧) ⟦SEP_0008⟧ [B7](⟦DEST_0004⟧) ⟦SEP_0009⟧"
 
 #: docs/curriculum.md:114
 msgctxt "s-3109d3424959-0073"
@@ -400,9 +400,9 @@ msgid "⟦SEP_0004⟧ 12 ⟦SEP_0005⟧ What survives a failed match? Regex and 
 msgstr "⟦SEP_0004⟧ 12 ⟦SEP_0005⟧ ¿Qué sobrevive a una coincidencia fallida? Regex y sed. ⟦SEP_0006⟧ **[guía de regex y sed](⟦DEST_0001⟧)** ⟦SEP_0007⟧ [B8](⟦DEST_0002⟧), [B9](⟦DEST_0003⟧) ⟦SEP_0008⟧"
 
 #: docs/curriculum.md:115
-msgctxt "s-e9cb27e1c8ed-0074"
-msgid "⟦SEP_0005⟧ 13 ⟦SEP_0006⟧ What does the specification promise? AWK and find. ⟦SEP_0007⟧ [Ch 11](⟦DEST_0001⟧), **[portability guide](⟦DEST_0002⟧)** ⟦SEP_0008⟧ [B13](⟦DEST_0003⟧), [B15](⟦DEST_0004⟧) ⟦SEP_0009⟧"
-msgstr "⟦SEP_0005⟧ 13 ⟦SEP_0006⟧ ¿Qué promete la especificación? AWK y find. ⟦SEP_0007⟧ [Cap. 11](⟦DEST_0001⟧), **[guía de portabilidad](⟦DEST_0002⟧)** ⟦SEP_0008⟧ [B13](⟦DEST_0003⟧), [B15](⟦DEST_0004⟧) ⟦SEP_0009⟧"
+msgctxt "s-6c324290db73-0074"
+msgid "⟦SEP_0005⟧ 13 ⟦SEP_0006⟧ What does the specification promise? AWK and find. ⟦SEP_0007⟧ [Ch 8](⟦DEST_0001⟧), **[portability guide](⟦DEST_0002⟧)** ⟦SEP_0008⟧ [B13](⟦DEST_0003⟧), [B15](⟦DEST_0004⟧) ⟦SEP_0009⟧"
+msgstr "⟦SEP_0005⟧ 13 ⟦SEP_0006⟧ ¿Qué promete la especificación? AWK y find. ⟦SEP_0007⟧ [Cap. 8](⟦DEST_0001⟧), **[guía de portabilidad](⟦DEST_0002⟧)** ⟦SEP_0008⟧ [B13](⟦DEST_0003⟧), [B15](⟦DEST_0004⟧) ⟦SEP_0009⟧"
 
 #: docs/curriculum.md:116
 msgctxt "s-f6c518a5921b-0075"
@@ -410,14 +410,14 @@ msgid "⟦SEP_0001⟧ ⟦SEP_0002⟧ **D: Data** ⟦SEP_0003⟧ ⟦SEP_0004⟧ �
 msgstr "⟦SEP_0001⟧ ⟦SEP_0002⟧ **{{phase.5.letter}}: {{phase.5.name}}** ⟦SEP_0003⟧ ⟦SEP_0004⟧ ⟦SEP_0005⟧"
 
 #: docs/curriculum.md:117
-msgctxt "s-3905bce03b3f-0076"
-msgid "⟦SEP_0005⟧ 14 ⟦SEP_0006⟧ When is a notation a machine? Formal languages and m4. ⟦SEP_0007⟧ [Ch 8](⟦DEST_0001⟧), **[formal languages guide](⟦DEST_0002⟧)**, [m4 guide](⟦DEST_0003⟧) ⟦SEP_0008⟧ [B11](⟦DEST_0004⟧) ⟦SEP_0009⟧"
-msgstr "⟦SEP_0005⟧ 14 ⟦SEP_0006⟧ ¿Cuándo es una notación una máquina? Lenguajes formales y m4. ⟦SEP_0007⟧ [Cap. 8](⟦DEST_0001⟧), **[guía de lenguajes formales](⟦DEST_0002⟧)**, [guía de m4](⟦DEST_0003⟧) ⟦SEP_0008⟧ [B11](⟦DEST_0004⟧) ⟦SEP_0009⟧"
+msgctxt "s-50458a6bd98b-0076"
+msgid "⟦SEP_0005⟧ 14 ⟦SEP_0006⟧ When is a notation a machine? Formal languages and m4. ⟦SEP_0007⟧ [Ch 5](⟦DEST_0001⟧), **[formal languages guide](⟦DEST_0002⟧)**, [m4 guide](⟦DEST_0003⟧) ⟦SEP_0008⟧ [B11](⟦DEST_0004⟧) ⟦SEP_0009⟧"
+msgstr "⟦SEP_0005⟧ 14 ⟦SEP_0006⟧ ¿Cuándo es una notación una máquina? Lenguajes formales y m4. ⟦SEP_0007⟧ [Cap. 5](⟦DEST_0001⟧), **[guía de lenguajes formales](⟦DEST_0002⟧)**, [guía de m4](⟦DEST_0003⟧) ⟦SEP_0008⟧ [B11](⟦DEST_0004⟧) ⟦SEP_0009⟧"
 
 #: docs/curriculum.md:118
-msgctxt "s-0b27dc03f86a-0077"
-msgid "⟦SEP_0007⟧ 15 ⟦SEP_0008⟧ When is data a program? Tcl and tar. ⟦SEP_0009⟧ Ch 12, sections 12.11 and 12.12 only: [where the program lives](⟦DEST_0001⟧) and [writing it down](⟦DEST_0002⟧), **[Tcl guide](⟦DEST_0003⟧)**, [tar guide](⟦DEST_0004⟧) ⟦SEP_0010⟧ [B12](⟦DEST_0005⟧), [B16](⟦DEST_0006⟧) ⟦SEP_0011⟧"
-msgstr "⟦SEP_0007⟧ 15 ⟦SEP_0008⟧ ¿Cuándo son los datos un programa? Tcl y tar. ⟦SEP_0009⟧ Cap. 12, solo las secciones 12.11 y 12.12: [dónde vive el programa](⟦DEST_0001⟧) y [ponerlo por escrito](⟦DEST_0002⟧), **[guía de Tcl](⟦DEST_0003⟧)**, [guía de tar](⟦DEST_0004⟧) ⟦SEP_0010⟧ [B12](⟦DEST_0005⟧), [B16](⟦DEST_0006⟧) ⟦SEP_0011⟧"
+msgctxt "s-07b39bf16565-0077"
+msgid "⟦SEP_0007⟧ 15 ⟦SEP_0008⟧ When is data a program? Tcl and tar. ⟦SEP_0009⟧ Ch 9, sections 9.11 and 9.12 only: [where the program lives](⟦DEST_0001⟧) and [writing it down](⟦DEST_0002⟧), **[Tcl guide](⟦DEST_0003⟧)**, [tar guide](⟦DEST_0004⟧) ⟦SEP_0010⟧ [B12](⟦DEST_0005⟧), [B16](⟦DEST_0006⟧) ⟦SEP_0011⟧"
+msgstr "⟦SEP_0007⟧ 15 ⟦SEP_0008⟧ ¿Cuándo son los datos un programa? Tcl y tar. ⟦SEP_0009⟧ Cap. 9, solo las secciones 9.11 y 9.12: [dónde vive el programa](⟦DEST_0001⟧) y [ponerlo por escrito](⟦DEST_0002⟧), **[guía de Tcl](⟦DEST_0003⟧)**, [guía de tar](⟦DEST_0004⟧) ⟦SEP_0010⟧ [B12](⟦DEST_0005⟧), [B16](⟦DEST_0006⟧) ⟦SEP_0011⟧"
 
 #: docs/curriculum.md:119
 msgctxt "s-81a51588d581-0078"
@@ -672,7 +672,7 @@ msgstr "Asigna de 0 a 2 puntos a cada dimensión: 0 si falta, 1 si está incompl
 #: docs/curriculum.md:188
 msgctxt "s-46de323b0b4c-0128"
 msgid "⟦SEP_0001⟧ Dimension ⟦SEP_0002⟧ A score of 2 needs ⟦SEP_0003⟧ Used in ⟦SEP_0004⟧"
-msgstr "⟦SEP_0001⟧ Dimensión ⟦SEP_0002⟧ Una puntuación de 2 requiere ⟦SEP_0003⟧ Se usa en ⟦SEP_0004⟧"
+msgstr "⟦SEP_0001⟧ Dimensión ⟦SEP_0002⟧ Una puntuación de 2 requiere ⟦SEP_0003⟧ Dónde ⟦SEP_0004⟧"
 
 #: docs/curriculum.md:190
 msgctxt "s-cbe0e8c9f157-0129"
@@ -710,9 +710,9 @@ msgid "⟦SEP_0002⟧ Safety ⟦SEP_0003⟧ The source was read first. Every run
 msgstr "⟦SEP_0002⟧ Seguridad ⟦SEP_0003⟧ Primero se leyó el código fuente. Todas las ejecuciones se hicieron en el entorno aislado, con datos marcados con ⟦DNT_0001⟧. ⟦SEP_0004⟧ B, F, P ⟦SEP_0005⟧"
 
 #: docs/curriculum.md:198
-msgctxt "s-085950519a5d-0136"
-msgid "The prediction log uses the four dimensions marked L, 2 points each, so one entry is worth 8 points. The capstone uses all seven. The peer review is scored on the reviewer's report, using the dimensions marked P. The report also names one thing the classmate's program can cause that the author did not state."
-msgstr "La bitácora de predicciones usa las cuatro dimensiones marcadas con B, de hasta 2 puntos cada una, así que una entrada vale hasta 8 puntos. El proyecto final usa las siete dimensiones. La revisión por pares se califica según el informe del revisor, con las dimensiones marcadas con P. El informe también nombra una cosa que el programa del compañero de clase puede causar y que el autor no indicó."
+msgctxt "s-8c9aef03fd88-0136"
+msgid "The prediction log uses the five dimensions marked L, 2 points each, so one entry is worth 10 points. The capstone uses all seven. The peer review is scored on the reviewer's report, using the dimensions marked P. The report also names one thing the classmate's program can cause that the author did not state."
+msgstr "La bitácora de predicciones usa las cinco dimensiones marcadas con B, de hasta 2 puntos cada una, así que una entrada vale hasta 10 puntos. El proyecto final usa las siete dimensiones. La revisión por pares se califica según el informe del revisor, con las dimensiones marcadas con P. El informe también nombra una cosa que el programa del compañero de clase puede causar y que el autor no indicó."
 
 #: docs/curriculum.md:200
 msgctxt "s-c8b058a30213-0137"
@@ -727,4 +727,4 @@ msgstr "Alcance"
 #: docs/curriculum.md:204
 msgctxt "s-84e12a652ade-0139"
 msgid "This document is a plan. It does not change the [book](⟦DEST_0001⟧), the [study guides](⟦DEST_0002⟧), the [challenge](⟦DEST_0003⟧), the exercises or the solutions. The source and the sample programs are in the [repository's README](⟦DEST_0004⟧)."
-msgstr "Este documento es un plan. No cambia el [libro](⟦DEST_0001⟧), las [guías de estudio](⟦DEST_0002⟧), el [reto](⟦DEST_0003⟧), los ejercicios ni las soluciones. El código fuente y los programas de ejemplo están en el [README del repositorio](⟦DEST_0004⟧)."
+msgstr "Este programa del curso es un plan. No cambia el [libro](⟦DEST_0001⟧), las [guías de estudio](⟦DEST_0002⟧), el [reto](⟦DEST_0003⟧), los ejercicios ni las soluciones. El código fuente y los programas de ejemplo están en el [README del repositorio](⟦DEST_0004⟧)."

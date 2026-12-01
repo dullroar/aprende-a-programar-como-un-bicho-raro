@@ -15,7 +15,7 @@ msgstr "Por objetivo"
 #: lessons/goals.md:3
 msgctxt "s-70b08e20f55e-0001"
 msgid "Three goals sit under everything in [Learn Programming the Weird Way!](⟦DEST_0001⟧). Each one is a different answer to \"why would anyone do this?\""
-msgstr "Tres objetivos sostienen todo en [¡Aprende a programar como un bicho raro!](⟦DEST_0001⟧). Cada uno responde de otra forma a la pregunta \"¿por qué alguien haría esto?\""
+msgstr "Tres objetivos sostienen todo en [¡Aprende a programar como un bicho raro!](⟦DEST_0001⟧) Cada uno responde de otra forma a la pregunta \"¿por qué alguien haría esto?\""
 
 #: lessons/goals.md:5
 msgctxt "s-318f4086e22d-0002"

@@ -82,7 +82,7 @@ msgstr "¿C1 vale cero?"
 #: lessons/cs-source/concepts/register-machine.md:16
 msgctxt "s-755a4564a52b-0008"
 msgid "no: loop"
-msgstr "no: repite el bucle"
+msgstr "no: bucle"
 
 #: lessons/cs-source/concepts/register-machine.md:17
 msgctxt "s-8a798890fe93-0009"

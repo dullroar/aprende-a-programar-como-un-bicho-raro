@@ -515,7 +515,7 @@ msgstr "**Relectura del texto.** [m4](⟦DEST_0001⟧) vuelve a leer sus propias
 #: lessons/study-guides/languages/forth.md:166
 msgctxt "s-1b49da4f2ddd-0099"
 msgid "**Concept guides.** [Reading adversarial programs](⟦DEST_0001⟧) and [Comparative machine design](⟦DEST_0002⟧)."
-msgstr "**Guías de concepto.** [Cómo leer programas adversariales](⟦DEST_0001⟧) y [Diseño comparativo de máquinas](⟦DEST_0002⟧)."
+msgstr "**Guías de concepto.** [Lectura de programas adversariales](⟦DEST_0001⟧) y [Diseño comparativo de máquinas](⟦DEST_0002⟧)."
 
 #: lessons/study-guides/languages/forth.md:167
 msgctxt "s-5bf371937bbc-0100"

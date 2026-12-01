@@ -262,17 +262,17 @@ msgstr "⟦SEP_0005⟧ [B8. Regex: qué sobrevive a una coincidencia fallida](�
 #: lessons/study-guides/concepts/formal-languages-and-weird-machines.md:89
 msgctxt "s-49e3460918fa-0048"
 msgid "⟦SEP_0002⟧ [B9. sed: watch a computation](⟦DEST_0001⟧) ⟦SEP_0003⟧ How many state lines per card? ⟦SEP_0004⟧ Many, not constant: a rejected draw repeats a step. A rewriting machine shows its whole state. ⟦SEP_0005⟧"
-msgstr "⟦SEP_0002⟧ [B9. sed: observa una computación](⟦DEST_0001⟧) ⟦SEP_0003⟧ ¿Cuántas líneas de estado hay por tarjeta? ⟦SEP_0004⟧ Muchas, no una cantidad constante: un sorteo rechazado repite un paso. Una máquina de reescritura muestra todo su estado. ⟦SEP_0005⟧"
+msgstr "⟦SEP_0002⟧ [B9. sed: observa un cálculo](⟦DEST_0001⟧) ⟦SEP_0003⟧ ¿Cuántas líneas de estado hay por tarjeta? ⟦SEP_0004⟧ Muchas, no una cantidad constante: un sorteo rechazado repite un paso. Una máquina de reescritura muestra todo su estado. ⟦SEP_0005⟧"
 
 #: lessons/study-guides/concepts/formal-languages-and-weird-machines.md:90
 msgctxt "s-6cc1117baeda-0049"
 msgid "⟦SEP_0003⟧ [B5. CMake: mutate the literal](⟦DEST_0001⟧) ⟦SEP_0004⟧ Shorten the 41-⟦CODE_0002⟧ literal to 31. ⟦SEP_0005⟧ The stop rule moves: the literal is the rule. ⟦SEP_0006⟧"
-msgstr "⟦SEP_0003⟧ [B5. CMake: muta el literal](⟦DEST_0001⟧) ⟦SEP_0004⟧ Acorta a 31 el literal de 41 ⟦CODE_0002⟧. ⟦SEP_0005⟧ La regla de parada se mueve: el literal es la regla. ⟦SEP_0006⟧"
+msgstr "⟦SEP_0003⟧ [B5. CMake: modifica el literal](⟦DEST_0001⟧) ⟦SEP_0004⟧ Acorta a 31 el literal de 41 ⟦CODE_0002⟧. ⟦SEP_0005⟧ La regla de parada se mueve: el literal es la regla. ⟦SEP_0006⟧"
 
 #: lessons/study-guides/concepts/formal-languages-and-weird-machines.md:91
 msgctxt "s-c78d3157e41f-0050"
 msgid "⟦SEP_0002⟧ [B11. m4: quote the recursion](⟦DEST_0001⟧) ⟦SEP_0003⟧ Remove the brackets. ⟦SEP_0004⟧ A runaway: the macro processor expands arguments before it calls the macro. ⟦SEP_0005⟧"
-msgstr "⟦SEP_0002⟧ [B11. m4: entrecomilla la recursión](⟦DEST_0001⟧) ⟦SEP_0003⟧ Quita los corchetes. ⟦SEP_0004⟧ Una ejecución desbocada: el procesador de macros expande los argumentos antes de llamar a la macro. ⟦SEP_0005⟧"
+msgstr "⟦SEP_0002⟧ [B11. m4: cita la recursión](⟦DEST_0001⟧) ⟦SEP_0003⟧ Quita los corchetes. ⟦SEP_0004⟧ Una ejecución desbocada: el procesador de macros expande los argumentos antes de llamar a la macro. ⟦SEP_0005⟧"
 
 #: lessons/study-guides/concepts/formal-languages-and-weird-machines.md:92
 msgctxt "s-2d41e5fa28fc-0051"
@@ -340,9 +340,9 @@ msgid "⟦SEP_0001⟧ A sed backtracking regex takes about 50 ms per frame ⟦SE
 msgstr "⟦SEP_0001⟧ Una regex con retroceso en sed tarda unos 50 ms por cuadro ⟦SEP_0002⟧ **aprovechado por accidente** ⟦SEP_0003⟧ Un precipicio de rendimiento usado como reloj. Varía según la máquina. ⟦SEP_0004⟧"
 
 #: lessons/study-guides/concepts/formal-languages-and-weird-machines.md:108
-msgctxt "s-1ef18b197bf9-0064"
-msgid "⟦SEP_0003⟧ The ⟦CODE_0001⟧ runs ⟦CODE_0002⟧ methods when parsing ⟦SEP_0004⟧ **accidentally exploited** ⟦SEP_0005⟧ A UI language used as an interpreter. ⟦SEP_0006⟧"
-msgstr "⟦SEP_0003⟧ El ⟦CODE_0001⟧ ejecuta métodos ⟦CODE_0002⟧ durante el análisis sintáctico ⟦SEP_0004⟧ **aprovechado por accidente** ⟦SEP_0005⟧ Un lenguaje de interfaz usado como intérprete. ⟦SEP_0006⟧"
+msgctxt "s-f866a968d05c-0064"
+msgid "⟦SEP_0003⟧ The ⟦CODE_0001⟧ runs ⟦CODE_0002⟧ methods when parsing ⟦SEP_0004⟧ **guaranteed** ⟦SEP_0005⟧ WPF documents this behavior. The stunt is the use: a UI language used as an interpreter. ⟦SEP_0006⟧"
+msgstr "⟦SEP_0003⟧ El ⟦CODE_0001⟧ ejecuta métodos ⟦CODE_0002⟧ durante el análisis sintáctico ⟦SEP_0004⟧ **garantizado** ⟦SEP_0005⟧ WPF documenta este comportamiento. El truco es el uso: un lenguaje de interfaz usado como intérprete. ⟦SEP_0006⟧"
 
 #: lessons/study-guides/concepts/formal-languages-and-weird-machines.md:110
 msgctxt "s-87d9e31bff8d-0065"
