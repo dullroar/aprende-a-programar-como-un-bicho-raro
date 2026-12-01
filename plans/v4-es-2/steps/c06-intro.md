@@ -17,7 +17,7 @@ touches:
   - translation/decisions.md
   - plans/v4-es-2/steps/c06-intro.md
 lane: none
-gate: ! grep -q 'Observa el monstruo\|Cómo diablos\|\[cs/\]\|\[languages/\]\|tarjetas de tiempo\|en local\|las \[metas\]' lessons/introduccion.md && python3 -I tools/edition_checks.py --only E04 && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
+gate: ! grep -q 'Observa el monstruo\|Cómo diablos\|\[cs/\]\|\[languages/\]\|tarjetas de tiempo\|en local\|las \[metas\]' lessons/introduccion.md && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
 claimed_by: ""
 claimed_at: ""
@@ -48,6 +48,11 @@ Findings F04, F09 (a, g), F11, F13 (d), F16, F21. Decisions D1, D8, D10.
 
 Set `status: done`. Fill `evidence` with the gate command, the result and the date.
 If you cannot finish, write "Resume notes" below. Keep the status `in_progress`.
+
+## Notes from the plan manager (2026-11-30)
+
+- The gate of this step was changed. A check of `tools/edition_checks.py` that covers the whole repository can pass only after the last step that owns it. The gate now names only the checks that can pass when this step ends.
+- Still run `python3 -I tools/edition_checks.py --only <the checks in the step text>` while you work, and clear every failure that is in the files of this step. Failures in files of later steps stay.
 
 ## Resume notes
 

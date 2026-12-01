@@ -22,7 +22,7 @@ touches:
   - translation/path-names.es.yaml
   - plans/v4-es-2/steps/c08-terms.md
 lane: none
-gate: python3 -I tools/edition_checks.py --only E06,E14 && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
+gate: python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
 claimed_by: ""
 claimed_at: ""
@@ -54,6 +54,11 @@ Finding F09. The approved and banned forms are in `translation/edition-terms.yam
 
 Set `status: done`. Fill `evidence` with the gate command, the result and the date.
 If you cannot finish, write "Resume notes" below. Keep the status `in_progress`.
+
+## Notes from the plan manager (2026-11-30)
+
+- The gate of this step was changed. A check of `tools/edition_checks.py` that covers the whole repository can pass only after the last step that owns it. The gate now names only the checks that can pass when this step ends.
+- Still run `python3 -I tools/edition_checks.py --only <the checks in the step text>` while you work, and clear every failure that is in the files of this step. Failures in files of later steps stay.
 
 ## Resume notes
 
