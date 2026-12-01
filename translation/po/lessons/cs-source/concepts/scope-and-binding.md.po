@@ -60,7 +60,7 @@ msgstr "x + y = 99 + 20 = 119"
 #: lessons/cs-source/concepts/scope-and-binding.md:20
 msgctxt "s-6669d08d20bc-0010"
 msgid "x: found here, first"
-msgstr "x: aparece primero aquí"
+msgstr "x: primero aquí"
 
 #: lessons/cs-source/concepts/scope-and-binding.md:21
 msgctxt "s-10f934e61f63-0011"

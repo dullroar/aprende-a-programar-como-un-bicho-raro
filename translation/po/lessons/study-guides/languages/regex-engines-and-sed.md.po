@@ -372,7 +372,7 @@ msgstr "En terminal: pulso al ritmo del retroceso de una expresión regular"
 #: lessons/study-guides/languages/regex-engines-and-sed.md:120
 msgctxt "s-96957d79ba00-0070"
 msgid "Q1: sed exits 1 on purpose; sqlite3 reads fd 3"
-msgstr "Q1: sed termina a propósito con estado 1. sqlite3 lee el descriptor 3"
+msgstr "Q1: sed termina con estado 1 a propósito y sqlite3 lee el descriptor 3"
 
 #: lessons/study-guides/languages/regex-engines-and-sed.md:123
 msgctxt "s-54fb43fe2b0e-0071"

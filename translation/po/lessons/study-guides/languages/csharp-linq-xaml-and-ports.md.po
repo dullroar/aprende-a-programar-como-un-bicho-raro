@@ -253,7 +253,7 @@ msgstr "SaveChanges: guarda las entidades"
 #: lessons/study-guides/languages/csharp-linq-xaml-and-ports.md:91
 msgctxt "s-04fb89b926f0-0045"
 msgid "Deferred: nothing runs until the final Aggregate asks"
-msgstr "Ejecución diferida: espera al Aggregate final"
+msgstr "Diferida"
 
 #: lessons/study-guides/languages/csharp-linq-xaml-and-ports.md:92
 msgctxt "s-4c84502cb4cf-0046"

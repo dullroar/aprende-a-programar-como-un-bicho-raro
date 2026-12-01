@@ -117,7 +117,7 @@ flowchart TD
     F --> B
     B -->|Sí| G["done: imprime el resumen y escribe COMMIT en el descriptor 3"]
     G --> H["En terminal: pulso al ritmo del retroceso de una expresión regular"]
-    H --> I["Q1: sed termina a propósito con estado 1. sqlite3 lee el descriptor 3"]
+    H --> I["Q1: sed termina con estado 1 a propósito y sqlite3 lee el descriptor 3"]
 ```
 
 El diagrama de sed es un diagrama de flujo con un ciclo real, porque sed tiene un goto. Es una máquina de reescritura con un contador de programa, no una sola coincidencia.

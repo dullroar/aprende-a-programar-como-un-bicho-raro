@@ -35,7 +35,7 @@ msgstr "Diagrama de un sistema de transición. El estado s se representa con bit
 #: lessons/cs-source/chapters/02-what-counts-as-a-machine.md:12
 msgctxt "s-8623c5a11807-0005"
 msgid "Invariant I holds for s and for s′"
-msgstr "El invariante I se cumple en s y en s′"
+msgstr "Invariante I en s y en s′"
 
 #: lessons/cs-source/chapters/02-what-counts-as-a-machine.md:13
 msgctxt "s-d7e20ddabb75-0006"
@@ -60,7 +60,7 @@ msgstr "Entrada de datos o evento (si hay)"
 #: lessons/cs-source/chapters/02-what-counts-as-a-machine.md:16
 msgctxt "s-79960f292197-0010"
 msgid "observable effect or result (if any)"
-msgstr "Efecto o resultado observable (si hay)"
+msgstr "Efecto o salida observable (si hay)"
 
 #: lessons/cs-source/chapters/02-what-counts-as-a-machine.md:19
 msgctxt "s-c96af67b5229-0011"

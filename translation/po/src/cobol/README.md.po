@@ -85,7 +85,7 @@ msgstr "SET-UP, OPEN-SCRIPT: semilla, semana ISO, carpeta, archivo SQL"
 #: src/cobol/README.md:51
 msgctxt "s-2c871c0a2b8c-0015"
 msgid "OVER-FORTY? WS-TOTAL in 41 to 99"
-msgstr "OVER-FORTY? WS-TOTAL de 41 a 99"
+msgstr "OVER-FORTY? WS-TOTAL: 41 a 99"
 
 #: src/cobol/README.md:52
 msgctxt "s-1ea442a134b2-0016"

@@ -20,7 +20,7 @@ Empieza con un total de cero. Crea tarjetas de horas ficticias de 10 a 19 horas 
 flowchart TD
     accTitle: Qué hace el reto
     accDescr: Un diagrama de flujo de la tarea compartida. Inicia una ejecución de DEMO ONLY. Genera una tarjeta ficticia de 10 a 19 horas, con una categoría que alterna entre Reuniones, Programación, Depuración y Aprendizaje. Conserva la tarjeta y suma sus horas al total acumulado. Si el total no pasa de 40, genera otra tarjeta. Si el total pasa de 40, termina de guardar las tarjetas conservadas como registros DEMO ONLY en SQLite local y muestra el resultado.
-    A["Inicia una ejecución de DEMO ONLY"] --> B["Genera una tarjeta ficticia: de 10 a 19 horas, siguiente categoría"]
+    A["Inicia una ejecución DEMO ONLY"] --> B["Genera una tarjeta ficticia: de 10 a 19 horas, siguiente categoría"]
     B --> C["Conserva la tarjeta y suma sus horas al total acumulado"]
     C --> D{{"¿El total pasa de 40?"}}
     D -->|No| B

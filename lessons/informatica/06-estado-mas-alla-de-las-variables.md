@@ -149,7 +149,7 @@ flowchart TB
             ix["x = 99"] ~~~ use["x + y = 99 + 20 = 119"]
         end
     end
-    use -->|"x: aparece primero aquí"| ix
+    use -->|"x: primero aquí"| ix
     use -->|"y: busca afuera"| oy
 ```
 
@@ -315,7 +315,7 @@ Un disparador es código que la base de datos ejecuta por sí sola al insertar, 
 flowchart TB
     accTitle: Un disparador es código que la base de datos ejecuta en respuesta a un evento de tabla. Los datos que cambian dan lugar al siguiente paso
     accDescr: Diagrama de flujo de un disparador recursivo. El código anfitrión ejecuta un solo INSERT y no contiene ningún bucle. La inserción es un evento de tabla que activa el disparador. El disparador comprueba su condición. Si la condición selecciona una fila, el disparador inserta la siguiente fila. Ese nuevo evento de tabla vuelve a activar el disparador. Si la condición no selecciona nada, la cadena termina.
-    H["Código anfitrión: un INSERT, sin bucle"] --> E["Evento de tabla: se inserta una fila"]
+    H["Código anfitrión: un INSERT, sin bucle"] --> E["Evento de tabla: fila insertada"]
     E --> T{{"Disparador: ¿la condición selecciona una fila?"}}
     T -->|"sí: el disparador inserta la siguiente fila"| E
     T -->|"no: nada que insertar"| X(["Fin de la cadena"])

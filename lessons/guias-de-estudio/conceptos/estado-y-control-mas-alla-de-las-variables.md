@@ -72,11 +72,11 @@ Usa esta hoja de trabajo para cada entrada. Las cinco respuestas de la primera c
 flowchart TB
     accTitle: Una máquina combina un estado y una regla para el siguiente estado. Puede prescindir de un procesador
     accDescr: Diagrama de un sistema de transición. El estado s se representa con bits, una pila, texto, rutas u otros valores. Pasa al estado s prima mediante un paso permitido: la regla de transición. Si hay una entrada de datos o un evento, alimenta el paso. El paso puede producir un efecto o un resultado observable. Un marco alrededor de ambos estados indica que el invariante se cumple tanto en s como en s prima.
-    subgraph INV["El invariante I se cumple en s y en s′"]
+    subgraph INV["Invariante I en s y en s′"]
         S["Estado s: bits, pila, texto, rutas, ..."] --> T(["Paso permitido: regla de transición"]) --> S2["Estado s′"]
     end
     IN["Entrada de datos o evento (si hay)"] -.-> T
-    T -.-> OUT["Efecto o resultado observable (si hay)"]
+    T -.-> OUT["Efecto o salida observable (si hay)"]
 ```
 
 La imagen del libro de una máquina: un estado, un paso permitido y un invariante que se cumple a través de él. Cada fila de la tabla anterior es una manera de llenar los recuadros.

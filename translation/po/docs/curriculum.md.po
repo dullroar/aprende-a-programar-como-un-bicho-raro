@@ -104,32 +104,32 @@ msgstr "Inicio: fase = {{phase.1.letter}}"
 #: docs/curriculum.md:36
 msgctxt "s-5ca1e8e823b7-0016"
 msgid "Every week: identify, trace, predict, run, prove"
-msgstr "Cada semana: identifica, traza, predice, ejecuta, demuestra"
+msgstr "Semana"
 
 #: docs/curriculum.md:37
 msgctxt "s-93fe173049a4-0017"
 msgid "W: Weird, weeks 1 to 2⟦HTML_0001⟧What can it cause?"
-msgstr "{{phase.1.letter}}: {{phase.1.name}}, semanas 1 a 2⟦HTML_0001⟧¿Qué puede causar el programa?"
+msgstr "{{phase.1.letter}}: {{phase.1.name}}, sem. 1 a 2⟦HTML_0001⟧¿Qué puede causar el programa?"
 
 #: docs/curriculum.md:37
 msgctxt "s-45bc17d7b1b4-0018"
 msgid "E: Execution, weeks 3 to 6⟦HTML_0001⟧What moves it forward?"
-msgstr "{{phase.2.letter}}: {{phase.2.name}}, semanas 3 a 6⟦HTML_0001⟧¿Qué lo hace avanzar?"
+msgstr "{{phase.2.letter}}: {{phase.2.name}}, sem. 3 a 6⟦HTML_0001⟧¿Qué lo hace avanzar?"
 
 #: docs/curriculum.md:37
 msgctxt "s-cb934c1792a2-0019"
 msgid "I: Indirect, weeks 7 to 10⟦HTML_0001⟧Who demands the work?"
-msgstr "{{phase.3.letter}}: {{phase.3.name}}, semanas 7 a 10⟦HTML_0001⟧¿Quién demanda el trabajo?"
+msgstr "{{phase.3.letter}}: {{phase.3.name}}, sem. 7 a 10⟦HTML_0001⟧¿Quién demanda el trabajo?"
 
 #: docs/curriculum.md:37
 msgctxt "s-b14772a02da4-0020"
 msgid "R: Results, weeks 11 to 13⟦HTML_0001⟧What survives failure?"
-msgstr "{{phase.4.letter}}: {{phase.4.name}}, semanas 11 a 13⟦HTML_0001⟧¿Qué sobrevive al fallo?"
+msgstr "{{phase.4.letter}}: {{phase.4.name}}, sem. 11 a 13⟦HTML_0001⟧¿Qué sobrevive al fallo?"
 
 #: docs/curriculum.md:37
 msgctxt "s-5c62e517e99f-0021"
 msgid "D: Data, weeks 14 to 15⟦HTML_0001⟧When is code just data?"
-msgstr "{{phase.5.letter}}: {{phase.5.name}}, semanas 14 a 15⟦HTML_0001⟧¿Cuándo es el código solo datos?"
+msgstr "{{phase.5.letter}}: {{phase.5.name}}, sem. 14 a 15⟦HTML_0001⟧¿Cuándo es el código solo datos?"
 
 #: docs/curriculum.md:39
 msgctxt "s-b72addfe6d27-0022"
@@ -149,7 +149,7 @@ msgstr "Confirma y detente"
 #: docs/curriculum.md:41
 msgctxt "s-c842f080c371-0025"
 msgid "no, first pass:⟦HTML_0001⟧read your own work⟦HTML_0002⟧as the adversary"
-msgstr "No, primera pasada:⟦HTML_0001⟧lee tu propio trabajo⟦HTML_0002⟧como lo haría un adversario"
+msgstr "No, primera pasada:⟦HTML_0001⟧lee tu trabajo⟦HTML_0002⟧como adversario"
 
 #: docs/curriculum.md:42
 msgctxt "s-23d02f397c8a-0026"

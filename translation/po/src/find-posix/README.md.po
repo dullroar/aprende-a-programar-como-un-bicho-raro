@@ -109,7 +109,7 @@ msgstr "Un diagrama de flujo. find visita un directorio. Una cadena de ramas -o 
 #: src/find-posix/README.md:66
 msgctxt "s-aad4d9f438c4-0019"
 msgid "find visits one directory: its name and path pick one -o branch"
-msgstr "find visita un directorio: su nombre y su ruta eligen una rama -o"
+msgstr "find visita un directorio: con -o, su nombre y su ruta eligen una rama"
 
 #: src/find-posix/README.md:66
 msgctxt "s-e89ef51ef3e1-0020"

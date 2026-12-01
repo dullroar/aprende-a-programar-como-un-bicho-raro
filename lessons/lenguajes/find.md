@@ -99,7 +99,7 @@ Desde [`find-posix`](../../src/find-posix/README.md) ([sección original](../../
 flowchart TD
     accTitle: find-posix: find recorre los directorios que su propio -exec acaba de crear
     accDescr: Un diagrama de flujo. find visita un directorio. Una cadena de ramas -o ejecuta exactamente una rama, elegida según el nombre y la ruta del directorio. La mayoría de las ramas ejecutan un exec que crea un directorio nuevo un nivel por debajo del actual e imprimen parte de una sentencia SQL. Después de visitar un directorio, find lee sus entradas; así encuentra el directorio nuevo y lo visita a continuación. Al final de una tarjeta cuyo total no pasa de 40, la rama crea el directorio de dados de la tarjeta siguiente. Al final de una tarjeta cuyo total pasa de 40, la rama no crea ningún directorio. Entonces el recorrido termina y sqlite3 lee el texto SQL que find imprimió.
-    A["find visita un directorio: su nombre y su ruta eligen una rama -o"] --> B{{"¿La rama cava un directorio nuevo?"}}
+    A["find visita un directorio: con -o, su nombre y su ruta eligen una rama"] --> B{{"¿La rama cava un directorio nuevo?"}}
     B -->|"sí: hora, cuenta regresiva o los dados de la siguiente tarjeta"| C["-exec mkdir o mktemp -d lo crea; printf y date añaden texto SQL"]
     C --> D["find lee las entradas de este directorio después de visitarlo y encuentra la nueva"]
     D --> A

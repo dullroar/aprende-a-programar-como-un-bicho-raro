@@ -147,7 +147,7 @@ flowchart TD
     C --> D["Imprime la fila: la tarjeta y el total en la línea de la cinta bajo la marca t"]
     D --> E["Copia la instrucción de esa línea de la cinta en el registro n y elimina la tarjeta usada"]
     E --> F{{"Ejecución @n: ¿qué dice la línea de la cinta?"}}
-    F -->|"@a: el total no pasa de 40"| B
+    F -->|"@a: total no pasa de 40"| B
     F -->|"una comilla: un comentario, el total pasa de 40"| G["No se ejecuta nada: el script termina y el lanzador carga las filas"]
 ```
 

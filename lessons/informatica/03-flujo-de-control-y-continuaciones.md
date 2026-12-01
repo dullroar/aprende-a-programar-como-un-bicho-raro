@@ -176,11 +176,11 @@ sequenceDiagram
     Note over A: se ejecuta hasta que cede el control
     A->>B: cede el control a B
     Note over B: inicia y se ejecuta hasta que cede
-    B->>A: devuelve el control a A
+    B->>A: devuelve control a A
     Note over A: se reanuda tras ceder, con sus variables intactas
     A->>B: vuelve a ceder el control a B
     Note over B: se reanuda tras ceder, sin volver al inicio
-    B->>A: devuelve el control a A
+    B->>A: devuelve control a A
     A->>C: termina y retorna al llamador
     Note over A,B: solo se ejecuta una a la vez: nada la interrumpe
 ```

@@ -33,12 +33,12 @@ flowchart TD
     accTitle: El semestre como un algoritmo BICHO
     accDescr: Un diagrama de flujo. El curso empieza con el puntero de fase en B, Bicho raro. Un recuadro alrededor de las cinco fases indica que cada semana repite un ciclo: identifica la máquina, traza una ejecución, predice, ejecuta y demuestra. Dentro del recuadro, el puntero pasa de B a I, a C, a H y a O. B cubre las semanas 1 y 2. I (Impulso) cubre las semanas de 3 a 6. C (Camino indirecto) cubre las semanas de 7 a 10. H (Huellas) cubre las semanas de 11 a 13. O (Octetos) cubre las semanas 14 y 15. Después de O, la semana 16 es una decisión que pregunta si un desconocido puede reproducir tu afirmación a partir de tu evidencia. Si la respuesta es sí, el curso registra el resultado con un *commit* de Git y termina. Si la respuesta es no y esta fue la primera pasada, una flecha vuelve a B, y lees tu propio programa como lo haría un adversario. Si la respuesta es no después de la segunda pasada, el curso termina y indicas qué falta. Se permite como máximo una pasada más.
     S(["Inicio: fase = B"]) --> W
-    subgraph weeks["Cada semana: identifica, traza, predice, ejecuta, demuestra"]
-        W["B: Bicho raro, semanas 1 a 2<br/>¿Qué puede causar el programa?"] --> E["I: Impulso, semanas 3 a 6<br/>¿Qué lo hace avanzar?"] --> I["C: Camino indirecto, semanas 7 a 10<br/>¿Quién demanda el trabajo?"] --> R["H: Huellas, semanas 11 a 13<br/>¿Qué sobrevive al fallo?"] --> D["O: Octetos, semanas 14 a 15<br/>¿Cuándo es el código solo datos?"]
+    subgraph weeks["Semana"]
+        W["B: Bicho raro, sem. 1 a 2<br/>¿Qué puede causar el programa?"] --> E["I: Impulso, sem. 3 a 6<br/>¿Qué lo hace avanzar?"] --> I["C: Camino indirecto, sem. 7 a 10<br/>¿Quién demanda el trabajo?"] --> R["H: Huellas, sem. 11 a 13<br/>¿Qué sobrevive al fallo?"] --> D["O: Octetos, sem. 14 a 15<br/>¿Cuándo es el código solo datos?"]
     end
     D --> C{{"Revisión de la semana 16: ¿puede un desconocido<br/>reproducir tu afirmación?"}}
     C -- "Sí" --> X(["Confirma y detente"])
-    C -- "No, primera pasada:<br/>lee tu propio trabajo<br/>como lo haría un adversario" --> W
+    C -- "No, primera pasada:<br/>lee tu trabajo<br/>como adversario" --> W
     C -- "No, segunda pasada" --> G(["Detente e indica qué falta"])
 ```
 

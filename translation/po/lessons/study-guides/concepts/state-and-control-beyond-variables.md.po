@@ -227,7 +227,7 @@ msgstr "Diagrama de un sistema de transición. El estado s se representa con bit
 #: lessons/study-guides/concepts/state-and-control-beyond-variables.md:75
 msgctxt "s-8623c5a11807-0041"
 msgid "Invariant I holds for s and for s′"
-msgstr "El invariante I se cumple en s y en s′"
+msgstr "Invariante I en s y en s′"
 
 #: lessons/study-guides/concepts/state-and-control-beyond-variables.md:76
 msgctxt "s-d7e20ddabb75-0042"
@@ -252,7 +252,7 @@ msgstr "Entrada de datos o evento (si hay)"
 #: lessons/study-guides/concepts/state-and-control-beyond-variables.md:79
 msgctxt "s-79960f292197-0046"
 msgid "observable effect or result (if any)"
-msgstr "Efecto o resultado observable (si hay)"
+msgstr "Efecto o salida observable (si hay)"
 
 #: lessons/study-guides/concepts/state-and-control-beyond-variables.md:82
 msgctxt "s-670cb045f89d-0047"

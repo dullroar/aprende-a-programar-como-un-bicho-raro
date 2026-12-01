@@ -57,7 +57,7 @@ flowchart TD
     subgraph E["Evaluación inmediata"]
         A["Aggregate: acumula días y rechaza lo que pasa de 40 h"] --> B["SaveChanges: guarda las entidades"]
     end
-    subgraph D["Ejecución diferida: espera al Aggregate final"]
+    subgraph D["Diferida"]
         C["Repeat 1 y SelectMany: EF Core y AsEnumerable"] --> F["Aggregate: reduce las filas a un informe"]
         F --> G["Select: construye y muestra la ventana WPF"]
         G --> H["Select: inicia el pulso y llama a Application.Run"]
