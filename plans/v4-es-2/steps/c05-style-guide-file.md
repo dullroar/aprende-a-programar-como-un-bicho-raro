@@ -1,6 +1,6 @@
 ---
 id: c05-style-guide-file
-status: pending
+status: done
 depends_on: [r01-rules]
 touches:
   - guia-de-estilo.md
@@ -13,9 +13,9 @@ lane: none
 gate: ! grep -q 'ortografía estadounidense\|"cannot"\|"forever"' guia-de-estilo.md && grep -q 'tarjeta de horas\|Principio de la edición' guia-de-estilo.md && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
 tier: light
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: claude sonnet
+claimed_at: "2026-12-01T01:50:42Z"
+evidence: gate passed 2026-12-01 (driver-verified)
 ---
 # Make guia-de-estilo.md the real style guide of the Spanish edition
 

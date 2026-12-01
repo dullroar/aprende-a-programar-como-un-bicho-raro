@@ -94,3 +94,7 @@ The owner approved the 12 decisions of `plans/v4-es-2/records/d01-decisions.md` 
 ## 2026-11-30 CI check "PDF release gate" made able to run (step k01-ci-pdf-gate)
 
 The workflow now installs `requirements-es.txt` (PyYAML), sets `BOOK_LANG=es` and runs on pushes to `loop/es-v4`. No check was removed. Jim authorized this change for this step only.
+
+## 2026-11-30 guia-de-estilo.md is a Spanish guide, not a copy of house-style.md (step c05-style-guide-file)
+
+`guia-de-estilo.md` no longer matches its English segments. It is a short Spanish guide for contributors, written from `translation/house-style.es.md`. It has no rule about English spelling or English words. The PO file keeps the segment layout. The one finding (I3, word limit 29, not 25) has an exception row in `translation/exception-register.jsonl`.
