@@ -1,6 +1,6 @@
 ---
 id: z00-reader-package
-status: pending
+status: done
 depends_on: [b02-pdf-check]
 touches:
   - review/editors/**
@@ -9,9 +9,9 @@ touches:
 lane: none
 gate: test -s review/editors/README.md && test -s review/editors/pendientes.md && test -s review/editors/formato.md && test -s plans/v4-es-2/records/z00-reader-package.md && grep -q 'Programa del curso' review/editors/README.md && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: claude sonnet
+claimed_at: "2026-12-01T17:18:11Z"
+evidence: gate passed 2026-12-01 (driver-verified)
 ---
 # Write the package for the native reader
 
