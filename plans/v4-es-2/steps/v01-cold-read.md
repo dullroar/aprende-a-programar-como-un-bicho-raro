@@ -8,7 +8,7 @@ touches:
   - plans/v4-es-2/steps/v01-cold-read.md
 lane: none
 gate: ls review/cold-read-*.md > /dev/null && test -s plans/v4-es-2/records/v01-cold-read.md && grep -q '^reader-model: ' plans/v4-es-2/records/v01-cold-read.md && grep -q '^pages-read: ' plans/v4-es-2/records/v01-cold-read.md
-agent: claude
+agent: operator
 claimed_by: ""
 claimed_at: ""
 evidence: ""
