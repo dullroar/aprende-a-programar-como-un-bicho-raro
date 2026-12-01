@@ -51,7 +51,7 @@ APL expresa el límite en una sola comparación, `40≥`, "¿el total es como m�
 
 **Dónde vive el estado.** En `apl`, en arreglos: `Drawn`, `Hours`, `Totals`, `Kinds`. Los cinco valores se extraen a la vez, así que el estado es *el vector completo*. En `apl-weird`, en el **texto fuente** de cada función. Las líneas 1 a 4 de cada tarjeta son cuatro líneas de "genes": `N←` (número de tarjeta), `C←` (categoría), `H←` (horas) y `T←` (total acumulado). Cada hijo recibe líneas de genes nuevas.
 
-**What advances the next step.** In `apl`, nothing advances: each primitive runs once over its argument. In `apl-weird`, a card builds the next card's text, defines it with `⎕FX` and runs it with `⍎`.
+**Qué hace avanzar el paso siguiente.** En `apl`, nada hace avanzar: cada primitiva se ejecuta una vez sobre su argumento. En `apl-weird`, una tarjeta construye el texto de la tarjeta siguiente, lo define con `⎕FX` y lo ejecuta con `⍎`.
 
 **Qué lo detiene.** En `apl`, `+/40≥+\Drawn` cuenta las primeras tarjetas cuyo total acumulado no pasa de 40. Como los totales acumulados solo crecen, "todavía no pasa de 40" es verdadero para un prefijo y falso para las demás tarjetas. Por eso el conteo *es* la posición del límite. En `apl-weird`, `Alive←40≥T` vale 1 o 0. `Alive/` comprime el código fuente del hijo: un 0 escalar no conserva ninguna línea, así que `⎕FX` no define nada. El mismo `Alive/` vacía la llamada, así que `⍎` ejecuta una cadena de texto vacía.
 

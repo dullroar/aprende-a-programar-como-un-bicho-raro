@@ -17,9 +17,7 @@ msgctxt "s-70e799fc3d43-0001"
 msgid "*Learn Programming the Weird Way!* is numbered from **v3** on, so you can see which edition added what. Earlier editions were not numbered. Each release adds a section here, newest first. The edition number lives in [⟦CODE_0001⟧](⟦DEST_0002⟧) (⟦CODE_0003⟧) and on the title page; ⟦CODE_0004⟧ checks that they agree with this file."
 msgstr "*¡Aprende a programar como un bicho raro!* está numerado desde **v3**, para que puedas ver qué edición añadió qué. Las ediciones anteriores no estaban numeradas. Cada publicación añade aquí una sección, la más reciente primero. El número de edición vive en [⟦CODE_0001⟧](⟦DEST_0002⟧) (⟦CODE_0003⟧) y en la portada; ⟦CODE_0004⟧ comprueba que coincidan con este archivo."
 
-#. TRANSLATE: the reply is the English text unchanged
 #: lessons/book/VERSIONS.md:5
-#, fuzzy
 msgctxt "s-ee8616502dd0-0002"
 msgid "v5"
 msgstr "v5"
@@ -29,9 +27,7 @@ msgctxt "s-ae695da2fa9b-0003"
 msgid "Stated aims, outcomes for every chapter and lesson, a security strand and a graduate track, and corrections from the Spanish translation."
 msgstr "Objetivos declarados, resultados para cada capítulo y lección, un eje de seguridad, una ruta de posgrado y correcciones que surgieron de la traducción al español."
 
-#. I7: glossary term state must be rendered 'estado'
 #: lessons/book/VERSIONS.md:9
-#, fuzzy
 msgctxt "s-5ba6c1338d34-0004"
 msgid "**The aims and a map of the three documents.** The intro now states the three aims of the book: a survey of computer science, the habit of reading a program as an adversary would, and thinking without the usual constraints. A table shows the three documents (the book, the study guides and the curriculum) and how to use each one."
 msgstr "**Los objetivos y un mapa de los tres documentos.** La introducción declara ahora los tres objetivos del libro: un panorama de la informática, el hábito de leer un programa como lo haría un adversario y pensar sin las restricciones habituales. Una tabla muestra los tres documentos (el libro, las guías de estudio y el plan de estudios) y cómo usar cada uno."

@@ -37,9 +37,7 @@ msgctxt "s-240825dc1b83-0005"
 msgid "Explain why an untrusted program is safe to study only inside the sandbox, and name the review habit that you apply before you run it."
 msgstr "Explicar por qué un programa no confiable solo se puede estudiar con seguridad dentro del entorno aislado, y nombrar el hábito de revisión que aplicas antes de ejecutarlo."
 
-#. I7: glossary term state must be rendered 'estado'
 #: lessons/cs-source/chapters/01-reading-an-adversarial-program.md:13
-#, fuzzy
 msgctxt "s-518d122d714f-0006"
 msgid "Compare a weird entry with its ordinary sibling and state what the stunt costs."
 msgstr "Comparar una entrada rara con su versión ordinaria y decir cuál es el costo de la pirueta."

@@ -247,9 +247,7 @@ msgctxt "s-076c515d995e-0045"
 msgid "**Initializer.** ⟦CODE_0001⟧. An anonymous class is the state holder, because the ⟦CODE_0002⟧ initializer allows only one declaration. ⟦CODE_0003⟧ keeps the anonymous type so its fields stay reachable. Fields: the Spring Boot context, the repository, the hours list, a category iterator, a lock, and an XML fragment."
 msgstr "**Inicializador.** ⟦CODE_0001⟧. Una clase anónima es el contenedor del estado, porque el inicializador de ⟦CODE_0002⟧ permite solo una declaración. ⟦CODE_0003⟧ conserva el tipo anónimo para que sus campos sigan siendo accesibles. Campos: el contexto de Spring Boot, el repositorio, la lista de horas, un iterador de categorías, un cerrojo y un fragmento de XML."
 
-#. I7: glossary term build must be rendered 'compilación'
 #: src/JavaChallenge1/README.md:104
-#, fuzzy
 msgctxt "s-c1d8ba5254f6-0046"
 msgid "**Condition.** ⟦CODE_0001⟧. When the loop should end, the else branch builds the window, shows it, and turns the result into ⟦CODE_0002⟧ with ⟦CODE_0003⟧, the original's trick. The ⟦CODE_0004⟧ result is widened to ⟦CODE_0005⟧."
 msgstr "**Condición.** ⟦CODE_0001⟧. Cuando el bucle debe terminar, la rama else construye la ventana, la muestra y convierte el resultado en ⟦CODE_0002⟧ con ⟦CODE_0003⟧, el truco del original. El resultado ⟦CODE_0004⟧ se amplía a ⟦CODE_0005⟧."

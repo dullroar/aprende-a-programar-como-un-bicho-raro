@@ -3,7 +3,7 @@
 
 # ---- pinned source ----
 english_repo: https://github.com/dullroar/learn-programming-the-weird-way
-english_commit: 48a4429c0a22b2aac628b256a50c07d1816bcb80        # never a moving branch
+english_commit: b5fd037486b2045c829d3a2bbe414d3c3b352223        # never a moving branch
 english_tag: 
 english_clone_path: /home/lehmer/english-source
 plan_path: SYNTHESIZED-TRANSLATION-PLAN-es-bicho-raro.md

@@ -101,7 +101,7 @@ Cada versión divide el trabajo en tres partes: un **inicializador** que constru
 Java usa la forma original literal: `for (init; condition; update) { }`, con los dos puntos y coma que separan las cláusulas.
 
 - **Inicializador.** `var i = new Object() { ... }`. Una clase anónima es el contenedor del estado, porque el inicializador de `for` permite solo una declaración. `var` conserva el tipo anónimo para que sus campos sigan siendo accesibles. Campos: el contexto de Spring Boot, el repositorio, la lista de horas, un iterador de categorías, un cerrojo y un fragmento de XML.
-- **Condition.** `total <= 40 && categories.hasNext() ? true : (BooleanSupplier) () -> ...`. When the loop should end, the else branch builds the window, shows it, and turns the result into `false` with `Double.isNaN(double)`, the original's trick. The `int` result is widened to `double`.
+- **Condición.** `total <= 40 && categories.hasNext() ? true : (BooleanSupplier) () -> ...`. Cuando el bucle debe terminar, la rama else construye la ventana, la muestra y convierte el resultado en `false` con `Double.isNaN(double)`, el truco del original. El resultado `int` se amplía a `double`.
 - **Actualización.** La actualización es una lista separada por comas: bloquear, sumar horas, preparar una tarjeta, desbloquear y, por último, `new Thread(...).start()`.
 - **Varios pasos en una expresión.** Encadénalos: `Stream.of(x).peek(...).peek(...)`.
 - **Ventana.** La ventana es un `JDialog` de Swing, descrito por definiciones de beans XML de Spring que se construyen en tiempo de ejecución (`GenericXmlApplicationContext` sobre una cadena de texto). Un bean `javax.swing.Timer` desvanece los colores de las etiquetas. El diálogo modal bloquea la ejecución hasta que se cierra.

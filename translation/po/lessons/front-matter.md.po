@@ -22,9 +22,7 @@ msgstr ""
 "⟦HTML_0009⟧Jim Lehmer⟦HTML_0010⟧Ken Astl⟦HTML_0011⟧\n"
 "⟦HTML_0012⟧"
 
-#. I7: glossary term event must be rendered 'evento'; I7: glossary term claim must be rendered 'afirmación'
 #: lessons/front-matter.md:12
-#, fuzzy
 msgctxt "s-64c1fd02217f-0001"
 msgid ""
 "⟦HTML_0001⟧\n"

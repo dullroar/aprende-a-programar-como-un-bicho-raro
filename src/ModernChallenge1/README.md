@@ -59,7 +59,7 @@ flowchart TD
     F --> G["Double.IsNaN del resultado es false: el for termina"]
 ```
 
-**What this shows:** the original stunt. One `for` statement with an empty body, in which the condition and the iterator do all the work. While the total is 40 or less the condition is true. When it is not, the condition builds and shows the window, and the window's blocking call returns. Then `Double.IsNaN(i.app.Run(...))` is `false`, which ends the loop.
+**Qué muestra:** el truco original. Una sentencia `for` con el cuerpo vacío, en la que la condición y el iterador hacen todo el trabajo. Mientras el total no pasa de 40 y queda una categoría por repartir, la condición es verdadera. Cuando no es así, la condición crea y muestra la ventana, y la llamada bloqueante de la ventana retorna. Entonces `Double.IsNaN(i.app.Run(...))` es `false`, lo que termina el bucle.
 
 **Por qué importa este mecanismo:** `Application.Run` es el propio bucle de un marco de interfaz de usuario, iniciado desde dentro de la condición de un bucle. La animación desvanece la ventana por sí sola: nada en `Program.cs` se suscribe a un evento para hacerlo. Consulta [`xaml`](../xaml/README.md) para ver con más rigor qué hace ese análisis sintáctico en tiempo de ejecución.
 
@@ -78,7 +78,7 @@ Todo el código delimitado por esas dos marcas forma la sentencia `for`. Léelo 
 
 | Cláusula | Tarea |
 | --- | --- |
-| **Initializer** | One `var i = new { ... }` builds every piece of state the loop needs (the SQLite context, the random source, a category enumerator, the WPF `Application`, a `Mutex`, and an `XElement` that will become part of a `DoubleAnimation`) as fields on one anonymous object. The loop needs seven kinds of state, and the anonymous object is the container this program uses to group mixed state in one declaration. |
+| **Inicializador** | Un solo `var i = new { ... }` construye todo el estado que necesita el bucle (el contexto de SQLite, la fuente de números aleatorios, un enumerador de categorías, el `Application` de WPF, un `Mutex` y un `XElement` que pasará a formar parte de un `DoubleAnimation`) como campos de un único objeto anónimo. El bucle necesita siete tipos de estado. El objeto anónimo es el contenedor que usa este programa para agrupar estado de distintos tipos en una sola declaración. |
 | **Condición** | `(from hours in i.totalHours select hours).Sum() <= 40d && i.categories!.MoveNext()`. Mientras el total acumulado no pase de 40 y quede todavía una categoría por repartir, la condición es `true` y el bucle se repite. Cuando el total pasa del tope o se agotan las categorías, la condición construye y muestra en su lugar la ventana de resultado, en línea. La lista de categorías tiene cinco nombres (`Meetings` se repite), así que cuatro tarjetas de 10 horas, un total de exactamente 40, van seguidas de una quinta tarjeta en lugar de terminar la ejecución. (El original de 2008 tenía cuatro nombres y se detenía ahí.) La ventana es el *valor* que habría devuelto la comparación: `Double.IsNaN(i.app.Run(...))`. Está envuelta en `Func<bool>` para que pueda ir donde se espera `bool`. |
 | **Iterador** | Sortea una cantidad aleatoria de horas, agrega una fila nueva de tarjeta de horas al contexto de EF Core e inicia un `Thread` en segundo plano que llama a `Mutex.WaitOne`, `SaveChanges` y `Mutex.ReleaseMutex`, no directamente, sino a través de `MethodInfo.Invoke`. La reflexión y el hilo no aportan nada útil; están aquí a propósito, como una cápsula del tiempo del estilo de 2008 junto al código de EF Core que reemplazó a LINQ to SQL. |
 

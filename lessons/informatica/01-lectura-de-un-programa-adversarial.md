@@ -11,7 +11,7 @@ Este capítulo presenta el modelo de seguridad del lector. Propone dos hábitos.
 **Al terminar este capítulo, podrás:**
 
 - Explicar por qué un programa no confiable solo se puede estudiar con seguridad dentro del entorno aislado, y nombrar el hábito de revisión que aplicas antes de ejecutarlo.
-- Compare a weird entry with its ordinary sibling and state what the stunt costs.
+- Comparar una entrada rara con su versión ordinaria y decir cuál es el costo de la pirueta.
 - Clasificar un truco como garantizado, permitido por la implementación o aprovechado por accidente, y explicar por qué la autoridad viene del comando que ejecuta un programa y no de los datos que lee.
 
 ## Modelo de amenazas

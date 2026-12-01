@@ -142,9 +142,7 @@ msgctxt "s-2be7e83d329f-0026"
 msgid "Double.IsNaN of the result is false: the for ends"
 msgstr "Double.IsNaN del resultado es false: el for termina"
 
-#. I7: glossary term build must be rendered 'compilación'
 #: src/ModernChallenge1/README.md:62
-#, fuzzy
 msgctxt "s-69e1769bdaaa-0027"
 msgid "**What this shows:** the original stunt. One ⟦CODE_0001⟧ statement with an empty body, in which the condition and the iterator do all the work. While the total is 40 or less the condition is true. When it is not, the condition builds and shows the window, and the window's blocking call returns. Then ⟦CODE_0002⟧ is ⟦CODE_0003⟧, which ends the loop."
 msgstr "**Qué muestra:** el truco original. Una sentencia ⟦CODE_0001⟧ con el cuerpo vacío, en la que la condición y el iterador hacen todo el trabajo. Mientras el total no pasa de 40 y queda una categoría por repartir, la condición es verdadera. Cuando no es así, la condición crea y muestra la ventana, y la llamada bloqueante de la ventana retorna. Entonces ⟦CODE_0002⟧ es ⟦CODE_0003⟧, lo que termina el bucle."
@@ -174,9 +172,7 @@ msgctxt "s-b7aa33e7c490-0032"
 msgid "⟦SEP_0001⟧ Clause ⟦SEP_0002⟧ Job ⟦SEP_0003⟧"
 msgstr "⟦SEP_0001⟧ Cláusula ⟦SEP_0002⟧ Tarea ⟦SEP_0003⟧"
 
-#. I7: glossary term build must be rendered 'compilación'
 #: src/ModernChallenge1/README.md:81
-#, fuzzy
 msgctxt "s-2294b559dc19-0033"
 msgid "⟦SEP_0006⟧ **Initializer** ⟦SEP_0007⟧ One ⟦CODE_0001⟧ builds every piece of state the loop needs (the SQLite context, the random source, a category enumerator, the WPF ⟦CODE_0002⟧, a ⟦CODE_0003⟧, and an ⟦CODE_0004⟧ that will become part of a ⟦CODE_0005⟧) as fields on one anonymous object. The loop needs seven kinds of state, and the anonymous object is the container this program uses to group mixed state in one declaration. ⟦SEP_0008⟧"
 msgstr "⟦SEP_0006⟧ **Inicializador** ⟦SEP_0007⟧ Un solo ⟦CODE_0001⟧ construye todo el estado que necesita el bucle (el contexto de SQLite, la fuente de números aleatorios, un enumerador de categorías, el ⟦CODE_0002⟧ de WPF, un ⟦CODE_0003⟧ y un ⟦CODE_0004⟧ que pasará a formar parte de un ⟦CODE_0005⟧) como campos de un único objeto anónimo. El bucle necesita siete tipos de estado. El objeto anónimo es el contenedor que usa este programa para agrupar estado de distintos tipos en una sola declaración. ⟦SEP_0008⟧"
