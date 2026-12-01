@@ -21,9 +21,9 @@ touches:
 lane: none
 gate: test -s plans/v4-es-2/records/v02-fixes.md && grep -q '^open-high: 0$' plans/v4-es-2/records/v02-fixes.md && grep -q '^hashes-equal: yes$' plans/v4-es-2/records/v02-fixes.md && python3 -I tools/edition_checks.py && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
-claimed_by: ""
-claimed_at: ""
-evidence: "gate command run 2026-12-01: record v02-fixes.md (open-high 0, hashes-equal yes), edition_checks E01-E16 ok, verify --fast ok, secret_guard --tracked 0 findings, git diff --check clean. 45 findings fixed, 9 source issues (SI-040 to SI-048), 12 left with a reason."
+claimed_by: claude sonnet
+claimed_at: "2026-12-01T16:31:01Z"
+evidence: gate passed 2026-12-01 (driver-verified)
 ---
 # Fix the accepted findings of the cold read and rebuild
 
