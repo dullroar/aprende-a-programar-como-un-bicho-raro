@@ -57,7 +57,7 @@ Recommended text for the copyright page of all three documents:
 Change the sentence about models if you want a different statement. Write `none` to print no statement about how the translation was made.
 The words "y revisadas por personas" are true only after a native reader has read the edition (step z01). Step c02 prints the sentence without those four words. Step z01 adds them when the reader has finished.
 
-d06-credit: Edición en español de *Learn Programming the Weird Way!* (v4), de Jim Lehmer y Ken Astl. Traducción y adaptación hechas con modelos de lenguaje y revisadas por personas. El texto vinculante de la licencia es el archivo `LICENSE`, en inglés.
+d06-credit: Edición en español de *Learn Programming the Weird Way!* (v5), de Jim Lehmer y Ken Astl. Traducción y adaptación hechas con modelos de lenguaje y revisadas por personas. El texto vinculante de la licencia es el archivo `LICENSE`, en inglés.
 
 ## D7. The subtitle
 

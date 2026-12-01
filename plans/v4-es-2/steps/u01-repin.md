@@ -1,6 +1,6 @@
 ---
 id: u01-repin
-status: blocked
+status: pending
 depends_on: [d02-open-work, r02-edition-checks]
 touches:
   - translation/source.json
@@ -59,6 +59,12 @@ The owner wants the English fixes first. The plan `es-review-upstream` of the En
 
 Set `status: done`. Fill `evidence` with the gate command, the result and the date.
 If you cannot finish, write "Resume notes" below. Keep the status `in_progress`.
+
+## Notes from the plan manager (2026-11-30)
+
+- The English plan is merged. The new `master` commit is `b5fd037`. Its plan is in `plans/archive/es-review-upstream/`, and all its steps are `done`.
+- The English book is now v5 (it was v4). Where the Spanish edition names the version of the English book, it must say v5 after this step. Follow the rules of the edition for its own label.
+- The English change is large: 104 files, with new outcome lists in 10 chapters and 15 lessons, a new part of the introduction, and a graduate track in the curriculum. If you cannot finish in one session, commit what is complete and write the rest in "Resume notes". The next session continues.
 
 ## Resume notes
 
