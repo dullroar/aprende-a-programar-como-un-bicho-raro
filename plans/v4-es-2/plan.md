@@ -78,6 +78,7 @@ The Spanish Markdown is not edited directly. The source of each translated file 
 | [c09-categories-book](./steps/c09-categories-book.md) | agent | Spanish card categories in the book prose. | c08 |
 | [c10-categories-guides](./steps/c10-categories-guides.md) | agent | Spanish card categories in the study guides and their traces. | c09 |
 | [c11-exercises-verify](./steps/c11-exercises-verify.md) | agent | Exercises and answer key agree with the programs. Run the verifier. | c10 |
+| [k04-edition-code-patches](./steps/k04-edition-code-patches.md) | agent | Tools: the code lock accepts a declared patch of a locked file. First use: the exercise verifier accepts both languages. | c11 |
 | [c12-diagram-labels](./steps/c12-diagram-labels.md) | agent, light | One form for decision labels and for terms in diagrams. | c11 |
 | [c13-labels-and-vocabulary](./steps/c13-labels-and-vocabulary.md) | agent, light | "Lee más:", the language names, the index order. | c12 |
 | [c14-wikipedia-links](./steps/c14-wikipedia-links.md) | agent | Spanish link targets where a Spanish page exists. A mark where it does not. | c13 |
