@@ -1,6 +1,6 @@
 ---
 id: b01-rebuild
-status: pending
+status: done
 depends_on: [c21-repo-front, h01-harvest, k01-ci-pdf-gate, k04-edition-code-patches]
 touches:
   - "*.pdf"
@@ -30,9 +30,9 @@ touches:
 lane: none
 gate: test -s plans/v4-es-2/records/b01-rebuild.md && grep -q '^hashes-equal: yes$' plans/v4-es-2/records/b01-rebuild.md && grep -q '^pdf-lint: pass$' plans/v4-es-2/records/b01-rebuild.md && python3 -I tools/edition_checks.py && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: claude sonnet
+claimed_at: "2026-12-01T15:11:10Z"
+evidence: gate passed 2026-12-01 (driver-verified)
 ---
 # Build the three PDFs and the three EPUBs twice, compare the hashes and commit them
 
