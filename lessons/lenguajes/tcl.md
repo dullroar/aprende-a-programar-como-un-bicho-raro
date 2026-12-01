@@ -88,7 +88,7 @@ Usos legítimos: **cargar código a demanda** (el propio `unknown` de Tcl ya lla
 
 Mira los [ejercicios](../exercises.md#b12-tcl-edita-el-programa-en-la-base-de-datos-verificado).
 
-## Particularidades
+## Peculiaridades
 
 - **Los disparadores rechazan un nombre de tabla calificado en `INSERT`.** Dentro del disparador, `main.demo_timecards` es un error; se exige el nombre sin calificar, mientras que la línea `AFTER INSERT ON main.demo_timecards` sí lo califica, porque un disparador TEMP vigila una tabla de la base de datos principal.
 - **`expr` sin llaves es más lento y además una puerta abierta a la inyección de código.** La entrada idiomática pone entre llaves cada `expr`.

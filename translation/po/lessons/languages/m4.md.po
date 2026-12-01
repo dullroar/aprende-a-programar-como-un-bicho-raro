@@ -265,4 +265,4 @@ msgstr "Cuando tu objetivo es texto y tu caja de herramientas es un procesador d
 #: lessons/languages/m4.md:128
 msgctxt "s-ac0e260e97bf-0051"
 msgid "Computer science behind this page"
-msgstr "Informática detrás de esta página"
+msgstr "La informática detrás de esta página"
