@@ -1,6 +1,6 @@
 ---
 id: c19-openers
-status: pending
+status: done
 depends_on: [c18-humor]
 touches:
   - lessons/**
@@ -27,9 +27,9 @@ touches:
 lane: none
 gate: test -s plans/v4-es-2/records/c19-openers.md && test "$(grep -c '^| ' plans/v4-es-2/records/c19-openers.md)" -ge 30 && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: claude sonnet
+claimed_at: "2026-12-01T14:52:55Z"
+evidence: gate passed 2026-12-01 (driver-verified)
 ---
 # A voice pass on the opening paragraphs of each chapter
 

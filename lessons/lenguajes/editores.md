@@ -1,6 +1,6 @@
 # ed y Ex
 
-Entradas: [`src/ed-weird`](../../src/ed-weird/README.md) (el búfer es la máquina) y [`src/ex-weird`](../../src/ex-weird/README.md) (un programa que puedes editar). `ed` es el editor de líneas original de Unix, de 1969 a 1971. Le indicas qué líneas (una *dirección*) y qué hacer con ellas (un *comando*). No tiene pantalla. Todo lo que hace a un archivo, lo hace a un **búfer** de líneas en memoria, un comando a la vez. Los comandos son tan generales que el programa de este libro no contiene nada más. `ex` es su descendiente más grande: el lenguaje de comandos de `vi`. Añade registros, marcas, `@` y la barra.
+Entradas: [`src/ed-weird`](../../src/ed-weird/README.md) (el búfer es la máquina) y [`src/ex-weird`](../../src/ex-weird/README.md) (un programa que puedes editar). `ed` es el editor de líneas original de Unix, de 1969 a 1971. Le indicas qué líneas (una *dirección*) y qué hacer con ellas (un *comando*). No tiene pantalla. Todo lo que hace con un archivo lo hace sobre un **búfer** de líneas en memoria, un comando a la vez. Los comandos son tan generales que el programa de este libro no contiene nada más. `ex` es su descendiente más grande: el lenguaje de comandos de `vi`. Añade registros, marcas, `@` y la barra.
 
 Para un recorrido avanzado de lectura con trazas y experimentos, consulta la [guía de estudio de ed y Ex](../guias-de-estudio/lenguajes/ed-y-ex.md).
 

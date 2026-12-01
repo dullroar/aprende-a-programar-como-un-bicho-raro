@@ -15,7 +15,7 @@ msgstr "Por lenguaje"
 #: lessons/languages/README.md:3
 msgctxt "s-270fc4d5597b-0001"
 msgid "Each page covers what makes the language special, with pointers into the repo, then its quirks. Links look like ⟦CODE_0001⟧: line numbers drift, so the key line is quoted too."
-msgstr "Cada página explica qué hace especial al lenguaje, con enlaces al repositorio y luego sus rarezas. Los enlaces tienen el aspecto de ⟦CODE_0001⟧: los números de línea se desplazan, así que también se cita la línea clave."
+msgstr "Cada página explica qué hace especial al lenguaje, enlaza al repositorio y después recorre sus peculiaridades. Los enlaces tienen el aspecto de ⟦CODE_0001⟧: los números de línea se desplazan, así que también se cita la línea clave."
 
 #: lessons/languages/README.md:5
 msgctxt "s-a70502bf2358-0002"

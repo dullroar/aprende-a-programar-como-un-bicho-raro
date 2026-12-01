@@ -1,6 +1,6 @@
 # Introducción: por qué existen estas lecciones
 
-Ya sabes escribir un bucle, consultar una base de datos y llamar a una función. Has leído los tutoriales. Esto es lo que viene después.
+Ya sabes escribir un bucle, consultar una base de datos y llamar a una función. Has leído los tutoriales: esto es lo que viene después.
 
 El [reto de código](../README.md) plantea una sola pregunta en muchos acentos: *¿hasta dónde se puede llevar la maquinaria propia de un lenguaje antes de que empiece a comportarse como un programa de propósito general?* Las propuestas abordan una pequeña demo ficticia de tarjetas de horas con una restricción absurda: una sola sentencia, ningún bucle, ningún `IF`, solo una expresión regular, solo un archivo de marcado.
 
@@ -27,7 +27,7 @@ flowchart TD
     D -->|Sí| E["Termina de guardar los registros de DEMO ONLY en SQLite local y luego muestra el resultado"]
 ```
 
-Las entradas no coinciden en *cómo* sucede. El README de cada entrada tiene una sección **Flujo del programa** con su propia imagen, y el libro la muestra en la página de la lección del lenguaje de esa entrada, bajo **Cómo se ejecuta cada programa**. Esas imágenes no son todas diagramas de flujo, porque las máquinas no son todas iguales. Un programa COBOL con un `GO TO` reescrito es un estado que cambia. Un programa Haskell es una demanda que tira del resultado. Un programa m4 es texto que se lee de nuevo. Un programa Node construido con escuchadores de eventos es una conversación. Si una imagen pudiera pegarse sin cambios en diez entradas, no enseñaría nada.
+En lo que las entradas no se ponen de acuerdo es en el *cómo*. El README de cada entrada tiene una sección **Flujo del programa** con su propia imagen, y el libro la muestra en la página de la lección del lenguaje de esa entrada, bajo **Cómo se ejecuta cada programa**. Esas imágenes no son todas diagramas de flujo, porque las máquinas no son todas iguales. Un programa COBOL con un `GO TO` reescrito es un estado que cambia. Un programa Haskell es una demanda que tira del resultado. Un programa m4 es texto que se lee de nuevo. Un programa Node construido con escuchadores de eventos es una conversación. Si una imagen pudiera pegarse sin cambios en diez entradas, no enseñaría nada.
 
 ### Dónde difieren las entradas
 
