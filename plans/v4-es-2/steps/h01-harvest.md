@@ -21,6 +21,8 @@ touches:
   - plans/v4-es-2/steps/h01-harvest.md
   - translation/**
   - tools/**
+  - plans/v4-es-2/records/**
+  - memory/**
 lane: none
 gate: test -s plans/v4-es-2/records/h01-harvest.md && grep -q '^open-after-triage: 0$' plans/v4-es-2/records/h01-harvest.md && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
