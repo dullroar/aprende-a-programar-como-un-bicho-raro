@@ -49,10 +49,10 @@ flowchart TB
     accTitle: Plegar todo y pedir solo un prefijo suficiente son controles distintos sobre el trabajo
     accDescr: Dos pistas paralelas sobre las mismas tarjetas de horas de 19, 19 y 19 horas, con totales acumulados de 19, 38 y 57. En el pliegue sin restricción, un reduce ordinario procesa todas las tarjetas disponibles y devuelve el acumulador final, y no tiene parada anticipada incorporada. En el flujo limitado por demanda, el consumidor calcula el total siguiente, comprueba el límite de parada, incluye la tarjeta que cruza el tope, cuyo total es 57, y nunca hace una cuarta petición.
     subgraph DEMAND["Flujo limitado por demanda"]
-        D1["tarjeta 19: total 19"] --> D2["tarjeta 19: total 38"] --> D3["tarjeta 19: total 57, más de 40: se incluye la tarjeta que cruza el tope"] --> D4["dejar de pedir"] -.-> D5["petición de la tarjeta 4: nunca se hace"]
+        D1["tarjeta de 19 horas: total 19"] --> D2["tarjeta de 19 horas: total 38"] --> D3["tarjeta de 19 horas: total 57, más de 40: se incluye la tarjeta que cruza el tope"] --> D4["dejar de pedir"] -.-> D5["petición de la tarjeta 4: nunca se hace"]
     end
     subgraph FOLD["Pliegue sin restricción: reduce"]
-        F1["tarjeta 19: total 19"] --> F2["tarjeta 19: total 38"] --> F3["tarjeta 19: total 57"] --> F4["todas las tarjetas restantes"] --> F5["acumulador final: sin parada anticipada incorporada"]
+        F1["tarjeta de 19 horas: total 19"] --> F2["tarjeta de 19 horas: total 38"] --> F3["tarjeta de 19 horas: total 57"] --> F4["todas las tarjetas restantes"] --> F5["acumulador final: sin parada anticipada incorporada"]
     end
     classDef never stroke-dasharray: 5 3
     class D5 never

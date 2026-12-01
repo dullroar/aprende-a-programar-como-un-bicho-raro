@@ -2,6 +2,15 @@
 
 *¡Aprende a programar como un bicho raro!* está numerado desde **v3**, para que puedas ver qué edición añadió qué. Las ediciones anteriores no estaban numeradas. Cada publicación añade aquí una sección, la más reciente primero. El número de edición vive en [`metadata.yaml`](metadata.yaml) (`book-version`) y en la portada; `build.py` comprueba que coincidan con este archivo.
 
+## v5
+
+Objetivos declarados, resultados para cada capítulo y lección, un eje de seguridad, una ruta de posgrado y correcciones que surgieron de la traducción al español.
+
+- **The aims and a map of the three documents.** The intro now states the three aims of the book: a survey of computer science, the habit of reading a program as an adversary would, and thinking without the usual constraints. A table shows the three documents (the book, the study guides and the curriculum) and how to use each one.
+- **Resultados de cada capítulo y lección.** Cada capítulo y cada lección de lenguaje cierra su apertura con tres resultados: "Al terminar este capítulo, podrás:". Algunos están marcados como habilidades de seguridad.
+- **Un eje de seguridad y una ruta de posgrado en el plan de estudios.** El plan de estudios nombra el eje de seguridad a lo largo de sus semanas y añade una ruta de posgrado con lecturas (Trojan Source, Dijkstra, Hughes, Gray y los trabajos de LangSec).
+- **Correcciones de la traducción al español.** Quienes revisaron la edición en español encontraron errores en los README de las entradas, las páginas de conceptos, las páginas de lecciones y las guías de estudio. Se corrigieron en el texto fuente en inglés. Entre las correcciones están los textos de Java, Kotlin, C#, LINQ, Forth, Tcl, PCRE2 y APL, los conceptos de bucle de eventos y de monoide, y varias tablas de las guías de estudio.
+
 ## v4
 
 Una imagen de cómo corre cada programa, una entrada nueva y un capítulo nuevo sobre eventos.
