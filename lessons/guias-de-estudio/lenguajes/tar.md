@@ -2,7 +2,7 @@
 
 ## Para qué sirve esta guía
 
-Esta guía examina dos programas que usan `tar` de GNU como máquina. En [`src/tar-gnu`](../../../src/tar-gnu/README.md), un archivo es un programa serializado. La opción `tar --to-command` procesa sus miembros en orden. En [`src/tar-gnu-weird`](../../../src/tar-gnu-weird/README.md), el tamaño del archivo marca el reloj. Cada punto de control avanza una hora una máquina de estados. **¿Qué da efecto al archivo y qué lo hace seguro de leer?**
+Esta guía examina dos programas que usan `tar` de GNU como máquina. En [`src/tar-gnu`](../../../src/tar-gnu/README.md), un archivo es un programa serializado. La opción `tar --to-command` procesa sus miembros en orden. En [`src/tar-gnu-weird`](../../../src/tar-gnu-weird/README.md), el tamaño del archivo marca el reloj. Cada punto de control hace avanzar una hora a una máquina de estados. **¿Qué da efecto al archivo y qué lo hace seguro de leer?**
 
 Al terminar, deberías poder:
 

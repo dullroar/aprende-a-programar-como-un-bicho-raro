@@ -469,7 +469,7 @@ Criterios de aceptación:
 
 ## D. Adapta el reto (verificado: respuesta de referencia en awk)
 
-**Objetivo:** implementa la demostración compartida en un lenguaje que todavía no esté en el repositorio (Lua, Ruby, Prolog, una CTE recursiva de SQL, PowerShell, Scheme, Perl...). Desde entonces el repositorio incorporó entradas de Common Lisp, m4, Tcl y awk, así que esos ya no están disponibles según las reglas de [`RETO.md`](../RETO.md); ejecútala solo en el entorno aislado.
+**Objetivo:** implementa la demostración compartida en un lenguaje que todavía no esté en el repositorio (Lua, Ruby, Prolog, una CTE recursiva de SQL, PowerShell, Scheme, Perl...). Después de que se escribió este ejercicio, el repositorio incorporó entradas de Common Lisp, m4, Tcl y awk, así que esos ya no están disponibles según las reglas de [`RETO.md`](../RETO.md); ejecútala solo en el entorno aislado.
 
 Criterios de aceptación:
 

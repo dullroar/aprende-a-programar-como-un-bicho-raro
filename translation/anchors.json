@@ -5699,7 +5699,7 @@
     {
      "en": "PCRE2: callouts as an instruction set",
      "en_id": "pcre2-callouts-as-an-instruction-set",
-     "es": "PCRE2: los callouts como conjunto de instrucciones",
+     "es": "PCRE2: los *callouts* como conjunto de instrucciones",
      "es_id": "pcre2-los-callouts-como-conjunto-de-instrucciones",
      "level": 2,
      "line": 57
@@ -8520,7 +8520,7 @@
     {
      "en": "PCRE2: the callout conversation",
      "en_id": "pcre2-the-callout-conversation",
-     "es": "PCRE2: la conversación de callouts",
+     "es": "PCRE2: la conversación de *callouts*",
      "es_id": "pcre2-la-conversación-de-callouts",
      "level": 3,
      "line": 129
@@ -11961,7 +11961,7 @@
     {
      "en": "Regex challenge, Track 2: PCRE2 callouts as a tiny DSL",
      "en_id": "regex-challenge-track-2-pcre2-callouts-as-a-tiny-dsl",
-     "es": "Reto de regex, ruta 2: callouts de PCRE2 como un DSL minúsculo",
+     "es": "Reto de regex, ruta 2: *callouts* de PCRE2 como un DSL minúsculo",
      "es_id": "reto-de-regex-ruta-2-callouts-de-pcre2-como-un-dsl-minúsculo",
      "level": 1,
      "line": 15

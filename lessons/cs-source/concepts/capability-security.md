@@ -8,7 +8,7 @@ Quién puede hacer qué es una cuestión de **autoridad**, además de datos. Un 
 [[entry:tar-gnu]] lo muestra en una línea. Un archivo de almacenamiento no puede registrar su propio gancho. `tar -xf` escribe archivos y no ejecuta nada. `tar --to-command=...` inicia un programa por cada miembro. La autoridad para ejecutar algo está en el comando que escribió el *operador*, así que ese comando es la frontera de confianza. [[entry:ed-weird]] y [[entry:ex-weird]] hacen una elección similar con los editores. GNU ed permite escapar al intérprete de comandos (*shell*) con `!` dentro de una lista de comandos global. Ex también tiene `!` y comandos para archivos. Ambos programas los evitan y sus scripts de comprobación lo hacen cumplir. La razón no es que los comandos sean malos. Un programa que puede ejecutar un intérprete de comandos puede hacer cualquier cosa. Si no puede ejecutarlo, es mucho más fácil razonar sobre el programa. Consulta también [[sandbox]] y [[least-privilege]].
 
 - **Úsala cuando:** diseñes una interfaz que ejecute algo en nombre de otra persona. Pregunta qué autoridad tiene quien hace cada llamada y no concedas más a quien la recibe.
-- **Evítala cuando:** tomes "solo son datos" como motivo para dejar de pensar. Los datos son inertes hasta que un consumidor con autoridad actúa sobre ellos.
+- **Cuidado:** no tomes "solo son datos" como motivo para dejar de pensar. Los datos son inertes hasta que un consumidor con autoridad actúa sobre ellos.
 
 **Lee más:**
 

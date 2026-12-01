@@ -15,7 +15,7 @@ Un programa awk es una lista de **reglas de patrón y acción**. El lenguaje las
 | Característica | Dónde | Qué enseña |
 | --- | --- | --- |
 | Parámetros como variables locales | [`awk/timecards.awk` L14](../../src/awk/timecards.awk#L14): `function command_line(command,    line) {` | awk no tiene `local`. Los parámetros adicionales que no pasas son locales y, por convención, se separan con espacios. |
-| Citar dividiendo | [L23](../../src/awk/timecards.awk#L23) `shell_quote` | `split(text, parts, "'")` hace seguro, sin trucos de regex, citar una ruta para el intérprete de comandos (*shell*). |
+| Entrecomillar con split | [L23](../../src/awk/timecards.awk#L23) `shell_quote` | `split(text, parts, "'")` hace seguro, sin trucos de regex, entrecomillar una ruta para el intérprete de comandos (*shell*). |
 | Asignar a un campo reconstruye `$0` | [L44](../../src/awk/timecards.awk#L44) `print_row` | Fija `OFS`, asigna `$1 = $1` y `$0` se vuelve a unir con tabuladores. |
 | Una tubería es un archivo | [L84](../../src/awk/timecards.awk#L84): `print "BEGIN;" \| sqlite` | `print ... \| command` inicia un proceso en el primer uso; `close(command)` espera a que termine. |
 | Un bucle simple, en `BEGIN` | [L93](../../src/awk/timecards.awk#L93): `while (total <= LIMIT) {` | La entrada directa usa awk como lenguaje de scripts, no como procesador de registros. |

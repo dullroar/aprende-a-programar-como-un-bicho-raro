@@ -105,7 +105,7 @@ Lee el programa raro junto a su hermano ordinario. La diferencia muestra exactam
 | Ejercicio | Predice primero | Qué muestra la evidencia |
 | --- | --- | --- |
 | [B16. tar: lee el programa y luego ejecútalo](../../exercises.md#b16-tar-lee-el-programa-y-luego-ejecútalo-verificado) | Añade un miembro que no esté en el conjunto de instrucciones. ¿Cuáles son los estados de salida y aparece un archivo `pwned`? | El inspector lo rechaza (`REFUSE (unknown record type)`, estado de salida 4), el intérprete no ejecuta nada y no aparece ningún archivo. Leer y ejecutar fueron actos distintos, y la frontera de confianza fue la decisión del operador. |
-| [B13. AWK: la RT que falta](../../exercises.md#b13-awk-el-rt-que-falta-verificado) | Ejecuta el programa sin modificar con `mawk` sobre un archivo finito. | `# committed total=0 entries=0`, sin error, estado de salida 0. mawk no tiene `RT`, así que omite cada registro. El código "de apariencia portátil" puede fallar *en silencio* en la implementación equivocada. |
+| [B13. AWK: la RT que falta](../../exercises.md#b13-awk-el-rt-que-falta-verificado) | Ejecuta el programa sin modificar con `mawk` sobre un archivo finito. | `# committed total=0 entries=0`, sin error, estado de salida 0. mawk no tiene `RT`, así que omite cada registro. El código "que parece portable" puede fallar *en silencio* en la implementación equivocada. |
 | [B14. find: trucar los dados](../../exercises.md#b14-find-manipula-los-dados-verificado) | Pon un `mktemp` falso primero en `PATH`. ¿Qué cambia? | Los dados están trucados: con el nombre `xxxxxS`, cada tarjeta tiene 19 horas. Un programa que encuentra sus herramientas mediante `PATH` toma lo primero que haya ahí. |
 | [F2. Trojan Source](../../exercises.md#f2-trojan-source-oculta-un-carácter-y-luego-encuéntralo-verificado) | Un espacio de ancho cero después de `admin`: ¿qué imprime `node`? | `false`. La cadena de texto tiene un carácter que no puedes ver. El escaneo lo encuentra y los bytes lo muestran. |
 | [F. Demostrar una afirmación de un README](../../exercises.md#f-demuestra-una-afirmación-del-readme-verificada) | ¿Qué prueba fallaría si la afirmación fuera falsa? | Una afirmación es evidencia solo si tiene un control negativo. |
@@ -127,7 +127,7 @@ Lee el programa raro junto a su hermano ordinario. La diferencia muestra exactam
 - **La revisión de código no escala a lo ilegible.** El programa de `regex-perl` es una sola línea muy larga. El entorno aislado existe porque "leer cada línea primero" no basta ([Entorno aislado](../../informatica/01-lectura-de-un-programa-adversarial.md#entorno-aislado)).
 - **Los caracteres invisibles derrotan a la lectura.** [Trojan Source](../../informatica/01-lectura-de-un-programa-adversarial.md#trojan-source-caracteres-que-no-puedes-ver) es la razón por la que el repositorio los busca.
 - **Un lector hostil también es un riesgo.** Una herramienta que analiza un formato de archivo es un intérprete de ese formato. Trátala como tal.
-- **Dónde este hábito es legítimo en todas partes.** Es el hábito ordinario de revisión aplicado a deserializadores, plantillas, cargadores de complementos y `eval`.
+- **Dónde es legítimo este hábito: en todas partes.** Es el hábito ordinario de revisión aplicado a deserializadores, plantillas, cargadores de complementos y `eval`.
 
 ## Conexiones a lo largo del repositorio
 

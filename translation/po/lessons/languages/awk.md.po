@@ -60,7 +60,7 @@ msgstr "⟦SEP_0005⟧ Parámetros como variables locales ⟦SEP_0006⟧ [⟦COD
 #: lessons/languages/awk.md:18
 msgctxt "s-ae5ab0b6cc10-0010"
 msgid "⟦SEP_0004⟧ Quoting by splitting ⟦SEP_0005⟧ [L23](⟦DEST_0001⟧) ⟦CODE_0002⟧ ⟦SEP_0006⟧ ⟦CODE_0003⟧ makes quoting a path for the shell safe without regex tricks. ⟦SEP_0007⟧"
-msgstr "⟦SEP_0004⟧ Citar dividiendo ⟦SEP_0005⟧ [L23](⟦DEST_0001⟧) ⟦CODE_0002⟧ ⟦SEP_0006⟧ ⟦CODE_0003⟧ hace seguro, sin trucos de regex, citar una ruta para el intérprete de comandos (*shell*). ⟦SEP_0007⟧"
+msgstr "⟦SEP_0004⟧ Entrecomillar con split ⟦SEP_0005⟧ [L23](⟦DEST_0001⟧) ⟦CODE_0002⟧ ⟦SEP_0006⟧ ⟦CODE_0003⟧ hace seguro, sin trucos de regex, entrecomillar una ruta para el intérprete de comandos (*shell*). ⟦SEP_0007⟧"
 
 #: lessons/languages/awk.md:19
 msgctxt "s-547fcc4cf3bb-0011"

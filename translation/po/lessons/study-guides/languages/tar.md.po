@@ -20,7 +20,7 @@ msgstr "Para qué sirve esta guía"
 #: lessons/study-guides/languages/tar.md:5
 msgctxt "s-f15c10e284e5-0002"
 msgid "This guide examines two programs that use GNU ⟦CODE_0001⟧ as the machine. In [⟦CODE_0002⟧](⟦DEST_0003⟧), an archive is a serialized program. The ⟦CODE_0004⟧ option processes its members in order. In [⟦CODE_0005⟧](⟦DEST_0006⟧), the archive size sets the clock. Each checkpoint advances a state machine by one hour. **What gives the archive an effect and what makes it safe to read?**"
-msgstr "Esta guía examina dos programas que usan ⟦CODE_0001⟧ de GNU como máquina. En [⟦CODE_0002⟧](⟦DEST_0003⟧), un archivo es un programa serializado. La opción ⟦CODE_0004⟧ procesa sus miembros en orden. En [⟦CODE_0005⟧](⟦DEST_0006⟧), el tamaño del archivo marca el reloj. Cada punto de control avanza una hora una máquina de estados. **¿Qué da efecto al archivo y qué lo hace seguro de leer?**"
+msgstr "Esta guía examina dos programas que usan ⟦CODE_0001⟧ de GNU como máquina. En [⟦CODE_0002⟧](⟦DEST_0003⟧), un archivo es un programa serializado. La opción ⟦CODE_0004⟧ procesa sus miembros en orden. En [⟦CODE_0005⟧](⟦DEST_0006⟧), el tamaño del archivo marca el reloj. Cada punto de control hace avanzar una hora a una máquina de estados. **¿Qué da efecto al archivo y qué lo hace seguro de leer?**"
 
 #: lessons/study-guides/languages/tar.md:7
 msgctxt "s-d84bcb27c154-0003"

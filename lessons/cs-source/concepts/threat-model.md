@@ -6,7 +6,7 @@ order: 10
 Un modelo de amenazas responde cuatro preguntas sencillas. ¿Qué protegemos? ¿Quién podría atacarlo? ¿Cómo podría hacerlo? ¿Qué haremos al respecto? Existe porque nadie puede defenderse de "todo". Te defiendes de una lista, y esa lista es el modelo de amenazas. Los equipos lo usan para decidir dónde gastar el tiempo de revisión y qué protecciones añadir. Este repositorio da la vuelta a la pregunta habitual. El código es lo que *no* es de fiar (una solicitud de cambios de un desconocido), y lo que protegemos es la máquina de quien revisa. Por eso [`CONTRIBUTING.md`](../../CONTRIBUTING.md) pide un script de comprobación que se ejecute en un sistema desechable y sin red.
 
 - **Úsalo cuando:** vayas a ejecutar, instalar o revisar código que no escribiste, o cuando diseñes cualquier cosa que acepte entrada de datos.
-- **Evítalo cuando:** lo trates como un documento que se escribe una sola vez. Un modelo de amenazas que nadie actualiza describe un sistema que ya no existe.
+- **Error común:** tratarlo como un documento que se escribe una sola vez. Un modelo de amenazas que nadie actualiza describe un sistema que ya no existe.
 
 **Dos ejemplos de este repositorio, donde el modelo de amenazas tuvo que cambiar:**
 

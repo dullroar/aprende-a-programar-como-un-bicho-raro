@@ -1244,7 +1244,7 @@ msgstr "D. Adapta el reto (verificado: respuesta de referencia en awk)"
 #: lessons/exercises.md:472
 msgctxt "s-2b108ccee7dd-0218"
 msgid "**Goal:** implement the shared demo in a language not yet in the repo (Lua, Ruby, Prolog, a SQL recursive CTE, PowerShell, Scheme, Perl...). The repo has since gained Common Lisp, m4, Tcl and awk entries, so those are no longer open under the rules of [⟦CODE_0001⟧](⟦DEST_0002⟧), and run it only in the sandbox."
-msgstr "**Objetivo:** implementa la demostración compartida en un lenguaje que todavía no esté en el repositorio (Lua, Ruby, Prolog, una CTE recursiva de SQL, PowerShell, Scheme, Perl...). Desde entonces el repositorio incorporó entradas de Common Lisp, m4, Tcl y awk, así que esos ya no están disponibles según las reglas de [⟦CODE_0001⟧](⟦DEST_0002⟧); ejecútala solo en el entorno aislado."
+msgstr "**Objetivo:** implementa la demostración compartida en un lenguaje que todavía no esté en el repositorio (Lua, Ruby, Prolog, una CTE recursiva de SQL, PowerShell, Scheme, Perl...). Después de que se escribió este ejercicio, el repositorio incorporó entradas de Common Lisp, m4, Tcl y awk, así que esos ya no están disponibles según las reglas de [⟦CODE_0001⟧](⟦DEST_0002⟧); ejecútala solo en el entorno aislado."
 
 #: lessons/exercises.md:474
 msgctxt "s-b49c49a0c312-0219"

@@ -160,12 +160,12 @@ msgstr "El retroceso es un procedimiento de búsqueda, y una rama que falla apor
 #: lessons/languages/regex.md:53
 msgctxt "s-809b1875176e-0030"
 msgid "**Production**: code in patterns is hard to test or debug, and in Perl, regex code blocks run with the file's ⟦CODE_0001⟧ rules and can only ⟦CODE_0002⟧ package variables."
-msgstr "**Producción**: es difícil probar o depurar código en patrones. En Perl, los bloques de código regex se ejecutan con las reglas ⟦CODE_0001⟧ del archivo y solo pueden ⟦CODE_0002⟧ variables de paquete."
+msgstr "**Producción**: es difícil probar o depurar código en patrones. En Perl, los bloques de código regex se ejecutan con las reglas ⟦CODE_0001⟧ del archivo y solo pueden aplicar ⟦CODE_0002⟧ a variables de paquete."
 
 #: lessons/languages/regex.md:55
 msgctxt "s-dabc65bd5fbe-0031"
 msgid "Tags: ⟦CODE_0001⟧, ⟦CODE_0002⟧ and ⟦CODE_0003⟧ unwinding are **guaranteed** by the Perl regex documentation."
-msgstr "Etiquetas: la documentación de regex de Perl establece como comportamiento **garantizado** ⟦CODE_0001⟧, ⟦CODE_0002⟧ y el deshacimiento de ⟦CODE_0003⟧."
+msgstr "Etiquetas: la documentación de regex de Perl establece como comportamiento **garantizado** ⟦CODE_0001⟧, ⟦CODE_0002⟧ y la restauración de los valores de ⟦CODE_0003⟧."
 
 #: lessons/languages/regex.md:57
 msgctxt "s-495366efe694-0032"

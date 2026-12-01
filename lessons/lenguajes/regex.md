@@ -50,9 +50,9 @@ La única sentencia del archivo es un solo `=~`. La inicialización de la semill
 ### Aprende y rompe
 
 - El retroceso es un procedimiento de búsqueda, y una rama que falla aporta información. El estado que se deshace (`local`) y el que no (entrada/salida) se comportan de forma distinta. Esa diferencia es todo el truco. Consulta [patrones](../patrones.md#retroceso-efectos-secundarios-y-manejo-de-errores).
-- **Producción**: es difícil probar o depurar código en patrones. En Perl, los bloques de código regex se ejecutan con las reglas `strict` del archivo y solo pueden `local` variables de paquete.
+- **Producción**: es difícil probar o depurar código en patrones. En Perl, los bloques de código regex se ejecutan con las reglas `strict` del archivo y solo pueden aplicar `local` a variables de paquete.
 
-Etiquetas: la documentación de regex de Perl establece como comportamiento **garantizado** `(?{ })`, `(??{ })` y el deshacimiento de `local`.
+Etiquetas: la documentación de regex de Perl establece como comportamiento **garantizado** `(?{ })`, `(??{ })` y la restauración de los valores de `local`.
 
 ## PCRE2: los *callouts* como conjunto de instrucciones
 

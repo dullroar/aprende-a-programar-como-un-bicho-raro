@@ -1,6 +1,6 @@
 ---
 name: "COBOL"
-teaches: "que una regla de parada se puede declarar como datos, y que la imagen de un número puede encargarse de tu redondeo."
+teaches: "que una regla de parada se puede declarar como datos, y que la cláusula PICTURE de un número puede encargarse de tu redondeo."
 kind: idiomatic
 languages: [cobol]
 lesson: "lenguajes/cobol.md"
@@ -14,7 +14,7 @@ tags: [control-flow, declarative-programming, integrity-constraint, state-encodi
 ---
 # COBOL
 
-**Te enseña:** que una regla de parada se puede declarar como datos, y que la imagen de un número puede encargarse de tu redondeo.
+**Te enseña:** que una regla de parada se puede declarar como datos, y que la cláusula PICTURE de un número puede encargarse de tu redondeo.
 
 > **DEMO ONLY.** Tarjetas de horas ficticias en un archivo SQLite temporal. No tienen conexión con ningún sistema real de registro de horas.
 

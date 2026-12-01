@@ -19,7 +19,7 @@ Este capítulo presenta el modelo de seguridad del lector. Propone dos hábitos.
 Un modelo de amenazas responde cuatro preguntas sencillas. ¿Qué protegemos? ¿Quién podría atacarlo? ¿Cómo podría hacerlo? ¿Qué haremos al respecto? Existe porque nadie puede defenderse de "todo". Te defiendes de una lista, y esa lista es el modelo de amenazas. Los equipos lo usan para decidir dónde gastar el tiempo de revisión y qué protecciones añadir. Este repositorio da la vuelta a la pregunta habitual. El código es lo que *no* es de fiar (una solicitud de cambios de un desconocido), y lo que protegemos es la máquina de quien revisa. Por eso [`CONTRIBUTING.md`](../../CONTRIBUTING.md) pide un script de comprobación que se ejecute en un sistema desechable y sin red.
 
 - **Úsalo cuando:** vayas a ejecutar, instalar o revisar código que no escribiste, o cuando diseñes cualquier cosa que acepte entrada de datos.
-- **Evítalo cuando:** lo trates como un documento que se escribe una sola vez. Un modelo de amenazas que nadie actualiza describe un sistema que ya no existe.
+- **Error común:** tratarlo como un documento que se escribe una sola vez. Un modelo de amenazas que nadie actualiza describe un sistema que ya no existe.
 
 **Dos ejemplos de este repositorio, donde el modelo de amenazas tuvo que cambiar:**
 
@@ -156,7 +156,7 @@ Quién puede hacer qué es una cuestión de **autoridad**, además de datos. Un 
 [`tar-gnu`](../../src/tar-gnu/README.md) lo muestra en una línea. Un archivo de almacenamiento no puede registrar su propio gancho. `tar -xf` escribe archivos y no ejecuta nada. `tar --to-command=...` inicia un programa por cada miembro. La autoridad para ejecutar algo está en el comando que escribió el *operador*, así que ese comando es la frontera de confianza. [`ed-weird`](../../src/ed-weird/README.md) y [`ex-weird`](../../src/ex-weird/README.md) hacen una elección similar con los editores. GNU ed permite escapar al intérprete de comandos (*shell*) con `!` dentro de una lista de comandos global. Ex también tiene `!` y comandos para archivos. Ambos programas los evitan y sus scripts de comprobación lo hacen cumplir. La razón no es que los comandos sean malos. Un programa que puede ejecutar un intérprete de comandos puede hacer cualquier cosa. Si no puede ejecutarlo, es mucho más fácil razonar sobre el programa. Consulta también [Entorno aislado](01-lectura-de-un-programa-adversarial.md#entorno-aislado) y [Principio de mínimo privilegio](01-lectura-de-un-programa-adversarial.md#principio-de-mínimo-privilegio).
 
 - **Úsala cuando:** diseñes una interfaz que ejecute algo en nombre de otra persona. Pregunta qué autoridad tiene quien hace cada llamada y no concedas más a quien la recibe.
-- **Evítala cuando:** tomes "solo son datos" como motivo para dejar de pensar. Los datos son inertes hasta que un consumidor con autoridad actúa sobre ellos.
+- **Cuidado:** no tomes "solo son datos" como motivo para dejar de pensar. Los datos son inertes hasta que un consumidor con autoridad actúa sobre ellos.
 
 **Lee más:**
 

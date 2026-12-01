@@ -60,7 +60,7 @@ msgstr "Tres hábitos que puedes llevarte de ahí:"
 #: lessons/goals.md:66
 msgctxt "s-202b8d2ecfe2-0010"
 msgid "**Ask where the work is allowed to happen.** The rule was one statement, so the loop's clauses, a LINQ pipeline, a parser, an iterator and a regex engine's backtracking all became places for work. Which parts of your usual stack are \"just the way it's done\" and which are actually required?"
-msgstr "**Pregunta dónde se permite que ocurra el trabajo.** La regla era una sola sentencia, así que las cláusulas del bucle, una canalización LINQ, un analizador sintáctico, un iterador y el retroceso de un motor de expresiones regulares se convirtieron en lugares donde hacer el trabajo. ¿Qué partes de tu pila habitual son \"así se hace y punto\" y cuáles son realmente obligatorias?"
+msgstr "**Pregunta dónde se permite que ocurra el trabajo.** La regla era una sola sentencia, así que las cláusulas del bucle, una canalización LINQ, un analizador sintáctico, un iterador y el retroceso de un motor de expresiones regulares se convirtieron en lugares donde hacer el trabajo. ¿Qué partes de tu pila de herramientas habitual son \"así se hace y punto\" y cuáles son realmente obligatorias?"
 
 #: lessons/goals.md:67
 msgctxt "s-d830db2cbdbf-0011"
@@ -125,7 +125,7 @@ msgstr "⟦SEP_0001⟧ Common Lisp ⟦SEP_0002⟧ El lector, las macros y el sis
 #: lessons/goals.md:84
 msgctxt "s-fbf2081a0f15-0023"
 msgid "⟦SEP_0001⟧ Forth ⟦SEP_0002⟧ Tiny, total control: you can reach the interpreter's own parse position ⟦SEP_0003⟧ No guard rails: stack effects are by convention only ⟦SEP_0004⟧"
-msgstr "⟦SEP_0001⟧ Forth ⟦SEP_0002⟧ Minúsculo y con control total: puedes acceder a la posición de análisis del propio intérprete ⟦SEP_0003⟧ Sin barandillas de protección: los efectos sobre la pila existen solo por convención ⟦SEP_0004⟧"
+msgstr "⟦SEP_0001⟧ Forth ⟦SEP_0002⟧ Minúsculo y con control total: puedes acceder a la posición de análisis del propio intérprete ⟦SEP_0003⟧ Sin red de seguridad: los efectos sobre la pila existen solo por convención ⟦SEP_0004⟧"
 
 #: lessons/goals.md:85
 msgctxt "s-af2d90c79c76-0024"

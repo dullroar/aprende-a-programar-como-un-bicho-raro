@@ -19,7 +19,7 @@ flowchart TB
 
 La imagen muestra las cuatro partes sin nombrar ningún componente físico: el estado y su representación, un paso permitido y el invariante que se cumple antes y después del paso. La pila de capturas de un motor de expresiones regulares, un grafo de dependencias de Make y un búfer de editor encajan en esta plantilla. La plantilla no exige un número finito de estados, una entrada de datos y una salida explícitas ni instrucciones de máquina.
 
-El primer objetivo de este libro es precisamente que adquieras ese hábito: *identifica la máquina que se esconde en el lenguaje*. Una máquina de pila, una máquina de registros y un sistema de reescritura pueden computar lo mismo, pero guardan su memoria en lugares distintos. Los conceptos de este capítulo te dan el vocabulario: sistemas de transición, semántica operacional (estado, un paso a la vez), máquinas de Turing, algoritmos de Márkov y completitud de Turing. Hay otra pregunta: ¿qué parte de un diseño *computa* y qué parte solo decide qué se ejecuta después ([Cálculo frente a orquestación](02-que-cuenta-como-maquina.md#cálculo-frente-a-orquestación))? El capítulo "Estado más allá de las variables" retoma la pregunta que más importa en este repositorio: ¿dónde vive el estado?
+El primer objetivo de este libro es precisamente que adquieras ese hábito: *identifica la máquina que se esconde en el lenguaje*. Una máquina de pila, una máquina de registros y un sistema de reescritura pueden computar lo mismo, pero guardan su memoria en lugares distintos. Los conceptos de este capítulo te dan el vocabulario: sistemas de transición, semántica operacional (estado, un paso a la vez), máquinas de Turing, algoritmos de Markov y completitud de Turing. Hay otra pregunta: ¿qué parte de un diseño *computa* y qué parte solo decide qué se ejecuta después ([Cálculo frente a orquestación](02-que-cuenta-como-maquina.md#cálculo-frente-a-orquestación))? El capítulo "Estado más allá de las variables" retoma la pregunta que más importa en este repositorio: ¿dónde vive el estado?
 
 **Al terminar este capítulo, podrás:**
 
@@ -83,7 +83,7 @@ Todo estado debe quedar escrito en algún medio. Un número puede ser marcas de 
 
 | Entrada | Lenguaje | Cómo se relaciona | Qué enseña |
 | --- | --- | --- | --- |
-| [`cobol`](../../src/cobol/README.md) | COBOL | demuestra | Que una regla de parada se puede declarar como datos, y que la imagen de un número puede encargarse de tu redondeo. |
+| [`cobol`](../../src/cobol/README.md) | COBOL | demuestra | Que una regla de parada se puede declarar como datos, y que la cláusula PICTURE de un número puede encargarse de tu redondeo. |
 | [`ed-weird`](../../src/ed-weird/README.md) | ed, SQLite | demuestra | Que un editor de líneas es una máquina de reescritura: las líneas son los datos, las direcciones son el programa y una sustitución fallida dentro de un comando global es un "si". |
 | [`ex-weird`](../../src/ex-weird/README.md) | Ex, SQLite | demuestra | Que los registros de un editor pueden contener un programa: una línea de texto se copia en un registro y se ejecuta con @, y las marcas y las direcciones de línea del propio editor hacen la aritmética. |
 | [`find-gnu`](../../src/find-gnu/README.md) | find, SQLite | demuestra | Que los extras de GNU para find (profundidad de ruta, marcas de tiempo de los archivos, expresiones regulares y un perfilador integrado) pueden reemplazar una tabla entera de ramas, y que el optimizador de find no tiene nada que reordenar cuando cada rama termina en un efecto secundario. |
@@ -94,7 +94,7 @@ Todo estado debe quedar escrito en algún medio. Un número puede ser marcas de 
 
 ## Invariantes
 
-Una invariante es un hecho que sigue siendo cierto en cada paso. No puedes probar todos los estados posibles de un programa. Pero *sí* puedes demostrar dos cosas: el hecho es cierto al inicio y cada paso lo mantiene cierto. Entonces lo es para siempre. En este repositorio, una regla de la base de datos como `CHECK(demo_only=1)` es una invariante de los datos. No puede existir una fila ajena a la demostración. Cada `check.sh` intenta romper la invariante para demostrar que la regla se cumple. Las invariantes de bucle funcionan igual: "el total hasta ahora equivale a la suma de las tarjetas que ya sacaste".
+Un invariante es un hecho que sigue siendo cierto en cada paso. No puedes probar todos los estados posibles de un programa. Pero *sí* puedes demostrar dos cosas: el hecho es cierto al inicio y cada paso lo mantiene cierto. Entonces lo es para siempre. En este repositorio, una regla de la base de datos como `CHECK(demo_only=1)` es una invariante de los datos. No puede existir una fila ajena a la demostración. Cada `check.sh` intenta romper la invariante para demostrar que la regla se cumple. Las invariantes de bucle funcionan igual: "el total hasta ahora equivale a la suma de las tarjetas que ya sacaste".
 
 - **Úsala cuando:** diseñes un bucle, un esquema de datos, un algoritmo concurrente o una aserción.
 - **Evítala cuando:** no puedas comprobar la afirmación o sea demasiado débil para servir.
@@ -220,7 +220,7 @@ A la izquierda, la instrucción nombra sus celdas (`R1` y `R2`). A la derecha, l
 
 Una máquina de Turing tiene una cinta sin fin de celdas, un cabezal que lee y escribe una celda a la vez y una tabla corta de reglas. Alan Turing la describió en 1936 para definir con exactitud qué es un "algoritmo". Con ella demostró que algunas preguntas no tienen ningún algoritmo, como el problema de la parada: "¿este programa se detiene alguna vez?" Nadie escribe software para una máquina de Turing. Importa por un argumento: si un sistema puede *simular* una, puede calcular todo lo que se puede calcular.
 
-- **Úsala cuando:** quieras argumentar que una notación es un computador completo, o entender por qué algunos problemas no se pueden resolver.
+- **Úsala cuando:** quieras argumentar que una notación es una computadora completa, o entender por qué algunos problemas no se pueden resolver.
 - **Evítala cuando:** necesites predecir la velocidad de un equipo real. Las máquinas reales no recorren una cinta.
 
 **Lee más:**
@@ -273,7 +273,7 @@ Lo que decide es el orden de las reglas, no la posición en el texto. `BAA` tien
 
 ## Completitud de Turing
 
-Un sistema es Turing completo si puede simular cualquier máquina de Turing (con memoria ilimitada). En palabras sencillas: puede calcular lo que calcula un computador de propósito general. A la gente le gusta encontrar esta propiedad en lugares sorprendentes: Make, sed, m4, hojas de cálculo, incluso software de diapositivas. Ese es el espíritu de este repositorio. Pero la propiedad tiene un precio. Si una notación es Turing completa, no puedes decidir en general qué harán sus programas (teorema de Rice). Por eso la gente de seguridad prefiere entradas de datos que *no* sean potentes. Mira [Seguridad basada en teoría de lenguajes](05-lenguajes-formales-como-sustratos-de-computacion.md#seguridad-basada-en-teoría-de-lenguajes). La comunidad web llama a esto la *regla del menor poder*: elige el lenguaje menos potente que resuelva el problema.
+Un sistema es Turing completo si puede simular cualquier máquina de Turing (con memoria ilimitada). En palabras sencillas: puede calcular lo que calcula una computadora de propósito general. A la gente le gusta encontrar esta propiedad en lugares sorprendentes: Make, sed, m4, hojas de cálculo, incluso software de diapositivas. Ese es el espíritu de este repositorio. Pero la propiedad tiene un precio. Si una notación es Turing completa, no puedes decidir en general qué harán sus programas (teorema de Rice). Por eso la gente de seguridad prefiere entradas de datos que *no* sean potentes. Mira [Seguridad basada en teoría de lenguajes](05-lenguajes-formales-como-sustratos-de-computacion.md#seguridad-basada-en-teoría-de-lenguajes). La comunidad web llama a esto la *regla del menor poder*: elige el lenguaje menos potente que resuelva el problema.
 
 - **Úsala cuando:** quieras conocer el techo de una notación, o explicar por qué un "lenguaje de configuración" puede ejecutarse para siempre.
 - **Evita usarla como elogio:** "es Turing completo" es tantas veces una advertencia como un cumplido.

@@ -235,7 +235,7 @@ msgstr "**Una marca es un registro.** ⟦CODE_0001⟧ pone una marca en una lín
 #: lessons/languages/editors.md:81
 msgctxt "s-f5d9a5aacfcb-0045"
 msgid "**The tape is the number line.** Sixty lines, each ⟦CODE_0001⟧. Where the mark stands *is* the running total, and the text of the line is that total as digits."
-msgstr "**La cinta es la recta numérica.** Sesenta líneas, cada una ⟦CODE_0001⟧. La posición de la marca *es* el total acumulado; el texto de la línea expresa ese total en cifras."
+msgstr "**La cinta es la recta numérica.** Sesenta líneas, cada una de la forma ⟦CODE_0001⟧. La posición de la marca *es* el total acumulado; el texto de la línea expresa ese total en cifras."
 
 #: lessons/languages/editors.md:82
 msgctxt "s-b179bb728aca-0046"
