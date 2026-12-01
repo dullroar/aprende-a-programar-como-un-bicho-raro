@@ -335,7 +335,7 @@ msgstr "⟦SEP_0002⟧ [Las guías de estudio](⟦DEST_0001⟧) ⟦SEP_0003⟧ T
 #: lessons/intro.md:111
 msgctxt "s-9583e33c7e61-0065"
 msgid "⟦SEP_0002⟧ [The curriculum](⟦DEST_0001⟧) ⟦SEP_0003⟧ Follow it: 16 weeks that put the book and the study guides in order. ⟦SEP_0004⟧"
-msgstr "⟦SEP_0002⟧ [El plan de estudios](⟦DEST_0001⟧) ⟦SEP_0003⟧ Síguelo: 16 semanas que ponen en orden el libro y las guías de estudio. ⟦SEP_0004⟧"
+msgstr "⟦SEP_0002⟧ [El programa del curso](⟦DEST_0001⟧) ⟦SEP_0003⟧ Síguelo: 16 semanas que ponen en orden el libro y las guías de estudio. ⟦SEP_0004⟧"
 
 #: lessons/intro.md:113
 msgctxt "s-a9a973a48b5a-0066"

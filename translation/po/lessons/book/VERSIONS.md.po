@@ -30,7 +30,7 @@ msgstr "Objetivos declarados, resultados para cada capítulo y lección, un eje 
 #: lessons/book/VERSIONS.md:9
 msgctxt "s-5ba6c1338d34-0004"
 msgid "**The aims and a map of the three documents.** The intro now states the three aims of the book: a survey of computer science, the habit of reading a program as an adversary would, and thinking without the usual constraints. A table shows the three documents (the book, the study guides and the curriculum) and how to use each one."
-msgstr "**Los objetivos y un mapa de los tres documentos.** La introducción declara ahora los tres objetivos del libro: un panorama de la informática, el hábito de leer un programa como lo haría un adversario y pensar sin las restricciones habituales. Una tabla muestra los tres documentos (el libro, las guías de estudio y el plan de estudios) y cómo usar cada uno."
+msgstr "**Los objetivos y un mapa de los tres documentos.** La introducción declara ahora los tres objetivos del libro: un panorama de la informática, el hábito de leer un programa como lo haría un adversario y pensar sin las restricciones habituales. Una tabla muestra los tres documentos (el libro, las guías de estudio y el programa del curso) y cómo usar cada uno."
 
 #: lessons/book/VERSIONS.md:10
 msgctxt "s-feeb7d5d4b9c-0005"
@@ -40,7 +40,7 @@ msgstr "**Resultados de cada capítulo y lección.** Cada capítulo y cada lecci
 #: lessons/book/VERSIONS.md:11
 msgctxt "s-8303e67820b8-0006"
 msgid "**A security strand and a graduate track in the curriculum.** The curriculum names the security strand across its weeks and adds a graduate track with readings (Trojan Source, Dijkstra, Hughes, Gray and the LangSec work)."
-msgstr "**Un eje de seguridad y una ruta de posgrado en el plan de estudios.** El plan de estudios nombra el eje de seguridad a lo largo de sus semanas y añade una ruta de posgrado con lecturas (Trojan Source, Dijkstra, Hughes, Gray y los trabajos de LangSec)."
+msgstr "**Un eje de seguridad y una ruta de posgrado en el programa del curso.** El programa nombra el eje de seguridad a lo largo de sus semanas y añade una ruta de posgrado con lecturas (Trojan Source, Dijkstra, Hughes, Gray y los trabajos de LangSec)."
 
 #: lessons/book/VERSIONS.md:12
 msgctxt "s-4c153d194082-0007"

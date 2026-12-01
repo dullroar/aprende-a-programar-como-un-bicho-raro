@@ -15,8 +15,8 @@ Empieza aquí: **[Introducción: por qué existen estas lecciones](introduccion.
 | Ejercicios | [exercises.md](exercises.md) |
 | Índice de conceptos, lenguajes y entradas | [index.md](indice.md) |
 | **Guías de estudio**: trazas, predicciones y evidencia para lectores avanzados | [study-guides/](guias-de-estudio/README.md) |
-| **Plan de estudios**: un curso de 16 semanas que ordena los capítulos, las guías y los ejercicios | [docs/plan-de-estudios.md](../docs/plan-de-estudios.md) |
+| **Programa del curso**: un curso de 16 semanas que ordena los capítulos, las guías y los ejercicios | [docs/plan-de-estudios.md](../docs/plan-de-estudios.md) |
 
 Vuelve al [reto](../README.md).
 
-Para los comandos de publicación, consulta [Construcción del libro](book/README.md), [Construcción de las guías de estudio](book/README.md#compilación-de-las-guías-de-estudio) y [Construcción del plan de estudios](book/README.md#compilación-del-plan-de-estudios).
+Para los comandos de publicación, consulta [Construcción del libro](book/README.md), [Construcción de las guías de estudio](book/README.md#compilación-de-las-guías-de-estudio) y [Construcción del programa del curso](book/README.md#compilación-del-programa-del-curso).

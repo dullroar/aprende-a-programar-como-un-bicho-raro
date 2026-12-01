@@ -167,9 +167,9 @@ El [control de publicación del PDF](README.md#control-de-publicación-del-pdf) 
 
 **Enlaces externos.** Una guía solo puede enlazar a los sitios de [`lessons/book/link-hosts.txt`](link-hosts.txt). Wikipedia va primero. Los manuales del Proyecto GNU (`www.gnu.org/software/`) se añadieron para las guías, porque una afirmación sobre una implementación necesita su manual.
 
-## Compilación del plan de estudios
+## Compilación del programa del curso
 
-El plan de estudios es un solo archivo escrito a mano, [`docs/plan-de-estudios.md`](../../docs/plan-de-estudios.md): un plan de curso de 16 semanas que apunta a los capítulos del libro, a las guías de estudio y a los ejercicios sin modificarlos. Se compila como su propio HTML, PDF y EPUB, aparte del libro y de las guías de estudio.
+El programa del curso es un solo archivo escrito a mano, [`docs/plan-de-estudios.md`](../../docs/plan-de-estudios.md): un plan de curso de 16 semanas que apunta a los capítulos del libro, a las guías de estudio y a los ejercicios sin modificarlos. Se compila como su propio HTML, PDF y EPUB, aparte del libro y de las guías de estudio.
 
 ```bash
 python lessons/plan-de-estudios/build.py --check   # lint the curriculum, build the HTML, verify every internal link

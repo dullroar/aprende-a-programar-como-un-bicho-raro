@@ -13,7 +13,7 @@ Esta es la edición en español de [*Learn Programming the Weird Way!*](https://
 
 La primera versión fue un [ejercicio de clase de 2008](/docs/My%20Code%20Challenge.pdf), creado para mostrar las nuevas características de C# 3.0 y .NET 3.x. Mantener la regla de una sola sentencia y llevarla a lenguajes nuevos resultó ser una gran forma de aprender. Así descubres qué permiten hacer realmente esos lenguajes cuando vas más allá de lo que cubren los tutoriales. Cada entrada responde la misma pregunta con su propio acento: *¿hasta dónde se puede empujar la maquinaria propia de un lenguaje —sus iteradores, su motor de expresiones regulares, su analizador sintáctico de marcado, su herramienta de compilación— antes de que empiece a comportarse como un programa de propósito general?*
 
-Es una broma con un trabajo serio dentro. Debajo de cada entrada hay una lección real sobre una construcción real del lenguaje —LINQ, XAML, GNU Make, expresiones regulares, iteradores, callouts— que se enseña llevando esa construcción hasta que hace algo que su propia documentación no pensaría en mostrarte. Por eso el README de cada carpeta tiene una sección **Cómo funciona el truco**: léela y habrás aprendido la construcción, no solo visto un truco. La diversión te abre la puerta; el "oh, ASÍ es como funciona en realidad" es lo que te llevas. El plan de estudios completo, con ejercicios, está en **[¡Aprende a programar como un bicho raro!](lessons/introduccion.md)**.
+Es una broma con un trabajo serio dentro. Debajo de cada entrada hay una lección real sobre una construcción real del lenguaje —LINQ, XAML, GNU Make, expresiones regulares, iteradores, callouts— que se enseña llevando esa construcción hasta que hace algo que su propia documentación no pensaría en mostrarte. Por eso el README de cada carpeta tiene una sección **Cómo funciona el truco**: léela y habrás aprendido la construcción, no solo visto un truco. La diversión te abre la puerta; el "oh, ASÍ es como funciona en realidad" es lo que te llevas. El programa del curso completo, con ejercicios, está en **[¡Aprende a programar como un bicho raro!](lessons/introduccion.md)**.
 
 La idea de fondo, la que vale la pena conservar cuando se acaben las bromas: **NO HAY BLOQUEOS, SOLO FALTA IMAGINACIÓN.**
 
@@ -33,7 +33,7 @@ Sabes que quieres escribir código maravillosamente malo. **Claro que sí lo sab
 
 Puedes leer el libro completo ([PDF](aprende-a-programar-como-un-bicho-raro.pdf), [EPUB](aprende-a-programar-como-un-bicho-raro.epub)) y sus guías de estudio ([PDF](aprende-a-programar-como-un-bicho-raro-guias-de-estudio.pdf), [EPUB](aprende-a-programar-como-un-bicho-raro-guias-de-estudio.epub)) sin conexión.
 
-¿Quieres un plan para todo un semestre? El **[plan de estudios de 16 semanas](docs/plan-de-estudios.md)** ([PDF](plan-de-estudios.pdf), [EPUB](plan-de-estudios.epub)) organiza en secuencia los capítulos del libro, las guías de estudio y los ejercicios para estudiantes de los últimos años de grado, estudiantes de posgrado y programadores autodidactas.
+¿Quieres un plan para todo un semestre? El **[programa del curso, de 16 semanas](docs/plan-de-estudios.md)** ([PDF](plan-de-estudios.pdf), [EPUB](plan-de-estudios.epub)) organiza en secuencia los capítulos del libro, las guías de estudio y los ejercicios para estudiantes de los últimos años de grado, estudiantes de posgrado y programadores autodidactas.
 
 ## ¿Listo para jugar?
 
@@ -106,7 +106,7 @@ lessons/                      # ¡Aprende a programar como un bicho raro!: lecci
 sandbox/                      # dónde se ejecutan las entradas sin riesgo: imágenes Docker, Windows Sandbox, la puerta de Actions
 build.gradle, gradlew*        # el wrapper de Gradle de la raíz: ejecuta las versiones en Java, Kotlin, Python y Go
 docs/
-  plan-de-estudios.md         # el plan de estudios de 16 semanas (genera plan-de-estudios.pdf y .epub en la raíz)
+  plan-de-estudios.md         # el programa del curso, de 16 semanas (genera plan-de-estudios.pdf y .epub en la raíz)
   My Code Challenge.pdf       # presentación original, anonimizada
   graficos-de-barras-apiladas.md  # la entrada de blog de 2013, sin código subyacente, que inspiró la entrada XAML
   images/                     # capturas de pantalla que usan los README de las subcarpetas

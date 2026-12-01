@@ -10,7 +10,7 @@ msgstr ""
 #: docs/curriculum.md:1
 msgctxt "s-ed6c2e7e04d3-0000"
 msgid "Curriculum"
-msgstr "Plan de estudios"
+msgstr "Programa del curso"
 
 #: docs/curriculum.md:3
 msgctxt "s-ea3b8737488b-0001"
@@ -20,7 +20,7 @@ msgstr "Un curso de 16 semanas basado en *¡Aprende a programar como un bicho ra
 #: docs/curriculum.md:5
 msgctxt "s-e828d650102a-0002"
 msgid "This curriculum turns the repository into one semester. It teaches computer science through a survey of languages and implementations. Most of them are old, odd or both. The ideas are the subject. The languages are the evidence."
-msgstr "Este plan de estudios convierte el repositorio en un semestre. Enseña informática mediante un recorrido por lenguajes e implementaciones. La mayoría son antiguos, extraños o ambas cosas. Las ideas son el tema. Los lenguajes son la evidencia."
+msgstr "Este programa convierte el repositorio en un semestre. Enseña informática mediante un recorrido por lenguajes e implementaciones. La mayoría son antiguos, extraños o ambas cosas. Las ideas son el tema. Los lenguajes son la evidencia."
 
 #: docs/curriculum.md:7
 msgctxt "s-db7746125d62-0003"
@@ -69,7 +69,7 @@ msgid ""
 "7. Explain how an input format, a pattern or an archive becomes a program when a trusted tool interprets it, and name one defense."
 msgstr ""
 "Identificar la máquina dentro de un programa: lo que se repite, dónde vive el estado, lo que hace avanzar el paso siguiente, qué lo detiene y qué confirma.\n"
-"2. Leer un programa desconocido y hacer una lista de lo que puede causar antes de ejecutarlo.\n"
+"2. Leer un programa desconocido y hacer una lista de los efectos que puede causar antes de ejecutarlo.\n"
 "3. Predecir una traza y luego poner a prueba la predicción con una ejecución.\n"
 "4. Clasificar una afirmación con una de estas etiquetas: **garantizado**, **permitido por la implementación** o **aprovechado por accidente**, y dar la evidencia.\n"
 "5. Resolver un problema bajo una restricción y comparar los diseños por algo más que el número de líneas.\n"
@@ -94,7 +94,7 @@ msgstr "El semestre como un algoritmo {{acronym.word}}"
 #: docs/curriculum.md:34
 msgctxt "s-d2530eda36b4-0014"
 msgid "A flowchart. The course starts with the phase pointer set to W, Weird. A box around the five phases says that every week repeats one cycle: identify the machine, trace one run, predict, run and prove. Inside the box, the pointer moves from W to E to I to R to D. W covers weeks 1 and 2, E for Execution covers weeks 3 to 6, I for Indirect covers weeks 7 to 10, R for Results covers weeks 11 to 13 and D for Data covers weeks 14 and 15. After D, week 16 is a decision that asks whether a stranger can reproduce your claim from your evidence. If the answer is yes, the course commits the result and stops. If the answer is no and this was the first pass, an arrow returns to W, and you read your own program as an adversary. If the answer is no after the second pass, the course stops and you report what is missing. At most one more pass is allowed."
-msgstr "Un diagrama de flujo. El curso empieza con el puntero de fase en {{phase.1.letter}}, {{phase.1.name}}. Un recuadro alrededor de las cinco fases indica que cada semana repite un ciclo: identifica la máquina, traza una ejecución, predice, ejecuta y prueba. Dentro del recuadro, el puntero pasa de {{phase.1.letter}} a {{phase.2.letter}}, a {{phase.3.letter}}, a {{phase.4.letter}} y a {{phase.5.letter}}. {{phase.1.letter}} cubre las semanas 1 y 2. {{phase.2.letter}} ({{phase.2.name}}) cubre las semanas de 3 a 6. {{phase.3.letter}} ({{phase.3.name}}) cubre las semanas de 7 a 10. {{phase.4.letter}} ({{phase.4.name}}) cubre las semanas de 11 a 13. {{phase.5.letter}} ({{phase.5.name}}) cubre las semanas 14 y 15. Después de {{phase.5.letter}}, la semana 16 es una decisión que pregunta si un desconocido puede reproducir tu afirmación a partir de tu evidencia. Si la respuesta es sí, el curso registra el resultado con un *commit* de Git y termina. Si la respuesta es no y esta fue la primera pasada, una flecha vuelve a {{phase.1.letter}}, y lees tu propio programa como lo haría un adversario. Si la respuesta es no después de la segunda pasada, el curso termina y indicas qué falta. Se permite como máximo una pasada más."
+msgstr "Un diagrama de flujo. El curso empieza con el puntero de fase en {{phase.1.letter}}, {{phase.1.name}}. Un recuadro alrededor de las cinco fases indica que cada semana repite un ciclo: identifica la máquina, traza una ejecución, predice, ejecuta y demuestra. Dentro del recuadro, el puntero pasa de {{phase.1.letter}} a {{phase.2.letter}}, a {{phase.3.letter}}, a {{phase.4.letter}} y a {{phase.5.letter}}. {{phase.1.letter}} cubre las semanas 1 y 2. {{phase.2.letter}} ({{phase.2.name}}) cubre las semanas de 3 a 6. {{phase.3.letter}} ({{phase.3.name}}) cubre las semanas de 7 a 10. {{phase.4.letter}} ({{phase.4.name}}) cubre las semanas de 11 a 13. {{phase.5.letter}} ({{phase.5.name}}) cubre las semanas 14 y 15. Después de {{phase.5.letter}}, la semana 16 es una decisión que pregunta si un desconocido puede reproducir tu afirmación a partir de tu evidencia. Si la respuesta es sí, el curso registra el resultado con un *commit* de Git y termina. Si la respuesta es no y esta fue la primera pasada, una flecha vuelve a {{phase.1.letter}}, y lees tu propio programa como lo haría un adversario. Si la respuesta es no después de la segunda pasada, el curso termina y indicas qué falta. Se permite como máximo una pasada más."
 
 #: docs/curriculum.md:35
 msgctxt "s-86f94444e904-0015"
@@ -197,7 +197,7 @@ msgstr ""
 #: docs/curriculum.md:58
 msgctxt "s-bbf8ff04c331-0033"
 msgid "All programs use fictional **⟦DNT_0001⟧** data. Read the source first. Run it only in the sandbox. See [Running things safely](⟦DEST_0002⟧)."
-msgstr "Todos los programas usan datos ficticios marcados con **⟦DNT_0001⟧**. Lee primero el código fuente. Ejecútalo solo en el entorno aislado. Consulta [Ejecutar cosas con seguridad](⟦DEST_0002⟧)."
+msgstr "Todos los programas usan datos ficticios marcados con **⟦DNT_0001⟧**. Lee primero el código fuente. Ejecútalo solo en el entorno aislado. Consulta [Ejecutar con seguridad](⟦DEST_0002⟧)."
 
 #: docs/curriculum.md:60
 msgctxt "s-2ca17f5fc616-0034"
@@ -312,7 +312,7 @@ msgstr "Semana a semana"
 #: docs/curriculum.md:95
 msgctxt "s-511c8ea620b5-0056"
 msgid "The links go to the book chapters, the study guides and the exercises. This curriculum changes none of them. Chapter numbers are the printed book's numbers, where the Intro is Ch 1. The first guide in bold is the required one."
-msgstr "Los enlaces llevan a los capítulos del libro, a las guías de estudio y a los ejercicios. Este plan de estudios no cambia ninguno de ellos. Los números de capítulo son los del libro impreso, donde la introducción es el capítulo 1. La primera guía en negrita es la obligatoria."
+msgstr "Los enlaces llevan a los capítulos del libro, a las guías de estudio y a los ejercicios. Este programa no cambia ninguno de ellos. Los números de capítulo son los del libro impreso, donde la introducción es el capítulo 1. La primera guía en negrita es la obligatoria."
 
 #: docs/curriculum.md:97
 msgctxt "s-7bdac100ff10-0057"
@@ -377,12 +377,12 @@ msgstr "⟦SEP_0003⟧ 8 ⟦SEP_0004⟧ ¿Pueden las reglas de despacho ser un b
 #: docs/curriculum.md:110
 msgctxt "s-94cfa811a712-0069"
 msgid "⟦SEP_0004⟧ 9 ⟦SEP_0005⟧ What does a closure remember? JavaScript. ⟦SEP_0006⟧ **[JavaScript guide](⟦DEST_0001⟧)** ⟦SEP_0007⟧ [B20](⟦DEST_0002⟧), [B21](⟦DEST_0003⟧) ⟦SEP_0008⟧"
-msgstr "⟦SEP_0004⟧ 9 ⟦SEP_0005⟧ ¿Qué recuerda una clausura (*closure*: función que conserva las variables del lugar donde se creó)? JavaScript. ⟦SEP_0006⟧ **[guía de JavaScript](⟦DEST_0001⟧)** ⟦SEP_0007⟧ [B20](⟦DEST_0002⟧), [B21](⟦DEST_0003⟧) ⟦SEP_0008⟧"
+msgstr "⟦SEP_0004⟧ 9 ⟦SEP_0005⟧ ¿Qué recuerda una clausura? JavaScript. ⟦SEP_0006⟧ **[guía de JavaScript](⟦DEST_0001⟧)** ⟦SEP_0007⟧ [B20](⟦DEST_0002⟧), [B21](⟦DEST_0003⟧) ⟦SEP_0008⟧"
 
 #: docs/curriculum.md:111
 msgctxt "s-9372623bdaa5-0070"
 msgid "⟦SEP_0004⟧ 10 ⟦SEP_0005⟧ Who owns the next turn? Events and callbacks. ⟦SEP_0006⟧ [Ch 13](⟦DEST_0001⟧), **[events guide](⟦DEST_0002⟧)** ⟦SEP_0007⟧ [B22](⟦DEST_0003⟧) ⟦SEP_0008⟧"
-msgstr "⟦SEP_0004⟧ 10 ⟦SEP_0005⟧ ¿De quién es el siguiente turno? Eventos y retrollamadas (*callbacks*: funciones que otro componente invoca cuando corresponde, por ejemplo al emitir un evento). ⟦SEP_0006⟧ [Cap. 13](⟦DEST_0001⟧), **[guía de eventos](⟦DEST_0002⟧)** ⟦SEP_0007⟧ [B22](⟦DEST_0003⟧) ⟦SEP_0008⟧"
+msgstr "⟦SEP_0004⟧ 10 ⟦SEP_0005⟧ ¿De quién es el siguiente turno? Eventos y retrollamadas. ⟦SEP_0006⟧ [Cap. 13](⟦DEST_0001⟧), **[guía de eventos](⟦DEST_0002⟧)** ⟦SEP_0007⟧ [B22](⟦DEST_0003⟧) ⟦SEP_0008⟧"
 
 #: docs/curriculum.md:112
 msgctxt "s-088e0ee76366-0071"
@@ -422,7 +422,7 @@ msgstr "⟦SEP_0007⟧ 15 ⟦SEP_0008⟧ ¿Cuándo son los datos un programa? Tc
 #: docs/curriculum.md:119
 msgctxt "s-81a51588d581-0078"
 msgid "⟦SEP_0004⟧ 16 ⟦SEP_0005⟧ Can a stranger reproduce your claim? Capstone. ⟦SEP_0006⟧ **[Comparative guide](⟦DEST_0001⟧)** ⟦SEP_0007⟧ One of [D](⟦DEST_0002⟧) or [F1](⟦DEST_0003⟧) ⟦SEP_0008⟧"
-msgstr "⟦SEP_0004⟧ 16 ⟦SEP_0005⟧ ¿Puede un desconocido reproducir tu afirmación? Proyecto final. ⟦SEP_0006⟧ **[guía comparativa](⟦DEST_0001⟧)** ⟦SEP_0007⟧ Uno de [D](⟦DEST_0002⟧) o [F1](⟦DEST_0003⟧) ⟦SEP_0008⟧"
+msgstr "⟦SEP_0004⟧ 16 ⟦SEP_0005⟧ ¿Puede un desconocido reproducir tu afirmación? Proyecto final. ⟦SEP_0006⟧ **[guía comparativa](⟦DEST_0001⟧)** ⟦SEP_0007⟧ [D](⟦DEST_0002⟧) o [F1](⟦DEST_0003⟧), a elección ⟦SEP_0008⟧"
 
 #: docs/curriculum.md:121
 msgctxt "s-f405fe7a1059-0079"
@@ -667,7 +667,7 @@ msgstr "Rúbrica"
 #: docs/curriculum.md:186
 msgctxt "s-189e87fc51d4-0127"
 msgid "Score every dimension from 0 to 2: 0 is absent, 1 is partial and 2 is complete. The last column says where each dimension applies. L is the prediction log, C is the capstone and P is the peer review."
-msgstr "Asigna de 0 a 2 puntos a cada dimensión: 0 si falta, 1 si está incompleta y 2 si está completa. La última columna indica dónde se aplica cada dimensión. L es la bitácora de predicciones, C es el proyecto final y P es la revisión por pares."
+msgstr "Asigna de 0 a 2 puntos a cada dimensión: 0 si falta, 1 si está incompleta y 2 si está completa. La última columna indica dónde se aplica cada dimensión. B es la bitácora de predicciones, F es el proyecto final y P es la revisión por pares."
 
 #: docs/curriculum.md:188
 msgctxt "s-46de323b0b4c-0128"
@@ -677,42 +677,42 @@ msgstr "⟦SEP_0001⟧ Dimensión ⟦SEP_0002⟧ Una puntuación de 2 requiere �
 #: docs/curriculum.md:190
 msgctxt "s-cbe0e8c9f157-0129"
 msgid "⟦SEP_0001⟧ Trace and prediction ⟦SEP_0002⟧ A hand trace, and a prediction committed before the run. The write-up says where the run differed. ⟦SEP_0003⟧ L, C ⟦SEP_0004⟧"
-msgstr "⟦SEP_0001⟧ Traza y predicción ⟦SEP_0002⟧ Una traza a mano y una predicción registrada antes de la ejecución. El informe indica dónde difirió la ejecución. ⟦SEP_0003⟧ L, C ⟦SEP_0004⟧"
+msgstr "⟦SEP_0001⟧ Traza y predicción ⟦SEP_0002⟧ Una traza a mano y una predicción registrada antes de la ejecución. El informe indica dónde difirió la ejecución. ⟦SEP_0003⟧ B, F ⟦SEP_0004⟧"
 
 #: docs/curriculum.md:191
 msgctxt "s-26ca0511d4eb-0130"
 msgid "⟦SEP_0001⟧ Evidence ⟦SEP_0002⟧ Every claim cites a command or a source line. A negative control shows that the claim can fail. ⟦SEP_0003⟧ L, C, P ⟦SEP_0004⟧"
-msgstr "⟦SEP_0001⟧ Evidencia ⟦SEP_0002⟧ Cada afirmación cita un comando o una línea de código fuente. Un control negativo muestra que la afirmación puede fallar. ⟦SEP_0003⟧ L, C, P ⟦SEP_0004⟧"
+msgstr "⟦SEP_0001⟧ Evidencia ⟦SEP_0002⟧ Cada afirmación cita un comando o una línea de código fuente. Un control negativo muestra que la afirmación puede fallar. ⟦SEP_0003⟧ B, F, P ⟦SEP_0004⟧"
 
 #: docs/curriculum.md:192
 msgctxt "s-59f745b3597a-0131"
 msgid "⟦SEP_0001⟧ Assurance label ⟦SEP_0002⟧ Guaranteed, implementation-permitted or accidentally exploited, with the specification or implementation named. ⟦SEP_0003⟧ L, C, P ⟦SEP_0004⟧"
-msgstr "⟦SEP_0001⟧ Grado de garantía ⟦SEP_0002⟧ Garantizado, permitido por la implementación o aprovechado por accidente, con la especificación o la implementación nombrada. ⟦SEP_0003⟧ L, C, P ⟦SEP_0004⟧"
+msgstr "⟦SEP_0001⟧ Grado de garantía ⟦SEP_0002⟧ Garantizado, permitido por la implementación o aprovechado por accidente, con la especificación o la implementación nombrada. ⟦SEP_0003⟧ B, F, P ⟦SEP_0004⟧"
 
 #: docs/curriculum.md:193
 msgctxt "s-b8d3800dd25c-0132"
 msgid "⟦SEP_0001⟧ Mechanism ⟦SEP_0002⟧ The five questions are answered: what plays the loop, the state, the clock, the decision and the commit. ⟦SEP_0003⟧ L, C ⟦SEP_0004⟧"
-msgstr "⟦SEP_0001⟧ Mecanismo ⟦SEP_0002⟧ Las cinco preguntas tienen respuesta: qué hace de bucle, qué hace de estado, qué hace de reloj, qué hace de decisión y qué hace de confirmación. ⟦SEP_0003⟧ L, C ⟦SEP_0004⟧"
+msgstr "⟦SEP_0001⟧ Mecanismo ⟦SEP_0002⟧ Las cinco preguntas tienen respuesta: qué hace de bucle, qué hace de estado, qué hace de reloj, qué hace de decisión y qué hace de confirmación. ⟦SEP_0003⟧ B, F ⟦SEP_0004⟧"
 
 #: docs/curriculum.md:194
 msgctxt "s-eb1b8c908f41-0133"
 msgid "⟦SEP_0001⟧ Reproducibility ⟦SEP_0002⟧ A stranger can follow the steps and get the same result. Versions and inputs are pinned. ⟦SEP_0003⟧ C, P ⟦SEP_0004⟧"
-msgstr "⟦SEP_0001⟧ Reproducibilidad ⟦SEP_0002⟧ Una persona ajena puede seguir los pasos y obtener el mismo resultado. Las versiones y las entradas de datos están fijadas. ⟦SEP_0003⟧ C, P ⟦SEP_0004⟧"
+msgstr "⟦SEP_0001⟧ Reproducibilidad ⟦SEP_0002⟧ Una persona ajena puede seguir los pasos y obtener el mismo resultado. Las versiones y las entradas de datos están fijadas. ⟦SEP_0003⟧ F, P ⟦SEP_0004⟧"
 
 #: docs/curriculum.md:195
 msgctxt "s-964cdca1b9df-0134"
 msgid "⟦SEP_0001⟧ Tradeoffs ⟦SEP_0002⟧ The write-up says what the design costs and when to avoid it. It compares by more than line count. ⟦SEP_0003⟧ C ⟦SEP_0004⟧"
-msgstr "⟦SEP_0001⟧ Ventajas y desventajas ⟦SEP_0002⟧ El informe dice qué costo tiene el diseño y cuándo evitarlo. Compara por algo más que el número de líneas. ⟦SEP_0003⟧ C ⟦SEP_0004⟧"
+msgstr "⟦SEP_0001⟧ Ventajas y desventajas ⟦SEP_0002⟧ El informe dice qué costo tiene el diseño y cuándo evitarlo. Compara por algo más que el número de líneas. ⟦SEP_0003⟧ F ⟦SEP_0004⟧"
 
 #: docs/curriculum.md:196
 msgctxt "s-e6433ecacd4d-0135"
 msgid "⟦SEP_0002⟧ Safety ⟦SEP_0003⟧ The source was read first. Every run was in the sandbox, on ⟦DNT_0001⟧ data. ⟦SEP_0004⟧ L, C, P ⟦SEP_0005⟧"
-msgstr "⟦SEP_0002⟧ Seguridad ⟦SEP_0003⟧ Primero se leyó el código fuente. Todas las ejecuciones se hicieron en el entorno aislado, con datos marcados con ⟦DNT_0001⟧. ⟦SEP_0004⟧ L, C, P ⟦SEP_0005⟧"
+msgstr "⟦SEP_0002⟧ Seguridad ⟦SEP_0003⟧ Primero se leyó el código fuente. Todas las ejecuciones se hicieron en el entorno aislado, con datos marcados con ⟦DNT_0001⟧. ⟦SEP_0004⟧ B, F, P ⟦SEP_0005⟧"
 
 #: docs/curriculum.md:198
 msgctxt "s-085950519a5d-0136"
 msgid "The prediction log uses the four dimensions marked L, 2 points each, so one entry is worth 8 points. The capstone uses all seven. The peer review is scored on the reviewer's report, using the dimensions marked P. The report also names one thing the classmate's program can cause that the author did not state."
-msgstr "La bitácora de predicciones usa las cuatro dimensiones marcadas con L, de hasta 2 puntos cada una, así que una entrada vale hasta 8 puntos. El proyecto final usa las siete dimensiones. La revisión por pares se califica según el informe del revisor, con las dimensiones marcadas con P. El informe también nombra una cosa que el programa del compañero de clase puede causar y que el autor no indicó."
+msgstr "La bitácora de predicciones usa las cuatro dimensiones marcadas con B, de hasta 2 puntos cada una, así que una entrada vale hasta 8 puntos. El proyecto final usa las siete dimensiones. La revisión por pares se califica según el informe del revisor, con las dimensiones marcadas con P. El informe también nombra una cosa que el programa del compañero de clase puede causar y que el autor no indicó."
 
 #: docs/curriculum.md:200
 msgctxt "s-c8b058a30213-0137"

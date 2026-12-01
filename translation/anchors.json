@@ -362,8 +362,8 @@
     {
      "en": "Curriculum",
      "en_id": "curriculum",
-     "es": "Plan de estudios",
-     "es_id": "plan-de-estudios",
+     "es": "Programa del curso",
+     "es_id": "programa-del-curso",
      "level": 1,
      "line": 1
     },
@@ -490,7 +490,7 @@
    ],
    "map": {
     "assessment": "evaluación",
-    "curriculum": "plan-de-estudios",
+    "curriculum": "programa-del-curso",
     "graduate-track": "ruta-de-posgrado",
     "how-every-week-works": "cómo-funciona-cada-semana",
     "how-much-to-do": "cuánto-debes-hacer",
@@ -1268,15 +1268,15 @@
     {
      "en": "Building the curriculum",
      "en_id": "building-the-curriculum",
-     "es": "Compilación del plan de estudios",
-     "es_id": "compilación-del-plan-de-estudios",
+     "es": "Compilación del programa del curso",
+     "es_id": "compilación-del-programa-del-curso",
      "level": 2,
      "line": 170
     }
    ],
    "map": {
     "building-the-book": "compilación-del-libro",
-    "building-the-curriculum": "compilación-del-plan-de-estudios",
+    "building-the-curriculum": "compilación-del-programa-del-curso",
     "building-the-study-guides": "compilación-de-las-guías-de-estudio",
     "diagrams": "diagramas",
     "guide-impact-review": "revisión-del-impacto-en-las-guías",
@@ -2901,8 +2901,8 @@
     {
      "en": "Events, callbacks and reactive control flow",
      "en_id": "events-callbacks-and-reactive-control-flow",
-     "es": "Eventos, funciones de devolución de llamada y flujo de control reactivo",
-     "es_id": "eventos-funciones-de-devolución-de-llamada-y-flujo-de-control-reactivo",
+     "es": "Eventos, retrollamadas y flujo de control reactivo",
+     "es_id": "eventos-retrollamadas-y-flujo-de-control-reactivo",
      "level": 1,
      "line": 3
     },
@@ -2981,8 +2981,8 @@
     {
      "en": "Callbacks",
      "en_id": "callbacks",
-     "es": "Funciones de devolución de llamada",
-     "es_id": "funciones-de-devolución-de-llamada",
+     "es": "Retrollamadas",
+     "es_id": "retrollamadas",
      "level": 2,
      "line": 174
     },
@@ -3015,9 +3015,9 @@
     "a-trace-you-can-read": "lee-una-traza",
     "backpressure": "contrapresión",
     "backpressure-and-when-events-are-the-wrong-tool": "contrapresión-y-cuándo-conviene-evitar-los-eventos",
-    "callbacks": "funciones-de-devolución-de-llamada",
+    "callbacks": "retrollamadas",
     "event-driven-programming": "programación-dirigida-por-eventos",
-    "events-callbacks-and-reactive-control-flow": "eventos-funciones-de-devolución-de-llamada-y-flujo-de-control-reactivo",
+    "events-callbacks-and-reactive-control-flow": "eventos-retrollamadas-y-flujo-de-control-reactivo",
     "events-in-this-repository-and-what-is-only-a-look-alike": "eventos-en-este-repositorio-y-casos-que-solo-se-les-parecen",
     "nodes-rules-that-matter-here": "qué-reglas-de-node-importan-aquí",
     "predict-then-run": "predice-y-luego-ejecuta",
@@ -3033,8 +3033,8 @@
     {
      "en": "By computer science concept",
      "en_id": "by-computer-science-concept",
-     "es": "Por concepto de ciencias de la computación",
-     "es_id": "por-concepto-de-ciencias-de-la-computación",
+     "es": "Por concepto de informática",
+     "es_id": "por-concepto-de-informática",
      "level": 1,
      "line": 3
     },
@@ -3056,7 +3056,7 @@
     }
    ],
    "map": {
-    "by-computer-science-concept": "por-concepto-de-ciencias-de-la-computación",
+    "by-computer-science-concept": "por-concepto-de-informática",
     "concept-index": "índice-de-conceptos",
     "the-chapters": "los-capítulos"
    }
@@ -4799,7 +4799,7 @@
    ],
    "map": {
     "behold-the-monstrosity": "contempla-la-monstruosidad",
-    "computer-science-behind-this-page": "informática-detrás-de-esta-página",
+    "computer-science-behind-this-page": "la-informática-detrás-de-esta-página",
     "do-this-in-production-and-youre-fired": "haz-esto-en-producción-y-te-despiden",
     "forth": "forth",
     "how-each-program-runs": "cómo-se-ejecuta-cada-programa",
@@ -5321,7 +5321,7 @@
     "now-break-it-yourself": "ahora-rómpelo-tú",
     "program-flow-of-lisp": "flujo-del-programa-de-lisp",
     "program-flow-of-lisp-weird": "flujo-del-programa-de-lisp-weird",
-    "quirks": "particularidades",
+    "quirks": "peculiaridades",
     "under-what-circumstances-would-this-terrible-idea-become-reasonable": "en-qué-circunstancias-esta-idea-terrible-se-volvería-razonable",
     "weird-next-to-boring": "lo-raro-junto-a-lo-aburrido",
     "what-did-we-just-learn": "qué-acabamos-de-aprender",
@@ -5446,7 +5446,7 @@
    "map": {
     "a-loop-made-of-rescanning": "un-bucle-hecho-de-reescaneo",
     "behold-the-monstrosity": "contempla-la-monstruosidad",
-    "computer-science-behind-this-page": "informática-detrás-de-esta-página",
+    "computer-science-behind-this-page": "la-informática-detrás-de-esta-página",
     "do-this-in-production-and-youre-fired": "haz-esto-en-producción-y-te-despiden",
     "how-each-program-runs": "cómo-se-ejecuta-cada-programa",
     "how-the-hell-does-that-work": "cómo-demonios-funciona-eso",
@@ -6132,7 +6132,7 @@
     "now-break-it-yourself": "ahora-rómpelo-tú",
     "program-flow-of-tcl": "flujo-del-programa-de-tcl",
     "program-flow-of-tcl-weird": "flujo-del-programa-de-tcl-weird",
-    "quirks": "particularidades",
+    "quirks": "peculiaridades",
     "sqlite-as-the-program": "sqlite-como-programa",
     "tcl": "tcl",
     "under-what-circumstances-would-this-terrible-idea-become-reasonable": "en-qué-circunstancias-esta-idea-terrible-se-volvería-razonable",
@@ -6713,8 +6713,8 @@
     {
      "en": "Events, callbacks and reactive control study guide",
      "en_id": "events-callbacks-and-reactive-control-study-guide",
-     "es": "Guía de estudio de eventos, funciones de devolución de llamada y control reactivo",
-     "es_id": "guía-de-estudio-de-eventos-funciones-de-devolución-de-llamada-y-control-reactivo",
+     "es": "Guía de estudio de eventos, retrollamadas y control reactivo",
+     "es_id": "guía-de-estudio-de-eventos-retrollamadas-y-control-reactivo",
      "level": 1,
      "line": 1
     },
@@ -6811,7 +6811,7 @@
     "before-you-begin": "antes-de-empezar",
     "compare-the-ordinary-and-weird-designs": "compara-los-diseños-ordinarios-y-los-raros",
     "connections-across-the-repository": "conexiones-a-lo-largo-del-repositorio",
-    "events-callbacks-and-reactive-control-study-guide": "guía-de-estudio-de-eventos-funciones-de-devolución-de-llamada-y-control-reactivo",
+    "events-callbacks-and-reactive-control-study-guide": "guía-de-estudio-de-eventos-retrollamadas-y-control-reactivo",
     "failure-modes-costs-and-boundaries": "modos-de-fallo-costos-y-límites",
     "further-reading": "lecturas-adicionales",
     "self-check": "autoevaluación",

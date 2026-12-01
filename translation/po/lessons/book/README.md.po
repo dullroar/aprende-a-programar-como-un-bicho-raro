@@ -365,12 +365,12 @@ msgstr "**Enlaces externos.** Una guía solo puede enlazar a los sitios de [⟦C
 #: lessons/book/README.md:170
 msgctxt "s-1177dc904381-0071"
 msgid "Building the curriculum"
-msgstr "Compilación del plan de estudios"
+msgstr "Compilación del programa del curso"
 
 #: lessons/book/README.md:172
 msgctxt "s-3486fed063e1-0072"
 msgid "The curriculum is one hand-written file, [⟦CODE_0001⟧](⟦DEST_0002⟧): a 16-week course plan that points at the book chapters, the study guides and the exercises without changing them. It builds as its own HTML, PDF and EPUB, separate from the book and the study guides."
-msgstr "El plan de estudios es un solo archivo escrito a mano, [⟦CODE_0001⟧](⟦DEST_0002⟧): un plan de curso de 16 semanas que apunta a los capítulos del libro, a las guías de estudio y a los ejercicios sin modificarlos. Se compila como su propio HTML, PDF y EPUB, aparte del libro y de las guías de estudio."
+msgstr "El programa del curso es un solo archivo escrito a mano, [⟦CODE_0001⟧](⟦DEST_0002⟧): un plan de curso de 16 semanas que apunta a los capítulos del libro, a las guías de estudio y a los ejercicios sin modificarlos. Se compila como su propio HTML, PDF y EPUB, aparte del libro y de las guías de estudio."
 
 #: lessons/book/README.md:180
 msgctxt "s-66a4d99c08a0-0073"
