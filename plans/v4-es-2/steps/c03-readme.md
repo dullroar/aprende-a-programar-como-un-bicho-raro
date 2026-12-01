@@ -1,6 +1,6 @@
 ---
 id: c03-readme
-status: pending
+status: done
 depends_on: [c02-identity, k03-authored-files]
 touches:
   - README.md
@@ -17,7 +17,7 @@ agent: claude
 tier: light
 claimed_by: ""
 claimed_at: ""
-evidence: ""
+evidence: "2026-12-01: the gate command passes (no old terms in README.md; E02 ok; verify --fast OK; secret_guard 0 findings; git diff --check clean). README.md links to the Spanish files, has the edition sentence, 'ed, más raro', 'tarjetas de horas', and a Spanish repository map with real paths."
 ---
 # README: links to the Spanish files, the results table, the repository map
 
