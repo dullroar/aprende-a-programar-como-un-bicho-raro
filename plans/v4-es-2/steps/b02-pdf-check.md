@@ -1,6 +1,6 @@
 ---
 id: b02-pdf-check
-status: pending
+status: done
 depends_on: [c24-last-findings]
 touches:
   - plans/v4-es-2/records/b02-pdf-check.md
@@ -8,9 +8,9 @@ touches:
 lane: none
 gate: test -s plans/v4-es-2/records/b02-pdf-check.md && grep -q '^result: pass$' plans/v4-es-2/records/b02-pdf-check.md
 agent: operator
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: operator
+claimed_at: "2026-12-01T17:15:39Z"
+evidence: gate passed 2026-12-01 (operator step, driver-verified)
 ---
 # Look at the title pages, the contents and 12 sample pages of each PDF
 
