@@ -47,3 +47,5 @@ The gate still fails at `edition_checks.py --only E01`. It reports 9 failures, a
 - `lessons/guias-de-estudio/conceptos/diseno-comparativo-de-maquinas.md` lines 29, 30, 32 (lead-ins).
 
 `r02-baseline.md` assigns these to step c21. Fix them there, then run the gate here again. Status stays `in_progress`.
+
+2026-11-30 (second run): I checked again. The result is the same: 9 E01 failures, all outside `touches`. No change to `awk.md` is needed. This step is blocked until c21 fixes those files.
