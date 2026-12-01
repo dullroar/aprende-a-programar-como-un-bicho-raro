@@ -1,6 +1,6 @@
 # ¡Aprende a programar como un bicho raro!
 
-*Programas que no deberías escribir. Características del lenguaje que deberías entender.*
+*Programas que no deberías escribir. Características de los lenguajes que sí deberías entender.*
 
 Empieza aquí: **[Introducción: por qué existen estas lecciones](introduccion.md)**
 

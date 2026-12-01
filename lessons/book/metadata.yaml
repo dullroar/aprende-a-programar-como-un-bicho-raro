@@ -3,7 +3,7 @@
 # la portada y VERSIONS.md coincidan.
 book-version: 5
 title: "¡Aprende a programar como un bicho raro! v5"
-subtitle: "Programas que no deberías escribir. Funciones de los lenguajes que sí deberías entender."
+subtitle: "Programas que no deberías escribir. Características de los lenguajes que sí deberías entender."
 author:
   - Jim Lehmer
   - Ken Astl

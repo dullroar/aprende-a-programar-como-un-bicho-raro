@@ -8,4 +8,46 @@
 #     decision: d06-credit               # the decision or step that allows it
 #     reason: One sentence in English.
 #     order: 1                           # optional; needed when two entries of one file have the same `after`
-[]
+#
+# Note on placement: the copyright section of a title-page file is one segment. A block after it comes after the
+# closing section tag, so it cannot sit inside the section. Step b01 (the build) decides how it prints.
+- id: credit-book
+  file: lessons/front-matter.md
+  after: s-64c1fd02217f-0001
+  order: 2
+  text: "Edición en español de *Learn Programming the Weird Way!* (v5), de Jim Lehmer y Ken Astl. Traducción y adaptación hechas con modelos de lenguaje. El texto vinculante de la licencia es el archivo `LICENSE`, en inglés."
+  decision: d06-credit
+  reason: The Spanish edition names the English book and its authors on the copyright page.
+- id: license-note-book
+  file: lessons/front-matter.md
+  after: s-64c1fd02217f-0001
+  order: 1
+  text: "Esta traducción de la licencia es informativa. El texto vinculante es el archivo `LICENSE`, en inglés."
+  decision: c02-identity
+  reason: The Spanish MIT text is a courtesy translation, and the English file is the binding text.
+- id: credit-guides
+  file: lessons/study-guides/front-matter.md
+  after: s-e5aad20b832e-0001
+  order: 2
+  text: "Edición en español de *Learn Programming the Weird Way!* (v5), de Jim Lehmer y Ken Astl. Traducción y adaptación hechas con modelos de lenguaje. El texto vinculante de la licencia es el archivo `LICENSE`, en inglés."
+  decision: d06-credit
+  reason: The Spanish edition names the English book and its authors on the copyright page.
+- id: license-note-guides
+  file: lessons/study-guides/front-matter.md
+  after: s-e5aad20b832e-0001
+  order: 1
+  text: "Esta traducción de la licencia es informativa. El texto vinculante es el archivo `LICENSE`, en inglés."
+  decision: c02-identity
+  reason: The Spanish MIT text is a courtesy translation, and the English file is the binding text.
+- id: credit-curriculum
+  file: lessons/curriculum/front-matter.md
+  after: s-c0fba093e50b-0000
+  text: "Edición en español de *Learn Programming the Weird Way!* (v5), de Jim Lehmer y Ken Astl. Traducción y adaptación hechas con modelos de lenguaje. El texto vinculante de la licencia es el archivo `LICENSE`, en inglés."
+  decision: d06-credit
+  reason: The Spanish edition names the English book and its authors on the title page.
+- id: versions-source-line
+  file: lessons/book/VERSIONS.md
+  after: s-ae695da2fa9b-0003
+  text: "La edición en español sigue la edición inglesa v5 en el commit fijado en `translation/source.json`."
+  decision: c02-identity
+  reason: The version history says which English version and commit the Spanish edition follows.

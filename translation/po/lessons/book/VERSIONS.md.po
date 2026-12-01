@@ -55,12 +55,12 @@ msgstr "v4"
 #: lessons/book/VERSIONS.md:16
 msgctxt "s-41bd157845c2-0009"
 msgid "A picture of how every program runs, one new entry and one new chapter, on events."
-msgstr "Una imagen de cómo corre cada programa, una entrada nueva y un capítulo nuevo sobre eventos."
+msgstr "Una imagen de cómo se ejecuta cada programa, una entrada nueva y un capítulo nuevo sobre eventos."
 
 #: lessons/book/VERSIONS.md:18
 msgctxt "s-e9d50f69bbfa-0010"
 msgid "**A ⟦CODE_0001⟧ section in every entry's README.** One Mermaid diagram and a few sentences answer \"what is the runtime really doing?\". The diagram type is chosen to fit the machine: flowcharts for loops and branches, sequence diagrams for callbacks and dispatch, state diagrams for a changing jump target, and dataflow and demand graphs for lazy evaluation. They are not all flowcharts on purpose. The build copies each section to the lesson page of the entry's language, under **How each program runs**, renders it, and checks that it fits a printed page at a legible size."
-msgstr "**Una sección ⟦CODE_0001⟧ en el README de cada entrada.** Un diagrama de Mermaid y unas pocas frases responden a \"¿qué hace en realidad el entorno de ejecución?\". El tipo de diagrama se elige según la máquina: diagramas de flujo para bucles y ramas, diagramas de secuencia para funciones de devolución de llamada y despacho, diagramas de estado para un destino de salto que cambia, y grafos de flujo de datos y de demanda para la evaluación perezosa. A propósito, no todos son diagramas de flujo. La compilación copia cada sección a la página de lección del lenguaje de la entrada, bajo **Cómo corre cada programa**, la renderiza y comprueba que quepa en una página impresa con un tamaño legible."
+msgstr "**Una sección ⟦CODE_0001⟧ en el README de cada entrada.** Un diagrama de Mermaid y unas pocas frases responden a \"¿qué hace en realidad el entorno de ejecución?\". El tipo de diagrama se elige según la máquina: diagramas de flujo para bucles y ramas, diagramas de secuencia para retrollamadas y despacho, diagramas de estado para un destino de salto que cambia, y grafos de flujo de datos y de demanda para la evaluación perezosa. A propósito, no todos son diagramas de flujo. La compilación copia cada sección a la página de lección del lenguaje de la entrada, bajo **Cómo se ejecuta cada programa**, la renderiza y comprueba que quepa en una página impresa con un tamaño legible."
 
 #: lessons/book/VERSIONS.md:19
 msgctxt "s-c497e9a47ba0-0011"
@@ -70,7 +70,7 @@ msgstr "**Qué hace el reto.** Una imagen compartida en la introducción dice *q
 #: lessons/book/VERSIONS.md:20
 msgctxt "s-43bd47c5351d-0012"
 msgid "**Fourteen teaching figures for the concepts and the patterns.** Ten sit in the chapters \"By computer science concept\" (what a machine is, computation versus orchestration, continuations, eager, lazy and deferred evaluation, referential transparency, closures, four kinds of round-trip \"sameness\", the commit boundary, idempotence and backpressure) and four in \"By solution patterns\" (fold against demand, where control state lives, what backtracking rewinds and programs stored as data). They compare an idea *across* languages. The Program Flow figures still show each program."
-msgstr "**Catorce figuras didácticas para los conceptos y los patrones.** Diez están en los capítulos \"Por concepto de ciencias de la computación\" (qué es una máquina, cómputo frente a orquestación, continuaciones, evaluación inmediata, perezosa y diferida, transparencia referencial, clausuras, cuatro tipos de \"igualdad\" en un viaje de ida y vuelta, el límite de la confirmación de la transacción, idempotencia y contrapresión) y cuatro en \"Por patrones de solución\" (pliegue frente a demanda, dónde vive el estado de control, qué rebobina el retroceso y programas almacenados como datos). Comparan una idea *entre* lenguajes. Las figuras de \"Flujo del programa\" siguen mostrando cada programa."
+msgstr "**Catorce figuras didácticas para los conceptos y los patrones.** Diez están en los capítulos \"Por concepto de informática\" (qué es una máquina, cómputo frente a orquestación, continuaciones, evaluación inmediata, perezosa y diferida, transparencia referencial, clausuras, cuatro tipos de \"igualdad\" en un viaje de ida y vuelta, el límite de la confirmación de la transacción, idempotencia y contrapresión) y cuatro en \"Por patrones de solución\" (pliegue frente a demanda, dónde vive el estado de control, qué rebobina el retroceso y programas almacenados como datos). Comparan una idea *entre* lenguajes. Las figuras de \"Flujo del programa\" siguen mostrando cada programa."
 
 #: lessons/book/VERSIONS.md:21
 msgctxt "s-36f8ea8383db-0013"
@@ -85,7 +85,7 @@ msgstr "**Entrada nueva:** [⟦CODE_0001⟧](⟦DEST_0002⟧): diez escuchadores
 #: lessons/book/VERSIONS.md:23
 msgctxt "s-700c5b749813-0015"
 msgid "**New chapter 10, \"Events, callbacks and reactive control flow\".** Who chooses what runs next, a synchronous ⟦CODE_0001⟧ against the event loop, a trace you can read, state machines, backpressure, and a table that separates real events from look-alikes such as a window's own loop. It adds the concepts callbacks, publish and subscribe, the event loop and scheduling turns, and backpressure, and moves event-driven programming here from chapter 3."
-msgstr "**Capítulo 10 nuevo, \"Eventos, funciones de devolución de llamada y flujo de control reactivo\".** Quién elige qué se ejecuta después, un ⟦CODE_0001⟧ síncrono frente al bucle de eventos, una traza que puedes leer, máquinas de estado, contrapresión y una tabla que separa los eventos reales de los parecidos, como el bucle propio de una ventana. Añade los conceptos funciones de devolución de llamada, publicación y suscripción, el bucle de eventos y los turnos de planificación, y contrapresión, y traslada aquí la programación orientada a eventos desde el capítulo 3."
+msgstr "**Capítulo 10 nuevo, \"Eventos, retrollamadas y flujo de control reactivo\".** Quién elige qué se ejecuta después, un ⟦CODE_0001⟧ síncrono frente al bucle de eventos, una traza que puedes leer, máquinas de estado, contrapresión y una tabla que separa los eventos reales de los parecidos, como el bucle propio de una ventana. Añade los conceptos retrollamadas, publicación y suscripción, el bucle de eventos y los turnos de planificación, y contrapresión, y traslada aquí la programación orientada a eventos desde el capítulo 3."
 
 #: lessons/book/VERSIONS.md:24
 msgctxt "s-c3a4b302c8f8-0016"
@@ -115,7 +115,7 @@ msgstr "v3"
 #: lessons/book/VERSIONS.md:31
 msgctxt "s-ecfdc5d28b90-0021"
 msgid "Six new entries, a new way to ground the computer-science concepts, and a dozen new concepts."
-msgstr "Seis entradas nuevas, una forma nueva de fundamentar los conceptos de ciencias de la computación y una docena de conceptos nuevos."
+msgstr "Seis entradas nuevas, una forma nueva de fundamentar los conceptos de informática y una docena de conceptos nuevos."
 
 #: lessons/book/VERSIONS.md:33
 msgctxt "s-895c76baa5a6-0022"
@@ -155,7 +155,7 @@ msgstr "[⟦CODE_0001⟧](⟦DEST_0002⟧): clausuras y un iterador perezoso, si
 #: lessons/book/VERSIONS.md:40
 msgctxt "s-e392d93cb0e6-0029"
 msgid "**New computer-science concepts:** serialization, deserialization and object pickling; closures and lexical environments; first-class and higher-order functions; functors and mapping; monoids and folds; category theory; dataflow programming; operational semantics; interpreters and virtual machines; event-driven programming; logical clocks and event ordering; computation versus orchestration; capability and authority; reproducibility and deterministic builds."
-msgstr "**Conceptos nuevos de ciencias de la computación:** serialización, deserialización y *pickling* de objetos; clausuras y entornos léxicos; funciones de primera clase y de orden superior; functores y mapeo; monoides y pliegues; teoría de categorías; programación de flujo de datos; semántica operacional; intérpretes y máquinas virtuales; programación orientada a eventos; relojes lógicos y orden de eventos; cómputo frente a orquestación; capacidad y autoridad; reproducibilidad y compilaciones deterministas."
+msgstr "**Conceptos nuevos de informática:** serialización, deserialización y *pickling* de objetos; clausuras y entornos léxicos; funciones de primera clase y de orden superior; functores y mapeo; monoides y pliegues; teoría de categorías; programación de flujo de datos; semántica operacional; intérpretes y máquinas virtuales; programación orientada a eventos; relojes lógicos y orden de eventos; cómputo frente a orquestación; capacidad y autoridad; reproducibilidad y compilaciones deterministas."
 
 #: lessons/book/VERSIONS.md:41
 msgctxt "s-750ae4c09c11-0030"

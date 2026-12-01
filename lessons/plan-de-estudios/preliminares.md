@@ -9,3 +9,5 @@
 <p class="book-authors">Jim Lehmer<br/>Ken Astl</p>
 <p style="margin-top: 3em; font-size: 9pt; color: #444;">Copyright &#169; 2026 Jim Lehmer y Ken Astl. Publicado bajo la licencia MIT.<br/>Código fuente: <a href="{{REPOSITORY_WEB_URL}}">{{REPOSITORY_WEB_LABEL}}</a></p>
 </section>
+
+Edición en español de *Learn Programming the Weird Way!* (v5), de Jim Lehmer y Ken Astl. Traducción y adaptación hechas con modelos de lenguaje. El texto vinculante de la licencia es el archivo `LICENSE`, en inglés.
