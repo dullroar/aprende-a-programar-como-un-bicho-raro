@@ -100,6 +100,8 @@ Empareja cada programa raro con la versión pequeña e idiomática del mismo com
 - **Por lenguaje**, si quieres profundizar en el que usas: consulta [la sección de lenguajes](lenguajes/README.md).
 - **Por mecanismo**, si quieres explorar una forma poco familiar de computar: consulta [la sección de patrones](patrones.md). Un lector que llega por C# puede encontrarse con la evaluación perezosa de Haskell y darse cuenta de que ambos lenguajes plantean la misma pregunta: *¿cuándo se ejecuta realmente el cálculo?* Quien llega por `ALTER`, de COBOL, se encuentra con la maquinaria de reinicio de Make y los registros de expresiones regulares de CMake, que son otras formas de mantener el estado de control fuera de las variables ordinarias. Esa polinización cruzada es la idea central.
 
+El libro tiene cuatro partes. La Parte I, Conceptos, tiene los capítulos 1 a 10. La Parte II, Lenguajes, tiene los capítulos 11 a 25. La Parte III, Patrones y problemas, tiene los capítulos 26 y 27. La Parte IV, Práctica, tiene los capítulos 28 y 29. Esta introducción, el mapa "Por objetivo" y el mapa con que abre cada parte no tienen número de capítulo. El índice final tampoco tiene número.
+
 Luego consulta los [objetivos](objetivos.md), lo que se [superó](problemas-superados.md), lo que sigue [bloqueado](problemas-bloqueantes.md) y los [ejercicios](exercises.md).
 
 ### Tres documentos

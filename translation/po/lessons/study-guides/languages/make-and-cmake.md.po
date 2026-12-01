@@ -513,9 +513,9 @@ msgid "⟦SEP_0001⟧ Behavior ⟦SEP_0002⟧ Label ⟦SEP_0003⟧ Why ⟦SEP_00
 msgstr "⟦SEP_0001⟧ Comportamiento ⟦SEP_0002⟧ Etiqueta ⟦SEP_0003⟧ Por qué ⟦SEP_0004⟧"
 
 #: lessons/study-guides/languages/make-and-cmake.md:188
-msgctxt "s-d63efc6f9e31-0099"
-msgid "⟦SEP_0002⟧ Make re-executes itself after it remakes an included makefile, and ⟦CODE_0001⟧ counts the restarts ⟦SEP_0003⟧ **implementation-permitted** ⟦SEP_0004⟧ Documented GNU Make behavior (see \"Remaking Makefiles\" in the GNU Make manual, linked below). It is a GNU feature, not POSIX. ⟦SEP_0005⟧"
-msgstr "⟦SEP_0002⟧ Make se vuelve a ejecutar tras rehacer un makefile incluido, y ⟦CODE_0001⟧ cuenta los reinicios ⟦SEP_0003⟧ **permitido por la implementación** ⟦SEP_0004⟧ Comportamiento documentado de GNU Make (mira \"Remaking Makefiles\" en el manual de GNU Make, enlazado abajo). Es una característica de GNU, no de POSIX. ⟦SEP_0005⟧"
+msgctxt "s-e27a44f79b20-0099"
+msgid "⟦SEP_0002⟧ Make re-executes itself after it remakes an included makefile, and ⟦CODE_0001⟧ counts the restarts ⟦SEP_0003⟧ **guaranteed** ⟦SEP_0004⟧ Documented GNU Make behavior (see \"How Makefiles Are Remade\" in the GNU Make manual, linked below). The stunt is the use of the restart as a loop. It is a GNU feature, not POSIX. ⟦SEP_0005⟧"
+msgstr "⟦SEP_0002⟧ Make se vuelve a ejecutar tras rehacer un makefile incluido, y ⟦CODE_0001⟧ cuenta los reinicios ⟦SEP_0003⟧ **garantizado** ⟦SEP_0004⟧ Comportamiento documentado de GNU Make (mira \"How Makefiles Are Remade\" en el manual de GNU Make, enlazado abajo). El truco es usar el reinicio como bucle. Es una característica de GNU, no de POSIX. ⟦SEP_0005⟧"
 
 #: lessons/study-guides/languages/make-and-cmake.md:189
 msgctxt "s-01e7e3934b54-0100"

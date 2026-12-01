@@ -80,7 +80,7 @@ int main(void) {
     srand((unsigned)time(NULL));
     int err; PCRE2_SIZE erroff;
     /* Callouts are only honest if the optimizer cannot skip them, so switch the optimizer off.
-     * (No JIT: PCRE2's JIT does not support callouts.) */
+     * (No JIT: the interpreter is used, and it runs every callout in order.) */
     pcre2_code *re = pcre2_compile((PCRE2_SPTR)PATTERN, PCRE2_ZERO_TERMINATED,
                                    PCRE2_NO_AUTO_POSSESS | PCRE2_NO_START_OPTIMIZE | PCRE2_NO_DOTSTAR_ANCHOR,
                                    &err, &erroff, NULL);

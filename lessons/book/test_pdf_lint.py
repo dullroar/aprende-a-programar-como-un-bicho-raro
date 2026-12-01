@@ -162,7 +162,8 @@ class Fixtures(unittest.TestCase):
                        check=True, capture_output=True)
         status, report = self.lint(self.directory / "front.pdf")
         self.assertEqual(status, 0, report)
-        self.assertEqual(report["documents"][0]["pages_scanned"], 3)
+        # Title page, copyright page, the page that points to the Spanish edition, and the final page.
+        self.assertEqual(report["documents"][0]["pages_scanned"], 4)
 
     def test_body_text_in_footer_region_and_displaced_title(self):
         for text, y in [("Not a counter", 758), ("1", 780), ("Learn Programming the Weird Way!", 58)]:

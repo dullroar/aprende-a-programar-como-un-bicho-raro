@@ -47,7 +47,7 @@ El [README](../../src/javascript/README.md#cómo-funciona-el-truco) contiene la 
 - **Una expresión condicional es un valor.** `?:` y `&&` eligen entre expresiones, así que pueden elegir entre *efectos*.
 - **El estado tiene que vivir en un lugar que sobreviva a una iteración.** Un número `let` se copiaría. Un objeto se comparte.
 - **El bucle de eventos es un segundo bucle.** Primero se ejecuta `for` hasta el final. Después se ejecuta el temporizador. No se intercalan.
-- **La coma tiene dos significados.** En una declaración separa declaradores. En una expresión es un operador. C# permite mezclar los dos en un inicializador. JavaScript no.
+- **La coma tiene dos significados.** En una declaración separa declaradores. En una expresión es un operador. Un inicializador de `for` es una declaración o una expresión, nunca las dos, así que tras un `let` la coma empieza el siguiente declarador. JavaScript tiene el operador coma, así que el inicializador de aquí envuelve sus pasos entre paréntesis y una función flecha. C# no tiene operador coma: su inicializador es una declaración o una lista de sentencias.
 
 Etiquetas: el comportamiento de la semántica de `for`, `?:`, `&&`, el operador coma y las clausuras está **garantizado** por la especificación ECMAScript. `node:sqlite` es una API de Node.js, fuera del estándar del lenguaje (**permitido por la implementación**).
 

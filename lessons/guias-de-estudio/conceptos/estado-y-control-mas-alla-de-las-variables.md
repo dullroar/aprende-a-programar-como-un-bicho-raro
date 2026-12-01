@@ -83,7 +83,7 @@ La imagen del libro de una máquina: un estado, un paso permitido y un invariant
 
 ## Traza una ejecución
 
-Con las horas 15, 19, 12, aquí está la *misma máquina* en tres sustancias. Cada una se verificó ejecutando una copia de prueba en el entorno aislado.
+Con las horas 15, 19, 12, aquí está la *misma máquina* en tres sustratos. Cada una se verificó ejecutando una copia de prueba en el entorno aislado.
 
 | Paso | `cobol-weird`: destino de `NEXT-CARD`, margen | `make-gnu`: archivos al inicio de la pasada, total | `ex-weird`: marca `t` (línea de la cinta), instrucción |
 | --- | --- | --- | --- |
@@ -92,7 +92,7 @@ Con las horas 15, 19, 12, aquí está la *misma máquina* en tres sustancias. Ca
 | tarjeta 2 (19) | Depuración, 93 | `.tc-0.mk` `.tc-1.mk`, 34 | 34, `@a` |
 | tarjeta 3 (12) | **FINISH-RUN**, 93 (la suma se desbordó y dejó 93) | tres archivos, 46 | 46, `"` (un comentario: detenerse) |
 
-Lee en horizontal. Tres sustancias distintas guardan los mismos datos: un destino de salto y un número, un conjunto de archivos, una posición en una cinta. El invariante "el total es igual a la suma de las horas" es cierto en todas las columnas, pero hay que *calcularlo* de forma distinta. En COBOL es `headroom - 59` hasta el desbordamiento. En Make es la longitud de la lista `x` construida a partir de los archivos. En Ex es el número que está bajo la marca.
+Lee en horizontal. Tres sustratos distintos guardan los mismos datos: un destino de salto y un número, un conjunto de archivos, una posición en una cinta. El invariante "el total es igual a la suma de las horas" es cierto en todas las columnas, pero hay que *calcularlo* de forma distinta. En COBOL es `headroom - 59` hasta el desbordamiento. En Make es la longitud de la lista `x` construida a partir de los archivos. En Ex es el número que está bajo la marca.
 
 **Mira el estado en que se detiene.** En COBOL, `WS-HEADROOM` contuvo 93 *dos veces*: una después de una suma exitosa y otra después de una fallida. Un campo puede tener el mismo valor en dos momentos con dos significados distintos. Eso indica que el estado del programa está en parte en otro lugar: aquí, en el destino de salto.
 
@@ -129,7 +129,7 @@ Un lenguaje puede ocultarte el estado de control de dos maneras. Puede guardarlo
 | Un error de tamaño deja sin cambios el campo receptor | **garantizado** | Semántica especificada de COBOL. |
 | El compilador acepta `ALTER` | **permitido por la implementación** | Eliminado del estándar en 2002; GnuCOBOL todavía lo ejecuta. |
 | `>in` contiene el desplazamiento de análisis y se puede escribir | **garantizado**: existe | Adónde apunta después de `>in @` depende del sistema. |
-| Make se vuelve a ejecutar a sí mismo después de rehacer un makefile incluido | **permitido por la implementación** | Comportamiento documentado de GNU Make. |
+| Make se vuelve a ejecutar a sí mismo después de rehacer un makefile incluido | **garantizado** | Comportamiento documentado de GNU Make. El truco es usar el reinicio como bucle. |
 | Usar ese reinicio como un bucle, con una receta que se expande a nada y no cuenta como un rehacer | **aprovechado por accidente** | El propio ejemplo del libro. |
 | El `MATCHES` principal se ejecuta aunque la prueba de parada de CMake ya haya dicho que hay que parar | **aprovechado por accidente** | Observado, y necesario para registrar la última tarjeta. |
 | La combinación de métodos `or` se detiene en el primer método verdadero | **garantizado** | Definido por ANSI Common Lisp. |

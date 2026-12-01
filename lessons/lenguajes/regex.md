@@ -66,7 +66,7 @@ El patrón completo ([`timecards.c` L24-26](../../src/regex-pcre2/timecards.c#L2
 
 Esta entrada imprime las categorías en inglés.
 
-- **La salvedad sobre el optimizador es la lección.** Los *callouts* solo tienen sentido si el motor los visita. El programa se compila con `PCRE2_NO_AUTO_POSSESS | PCRE2_NO_START_OPTIMIZE | PCRE2_NO_DOTSTAR_ANCHOR` ([L84-86](../../src/regex-pcre2/timecards.c#L84-L86)) y evita el JIT, que no admite *callouts*. Esto es **permitido por la implementación**, y el README no probó qué omitiría el optimizador si se quitaran las banderas.
+- **La salvedad sobre el optimizador es la lección.** Los *callouts* solo tienen sentido si el motor los visita. El programa se compila con `PCRE2_NO_AUTO_POSSESS | PCRE2_NO_START_OPTIMIZE | PCRE2_NO_DOTSTAR_ANCHOR` ([L84-86](../../src/regex-pcre2/timecards.c#L84-L86)) y no usa el JIT, así que el intérprete ejecuta cada *callout* en el orden del patrón. Esto es **permitido por la implementación**, y el README no probó qué omitiría el optimizador si se quitaran las banderas.
 - **El estado en una estructura de C no se rebobina durante el retroceso**, a diferencia de `local` de Perl. Eso le conviene a este programa: nunca se deshace nada.
 - **Un retorno negativo de un *callout* aborta la coincidencia** con el código del *callout*. A propósito no usa `-1`, que significa "sin coincidencia" y se confundiría con el resultado esperado.
 
@@ -118,7 +118,7 @@ Nunca como diseño de una aplicación. Pero los *callouts* y los bloques de cód
 
 - Los bloques de código de regex en Perl necesitan variables de paquete; `strict` y `local` interactúan.
 - Se necesita `no warnings 'regexp'` de Perl para silenciar la advertencia "null iteration" (iteración nula) en un cuerpo de bucle dinámico.
-- PCRE2 JIT no admite *callouts*; las banderas pueden cambiar si se activan los *callouts*.
+- Las banderas de PCRE2 pueden cambiar si se activan los *callouts*: el optimizador puede saltarse los puntos de *callout* a menos que lo desactives. El JIT ejecuta los *callouts*, pero con menos detalles en el bloque del *callout*.
 - Los *callouts* de pcre2grep fallan en silencio si la ruta del programa no es absoluta.
 - En .NET, `Match` no expone capturas en caso de fallo.
 - La expresión regular de CMake es la más débil de todas (sin repetición contada, anticipación ni referencias inversas); consulta [Make y CMake](make-cmake.md#cmake).

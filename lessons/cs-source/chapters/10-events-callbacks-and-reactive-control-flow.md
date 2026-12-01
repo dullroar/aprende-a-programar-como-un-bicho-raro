@@ -89,7 +89,7 @@ Un programa de escuchadores de eventos es un [[transition-system]]: tiene un est
 
 **¿Termina?** Una cadena de eventos que nunca se detiene es un bucle que nadie ve. El programa debe tener un escuchador de eventos que *no* anuncie el siguiente paso. También debe revertir lo que no se confirmó, cerrar la base de datos, retirar los escuchadores y detener los temporizadores. En [[entry:javascript-events]] esa función corresponde a `finished` (o a `failed`). Luego `done` retira todo.
 
-Un escuchador de eventos no puede pausarse a mitad de camino y reanudarse después. Por eso una cadena de escuchadores no es una [[coroutine]]. Cada escuchador se ejecuta hasta el final y retorna. El siguiente empieza de cero. El estado debe quedar fuera de los escuchadores. Lo mismo ocurre con un [[closure]] que se usa como retrollamada: conserva variables, pero no conserva un *punto* para reanudar la ejecución.
+Un escuchador de eventos no puede pausarse a mitad de camino y reanudarse después. Por eso una cadena de escuchadores no es una corrutina (mira [[coroutine]]). Cada escuchador se ejecuta hasta el final y retorna. El siguiente empieza de cero. El estado debe quedar fuera de los escuchadores. Lo mismo ocurre con una clausura (mira [[closure]]) que se usa como retrollamada: conserva variables, pero no conserva un *punto* para reanudar la ejecución.
 
 ## Contrapresión y cuándo conviene evitar los eventos
 

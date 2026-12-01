@@ -6,7 +6,8 @@
     python lessons/book/build.py --check    # build HTML and verify every internal link resolves
     python lessons/book/build.py --check-links   # (network) verify every external link in the computer-science prose loads
     python lessons/book/build.py --check-diagrams  # FULL RENDER GATE: render every diagram, check each fits a printed page legibly, list orphans
-    python lessons/book/build.py --orphans       # how every concept is grounded (entries, analogies, cross-cutting, exercise); fails on none
+    python lessons/book/build.py --outline       # print the outline: part, printed chapter number (or "no number"), title, source file
+    python lessons/book/build.py --orphans      # how every concept is grounded (entries, analogies, cross-cutting, exercise); fails on none
 
 Needs pandoc (https://pandoc.org) and, for the diagrams, the pinned Mermaid CLI (`npm ci` in lessons/book/diagrams; see README.md here).
 PDF additionally needs WeasyPrint (`uv tool install weasyprint`
@@ -52,6 +53,52 @@ def slug(heading):
 def chapters():
     with open(os.path.join(HERE, "chapters.txt"), encoding="utf-8") as f:
         return [l.strip() for l in f if l.strip() and not l.startswith("#")]
+
+# The outline of the book. Pandoc's --number-sections numbers every top-level heading it meets, so the build
+# marks the headings of the unnumbered files with the class `unnumbered` and puts one unnumbered part
+# heading before the file that opens each part. The reading order is chapters.txt; this is the only other data.
+# The file names below are the English ones: cs.P() gives this edition's name, and the part titles come from the locale catalog (outline.*).
+PARTS = [  # (label, the file that opens the part, in English names)
+    ("I", "cs/README.md"),                # path-ok: English name, cs.P() gives this edition's name
+    ("II", "languages/README.md"),        # path-ok: English name
+    ("III", "patterns.md"),               # path-ok: English name
+    ("IV", "exercises.md"),               # path-ok: English name
+]
+MAPS = ("goals.md", "cs/README.md", "languages/README.md", "patterns.md")      # index pages: never a chapter  # path-ok: English names, through cs.P()
+UNNUMBERED_EN = frozenset(MAPS) | {"intro.md", "index.md"}                     # plus the introduction and the back index  # path-ok: English names, through cs.P()
+
+def unnumbered():
+    """The unnumbered files, in the names of this edition (the names that chapters.txt uses)."""
+    return frozenset(cs.P(c) for c in UNNUMBERED_EN)
+
+def part_titles():
+    """{file that opens a part: 'Part I: Concepts'} (the title of this edition's language)"""
+    return {cs.P(opener): cs.CAT.text("outline.part_%d" % n) for n, (_, opener) in enumerate(PARTS, 1)}
+
+def printed_numbers(order=None):
+    """{file: the chapter number that the printed book shows, or None for a file with no number}, from the order of chapters.txt."""
+    numbers, n, skip = {}, 0, unnumbered()
+    for c in (order if order is not None else chapters()):
+        if c in skip:
+            numbers[c] = None
+        else:
+            n += 1
+            numbers[c] = n
+    return numbers
+
+def outline():
+    """One row per file in reading order: (part title or '', printed number or None, title, source file)."""
+    order = chapters()
+    openers, numbers, part, rows, back = part_titles(), printed_numbers(order), "", [], cs.P("index.md")
+    for c in order:
+        part = "" if c == back else openers.get(c, part)     # the back index belongs to no part
+        rows.append((part, numbers[c], h1(read(c)), c))
+    return rows
+
+def print_outline():
+    none, front = cs.CAT.text("outline.no_number"), cs.CAT.text("outline.front_and_back")
+    for part, number, title, c in outline():
+        print(f"{part or front} | {number if number is not None else none} | {title} | lessons/{c}")
 
 def read(rel):
     with open(os.path.join(LESSONS, rel), encoding="utf-8") as f:
@@ -207,13 +254,18 @@ def prepare_document(texts, figs, fmt, name, front=None):
     document = json.loads(parsed.stdout)
     chapter_names = iter(texts)
     chapter = None
-    blocks = []
+    blocks, opened = [], {}
     for block in document["blocks"]:
         if block["t"] == "RawBlock" and block["c"][1].strip() == CHAPTER_BOUNDARY:
             chapter = next(chapter_names, None)
             if chapter is None:
                 raise SystemExit("unexpected publication chapter boundary")
         elif chapter is not None:
+            if chapter in unnumbered() and block["t"] == "Header":
+                block["c"][1][1].append("unnumbered")
+            if chapter in part_titles() and not opened.get(chapter):
+                opened[chapter] = True
+                blocks.append(part_heading(part_titles()[chapter]))
             blocks.extend(rewrite_links([block], chapter, ids, ID_MAPS))
         else:
             raise SystemExit("document content appeared before the first publication chapter boundary")
@@ -228,6 +280,15 @@ def prepare_document(texts, figs, fmt, name, front=None):
     return json.dumps(document, ensure_ascii=False)
 
 ID_MAPS = {}
+
+def part_heading(title):
+    """A part title as an unnumbered top-level heading (Pandoc JSON), so it shows in the contents and in the text."""
+    inlines = []
+    for i, word in enumerate(title.split(" ")):
+        if i:
+            inlines.append({"t": "Space"})
+        inlines.append({"t": "Str", "c": word})
+    return {"t": "Header", "c": [1, [slug(title), ["unnumbered", "part"], []], inlines]}
 
 BOOK = repo_links.IDENTITY["book_stem"]           # the stems, the title and the PDF contents heading come from the catalog (identity.*)
 BOOK_TITLE = repo_links.IDENTITY["book_title"]
@@ -407,6 +468,9 @@ def release_mode():
 
 def main():
     release_mode()
+    if "--outline" in sys.argv:
+        print_outline()
+        return
     if "--orphans" in sys.argv:
         orphans()
         return
@@ -431,19 +495,24 @@ def main():
 def front_html(text):
     """The front matter file as one HTML block (step c23, findings F1 to F3).
 
-    The file is plain HTML. A paragraph of Markdown after the last `</section>` (the credit to the English book and the
+    The file is plain HTML. A paragraph of Markdown after a `</section>` (the credit to the English book and the
     note on the license, which the edition adds as blocks) was printed raw, with its backticks and asterisks, and fell on
-    the contents page. Each such paragraph now becomes an HTML paragraph in the last section: the copyright page of the
-    book and the study guides, the title page of the course document."""
-    head, sep, tail = text.rpartition("</section>")
-    if not sep or not tail.strip():
-        return text
+    the contents page. Each such paragraph now becomes an HTML paragraph in the section before it: the copyright page of the
+    book and the study guides, the title page of the course document. Since plan bow-es a section follows them (the paragraph
+    that points to the other edition, an edition block with `replaces`), so every section is looked at, not only the last."""
     def inline(p):
         p = html_escape(p, quote=False)
         p = re.sub(r"`([^`]+)`", r"<code>\1</code>", p)
         return re.sub(r"(?<![\w*])\*([^*\n]+)\*(?![\w*])", r"<em>\1</em>", p)
-    paragraphs = [" ".join(p.split()) for p in re.split(r"\n\s*\n", tail) if p.strip()]
-    return head + "".join(f'<p class="edition-note">{inline(p)}</p>\n' for p in paragraphs) + "</section>\n"
+    out, pieces = [], re.split(r"(?=<section\b)", text)      # each piece starts at a section tag (the first one: the comment)
+    for n, piece in enumerate(pieces):
+        head, sep, tail = piece.rpartition("</section>")
+        if not sep or not tail.strip():
+            out.append(piece)
+            continue
+        paragraphs = [" ".join(p.split()) for p in re.split(r"\n\s*\n", tail) if p.strip()]
+        out.append(head + "".join(f'<p class="edition-note">{inline(p)}</p>\n' for p in paragraphs) + "</section>\n" + ("\n" if n + 1 < len(pieces) else ""))
+    return "".join(out)
 
 def write_front(front, md_stem):
     """The title and copyright pages with the repository's address filled in, written beside the other build output."""

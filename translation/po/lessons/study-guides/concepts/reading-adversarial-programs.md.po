@@ -350,9 +350,9 @@ msgid "⟦SEP_0002⟧ ⟦CODE_0001⟧'s dispatcher passes no part of a member to
 msgstr "⟦SEP_0002⟧ El despachador de ⟦CODE_0001⟧ no pasa ninguna parte de un miembro a un intérprete de comandos ⟦SEP_0003⟧ **garantizado** por diseño y probado ⟦SEP_0004⟧ La comprobación de la entrada lo hace cumplir. ⟦SEP_0005⟧"
 
 #: lessons/study-guides/concepts/reading-adversarial-programs.md:119
-msgctxt "s-41c0b10db2f5-0066"
-msgid "⟦SEP_0003⟧ ⟦CODE_0001⟧ runs ⟦CODE_0002⟧ methods during parsing ⟦SEP_0004⟧ **accidentally exploited** ⟦SEP_0005⟧ A documented UI language, used as an interpreter. The XAML README classifies it so. ⟦SEP_0006⟧"
-msgstr "⟦SEP_0003⟧ ⟦CODE_0001⟧ ejecuta métodos de ⟦CODE_0002⟧ durante el análisis sintáctico ⟦SEP_0004⟧ **aprovechado por accidente** ⟦SEP_0005⟧ Un lenguaje de interfaz documentado, usado como intérprete. El README de XAML lo clasifica así. ⟦SEP_0006⟧"
+msgctxt "s-822933211f6a-0066"
+msgid "⟦SEP_0003⟧ ⟦CODE_0001⟧ runs ⟦CODE_0002⟧ methods during parsing ⟦SEP_0004⟧ **guaranteed** ⟦SEP_0005⟧ WPF documents this behavior. The stunt is the use: a documented UI language, used as an interpreter. ⟦SEP_0006⟧"
+msgstr "⟦SEP_0003⟧ ⟦CODE_0001⟧ ejecuta métodos de ⟦CODE_0002⟧ durante el análisis sintáctico ⟦SEP_0004⟧ **garantizado** ⟦SEP_0005⟧ WPF documenta este comportamiento. El truco es el uso: un lenguaje de interfaz documentado, usado como intérprete. ⟦SEP_0006⟧"
 
 #: lessons/study-guides/concepts/reading-adversarial-programs.md:120
 msgctxt "s-f392ad704be0-0067"

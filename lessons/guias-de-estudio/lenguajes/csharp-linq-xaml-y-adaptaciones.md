@@ -216,7 +216,7 @@ Las adaptaciones muestran que el "bucle sin cuerpo" es una *forma*, no una carac
 | Los elementos de una tupla se evalúan de izquierda a derecha | **garantizado** | Regla del lenguaje C#. Por eso `SaveChanges()` se ejecuta después de rastrear las entidades. |
 | `&&` hace cortocircuito | **garantizado** | Regla del lenguaje C#. Por eso el enumerador de categorías avanza una vez por tarjeta. |
 | Los operadores `IQueryable` se traducen a SQL hasta `AsEnumerable()` y luego se ejecutan en memoria | **permitido por la implementación** | Comportamiento del proveedor: lo que EF Core puede traducir es cosa suya, y un límite mal colocado cambia dónde se ejecuta el trabajo. |
-| `XamlReader.Load` ejecuta métodos `ObjectDataProvider` en el momento del análisis sintáctico | **aprovechado por accidente** | El README de XAML lo clasifica así. WPF documenta una interfaz de usuario declarativa. Ejecutar un programa es un efecto secundario de cómo el analizador sintáctico construye los objetos. |
+| `XamlReader.Load` ejecuta métodos `ObjectDataProvider` en el momento del análisis sintáctico | **garantizado** | WPF documenta que `ObjectDataProvider` llama al método indicado cuando se carga el XAML. El truco es el uso: la documentación no lo presenta como un programa. |
 | `Refresh` vuelve a ejecutar un proveedor, y un `x:Array` impide que el analizador sintáctico desenvuelva la llamada | **aprovechado por accidente** | Comportamiento observado en el que se apoya la entrada. |
 | Un inicializador `for` admite una declaración, así que el estado va en un objeto anónimo | **garantizado** | Una regla de la gramática de C#. |
 | `Random.Shared` admite el uso desde varios hilos | **garantizado** | Está documentado. |

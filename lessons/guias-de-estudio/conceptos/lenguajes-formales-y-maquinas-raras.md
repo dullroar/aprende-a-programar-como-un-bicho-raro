@@ -105,7 +105,7 @@ Lee la segunda fila: un patrón de PCRE2 que "falla" es el *éxito* del programa
 | CMake evalúa los dos operandos de `AND` | **aprovechado por accidente** | Observado, y necesario para registrar la última tarjeta. |
 | El `RS` de gawk como expresión regular, con `RT` | **permitido por la implementación** | Solo en gawk. mawk produce cero tarjetas en silencio (B13). |
 | Una regex con retroceso en sed tarda unos 50 ms por cuadro | **aprovechado por accidente** | Un precipicio de rendimiento usado como reloj. Varía según la máquina. |
-| El `XamlReader` ejecuta métodos `ObjectDataProvider` durante el análisis sintáctico | **aprovechado por accidente** | Un lenguaje de interfaz usado como intérprete. |
+| El `XamlReader` ejecuta métodos `ObjectDataProvider` durante el análisis sintáctico | **garantizado** | WPF documenta este comportamiento. El truco es el uso: un lenguaje de interfaz usado como intérprete. |
 
 **Costos que debes enunciar.**
 

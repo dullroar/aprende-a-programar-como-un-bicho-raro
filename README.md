@@ -3,7 +3,9 @@
 > **40 retos en 29 lenguajes**
 <!-- Keep this line current whenever an entry is added: challenges = the folders in src/; languages = the distinct ids that entries list under `languages:` (the same languages as the book's Índice de lenguajes). `python lessons/book/build.py --check` prints both numbers and warns when this line is stale. -->
 
-Una serie de respuestas a un reto de código que se transformó en un conjunto de ejercicios educativos sobre lenguajes de programación y sobre cómo pensar en ellos. **Nuevo: [*¡Aprende a programar como un bicho raro!*](lessons/README.md)**, un conjunto de lecciones basadas en estos ejemplos. El libro se numera desde la v3 (la v5 añade los objetivos, los resultados de cada capítulo y lección, y un eje de seguridad; la v4 añadió una imagen de cómo se ejecuta cada programa y un capítulo sobre eventos): consulta [qué añadió cada versión](lessons/book/VERSIONS.md).
+**Prefer to read in English?** This is the Spanish edition of *Learn Programming the Weird Way!* The original English project starts at its [README](https://github.com/dullroar/learn-programming-the-weird-way#readme).
+
+Una serie de respuestas a un reto de código que se transformó en un conjunto de ejercicios educativos sobre lenguajes de programación y sobre cómo pensar en ellos. **Nuevo: [*¡Aprende a programar como un bicho raro!*](lessons/README.md)**, un conjunto de lecciones basadas en estos ejemplos. El libro se numera desde la v3 (la v6 añade una estructura de cuatro partes con los mismos números de capítulo en los tres documentos; la v5 añade los objetivos, los resultados de cada capítulo y lección, y un eje de seguridad; la v4 añadió una imagen de cómo se ejecuta cada programa y un capítulo sobre eventos): consulta [qué añadió cada versión](lessons/book/VERSIONS.md).
 
 Esta es la edición en español de [*Learn Programming the Weird Way!*](https://github.com/dullroar/learn-programming-the-weird-way).
 
@@ -29,7 +31,7 @@ Sabes que quieres escribir código maravillosamente malo. **Claro que sí lo sab
 
 ## ¿Quieres aprender de él?
 
-**[¡Aprende a programar como un bicho raro!](lessons/README.md)** *Programas que no deberías escribir. Características de los lenguajes que sí deberías entender.* Lecciones por [objetivos](lessons/objetivos.md), por [concepto de informática](lessons/informatica/README.md), por [lenguaje](lessons/lenguajes/README.md) (incluidos [el `ALTER` de COBOL](lessons/lenguajes/cobol.md#alter) y [APL en la pizarra](lessons/lenguajes/apl.md)) y por [patrón de solución](lessons/patrones.md), además de [problemas superados](lessons/problemas-superados.md), [problemas bloqueantes](lessons/problemas-bloqueantes.md) y [ejercicios](lessons/exercises.md) que puedes ejecutar en un contenedor.
+**[¡Aprende a programar como un bicho raro!](lessons/README.md)** *Programas que no deberías escribir. Características de los lenguajes que sí deberías entender.* Lecciones por [objetivos](lessons/objetivos.md), por [concepto de informática](lessons/informatica/README.md), por [lenguaje](lessons/lenguajes/README.md) (incluidos [el `ALTER` de COBOL](lessons/lenguajes/cobol.md#alter) y [APL en la pizarra](lessons/lenguajes/apl.md)) y por [patrón de solución](lessons/patrones.md), además de [problemas superados](lessons/problemas-superados.md), [problemas bloqueantes](lessons/problemas-bloqueantes.md) y [ejercicios](lessons/exercises.md) que puedes ejecutar en un contenedor. El libro impreso tiene cuatro partes: Conceptos (capítulos 1 a 10), Lenguajes (capítulos 11 a 25), Patrones y problemas (capítulos 26 y 27) y Práctica (capítulos 28 y 29). La introducción y los mapas no tienen número de capítulo.
 
 Puedes leer el libro completo ([PDF](aprende-a-programar-como-un-bicho-raro.pdf), [EPUB](aprende-a-programar-como-un-bicho-raro.epub)) y sus guías de estudio ([PDF](aprende-a-programar-como-un-bicho-raro-guias-de-estudio.pdf), [EPUB](aprende-a-programar-como-un-bicho-raro-guias-de-estudio.epub)) sin conexión.
 

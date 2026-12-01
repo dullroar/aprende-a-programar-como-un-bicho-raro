@@ -340,9 +340,9 @@ msgid "⟦SEP_0001⟧ A sed backtracking regex takes about 50 ms per frame ⟦SE
 msgstr "⟦SEP_0001⟧ Una regex con retroceso en sed tarda unos 50 ms por cuadro ⟦SEP_0002⟧ **aprovechado por accidente** ⟦SEP_0003⟧ Un precipicio de rendimiento usado como reloj. Varía según la máquina. ⟦SEP_0004⟧"
 
 #: lessons/study-guides/concepts/formal-languages-and-weird-machines.md:108
-msgctxt "s-1ef18b197bf9-0064"
-msgid "⟦SEP_0003⟧ The ⟦CODE_0001⟧ runs ⟦CODE_0002⟧ methods when parsing ⟦SEP_0004⟧ **accidentally exploited** ⟦SEP_0005⟧ A UI language used as an interpreter. ⟦SEP_0006⟧"
-msgstr "⟦SEP_0003⟧ El ⟦CODE_0001⟧ ejecuta métodos ⟦CODE_0002⟧ durante el análisis sintáctico ⟦SEP_0004⟧ **aprovechado por accidente** ⟦SEP_0005⟧ Un lenguaje de interfaz usado como intérprete. ⟦SEP_0006⟧"
+msgctxt "s-f866a968d05c-0064"
+msgid "⟦SEP_0003⟧ The ⟦CODE_0001⟧ runs ⟦CODE_0002⟧ methods when parsing ⟦SEP_0004⟧ **guaranteed** ⟦SEP_0005⟧ WPF documents this behavior. The stunt is the use: a UI language used as an interpreter. ⟦SEP_0006⟧"
+msgstr "⟦SEP_0003⟧ El ⟦CODE_0001⟧ ejecuta métodos ⟦CODE_0002⟧ durante el análisis sintáctico ⟦SEP_0004⟧ **garantizado** ⟦SEP_0005⟧ WPF documenta este comportamiento. El truco es el uso: un lenguaje de interfaz usado como intérprete. ⟦SEP_0006⟧"
 
 #: lessons/study-guides/concepts/formal-languages-and-weird-machines.md:110
 msgctxt "s-87d9e31bff8d-0065"

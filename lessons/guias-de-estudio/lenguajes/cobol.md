@@ -201,7 +201,7 @@ Etiqueta cada comportamiento según la fuerza de su promesa (consulta [Tres tipo
 | `ACCEPT ... FROM ENVIRONMENT` deja el campo en blanco cuando la variable no está definida | **permitido por la implementación** | Así se comporta el entorno de ejecución probado. El programa raro lo convierte a propósito en un subíndice de tabla (consulta más abajo). |
 | El programa necesita `mkdir` y `sqlite3` en el anfitrión | **permitido por la implementación** | Son comandos del anfitrión, no de COBOL. |
 
-Nada en las dos entradas de COBOL es simplemente *aprovechado por accidente*. `ALTER` tiene un lugar documentado en la historia del compilador, que no es lo mismo que un accidente. La etiqueta existe para programas como la [entrada de Make](make-y-cmake.md), cuyo comportamiento de reinicio nadie prometió.
+Nada en las dos entradas de COBOL es simplemente *aprovechado por accidente*. `ALTER` tiene un lugar documentado en la historia del compilador, que no es lo mismo que un accidente. La etiqueta existe para programas como la [entrada de Make](make-y-cmake.md), cuyo uso del reinicio documentado como bucle es el truco.
 
 **Costos que debes poder enunciar.**
 

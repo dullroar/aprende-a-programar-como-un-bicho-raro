@@ -1,6 +1,6 @@
 ---
 id: u01-repin
-status: pending
+status: done
 depends_on: [d01-decisions]
 touches:
   - lessons/**
@@ -24,9 +24,9 @@ touches:
 lane: none
 gate: test -s plans/bow-es/records/u01-repin.md && grep -Eq '^new-pin: [0-9a-f]{40}$' plans/bow-es/records/u01-repin.md && grep -q '^fuzzy-left: 0$' plans/bow-es/records/u01-repin.md && test "$(grep -c 'Prefer to read in English' README.md)" -eq 1 && ! grep -rq 'Prefieres leer en español' README.md lessons docs && grep -q 'cinco dimensiones' docs/programa-del-curso.md && python3 -I tools/edition_checks.py && python3 -I tools/humor_register.py --check && python3 -I tools/lock_code.py --verify && python3 tools/pathmap.py --check && python3 scripts/build_indexes.py --check && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: claude sonnet
+claimed_at: "2026-12-01T19:27:45Z"
+evidence: gate passed 2026-12-01 (driver-verified)
 ---
 # Move the pin to English version 6 and translate the difference
 

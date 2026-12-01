@@ -2718,3 +2718,9 @@
 {"segment_id": "s-2294b559dc19-0033", "ts": "2026-12-01T03:04:20Z", "findings": ["I7: glossary term build must be rendered 'compilación'"]}
 {"segment_id": "s-4acfaa5dde4a-0044", "ts": "2026-12-01T03:05:37Z", "findings": ["I7: glossary term cost must be rendered 'costo'"]}
 {"segment_id": "s-d10c8fe60261-0046", "ts": "2026-12-01T03:05:37Z", "findings": ["I12: sentence of 31 words (limit 29): Bratus y otros, \"Exploit Programming: Fr..."]}
+{"segment_id": "s-52c1f058d50f-0001", "ts": "2026-12-01T19:10:43Z", "findings": ["I7: glossary term event must be rendered 'evento'", "I7: glossary term claim must be rendered 'afirmación'"]}
+{"segment_id": "s-db8db70a9285-0001", "ts": "2026-12-01T19:10:43Z", "findings": ["I7: glossary term event must be rendered 'evento'", "I7: glossary term claim must be rendered 'afirmación'", "I12: sentence of 74 words (limit 29): Por la presente se concede permiso, libr...", "I12: sentence of 46 words (limit 29): EN NINGÚN CASO LOS AUTORES O TITULARES D..."]}
+{"segment_id": "s-c06f5d8f1622-0003", "ts": "2026-12-01T19:10:45Z", "findings": ["I25: comma before a simple 'y' ('X en X los devuelve, y X imprime la estructura'): no comma before a simple o or y"]}
+{"segment_id": "s-3e8286044388-0002", "ts": "2026-12-01T19:10:45Z", "findings": ["TRANSLATE: the reply is the English text unchanged"]}
+{"segment_id": "s-5afabf0dc5b6-0004", "ts": "2026-12-01T19:10:45Z", "findings": ["I25: comma before a simple 'y' ('Patrones y problemas, y Práctica'): no comma before a simple o or y"]}
+{"segment_id": "s-8c9aef03fd88-0136", "ts": "2026-12-01T19:10:49Z", "findings": ["I7: glossary term state must be rendered 'estado'"]}

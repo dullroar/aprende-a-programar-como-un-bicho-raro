@@ -158,9 +158,9 @@ msgid "**The event loop is a second loop.** The ⟦CODE_0001⟧ runs to the end 
 msgstr "**El bucle de eventos es un segundo bucle.** Primero se ejecuta ⟦CODE_0001⟧ hasta el final. Después se ejecuta el temporizador. No se intercalan."
 
 #: lessons/languages/javascript.md:50
-msgctxt "s-c24cc7871f95-0030"
-msgid "**The comma has two meanings.** In a declaration it separates declarators. In an expression it is an operator. C# lets you mix the two in an initializer. JavaScript does not."
-msgstr "**La coma tiene dos significados.** En una declaración separa declaradores. En una expresión es un operador. C# permite mezclar los dos en un inicializador. JavaScript no."
+msgctxt "s-3531f55f3146-0030"
+msgid "**The comma has two meanings.** In a declaration it separates declarators. In an expression it is an operator. A ⟦CODE_0001⟧ initializer is one declaration or an expression, never both, so after a ⟦CODE_0002⟧ the comma starts the next declarator. JavaScript has the comma operator, so the initializer here wraps its steps in parentheses and an arrow function. C# has no comma operator: its initializer is a declaration or a list of statements."
+msgstr "**La coma tiene dos significados.** En una declaración separa declaradores. En una expresión es un operador. Un inicializador de ⟦CODE_0001⟧ es una declaración o una expresión, nunca las dos, así que tras un ⟦CODE_0002⟧ la coma empieza el siguiente declarador. JavaScript tiene el operador coma, así que el inicializador de aquí envuelve sus pasos entre paréntesis y una función flecha. C# no tiene operador coma: su inicializador es una declaración o una lista de sentencias."
 
 #: lessons/languages/javascript.md:52
 msgctxt "s-0a5bc85bc419-0031"

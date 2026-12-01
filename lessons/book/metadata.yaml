@@ -1,8 +1,8 @@
 ---
 # El número de la edición. Súbelo (y añade una sección a VERSIONS.md) en cada versión; build.py comprueba que este archivo,
 # la portada y VERSIONS.md coincidan.
-book-version: 5
-title: "¡Aprende a programar como un bicho raro! v5"
+book-version: 6
+title: "¡Aprende a programar como un bicho raro! v6"
 subtitle: "Programas que no deberías escribir. Características de los lenguajes que sí deberías entender."
 author:
   - Jim Lehmer

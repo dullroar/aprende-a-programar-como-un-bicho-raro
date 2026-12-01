@@ -49,6 +49,7 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(ROOT, "lessons", "book", "locale"))
 import apply as ap  # noqa: E402
 import catalog  # noqa: E402
+import edition_blocks  # noqa: E402
 import enpath  # noqa: E402
 import invariants  # noqa: E402
 import inventory  # noqa: E402
@@ -454,8 +455,9 @@ class Translator:
         po_path = po_path or ap.po_path_for(rel)
         entries = {e.msgctxt: e for e in ap.load_po(po_path)} if os.path.isfile(po_path) else {}
         emitted = 0
+        replaced = edition_blocks.replaced_ids(rel, root=ROOT)      # an edition block prints these instead: nothing to translate
         for i, item in enumerate(seg.segments()):
-            if i + 1 < start:
+            if i + 1 < start or item.id in replaced:
                 continue
             entry = entries.get(item.id)
             if entry is not None and entry.msgstr.strip() and "fuzzy" not in entry.flags:
@@ -504,10 +506,11 @@ class Translator:
         res = {"file": rel, "po": po_path, "segments": len(items), "accepted": 0, "needs_revision": 0,
                "skipped": 0, "calls": 0, "stopped": None, "next_index": None, "register_pending": []}
         calls = 0
+        replaced = edition_blocks.replaced_ids(rel, root=ROOT)      # an edition block prints these instead: nothing to translate
         for i, b in enumerate(items):
             n = i + 1
             e = by_id[b.id]
-            done = bool(e.msgstr.strip()) and "fuzzy" not in e.flags
+            done = (bool(e.msgstr.strip()) and "fuzzy" not in e.flags) or b.id in replaced
             if n < start or done or ("fuzzy" in e.flags and e.msgstr.strip() and not redo_fuzzy):
                 res["skipped"] += 1
                 continue

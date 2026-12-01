@@ -373,9 +373,9 @@ msgid "⟦SEP_0003⟧ **CMake** ⟦SEP_0004⟧ No ⟦CODE_0001⟧ quantifier, lo
 msgstr "⟦SEP_0003⟧ **CMake** ⟦SEP_0004⟧ Sin cuantificador ⟦CODE_0001⟧, *lookahead* ni referencia inversa ⟦SEP_0005⟧ Prueba literal de 41-⟦CODE_0002⟧; el sujeto y el patrón se reconstruyen a partir de las capturas del último paso ⟦SEP_0006⟧ Trabaja dentro de los límites de la regex más débil ⟦SEP_0007⟧"
 
 #: lessons/problems-overcome.md:96
-msgctxt "s-6b8136a68527-0073"
-msgid "⟦SEP_0004⟧ **PCRE2** ⟦SEP_0005⟧ The optimizer might skip callouts; the JIT does not support them ⟦SEP_0006⟧ ⟦CODE_0001⟧, ⟦CODE_0002⟧, ⟦CODE_0003⟧; no JIT ⟦SEP_0007⟧ Know what the optimizer may elide ⟦SEP_0008⟧"
-msgstr "⟦SEP_0004⟧ **PCRE2** ⟦SEP_0005⟧ El optimizador puede omitir los *callouts*; el JIT no los admite ⟦SEP_0006⟧ ⟦CODE_0001⟧, ⟦CODE_0002⟧, ⟦CODE_0003⟧; sin JIT ⟦SEP_0007⟧ Conoce lo que el optimizador puede omitir ⟦SEP_0008⟧"
+msgctxt "s-f9ed09bf900d-0073"
+msgid "⟦SEP_0004⟧ **PCRE2** ⟦SEP_0005⟧ The optimizer might skip callouts ⟦SEP_0006⟧ ⟦CODE_0001⟧, ⟦CODE_0002⟧, ⟦CODE_0003⟧; the interpreter, not the JIT ⟦SEP_0007⟧ Know what the optimizer may elide ⟦SEP_0008⟧"
+msgstr "⟦SEP_0004⟧ **PCRE2** ⟦SEP_0005⟧ El optimizador puede omitir los *callouts* ⟦SEP_0006⟧ ⟦CODE_0001⟧, ⟦CODE_0002⟧, ⟦CODE_0003⟧; el intérprete, no el JIT ⟦SEP_0007⟧ Conoce lo que el optimizador puede omitir ⟦SEP_0008⟧"
 
 #: lessons/problems-overcome.md:97
 msgctxt "s-88954dd6247a-0074"

@@ -2,11 +2,21 @@
 
 *¡Aprende a programar como un bicho raro!* está numerado desde **v3**, para que puedas ver qué edición añadió qué. Las ediciones anteriores no estaban numeradas. Cada publicación añade aquí una sección, la más reciente primero. El número de edición vive en [`metadata.yaml`](metadata.yaml) (`book-version`) y en la portada; `build.py` comprueba que coincidan con este archivo.
 
+## v6
+
+Una estructura nueva con cuatro partes, números de capítulo que coinciden en los tres documentos, una rúbrica corregida, correcciones que surgieron de la lectura en frío de la edición en español y una referencia a esa edición.
+
+La edición en español sigue la edición inglesa v6 en el commit fijado en `translation/source.json`.
+
+- **La estructura.** El libro tiene cuatro partes: la de Conceptos, la de Lenguajes, la de Patrones y problemas y la de Práctica. El título de una parte no tiene número. La introducción, las cuatro páginas de índice ("Por objetivo", "Por concepto de informática", "Por lenguaje", "Por patrón de solución") y el índice final no tienen número. Los 10 capítulos de concepto se imprimen como capítulos 1 a 10 y las 15 lecciones de lenguaje, como capítulos 11 a 25. "Problemas superados" y "Problemas de bloqueo" son los capítulos 26 y 27, y los ejercicios y el solucionario, los capítulos 28 y 29. Antes de esta versión, los números seguían el orden de los archivos y contaban la introducción y las páginas de índice.
+- **Los mismos números en los tres documentos.** Las guías de estudio y el programa del curso usan los números de capítulo del libro. La compilación del programa del curso los toma de la misma estructura que la compilación del libro, así que no pueden desalinearse.
+- **La rúbrica corregida.** La rúbrica marca cinco dimensiones con B (la bitácora de predicciones), de 2 puntos cada una, así que una entrada vale 10 puntos. El texto anterior decía cuatro dimensiones y 8 puntos.
+- **Correcciones de la lectura en frío de la edición en español.** Las etiquetas de `ObjectDataProvider` y del rehacer y reiniciar de GNU Make ahora son "garantizado" en todas partes (el truco es usarlos como bucle). Se corrigieron el texto sobre el JIT de PCRE2, el del inicializador de `for` en JavaScript y C#, las referencias cruzadas del capítulo 10 y el texto sobre "tres sustratos".
+- **Una referencia a la edición en español.** En la edición inglesa, un párrafo en español está cerca del inicio del README, del libro, de las guías de estudio y del programa del curso. Esta edición imprime en ese lugar un párrafo en inglés que apunta al original.
+
 ## v5
 
 Objetivos declarados, resultados para cada capítulo y lección, un eje de seguridad, una ruta de posgrado y correcciones que surgieron de la traducción al español.
-
-La edición en español sigue la edición inglesa v5 en el commit fijado en `translation/source.json`.
 
 - **Los objetivos y un mapa de los tres documentos.** La introducción declara ahora los tres objetivos del libro: un panorama de la informática, el hábito de leer un programa como lo haría un adversario y pensar sin las restricciones habituales. Una tabla muestra los tres documentos (el libro, las guías de estudio y el programa del curso) y cómo usar cada uno.
 - **Resultados de cada capítulo y lección.** Cada capítulo y cada lección de lenguaje cierra su apertura con tres resultados: "Al terminar este capítulo, podrás:". Algunos están marcados como habilidades de seguridad.

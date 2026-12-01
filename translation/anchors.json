@@ -172,7 +172,7 @@
      "es": "Por qué existe",
      "es_id": "por-qué-existe",
      "level": 2,
-     "line": 10
+     "line": 11
     },
     {
      "en": "Psst, hey kid",
@@ -180,7 +180,7 @@
      "es": "Pst, oye, tú",
      "es_id": "pst-oye-tú",
      "level": 2,
-     "line": 20
+     "line": 21
     },
     {
      "en": "Want to learn from it?",
@@ -188,7 +188,7 @@
      "es": "¿Quieres aprender de él?",
      "es_id": "quieres-aprender-de-él",
      "level": 2,
-     "line": 28
+     "line": 29
     },
     {
      "en": "Ready to play?",
@@ -196,7 +196,7 @@
      "es": "¿Listo para jugar?",
      "es_id": "listo-para-jugar",
      "level": 2,
-     "line": 34
+     "line": 35
     },
     {
      "en": "The results so far",
@@ -204,7 +204,7 @@
      "es": "Los resultados hasta ahora",
      "es_id": "los-resultados-hasta-ahora",
      "level": 2,
-     "line": 38
+     "line": 39
     },
     {
      "en": "Disclaimer",
@@ -212,7 +212,7 @@
      "es": "Aviso legal",
      "es_id": "aviso-legal",
      "level": 2,
-     "line": 46
+     "line": 47
     },
     {
      "en": "Repository layout",
@@ -220,7 +220,7 @@
      "es": "Estructura del repositorio",
      "es_id": "estructura-del-repositorio",
      "level": 2,
-     "line": 95
+     "line": 96
     }
    ],
    "map": {
@@ -1207,7 +1207,7 @@
      "es": "Control de publicación del PDF",
      "es_id": "control-de-publicación-del-pdf",
      "level": 2,
-     "line": 22
+     "line": 23
     },
     {
      "en": "Diagrams",
@@ -1215,7 +1215,7 @@
      "es": "Diagramas",
      "es_id": "diagramas",
      "level": 2,
-     "line": 67
+     "line": 68
     },
     {
      "en": "Metadata-driven chapters",
@@ -1223,7 +1223,7 @@
      "es": "Capítulos dirigidos por metadatos",
      "es_id": "capítulos-dirigidos-por-metadatos",
      "level": 2,
-     "line": 106
+     "line": 107
     },
     {
      "en": "Links",
@@ -1231,7 +1231,7 @@
      "es": "Enlaces",
      "es_id": "enlaces",
      "level": 3,
-     "line": 124
+     "line": 125
     },
     {
      "en": "Reproducible builds",
@@ -1239,7 +1239,7 @@
      "es": "Compilaciones reproducibles",
      "es_id": "compilaciones-reproducibles",
      "level": 3,
-     "line": 128
+     "line": 129
     },
     {
      "en": "When an entry is added (for maintainers)",
@@ -1247,7 +1247,7 @@
      "es": "Cuando se añade una entrada (para mantenedores)",
      "es_id": "cuando-se-añade-una-entrada-para-mantenedores",
      "level": 3,
-     "line": 134
+     "line": 135
     },
     {
      "en": "Guide impact review",
@@ -1255,7 +1255,7 @@
      "es": "Revisión del impacto en las guías",
      "es_id": "revisión-del-impacto-en-las-guías",
      "level": 3,
-     "line": 140
+     "line": 141
     },
     {
      "en": "Building the study guides",
@@ -1263,7 +1263,7 @@
      "es": "Compilación de las guías de estudio",
      "es_id": "compilación-de-las-guías-de-estudio",
      "level": 2,
-     "line": 152
+     "line": 153
     },
     {
      "en": "Building the curriculum",
@@ -1271,7 +1271,7 @@
      "es": "Compilación del programa del curso",
      "es_id": "compilación-del-programa-del-curso",
      "level": 2,
-     "line": 170
+     "line": 171
     }
    ],
    "map": {
@@ -1298,12 +1298,20 @@
      "line": 1
     },
     {
+     "en": "v6",
+     "en_id": "v6",
+     "es": "v6",
+     "es_id": "v6",
+     "level": 2,
+     "line": 5
+    },
+    {
      "en": "v5",
      "en_id": "v5",
      "es": "v5",
      "es_id": "v5",
      "level": 2,
-     "line": 5
+     "line": 15
     },
     {
      "en": "v4",
@@ -1311,7 +1319,7 @@
      "es": "v4",
      "es_id": "v4",
      "level": 2,
-     "line": 14
+     "line": 24
     },
     {
      "en": "v3",
@@ -1319,14 +1327,15 @@
      "es": "v3",
      "es_id": "v3",
      "level": 2,
-     "line": 29
+     "line": 39
     }
    ],
    "map": {
     "book-versions": "versiones-del-libro",
     "v3": "v3",
     "v4": "v4",
-    "v5": "v5"
+    "v5": "v5",
+    "v6": "v6"
    }
   },
   "lessons/book/editorial-audit.md": {
@@ -3617,7 +3626,7 @@
      "es": "Tres documentos",
      "es_id": "tres-documentos",
      "level": 3,
-     "line": 103
+     "line": 105
     },
     {
      "en": "A word of caution",
@@ -3625,7 +3634,7 @@
      "es": "Una advertencia",
      "es_id": "una-advertencia",
      "level": 2,
-     "line": 113
+     "line": 115
     }
    ],
    "map": {

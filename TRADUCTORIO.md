@@ -105,3 +105,19 @@ Guarda en `loop/CONFIG.yaml` los modelos y ajustes de razonamiento disponibles. 
 Al iniciar una iteración, el script registra la tarea, el nivel y el modelo solicitado. Al terminar, registra el modelo que informó la CLI. Investiga las discrepancias y la falta de evidencia antes de atribuir los resultados a un modelo. `tools/model_report.py` sale con estado 1 si algún modelo informado difiere del solicitado. Una ejecución también puede listar modelos auxiliares, como uno ligero dentro de una iteración de nivel estándar, así que compara el modelo informado y no todos los que aparecen. Conserva el registro bruto de la iteración y vincula el registro de uso con la tarea, el commit y la procedencia de la traducción. El registro recoge tiempos, resultados, los recuentos disponibles de tokens y caché, evidencia del costo y unidades de trabajo como palabras o segmentos.
 
 `python3 tools/model_report.py` agrupa los datos disponibles por agente, modelo, nivel, esfuerzo de razonamiento y tipo de tarea. Compara la tasa de finalización, el tiempo, los tokens y el costo por tarea terminada o por cada 1,000 palabras del original. Usa también los recuentos por segmento cuando estén disponibles. Vincula los reintentos, los avances parciales y las correcciones surgidas de la revisión con las tareas originales para estimar el costo total del trabajo aceptado. Compara lotes de tamaño y dificultad similares y lee los hallazgos junto con el gasto. Un importe informado por el proveedor, una estimación en créditos y un costo de suscripción sin desglose ofrecen distintos grados de evidencia. Si falta el costo, trátalo como desconocido aunque el informe muestre cero. Mantén provisional cualquier clasificación por costo.
+
+## El párrafo que apunta a la otra edición
+
+La fuente en inglés tiene un párrafo en español cerca del inicio del README y de cada documento (el libro, las guías de estudio y el programa del curso). Empieza con las palabras "¿Prefieres leer en español?", así que quien traduce puede encontrarlo con una búsqueda.
+
+- Quien traduce no traduce este párrafo.
+- Una edición lo reemplaza por un párrafo en inglés que apunta al mismo documento en inglés: README con README, libro con libro, guías con guías, programa del curso con *curriculum*.
+- Cada edición nueva añade a la fuente en inglés su propio párrafo, en su propio idioma. Lo hace con una solicitud de incorporación de cambios (*pull request*).
+
+## La estructura del libro
+
+El libro tiene cuatro partes: la Parte I, Conceptos; la Parte II, Lenguajes; la Parte III, Patrones y problemas; y la Parte IV, Práctica. El título de una parte es un encabezado sin número.
+
+Estas secciones no tienen número: la introducción, las cuatro páginas de índice (la página de objetivos y los mapas de los conceptos, de los lenguajes y de los patrones) y el índice del final. Los 10 capítulos de concepto se imprimen como capítulos 1 a 10, y los demás capítulos siguen en orden.
+
+Una edición conserva los mismos números de capítulo que el libro en inglés. Así, una referencia como "capítulo 8" significa el mismo capítulo en todas las ediciones.

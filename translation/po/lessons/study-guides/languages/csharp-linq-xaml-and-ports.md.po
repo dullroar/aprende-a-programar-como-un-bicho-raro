@@ -651,9 +651,9 @@ msgid "⟦SEP_0003⟧ ⟦CODE_0001⟧ operators translate to SQL until ⟦CODE_0
 msgstr "⟦SEP_0003⟧ Los operadores ⟦CODE_0001⟧ se traducen a SQL hasta ⟦CODE_0002⟧ y luego se ejecutan en memoria ⟦SEP_0004⟧ **permitido por la implementación** ⟦SEP_0005⟧ Comportamiento del proveedor: lo que EF Core puede traducir es cosa suya, y un límite mal colocado cambia dónde se ejecuta el trabajo. ⟦SEP_0006⟧"
 
 #: lessons/study-guides/languages/csharp-linq-xaml-and-ports.md:217
-msgctxt "s-c4b9f7ee29dc-0125"
-msgid "⟦SEP_0003⟧ ⟦CODE_0001⟧ runs ⟦CODE_0002⟧ methods at parse time ⟦SEP_0004⟧ **accidentally exploited** ⟦SEP_0005⟧ The XAML README classifies it so. WPF documents a declarative UI. Running a program is a side effect of how the parser constructs objects. ⟦SEP_0006⟧"
-msgstr "⟦SEP_0003⟧ ⟦CODE_0001⟧ ejecuta métodos ⟦CODE_0002⟧ en el momento del análisis sintáctico ⟦SEP_0004⟧ **aprovechado por accidente** ⟦SEP_0005⟧ El README de XAML lo clasifica así. WPF documenta una interfaz de usuario declarativa. Ejecutar un programa es un efecto secundario de cómo el analizador sintáctico construye los objetos. ⟦SEP_0006⟧"
+msgctxt "s-a868d7c0332a-0125"
+msgid "⟦SEP_0004⟧ ⟦CODE_0001⟧ runs ⟦CODE_0002⟧ methods at parse time ⟦SEP_0005⟧ **guaranteed** ⟦SEP_0006⟧ WPF documents that ⟦CODE_0003⟧ calls the named method when the XAML loads. The stunt is the use: the documentation does not show it as a program. ⟦SEP_0007⟧"
+msgstr "⟦SEP_0004⟧ ⟦CODE_0001⟧ ejecuta métodos ⟦CODE_0002⟧ en el momento del análisis sintáctico ⟦SEP_0005⟧ **garantizado** ⟦SEP_0006⟧ WPF documenta que ⟦CODE_0003⟧ llama al método indicado cuando se carga el XAML. El truco es el uso: la documentación no lo presenta como un programa. ⟦SEP_0007⟧"
 
 #: lessons/study-guides/languages/csharp-linq-xaml-and-ports.md:218
 msgctxt "s-15dffce29401-0126"
