@@ -1,0 +1,6 @@
+# chapters of the fixture
+intro.md
+goals.md
+cs/README.md
+cs/01-a.md
+cs/02-b.md

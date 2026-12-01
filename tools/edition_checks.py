@@ -87,6 +87,7 @@ CHECKS = [
     ("E16", "No English question in a plain text block"),
     ("E17", "A link text that quotes a title is the exact title of its target"),
     ("E18", "The four paragraphs that point to the English original (decision D1 of plan bow-es), exact, and no Spanish pointer"),
+    ("E19", "A numbered chapter reference with a link names the printed number of the linked chapter"),
 ]
 
 
@@ -782,6 +783,50 @@ def check_e18(ctx, out):
             sections = re.findall(r'<section class="otheredition"[^>]*>.*?</section>', text, re.S)
             if [re.sub(r"[ \t]+\n", "\n", x) for x in sections] != [html]:
                 fail(out, "E18", rel, 0, "%s: the section of the pointer paragraph is not the exact text of the decision" % name)
+
+# E19 (plan bow-es, step a01). The reference has an optional label ("Cap.", "capítulo", "capítulos", "Caps.") and a number.
+# The number must be the printed number of the chapter that the link names. The printed numbers come from
+# lessons/book/chapters.txt: the order of the chapters, without the introduction, the four maps and the back index.
+E19_REFERENCE = re.compile(r"\[(?:(?:Cap\.|Caps\.|[Cc]ap[íi]tulos?|Ch|Chs|[Cc]hapters?) )?(\d+)\]\(([^)\s#]+\.md)(?:#[^)]*)?\)")
+E19_UNNUMBERED = ("lessons/intro.md", "lessons/goals.md", "lessons/cs/README.md", "lessons/languages/README.md",
+                  "lessons/patterns.md", "lessons/index.md")
+
+
+def _printed_numbers(ctx):
+    """{path of a chapter relative to the root: its printed number, or None}, or {} if the tree has no chapter list."""
+    listing = "lessons/book/chapters.txt"
+    if not ctx.exists(listing):
+        return {}
+    skip = {ctx.es(name)[len("lessons/"):] for name in E19_UNNUMBERED}
+    numbers, n = {}, 0
+    for line in ctx.read(listing).splitlines():
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        if line in skip:
+            numbers["lessons/" + line] = None
+        else:
+            n += 1
+            numbers["lessons/" + line] = n
+    return numbers
+
+
+def check_e19(ctx, out):
+    """A reference such as [Cap. 4](../informatica/01-x.md) or [4](x.md) in a table must name the number that the printed
+    book shows for the linked chapter. A link to a file that is not a chapter is not checked. Code blocks are skipped."""
+    numbers = _printed_numbers(ctx)
+    if not numbers:
+        return
+    for rel in ctx.corpus():
+        prose, _ = scan(ctx.read(rel))
+        for n, line in prose:
+            for m in E19_REFERENCE.finditer(line):
+                full = os.path.normpath(os.path.join(os.path.dirname(rel), m.group(2)))
+                if full not in numbers:
+                    continue
+                if numbers[full] != int(m.group(1)):
+                    fail(out, "E19", rel, n, "chapter reference %s: %s prints as chapter %s"
+                         % (m.group(0), full, numbers[full] if numbers[full] is not None else "no number"))
 
 
 FUNCS = {cid: globals()["check_" + cid.lower()] for cid, _ in CHECKS}
