@@ -8,6 +8,12 @@ Para una lectura avanzada con trazas y experimentos, consulta la [guía de estud
 
 En COBOL, el control reside en el destino de un `GO TO` que `ALTER` puede cambiar. En Forth, reside en la posición de lectura del intérprete, `>in`, que el programa puede mover hacia atrás. En GNU Make, reside en el conjunto de archivos que existen. La compilación se reinicia cuando se vuelve a generar un makefile. En XAML, reside en el orden de los elementos del documento. Cada mecanismo es una *continuación* disfrazada: el resto del cómputo se guarda en algo distinto de un marco de pila. Este capítulo te da el vocabulario: programación estructurada, recursión, puntos fijos, corrutinas, continuaciones y código automodificable. Termina con una idea sobre *cuándo* se ejecuta el código: los relojes lógicos, que miden el tiempo contando eventos. Las entradas de tar la usan. En otro capítulo de esta parte verás los eventos, las funciones de devolución de llamada (*callback*) y el bucle de eventos, donde otro componente invoca tu código.
 
+**Al terminar este capítulo, podrás:**
+
+- Nombrar dónde guarda una entrada su control (el destino de un `GO TO`, la posición de lectura, el conjunto de archivos que existen) y trazar un paso de ese control.
+- Explicar una continuación como el resto del cómputo guardado en algo distinto de un marco de pila, y dar un ejemplo.
+- Predecir qué cambia en el paso siguiente cuando el código reescribe su propio destino de salto o cuando una compilación se reinicia.
+
 ## Flujo de control
 
 El flujo de control es el orden en que se ejecutan los pasos de un programa. Los pasos pueden ejecutarse en secuencia, tomar una rama, repetirse, llamar y retornar o saltar. Es una idea aparte porque "¿qué pasa después?" es una pregunta distinta de "¿cuáles son los datos?". La mayoría de los lenguajes sueldan el flujo de control a dos piezas: el *contador de programa* y la *pila de llamadas*. Las entradas de este repositorio lo sueltan y lo guardan en otro sitio. En COBOL vive en el destino de un `GO TO`. En Forth vive en la posición de lectura del intérprete de texto. En Make vive en qué archivos existen. Verlo cambiar de sitio es la mejor forma de entender que puedes nombrarlo.
@@ -32,7 +38,7 @@ El flujo de control es el orden en que se ejecutan los pasos de un programa. Los
 | [`cobol-weird`](../../src/cobol-weird/README.md) | COBOL | demuestra | Que un programa puede reescribir su propio flujo de control y que la programación estructurada facilita trazar esos cambios. |
 | [`find-gnu`](../../src/find-gnu/README.md) | find, SQLite | demuestra | Que los extras de GNU para find (profundidad de ruta, marcas de tiempo de los archivos, expresiones regulares y un perfilador integrado) pueden reemplazar una tabla entera de ramas, y que el optimizador de find no tiene nada que reordenar cuando cada rama termina en un efecto secundario. |
 | [`find-posix`](../../src/find-posix/README.md) | find, SQLite | demuestra | Que un recorrido de directorios puede ser un bucle y un programa: find cava el árbol que está recorriendo, y la ruta al directorio actual es toda la máquina. |
-| [`forth`](../../src/forth/README.md) | Forth | demuestra | Que un lenguaje de pila necesita un `begin ... until` y una tubería para ser un programa completo. |
+| [`forth`](../../src/forth/README.md) | Forth | demuestra | Que este programa en Forth necesita un `begin ... until` y una tubería para ser un programa completo. |
 | [`forth-weird`](../../src/forth-weird/README.md) | Forth | demuestra | Que la posición de análisis del intérprete de texto es un contador de programa si lo permites, y que la pila de datos puede ser la única memoria de un programa. |
 | [`GoChallenge1`](../../src/GoChallenge1/README.md) | Go | demuestra | Que un solo `for` de tres partes con un cuerpo vacío puede ejecutar todo el programa en Go. |
 | [`haskell-weird`](../../src/haskell-weird/README.md) | Haskell | demuestra | Que leer una lista perezosa puede dirigir un programa cuando forzar cada elemento tiene un efecto secundario. |
@@ -67,7 +73,7 @@ El flujo de control es el orden en que se ejecutan los pasos de un programa. Los
 
 ## El contador de programa
 
-El contador de programa es un registro que guarda la dirección de la siguiente instrucción. Tras cada paso avanza una posición, salvo que un salto le asigne otra. Existe porque una máquina necesita saber "¿dónde estoy?". Todo intérprete tiene uno, aunque lleve otro nombre. En [`forth-weird`](../../src/forth-weird/README.md) ese papel lo cumple `>in`, la posición de lectura del intérprete de texto en la línea actual. El programa *mueve `>in` hacia atrás* para repetirse. En [`cobol-weird`](../../src/cobol-weird/README.md) es el destino de un `GO TO`.
+El contador de programa es un registro que guarda la dirección de la siguiente instrucción. Tras cada paso avanza, salvo que un salto le asigne otra. En un modelo de índice de instrucciones, avanza una posición. En una máquina con direcciones de bytes, avanza el ancho de la instrucción. `>in` avanza por el texto. Existe porque una máquina necesita saber "¿dónde estoy?". Todo intérprete tiene uno, aunque lleve otro nombre. En [`forth-weird`](../../src/forth-weird/README.md) ese papel lo cumple `>in`, la posición de lectura del intérprete de texto en la línea actual. El programa *mueve `>in` hacia atrás* para repetirse. En [`cobol-weird`](../../src/cobol-weird/README.md) es el destino de un `GO TO`.
 
 - **Usa esta idea cuando:** depures o escribas un intérprete, un depurador o una máquina virtual. En esos casos tiene sentido consultar el valor que responde a "¿dónde estoy?".
 - **Evítalo cuando:** el código común de una aplicación necesite acceder directamente al contador.

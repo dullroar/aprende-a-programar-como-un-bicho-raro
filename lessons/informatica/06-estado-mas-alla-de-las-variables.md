@@ -8,6 +8,12 @@ Si un lenguaje no tiene variables o si no se te permite usarlas, ¿dónde puede 
 
 Ninguno de estos mecanismos parece un "estado" como lo parece una variable, pero todos lo son. En los conceptos que siguen verás dónde puede esconderse: en la pila de llamadas, en la pila como estructura de datos, en el ámbito y en la vinculación. También en las clausuras (*closure*, una función junto con su entorno), en el código como datos, en la reflexión, en los grafos de dependencias y en los disparadores de bases de datos. También en la serialización: cómo escribir un programa o un estado como bytes y qué hace falta para volver a leerlo y ejecutarlo. El primer concepto es el propio estado. La lección es un hábito: para cada programa, pregunta *¿dónde vive?* Encontrarás una tabla con las respuestas de las entradas en [Por objetivo](../objetivos.md).
 
+**Al terminar este capítulo, podrás:**
+
+- Nombrar dónde guarda un programa lo que recuerda cuando no tiene variables (una pila de marcas, texto reescrito, archivos en disco, capturas de expresiones regulares).
+- Explicar una clausura como una función más su entorno, y predecir qué recuerda todavía después de que retorna la función que la creó.
+- Explicar qué hace falta para leer de nuevo un programa o un estado serializado y ejecutarlo, y por qué ese paso necesita una comprobación.
+
 ## Estado
 
 El estado es todo lo que un programa recuerda entre un paso y otro. Sin él, no se podría calcular nada. La pregunta interesante es *dónde vive*: en variables, en una pila, en el montón, en un archivo, en una base de datos, en una variable de entorno o en la red. El primer objetivo de este libro es hacer esa pregunta sobre cada programa. Las respuestas aquí sorprenden. El estado vive en el destino de un `GO TO`, en una línea de texto, en los archivos que existen en el disco, en las capturas de una expresión regular, en el texto de las funciones, en el flujo de entrada y en la profundidad de la recursión de los disparadores. Mira la tabla en [Por objetivo](../objetivos.md).
@@ -123,7 +129,7 @@ Solo puedes acceder a la cima. Apilar agrega un elemento en la cima y desapilar 
 
 | Entrada | Lenguaje | Cómo se relaciona | Qué enseña |
 | --- | --- | --- | --- |
-| [`forth`](../../src/forth/README.md) | Forth | demuestra | Que un lenguaje de pila necesita un `begin ... until` y una tubería para ser un programa completo. |
+| [`forth`](../../src/forth/README.md) | Forth | demuestra | Que este programa en Forth necesita un `begin ... until` y una tubería para ser un programa completo. |
 | [`forth-weird`](../../src/forth-weird/README.md) | Forth | demuestra | Que la posición de análisis del intérprete de texto es un contador de programa si lo permites, y que la pila de datos puede ser la única memoria de un programa. |
 | [`regex-dotnet`](../../src/regex-dotnet/README.md) | C#, Regular expressions | demuestra | Que una expresión regular puede usar una pila para contar. |
 
@@ -133,7 +139,7 @@ El *ámbito* es la parte de un programa donde un nombre es visible. El *enlace* 
 
 ```mermaid
 flowchart TB
-    accTitle: El ámbito fija dónde se busca un nombre. El enlace es el valor al que remite el nombre
+    accTitle: El ámbito fija dónde se busca un nombre y el enlace une el nombre con el valor al que remite
     accDescr: Dos recuadros anidados. El ámbito exterior enlaza x con 10 e y con 20. El ámbito interior, dibujado dentro del exterior, enlaza x con 99. La expresión x más y se evalúa en el ámbito interior. La búsqueda de x encuentra primero x igual a 99 en el ámbito interior. Esa x oculta la del ámbito exterior. La búsqueda de y no encuentra nada en el ámbito interior, así que sigue hacia afuera y encuentra y igual a 20. El resultado es 99 más 20, que da 119.
     subgraph OUT["Ámbito exterior"]
         direction TB

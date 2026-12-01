@@ -26,4 +26,10 @@ flowchart TB
 
 Los valores del 1 al 5 son solo una muestra. La llamada por necesidad de Haskell *recuerda* un valor evaluado. En cambio, una canalización enumerable diferida suele recalcularlo cada vez que la enumeras. APL suele evaluar un arreglo entero, así que se parece más a la fila de evaluación inmediata. La imagen compara estrategias sin reproducir la traza exacta de ninguna entrada.
 
+**Al terminar este capítulo, podrás:**
+
+- Predecir cuánto de una secuencia se calcula con evaluación inmediata, perezosa y diferida cuando el consumidor pide solo un prefijo.
+- Explicar por qué `reduce` no puede detenerse antes, y qué hace en su lugar un cortocircuito o un plegado perezoso.
+- Explicar por qué, cuando una lista perezosa hace entrada y salida, leer la lista es lo que hace el trabajo.
+
 {{table:evaluation}}

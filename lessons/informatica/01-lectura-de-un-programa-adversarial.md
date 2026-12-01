@@ -8,6 +8,12 @@ Los programas de este libro son *adversariales* a propósito: se comportan como 
 
 Este capítulo presenta el modelo de seguridad del lector. Propone dos hábitos. Primero, **lee el programa raro al lado de su versión ordinaria**: [`cobol`](../../src/cobol/README.md) junto a [`cobol-weird`](../../src/cobol-weird/README.md) y [`haskell`](../../src/haskell/README.md) junto a [`haskell-weird`](../../src/haskell-weird/README.md). La diferencia te muestra el costo exacto de la pirueta. Segundo, **pregunta qué clase de promesa respalda cada truco**: comportamiento garantizado, permitido por la implementación o aprovechado por accidente (consulta la [introducción](../introduccion.md#tres-tipos-de-conocimiento)). Los temas que siguen son las ideas de seguridad y revisión que sustentan esos hábitos. Entre ellas está la que ilustran las entradas de tar: la autoridad proviene del comando que ejecuta un programa y no de los datos que lee ([Capacidad y autoridad](01-lectura-de-un-programa-adversarial.md#capacidad-y-autoridad)).
 
+**Al terminar este capítulo, podrás:**
+
+- Explicar por qué un programa no confiable solo se puede estudiar con seguridad dentro del entorno aislado, y nombrar el hábito de revisión que aplicas antes de ejecutarlo.
+- Compare a weird entry with its ordinary sibling and state what the stunt costs.
+- Clasificar un truco como garantizado, permitido por la implementación o aprovechado por accidente, y explicar por qué la autoridad viene del comando que ejecuta un programa y no de los datos que lee.
+
 ## Modelo de amenazas
 
 Un modelo de amenazas responde cuatro preguntas sencillas. ¿Qué protegemos? ¿Quién podría atacarlo? ¿Cómo podría hacerlo? ¿Qué haremos al respecto? Existe porque nadie puede defenderse de "todo". Te defiendes de una lista, y esa lista es el modelo de amenazas. Los equipos lo usan para decidir dónde gastar el tiempo de revisión y qué protecciones añadir. Este repositorio da la vuelta a la pregunta habitual. El código es lo que *no* es de fiar (una solicitud de cambios de un desconocido), y lo que protegemos es la máquina de quien revisa. Por eso [`CONTRIBUTING.md`](../../CONTRIBUTING.md) pide un script de comprobación que se ejecute en un sistema desechable y sin red.

@@ -21,6 +21,12 @@ La imagen muestra las cuatro partes sin nombrar ningún componente físico: el e
 
 El primer objetivo de este libro es precisamente que adquieras ese hábito: *identifica la máquina que se esconde en el lenguaje*. Una máquina de pila, una máquina de registros y un sistema de reescritura pueden computar lo mismo, pero guardan su memoria en lugares distintos. Los conceptos de este capítulo te dan el vocabulario: sistemas de transición, semántica operacional (estado, un paso a la vez), máquinas de Turing, algoritmos de Márkov y completitud de Turing. Hay otra pregunta: ¿qué parte de un diseño *computa* y qué parte solo decide qué se ejecuta después ([Cálculo frente a orquestación](02-que-cuenta-como-maquina.md#cálculo-frente-a-orquestación))? El capítulo "Estado más allá de las variables" retoma la pregunta que más importa en este repositorio: ¿dónde vive el estado?
 
+**Al terminar este capítulo, podrás:**
+
+- Nombrar el estado, el paso permitido, la representación y el invariante de la máquina que se esconde en una notación, como un motor de expresiones regulares, un grafo de dependencias de Make o un búfer de editor.
+- Explicar por qué la completitud de Turing no necesita un procesador, instrucciones de máquina ni entrada y salida explícitas.
+- Clasificar una parte de un diseño como cálculo o como orquestación ([Cálculo frente a orquestación](02-que-cuenta-como-maquina.md#cálculo-frente-a-orquestación)).
+
 ## Modelos de cómputo
 
 Un modelo de cómputo describe con precisión qué significa "computar": en qué consiste un paso y qué memoria existe. No puedes demostrar nada sobre "una computadora" en términos generales. Por eso necesitas reglas sencillas que te permitan razonar. Entonces puedes preguntar "¿qué puede calcular este modelo y con qué rapidez?". Algunos modelos conocidos son la máquina de Turing, el cálculo lambda, las máquinas de registros y los sistemas de reescritura de cadenas de texto. En este capítulo seguimos un hábito sencillo: **nombra la máquina**. Cuando un motor de expresiones regulares, una herramienta de compilación o un archivo de marcado empiece a computar, pregunta en qué clase de máquina se ha convertido.
@@ -167,7 +173,7 @@ Lee el dibujo de arriba abajo. `ADD` no dice dónde están sus entradas: desapil
 
 | Entrada | Lenguaje | Cómo se relaciona | Qué enseña |
 | --- | --- | --- | --- |
-| [`forth`](../../src/forth/README.md) | Forth | demuestra | Que un lenguaje de pila necesita un `begin ... until` y una tubería para ser un programa completo. |
+| [`forth`](../../src/forth/README.md) | Forth | demuestra | Que este programa en Forth necesita un `begin ... until` y una tubería para ser un programa completo. |
 | [`forth-weird`](../../src/forth-weird/README.md) | Forth | demuestra | Que la posición de análisis del intérprete de texto es un contador de programa si lo permites, y que la pila de datos puede ser la única memoria de un programa. |
 
 ## Máquinas de registros y máquinas de contadores

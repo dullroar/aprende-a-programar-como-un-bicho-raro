@@ -26,3 +26,23 @@ msgstr "Toda abstracción oculta algo y tarde o temprano lo que oculta sale a la
 msgctxt "s-e75467f36996-0003"
 msgid "These ideas explain the three tags used in every lesson. **Guaranteed** means the specification promises it. **Implementation-permitted** means one implementation allows it. **Accidentally exploited** means it works, and nobody promised it. The concepts below give you the vocabulary for each: leaky abstractions, undefined and unspecified behavior, portability, optimizers, Hyrum's law, time complexity, ReDoS and reproducibility (writing down every input so that the same sources give the same result)."
 msgstr "Estas ideas explican las tres etiquetas que usa cada lección. **Garantizado** significa que la especificación lo promete. **Permitido por la implementación** significa que una implementación lo permite. **Aprovechado por accidente** significa que funciona y nadie lo prometió. Los conceptos que siguen te dan el vocabulario: abstracciones con fugas, comportamiento indefinido y no especificado, portabilidad, optimizadores, ley de Hyrum, complejidad temporal y ReDoS (denegación de servicio por expresiones regulares). También incluyen la reproducibilidad: anotar toda entrada de datos para que las mismas fuentes den el mismo resultado."
+
+#: lessons/cs-source/chapters/08-abstraction-leaks-and-implementation-dependence.md:10
+msgctxt "s-1b775604dc67-0004"
+msgid "**After this chapter you can:**"
+msgstr "**Al terminar este capítulo, podrás:**"
+
+#: lessons/cs-source/chapters/08-abstraction-leaks-and-implementation-dependence.md:12
+msgctxt "s-1dc4a74aa6bd-0005"
+msgid "Classify a behavior as guaranteed, implementation-permitted or accidentally exploited, and name the evidence for your answer."
+msgstr "Clasificar un comportamiento como garantizado, permitido por la implementación o aprovechado por accidente, y nombrar la evidencia de tu respuesta."
+
+#: lessons/cs-source/chapters/08-abstraction-leaks-and-implementation-dependence.md:13
+msgctxt "s-2a67307ff340-0006"
+msgid "Explain why a regex that is fast on every test can take a year on one bad input, and why that input is a denial-of-service risk (ReDoS)."
+msgstr "Explicar por qué una expresión regular rápida en todas las pruebas puede tardar un año con una sola entrada mala, y por qué esa entrada es un riesgo de denegación de servicio (ReDoS)."
+
+#: lessons/cs-source/chapters/08-abstraction-leaks-and-implementation-dependence.md:14
+msgctxt "s-064c1dfded39-0007"
+msgid "Explain Hyrum's law, and why an optimizer may remove code that the language says nobody can see."
+msgstr "Explicar la ley de Hyrum, y por qué un optimizador puede eliminar código que, según el lenguaje, nadie puede ver."

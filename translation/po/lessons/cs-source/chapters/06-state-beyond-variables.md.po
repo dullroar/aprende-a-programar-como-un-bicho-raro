@@ -26,3 +26,23 @@ msgstr "Si un lenguaje no tiene variables o si no se te permite usarlas, ¿dónd
 msgctxt "s-4ec95355b6d9-0003"
 msgid "None of these looks like \"state\" in the way that a variable does, and every one of them is. The concepts below are the places where it can hide: the call stack, the stack as a data structure, scope and binding, closures (a function plus its environment), code as data, reflection, dependency graphs, database triggers and serialization (a program or a state written down as bytes, and what it takes to read it back and run it). The first concept is state itself, and the lesson is a habit: for every program, ask *where does it live?* You will find a table of the entries' answers in [By goal](⟦DEST_0001⟧)."
 msgstr "Ninguno de estos mecanismos parece un \"estado\" como lo parece una variable, pero todos lo son. En los conceptos que siguen verás dónde puede esconderse: en la pila de llamadas, en la pila como estructura de datos, en el ámbito y en la vinculación. También en las clausuras (*closure*, una función junto con su entorno), en el código como datos, en la reflexión, en los grafos de dependencias y en los disparadores de bases de datos. También en la serialización: cómo escribir un programa o un estado como bytes y qué hace falta para volver a leerlo y ejecutarlo. El primer concepto es el propio estado. La lección es un hábito: para cada programa, pregunta *¿dónde vive?* Encontrarás una tabla con las respuestas de las entradas en [Por objetivo](⟦DEST_0001⟧)."
+
+#: lessons/cs-source/chapters/06-state-beyond-variables.md:10
+msgctxt "s-1b775604dc67-0004"
+msgid "**After this chapter you can:**"
+msgstr "**Al terminar este capítulo, podrás:**"
+
+#: lessons/cs-source/chapters/06-state-beyond-variables.md:12
+msgctxt "s-1431b8389c73-0005"
+msgid "Name where a program keeps what it remembers when it has no variables (a stack of marks, rewritten text, files on disk, regex captures)."
+msgstr "Nombrar dónde guarda un programa lo que recuerda cuando no tiene variables (una pila de marcas, texto reescrito, archivos en disco, capturas de expresiones regulares)."
+
+#: lessons/cs-source/chapters/06-state-beyond-variables.md:13
+msgctxt "s-faa69ac1bfa2-0006"
+msgid "Explain a closure as a function plus its environment, and predict what it still remembers after its creator returns."
+msgstr "Explicar una clausura como una función más su entorno, y predecir qué recuerda todavía después de que retorna la función que la creó."
+
+#: lessons/cs-source/chapters/06-state-beyond-variables.md:14
+msgctxt "s-cb2e89c41f19-0007"
+msgid "Explain what it takes to read a serialized program or state back and run it, and why that step needs a check."
+msgstr "Explicar qué hace falta para leer de nuevo un programa o un estado serializado y ejecutarlo, y por qué ese paso necesita una comprobación."

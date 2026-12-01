@@ -7,6 +7,12 @@ Cada entrada de este libro responde una pregunta: **¿quién decide qué se ejec
 
 Eso suena a una ventana con botones, pero es una forma general de organizar el flujo de control. Este libro la muestra con ejemplos pequeños y sin trucos ocultos. [[entry:javascript-events]] usa solo diez escuchadores de eventos en un emisor. Un escuchador es una función que se registra para un evento y el emisor anuncia el evento. No hay ninguna sentencia de bucle. Los demás capítulos muestran cómo un contador, una demanda o una reescritura decide qué código se ejecuta. Este muestra qué cambia cuando la que decide es una *notificación*.
 
+**Al terminar este capítulo, podrás:**
+
+- Nombrar quién decide qué se ejecuta a continuación en un bucle, en una canalización perezosa y en una versión por eventos del mismo trabajo.
+- Predecir el orden en que se ejecutan las retrollamadas en la traza de un emisor, incluida una retrollamada que vuelve a emitir.
+- Explicar cuándo la falta de contrapresión hace que los eventos sean la herramienta equivocada.
+
 ## ¿Quién decide qué se ejecuta después?
 
 Las entradas dan tres respuestas para la misma tarea (dejar de sacar tarjetas cuando el total pasa de 40):
@@ -44,7 +50,7 @@ Una ejecución de [[entry:javascript-events]] con tres tarjetas de 19 horas. `>n
 <done <finished <total-updated <card-saved <card-created <generate   <- turn 4: card 3 (57 hours)
 ```
 
-El anidamiento muestra la pila de llamadas. Dentro de un turno, los eventos son *llamadas*: `card-created` se ejecuta dentro de `generate` y `generate` no puede retornar hasta que termine esa llamada. Entre turnos, la pila queda vacía y el bucle de eventos retoma el control. El diagrama:
+El anidamiento muestra la pila de llamadas. Dentro de un turno, los eventos son *llamadas*: `card-created` se ejecuta dentro de `generate` y `generate` no puede retornar hasta que termine esa llamada. Entre turnos, la pila queda vacía y el bucle de eventos retoma el control. El diagrama es una vista simplificada: no incluye la llamada a `total-updated`.
 
 ```mermaid
 sequenceDiagram
@@ -71,7 +77,7 @@ Las fuentes son la [documentación de `events`](https://nodejs.org/api/events.ht
 - **`emit()` es síncrono.** Los escuchadores de eventos se ejecutan en el orden en que se registraron, antes de que `emit` retorne. La documentación lo promete. No ocurre por accidente.
 - **El nombre `error` es especial.** Si no hay un escuchador de eventos, `emit('error', e)` *lanza* `e`. Si no hay un escuchador para cualquier otro nombre, no pasa nada.
 - **Cada `emit` usa una copia de la lista de escuchadores de eventos.** Si un escuchador quita o agrega escuchadores, cambia lo que hará el *siguiente* emit. La emisión en curso no cambia.
-- **Los temporizadores, los trabajos inmediatos y las microtareas tienen un orden** que quizá no esperas. Cuando termina el código actual, Node ejecuta las funciones de devolución de llamada de `process.nextTick` y luego las de las promesas (microtareas). Después recorre el bucle de eventos: primero los temporizadores vencidos, luego las funciones de devolución de llamada de entrada y salida, después las de `setImmediate` y así sucesivamente. Si el módulo principal llama a `setTimeout(fn, 0)` y `setImmediate(fn)`, *no hay garantía* de cuál se ejecuta primero: depende de cuánto tardó en arrancar el proceso. Dentro de una función de devolución de llamada de entrada y salida, `setImmediate` siempre se ejecuta primero. Este comportamiento depende de la implementación. Es del tipo que describe [[hyrums-law]]. Por eso [[entry:javascript-events]] usa solo `setImmediate` y nunca depende del orden entre los dos.
+- **Los temporizadores, los trabajos inmediatos y las microtareas tienen un orden** que quizá no esperas. Cuando termina el código actual, Node ejecuta las retrollamadas de `process.nextTick` y luego las de las promesas (microtareas). Ese es el orden en un módulo de CommonJS. En un módulo ES, las retrollamadas de las promesas se ejecutan primero. Después, Node recorre el bucle de eventos: primero los temporizadores vencidos, luego las retrollamadas de entrada y salida, después las de `setImmediate` y así sucesivamente. Si el módulo principal llama a `setTimeout(fn, 0)` y `setImmediate(fn)`, *no hay garantía* de cuál se ejecuta primero: depende de cuánto tardó en arrancar el proceso. Dentro de una retrollamada de entrada y salida, `setImmediate` siempre se ejecuta primero. Este comportamiento depende de la implementación. Es del tipo que describe [[hyrums-law]]. Por eso [[entry:javascript-events]] usa solo `setImmediate` y nunca depende del orden entre los dos.
 - **Un `try` alrededor de `emit` no captura el fallo de un escuchador de eventos `async`.** El escuchador devuelve una promesa y `emit` ya retornó. La opción `captureRejections` convierte ese rechazo en un evento `error`.
 - **Alguien debe hacerse cargo de los escuchadores de eventos.** Un escuchador que nadie retira puede mantener vivo un objeto entero. Node avisa cuando un evento tiene más de diez escuchadores, porque eso suele indicar una fuga. Un temporizador o un trabajo inmediato pendiente puede impedir que el proceso termine. Al terminar, [[entry:javascript-events]] retira todos los escuchadores. Su laboratorio comprueba que no quede ningún temporizador ni trabajo inmediato.
 
