@@ -5,7 +5,7 @@ Run me when: you change Spanish text, a heading, a link or a locale string, and 
 still reads as a Spanish book. Also run me before a commit of a content step (use --only with the check ids).
 
 Usage:
-  python3 -I tools/edition_checks.py                 run all 14 checks
+  python3 -I tools/edition_checks.py                 run all the checks
   python3 -I tools/edition_checks.py --only E01,E05  run only those checks
   python3 -I tools/edition_checks.py --list          print one line for each check: id and title
   python3 -I tools/edition_checks.py --summary       print only the count of failures of each check
@@ -86,6 +86,7 @@ CHECKS = [
     ("E15", "A quote of the frozen family regex-pcre2 agrees with its source"),
     ("E16", "No English question in a plain text block"),
     ("E17", "A link text that quotes a title is the exact title of its target"),
+    ("E18", "The four paragraphs that point to the English original (decision D1 of plan bow-es), exact, and no Spanish pointer"),
 ]
 
 
@@ -717,6 +718,70 @@ def check_e17(ctx, out):
                 if difflib.SequenceMatcher(None, low, form).ratio() >= TITLE_NEAR:
                     fail(out, "E17", rel, n, "link text is not the title of its target: [%s] -> %s (title: %s)"
                          % (text, target, title))
+
+
+# E18 (plan bow-es, step u01). Decision D1 of plans/bow-es/records/d01-decisions.md: the edition prints one paragraph in
+# English near the front of the README and of each document. These are the four texts, copied from the decision (the
+# `d01-...` lines). They are the only English paragraphs that the edition prints on purpose, and this check allows them
+# by their exact text. The Spanish paragraph of the English source (the one that asks "¿Prefieres leer en español?")
+# is never printed.
+POINTER_SPANISH = "¿Prefieres leer en español?"
+POINTER_MARK = "Prefer to read in English?"
+_LEARN = "https://github.com/dullroar/learn-programming-the-weird-way"
+POINTERS = {       # English path of the file -> (decision line, the paragraph as the decision gives it)
+    "README.md": ("d01-readme", "**Prefer to read in English?** This is the Spanish edition of *Learn Programming the Weird Way!* "
+                                "The original English project starts at its [README](%s#readme)." % _LEARN),
+    "lessons/front-matter.md": ("d01-book", "**Prefer to read in English?** This book is the Spanish edition of "
+                                            "[*Learn Programming the Weird Way!*](%s/blob/HEAD/learn-programming-the-weird-way.pdf)" % _LEARN),
+    "lessons/study-guides/front-matter.md": ("d01-guides", "**Prefer to read in English?** These study guides are the Spanish edition of the "
+                                                           "[*Learn Programming the Weird Way!* study guides](%s/blob/HEAD/learn-programming-the-weird-way-study-guides.pdf)" % _LEARN),
+    "lessons/curriculum/front-matter.md": ("d01-course", "**Prefer to read in English?** This course document is the Spanish edition of the "
+                                                         "[*Learn Programming the Weird Way!* curriculum](%s/blob/HEAD/curriculum.pdf)" % _LEARN),
+}
+
+
+def _pointer_html(markdown):
+    """The HTML of a front-matter pointer paragraph: the decision text as one section of the title-page files."""
+    text = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", markdown)
+    text = re.sub(r"\[((?:[^\[\]]|\*[^*]+\*)+)\]\(([^)]+)\)", lambda m: '<a href="%s">%s</a>' % (m.group(2), re.sub(r"\*([^*]+)\*", r"<em>\1</em>", m.group(1))), text)
+    text = re.sub(r"(?<![\w*])\*([^*]+)\*(?![\w*])", r"<em>\1</em>", text)
+    return '<section class="otheredition" lang="en">\n<p>%s</p>\n</section>' % text
+
+
+def check_e18(ctx, out):
+    homes = {ctx.es(en): en for en in POINTERS}
+    for rel in ctx.corpus():                       # the Spanish paragraph is nowhere, the English one only in its four files
+        text = ctx.read(rel)
+        for n, line in enumerate(text.splitlines(), 1):
+            if POINTER_SPANISH in line:
+                fail(out, "E18", rel, n, "the Spanish pointer paragraph of the English source must not be printed")
+            if POINTER_MARK in line and rel not in homes:
+                fail(out, "E18", rel, n, "the English pointer paragraph belongs to the four places of decision D1 only")
+    for en, (name, markdown) in POINTERS.items():
+        rel = ctx.es(en)
+        if not ctx.exists(rel):
+            fail(out, "E18", rel, 0, "file not found")
+            continue
+        text = ctx.read(rel)
+        if text.count(POINTER_MARK) != 1:
+            fail(out, "E18", rel, 0, "%s: the pointer paragraph must occur once (found %d)" % (name, text.count(POINTER_MARK)))
+            continue
+        if en == "README.md":
+            lines = text.split("\n")
+            at = [i for i, ln in enumerate(lines) if ln == markdown]
+            if not at:
+                fail(out, "E18", rel, 0, "%s: no line has the exact text of the decision" % name)
+                continue
+            before = [ln for ln in lines[:at[0]] if ln.strip()]
+            if not before or not before[-1].startswith("<!--") or not before[-2].startswith("> **"):
+                fail(out, "E18", rel, at[0] + 1, "%s: the paragraph must follow the line with the count of challenges and its comment" % name)
+            elif lines[at[0] - 1].strip() or (at[0] + 1 < len(lines) and lines[at[0] + 1].strip()):
+                fail(out, "E18", rel, at[0] + 1, "%s: the paragraph must stand alone, with an empty line before and after it" % name)
+        else:
+            html = _pointer_html(markdown)
+            sections = re.findall(r'<section class="otheredition"[^>]*>.*?</section>', text, re.S)
+            if [re.sub(r"[ \t]+\n", "\n", x) for x in sections] != [html]:
+                fail(out, "E18", rel, 0, "%s: the section of the pointer paragraph is not the exact text of the decision" % name)
 
 
 FUNCS = {cid: globals()["check_" + cid.lower()] for cid, _ in CHECKS}

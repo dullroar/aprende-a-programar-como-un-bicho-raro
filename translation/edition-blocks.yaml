@@ -13,42 +13,42 @@
 # closing section tag, so it cannot sit inside the section. Step b01 (the build) decides how it prints.
 - id: credit-book
   file: lessons/front-matter.md
-  after: s-64c1fd02217f-0001
+  after: s-52c1f058d50f-0001
   order: 2
-  text: "Edición en español de *Learn Programming the Weird Way!* (v5), de Jim Lehmer y Ken Astl. Traducción y adaptación hechas con modelos de lenguaje."
+  text: "Edición en español de *Learn Programming the Weird Way!* (v6), de Jim Lehmer y Ken Astl. Traducción y adaptación hechas con modelos de lenguaje."
   decision: d06-credit
   reason: The Spanish edition names the English book and its authors on the copyright page.
 - id: license-note-book
   file: lessons/front-matter.md
-  after: s-64c1fd02217f-0001
+  after: s-52c1f058d50f-0001
   order: 1
   text: "Esta traducción de la licencia es informativa. El texto vinculante es el archivo `LICENSE`, en inglés."
   decision: c02-identity
   reason: The Spanish MIT text is a courtesy translation, and the English file is the binding text.
 - id: credit-guides
   file: lessons/study-guides/front-matter.md
-  after: s-e5aad20b832e-0001
+  after: s-db8db70a9285-0001
   order: 2
-  text: "Edición en español de *Learn Programming the Weird Way!* (v5), de Jim Lehmer y Ken Astl. Traducción y adaptación hechas con modelos de lenguaje."
+  text: "Edición en español de *Learn Programming the Weird Way!* (v6), de Jim Lehmer y Ken Astl. Traducción y adaptación hechas con modelos de lenguaje."
   decision: d06-credit
   reason: The Spanish edition names the English book and its authors on the copyright page.
 - id: license-note-guides
   file: lessons/study-guides/front-matter.md
-  after: s-e5aad20b832e-0001
+  after: s-db8db70a9285-0001
   order: 1
   text: "Esta traducción de la licencia es informativa. El texto vinculante es el archivo `LICENSE`, en inglés."
   decision: c02-identity
   reason: The Spanish MIT text is a courtesy translation, and the English file is the binding text.
 - id: credit-curriculum
   file: lessons/curriculum/front-matter.md
-  after: s-c0fba093e50b-0000
-  text: "Edición en español de *Learn Programming the Weird Way!* (v5), de Jim Lehmer y Ken Astl. Traducción y adaptación hechas con modelos de lenguaje. El texto vinculante de la licencia es el archivo `LICENSE`, en inglés."
+  after: s-9ea28a35c922-0000
+  text: "Edición en español de *Learn Programming the Weird Way!* (v6), de Jim Lehmer y Ken Astl. Traducción y adaptación hechas con modelos de lenguaje. El texto vinculante de la licencia es el archivo `LICENSE`, en inglés."
   decision: d06-credit
   reason: The Spanish edition names the English book and its authors on the title page.
 - id: versions-source-line
   file: lessons/book/VERSIONS.md
-  after: s-ae695da2fa9b-0003
-  text: "La edición en español sigue la edición inglesa v5 en el commit fijado en `translation/source.json`."
+  after: s-7cddb6861f2b-0003
+  text: "La edición en español sigue la edición inglesa v6 en el commit fijado en `translation/source.json`."
   decision: c02-identity
   reason: The version history says which English version and commit the Spanish edition follows.
 - id: bicho-house-word
@@ -81,3 +81,24 @@
   text: "Una clausura (*closure*) es una función que conserva las variables del lugar donde se creó. Una retrollamada (*callback*) es una función que otro componente invoca cuando corresponde, por ejemplo al emitir un evento."
   decision: c15-course-plan
   reason: The two definitions leave the table cells of weeks 9 and 10 and stand in one sentence under the table.
+# The paragraph that points to the other edition (decision D1 of plan bow-es). The English source prints a Spanish paragraph
+# ("a pointer to this edition") at these three places. The edition does not print it: the block below takes its place and
+# prints the English paragraph of decision D1. `replaces` names the English segment that is not printed.
+- id: pointer-book
+  file: lessons/front-matter.md
+  replaces: s-9d92aedf63ea-0002
+  text: "<section class=\"otheredition\" lang=\"en\">\n<p><strong>Prefer to read in English?</strong> This book is the Spanish edition of <a href=\"https://github.com/dullroar/learn-programming-the-weird-way/blob/HEAD/learn-programming-the-weird-way.pdf\"><em>Learn Programming the Weird Way!</em></a></p>\n</section>"
+  decision: d01-book
+  reason: The edition prints the English paragraph of decision D1, not the Spanish paragraph of the English source.
+- id: pointer-guides
+  file: lessons/study-guides/front-matter.md
+  replaces: s-ee6adb9a8883-0002
+  text: "<section class=\"otheredition\" lang=\"en\">\n<p><strong>Prefer to read in English?</strong> These study guides are the Spanish edition of the <a href=\"https://github.com/dullroar/learn-programming-the-weird-way/blob/HEAD/learn-programming-the-weird-way-study-guides.pdf\"><em>Learn Programming the Weird Way!</em> study guides</a></p>\n</section>"
+  decision: d01-guides
+  reason: The edition prints the English paragraph of decision D1, not the Spanish paragraph of the English source.
+- id: pointer-course
+  file: lessons/curriculum/front-matter.md
+  replaces: s-b3ed3a95c3d6-0001
+  text: "<section class=\"otheredition\" lang=\"en\">\n<p><strong>Prefer to read in English?</strong> This course document is the Spanish edition of the <a href=\"https://github.com/dullroar/learn-programming-the-weird-way/blob/HEAD/curriculum.pdf\"><em>Learn Programming the Weird Way!</em> curriculum</a></p>\n</section>"
+  decision: d01-course
+  reason: The edition prints the English paragraph of decision D1, not the Spanish paragraph of the English source.

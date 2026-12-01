@@ -22,7 +22,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "locale"))            # never name a package `locale`: it would shadow the stdlib module
 import catalog                                              # the locale catalog (needs PyYAML, like the rest of the book tooling)
 
-IDENTITY_KEYS = ("language_tag", "repo_url", "branch", "book_title", "book_stem", "study_guides_stem", "curriculum_stem", "toc_title")
+IDENTITY_KEYS = ("language_tag", "repo_url", "branch", "book_title", "book_stem", "study_guides_stem", "curriculum_stem", "toc_title", "pointer_urls")
 LANG = DEFAULT_WEB_BASE = DEFAULT_BRANCH = None
 IDENTITY = {}
 
@@ -110,9 +110,12 @@ def other_editions():
 def foreign_repo_links(html):
     """Links of a built document (HTML text) that point into ANOTHER edition's repository, for example a Spanish PDF whose links
     go to the English repository. Returns the sorted URLs; an empty list is good. A prefix match is made on a path boundary,
-    so `.../learn-programming-the-weird-way-extras` is not mistaken for `.../learn-programming-the-weird-way`."""
-    bad = set()
+    so `.../learn-programming-the-weird-way-extras` is not mistaken for `.../learn-programming-the-weird-way`.
+    The URLs of `identity.pointer_urls` (the paragraphs that point to the other edition) are not reported; the match is exact."""
+    bad, pointers = set(), set(IDENTITY["pointer_urls"].split())      # the pointer paragraphs of decision D1 (plan bow-es) are the one allowed link: exact URLs only
     for url in re.findall(r'(?:href|src)\s*=\s*"([^"]+)"', html):
+        if url in pointers:
+            continue
         for base in other_editions():
             if url == base or url.startswith(base + "/") or url.startswith(base + "#") or url.startswith(base + "?"):
                 bad.add(url)

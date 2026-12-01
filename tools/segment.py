@@ -384,7 +384,7 @@ class Segmentation:
     def original_lines(self):
         return [ln for b in self.blocks for ln in b.lines]
 
-    def reassemble(self, targets=None, extra=None):
+    def reassemble(self, targets=None, extra=None, replace=None):
         """Rebuild the file. `targets` maps segment id -> translated MASKED text (default: identity).
 
         Each target is checked with invariant I2 before it is unmasked; a failing target raises ValueError.
@@ -392,9 +392,16 @@ class Segmentation:
         `extra` (edition blocks, tools/edition_blocks.py) maps a place to a list of lines to add: a segment id (the lines
         follow that segment; the next block must be blank or absent), `START` (before the first body block that is not
         blank) or `END` (after the last block that is not blank). Nothing else in the output changes.
+
+        `replace` maps a segment id to the lines (one marker line) that stand in place of that segment: the segment is not
+        rendered, whatever its target is (edition blocks with `replaces`, tools/edition_blocks.py).
         """
         targets = targets or {}
         extra = extra or {}
+        replace = replace or {}
+        unknown = set(replace) - {b.id for b in self.blocks if b.translate}
+        if unknown:
+            raise ValueError("replaced segment ids that are not segments of the file: %s" % ", ".join(sorted(unknown)))
         unknown = set(targets) - {b.id for b in self.segments()}
         if unknown:
             raise ValueError("targets for unknown segment ids: %s" % ", ".join(sorted(unknown)))
@@ -415,6 +422,8 @@ class Segmentation:
                 out.extend(self._render_mermaid(b, targets, mk))
             elif not b.translate:
                 out.extend(b.lines)
+            elif b.id in replace:
+                out.append(replace[b.id])
             else:
                 tgt = targets.get(b.id, b.masked)
                 problems = mask.check_placeholders(b.masked, tgt)

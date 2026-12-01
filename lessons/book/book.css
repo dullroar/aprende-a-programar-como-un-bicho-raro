@@ -12,6 +12,8 @@ h1 { font-size: 22pt; margin-top: 0; break-before: page; }
 h2 { font-size: 15pt; margin-top: 1.6em; }
 h3 { font-size: 12pt; }
 h1, h2, h3, h4 { break-after: avoid; }
+/* A part title ("Part I: Concepts") is an unnumbered top-level heading; the map or chapter that opens the part follows on the next page. */
+h1.part { font-size: 30pt; text-align: center; padding-top: 30%; break-after: page; }
 
 /* Code: DejaVu Sans Mono carries the APL glyphs; wrap long lines instead of running off the page. */
 code, pre, pre code { font-family: "DejaVu Sans Mono", monospace; font-size: 8.6pt; }
@@ -38,6 +40,7 @@ header#title-block-header { display: none; }
 .book-authors { font: 16pt/1.6 "DejaVu Sans", sans-serif; }
 .copyrightpage { font-size: 8.5pt; line-height: 1.4; break-after: page; padding-top: 12cm; }
 .copyrightpage p { margin: 0 0 .8em; }
+.otheredition { font-size: 10pt; break-after: page; padding-top: 2cm; }
 nav#TOC { break-after: page; }
 nav#TOC ul { list-style: none; padding-left: 1.2em; }
 nav#TOC > ul { padding-left: 0; }

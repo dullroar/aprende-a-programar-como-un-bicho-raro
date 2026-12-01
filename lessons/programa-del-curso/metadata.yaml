@@ -1,7 +1,7 @@
 ---
 # Metadatos de los documentos independientes del programa del curso. Misma forma que lessons/book/metadata.yaml y lessons/guias-de-estudio/metadata.yaml.
 # `companion-to` debe ser igual al título del libro: build.py falla cuando cambia la edición del libro, como recordatorio de revisar el plan.
-companion-to: "¡Aprende a programar como un bicho raro! v5"
+companion-to: "¡Aprende a programar como un bicho raro! v6"
 title: "¡Aprende a programar como un bicho raro! Programa del curso"
 subtitle: "Un curso de 16 semanas de informática con lenguajes raros"
 author:

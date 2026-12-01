@@ -210,6 +210,128 @@ class Check(unittest.TestCase):
         self.assertEqual(eb.check(), [])
 
 
+def replacing(segment, id_="fx-replace", text="Edition paragraph that stands in place of the second one."):
+    """A block that replaces a segment (plan bow-es, step u01: the paragraph that points to the other edition)."""
+    return {"id": id_, "file": REL, "replaces": segment, "text": text, "decision": "fixture", "reason": "Test."}
+
+
+class Replace(unittest.TestCase):
+    """An entry with `replaces`: the segment is not printed and the block stands in its place."""
+
+    def setUp(self):
+        self.sid = seg_id("Second paragraph")
+
+    def test_the_block_takes_the_place_of_the_segment(self):
+        out = apply([replacing(self.sid)])
+        self.assertIn("First paragraph de la página.\n\nEdition paragraph that stands in place of the second one.\n\n- First item", out.replace("Primer párrafo de la página.", "First paragraph de la página."))
+        self.assertNotIn("Segundo párrafo", out)
+        self.assertNotIn("Second paragraph", out)
+
+    def test_a_translation_of_the_replaced_segment_is_not_printed_either(self):
+        po = po_with_spanish()
+        self.assertTrue(any("Segundo" in e.msgstr for e in po))      # the PO has a msgstr for it, and it still does not print
+        self.assertNotIn("Segundo párrafo", apply([replacing(self.sid)], po))
+
+    def test_apply_twice_gives_the_same_text(self):
+        blocks = [replacing(self.sid)]
+        self.assertEqual(apply(blocks), apply(blocks))
+
+    def test_strip_gives_back_the_english_segment(self):
+        blocks = [replacing(self.sid)]
+        stripped = eb.strip_blocks(apply(blocks), REL, blocks, english=EN)
+        self.assertIn("Second paragraph of the page.\nStill the second paragraph.", stripped)
+        self.assertNotIn("Edition paragraph", stripped)
+
+    def test_a_finished_file_compares_with_the_english_text(self):
+        # the block carries a link that the English segment does not have: declared, it is no difference; undeclared, it is one (I4)
+        blocks = [replacing(self.sid, text="Edition paragraph with [a link](https://example.org/other).")]
+        finished = apply(blocks)
+        names = ("I2", "I4", "I5", "I6", "I11", "I13")
+        found = [f for f in invariants.check_files(EN, finished, REL, invariants.Context(), blocks) if f.inv in names]
+        self.assertEqual(found, [])
+        self.assertTrue([f for f in invariants.check_files(EN, finished, REL, invariants.Context(), []) if f.inv in names])
+
+    def test_a_replaced_segment_needs_no_msgstr(self):
+        po = ap.new_po(SEG, REL, identity=False)
+        for e in po:
+            e.msgstr = "Texto." if e.msgctxt != self.sid else ""
+        ctx = invariants.Context()
+        before = [f for f in invariants.check_po(EN, po, REL, ctx) if f.inv == "I16" and f.where == self.sid]
+        self.assertTrue(before)                      # untranslated, as the check always said
+        orig = eb.load
+        eb.load = lambda root=eb.ROOT, path=None: [replacing(self.sid) | {"file": REL}]
+        try:
+            after = [f for f in invariants.check_po(EN, po, REL, ctx) if f.inv == "I16" and f.where == self.sid]
+        finally:
+            eb.load = orig
+        self.assertEqual(after, [])
+
+    def test_replaced_ids(self):
+        entries_ = [replacing(self.sid), middle(seg_id("First paragraph"))]
+        self.assertEqual(eb.replaced_ids(REL, entries_), {self.sid})
+        self.assertEqual(eb.replaced_ids("other.md", entries_), set())
+
+    def test_an_unknown_segment_is_refused(self):
+        with self.assertRaises(ap.ApplyError):
+            apply([replacing("s-000000000000-0099")])
+
+
+class ReplaceShape(unittest.TestCase):
+    def root_with_po(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        d = os.path.join(tmp.name, "translation", "po")
+        os.makedirs(d)
+        po_with_spanish().save(os.path.join(d, REL + ".po"))
+        return tmp.name
+
+    def write_list(self, root, data):
+        with open(os.path.join(root, "translation", "edition-blocks.yaml"), "w", encoding="utf-8") as fh:
+            yaml.safe_dump(data, fh, allow_unicode=True)
+
+    def test_valid(self):
+        root = self.root_with_po()
+        self.write_list(root, [replacing(seg_id("Second paragraph"))])
+        self.assertEqual(eb.check(root), [])
+
+    def test_after_and_replaces_together_fail(self):
+        root = self.root_with_po()
+        both = replacing(seg_id("Second paragraph"))
+        both["after"] = "end"
+        self.write_list(root, [both])
+        self.assertTrue(any("exactly one of" in p for p in eb.check(root)))
+
+    def test_neither_fails(self):
+        root = self.root_with_po()
+        none = replacing(seg_id("Second paragraph"))
+        del none["replaces"]
+        self.write_list(root, [none])
+        self.assertTrue(any("exactly one of" in p for p in eb.check(root)))
+
+    def test_replaces_start_or_end_fails(self):
+        root = self.root_with_po()
+        self.write_list(root, [replacing("end")])
+        self.assertTrue(any("segment id" in p for p in eb.check(root)))
+
+    def test_an_orphan_replaced_id_fails(self):
+        root = self.root_with_po()
+        self.write_list(root, [replacing("s-aaaaaaaaaaaa-0042")])
+        self.assertTrue(any("orphan" in p for p in eb.check(root)))
+
+    def test_two_blocks_for_one_segment_fail(self):
+        root = self.root_with_po()
+        sid = seg_id("Second paragraph")
+        self.write_list(root, [replacing(sid, "a", "A."), replacing(sid, "b", "B.")])
+        self.assertTrue(any("more than one block" in p for p in eb.check(root)))
+
+    def test_a_block_after_the_replaced_segment_fails(self):
+        root = self.root_with_po()
+        sid = seg_id("Second paragraph")
+        self.write_list(root, [replacing(sid), middle(sid)])
+        self.assertTrue(any("follows the replaced segment" in p for p in eb.check(root)))
+
+
+
 class Fixture(unittest.TestCase):
     def test_fixture_list_is_valid_in_shape(self):
         data = yaml.safe_load(read("blocks.yaml"))

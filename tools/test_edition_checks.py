@@ -44,9 +44,27 @@ class EditionChecksTest(unittest.TestCase):
     def test_e17_exact_titles_and_descriptions_pass(self):
         self.assertEqual(run("E17", "pass"), [])
 
-    def test_list_has_17_checks(self):
+    def test_e18_pointer_paragraphs_exact(self):
+        # Plan bow-es, step u01 (decision D1): the four English paragraphs pass by their exact text. A Spanish pointer, a changed
+        # address, a wrong language mark and an English paragraph at a fifth place all fail.
+        self.assertEqual(run("E18", "pass"), [])
+        failures = run("E18", "fail")
+        self.assertEqual(sorted((f[1], f[2]) for f in failures), [
+            ("README.md", 8), ("lessons/front-matter.md", 0), ("lessons/other.md", 1), ("lessons/study-guides/front-matter.md", 0)])
+
+    def test_e18_texts_are_the_decision(self):
+        # The four texts of the check are the `d01-...` lines of the decision record, word for word.
+        record = os.path.join(os.path.dirname(HERE), "plans", "bow-es", "records", "d01-decisions.md")
+        if not os.path.isfile(record):
+            self.skipTest("no decision record in this tree")
+        with open(record, encoding="utf-8") as fh:
+            lines = {ln.split(": ", 1)[0]: ln.split(": ", 1)[1].rstrip("\n") for ln in fh if ln.startswith("d01-")}
+        for en, (name, markdown) in edition_checks.POINTERS.items():
+            self.assertEqual(lines[name], markdown, name)
+
+    def test_list_has_18_checks(self):
         ids = [cid for cid, _ in edition_checks.CHECKS]
-        self.assertEqual(ids, ["E%02d" % n for n in range(1, 18)])
+        self.assertEqual(ids, ["E%02d" % n for n in range(1, 19)])
         self.assertEqual(set(ids), set(edition_checks.FUNCS))
 
     def test_fixtures_exist(self):

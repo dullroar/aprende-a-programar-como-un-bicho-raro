@@ -180,9 +180,9 @@ def apply_text(text, po, rel_path="", cat=None, strict=True, blocks=None):
     marks = keep_mark_problems(rel_path, targets.values())
     if marks:
         raise ApplyError("; ".join(marks))
-    extra, fills = edition_blocks.plan(rel_path, edition_blocks.load(ROOT) if blocks is None else blocks)
+    extra, fills, replace = edition_blocks.plan(rel_path, edition_blocks.load(ROOT) if blocks is None else blocks)
     try:
-        out = seg.reassemble(targets, extra)
+        out = seg.reassemble(targets, extra, replace)
     except ValueError as e:
         raise ApplyError("%s: %s" % (rel_path, e)) from None
     out, kept = _protect_kept(out)

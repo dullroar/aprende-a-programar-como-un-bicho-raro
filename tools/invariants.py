@@ -653,6 +653,7 @@ def check_po(en_text, po, rel, ctx):
     except segment.SegmentError as e:
         return [Finding("I1", rel, "segmenter refused: %s" % e)]
     by_id = {s.id: s for s in seg.segments()}
+    replaced = edition_blocks.replaced_ids(rel)      # a segment that a declared block replaces needs no msgstr (it is never printed)
     seen = Counter(e.msgctxt for e in po)
     for sid, n in sorted(seen.items()):
         if n > 1:
@@ -666,7 +667,7 @@ def check_po(en_text, po, rel, ctx):
     done = {e.msgctxt: e for e in po if e.msgctxt in by_id and e.msgid == by_id[e.msgctxt].masked}
     for sid, s in by_id.items():
         e = done.get(sid)
-        if ctx.waived(sid, "I16"):
+        if ctx.waived(sid, "I16") or sid in replaced:
             continue
         if e is None:
             out.append(Finding("I16", sid, "segment has no PO entry (silently dropped)"))
@@ -858,9 +859,10 @@ def check_files(en_text, es_text, rel="", ctx=None, blocks=None):
     """File-level invariants for a finished Spanish file against its English source."""
     ctx = ctx or Context()
     out = [Finding("I1", rel, p) for p in segment.check_roundtrip(en_text, rel)]
+    raw_en = en_text
     en_text, es_text = segment.strip_generated(en_text), segment.strip_generated(es_text)   # the generator owns those lines
     en_text = wikipedia_map.rewrite_urls(en_text, wikipedia_map.cached_map(ROOT))     # the edition links the Spanish page where one exists (c14)
-    es_text = edition_blocks.strip_blocks(es_text, rel, blocks)       # a declared edition block (k02) is not a difference from the English
+    es_text = edition_blocks.strip_blocks(es_text, rel, blocks, english=raw_en)       # a declared edition block (k02) is not a difference from the English; a replacing block gives the English segment back
     out += [f._replace(where=f.where or rel) for f in i6(en_text, es_text)]
     out += i5(en_text, es_text, rel)
     out += i13_text(en_text, es_text, rel, ctx.dnt)
