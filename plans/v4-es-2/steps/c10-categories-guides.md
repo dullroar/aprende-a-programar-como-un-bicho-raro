@@ -23,9 +23,9 @@ touches:
 lane: none
 gate: test -s plans/v4-es-2/records/c10-traces.md && python3 -I tools/edition_checks.py --only E09 --paths lessons/guias-de-estudio && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
-claimed_by: ""
-claimed_at: ""
-evidence: "2026-11-30: E09 ok for lessons/guias-de-estudio (was 124 failures); verify --fast: all 21 guide files ok, tools tests ok (test_apply, test_invariants, test_segment, test_edition_checks) when lessons/book/diagrams has node_modules for I23 and none for the tool tests; secret_guard --tracked 0 findings; git diff --check clean. Record: plans/v4-es-2/records/c10-traces.md"
+claimed_by: claude sonnet
+claimed_at: "2026-12-01T06:41:37Z"
+evidence: gate passed 2026-12-01 (driver-verified)
 ---
 # Spanish card categories in the study guides, and traces that match the programs
 
