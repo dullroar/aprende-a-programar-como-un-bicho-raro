@@ -12,7 +12,7 @@ touches:
   - translation/decisions.md
   - plans/v4-es-2/steps/c12-diagram-labels.md
 lane: none
-gate: python3 -I tools/edition_checks.py --only E10 && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py && git diff --check
+gate: python3 -I tools/edition_checks.py --only E10 && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
 tier: light
 claimed_by: ""

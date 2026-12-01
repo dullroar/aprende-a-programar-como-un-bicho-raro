@@ -20,7 +20,7 @@ touches:
   - translation/decisions.md
   - plans/v4-es-2/steps/c02-identity.md
 lane: none
-gate: python3 -I tools/edition_checks.py --only E07,E08 && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py && git diff --check
+gate: python3 -I tools/edition_checks.py --only E07,E08 && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
 claimed_by: ""
 claimed_at: ""

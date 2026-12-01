@@ -18,7 +18,7 @@ touches:
   - translation/decisions.md
   - plans/v4-es-2/steps/c07-lesson-headings.md
 lane: none
-gate: python3 -I tools/edition_checks.py --only E05,E14 && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py && git diff --check
+gate: python3 -I tools/edition_checks.py --only E05,E14 && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
 claimed_by: ""
 claimed_at: ""
