@@ -1,6 +1,6 @@
 ---
 id: u01-repin
-status: blocked
+status: pending
 depends_on: [d02-open-work, r02-edition-checks]
 touches:
   - translation/source.json
@@ -22,6 +22,9 @@ touches:
   - SANDBOX-SETUP.md
   - src/**
   - plans/v4-es-2/steps/u01-repin.md
+  - translation/exception-register.jsonl
+  - translation/source-map.jsonl
+  - loop/CONFIG.yaml
 lane: none
 gate: test -s plans/v4-es-2/records/u01-repin.md && grep -Eq '^(new-pin: [0-9a-f]{40}|skipped: upstream-first is no)$' plans/v4-es-2/records/u01-repin.md && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
