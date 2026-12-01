@@ -17,7 +17,7 @@ Cuando termines, deberías poder:
 
 ## Antes de empezar
 
-**Modelo de seguridad.** Las tarjetas son datos ficticios marcados con **DEMO ONLY**. Aquí una notación puede causar efectos mediante Perl en un patrón, C en un *callout*, Tcl leído de una tabla o métodos de .NET invocados por XAML. Lee primero el código fuente y ejecútalo antes en un entorno aislado (*sandbox*) que limita el acceso al sistema anfitrión, por ejemplo `sandbox/container/run-image.sh src/regex-sed`. Trabaja con copias y ejecuta cualquier experimento con sed o con una expresión regular en una carpeta temporal ([Ejecutar cosas con seguridad](../../exercises.md#ejecutar-con-seguridad)).
+**Modelo de seguridad.** Las tarjetas son datos ficticios marcados con **DEMO ONLY**. Aquí una notación puede causar efectos mediante Perl en un patrón, C en un *callout*, Tcl leído de una tabla o métodos de .NET invocados por XAML. Lee primero el código fuente y ejecútalo antes en un entorno aislado (*sandbox*) que limita el acceso al sistema anfitrión, por ejemplo `sandbox/container/run-image.sh src/regex-sed`. Trabaja con copias y ejecuta cualquier experimento con sed o con una expresión regular en una carpeta temporal ([Ejecutar con seguridad](../../exercises.md#ejecutar-con-seguridad)).
 
 **Regla de predicción.** Antes de cada ejecución, escribe qué puede *representar* la notación y qué no. Después mira si el programa chocó con ese límite.
 

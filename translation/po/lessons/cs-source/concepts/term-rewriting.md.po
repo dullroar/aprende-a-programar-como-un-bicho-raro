@@ -45,4 +45,4 @@ msgstr "[Confluencia (reescritura abstracta)](⟦DEST_0001⟧)) (Wikipedia, en i
 #: lessons/cs-source/concepts/term-rewriting.md:15
 msgctxt "s-80033d693d30-0007"
 msgid "⟦MACRO_0001⟧ in \"What counts as a machine?\""
-msgstr "⟦MACRO_0001⟧ en \"¿Qué cuenta como una máquina?\""
+msgstr "⟦MACRO_0001⟧ en \"¿Qué cuenta como máquina?\""

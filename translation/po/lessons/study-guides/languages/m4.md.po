@@ -62,7 +62,7 @@ msgstr "**Modelo de seguridad.** Cada entrada escribe datos ficticios marcados c
 #: lessons/study-guides/languages/m4.md:26
 msgctxt "s-54222348a2c9-0008"
 msgid "Edit only copies ([Running things safely](⟦DEST_0001⟧)). You can pin the run with ⟦CODE_0002⟧. A pinned seed must be 1 to 2147483646."
-msgstr "Edita solo copias ([Ejecutar cosas de forma segura](⟦DEST_0001⟧)). Puedes fijar la ejecución con ⟦CODE_0002⟧. Una semilla fija debe ir de 1 a 2147483646."
+msgstr "Edita solo copias ([Ejecutar con seguridad](⟦DEST_0001⟧)). Puedes fijar la ejecución con ⟦CODE_0002⟧. Una semilla fija debe ir de 1 a 2147483646."
 
 #: lessons/study-guides/languages/m4.md:28
 msgctxt "s-f8e0a1cadc90-0009"

@@ -47,7 +47,7 @@ msgstr ""
 #: lessons/study-guides/concepts/state-and-control-beyond-variables.md:16
 msgctxt "s-0df4b1fffa4b-0005"
 msgid "**Scope limits.** The guide uses facts verified in the language guides and does not repeat their traces. It does not cover concurrency or the event loop (see [Events, callbacks and reactive control](⟦DEST_0001⟧)). Its source chapters are [What counts as a machine?](⟦DEST_0002⟧), [Control flow and continuations](⟦DEST_0003⟧) and [State beyond variables](⟦DEST_0004⟧). ⟦CODE_0005⟧ and AWK are cited here rather than given their own guide."
-msgstr "**Límites del alcance.** Esta guía usa hechos verificados en las guías de lenguaje y no repite sus trazas. No trata la concurrencia ni el bucle de eventos (consulta [Eventos, retrollamadas y control reactivo](⟦DEST_0001⟧)). Sus capítulos de origen son [¿Qué cuenta como una máquina?](⟦DEST_0002⟧), [Flujo de control y continuaciones](⟦DEST_0003⟧) y [Estado más allá de las variables](⟦DEST_0004⟧). ⟦CODE_0005⟧ y AWK se citan aquí en lugar de tener su propia guía."
+msgstr "**Límites del alcance.** Esta guía usa hechos verificados en las guías de lenguaje y no repite sus trazas. No trata la concurrencia ni el bucle de eventos (consulta [Eventos, retrollamadas y control reactivo](⟦DEST_0001⟧)). Sus capítulos de origen son [¿Qué cuenta como máquina?](⟦DEST_0002⟧), [Flujo de control y continuaciones](⟦DEST_0003⟧) y [Estado más allá de las variables](⟦DEST_0004⟧). ⟦CODE_0005⟧ y AWK se citan aquí en lugar de tener su propia guía."
 
 #: lessons/study-guides/concepts/state-and-control-beyond-variables.md:18
 msgctxt "s-d5bfdd7d989d-0006"
@@ -57,7 +57,7 @@ msgstr "Antes de empezar"
 #: lessons/study-guides/concepts/state-and-control-beyond-variables.md:20
 msgctxt "s-47f65dc793ba-0007"
 msgid "**Safety model.** The cards are fictional **⟦DNT_0001⟧** data. Programs can write to local scratch files or databases and can start processes. Read the source first and run it in the sandbox first, for example ⟦CODE_0002⟧. Work on copies ([Running things safely](⟦DEST_0003⟧))."
-msgstr "**Modelo de seguridad.** Las tarjetas son datos ficticios marcados con **⟦DNT_0001⟧**. Los programas pueden escribir en archivos o bases de datos locales de prueba y pueden iniciar procesos. Lee primero el código fuente y ejecútalo antes en un entorno aislado (*sandbox*) que limita el acceso al sistema anfitrión, por ejemplo ⟦CODE_0002⟧. Trabaja con copias ([Ejecutar cosas con seguridad](⟦DEST_0003⟧))."
+msgstr "**Modelo de seguridad.** Las tarjetas son datos ficticios marcados con **⟦DNT_0001⟧**. Los programas pueden escribir en archivos o bases de datos locales de prueba y pueden iniciar procesos. Lee primero el código fuente y ejecútalo antes en un entorno aislado (*sandbox*) que limita el acceso al sistema anfitrión, por ejemplo ⟦CODE_0002⟧. Trabaja con copias ([Ejecutar con seguridad](⟦DEST_0003⟧))."
 
 #: lessons/study-guides/concepts/state-and-control-beyond-variables.md:22
 msgctxt "s-6c097d3aba0d-0008"
@@ -307,7 +307,7 @@ msgstr "**Mira el estado en que se detiene.** En COBOL, ⟦CODE_0001⟧ contuvo 
 #: lessons/study-guides/concepts/state-and-control-beyond-variables.md:99
 msgctxt "s-690135dc2c88-0057"
 msgid "**Exactly 40.** A conforming entry has a fifth card available even though there are four different category names. A supply of four slots makes that impossible, as in XAML and the original four-name implementations ([Comparative machine design](⟦DEST_0001⟧) traces the fixes). The machine's *representation* decides what boundary it can express."
-msgstr "**Exactamente 40.** Una entrada conforme tiene disponible una quinta tarjeta aunque haya cuatro nombres de categoría distintos. Un suministro de cuatro ranuras lo hace imposible, como en XAML y en las implementaciones originales de cuatro nombres ([Diseño comparado de máquinas](⟦DEST_0001⟧) traza las correcciones). La *representación* de la máquina decide qué frontera puede expresar."
+msgstr "**Exactamente 40.** Una entrada conforme tiene disponible una quinta tarjeta aunque haya cuatro nombres de categoría distintos. Un suministro de cuatro ranuras lo hace imposible, como en XAML y en las implementaciones originales de cuatro nombres ([Diseño comparativo de máquinas](⟦DEST_0001⟧) traza las correcciones). La *representación* de la máquina decide qué frontera puede expresar."
 
 #: lessons/study-guides/concepts/state-and-control-beyond-variables.md:101
 msgctxt "s-405c1b857089-0058"
@@ -497,7 +497,7 @@ msgstr "**Lectura segura.** [Lectura de programas adversariales](⟦DEST_0001⟧
 #: lessons/study-guides/concepts/state-and-control-beyond-variables.md:151
 msgctxt "s-87fae675ebb6-0095"
 msgid "**In the book.** [What counts as a machine?](⟦DEST_0001⟧), [The program counter](⟦DEST_0002⟧), [Self-modifying code](⟦DEST_0003⟧), [State](⟦DEST_0004⟧) and [Dependency graphs](⟦DEST_0005⟧)."
-msgstr "**En el libro.** [¿Qué cuenta como una máquina?](⟦DEST_0001⟧), [El contador de programa](⟦DEST_0002⟧), [Código automodificable](⟦DEST_0003⟧), [Estado](⟦DEST_0004⟧) y [Grafos de dependencia](⟦DEST_0005⟧)."
+msgstr "**En el libro.** [¿Qué cuenta como máquina?](⟦DEST_0001⟧), [El contador de programa](⟦DEST_0002⟧), [Código automodificable](⟦DEST_0003⟧), [Estado](⟦DEST_0004⟧) y [Grafos de dependencia](⟦DEST_0005⟧)."
 
 #: lessons/study-guides/concepts/state-and-control-beyond-variables.md:153
 msgctxt "s-50944288ce61-0096"

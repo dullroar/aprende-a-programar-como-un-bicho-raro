@@ -65,7 +65,7 @@ msgstr "**Modelo de seguridad.** Cada entrada escribe datos ficticios marcados c
 #: lessons/study-guides/languages/cobol.md:28
 msgctxt "s-d11640be1ac4-0009"
 msgid "Work on a copy when an exercise asks you to edit (see [Running things safely](⟦DEST_0001⟧)). The output is random, so your numbers will differ from every number printed here. The properties will not."
-msgstr "Trabaja en una copia cuando un ejercicio te pida editar (consulta [Ejecutar cosas de forma segura](⟦DEST_0001⟧)). La salida es aleatoria, así que tus números serán distintos de todos los que se imprimen aquí. Las propiedades no cambiarán."
+msgstr "Trabaja en una copia cuando un ejercicio te pida editar (consulta [Ejecutar con seguridad](⟦DEST_0001⟧)). La salida es aleatoria, así que tus números serán distintos de todos los que se imprimen aquí. Las propiedades no cambiarán."
 
 #: lessons/study-guides/languages/cobol.md:30
 msgctxt "s-ca2da8f88156-0010"

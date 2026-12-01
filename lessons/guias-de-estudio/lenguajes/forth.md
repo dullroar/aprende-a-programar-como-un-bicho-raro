@@ -25,7 +25,7 @@ sandbox/container/run-image.sh src/forth
 sandbox/container/run-image.sh src/forth-weird
 ```
 
-Edita solo copias ([Cómo ejecutar los ejemplos de forma segura](../../exercises.md#ejecutar-con-seguridad)). Define `SANDBOX_TIMEOUT=30` en los ejercicios donde el bucle pueda continuar indefinidamente. Una ejecución que supere ese límite imprime `TIMEOUT after 30s`.
+Edita solo copias ([Ejecutar con seguridad](../../exercises.md#ejecutar-con-seguridad)). Define `SANDBOX_TIMEOUT=30` en los ejercicios donde el bucle pueda continuar indefinidamente. Una ejecución que supere ese límite imprime `TIMEOUT after 30s`.
 
 **Regla de predicción.** Anota la pila y el valor de `>in` que esperas antes de cada ejecución. Una traza que no predijiste enseña poco.
 
@@ -163,7 +163,7 @@ Ningún comportamiento de las entradas de Forth es solo aprovechado por accident
 - **La posición de lectura como estado de control.** [COBOL](cobol.md) guarda el siguiente paso en un destino de salto. [Make y CMake](make-y-cmake.md) lo guardan en qué archivos existen y en las capturas de regex. [Tcl](tcl.md) lo guarda en un disparador de base de datos. La guía de concepto [Estado y control más allá de las variables](../conceptos/estado-y-control-mas-alla-de-las-variables.md) los compara con una sola hoja de trabajo.
 - **Memoria sin nombres.** El programa raro de [Haskell](haskell.md) también guarda su total acumulado en un lugar sin nombre: dentro de la lista de tarjetas que construye. Allí cada tarjeta lee la anterior.
 - **Relectura del texto.** [m4](m4.md) vuelve a leer sus propias expansiones (reescaneo). Es el pariente, a nivel de texto, de "leer el mismo texto otra vez". [ed y Ex](ed-y-ex.md) ejecutan líneas desde un búfer, así que su contador de programa también es un dato.
-- **Guías de concepto.** [Cómo leer programas adversariales](../conceptos/lectura-de-programas-adversariales.md) y [Diseño comparado de máquinas](../conceptos/diseno-comparativo-de-maquinas.md).
+- **Guías de concepto.** [Cómo leer programas adversariales](../conceptos/lectura-de-programas-adversariales.md) y [Diseño comparativo de máquinas](../conceptos/diseno-comparativo-de-maquinas.md).
 - **En el libro.** [Forth](../../lenguajes/forth.md), [Máquinas de pila](../../informatica/02-que-cuenta-como-maquina.md#máquinas-de-pila) y [La pila como estructura de datos](../../informatica/06-estado-mas-alla-de-las-variables.md#la-pila-como-estructura-de-datos).
 
 ## Autoevaluación

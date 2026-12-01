@@ -62,7 +62,7 @@ msgstr "**Modelo de seguridad.** Cada entrada escribe datos ficticios de **⟦DN
 #: lessons/study-guides/languages/tar.md:27
 msgctxt "s-749aec91d11b-0008"
 msgid "Edit only copies ([Running things safely](⟦DEST_0001⟧)). You can write an archive with chosen hours: ⟦CODE_0002⟧. The weird entry takes ⟦CODE_0003⟧; seed 1105 gives hours 15, 19, 12."
-msgstr "Edita solo copias ([Ejecutar cosas de forma segura](⟦DEST_0001⟧)). Puedes escribir un archivo con las horas que elijas: ⟦CODE_0002⟧. La entrada rara acepta ⟦CODE_0003⟧; la semilla 1105 da las horas 15, 19, 12."
+msgstr "Edita solo copias ([Ejecutar con seguridad](⟦DEST_0001⟧)). Puedes escribir un archivo con las horas que elijas: ⟦CODE_0002⟧. La entrada rara acepta ⟦CODE_0003⟧; la semilla 1105 da las horas 15, 19, 12."
 
 #: lessons/study-guides/languages/tar.md:29
 msgctxt "s-56eabadd6f67-0009"

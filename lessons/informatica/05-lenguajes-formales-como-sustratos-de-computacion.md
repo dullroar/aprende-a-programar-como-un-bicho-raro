@@ -95,7 +95,7 @@ Reescribir significa reemplazar partes de una estructura según unas reglas, una
 
 - [Reescritura](https://es.wikipedia.org/wiki/Reescritura) (Wikipedia)
 - [Confluencia (reescritura abstracta)](https://en.wikipedia.org/wiki/Confluence_(abstract_rewriting)) (Wikipedia, en inglés)
-- [Algoritmos de Markov](02-que-cuenta-como-maquina.md#algoritmos-de-markov) en "¿Qué cuenta como una máquina?"
+- [Algoritmos de Markov](02-que-cuenta-como-maquina.md#algoritmos-de-markov) en "¿Qué cuenta como máquina?"
 
 **En este repositorio:**
 

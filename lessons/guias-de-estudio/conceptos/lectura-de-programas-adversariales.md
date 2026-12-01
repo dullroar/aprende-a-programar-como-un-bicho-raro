@@ -23,7 +23,7 @@ Cuando termines, deberías poder:
 sandbox/container/run-image.sh src/tar-gnu
 ```
 
-Los ejecutores admitidos son `sandbox/container/run-image.sh <folder>`, `sandbox/run.sh <folder>` y `lessons/tools/run-in-sandbox.sh [-e NAME=VALUE] <folder> <command...>`; en Windows, `sandbox\windows\run.ps1`. Consulta [Ejecutar cosas con seguridad](../../exercises.md#ejecutar-con-seguridad).
+Los ejecutores admitidos son `sandbox/container/run-image.sh <folder>`, `sandbox/run.sh <folder>` y `lessons/tools/run-in-sandbox.sh [-e NAME=VALUE] <folder> <command...>`; en Windows, `sandbox\windows\run.ps1`. Consulta [Ejecutar con seguridad](../../exercises.md#ejecutar-con-seguridad).
 
 Trabaja con una copia en cualquier experimento. La salida es aleatoria, así que compara propiedades, no números.
 
@@ -135,8 +135,8 @@ Lee el programa raro junto a su hermano ordinario. La diferencia muestra exactam
 - **Autoridad desde el comando.** [tar](../lenguajes/tar.md) es el ejemplo más limpio del repositorio.
 - **Código en una tabla.** [Tcl](../lenguajes/tcl.md) y [APL](../lenguajes/apl.md) guardan ambos el código como texto.
 - **Código en un patrón.** [Motores de regex y sed](../lenguajes/motores-de-regex-y-sed.md) ejecuta Perl y C dentro de una coincidencia, e incluye el riesgo de `/dev/fd/3`.
-- **Estado, control y comparación.** [Estado y control más allá de las variables](estado-y-control-mas-alla-de-las-variables.md), [Efectos, errores y confirmación](efectos-errores-y-confirmacion.md) y [Diseño comparado de máquinas](diseno-comparativo-de-maquinas.md).
-- **En el libro.** [Cómo leer un programa adversarial](../../informatica/01-lectura-de-un-programa-adversarial.md), incluidos [Ejecución arbitraria de código](../../informatica/01-lectura-de-un-programa-adversarial.md#ejecución-de-código-arbitrario), [Principio de mínimo privilegio](../../informatica/01-lectura-de-un-programa-adversarial.md#principio-de-mínimo-privilegio) y [Capacidad y autoridad](../../informatica/01-lectura-de-un-programa-adversarial.md#capacidad-y-autoridad).
+- **Estado, control y comparación.** [Estado y control más allá de las variables](estado-y-control-mas-alla-de-las-variables.md), [Efectos, errores y confirmación](efectos-errores-y-confirmacion.md) y [Diseño comparativo de máquinas](diseno-comparativo-de-maquinas.md).
+- **En el libro.** [Cómo leer un programa adversarial](../../informatica/01-lectura-de-un-programa-adversarial.md), incluidos [Ejecución de código arbitrario](../../informatica/01-lectura-de-un-programa-adversarial.md#ejecución-de-código-arbitrario), [Principio de mínimo privilegio](../../informatica/01-lectura-de-un-programa-adversarial.md#principio-de-mínimo-privilegio) y [Capacidad y autoridad](../../informatica/01-lectura-de-un-programa-adversarial.md#capacidad-y-autoridad).
 
 ## Autoevaluación
 
@@ -149,7 +149,7 @@ Responde cada pregunta con tus propias palabras antes de leer el texto en cursiv
 
 ## Lecturas adicionales
 
-- [Ejecución arbitraria de código](https://es.wikipedia.org/wiki/Ejecuci%C3%B3n_arbitraria_de_c%C3%B3digo) (Wikipedia): el problema general del que se defiende este hábito de lectura.
+- [Ejecución de código arbitrario](https://es.wikipedia.org/wiki/Ejecuci%C3%B3n_arbitraria_de_c%C3%B3digo) (Wikipedia): el problema general del que se defiende este hábito de lectura.
 - [Inyección de código](https://owasp.org/www-community/attacks/Code_Injection) (OWASP, en inglés): cómo el texto se convierte en código, con defensas.
 - [Modelo de amenazas](https://en.wikipedia.org/wiki/Threat_model) (Wikipedia, en inglés): qué escribir antes de decidir en qué confiar.
 - [RFC 3552, sección 3: el modelo de amenazas de Internet](https://www.rfc-editor.org/rfc/rfc3552) (IETF, en inglés): un ejemplo breve y práctico del mundo de los estándares.

@@ -65,7 +65,7 @@ msgstr "**Modelo de seguridad.** Cada entrada escribe registros ficticios marcad
 #: lessons/study-guides/languages/haskell.md:28
 msgctxt "s-88d09213fc28-0009"
 msgid "Work on a copy for any edit ([Running things safely](⟦DEST_0001⟧)). Output is random, so compare properties, not numbers."
-msgstr "Trabaja sobre una copia para cualquier edición ([Ejecutar cosas de forma segura](⟦DEST_0001⟧)). La salida es aleatoria, así que compara propiedades, no números."
+msgstr "Trabaja sobre una copia para cualquier edición ([Ejecutar con seguridad](⟦DEST_0001⟧)). La salida es aleatoria, así que compara propiedades, no números."
 
 #: lessons/study-guides/languages/haskell.md:30
 msgctxt "s-1f2e68dfb204-0010"

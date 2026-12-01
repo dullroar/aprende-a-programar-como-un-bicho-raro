@@ -13,11 +13,11 @@ Cuando termines, deberías poder:
 5. Enunciar un invariante de un programa y decir cómo su salida podría probarlo o refutarlo.
 6. Etiquetar cada afirmación como comportamiento garantizado, permitido por la implementación o aprovechado por accidente.
 
-**Límites del alcance.** Esta guía usa hechos verificados en las guías de lenguaje y no repite sus trazas. No trata la concurrencia ni el bucle de eventos (consulta [Eventos, retrollamadas y control reactivo](eventos-retrollamadas-y-control-reactivo.md)). Sus capítulos de origen son [¿Qué cuenta como una máquina?](../../informatica/02-que-cuenta-como-maquina.md), [Flujo de control y continuaciones](../../informatica/03-flujo-de-control-y-continuaciones.md) y [Estado más allá de las variables](../../informatica/06-estado-mas-alla-de-las-variables.md). `find` y AWK se citan aquí en lugar de tener su propia guía.
+**Límites del alcance.** Esta guía usa hechos verificados en las guías de lenguaje y no repite sus trazas. No trata la concurrencia ni el bucle de eventos (consulta [Eventos, retrollamadas y control reactivo](eventos-retrollamadas-y-control-reactivo.md)). Sus capítulos de origen son [¿Qué cuenta como máquina?](../../informatica/02-que-cuenta-como-maquina.md), [Flujo de control y continuaciones](../../informatica/03-flujo-de-control-y-continuaciones.md) y [Estado más allá de las variables](../../informatica/06-estado-mas-alla-de-las-variables.md). `find` y AWK se citan aquí en lugar de tener su propia guía.
 
 ## Antes de empezar
 
-**Modelo de seguridad.** Las tarjetas son datos ficticios marcados con **DEMO ONLY**. Los programas pueden escribir en archivos o bases de datos locales de prueba y pueden iniciar procesos. Lee primero el código fuente y ejecútalo antes en un entorno aislado (*sandbox*) que limita el acceso al sistema anfitrión, por ejemplo `sandbox/container/run-image.sh src/cobol-weird`. Trabaja con copias ([Ejecutar cosas con seguridad](../../exercises.md#ejecutar-con-seguridad)).
+**Modelo de seguridad.** Las tarjetas son datos ficticios marcados con **DEMO ONLY**. Los programas pueden escribir en archivos o bases de datos locales de prueba y pueden iniciar procesos. Lee primero el código fuente y ejecútalo antes en un entorno aislado (*sandbox*) que limita el acceso al sistema anfitrión, por ejemplo `sandbox/container/run-image.sh src/cobol-weird`. Trabaja con copias ([Ejecutar con seguridad](../../exercises.md#ejecutar-con-seguridad)).
 
 **Regla de predicción.** Antes de cada ejecución, escribe los *dos* datos que necesita una traza: dónde está el programa y qué recuerda. Son columnas distintas. En el `ALTER` de COBOL, una te dice dónde *está* la ejecución y la otra te dice adónde *irá* el siguiente `GO TO`.
 
@@ -96,7 +96,7 @@ Lee en horizontal. Tres sustancias distintas guardan los mismos datos: un destin
 
 **Mira el estado en que se detiene.** En COBOL, `WS-HEADROOM` contuvo 93 *dos veces*: una después de una suma exitosa y otra después de una fallida. Un campo puede tener el mismo valor en dos momentos con dos significados distintos. Eso indica que el estado del programa está en parte en otro lugar: aquí, en el destino de salto.
 
-**Exactamente 40.** Una entrada conforme tiene disponible una quinta tarjeta aunque haya cuatro nombres de categoría distintos. Un suministro de cuatro ranuras lo hace imposible, como en XAML y en las implementaciones originales de cuatro nombres ([Diseño comparado de máquinas](diseno-comparativo-de-maquinas.md) traza las correcciones). La *representación* de la máquina decide qué frontera puede expresar.
+**Exactamente 40.** Una entrada conforme tiene disponible una quinta tarjeta aunque haya cuatro nombres de categoría distintos. Un suministro de cuatro ranuras lo hace imposible, como en XAML y en las implementaciones originales de cuatro nombres ([Diseño comparativo de máquinas](diseno-comparativo-de-maquinas.md) traza las correcciones). La *representación* de la máquina decide qué frontera puede expresar.
 
 ## Compara los diseños ordinarios y los raros
 
@@ -148,7 +148,7 @@ Un lenguaje puede ocultarte el estado de control de dos maneras. Puede guardarlo
 - **Demanda y pereza.** [Evaluación, demanda y pereza](evaluacion-demanda-y-pereza.md) pregunta *cuándo* se ejecuta un paso; esta guía pregunta *dónde se guarda*. [Haskell](../lenguajes/haskell.md) lo guarda en una dependencia de datos.
 - **Eventos.** [Eventos, retrollamadas y control reactivo](eventos-retrollamadas-y-control-reactivo.md) pregunta quién es dueño del turno siguiente.
 - **Lectura segura.** [Lectura de programas adversariales](lectura-de-programas-adversariales.md) usa "¿dónde está el estado?" como primera pregunta.
-- **En el libro.** [¿Qué cuenta como una máquina?](../../informatica/02-que-cuenta-como-maquina.md), [El contador de programa](../../informatica/03-flujo-de-control-y-continuaciones.md#el-contador-de-programa), [Código automodificable](../../informatica/03-flujo-de-control-y-continuaciones.md#código-automodificable), [Estado](../../informatica/06-estado-mas-alla-de-las-variables.md#estado) y [Grafos de dependencia](../../informatica/06-estado-mas-alla-de-las-variables.md#grafos-de-dependencias).
+- **En el libro.** [¿Qué cuenta como máquina?](../../informatica/02-que-cuenta-como-maquina.md), [El contador de programa](../../informatica/03-flujo-de-control-y-continuaciones.md#el-contador-de-programa), [Código automodificable](../../informatica/03-flujo-de-control-y-continuaciones.md#código-automodificable), [Estado](../../informatica/06-estado-mas-alla-de-las-variables.md#estado) y [Grafos de dependencia](../../informatica/06-estado-mas-alla-de-las-variables.md#grafos-de-dependencias).
 
 ## Autoevaluación
 

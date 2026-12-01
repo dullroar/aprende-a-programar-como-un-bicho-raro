@@ -332,7 +332,7 @@ msgstr "⟦SEP_0005⟧ 1 ⟦SEP_0006⟧ ¿Qué puede causar un programa antes de
 #: docs/curriculum.md:101
 msgctxt "s-cd4548953f10-0060"
 msgid "⟦SEP_0004⟧ 2 ⟦SEP_0005⟧ What counts as a machine? COBOL: a jump is the loop. ⟦SEP_0006⟧ [Ch 5](⟦DEST_0001⟧), **[COBOL guide](⟦DEST_0002⟧)** ⟦SEP_0007⟧ [B1](⟦DEST_0003⟧) ⟦SEP_0008⟧"
-msgstr "⟦SEP_0004⟧ 2 ⟦SEP_0005⟧ ¿Qué cuenta como una máquina? COBOL: un salto es el bucle. ⟦SEP_0006⟧ [Cap. 5](⟦DEST_0001⟧), **[guía de COBOL](⟦DEST_0002⟧)** ⟦SEP_0007⟧ [B1](⟦DEST_0003⟧) ⟦SEP_0008⟧"
+msgstr "⟦SEP_0004⟧ 2 ⟦SEP_0005⟧ ¿Qué cuenta como máquina? COBOL: un salto es el bucle. ⟦SEP_0006⟧ [Cap. 5](⟦DEST_0001⟧), **[guía de COBOL](⟦DEST_0002⟧)** ⟦SEP_0007⟧ [B1](⟦DEST_0003⟧) ⟦SEP_0008⟧"
 
 #: docs/curriculum.md:102
 msgctxt "s-60bc9c7bfd36-0061"

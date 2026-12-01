@@ -62,7 +62,7 @@ msgstr "**Modelo de seguridad.** Las tarjetas son datos ficticios marcados con *
 #: lessons/study-guides/concepts/reading-adversarial-programs.md:26
 msgctxt "s-6c55f1bbc93c-0008"
 msgid "The supported runners are ⟦CODE_0001⟧, ⟦CODE_0002⟧ and ⟦CODE_0003⟧, and on Windows ⟦CODE_0004⟧. See [Running things safely](⟦DEST_0005⟧)."
-msgstr "Los ejecutores admitidos son ⟦CODE_0001⟧, ⟦CODE_0002⟧ y ⟦CODE_0003⟧; en Windows, ⟦CODE_0004⟧. Consulta [Ejecutar cosas con seguridad](⟦DEST_0005⟧)."
+msgstr "Los ejecutores admitidos son ⟦CODE_0001⟧, ⟦CODE_0002⟧ y ⟦CODE_0003⟧; en Windows, ⟦CODE_0004⟧. Consulta [Ejecutar con seguridad](⟦DEST_0005⟧)."
 
 #: lessons/study-guides/concepts/reading-adversarial-programs.md:28
 msgctxt "s-cac7bce705e9-0009"
@@ -427,12 +427,12 @@ msgstr "**Código en un patrón.** [Motores de regex y sed](⟦DEST_0001⟧) eje
 #: lessons/study-guides/concepts/reading-adversarial-programs.md:138
 msgctxt "s-1e6436233a1b-0081"
 msgid "**State and control, and the comparison.** [State and control beyond variables](⟦DEST_0001⟧), [Effects, errors and commitment](⟦DEST_0002⟧) and [Comparative machine design](⟦DEST_0003⟧)."
-msgstr "**Estado, control y comparación.** [Estado y control más allá de las variables](⟦DEST_0001⟧), [Efectos, errores y confirmación](⟦DEST_0002⟧) y [Diseño comparado de máquinas](⟦DEST_0003⟧)."
+msgstr "**Estado, control y comparación.** [Estado y control más allá de las variables](⟦DEST_0001⟧), [Efectos, errores y confirmación](⟦DEST_0002⟧) y [Diseño comparativo de máquinas](⟦DEST_0003⟧)."
 
 #: lessons/study-guides/concepts/reading-adversarial-programs.md:139
 msgctxt "s-3b085b431366-0082"
 msgid "**In the book.** [How to read an adversarial program](⟦DEST_0001⟧), including [Arbitrary code execution](⟦DEST_0002⟧), [Principle of least privilege](⟦DEST_0003⟧) and [Capability and authority](⟦DEST_0004⟧)."
-msgstr "**En el libro.** [Cómo leer un programa adversarial](⟦DEST_0001⟧), incluidos [Ejecución arbitraria de código](⟦DEST_0002⟧), [Principio de mínimo privilegio](⟦DEST_0003⟧) y [Capacidad y autoridad](⟦DEST_0004⟧)."
+msgstr "**En el libro.** [Cómo leer un programa adversarial](⟦DEST_0001⟧), incluidos [Ejecución de código arbitrario](⟦DEST_0002⟧), [Principio de mínimo privilegio](⟦DEST_0003⟧) y [Capacidad y autoridad](⟦DEST_0004⟧)."
 
 #: lessons/study-guides/concepts/reading-adversarial-programs.md:141
 msgctxt "s-50944288ce61-0083"
@@ -465,7 +465,7 @@ msgstr "Lecturas adicionales"
 #: lessons/study-guides/concepts/reading-adversarial-programs.md:152
 msgctxt "s-c93836467af0-0087"
 msgid "[Arbitrary code execution](⟦DEST_0001⟧) (Wikipedia): the general problem this reading habit defends against."
-msgstr "[Ejecución arbitraria de código](⟦DEST_0001⟧) (Wikipedia): el problema general del que se defiende este hábito de lectura."
+msgstr "[Ejecución de código arbitrario](⟦DEST_0001⟧) (Wikipedia): el problema general del que se defiende este hábito de lectura."
 
 #: lessons/study-guides/concepts/reading-adversarial-programs.md:153
 msgctxt "s-8b60b1401823-0088"

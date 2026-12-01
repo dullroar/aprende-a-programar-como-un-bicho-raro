@@ -13,7 +13,7 @@ Al terminar, deberías poder:
 5. Explicar por qué cinco dados siempre bastan, y cómo se reparten el trabajo el lanzador y el editor.
 6. Etiquetar cada comportamiento como garantizado, permitido por la implementación o aprovechado por accidente.
 
-**Límites del alcance.** Necesitas leer comandos básicos de `ed`: `s/re/new/`, `g/re/cmd`, `a`, `d`, `j`, `t`, `p`. La guía no enseña todos los comandos de Ex, ni el SQL ni Vim. Usa `ed` y `ex` de POSIX tal como se entregan en el entorno aislado (*sandbox*). Ese entorno limita el acceso al sistema anfitrión. Para Ex se usa nvi (Vim en modo Ex funciona con otras banderas). La página del libro es [ed y Ex](../../lenguajes/editores.md). Para las ideas, consulta [Cómputo frente a orquestación](../../informatica/02-que-cuenta-como-maquina.md#cálculo-frente-a-orquestación), [Capacidad y autoridad](../../informatica/01-lectura-de-un-programa-adversarial.md#capacidad-y-autoridad) y [Representar el estado](../../informatica/02-que-cuenta-como-maquina.md#cómo-representar-el-estado).
+**Límites del alcance.** Necesitas leer comandos básicos de `ed`: `s/re/new/`, `g/re/cmd`, `a`, `d`, `j`, `t`, `p`. La guía no enseña todos los comandos de Ex, ni el SQL ni Vim. Usa `ed` y `ex` de POSIX tal como se entregan en el entorno aislado (*sandbox*). Ese entorno limita el acceso al sistema anfitrión. Para Ex se usa nvi (Vim en modo Ex funciona con otras banderas). La página del libro es [ed y Ex](../../lenguajes/editores.md). Para las ideas, consulta [Cálculo frente a orquestación](../../informatica/02-que-cuenta-como-maquina.md#cálculo-frente-a-orquestación), [Capacidad y autoridad](../../informatica/01-lectura-de-un-programa-adversarial.md#capacidad-y-autoridad) y [Cómo representar el estado](../../informatica/02-que-cuenta-como-maquina.md#cómo-representar-el-estado).
 
 ## Antes de empezar
 
@@ -24,7 +24,7 @@ sandbox/container/run-image.sh src/ed-weird
 sandbox/container/run-image.sh src/ex-weird
 ```
 
-Edita solo copias ([Ejecutar cosas de forma segura](../../exercises.md#ejecutar-con-seguridad)). Ambos lanzadores aceptan `DICE="a b c d e"`: cinco dígitos, y las horas de cada tarjeta son 10 más su dígito. Usa `DICE="5 9 2 0 0"` para las horas 15, 19, 12, 10, 10.
+Edita solo copias ([Ejecutar con seguridad](../../exercises.md#ejecutar-con-seguridad)). Ambos lanzadores aceptan `DICE="a b c d e"`: cinco dígitos, y las horas de cada tarjeta son 10 más su dígito. Usa `DICE="5 9 2 0 0"` para las horas 15, 19, 12, 10, 10.
 
 **Regla de predicción.** Antes de cada ejecución, escribe el búfer, línea por línea, como esperas que quede después de cada etapa.
 
@@ -46,7 +46,7 @@ Los lanzadores cargan la salida del editor en SQLite. Ambos scripts limitan la e
 
 ## La máquina que hay que identificar
 
-El lanzador sortea cinco dígitos, carga el editor y después guarda las filas en SQLite. Es orquestación, no cómputo: "ed toma cada decisión sobre las tarjetas, el total y la parada" (o Ex). Consulta [Cómputo frente a orquestación](../../informatica/02-que-cuenta-como-maquina.md#cálculo-frente-a-orquestación).
+El lanzador sortea cinco dígitos, carga el editor y después guarda las filas en SQLite. Es orquestación, no cómputo: "ed toma cada decisión sobre las tarjetas, el total y la parada" (o Ex). Consulta [Cálculo frente a orquestación](../../informatica/02-que-cuenta-como-maquina.md#cálculo-frente-a-orquestación).
 
 **Qué se repite.** En `ed-weird`, un comando global sobre las líneas de tarjeta, en el orden del búfer: `g/^[A-Za-zÁÉÍÓÚáéíóúñ]* [0-9][0-9] x*$/` ([L42-46](../../../src/ed-weird/timecards.ed#L42-L46)). El comando global es el bucle propio de ed. En `ex-weird`, `@n`: el registro `n` ejecuta el programa otra vez, así que el programa se ejecuta a sí mismo ([L91](../../../src/ex-weird/timecards.ex#L91)).
 
@@ -233,4 +233,4 @@ Responde cada pregunta con tus propias palabras antes de leer el texto en cursiv
 - [ed (editor de texto)](https://es.wikipedia.org/wiki/Ed_(Unix)) (Wikipedia): el editor de líneas, su historia y por qué `g/re/p` pasó a ser `grep`.
 - [Ex (editor de texto)](https://es.wikipedia.org/wiki/Ex_(editor_de_texto)) (Wikipedia): el editor de líneas que hay bajo `vi`.
 - [Algoritmo de Markov](https://en.wikipedia.org/wiki/Markov_algorithm) (Wikipedia, en inglés): el modelo que hay detrás de reescribir marcas para sumar.
-- [Cómputo frente a orquestación](../../informatica/02-que-cuenta-como-maquina.md#cálculo-frente-a-orquestación) (este libro): dónde cae la línea entre el editor y el lanzador.
+- [Cálculo frente a orquestación](../../informatica/02-que-cuenta-como-maquina.md#cálculo-frente-a-orquestación) (este libro): dónde cae la línea entre el editor y el lanzador.

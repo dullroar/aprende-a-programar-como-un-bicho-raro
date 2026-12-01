@@ -25,7 +25,7 @@ sandbox/container/run-image.sh src/regex-dotnet
 sandbox/container/run-image.sh src/regex-sed
 ```
 
-Edita solo copias ([Ejecutar cosas de forma segura](../../exercises.md#ejecutar-con-seguridad)). Dos advertencias que nacen de la experiencia. Primera: `regex-sed` escribe SQL en el descriptor de archivo 3. Ejecuta su script solo mediante el envoltorio de la entrada, o en el entorno aislado con `3>/dev/null`. Mientras se preparaba esta guía, un arnés que dejó cerrado el descriptor 3 hizo que el `w /dev/fd/3` del script abriera el *propio archivo del script* y lo sobrescribiera. Segunda: ejecuta cualquier experimento con sed o con regex en una copia desechable, nunca en tu copia de trabajo.
+Edita solo copias ([Ejecutar con seguridad](../../exercises.md#ejecutar-con-seguridad)). Dos advertencias que nacen de la experiencia. Primera: `regex-sed` escribe SQL en el descriptor de archivo 3. Ejecuta su script solo mediante el envoltorio de la entrada, o en el entorno aislado con `3>/dev/null`. Mientras se preparaba esta guía, un arnés que dejó cerrado el descriptor 3 hizo que el `w /dev/fd/3` del script abriera el *propio archivo del script* y lo sobrescribiera. Segunda: ejecuta cualquier experimento con sed o con regex en una copia desechable, nunca en tu copia de trabajo.
 
 **Regla de predicción.** Antes de cada ejecución, anota qué estado guarda cada motor cuando termina la coincidencia y qué verías si la coincidencia fallara.
 

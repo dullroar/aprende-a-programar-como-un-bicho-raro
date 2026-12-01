@@ -24,7 +24,7 @@ sandbox/container/run-image.sh src/tar-gnu
 sandbox/container/run-image.sh src/tar-gnu-weird
 ```
 
-Edita solo copias ([Ejecutar cosas de forma segura](../../exercises.md#ejecutar-con-seguridad)). Puedes escribir un archivo con las horas que elijas: `sh build-archive.sh --seed 7 --hours "15 19 12 10 10" program.tar`. La entrada rara acepta `--seed N`; la semilla 1105 da las horas 15, 19, 12.
+Edita solo copias ([Ejecutar con seguridad](../../exercises.md#ejecutar-con-seguridad)). Puedes escribir un archivo con las horas que elijas: `sh build-archive.sh --seed 7 --hours "15 19 12 10 10" program.tar`. La entrada rara acepta `--seed N`; la semilla 1105 da las horas 15, 19, 12.
 
 **Regla de predicción.** Antes de cada ejecución, anota qué miembros se leerán, cuáles se ejecutarán y cuántos pulsos recibirá el reloj.
 

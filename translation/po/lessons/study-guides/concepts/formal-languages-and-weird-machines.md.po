@@ -57,7 +57,7 @@ msgstr "Antes de empezar"
 #: lessons/study-guides/concepts/formal-languages-and-weird-machines.md:20
 msgctxt "s-6726a7a6cc18-0007"
 msgid "**Safety model.** The cards are fictional **⟦DNT_0001⟧** data. Here a notation can cause effects through Perl in a pattern, C in a callout, Tcl read from a table or .NET methods invoked by XAML. Read the source first and run it in the sandbox first, for example ⟦CODE_0002⟧. Work on copies, and run any sed or regex experiment in a scratch folder ([Running things safely](⟦DEST_0003⟧))."
-msgstr "**Modelo de seguridad.** Las tarjetas son datos ficticios marcados con **⟦DNT_0001⟧**. Aquí una notación puede causar efectos mediante Perl en un patrón, C en un *callout*, Tcl leído de una tabla o métodos de .NET invocados por XAML. Lee primero el código fuente y ejecútalo antes en un entorno aislado (*sandbox*) que limita el acceso al sistema anfitrión, por ejemplo ⟦CODE_0002⟧. Trabaja con copias y ejecuta cualquier experimento con sed o con una expresión regular en una carpeta temporal ([Ejecutar cosas con seguridad](⟦DEST_0003⟧))."
+msgstr "**Modelo de seguridad.** Las tarjetas son datos ficticios marcados con **⟦DNT_0001⟧**. Aquí una notación puede causar efectos mediante Perl en un patrón, C en un *callout*, Tcl leído de una tabla o métodos de .NET invocados por XAML. Lee primero el código fuente y ejecútalo antes en un entorno aislado (*sandbox*) que limita el acceso al sistema anfitrión, por ejemplo ⟦CODE_0002⟧. Trabaja con copias y ejecuta cualquier experimento con sed o con una expresión regular en una carpeta temporal ([Ejecutar con seguridad](⟦DEST_0003⟧))."
 
 #: lessons/study-guides/concepts/formal-languages-and-weird-machines.md:22
 msgctxt "s-54ffc0fd6c0a-0008"

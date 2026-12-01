@@ -98,7 +98,7 @@ Los enlaces llevan a los capítulos del libro, a las guías de estudio y a los e
 | --- | --- | --- | --- |
 | | **B: Bicho raro** | | |
 | 1 | ¿Qué puede causar un programa antes de que yo lo ejecute? | [Cap. 4](../lessons/informatica/01-lectura-de-un-programa-adversarial.md), **[guía](../lessons/guias-de-estudio/conceptos/lectura-de-programas-adversariales.md)** | [A1](../lessons/exercises.md#a1-lee-las-filas-verificado), [F2](../lessons/exercises.md#f2-trojan-source-oculta-un-carácter-y-luego-encuéntralo-verificado) |
-| 2 | ¿Qué cuenta como una máquina? COBOL: un salto es el bucle. | [Cap. 5](../lessons/informatica/02-que-cuenta-como-maquina.md), **[guía de COBOL](../lessons/guias-de-estudio/lenguajes/cobol.md)** | [B1](../lessons/exercises.md#b1-cobol-predice-y-luego-rompe-alter-verificado) |
+| 2 | ¿Qué cuenta como máquina? COBOL: un salto es el bucle. | [Cap. 5](../lessons/informatica/02-que-cuenta-como-maquina.md), **[guía de COBOL](../lessons/guias-de-estudio/lenguajes/cobol.md)** | [B1](../lessons/exercises.md#b1-cobol-predice-y-luego-rompe-alter-verificado) |
 | | **I: Impulso** | | |
 | 3 | ¿Dónde está el contador de programa? Forth: la posición de lectura del intérprete. | [Cap. 6](../lessons/informatica/03-flujo-de-control-y-continuaciones.md), **[guía de Forth](../lessons/guias-de-estudio/lenguajes/forth.md)** | [B3](../lessons/exercises.md#b3-forth-mueve-el-ancla-verificado) |
 | 4 | ¿Quién elige el siguiente paso? Make y CMake: un grafo de dependencias. | **[guía de Make y CMake](../lessons/guias-de-estudio/lenguajes/make-y-cmake.md)** | [B4](../lessons/exercises.md#b4-make-quita-la-operación-sin-efecto-y-sobrescribe-el-reloj-verificado), [B5](../lessons/exercises.md#b5-cmake-muta-el-literal-verificado) |

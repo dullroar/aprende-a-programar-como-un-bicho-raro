@@ -57,7 +57,7 @@ msgstr "Antes de empezar"
 #: lessons/study-guides/concepts/evaluation-demand-and-laziness.md:20
 msgctxt "s-f531aaf92a71-0007"
 msgid "**Safety model.** The cards are fictional **⟦DNT_0001⟧** data. Programs can write to local scratch files or databases and can start processes. Read the source first and run it in the sandbox first (⟦CODE_0002⟧). Work on copies ([Running things safely](⟦DEST_0003⟧))."
-msgstr "**Modelo de seguridad.** Las tarjetas son datos ficticios marcados con **⟦DNT_0001⟧**. Los programas pueden escribir en archivos o bases de datos locales de prueba y pueden iniciar procesos. Lee primero el código fuente y ejecútalo antes en un entorno aislado (*sandbox*) que limita el acceso al sistema anfitrión (⟦CODE_0002⟧). Trabaja con copias ([Ejecutar cosas con seguridad](⟦DEST_0003⟧))."
+msgstr "**Modelo de seguridad.** Las tarjetas son datos ficticios marcados con **⟦DNT_0001⟧**. Los programas pueden escribir en archivos o bases de datos locales de prueba y pueden iniciar procesos. Lee primero el código fuente y ejecútalo antes en un entorno aislado (*sandbox*) que limita el acceso al sistema anfitrión (⟦CODE_0002⟧). Trabaja con copias ([Ejecutar con seguridad](⟦DEST_0003⟧))."
 
 #: lessons/study-guides/concepts/evaluation-demand-and-laziness.md:22
 msgctxt "s-20d28644e80f-0008"

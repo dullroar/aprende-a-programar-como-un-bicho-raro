@@ -65,7 +65,7 @@ msgstr "**Modelo de seguridad.** Cada entrada escribe datos ficticios de **⟦DN
 #: lessons/study-guides/languages/forth.md:28
 msgctxt "s-c9166f841101-0009"
 msgid "Edit only copies ([Running things safely](⟦DEST_0001⟧)). Set ⟦CODE_0002⟧ for exercises where the loop might continue indefinitely. A run that exceeds that limit prints ⟦CODE_0003⟧."
-msgstr "Edita solo copias ([Cómo ejecutar los ejemplos de forma segura](⟦DEST_0001⟧)). Define ⟦CODE_0002⟧ en los ejercicios donde el bucle pueda continuar indefinidamente. Una ejecución que supere ese límite imprime ⟦CODE_0003⟧."
+msgstr "Edita solo copias ([Ejecutar con seguridad](⟦DEST_0001⟧)). Define ⟦CODE_0002⟧ en los ejercicios donde el bucle pueda continuar indefinidamente. Una ejecución que supere ese límite imprime ⟦CODE_0003⟧."
 
 #: lessons/study-guides/languages/forth.md:30
 msgctxt "s-d251b908eab7-0010"
@@ -515,7 +515,7 @@ msgstr "**Relectura del texto.** [m4](⟦DEST_0001⟧) vuelve a leer sus propias
 #: lessons/study-guides/languages/forth.md:166
 msgctxt "s-1b49da4f2ddd-0099"
 msgid "**Concept guides.** [Reading adversarial programs](⟦DEST_0001⟧) and [Comparative machine design](⟦DEST_0002⟧)."
-msgstr "**Guías de concepto.** [Cómo leer programas adversariales](⟦DEST_0001⟧) y [Diseño comparado de máquinas](⟦DEST_0002⟧)."
+msgstr "**Guías de concepto.** [Cómo leer programas adversariales](⟦DEST_0001⟧) y [Diseño comparativo de máquinas](⟦DEST_0002⟧)."
 
 #: lessons/study-guides/languages/forth.md:167
 msgctxt "s-5bf371937bbc-0100"

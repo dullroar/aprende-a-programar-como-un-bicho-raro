@@ -17,7 +17,7 @@ Cuando termines, deberías poder:
 
 ## Antes de empezar
 
-**Modelo de seguridad.** Las tarjetas son datos ficticios marcados con **DEMO ONLY**. Los programas pueden escribir en archivos o bases de datos locales de prueba y pueden iniciar procesos. Lee primero el código fuente y ejecútalo antes en un entorno aislado (*sandbox*) que limita el acceso al sistema anfitrión, por ejemplo `sandbox/container/run-image.sh src/awk-weird`. Trabaja con copias ([Ejecutar cosas con seguridad](../../exercises.md#ejecutar-con-seguridad)). Nunca ejecutes un experimento descontrolado fuera de un límite de tiempo: usa `SANDBOX_TIMEOUT=30`, y no ejecutes `awk-weird` con mawk en `/dev/urandom`.
+**Modelo de seguridad.** Las tarjetas son datos ficticios marcados con **DEMO ONLY**. Los programas pueden escribir en archivos o bases de datos locales de prueba y pueden iniciar procesos. Lee primero el código fuente y ejecútalo antes en un entorno aislado (*sandbox*) que limita el acceso al sistema anfitrión, por ejemplo `sandbox/container/run-image.sh src/awk-weird`. Trabaja con copias ([Ejecutar con seguridad](../../exercises.md#ejecutar-con-seguridad)). Nunca ejecutes un experimento descontrolado fuera de un límite de tiempo: usa `SANDBOX_TIMEOUT=30`, y no ejecutes `awk-weird` con mawk en `/dev/urandom`.
 
 **Regla de predicción.** Por cada afirmación que hagas, escribe la evidencia que demostraría que es *falsa*. Una afirmación sin esa evidencia es una esperanza.
 
@@ -136,7 +136,7 @@ Una versión anterior de `tcl-weird` dependía del orden de evaluación de SQLit
 - **Guías de lenguaje.** [COBOL](../lenguajes/cobol.md), [Make y CMake](../lenguajes/make-y-cmake.md), [Motores de regex y sed](../lenguajes/motores-de-regex-y-sed.md), [m4](../lenguajes/m4.md), [tar](../lenguajes/tar.md) y [ed y Ex](../lenguajes/ed-y-ex.md) dan la evidencia detrás de cada etiqueta.
 - **Lectura segura.** [Lectura de programas adversariales](lectura-de-programas-adversariales.md): una función ausente que falla en silencio también es una cuestión de seguridad.
 - **Efectos.** [Efectos, errores y confirmación](efectos-errores-y-confirmacion.md) pregunta qué semántica de fallo se promete.
-- **La comparación.** [Diseño comparado de máquinas](diseno-comparativo-de-maquinas.md) enumera cada entrada con su etiqueta.
+- **La comparación.** [Diseño comparativo de máquinas](diseno-comparativo-de-maquinas.md) enumera cada entrada con su etiqueta.
 - **En el libro.** [Abstracciones con fugas](../../informatica/08-fugas-de-abstraccion-y-dependencia-de-la-implementacion.md#abstracciones-con-fugas), [Comportamiento indefinido, no especificado y definido por la implementación](../../informatica/08-fugas-de-abstraccion-y-dependencia-de-la-implementacion.md#comportamiento-indefinido-no-especificado-y-definido-por-la-implementación), [Portabilidad](../../informatica/08-fugas-de-abstraccion-y-dependencia-de-la-implementacion.md#portabilidad), [Ley de Hyrum](../../informatica/08-fugas-de-abstraccion-y-dependencia-de-la-implementacion.md#ley-de-hyrum) y [Reproducibilidad y compilaciones deterministas](../../informatica/08-fugas-de-abstraccion-y-dependencia-de-la-implementacion.md#reproducibilidad-y-compilaciones-deterministas).
 
 ## Autoevaluación

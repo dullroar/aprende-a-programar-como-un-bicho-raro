@@ -25,7 +25,7 @@ sandbox/container/run-image.sh src/haskell
 sandbox/container/run-image.sh src/haskell-weird
 ```
 
-Trabaja sobre una copia para cualquier edición ([Ejecutar cosas de forma segura](../../exercises.md#ejecutar-con-seguridad)). La salida es aleatoria, así que compara propiedades, no números.
+Trabaja sobre una copia para cualquier edición ([Ejecutar con seguridad](../../exercises.md#ejecutar-con-seguridad)). La salida es aleatoria, así que compara propiedades, no números.
 
 **Regla de predicción.** Antes de cada ejecución, anota (a) qué celdas de la lista se forzarán, (b) qué efectos se dispararán y (c) qué salida demostraría que te equivocas.
 

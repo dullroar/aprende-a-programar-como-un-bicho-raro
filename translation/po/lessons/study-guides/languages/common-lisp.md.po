@@ -62,7 +62,7 @@ msgstr "**Modelo de seguridad.** Cada entrada escribe datos ficticios marcados c
 #: lessons/study-guides/languages/common-lisp.md:27
 msgctxt "s-c7ac4c6503db-0008"
 msgid "Edit only copies ([Running things safely](⟦DEST_0001⟧)). Your numbers will differ from the ones printed here; the structure will not."
-msgstr "Edita solo copias ([Ejecutar cosas de forma segura](⟦DEST_0001⟧)). Tus números serán distintos de los que se imprimen aquí; la estructura no."
+msgstr "Edita solo copias ([Ejecutar con seguridad](⟦DEST_0001⟧)). Tus números serán distintos de los que se imprimen aquí; la estructura no."
 
 #: lessons/study-guides/languages/common-lisp.md:29
 msgctxt "s-1cce0294e3fd-0009"

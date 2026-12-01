@@ -25,7 +25,7 @@ sandbox/container/run-image.sh src/cobol
 sandbox/container/run-image.sh src/cobol-weird
 ```
 
-Trabaja en una copia cuando un ejercicio te pida editar (consulta [Ejecutar cosas de forma segura](../../exercises.md#ejecutar-con-seguridad)). La salida es aleatoria, así que tus números serán distintos de todos los que se imprimen aquí. Las propiedades no cambiarán.
+Trabaja en una copia cuando un ejercicio te pida editar (consulta [Ejecutar con seguridad](../../exercises.md#ejecutar-con-seguridad)). La salida es aleatoria, así que tus números serán distintos de todos los que se imprimen aquí. Las propiedades no cambiarán.
 
 **Regla de predicción.** Antes de cada ejecución, anota qué estado va a cambiar, qué sentencia se ejecutará a continuación y qué salida demostraría que te equivocaste. El script de comprobación te dice si obtuviste un resultado. Solo la predicción te dice si entendiste.
 

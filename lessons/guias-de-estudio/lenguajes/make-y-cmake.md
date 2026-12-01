@@ -25,7 +25,7 @@ sandbox/container/run-image.sh src/make-gnu
 sandbox/container/run-image.sh src/cmake
 ```
 
-Edita solo copias ([Ejecutar cosas de forma segura](../../exercises.md#ejecutar-con-seguridad)). La entrada de Make se niega a empezar si encuentra archivos `.tc-*.mk` sobrantes de una ejecución interrumpida: `make clean` los elimina.
+Edita solo copias ([Ejecutar con seguridad](../../exercises.md#ejecutar-con-seguridad)). La entrada de Make se niega a empezar si encuentra archivos `.tc-*.mk` sobrantes de una ejecución interrumpida: `make clean` los elimina.
 
 **Regla de predicción.** Antes de cada ejecución, anota qué archivos existirán cuando empiece cada pasada, o qué guardará cada `CMAKE_MATCH_n` y qué esperarías ver si te equivocaras.
 

@@ -65,7 +65,7 @@ msgstr "**Modelo de seguridad.** Cada entrada escribe datos ficticios marcados c
 #: lessons/study-guides/languages/apl.md:28
 msgctxt "s-a015e53f9890-0009"
 msgid "Edit only copies ([Running things safely](⟦DEST_0001⟧)). A broken self-rewriting program may recurse without stopping: set ⟦CODE_0002⟧ for any change to ⟦CODE_0003⟧."
-msgstr "Edita solo copias ([Ejecutar cosas de forma segura](⟦DEST_0001⟧)). Un programa automodificable con un error puede recurrir sin detenerse: fija ⟦CODE_0002⟧ para cualquier cambio en ⟦CODE_0003⟧."
+msgstr "Edita solo copias ([Ejecutar con seguridad](⟦DEST_0001⟧)). Un programa automodificable con un error puede recurrir sin detenerse: fija ⟦CODE_0002⟧ para cualquier cambio en ⟦CODE_0003⟧."
 
 #: lessons/study-guides/languages/apl.md:30
 msgctxt "s-1e1cd69aabf4-0010"

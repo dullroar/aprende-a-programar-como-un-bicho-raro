@@ -57,7 +57,7 @@ msgstr "Antes de empezar"
 #: lessons/study-guides/concepts/portability-abstraction-and-cost.md:20
 msgctxt "s-a1a18110a7af-0007"
 msgid "**Safety model.** The cards are fictional **⟦DNT_0001⟧** data. Programs can write to local scratch files or databases and can start processes. Read the source first and run it in the sandbox first, for example ⟦CODE_0002⟧. Work on copies ([Running things safely](⟦DEST_0003⟧)). Never run a runaway experiment outside a timeout: use ⟦CODE_0004⟧, and do not run ⟦CODE_0005⟧ under mawk on ⟦CODE_0006⟧."
-msgstr "**Modelo de seguridad.** Las tarjetas son datos ficticios marcados con **⟦DNT_0001⟧**. Los programas pueden escribir en archivos o bases de datos locales de prueba y pueden iniciar procesos. Lee primero el código fuente y ejecútalo antes en un entorno aislado (*sandbox*) que limita el acceso al sistema anfitrión, por ejemplo ⟦CODE_0002⟧. Trabaja con copias ([Ejecutar cosas con seguridad](⟦DEST_0003⟧)). Nunca ejecutes un experimento descontrolado fuera de un límite de tiempo: usa ⟦CODE_0004⟧, y no ejecutes ⟦CODE_0005⟧ con mawk en ⟦CODE_0006⟧."
+msgstr "**Modelo de seguridad.** Las tarjetas son datos ficticios marcados con **⟦DNT_0001⟧**. Los programas pueden escribir en archivos o bases de datos locales de prueba y pueden iniciar procesos. Lee primero el código fuente y ejecútalo antes en un entorno aislado (*sandbox*) que limita el acceso al sistema anfitrión, por ejemplo ⟦CODE_0002⟧. Trabaja con copias ([Ejecutar con seguridad](⟦DEST_0003⟧)). Nunca ejecutes un experimento descontrolado fuera de un límite de tiempo: usa ⟦CODE_0004⟧, y no ejecutes ⟦CODE_0005⟧ con mawk en ⟦CODE_0006⟧."
 
 #: lessons/study-guides/concepts/portability-abstraction-and-cost.md:22
 msgctxt "s-08bf2d3ee10f-0008"
@@ -457,7 +457,7 @@ msgstr "**Efectos.** [Efectos, errores y confirmación](⟦DEST_0001⟧) pregunt
 #: lessons/study-guides/concepts/portability-abstraction-and-cost.md:139
 msgctxt "s-25693566f8a1-0087"
 msgid "**The comparison.** [Comparative machine design](⟦DEST_0001⟧) lists every entry with its label."
-msgstr "**La comparación.** [Diseño comparado de máquinas](⟦DEST_0001⟧) enumera cada entrada con su etiqueta."
+msgstr "**La comparación.** [Diseño comparativo de máquinas](⟦DEST_0001⟧) enumera cada entrada con su etiqueta."
 
 #: lessons/study-guides/concepts/portability-abstraction-and-cost.md:140
 msgctxt "s-26f7a9ff97c4-0088"
