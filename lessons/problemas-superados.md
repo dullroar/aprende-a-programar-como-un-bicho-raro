@@ -1,6 +1,6 @@
 # Problemas superados
 
-Qué se interpuso en el camino de cada enfoque y cómo lo sorteó. Cada fila nace de un obstáculo que alguien encontró de verdad; la mayoría están documentadas en la sección "Gotchas worth knowing" de la entrada.
+Qué se interpuso en el camino de cada enfoque y cómo lo sorteó. Cada fila nace de un obstáculo que alguien encontró de verdad; la mayoría están documentadas en la sección "Trampas que conviene conocer" de la entrada.
 
 Las filas están agrupadas por el *tipo* de obstáculo, así que puedes leer un mismo tema en muchos lenguajes. El orden va de afuera hacia adentro: primero la forma del programa, luego dónde vive su estado, luego su flujo de control, luego cuándo se ejecutan las cosas, luego los límites del anfitrión y por último cómo se hace visible el fallo. Dentro de cada grupo, las filas siguen el orden en que se encontraron.
 

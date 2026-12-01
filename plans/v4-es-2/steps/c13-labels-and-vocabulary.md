@@ -1,6 +1,6 @@
 ---
 id: c13-labels-and-vocabulary
-status: pending
+status: done
 depends_on: [c12-diagram-labels]
 touches:
   - lessons/cs-source/**
@@ -29,7 +29,7 @@ agent: claude
 tier: light
 claimed_by: ""
 claimed_at: ""
-evidence: ""
+evidence: "2026-12-01: gate command passes (both greps empty; verify --fast OK 22 checks; secret_guard --tracked 0 findings; git diff --check clean). scratch_proof.py exit 0 (English output unchanged). edition_checks E05 ok; E01/E06 failures remain only in files of later steps. Changes: Lee más: in 12 concept POs and sources; language_names block in es.yaml and en.yaml (en has the English value, because the catalog mirror check needs equal keys); cs.py uses the catalog name and files Spanish entries under the noun after an article (link text unchanged); problemas-superados heading name; regenerated lessons/informatica and indice.md."
 ---
 # The lead-in 'Lee más:', the language names and the order of the index
 

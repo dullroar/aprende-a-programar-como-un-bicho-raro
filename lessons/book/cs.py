@@ -296,7 +296,9 @@ class Model:
                 self.problems.add("lessons/cs-source/languages.txt", f"line {n}: not 'id: Name'")
                 continue
             name = m.group(2)
-            out[m.group(1)] = name[1:-1] if len(name) > 1 and name[0] == name[-1] == '"' else name
+            name = name[1:-1] if len(name) > 1 and name[0] == name[-1] == '"' else name
+            # the catalog may give a display name for a language id (language_names.<id>); languages.txt is shared with English
+            out[m.group(1)] = nfc(str(CAT.flat.get("language_names." + m.group(1), name)))
         return out
 
     def lang_names(self, e):
@@ -702,9 +704,19 @@ def letter(text):
             return "Ñ" if ch in "ñÑ" else unicodedata.normalize("NFD", ch)[0].upper()
     return "#"
 
+SPANISH_ARTICLE = re.compile(r"(?:el|la|los|las|un|una|unos|unas)\s+(?=\S)", re.I)
+
+def filing_key(key):
+    """The key an index entry is filed under. In Spanish an entry that starts with an article is filed under its noun
+    ("El contador de programa" goes under C). English keys are unchanged. The printed link text is not changed."""
+    if LANG == "es":
+        return SPANISH_ARTICLE.sub("", key, count=1) if SPANISH_ARTICLE.match(key) else key
+    return key
+
 def lettered(items):
     """items: [(sort key, markdown line)] -> markdown with a bold letter heading before each group."""
     out, cur = [], None
+    items = [(filing_key(k), line) for k, line in items]
     for key, line in sorted(items, key=lambda kv: (fold(kv[0]), kv[0])):
         l = letter(key)
         if l != cur:

@@ -8,7 +8,7 @@ El estado es todo lo que un programa recuerda entre un paso y otro. Sin él, no 
 - **Úsalo cuando:** quieras un estado explícito, pequeño y cercano al lugar donde se usa.
 - **Evita el estado oculto y el estado global.** Es difícil de probar, de compartir y de razonar.
 
-**Más información:**
+**Lee más:**
 
 - [Estado (informática)](https://en.wikipedia.org/wiki/State_(computer_science)) (Wikipedia)
 - [Sistema de archivos](https://en.wikipedia.org/wiki/File_system) (Wikipedia), donde la entrada de Make guarda su estado

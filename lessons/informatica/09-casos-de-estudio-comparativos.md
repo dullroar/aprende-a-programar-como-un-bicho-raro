@@ -63,7 +63,7 @@ El programa es texto y repetir es reescribirlo. [`regex-sed`](../../src/regex-se
 | --- | --- | --- | --- | --- | --- |
 | [`ed-weird`](../../src/ed-weird/README.md) | ed, SQLite | Una máquina que reescribe cadenas de texto con direcciones de línea | El búfer del editor: una línea por tarjeta y marcas (x) que se añaden al unir líneas | rewriting | aprovechado por accidente |
 | [`make-gnu`](../../src/make-gnu/README.md) | GNU Make | Un grafo de dependencias que puede reiniciarse solo | Qué archivos `.tc-N.mk` existen y `MAKE_RESTARTS` | declarative | aprovechado por accidente |
-| [`regex-sed`](../../src/regex-sed/README.md) | GNU sed, Regular expressions | Un sistema de reescritura de cadenas de texto (un algoritmo de Markov) | Una línea de texto, reescrita hasta que ninguna regla se aplique | rewriting | aprovechado por accidente |
+| [`regex-sed`](../../src/regex-sed/README.md) | GNU sed, Expresiones regulares | Un sistema de reescritura de cadenas de texto (un algoritmo de Markov) | Una línea de texto, reescrita hasta que ninguna regla se aplique | rewriting | aprovechado por accidente |
 | [`m4`](../../src/m4/README.md) | m4 | Una máquina que reescanea texto | El flujo de entrada de datos: todo el texto de macros sin leer | rewriting | permitido por la implementación |
 
 ## Flujo de control que se reescribe a sí mismo
@@ -89,9 +89,9 @@ El programa cambia adónde va a continuación. [`cobol-weird`](../../src/cobol-w
 
 | Entrada | Lenguaje | La máquina | Dónde vive el estado | Evaluación | Garantía |
 | --- | --- | --- | --- | --- | --- |
-| [`regex-pcre2`](../../src/regex-pcre2/README.md) | C, PCRE2, Regular expressions | Una búsqueda con retroceso y ganchos | Una struct de C que nunca retrocede | search | permitido por la implementación |
-| [`regex-pcre2grep`](../../src/regex-pcre2grep/README.md) | PCRE2, Regular expressions | Una búsqueda con retroceso que ejecuta un programa por cada callout | Filas de SQLite y el código de salida de cada callout | search | permitido por la implementación |
-| [`regex-perl`](../../src/regex-perl/README.md) | Perl, Regular expressions | Una búsqueda con retroceso y ganchos | Variables `local` que se deshacen (los efectos no) | search | permitido por la implementación |
+| [`regex-pcre2`](../../src/regex-pcre2/README.md) | C, PCRE2, Expresiones regulares | Una búsqueda con retroceso y ganchos | Una struct de C que nunca retrocede | search | permitido por la implementación |
+| [`regex-pcre2grep`](../../src/regex-pcre2grep/README.md) | PCRE2, Expresiones regulares | Una búsqueda con retroceso que ejecuta un programa por cada callout | Filas de SQLite y el código de salida de cada callout | search | permitido por la implementación |
+| [`regex-perl`](../../src/regex-perl/README.md) | Perl, Expresiones regulares | Una búsqueda con retroceso y ganchos | Variables `local` que se deshacen (los efectos no) | search | permitido por la implementación |
 
 ## Búsqueda con regex que devuelve capturas
 
@@ -101,7 +101,7 @@ El programa cambia adónde va a continuación. [`cobol-weird`](../../src/cobol-w
 
 | Entrada | Lenguaje | La máquina | Dónde vive el estado | Evaluación | Garantía |
 | --- | --- | --- | --- | --- | --- |
-| [`regex-dotnet`](../../src/regex-dotnet/README.md) | C#, Regular expressions | Un contador construido con una pila | Pilas de captura con grupos de equilibrio | search | garantizado |
+| [`regex-dotnet`](../../src/regex-dotnet/README.md) | C#, Expresiones regulares | Un contador construido con una pila | Pilas de captura con grupos de equilibrio | search | garantizado |
 
 ## Despacho y disparadores: la regla activa el siguiente paso
 
@@ -198,7 +198,7 @@ Lee la última columna de arriba abajo. Solo una de las cinco filas promete algo
 | [`forth-weird`](../../src/forth-weird/README.md) | Forth | weird | [Flujo de control que se reescribe a sí mismo](09-casos-de-estudio-comparativos.md#flujo-de-control-que-se-reescribe-a-sí-mismo) | eager | permitido por la implementación | [`forth`](../../src/forth/README.md) |
 | [`find-gnu`](../../src/find-gnu/README.md) | find, SQLite | weird | [Flujo de control que se reescribe a sí mismo](09-casos-de-estudio-comparativos.md#flujo-de-control-que-se-reescribe-a-sí-mismo) | declarative | aprovechado por accidente | [`find-posix`](../../src/find-posix/README.md) |
 | [`make-gnu`](../../src/make-gnu/README.md) | GNU Make | weird | [Texto que se reescribe y se vuelve a leer](09-casos-de-estudio-comparativos.md#texto-que-se-reescribe-y-se-vuelve-a-leer) | declarative | aprovechado por accidente | [`cmake`](../../src/cmake/README.md) |
-| [`regex-sed`](../../src/regex-sed/README.md) | GNU sed, Regular expressions | weird | [Texto que se reescribe y se vuelve a leer](09-casos-de-estudio-comparativos.md#texto-que-se-reescribe-y-se-vuelve-a-leer) | rewriting | aprovechado por accidente |  |
+| [`regex-sed`](../../src/regex-sed/README.md) | GNU sed, Expresiones regulares | weird | [Texto que se reescribe y se vuelve a leer](09-casos-de-estudio-comparativos.md#texto-que-se-reescribe-y-se-vuelve-a-leer) | rewriting | aprovechado por accidente |  |
 | [`tar-gnu`](../../src/tar-gnu/README.md) | GNU tar, SQLite | idiomatic | [El orden del documento es el programa](09-casos-de-estudio-comparativos.md#el-orden-del-documento-es-el-programa) | eager | permitido por la implementación | [`tar-gnu-weird`](../../src/tar-gnu-weird/README.md) |
 | [`tar-gnu-weird`](../../src/tar-gnu-weird/README.md) | GNU tar, SQLite | weird | [Despacho y disparadores: la regla activa el siguiente paso](09-casos-de-estudio-comparativos.md#despacho-y-disparadores-la-regla-activa-el-siguiente-paso) | eager | permitido por la implementación | [`tar-gnu`](../../src/tar-gnu/README.md) |
 | [`GoChallenge1`](../../src/GoChallenge1/README.md) | Go | port | [Un bucle ordinario, usado en un lugar inusual](09-casos-de-estudio-comparativos.md#un-bucle-ordinario-usado-en-un-lugar-inusual) | eager | garantizado | [`JavaChallenge1`](../../src/JavaChallenge1/README.md) |
@@ -212,12 +212,12 @@ Lee la última columna de arriba abajo. Solo una de las cinco filas promete algo
 | [`LinqChallenge1`](../../src/LinqChallenge1/README.md) | C#, LINQ | weird | [Una secuencia perezosa que alguien sigue pidiendo](09-casos-de-estudio-comparativos.md#una-secuencia-perezosa-que-alguien-sigue-pidiendo) | deferred | garantizado | [`LinqChallenge2`](../../src/LinqChallenge2/README.md) |
 | [`LinqChallenge2`](../../src/LinqChallenge2/README.md) | C#, LINQ | weird | [Una secuencia perezosa que alguien sigue pidiendo](09-casos-de-estudio-comparativos.md#una-secuencia-perezosa-que-alguien-sigue-pidiendo) | deferred | garantizado | [`LinqChallenge1`](../../src/LinqChallenge1/README.md) |
 | [`m4`](../../src/m4/README.md) | m4 | weird | [Texto que se reescribe y se vuelve a leer](09-casos-de-estudio-comparativos.md#texto-que-se-reescribe-y-se-vuelve-a-leer) | rewriting | permitido por la implementación |  |
-| [`regex-pcre2`](../../src/regex-pcre2/README.md) | C, PCRE2, Regular expressions | weird | [Búsqueda con regex, efectos secundarios y fallo deliberado](09-casos-de-estudio-comparativos.md#búsqueda-con-regex-efectos-secundarios-y-fallo-deliberado) | search | permitido por la implementación | [`regex-perl`](../../src/regex-perl/README.md) |
-| [`regex-pcre2grep`](../../src/regex-pcre2grep/README.md) | PCRE2, Regular expressions | weird | [Búsqueda con regex, efectos secundarios y fallo deliberado](09-casos-de-estudio-comparativos.md#búsqueda-con-regex-efectos-secundarios-y-fallo-deliberado) | search | permitido por la implementación | [`regex-pcre2`](../../src/regex-pcre2/README.md) |
-| [`regex-perl`](../../src/regex-perl/README.md) | Perl, Regular expressions | weird | [Búsqueda con regex, efectos secundarios y fallo deliberado](09-casos-de-estudio-comparativos.md#búsqueda-con-regex-efectos-secundarios-y-fallo-deliberado) | search | permitido por la implementación | [`regex-pcre2`](../../src/regex-pcre2/README.md) |
+| [`regex-pcre2`](../../src/regex-pcre2/README.md) | C, PCRE2, Expresiones regulares | weird | [Búsqueda con regex, efectos secundarios y fallo deliberado](09-casos-de-estudio-comparativos.md#búsqueda-con-regex-efectos-secundarios-y-fallo-deliberado) | search | permitido por la implementación | [`regex-perl`](../../src/regex-perl/README.md) |
+| [`regex-pcre2grep`](../../src/regex-pcre2grep/README.md) | PCRE2, Expresiones regulares | weird | [Búsqueda con regex, efectos secundarios y fallo deliberado](09-casos-de-estudio-comparativos.md#búsqueda-con-regex-efectos-secundarios-y-fallo-deliberado) | search | permitido por la implementación | [`regex-pcre2`](../../src/regex-pcre2/README.md) |
+| [`regex-perl`](../../src/regex-perl/README.md) | Perl, Expresiones regulares | weird | [Búsqueda con regex, efectos secundarios y fallo deliberado](09-casos-de-estudio-comparativos.md#búsqueda-con-regex-efectos-secundarios-y-fallo-deliberado) | search | permitido por la implementación | [`regex-pcre2`](../../src/regex-pcre2/README.md) |
 | [`find-posix`](../../src/find-posix/README.md) | find, SQLite | weird | [Flujo de control que se reescribe a sí mismo](09-casos-de-estudio-comparativos.md#flujo-de-control-que-se-reescribe-a-sí-mismo) | declarative | aprovechado por accidente | [`find-gnu`](../../src/find-gnu/README.md) |
 | [`PythonChallenge1`](../../src/PythonChallenge1/README.md) | Python | port | [Una secuencia perezosa que alguien sigue pidiendo](09-casos-de-estudio-comparativos.md#una-secuencia-perezosa-que-alguien-sigue-pidiendo) | lazy | garantizado | [`JavaChallenge1`](../../src/JavaChallenge1/README.md) |
-| [`regex-dotnet`](../../src/regex-dotnet/README.md) | C#, Regular expressions | weird | [Búsqueda con regex que devuelve capturas](09-casos-de-estudio-comparativos.md#búsqueda-con-regex-que-devuelve-capturas) | search | garantizado | [`regex-perl`](../../src/regex-perl/README.md) |
+| [`regex-dotnet`](../../src/regex-dotnet/README.md) | C#, Expresiones regulares | weird | [Búsqueda con regex que devuelve capturas](09-casos-de-estudio-comparativos.md#búsqueda-con-regex-que-devuelve-capturas) | search | garantizado | [`regex-perl`](../../src/regex-perl/README.md) |
 | [`RustChallenge1`](../../src/RustChallenge1/README.md) | Rust | port | [Una secuencia perezosa que alguien sigue pidiendo](09-casos-de-estudio-comparativos.md#una-secuencia-perezosa-que-alguien-sigue-pidiendo) | lazy | garantizado | [`JavaChallenge1`](../../src/JavaChallenge1/README.md) |
 | [`tcl`](../../src/tcl/README.md) | Tcl | idiomatic | [Un bucle ordinario, usado en un lugar inusual](09-casos-de-estudio-comparativos.md#un-bucle-ordinario-usado-en-un-lugar-inusual) | eager | permitido por la implementación | [`tcl-weird`](../../src/tcl-weird/README.md) |
 | [`tcl-weird`](../../src/tcl-weird/README.md) | Tcl, SQLite | weird | [Despacho y disparadores: la regla activa el siguiente paso](09-casos-de-estudio-comparativos.md#despacho-y-disparadores-la-regla-activa-el-siguiente-paso) | eager | permitido por la implementación | [`tcl`](../../src/tcl/README.md) |

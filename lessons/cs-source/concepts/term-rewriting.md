@@ -8,7 +8,7 @@ Reescribir significa reemplazar partes de una estructura según unas reglas, una
 - **Úsalo cuando:** simplifiques, normalices o traduzcas estructuras con reglas claras.
 - **Evítalo cuando:** el orden de las reglas importe pero no esté escrito, o cuando la terminación no sea evidente.
 
-**Más información:**
+**Lee más:**
 
 - [Reescritura](https://en.wikipedia.org/wiki/Rewriting) (Wikipedia)
 - [Confluencia (reescritura abstracta)](https://en.wikipedia.org/wiki/Confluence_(abstract_rewriting)) (Wikipedia)

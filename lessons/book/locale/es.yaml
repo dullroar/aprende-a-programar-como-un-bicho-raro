@@ -202,6 +202,10 @@ cs:
   study_guides_concepts: "Conceptos"
 
 # lessons/plan-de-estudios/build.py: the words its checks depend on (the acronym and phase letters come from the acronym and phases blocks).
+# Display names of languages (id from lessons/cs-source/languages.txt). languages.txt is shared with English and stays as it is.
+language_names:
+  regex: "Expresiones regulares"
+
 curriculum:
   # Longest descriptive sentence, in words. Same value as sentence_word_limit_N in loop/CONFIG.yaml (house-style.es.md rule 2);
   # recalibrate both together after the pilot. A whole number written as text (the catalog mirror check requires structural integers to be equal in both files).

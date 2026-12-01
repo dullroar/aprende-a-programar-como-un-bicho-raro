@@ -51,7 +51,7 @@ Un sistema de transición es la máquina más simple: un conjunto de *estados* y
 - **Úsalo cuando:** el comportamiento dependa del historial de forma acotada, como en "¿qué vi antes?"
 - **Evítalo cuando:** el estado no tenga límite. Una máquina finita no puede contar paréntesis que coinciden a cualquier profundidad. Para eso necesitas una pila (mira [Máquinas de pila](02-que-cuenta-como-maquina.md#máquinas-de-pila)). Ten cuidado también con la *explosión de estados*: el número de estados puede crecer más rápido de lo que puedes dibujarlos.
 
-**Más información:**
+**Lee más:**
 
 - [Sistema de transición](https://en.wikipedia.org/wiki/Transition_system) (Wikipedia)
 - [Máquina de estados finitos](https://en.wikipedia.org/wiki/Finite-state_machine) (Wikipedia)
@@ -88,7 +88,7 @@ Todo estado debe quedar escrito en algún medio. Un número puede ser marcas de 
 | [`ex-weird`](../../src/ex-weird/README.md) | Ex, SQLite | demuestra | Que los registros de un editor pueden contener un programa: una línea de texto se copia en un registro y se ejecuta con @, y las marcas y las direcciones de línea del propio editor hacen la aritmética. |
 | [`find-gnu`](../../src/find-gnu/README.md) | find, SQLite | demuestra | Que los extras de GNU para find (profundidad de ruta, marcas de tiempo de los archivos, expresiones regulares y un perfilador integrado) pueden reemplazar una tabla entera de ramas, y que el optimizador de find no tiene nada que reordenar cuando cada rama termina en un efecto secundario. |
 | [`find-posix`](../../src/find-posix/README.md) | find, SQLite | demuestra | Que un recorrido de directorios puede ser un bucle y un programa: find cava el árbol que está recorriendo, y la ruta al directorio actual es toda la máquina. |
-| [`regex-sed`](../../src/regex-sed/README.md) | GNU sed, Regular expressions | demuestra | Que un programa puede ser una línea de texto que las sustituciones reescriben hasta que ninguna se aplique: un algoritmo de Markov, con una expresión regular de retroceso catastrófico como reloj. |
+| [`regex-sed`](../../src/regex-sed/README.md) | GNU sed, Expresiones regulares | demuestra | Que un programa puede ser una línea de texto que las sustituciones reescriben hasta que ninguna se aplique: un algoritmo de Markov, con una expresión regular de retroceso catastrófico como reloj. |
 | [`tar-gnu`](../../src/tar-gnu/README.md) | GNU tar, SQLite | demuestra | Que un archivo tar puede ser un programa serializado: tar lee los miembros en orden y solo el comando que indica el operador les da un efecto. |
 | [`tar-gnu-weird`](../../src/tar-gnu-weird/README.md) | GNU tar, SQLite | demuestra | Que la disposición física de un archivo puede marcar el ritmo de un programa: los puntos de control de tar son un reloj y cada pulso hace avanzar un paso a una máquina de estados. |
 
@@ -214,7 +214,7 @@ A la izquierda, la instrucción nombra sus celdas (`R1` y `R2`). A la derecha, l
 | [`cmake`](../../src/cmake/README.md) | CMake | demuestra | Que `while()` y una regex pueden formar una pequeña máquina de registros. |
 | [`ex-weird`](../../src/ex-weird/README.md) | Ex, SQLite | demuestra | Que los registros de un editor pueden contener un programa: una línea de texto se copia en un registro y se ejecuta con @, y las marcas y las direcciones de línea del propio editor hacen la aritmética. |
 | [`forth-weird`](../../src/forth-weird/README.md) | Forth | demuestra | Que la posición de análisis del intérprete de texto es un contador de programa si lo permites, y que la pila de datos puede ser la única memoria de un programa. |
-| [`regex-dotnet`](../../src/regex-dotnet/README.md) | C#, Regular expressions | demuestra | Que una expresión regular puede usar una pila para contar. |
+| [`regex-dotnet`](../../src/regex-dotnet/README.md) | C#, Expresiones regulares | demuestra | Que una expresión regular puede usar una pila para contar. |
 
 ## Máquinas de Turing
 
@@ -223,7 +223,7 @@ Una máquina de Turing tiene una cinta sin fin de celdas, un cabezal que lee y e
 - **Úsala cuando:** quieras argumentar que una notación es un computador completo, o entender por qué algunos problemas no se pueden resolver.
 - **Evítala cuando:** necesites predecir la velocidad de un equipo real. Las máquinas reales no recorren una cinta.
 
-**Más información:**
+**Lee más:**
 
 - [Máquina de Turing](https://en.wikipedia.org/wiki/Turing_machine) (Wikipedia)
 - [Problema de la parada](https://en.wikipedia.org/wiki/Halting_problem) (Wikipedia)
@@ -234,7 +234,7 @@ Una máquina de Turing tiene una cinta sin fin de celdas, un cabezal que lee y e
 | Entrada | Lenguaje | Cómo se relaciona | Qué enseña |
 | --- | --- | --- | --- |
 | [`m4`](../../src/m4/README.md) | m4 | analogía | Que un procesador de macros es un lenguaje de programación: no tiene sentencia de bucle ni variable, solo texto que se analiza de nuevo. |
-| [`regex-sed`](../../src/regex-sed/README.md) | GNU sed, Regular expressions | analogía | Que un programa puede ser una línea de texto que las sustituciones reescriben hasta que ninguna se aplique: un algoritmo de Markov, con una expresión regular de retroceso catastrófico como reloj. |
+| [`regex-sed`](../../src/regex-sed/README.md) | GNU sed, Expresiones regulares | analogía | Que un programa puede ser una línea de texto que las sustituciones reescriben hasta que ninguna se aplique: un algoritmo de Markov, con una expresión regular de retroceso catastrófico como reloj. |
 
 ## Algoritmos de Markov
 
@@ -269,7 +269,7 @@ Lo que decide es el orden de las reglas, no la posición en el texto. `BAA` tien
 | Entrada | Lenguaje | Cómo se relaciona | Qué enseña |
 | --- | --- | --- | --- |
 | [`ed-weird`](../../src/ed-weird/README.md) | ed, SQLite | demuestra | Que un editor de líneas es una máquina de reescritura: las líneas son los datos, las direcciones son el programa y una sustitución fallida dentro de un comando global es un "si". |
-| [`regex-sed`](../../src/regex-sed/README.md) | GNU sed, Regular expressions | demuestra | Que un programa puede ser una línea de texto que las sustituciones reescriben hasta que ninguna se aplique: un algoritmo de Markov, con una expresión regular de retroceso catastrófico como reloj. |
+| [`regex-sed`](../../src/regex-sed/README.md) | GNU sed, Expresiones regulares | demuestra | Que un programa puede ser una línea de texto que las sustituciones reescriben hasta que ninguna se aplique: un algoritmo de Markov, con una expresión regular de retroceso catastrófico como reloj. |
 
 ## Completitud de Turing
 
@@ -278,7 +278,7 @@ Un sistema es Turing completo si puede simular cualquier máquina de Turing (con
 - **Úsala cuando:** quieras conocer el techo de una notación, o explicar por qué un "lenguaje de configuración" puede ejecutarse para siempre.
 - **Evita usarla como elogio:** "es Turing completo" es tantas veces una advertencia como un cumplido.
 
-**Más información:**
+**Lee más:**
 
 - [Completitud de Turing](https://en.wikipedia.org/wiki/Turing_completeness) (Wikipedia)
 - [Teorema de Rice](https://en.wikipedia.org/wiki/Rice%27s_theorem) (Wikipedia)
@@ -290,7 +290,7 @@ Un sistema es Turing completo si puede simular cualquier máquina de Turing (con
 | --- | --- | --- | --- |
 | [`m4`](../../src/m4/README.md) | m4 | demuestra | Que un procesador de macros es un lenguaje de programación: no tiene sentencia de bucle ni variable, solo texto que se analiza de nuevo. |
 | [`make-gnu`](../../src/make-gnu/README.md) | GNU Make | demuestra | Que GNU Make puede hacer aritmética y bucles con su propia sintaxis, sin un intérprete de comandos para ninguno de los dos. Un intérprete de comandos es el programa que recibe y ejecuta los comandos que escribes. |
-| [`regex-sed`](../../src/regex-sed/README.md) | GNU sed, Regular expressions | demuestra | Que un programa puede ser una línea de texto que las sustituciones reescriben hasta que ninguna se aplique: un algoritmo de Markov, con una expresión regular de retroceso catastrófico como reloj. |
+| [`regex-sed`](../../src/regex-sed/README.md) | GNU sed, Expresiones regulares | demuestra | Que un programa puede ser una línea de texto que las sustituciones reescriben hasta que ninguna se aplique: un algoritmo de Markov, con una expresión regular de retroceso catastrófico como reloj. |
 
 ## Semántica operacional
 
@@ -362,7 +362,7 @@ El anfitrión decide *cuándo* y el trabajador decide *cuál es el siguiente val
 | [`ed-weird`](../../src/ed-weird/README.md) | ed, SQLite | demuestra | Que un editor de líneas es una máquina de reescritura: las líneas son los datos, las direcciones son el programa y una sustitución fallida dentro de un comando global es un "si". |
 | [`ex-weird`](../../src/ex-weird/README.md) | Ex, SQLite | demuestra | Que los registros de un editor pueden contener un programa: una línea de texto se copia en un registro y se ejecuta con @, y las marcas y las direcciones de línea del propio editor hacen la aritmética. |
 | [`javascript-weird`](../../src/javascript-weird/README.md) | JavaScript, SQLite | demuestra | Que una clausura es una máquina de estados: una función más las variables junto a las que se creó, que un iterador hace avanzar un paso a la vez, con reduce como el único pliegue que no puede detenerse. |
-| [`regex-pcre2`](../../src/regex-pcre2/README.md) | C, PCRE2, Regular expressions | demuestra | Que los callouts de regex pueden servir como un conjunto diminuto de instrucciones. |
+| [`regex-pcre2`](../../src/regex-pcre2/README.md) | C, PCRE2, Expresiones regulares | demuestra | Que los callouts de regex pueden servir como un conjunto diminuto de instrucciones. |
 | [`tar-gnu`](../../src/tar-gnu/README.md) | GNU tar, SQLite | demuestra | Que un archivo tar puede ser un programa serializado: tar lee los miembros en orden y solo el comando que indica el operador les da un efecto. |
 | [`tar-gnu-weird`](../../src/tar-gnu-weird/README.md) | GNU tar, SQLite | demuestra | Que la disposición física de un archivo puede marcar el ritmo de un programa: los puntos de control de tar son un reloj y cada pulso hace avanzar un paso a una máquina de estados. |
 | [`xaml`](../../src/xaml/README.md) | XAML, C# | demuestra | Que un analizador sintáctico de marcado puede ejecutar un programa mientras describe una interfaz de usuario. |

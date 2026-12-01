@@ -39,7 +39,7 @@ Los estándares usan tres palabras distintas para decir "el estándar no lo dice
 - **Úsalo cuando:** leas un estándar: averigua en qué tipo de "no especificado" te estás apoyando.
 - **Evita depender de él.** Herramientas como AddressSanitizer pueden detectar parte del comportamiento indefinido de C y C++ durante la ejecución.
 
-**Más información:**
+**Lee más:**
 
 - [Comportamiento indefinido](https://en.wikipedia.org/wiki/Undefined_behavior) (Wikipedia)
 - [Comportamiento no especificado](https://en.wikipedia.org/wiki/Unspecified_behavior) (Wikipedia)
@@ -73,7 +73,7 @@ El software es portable si se ejecuta bien en más de un entorno: otro sistema o
 | [`ed-weird`](../../src/ed-weird/README.md) | ed, SQLite | demuestra | Que un editor de líneas es una máquina de reescritura: las líneas son los datos, las direcciones son el programa y una sustitución fallida dentro de un comando global es un "si". |
 | [`ex-weird`](../../src/ex-weird/README.md) | Ex, SQLite | demuestra | Que los registros de un editor pueden contener un programa: una línea de texto se copia en un registro y se ejecuta con @, y las marcas y las direcciones de línea del propio editor hacen la aritmética. |
 | [`find-posix`](../../src/find-posix/README.md) | find, SQLite | demuestra | Que un recorrido de directorios puede ser un bucle y un programa: find cava el árbol que está recorriendo, y la ruta al directorio actual es toda la máquina. |
-| [`regex-pcre2grep`](../../src/regex-pcre2grep/README.md) | PCRE2, Regular expressions | demuestra | Que los códigos de salida de un programa pueden dirigir el flujo de control. |
+| [`regex-pcre2grep`](../../src/regex-pcre2grep/README.md) | PCRE2, Expresiones regulares | demuestra | Que los códigos de salida de un programa pueden dirigir el flujo de control. |
 | [`tar-gnu-weird`](../../src/tar-gnu-weird/README.md) | GNU tar, SQLite | demuestra | Que la disposición física de un archivo puede marcar el ritmo de un programa: los puntos de control de tar son un reloj y cada pulso hace avanzar un paso a una máquina de estados. |
 
 ## Optimizadores
@@ -94,7 +94,7 @@ Un compilador optimizador reescribe tu programa para que se ejecute más rápido
 | Entrada | Lenguaje | Cómo se relaciona | Qué enseña |
 | --- | --- | --- | --- |
 | [`find-gnu`](../../src/find-gnu/README.md) | find, SQLite | demuestra | Que los extras de GNU para find (profundidad de ruta, marcas de tiempo de los archivos, expresiones regulares y un perfilador integrado) pueden reemplazar una tabla entera de ramas, y que el optimizador de find no tiene nada que reordenar cuando cada rama termina en un efecto secundario. |
-| [`regex-pcre2`](../../src/regex-pcre2/README.md) | C, PCRE2, Regular expressions | demuestra | Que los callouts de regex pueden servir como un conjunto diminuto de instrucciones. |
+| [`regex-pcre2`](../../src/regex-pcre2/README.md) | C, PCRE2, Expresiones regulares | demuestra | Que los callouts de regex pueden servir como un conjunto diminuto de instrucciones. |
 
 ## Ley de Hyrum
 
@@ -126,7 +126,7 @@ La complejidad temporal describe cómo crece el tiempo de ejecución con el tama
 - **Úsalo cuando:** antes de publicar código que maneje entradas de datos grandes u hostiles, pregúntate cuál es el peor caso.
 - **Evítalo cuando:** necesites un reloj o una garantía de tiempo transcurrido.
 
-**Más información:**
+**Lee más:**
 
 - [Complejidad temporal](https://en.wikipedia.org/wiki/Time_complexity) (Wikipedia)
 - [Notación de O grande](https://en.wikipedia.org/wiki/Big_O_notation) (Wikipedia)
@@ -136,7 +136,7 @@ La complejidad temporal describe cómo crece el tiempo de ejecución con el tama
 
 | Entrada | Lenguaje | Cómo se relaciona | Qué enseña |
 | --- | --- | --- | --- |
-| [`regex-sed`](../../src/regex-sed/README.md) | GNU sed, Regular expressions | demuestra | Que un programa puede ser una línea de texto que las sustituciones reescriben hasta que ninguna se aplique: un algoritmo de Markov, con una expresión regular de retroceso catastrófico como reloj. |
+| [`regex-sed`](../../src/regex-sed/README.md) | GNU sed, Expresiones regulares | demuestra | Que un programa puede ser una línea de texto que las sustituciones reescriben hasta que ninguna se aplique: un algoritmo de Markov, con una expresión regular de retroceso catastrófico como reloj. |
 
 ## Denegación de servicio mediante expresiones regulares
 
@@ -155,7 +155,7 @@ ReDoS (denegación de servicio mediante expresiones regulares) es un ataque que 
 
 | Entrada | Lenguaje | Cómo se relaciona | Qué enseña |
 | --- | --- | --- | --- |
-| [`regex-sed`](../../src/regex-sed/README.md) | GNU sed, Regular expressions | demuestra | Que un programa puede ser una línea de texto que las sustituciones reescriben hasta que ninguna se aplique: un algoritmo de Markov, con una expresión regular de retroceso catastrófico como reloj. |
+| [`regex-sed`](../../src/regex-sed/README.md) | GNU sed, Expresiones regulares | demuestra | Que un programa puede ser una línea de texto que las sustituciones reescriben hasta que ninguna se aplique: un algoritmo de Markov, con una expresión regular de retroceso catastrófico como reloj. |
 
 ## Reproducibilidad y compilaciones deterministas
 

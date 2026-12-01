@@ -8,7 +8,7 @@ Un código es seguro entre hilos (*thread-safe*) si se comporta bien cuando vari
 - **Úsalo cuando:** compartas datos entre hilos: usa bloqueos, datos inmutables o un contexto por hilo.
 - **Evítalo cuando:** los hilos compartirían un objeto modificable sin sincronización. Una prueba que pasa no basta para demostrar la seguridad.
 
-**Más información:**
+**Lee más:**
 
 - [Seguridad entre hilos](https://en.wikipedia.org/wiki/Thread_safety) (Wikipedia)
 - [Condición de carrera](https://en.wikipedia.org/wiki/Race_condition) (Wikipedia)

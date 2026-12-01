@@ -8,7 +8,7 @@ Un sistema es Turing completo si puede simular cualquier máquina de Turing (con
 - **Úsala cuando:** quieras conocer el techo de una notación, o explicar por qué un "lenguaje de configuración" puede ejecutarse para siempre.
 - **Evita usarla como elogio:** "es Turing completo" es tantas veces una advertencia como un cumplido.
 
-**Más información:**
+**Lee más:**
 
 - [Completitud de Turing](https://en.wikipedia.org/wiki/Turing_completeness) (Wikipedia)
 - [Teorema de Rice](https://en.wikipedia.org/wiki/Rice%27s_theorem) (Wikipedia)

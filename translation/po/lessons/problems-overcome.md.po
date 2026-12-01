@@ -15,7 +15,7 @@ msgstr "Problemas superados"
 #: lessons/problems-overcome.md:3
 msgctxt "s-08b3f0a797d1-0001"
 msgid "What stood in each approach's way, and how it got around it. Each row came from a wall someone actually hit; most are written up in the entry's \"Gotchas worth knowing\" section."
-msgstr "Qué se interpuso en el camino de cada enfoque y cómo lo sorteó. Cada fila nace de un obstáculo que alguien encontró de verdad; la mayoría están documentadas en la sección \"Gotchas worth knowing\" de la entrada."
+msgstr "Qué se interpuso en el camino de cada enfoque y cómo lo sorteó. Cada fila nace de un obstáculo que alguien encontró de verdad; la mayoría están documentadas en la sección \"Trampas que conviene conocer\" de la entrada."
 
 #: lessons/problems-overcome.md:5
 msgctxt "s-4d21d349f613-0002"
