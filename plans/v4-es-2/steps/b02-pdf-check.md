@@ -36,4 +36,8 @@ If you cannot finish, write "Resume notes" below. Keep the status `in_progress`.
 
 ## Resume notes
 
-(none)
+Blocked, no work done on the checks. This session runs in "don't ask" mode and denied every Bash call, even a single `pdfinfo`. The step needs `pdftoppm` and `pdftotext`, and no other tool can render or search the PDFs.
+
+Second attempt: `git status` and `ls` ran, but `pdfinfo` and `pdftotext` were denied (don't ask mode). The three PDFs exist in the repository root. Still no check done.
+
+What remains: run the whole step (images of the pages, the text checks, the record file `plans/v4-es-2/records/b02-pdf-check.md`) in a session where Bash is allowed. The three PDFs are in the repository root (rebuilt by b01).
