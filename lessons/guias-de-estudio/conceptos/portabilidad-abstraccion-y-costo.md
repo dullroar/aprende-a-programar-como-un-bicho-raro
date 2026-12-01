@@ -115,7 +115,7 @@ Una versión anterior de `tcl-weird` dependía del orden de evaluación de SQLit
 | El desbordamiento sin tratar de COBOL descarta el dígito inicial | **permitido por la implementación** | La compilación probada; el estándar no promete ningún resultado utilizable. |
 | `ALTER` | **permitido por la implementación** | Eliminado del estándar en 2002; GnuCOBOL todavía lo ejecuta. |
 | El `eval` de m4 es de 32 bits | **permitido por la implementación** | GNU m4 1.4.x. `2147483647*4` da `-4` en silencio. |
-| Las funciones de devolución de llamada de los puntos de control de GNU tar y su conteo de registros | **permitido por la implementación** | Opciones documentadas de GNU. Los conteos se midieron en 1.34 y 1.35. |
+| Las retrollamadas (*callbacks*) de los puntos de control de GNU tar y su conteo de registros | **permitido por la implementación** | Opciones documentadas de GNU. Los conteos se midieron en 1.34 y 1.35. |
 | Listar un archivo tar da una cuenta de tics distinta de la de crearlo | conocimiento **aprovechado por accidente** | Tar omite los datos que no necesita leer. Nadie lo promete. |
 | `find -exec` de POSIX sustituye `{}` como argumento completo | **garantizado** dentro de la sintaxis POSIX | POSIX deja sin especificar la sustitución dentro de un argumento más largo, como `{}/b09`; GNU find 4.9, bfs 3.1.2 y busybox 1.36.1 la hacen en la entrada probada. |
 | `find-posix` visita un directorio creado mientras el recorrido está en curso | **aprovechado por accidente** | Observado en esas mismas tres implementaciones. POSIX no promete nada sobre el recorrido cuando algo cambia durante él. Esta es la dependencia más débil y determina la etiqueta del README. |

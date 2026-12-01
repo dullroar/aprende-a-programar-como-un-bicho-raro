@@ -10,7 +10,7 @@ msgstr ""
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:1
 msgctxt "s-a4b38580d725-0000"
 msgid "Events, callbacks and reactive control study guide"
-msgstr "Guía de estudio de eventos, funciones de devolución de llamada y control reactivo"
+msgstr "Guía de estudio de eventos, retrollamadas y control reactivo"
 
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:3
 msgctxt "s-4e718de9279e-0001"
@@ -40,14 +40,14 @@ msgstr ""
 "Decir, para una entrada, si el programa, el consumidor o el productor decide qué se ejecuta después.\n"
 "2. Explicar la diferencia entre un ⟦CODE_0001⟧ síncrono y una llamada que entrega el paso siguiente al bucle de eventos, y qué hace cada uno a la pila de llamadas.\n"
 "3. Hacer la traza de ⟦CODE_0002⟧ a lo largo de tres tarjetas y nombrar los turnos y la profundidad de anidamiento.\n"
-"4. Explicar la reentrada: qué pasa cuando una función de devolución de llamada (*callback*) dispara aquello que la llamó, y cómo lo evitan o lo limitan las entradas.\n"
+"4. Explicar la reentrada: qué pasa cuando una retrollamada (*callback*) dispara aquello que la llamó, y cómo lo evitan o lo limitan las entradas.\n"
 "5. Distinguir un evento real de uno que lo imita (el bucle propio de una ventana, un disparador o un callout).\n"
 "6. Etiquetar afirmaciones como garantizado, permitido por la implementación o aprovechado por accidente."
 
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:16
 msgctxt "s-56939a3d04fc-0005"
 msgid "**Scope limits.** The guide uses Node.js's ⟦CODE_0001⟧ as the main example and compares it with other callback mechanisms in the entries. It does not teach GUI frameworks, async/await or reactive libraries. Its source chapter is [Events, callbacks and reactive control flow](⟦DEST_0002⟧)."
-msgstr "**Límites del alcance.** La guía usa el ⟦CODE_0001⟧ de Node.js como ejemplo principal y lo compara con otros mecanismos de funciones de devolución de llamada de las entradas. No enseña marcos de trabajo de GUI, async/await ni bibliotecas reactivas. Su capítulo de origen es [Eventos, funciones de devolución de llamada y flujo de control reactivo](⟦DEST_0002⟧)."
+msgstr "**Límites del alcance.** La guía usa el ⟦CODE_0001⟧ de Node.js como ejemplo principal y lo compara con otros mecanismos de retrollamadas de las entradas. No enseña marcos de trabajo de GUI, async/await ni bibliotecas reactivas. Su capítulo de origen es [Eventos, retrollamadas y flujo de control reactivo](⟦DEST_0002⟧)."
 
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:18
 msgctxt "s-d5bfdd7d989d-0006"
@@ -79,7 +79,7 @@ msgstr "⟦SEP_0001⟧ Término ⟦SEP_0002⟧ Significado aquí ⟦SEP_0003⟧"
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:28
 msgctxt "s-677ef956dae7-0011"
 msgid "⟦SEP_0001⟧ Callback ⟦SEP_0002⟧ A function you hand to someone else, to be called later or from elsewhere. ⟦SEP_0003⟧"
-msgstr "⟦SEP_0001⟧ Función de devolución de llamada ⟦SEP_0002⟧ Una función que entregas a otra parte para que se llame más tarde o desde otro lugar. ⟦SEP_0003⟧"
+msgstr "⟦SEP_0001⟧ Retrollamada ⟦SEP_0002⟧ Una función que entregas a otra parte para que se llame más tarde o desde otro lugar. ⟦SEP_0003⟧"
 
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:29
 msgctxt "s-510beaf63333-0012"
@@ -99,7 +99,7 @@ msgstr "⟦SEP_0002⟧ Turno ⟦SEP_0003⟧ Una pasada del bucle de eventos. El 
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:32
 msgctxt "s-c90612a02fa7-0015"
 msgid "⟦SEP_0001⟧ Reentrancy ⟦SEP_0002⟧ A callback running while the thing that triggered it is still in progress. ⟦SEP_0003⟧"
-msgstr "⟦SEP_0001⟧ Reentrada ⟦SEP_0002⟧ Una función de devolución de llamada que se ejecuta mientras lo que la disparó sigue en curso. ⟦SEP_0003⟧"
+msgstr "⟦SEP_0001⟧ Reentrada ⟦SEP_0002⟧ Una retrollamada que se ejecuta mientras lo que la disparó sigue en curso. ⟦SEP_0003⟧"
 
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:33
 msgctxt "s-a32c98893c0b-0016"
@@ -280,7 +280,7 @@ msgstr "Compara los diseños ordinarios y los raros"
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:115
 msgctxt "s-2b9f5523df5b-0050"
 msgid "⟦SEP_0002⟧ Dimension ⟦SEP_0003⟧ A loop ⟦SEP_0004⟧ ⟦CODE_0001⟧ ⟦SEP_0005⟧ Other callback entries ⟦SEP_0006⟧"
-msgstr "⟦SEP_0002⟧ Dimensión ⟦SEP_0003⟧ Un bucle ⟦SEP_0004⟧ ⟦CODE_0001⟧ ⟦SEP_0005⟧ Otras entradas con funciones de devolución de llamada ⟦SEP_0006⟧"
+msgstr "⟦SEP_0002⟧ Dimensión ⟦SEP_0003⟧ Un bucle ⟦SEP_0004⟧ ⟦CODE_0001⟧ ⟦SEP_0005⟧ Otras entradas con retrollamadas ⟦SEP_0006⟧"
 
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:117
 msgctxt "s-736663870e5a-0051"
@@ -300,7 +300,7 @@ msgstr "⟦SEP_0006⟧ **Pruebas** ⟦SEP_0007⟧ Llamar a la función ⟦SEP_00
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:120
 msgctxt "s-ac55e1872774-0054"
 msgid "⟦SEP_0003⟧ **⟦DNT_0001⟧** ⟦SEP_0004⟧ A stack trace ⟦SEP_0005⟧ A throw travels *up* through ⟦CODE_0002⟧ to whoever called it, which may be a scheduled callback nobody waits for ⟦SEP_0006⟧ Errors mix the host's stack with the engine's ⟦SEP_0007⟧"
-msgstr "⟦SEP_0003⟧ **⟦DNT_0001⟧** ⟦SEP_0004⟧ Una traza de pila ⟦SEP_0005⟧ Una excepción lanzada viaja *hacia arriba* por ⟦CODE_0002⟧ hasta quien la llamó, que puede ser una función de devolución de llamada programada que nadie espera ⟦SEP_0006⟧ Los errores mezclan la pila del anfitrión con la del motor ⟦SEP_0007⟧"
+msgstr "⟦SEP_0003⟧ **⟦DNT_0001⟧** ⟦SEP_0004⟧ Una traza de pila ⟦SEP_0005⟧ Una excepción lanzada viaja *hacia arriba* por ⟦CODE_0002⟧ hasta quien la llamó, que puede ser una retrollamada programada que nadie espera ⟦SEP_0006⟧ Los errores mezclan la pila del anfitrión con la del motor ⟦SEP_0007⟧"
 
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:121
 msgctxt "s-feb7bd214eb8-0055"
@@ -315,7 +315,7 @@ msgstr "⟦SEP_0001⟧ **Costo** ⟦SEP_0002⟧ Normal ⟦SEP_0003⟧ Un salto p
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:124
 msgctxt "s-dc9dd4be5f89-0057"
 msgid "**Who owns the next turn.** In ⟦CODE_0001⟧, the *runtime* owns it: after ⟦CODE_0002⟧, the event loop decides when the next ⟦CODE_0003⟧ runs, and anything else on the loop (timers, I/O) may run first. In ⟦CODE_0004⟧, *tar* owns it: it calls the tick once per record, and the program cannot stop it. In PCRE2, the *engine* owns it: it calls a callout when the pattern reaches that point. In each, the program is a set of callbacks and the environment holds the loop."
-msgstr "**Quién es dueño del turno siguiente.** En ⟦CODE_0001⟧, lo es el *entorno de ejecución*: después de ⟦CODE_0002⟧, el bucle de eventos decide cuándo se ejecuta el siguiente ⟦CODE_0003⟧. Cualquier otra cosa del bucle (temporizadores, E/S) puede ejecutarse antes. En ⟦CODE_0004⟧, lo es *tar*: llama al tick una vez por registro, y el programa no puede detenerlo. En PCRE2, lo es el *motor*: llama a un callout cuando el patrón llega a ese punto. En cada caso, el programa es un conjunto de funciones de devolución de llamada y el entorno sostiene el bucle."
+msgstr "**Quién es dueño del turno siguiente.** En ⟦CODE_0001⟧, lo es el *entorno de ejecución*: después de ⟦CODE_0002⟧, el bucle de eventos decide cuándo se ejecuta el siguiente ⟦CODE_0003⟧. Cualquier otra cosa del bucle (temporizadores, E/S) puede ejecutarse antes. En ⟦CODE_0004⟧, lo es *tar*: llama al tick una vez por registro, y el programa no puede detenerlo. En PCRE2, lo es el *motor*: llama a un callout cuando el patrón llega a ese punto. En cada caso, el programa es un conjunto de retrollamadas y el entorno sostiene el bucle."
 
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:126
 msgctxt "s-716cae37520b-0058"
@@ -345,7 +345,7 @@ msgstr "⟦SEP_0005⟧ B22, paso 4 ⟦SEP_0006⟧ Reemplaza ⟦CODE_0001⟧ por 
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:133
 msgctxt "s-a4d3143cd450-0063"
 msgid "⟦SEP_0005⟧ [B17. tar, weirder: predict the clock](⟦DEST_0001⟧) ⟦SEP_0006⟧ ⟦CODE_0002⟧ against ⟦CODE_0003⟧. ⟦SEP_0007⟧ Callbacks the program does not control: too few and the machine stalls, with ⟦CODE_0004⟧ and exit 3. ⟦SEP_0008⟧"
-msgstr "⟦SEP_0005⟧ [B17. tar, más raro: predice el reloj](⟦DEST_0001⟧) ⟦SEP_0006⟧ ⟦CODE_0002⟧ frente a ⟦CODE_0003⟧. ⟦SEP_0007⟧ Funciones de devolución de llamada que el programa no controla: con muy pocas, la máquina se atasca, con ⟦CODE_0004⟧ y estado de salida 3. ⟦SEP_0008⟧"
+msgstr "⟦SEP_0005⟧ [B17. tar, más raro: predice el reloj](⟦DEST_0001⟧) ⟦SEP_0006⟧ ⟦CODE_0002⟧ frente a ⟦CODE_0003⟧. ⟦SEP_0007⟧ Retrollamadas que el programa no controla: con muy pocas, la máquina se atasca, con ⟦CODE_0004⟧ y estado de salida 3. ⟦SEP_0008⟧"
 
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:134
 msgctxt "s-93380e22f3fc-0064"
@@ -380,7 +380,7 @@ msgstr "⟦SEP_0005⟧ ⟦CODE_0001⟧ sin un escuchador de eventos de ⟦CODE_0
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:143
 msgctxt "s-af5c54dc0e75-0070"
 msgid "⟦SEP_0002⟧ ⟦CODE_0001⟧ runs its callback on a later turn ⟦SEP_0003⟧ **guaranteed** ⟦SEP_0004⟧ Documented scheduling. ⟦SEP_0005⟧"
-msgstr "⟦SEP_0002⟧ ⟦CODE_0001⟧ ejecuta su función de devolución de llamada en un turno posterior ⟦SEP_0003⟧ **garantizado** ⟦SEP_0004⟧ Programación documentada. ⟦SEP_0005⟧"
+msgstr "⟦SEP_0002⟧ ⟦CODE_0001⟧ ejecuta su retrollamada en un turno posterior ⟦SEP_0003⟧ **garantizado** ⟦SEP_0004⟧ Programación documentada. ⟦SEP_0005⟧"
 
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:144
 msgctxt "s-a3a5f57c9988-0071"
@@ -390,7 +390,7 @@ msgstr "⟦SEP_0003⟧ ⟦CODE_0001⟧ es síncrono ⟦SEP_0004⟧ **permitido p
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:145
 msgctxt "s-2d3cd7cef418-0072"
 msgid "⟦SEP_0001⟧ tar runs one callback per record written and ignores its exit status ⟦SEP_0002⟧ **implementation-permitted** (the callback) and **accidentally exploited** (the exit status) ⟦SEP_0003⟧ Documented GNU option; the exit-status behavior is observed. ⟦SEP_0004⟧"
-msgstr "⟦SEP_0001⟧ tar ejecuta una función de devolución de llamada por registro escrito e ignora su estado de salida ⟦SEP_0002⟧ **permitido por la implementación** (la función de devolución de llamada) y **aprovechado por accidente** (el estado de salida) ⟦SEP_0003⟧ Opción documentada de GNU; el comportamiento del estado de salida se observó. ⟦SEP_0004⟧"
+msgstr "⟦SEP_0001⟧ tar ejecuta una retrollamada por registro escrito e ignora su estado de salida ⟦SEP_0002⟧ **permitido por la implementación** (la retrollamada) y **aprovechado por accidente** (el estado de salida) ⟦SEP_0003⟧ Opción documentada de GNU; el comportamiento del estado de salida se observó. ⟦SEP_0004⟧"
 
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:146
 msgctxt "s-696cd0a52fef-0073"
@@ -415,7 +415,7 @@ msgstr "**La trampa del medio.** Un emisor síncrono *parece* eventos y se compo
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:152
 msgctxt "s-bc7d504809f2-0077"
 msgid "**Throws have no caller.** A throw inside a scheduled callback would end the process. Each listener catches it and emits ⟦CODE_0001⟧."
-msgstr "**Las excepciones lanzadas no tienen quien las llame.** Una excepción lanzada dentro de una función de devolución de llamada programada terminaría el proceso. Cada escuchador de eventos la captura y emite ⟦CODE_0001⟧."
+msgstr "**Las excepciones lanzadas no tienen quien las llame.** Una excepción lanzada dentro de una retrollamada programada terminaría el proceso. Cada escuchador de eventos la captura y emite ⟦CODE_0001⟧."
 
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:153
 msgctxt "s-99d3bd08647d-0078"
@@ -450,7 +450,7 @@ msgstr "**La guía de JavaScript.** [JavaScript](⟦DEST_0001⟧) traza los tres
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:161
 msgctxt "s-14611bca4960-0084"
 msgid "**Callbacks that the engine owns.** [Regex engines and sed](⟦DEST_0001⟧) (PCRE2 callouts) and [tar](⟦DEST_0002⟧) (checkpoints) are synchronous callbacks from a host, not an event loop."
-msgstr "**Funciones de devolución de llamada que posee el motor.** [Motores de expresiones regulares y sed](⟦DEST_0001⟧) (callouts de PCRE2) y [tar](⟦DEST_0002⟧) (puntos de control) son funciones de devolución de llamada síncronas de un anfitrión, no un bucle de eventos."
+msgstr "**Retrollamadas que posee el motor.** [Motores de expresiones regulares y sed](⟦DEST_0001⟧) (callouts de PCRE2) y [tar](⟦DEST_0002⟧) (puntos de control) son retrollamadas síncronas de un anfitrión, no un bucle de eventos."
 
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:162
 msgctxt "s-6178aac34c5d-0085"
@@ -470,7 +470,7 @@ msgstr "**Demanda y estado.** [Evaluación, demanda y pereza](⟦DEST_0001⟧) e
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:165
 msgctxt "s-2b4b945d2396-0088"
 msgid "**In the book.** [Event-driven programming](⟦DEST_0001⟧), [Callbacks](⟦DEST_0002⟧), [Publish and subscribe](⟦DEST_0003⟧), [The event loop and scheduling turns](⟦DEST_0004⟧) and [Backpressure](⟦DEST_0005⟧)."
-msgstr "**En el libro.** [Programación dirigida por eventos](⟦DEST_0001⟧), [Funciones de devolución de llamada](⟦DEST_0002⟧), [Publicación y suscripción](⟦DEST_0003⟧), [El bucle de eventos y los turnos de programación](⟦DEST_0004⟧) y [Contrapresión](⟦DEST_0005⟧)."
+msgstr "**En el libro.** [Programación dirigida por eventos](⟦DEST_0001⟧), [Retrollamadas](⟦DEST_0002⟧), [Publicación y suscripción](⟦DEST_0003⟧), [El bucle de eventos y los turnos de programación](⟦DEST_0004⟧) y [Contrapresión](⟦DEST_0005⟧)."
 
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:167
 msgctxt "s-50944288ce61-0089"
@@ -520,7 +520,7 @@ msgstr "[Eventos](⟦DEST_0001⟧) (Node.js): la documentación de ⟦CODE_0002�
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:181
 msgctxt "s-61ba48ded4ec-0096"
 msgid "[Callback (computer programming)](⟦DEST_0001⟧)) (Wikipedia): the general idea."
-msgstr "[Función de devolución de llamada (programación)](⟦DEST_0001⟧)) (Wikipedia): la idea general."
+msgstr "[Retrollamada (programación)](⟦DEST_0001⟧)) (Wikipedia): la idea general."
 
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:182
 msgctxt "s-a394f881f82f-0097"

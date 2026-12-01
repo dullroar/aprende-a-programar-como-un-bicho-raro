@@ -13,7 +13,7 @@ Cuando termines, deberías poder:
 5. Enunciar un invariante de un programa y decir cómo su salida podría probarlo o refutarlo.
 6. Etiquetar cada afirmación como comportamiento garantizado, permitido por la implementación o aprovechado por accidente.
 
-**Límites del alcance.** Esta guía usa hechos verificados en las guías de lenguaje y no repite sus trazas. No trata la concurrencia ni el bucle de eventos (consulta [Eventos, funciones de devolución de llamada y control reactivo](eventos-retrollamadas-y-control-reactivo.md)). Sus capítulos de origen son [¿Qué cuenta como una máquina?](../../informatica/02-que-cuenta-como-maquina.md), [Flujo de control y continuaciones](../../informatica/03-flujo-de-control-y-continuaciones.md) y [Estado más allá de las variables](../../informatica/06-estado-mas-alla-de-las-variables.md). `find` y AWK se citan aquí en lugar de tener su propia guía.
+**Límites del alcance.** Esta guía usa hechos verificados en las guías de lenguaje y no repite sus trazas. No trata la concurrencia ni el bucle de eventos (consulta [Eventos, retrollamadas y control reactivo](eventos-retrollamadas-y-control-reactivo.md)). Sus capítulos de origen son [¿Qué cuenta como una máquina?](../../informatica/02-que-cuenta-como-maquina.md), [Flujo de control y continuaciones](../../informatica/03-flujo-de-control-y-continuaciones.md) y [Estado más allá de las variables](../../informatica/06-estado-mas-alla-de-las-variables.md). `find` y AWK se citan aquí en lugar de tener su propia guía.
 
 ## Antes de empezar
 
@@ -56,7 +56,7 @@ Usa esta hoja de trabajo para cada entrada. Las cinco respuestas de la primera c
 | [`lisp-weird`](../lenguajes/common-lisp.md) | la lista de precedencia de clases | el objeto `ledger` |
 | [`ed-weird`](../lenguajes/ed-y-ex.md) | la siguiente línea que coincide con un comando global | marcas (`x`) en cada línea y una línea de registro |
 | [`ex-weird`](../lenguajes/ed-y-ex.md) | el registro `n`, copiado de una línea de la cinta | la posición de la marca `t` en la cinta: el total |
-| [`tar-gnu-weird`](../lenguajes/tar.md) | las funciones de devolución de llamada de los puntos de control de tar | una fila `fsm` en SQLite |
+| [`tar-gnu-weird`](../lenguajes/tar.md) | las retrollamadas (*callbacks*) de los puntos de control de tar | una fila `fsm` en SQLite |
 | [`find-gnu`](../../../src/find-gnu/README.md) | el recorrido hacia el directorio recién creado | la profundidad de la ruta: el total |
 | [`awk-weird`](../../../src/awk-weird/README.md) | el propio bucle de registros de awk | el flujo y el separador de registros `RS` |
 
@@ -146,7 +146,7 @@ Un lenguaje puede ocultarte el estado de control de dos maneras. Puede guardarlo
 
 - **Las guías de lenguaje.** [COBOL](../lenguajes/cobol.md), [Forth](../lenguajes/forth.md), [Make y CMake](../lenguajes/make-y-cmake.md), [Tcl](../lenguajes/tcl.md), [APL](../lenguajes/apl.md), [Common Lisp](../lenguajes/common-lisp.md), [ed y Ex](../lenguajes/ed-y-ex.md) y [tar](../lenguajes/tar.md) trazan cada una una de estas máquinas.
 - **Demanda y pereza.** [Evaluación, demanda y pereza](evaluacion-demanda-y-pereza.md) pregunta *cuándo* se ejecuta un paso; esta guía pregunta *dónde se guarda*. [Haskell](../lenguajes/haskell.md) lo guarda en una dependencia de datos.
-- **Eventos.** [Eventos, funciones de devolución de llamada y control reactivo](eventos-retrollamadas-y-control-reactivo.md) pregunta quién es dueño del turno siguiente.
+- **Eventos.** [Eventos, retrollamadas y control reactivo](eventos-retrollamadas-y-control-reactivo.md) pregunta quién es dueño del turno siguiente.
 - **Lectura segura.** [Lectura de programas adversariales](lectura-de-programas-adversariales.md) usa "¿dónde está el estado?" como primera pregunta.
 - **En el libro.** [¿Qué cuenta como una máquina?](../../informatica/02-que-cuenta-como-maquina.md), [El contador de programa](../../informatica/03-flujo-de-control-y-continuaciones.md#el-contador-de-programa), [Código automodificable](../../informatica/03-flujo-de-control-y-continuaciones.md#código-automodificable), [Estado](../../informatica/06-estado-mas-alla-de-las-variables.md#estado) y [Grafos de dependencia](../../informatica/06-estado-mas-alla-de-las-variables.md#grafos-de-dependencias).
 

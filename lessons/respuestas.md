@@ -1,4 +1,4 @@
-# Clave de respuestas
+# Solucionario
 
 Soluciones desarrolladas para los [ejercicios](exercises.md). **Primero intenta el ejercicio**: escribe tu predicción, ejecútalo y solo entonces lee aquí.
 
@@ -273,7 +273,7 @@ El `mktemp` falso produce los dados. El recorrido lee el último carácter de ca
 ## B17. tar, más raro: predice el reloj
 
 1. Con 45 tics la máquina alcanza 45 horas de trabajo, pero la tercera tarjeta necesita el tic 46. Imprime las dos tarjetas cerradas (`Meetings 12 12`, `Coding 17 29`), informa `the clock ran out` y sale con 3. Con 46 tics termina: tres tarjetas, total 46, salida 0.
-2. `--ticks 92 --interval 2`: 92 registros, una función de devolución de llamada cada dos registros, así que hay 46 funciones de devolución de llamada y la ejecución termina. `--ticks 91`: 45 funciones de devolución de llamada y se atasca. `TAR_CHECKPOINT` es el número de registro, así que el último valor de la ejecución terminada es 92 y `fsm.tick` lo muestra. La máquina ha contado 46 horas. El script de comprobación lo expresa así: último `TAR_CHECKPOINT` = tics x K.
+2. `--ticks 92 --interval 2`: 92 registros, una retrollamada (*callback*) cada dos registros, así que hay 46 retrollamadas y la ejecución termina. `--ticks 91`: 45 retrollamadas y se atasca. `TAR_CHECKPOINT` es el número de registro, así que el último valor de la ejecución terminada es 92 y `fsm.tick` lo muestra. La máquina ha contado 46 horas. El script de comprobación lo expresa así: último `TAR_CHECKPOINT` = tics x K.
 3. 260 bloques con `-b 4` son 65 registros, así que hay `floor(65 / 1) = 65` tics. Las mismas tres tarjetas, un total de 46 y 65 - 46 = 19 tics inactivos. La cinta tiene 65 × 2,048 = 133,120 bytes.
 4. La carga útil son ceros y los únicos otros bytes son los de la cabecera del miembro (un nombre y algunos números; 74 bytes distintos de cero en la ejecución de prueba). Nada lee el contenido por su significado. Solo cuenta el tamaño, porque decide cuántos registros escribe tar.
 

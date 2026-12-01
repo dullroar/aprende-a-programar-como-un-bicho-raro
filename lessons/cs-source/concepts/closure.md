@@ -31,11 +31,11 @@ Sé preciso en tres puntos:
 
 El entorno vive mientras se pueda acceder a la función. Cuando nada apunta a la función, el motor puede recuperar su memoria y la de sus variables. [[entry:javascript-weird]] arma todo su algoritmo con tres clausuras: una fuente de números con semilla, una máquina de tarjetas y un iterador que la envuelve. Su script de comprobación demuestra cada afirmación de esta página, incluida la del tiempo de vida, con un `WeakRef` y una recolección de basura forzada. [[entry:javascript]] usa una clausura que captura la semilla de sus números aleatorios. [[entry:RustChallenge1]] y [[entry:ModernChallenge1]] usan clausuras (y una lambda de C#) para llevar trabajo a lugares que esperan un valor.
 
-- **Úsala cuando:** necesites estado privado sin una clase, una función que configuras una vez y llamas muchas veces o una función de devolución de llamada (*callback*) que deba recordar algo.
+- **Úsala cuando:** necesites estado privado sin una clase, una función que configuras una vez y llamas muchas veces o una retrollamada (*callback*) que deba recordar algo.
 - **Evítala cuando:** el estado oculto haga difícil probar o leer el programa. Las variables capturadas no aparecen en el depurador como los campos. Una cadena larga de clausuras es difícil de seguir.
 
 **Lee más:**
 
 - [Clausura (programación)](https://en.wikipedia.org/wiki/Closure_(computer_programming)) (Wikipedia)
-- [Ámbito (ciencias de la computación)](https://en.wikipedia.org/wiki/Scope_(computer_science)) (Wikipedia)
+- [Ámbito (informática)](https://en.wikipedia.org/wiki/Scope_(computer_science)) (Wikipedia)
 - [Clausuras](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures) (MDN)

@@ -725,8 +725,8 @@
     {
      "en": "Answer key",
      "en_id": "answer-key",
-     "es": "Clave de respuestas",
-     "es_id": "clave-de-respuestas",
+     "es": "Solucionario",
+     "es_id": "solucionario",
      "level": 1,
      "line": 1
     },
@@ -989,7 +989,7 @@
    ],
    "map": {
     "a1-read-the-rows": "a1-lee-las-filas",
-    "answer-key": "clave-de-respuestas",
+    "answer-key": "solucionario",
     "b1-cobol-predict-then-break-alter": "b1-cobol-predice-y-luego-rompe-alter",
     "b10-lisp-swap-the-method-combination": "b10-lisp-cambia-la-combinación-de-métodos",
     "b11-m4-quote-the-recursion": "b11-m4-entrecomilla-la-recursión",

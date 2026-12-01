@@ -395,7 +395,7 @@ msgstr "**⟦CODE_0001⟧ síncrono no es el bucle de eventos.** Un emisor es un
 #: lessons/languages/javascript.md:133
 msgctxt "s-c19946109f70-0077"
 msgid "**A turn is the unit of scheduling.** Everything on one turn runs to its end before anything else starts. A callback that runs long stalls the rest."
-msgstr "**Un turno es la unidad de planificación.** Todo lo que hay en un turno se ejecuta hasta terminar antes de que empiece otra cosa. Una retrollamada que tarda mucho bloquea el resto."
+msgstr "**Un turno es la unidad de planificación.** Todo lo que hay en un turno se ejecuta hasta terminar antes de que empiece otra cosa. Una retrollamada (*callback*) que tarda mucho bloquea el resto."
 
 #: lessons/languages/javascript.md:134
 msgctxt "s-13887f838274-0078"

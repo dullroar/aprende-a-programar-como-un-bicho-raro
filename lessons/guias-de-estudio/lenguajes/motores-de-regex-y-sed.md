@@ -101,7 +101,7 @@ flowchart TD
     G --> H["El anfitrión lee las capturas: las categorías, las horas y el tamaño de s"]
 ```
 
-El diagrama de .NET no tiene ninguna función de devolución de llamada (*callback*). La única salida es lo que el motor capturó.
+El diagrama de .NET no tiene ninguna retrollamada (*callback*). La única salida es lo que el motor capturó.
 
 <!-- diagram-source: src/regex-sed/README.md#program-flow -->
 
@@ -124,7 +124,7 @@ El diagrama de sed es un diagrama de flujo con un ciclo real, porque sed tiene u
 
 ## Traza una ejecución
 
-Las entradas sortean horas al azar, y en esta familia no siempre controlas las horas. Para PCRE2 y .NET, la traza usa copias de trabajo con los sorteos aleatorios sustituidos por valores fijos. Se ejecutaron en el entorno aislado (PCRE2) o en local desde una carpeta temporal (.NET). Para sed, la entrada tiene una semilla. La semilla `1011001110100101` del README siempre da las mismas tarjetas, así que es una ejecución fija. Sus horas son 15, 14, 14 en lugar de 15, 19, 12. Se ejecutaron los tres para comprobar esta sección.
+Las entradas sortean horas al azar, y en esta familia no siempre controlas las horas. Para PCRE2 y .NET, la traza usa copias de trabajo con los sorteos aleatorios sustituidos por valores fijos. Se ejecutaron en el entorno aislado (PCRE2) o localmente desde una carpeta temporal (.NET). Para sed, la entrada tiene una semilla. La semilla `1011001110100101` del README siempre da las mismas tarjetas, así que es una ejecución fija. Sus horas son 15, 14, 14 en lugar de 15, 19, 12. Se ejecutaron los tres para comprobar esta sección.
 
 ### PCRE2: la conversación de callouts
 

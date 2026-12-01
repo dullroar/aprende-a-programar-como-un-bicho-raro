@@ -307,7 +307,7 @@ msgstr "El anfitrión lee las capturas: las categorías, las horas y el tamaño 
 #: lessons/study-guides/languages/regex-engines-and-sed.md:104
 msgctxt "s-afbadd8653b6-0057"
 msgid "The .NET diagram has no callback at all. The only output is what the engine captured."
-msgstr "El diagrama de .NET no tiene ninguna función de devolución de llamada (*callback*). La única salida es lo que el motor capturó."
+msgstr "El diagrama de .NET no tiene ninguna retrollamada (*callback*). La única salida es lo que el motor capturó."
 
 #: lessons/study-guides/languages/regex-engines-and-sed.md:110
 msgctxt "s-e277d3104f83-0058"
@@ -387,7 +387,7 @@ msgstr "Traza una ejecución"
 #: lessons/study-guides/languages/regex-engines-and-sed.md:127
 msgctxt "s-7e00cfc46e2d-0073"
 msgid "The entries draw random hours, and in this family the hours are not always under your control. For PCRE2 and .NET, the trace uses scratch copies with the random draws replaced by fixed values, run in the sandbox (PCRE2) or locally from a scratch folder (.NET). For sed, the entry has a seed: the README's seed ⟦CODE_0001⟧ always gives the same cards, so it is a fixed run, with hours 15, 14, 14 instead of 15, 19, 12. All three were run to check this section."
-msgstr "Las entradas sortean horas al azar, y en esta familia no siempre controlas las horas. Para PCRE2 y .NET, la traza usa copias de trabajo con los sorteos aleatorios sustituidos por valores fijos. Se ejecutaron en el entorno aislado (PCRE2) o en local desde una carpeta temporal (.NET). Para sed, la entrada tiene una semilla. La semilla ⟦CODE_0001⟧ del README siempre da las mismas tarjetas, así que es una ejecución fija. Sus horas son 15, 14, 14 en lugar de 15, 19, 12. Se ejecutaron los tres para comprobar esta sección."
+msgstr "Las entradas sortean horas al azar, y en esta familia no siempre controlas las horas. Para PCRE2 y .NET, la traza usa copias de trabajo con los sorteos aleatorios sustituidos por valores fijos. Se ejecutaron en el entorno aislado (PCRE2) o localmente desde una carpeta temporal (.NET). Para sed, la entrada tiene una semilla. La semilla ⟦CODE_0001⟧ del README siempre da las mismas tarjetas, así que es una ejecución fija. Sus horas son 15, 14, 14 en lugar de 15, 19, 12. Se ejecutaron los tres para comprobar esta sección."
 
 #: lessons/study-guides/languages/regex-engines-and-sed.md:129
 msgctxt "s-8e95557be5e2-0074"
