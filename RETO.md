@@ -6,7 +6,7 @@ Lo que empezó en C# se ha escapado a Rust, XAML en tiempo de ejecución, Java, 
 
 ## El reto compartido
 
-Con el sabor particular de mal juicio de tu lenguaje:
+Con el toque de mal criterio propio de tu lenguaje:
 
 - genera tarjetas de horas ficticias, de 10 a 19 horas cada una, para Reuniones, Programación, Depuración o Aprendizaje;
 - sigue añadiéndolas hasta que el total acumulado pase de 40;

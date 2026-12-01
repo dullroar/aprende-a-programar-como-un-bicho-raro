@@ -45,7 +45,7 @@ msgstr "Qué hace especial a find"
 #: lessons/languages/find.md:13
 msgctxt "s-427e63b66b8b-0007"
 msgid "A ⟦CODE_0001⟧ command is an **expression**. It is evaluated once for every file in a tree, left to right, and it stops early, like ⟦CODE_0002⟧ and ⟦CODE_0003⟧ do. Tests (⟦CODE_0004⟧, ⟦CODE_0005⟧) return true or false. Actions (⟦CODE_0006⟧, ⟦CODE_0007⟧) do something and also return true or false. That is all find has: booleans, patterns, side effects and a walk."
-msgstr "Un comando ⟦CODE_0001⟧ es una **expresión**. Se evalúa una vez por cada archivo de un árbol, de izquierda a derecha. Se detiene antes de terminar, como ⟦CODE_0002⟧ y ⟦CODE_0003⟧. Las pruebas (⟦CODE_0004⟧, ⟦CODE_0005⟧) devuelven verdadero o falso. Las acciones (⟦CODE_0006⟧, ⟦CODE_0007⟧) hacen algo y también devuelven verdadero o falso. Eso es todo lo que tiene find: valores booleanos, patrones, efectos secundarios y un recorrido."
+msgstr "Un comando ⟦CODE_0001⟧ es una **expresión**. Se evalúa una vez por cada archivo de un árbol, de izquierda a derecha y en cortocircuito, como ⟦CODE_0002⟧ y ⟦CODE_0003⟧. Las pruebas (⟦CODE_0004⟧, ⟦CODE_0005⟧) devuelven verdadero o falso. Las acciones (⟦CODE_0006⟧, ⟦CODE_0007⟧) hacen algo y también devuelven verdadero o falso. Eso es todo lo que tiene find: valores booleanos, patrones, efectos secundarios y un recorrido."
 
 #: lessons/languages/find.md:15
 msgctxt "s-b2ff52136de5-0008"

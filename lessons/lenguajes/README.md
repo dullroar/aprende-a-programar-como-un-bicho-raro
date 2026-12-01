@@ -1,6 +1,6 @@
 # Por lenguaje
 
-Cada página explica qué hace especial al lenguaje, con enlaces al repositorio y luego sus rarezas. Los enlaces tienen el aspecto de `file#Lnn`: los números de línea se desplazan, así que también se cita la línea clave.
+Cada página explica qué hace especial al lenguaje, enlaza al repositorio y después recorre sus peculiaridades. Los enlaces tienen el aspecto de `file#Lnn`: los números de línea se desplazan, así que también se cita la línea clave.
 
 | Página | Entradas | El truco raro | La lección de fondo |
 | --- | --- | --- | --- |

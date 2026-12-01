@@ -1,6 +1,6 @@
 ---
 id: c19-openers
-status: pending
+status: done
 depends_on: [c18-humor]
 touches:
   - lessons/**
@@ -29,7 +29,7 @@ gate: test -s plans/v4-es-2/records/c19-openers.md && test "$(grep -c '^| ' plan
 agent: claude
 claimed_by: ""
 claimed_at: ""
-evidence: ""
+evidence: "2026-12-01: record has 36 file rows (gate row count, secret_guard --tracked and git diff --check pass). verify --fast passes except I23 on lessons/intro.md (Mermaid CLI is not installed in this sandbox; no diagram changed). The driver checks the full gate."
 ---
 # A voice pass on the opening paragraphs of each chapter
 

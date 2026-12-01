@@ -48,7 +48,7 @@ msgstr "El reto compartido"
 #: CHALLENGE.md:9
 msgctxt "s-1aabc20f8660-0004"
 msgid "In your language's own flavor of bad judgment:"
-msgstr "Con el sabor particular de mal juicio de tu lenguaje:"
+msgstr "Con el toque de mal criterio propio de tu lenguaje:"
 
 #: CHALLENGE.md:11
 msgctxt "s-ac3ad5dcfa8f-0005"

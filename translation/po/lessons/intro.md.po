@@ -15,7 +15,7 @@ msgstr "Introducción: por qué existen estas lecciones"
 #: lessons/intro.md:3
 msgctxt "s-1f01de6158c6-0001"
 msgid "You already know how to write a loop, query a database and call a function. You have read the tutorials. This is what comes after them."
-msgstr "Ya sabes escribir un bucle, consultar una base de datos y llamar a una función. Has leído los tutoriales. Esto es lo que viene después."
+msgstr "Ya sabes escribir un bucle, consultar una base de datos y llamar a una función. Has leído los tutoriales: esto es lo que viene después."
 
 #: lessons/intro.md:5
 msgctxt "s-f2b2ab63580d-0002"
@@ -95,7 +95,7 @@ msgstr "Termina de guardar los registros de ⟦DNT_0001⟧ en SQLite local y lue
 #: lessons/intro.md:28
 msgctxt "s-9ffe18e4d57a-0017"
 msgid "*How* it happens is what the entries disagree about. Each entry's README has a **Program Flow** section with its own picture, and the book shows it on the lesson page of that entry's language, under **How each program runs**. Those pictures are not all flowcharts, because the machines are not all alike. A COBOL program with a rewritten ⟦CODE_0001⟧ is a state that changes. A Haskell program is a demand that pulls. An m4 program is text that is read again. A Node program built from listeners is a conversation. If a picture could be pasted unchanged into ten entries, it would not be teaching anything."
-msgstr "Las entradas no coinciden en *cómo* sucede. El README de cada entrada tiene una sección **Flujo del programa** con su propia imagen, y el libro la muestra en la página de la lección del lenguaje de esa entrada, bajo **Cómo se ejecuta cada programa**. Esas imágenes no son todas diagramas de flujo, porque las máquinas no son todas iguales. Un programa COBOL con un ⟦CODE_0001⟧ reescrito es un estado que cambia. Un programa Haskell es una demanda que tira del resultado. Un programa m4 es texto que se lee de nuevo. Un programa Node construido con escuchadores de eventos es una conversación. Si una imagen pudiera pegarse sin cambios en diez entradas, no enseñaría nada."
+msgstr "En lo que las entradas no se ponen de acuerdo es en el *cómo*. El README de cada entrada tiene una sección **Flujo del programa** con su propia imagen, y el libro la muestra en la página de la lección del lenguaje de esa entrada, bajo **Cómo se ejecuta cada programa**. Esas imágenes no son todas diagramas de flujo, porque las máquinas no son todas iguales. Un programa COBOL con un ⟦CODE_0001⟧ reescrito es un estado que cambia. Un programa Haskell es una demanda que tira del resultado. Un programa m4 es texto que se lee de nuevo. Un programa Node construido con escuchadores de eventos es una conversación. Si una imagen pudiera pegarse sin cambios en diez entradas, no enseñaría nada."
 
 #: lessons/intro.md:30
 msgctxt "s-542b7f1f6137-0018"
