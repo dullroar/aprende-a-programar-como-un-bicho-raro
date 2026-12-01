@@ -62,9 +62,15 @@ class EditionChecksTest(unittest.TestCase):
         for en, (name, markdown) in edition_checks.POINTERS.items():
             self.assertEqual(lines[name], markdown, name)
 
-    def test_list_has_18_checks(self):
+    def test_e19_chapter_references_name_the_printed_number(self):
+        # Plan bow-es, step a01: the pass fixture has right numbers (and a link to a file that is not a chapter). The fail
+        # fixture has a wrong number with a label (line 3) and a wrong number in a table cell (line 6).
+        self.assertEqual(run("E19", "pass"), [])
+        self.assertEqual([f[2] for f in run("E19", "fail")], [3, 6])
+
+    def test_list_has_19_checks(self):
         ids = [cid for cid, _ in edition_checks.CHECKS]
-        self.assertEqual(ids, ["E%02d" % n for n in range(1, 19)])
+        self.assertEqual(ids, ["E%02d" % n for n in range(1, 20)])
         self.assertEqual(set(ids), set(edition_checks.FUNCS))
 
     def test_fixtures_exist(self):
