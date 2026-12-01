@@ -486,9 +486,19 @@ class Links:
 def sorted_entries(model, pred=lambda e: True):
     return sorted((e for e in model.entries.values() if pred(e)), key=lambda e: (e["name"].casefold(), e["dir"]))
 
+def lesson_label(rel):
+    """The link text of a lesson in a table. English: the file name without the suffix. Spanish edition (step c01, item X7):
+    the title of the lesson, so that the column shows a title and not a file name."""
+    path = rel.partition("#")[0]
+    if LANG == "es":
+        for line in read(os.path.join(LESSONS, path)).splitlines():
+            if line.startswith("# "):
+                return line[2:].strip()
+    return path.rsplit("/", 1)[-1][:-3]
+
 def tbl_machines(model, L):
     rows = [(e["name"], e["machine"], e["state"],
-             f"[{e['lesson'].partition('#')[0].rsplit('/', 1)[-1][:-3]}]({L.lessons(e['lesson'])})")
+             f"[{lesson_label(e['lesson'])}]({L.lessons(e['lesson'])})")
             for e in sorted_entries(model, lambda e: "machine" in e)]
     return table(heads("language_tool", "real_machine", "state_lives_long", "lesson"), rows)
 

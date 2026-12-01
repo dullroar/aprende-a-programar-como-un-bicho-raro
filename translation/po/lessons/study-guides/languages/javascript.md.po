@@ -47,7 +47,7 @@ msgstr ""
 #: lessons/study-guides/languages/javascript.md:16
 msgctxt "s-25323143abfa-0005"
 msgid "**Scope limits.** You need to read modern JavaScript: arrow functions, object literals, spread and the comma operator. The guide does not teach SQLite or the terminal pulse. It uses Node.js 24 with built-in ⟦CODE_0001⟧ and iterator helpers. The language page is [JavaScript](⟦DEST_0002⟧). For events in general, see the chapter [Events, callbacks and reactive control flow](⟦DEST_0003⟧)."
-msgstr "**Límites del alcance.** Necesitas saber leer JavaScript moderno: funciones flecha, literales de objeto, propagación (*spread*) y el operador coma. La guía no enseña SQLite ni el pulso de la terminal. Usa Node.js 24 con ⟦CODE_0001⟧ integrado y los métodos auxiliares de iteradores. La página del lenguaje es [JavaScript](⟦DEST_0002⟧). Para los eventos en general, consulta el capítulo [Eventos, retrollamadas y flujo de control reactivo](⟦DEST_0003⟧)."
+msgstr "**Límites del alcance.** Necesitas saber leer JavaScript moderno: funciones flecha, literales de objeto, propagación (*spread*) y el operador coma. La guía no enseña SQLite ni el pulso de la terminal. Usa Node.js 24 con ⟦CODE_0001⟧ integrado y los métodos auxiliares de iteradores. La página del libro es [JavaScript](⟦DEST_0002⟧). Para los eventos en general, consulta el capítulo [Eventos, retrollamadas y flujo de control reactivo](⟦DEST_0003⟧)."
 
 #: lessons/study-guides/languages/javascript.md:18
 msgctxt "s-d5bfdd7d989d-0006"
@@ -678,7 +678,7 @@ msgstr "**El encabezado ⟦CODE_0001⟧ como programa completo.** Otras cuatro a
 #: lessons/study-guides/languages/javascript.md:249
 msgctxt "s-f34a73c51e4f-0130"
 msgid "**Turn boundaries and reentrancy.** [Events, callbacks and reactive control](⟦DEST_0001⟧) generalizes B22. [XAML and thread affinity](⟦DEST_0002⟧) is a related hazard: *where* a callback runs matters."
-msgstr "**Fronteras de turno y reentrada.** [Eventos, retrollamadas y control reactivo](⟦DEST_0001⟧) generaliza B22. [XAML y afinidad de hilo](⟦DEST_0002⟧) es un riesgo relacionado: importa *dónde* se ejecuta una retrollamada."
+msgstr "**Fronteras de turno y reentrada.** [Guía de estudio de eventos, retrollamadas y control reactivo](⟦DEST_0001⟧) generaliza B22. [XAML y afinidad de hilo](⟦DEST_0002⟧) es un riesgo relacionado: importa *dónde* se ejecuta una retrollamada."
 
 #: lessons/study-guides/languages/javascript.md:250
 msgctxt "s-c44c9da004c8-0131"

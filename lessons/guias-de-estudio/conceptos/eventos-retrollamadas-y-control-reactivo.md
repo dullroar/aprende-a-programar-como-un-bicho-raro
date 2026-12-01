@@ -119,9 +119,9 @@ emit generate
 | **Pruebas** | Llamar a la función | Inyectar un `world`: un `rng` falso, un `schedule` síncrono, un `out` que registra | `check.sh` con una simulación (tar), mutación (banderas de PCRE2) |
 | **Depuración** | Una traza de pila | Una excepción lanzada viaja *hacia arriba* por `emit` hasta quien la llamó, que puede ser una retrollamada programada que nadie espera | Los errores mezclan la pila del anfitrión con la del motor |
 | **Portabilidad** | Cualquier lenguaje | La semántica de `EventEmitter` de Node (orden de los escuchadores de eventos, `emit` síncrono) | Los puntos de control de GNU tar, los *callouts* de PCRE2 |
-| **Costo** | Normal | Un salto por tarjeta, una pila plana | Inicio de procesos por tick, llamadas por *callout* |
+| **Costo** | Normal | Un salto por tarjeta, una pila plana | Inicio de procesos por tic, llamadas por *callout* |
 
-**Quién es dueño del turno siguiente.** En `javascript-events`, lo es el *entorno de ejecución*: después de `setImmediate`, el bucle de eventos decide cuándo se ejecuta el siguiente `generate`. Cualquier otra cosa del bucle (temporizadores, E/S) puede ejecutarse antes. En `tar-gnu-weird`, lo es *tar*: llama al tick una vez por registro, y el programa no puede detenerlo. En PCRE2, lo es el *motor*: llama a un *callout* cuando el patrón llega a ese punto. En cada caso, el programa es un conjunto de retrollamadas y el entorno sostiene el bucle.
+**Quién es dueño del turno siguiente.** En `javascript-events`, lo es el *entorno de ejecución*: después de `setImmediate`, el bucle de eventos decide cuándo se ejecuta el siguiente `generate`. Cualquier otra cosa del bucle (temporizadores, E/S) puede ejecutarse antes. En `tar-gnu-weird`, lo es *tar*: llama al tic una vez por registro, y el programa no puede detenerlo. En PCRE2, lo es el *motor*: llama a un *callout* cuando el patrón llega a ese punto. En cada caso, el programa es un conjunto de retrollamadas y el entorno sostiene el bucle.
 
 ## Qué demuestran los ejercicios
 

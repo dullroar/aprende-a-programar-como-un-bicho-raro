@@ -622,7 +622,7 @@ msgstr "**El orden del documento como programa.** ⟦CODE_0001⟧ es el ejemplo 
 #: lessons/study-guides/languages/tar.md:212
 msgctxt "s-c8c7eaf9fd04-0120"
 msgid "**A callback inverted.** ⟦CODE_0001⟧ is a program called by its environment, as the PCRE2 callouts in [Regex engines and sed](⟦DEST_0002⟧) and the listeners in [JavaScript](⟦DEST_0003⟧) are. The concept guide [Events, callbacks and reactive control](⟦DEST_0004⟧) compares who owns the next turn."
-msgstr "**Una retrollamada invertida.** ⟦CODE_0001⟧ es un programa llamado por su entorno, como los *callouts* (llamadas de salida) de PCRE2 en [Motores de regex y sed](⟦DEST_0002⟧) y los escuchadores de eventos de [JavaScript](⟦DEST_0003⟧). La guía de concepto [Eventos, retrollamadas y control reactivo](⟦DEST_0004⟧) compara quién es dueño del turno siguiente."
+msgstr "**Una retrollamada invertida.** ⟦CODE_0001⟧ es un programa llamado por su entorno, como los *callouts* (llamadas de salida) de PCRE2 en [Motores de regex y sed](⟦DEST_0002⟧) y los escuchadores de eventos de [JavaScript](⟦DEST_0003⟧). La guía de concepto [Guía de estudio de eventos, retrollamadas y control reactivo](⟦DEST_0004⟧) compara quién es dueño del turno siguiente."
 
 #: lessons/study-guides/languages/tar.md:213
 msgctxt "s-29aac730e574-0121"

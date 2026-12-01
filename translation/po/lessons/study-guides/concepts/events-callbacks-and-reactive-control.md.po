@@ -310,12 +310,12 @@ msgstr "⟦SEP_0003⟧ **Portabilidad** ⟦SEP_0004⟧ Cualquier lenguaje ⟦SEP
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:122
 msgctxt "s-c4c2834b86a5-0056"
 msgid "⟦SEP_0001⟧ **Cost** ⟦SEP_0002⟧ Normal ⟦SEP_0003⟧ A hop per card, a flat stack ⟦SEP_0004⟧ Per-tick process starts, per-callout calls ⟦SEP_0005⟧"
-msgstr "⟦SEP_0001⟧ **Costo** ⟦SEP_0002⟧ Normal ⟦SEP_0003⟧ Un salto por tarjeta, una pila plana ⟦SEP_0004⟧ Inicio de procesos por tick, llamadas por *callout* ⟦SEP_0005⟧"
+msgstr "⟦SEP_0001⟧ **Costo** ⟦SEP_0002⟧ Normal ⟦SEP_0003⟧ Un salto por tarjeta, una pila plana ⟦SEP_0004⟧ Inicio de procesos por tic, llamadas por *callout* ⟦SEP_0005⟧"
 
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:124
 msgctxt "s-dc9dd4be5f89-0057"
 msgid "**Who owns the next turn.** In ⟦CODE_0001⟧, the *runtime* owns it: after ⟦CODE_0002⟧, the event loop decides when the next ⟦CODE_0003⟧ runs, and anything else on the loop (timers, I/O) may run first. In ⟦CODE_0004⟧, *tar* owns it: it calls the tick once per record, and the program cannot stop it. In PCRE2, the *engine* owns it: it calls a callout when the pattern reaches that point. In each, the program is a set of callbacks and the environment holds the loop."
-msgstr "**Quién es dueño del turno siguiente.** En ⟦CODE_0001⟧, lo es el *entorno de ejecución*: después de ⟦CODE_0002⟧, el bucle de eventos decide cuándo se ejecuta el siguiente ⟦CODE_0003⟧. Cualquier otra cosa del bucle (temporizadores, E/S) puede ejecutarse antes. En ⟦CODE_0004⟧, lo es *tar*: llama al tick una vez por registro, y el programa no puede detenerlo. En PCRE2, lo es el *motor*: llama a un *callout* cuando el patrón llega a ese punto. En cada caso, el programa es un conjunto de retrollamadas y el entorno sostiene el bucle."
+msgstr "**Quién es dueño del turno siguiente.** En ⟦CODE_0001⟧, lo es el *entorno de ejecución*: después de ⟦CODE_0002⟧, el bucle de eventos decide cuándo se ejecuta el siguiente ⟦CODE_0003⟧. Cualquier otra cosa del bucle (temporizadores, E/S) puede ejecutarse antes. En ⟦CODE_0004⟧, lo es *tar*: llama al tic una vez por registro, y el programa no puede detenerlo. En PCRE2, lo es el *motor*: llama a un *callout* cuando el patrón llega a ese punto. En cada caso, el programa es un conjunto de retrollamadas y el entorno sostiene el bucle."
 
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:126
 msgctxt "s-716cae37520b-0058"

@@ -13,7 +13,7 @@ Al terminar, deberías poder:
 5. Explicar la afinidad de hilo: por qué WPF necesita un hilo STA y un despachador, y por qué el original protege el contexto de EF Core con un mutex.
 6. Etiquetar cada comportamiento como garantizado, permitido por la implementación o aprovechado por accidente, y decir qué afirmaciones se ejecutaron y cuáles solo se leyeron.
 
-**Límites del alcance.** Necesitas leer C# 9 o posterior y saber qué es LINQ. La guía no enseña el diseño de WPF, el mapeo de EF Core, Swing ni Tk. Usa .NET 10. La página del libro es [C#, LINQ y XAML (más las adaptaciones de una sola sentencia)](../../lenguajes/csharp-linq-xaml.md). Para las ideas, consulta [Ejecución diferida](../../informatica/04-evaluacion-y-demanda.md#ejecución-diferida), [Seguridad entre hilos y afinidad de hilo](../../informatica/07-efectos-errores-y-confirmacion.md#seguridad-entre-hilos-y-afinidad-de-hilo) y [Lectura de un programa adversarial](../../informatica/01-lectura-de-un-programa-adversarial.md).
+**Límites del alcance.** Necesitas leer C# 9 o posterior y saber qué es LINQ. La guía no enseña el diseño de WPF, el mapeo de EF Core, Swing ni Tk. Usa .NET 10. La página del libro es [C#, LINQ y XAML (más las adaptaciones de una sola sentencia)](../../lenguajes/csharp-linq-xaml.md). Para las ideas, consulta [Ejecución diferida](../../informatica/04-evaluacion-y-demanda.md#ejecución-diferida), [Seguridad entre hilos y afinidad de hilo](../../informatica/07-efectos-errores-y-confirmacion.md#seguridad-entre-hilos-y-afinidad-de-hilo) y [Cómo leer un programa adversarial](../../informatica/01-lectura-de-un-programa-adversarial.md).
 
 **Qué se ejecutó para esta guía.** Las partes de WPF, EF Core, XAML, Swing, Tk y GTK necesitan Windows o una pantalla, y **no se ejecutaron aquí**. Sus trazas se leen del código fuente y se marcan como "leído". Se ejecutaron dos cosas: una reducción en consola del encabezado `for` (sin WPF ni EF, con .NET 10) y el experimento de ejecución diferida del ejercicio B7. Todo lo demás está etiquetado.
 
@@ -41,7 +41,7 @@ Las adaptaciones a Go, Java, Kotlin, Python y Rust se ejecutan en el entorno ais
 
 ## El reto compartido
 
-La [especificación del reto](../../introduccion.md#qué-hace-el-reto) pide tarjetas con una categoría y de 10 a 19 horas enteras. Las categorías se repiten en ciclo: Reuniones (`Meetings`), Programación (`Coding`), Depuración (`Debugging`) y Aprendizaje (`Learning`). Este programa congelado imprime los nombres entre paréntesis, en inglés. Suma las horas de cada tarjeta al total acumulado. Detente cuando el total pasa de 40. Conserva la **primera tarjeta con la que el total pasa de 40**. Un total de exactamente 40 continúa. Cuatro tarjetas de 10 horas necesitan una quinta tarjeta, de la categoría Reuniones (`Meetings`). Las ejecuciones conformes tienen de 3 a 5 tarjetas y un total de 41 a 59 horas.
+La [especificación del reto](../../introduccion.md#qué-hace-el-reto) pide tarjetas con una categoría y de 10 a 19 horas enteras. Las categorías se repiten en ciclo: Reuniones (`Meetings`), Programación (`Coding`), Depuración (`Debugging`) y Aprendizaje (`Learning`). Esta entrada imprime las categorías en inglés. Suma las horas de cada tarjeta al total acumulado. Detente cuando el total pasa de 40. Conserva la **primera tarjeta con la que el total pasa de 40**. Un total de exactamente 40 continúa. Cuatro tarjetas de 10 horas necesitan una quinta tarjeta, de la categoría Reuniones (`Meetings`). Las ejecuciones conformes tienen de 3 a 5 tarjetas y un total de 41 a 59 horas.
 
 Las dos demos de LINQ y XAML se apartan de ese contrato. Los encabezados antiguos de cuatro nombres explican cómo afectaba antes el mismo caso límite a las adaptaciones.
 
@@ -145,7 +145,7 @@ El flujo de XAML no tiene arista de bucle. El analizador sintáctico recorre el 
 
 **`ModernChallenge1`: las ranuras del encabezado (encabezado reducido y ejecutado).** Con las horas 15, 19 y 12, las evaluaciones son:
 
-Estas entradas imprimen las categorías en inglés.
+Esta entrada imprime las categorías en inglés.
 
 | Evaluación | Condición: `Sum() <= 40 && MoveNext()` | Ranura del iterador (después del cuerpo vacío) | Suma después |
 | --- | --- | --- | ---: |
@@ -236,7 +236,7 @@ Las adaptaciones muestran que el "bucle sin cuerpo" es una *forma*, no una carac
 - **La misma pregunta que en Haskell y JavaScript.** Las canalizaciones LINQ diferidas, las listas perezosas de [Haskell](haskell.md) y la iteración por demanda (pull) de [JavaScript](javascript.md) preguntan lo mismo: cuándo se ejecuta una descripción. [Evaluación, demanda y pereza](../conceptos/evaluacion-demanda-y-pereza.md) las compara. La diferencia que conviene recordar: Haskell recuerda un valor calculado y LINQ vuelve a ejecutar.
 - **El orden del documento como programa.** La entrada XAML, [tar](tar.md) y [Tcl](tcl.md) convierten datos en un programa. La guía de concepto [Lectura de programas adversariales](../conceptos/lectura-de-programas-adversariales.md) las toma como un solo caso.
 - **El mismo techo de cuatro tarjetas, ya corregido.** Las entradas de regex de [Motores de regex y sed](motores-de-regex-y-sed.md) también lo tenían y se corrigieron del mismo modo. [Diseño comparativo de máquinas](../conceptos/diseno-comparativo-de-maquinas.md) da la lista de las entradas que cumplen que un total de exactamente 40 continúa.
-- **Hilos y retrollamadas.** [Eventos, retrollamadas y control reactivo](../conceptos/eventos-retrollamadas-y-control-reactivo.md) compara quién es dueño del turno siguiente, que es lo que decide aquí el despachador de WPF.
+- **Hilos y retrollamadas.** [Guía de estudio de eventos, retrollamadas y control reactivo](../conceptos/eventos-retrollamadas-y-control-reactivo.md) compara quién es dueño del turno siguiente, que es lo que decide aquí el despachador de WPF.
 - **En el libro.** [C#, LINQ y XAML](../../lenguajes/csharp-linq-xaml.md), [Ejecución diferida](../../informatica/04-evaluacion-y-demanda.md#ejecución-diferida), [Lenguajes específicos de dominio](../../informatica/05-lenguajes-formales-como-sustratos-de-computacion.md#lenguajes-específicos-de-dominio) y [Ejecución de código arbitrario](../../informatica/01-lectura-de-un-programa-adversarial.md#ejecución-de-código-arbitrario).
 
 ## Autoevaluación

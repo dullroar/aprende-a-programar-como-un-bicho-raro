@@ -435,7 +435,7 @@ def bold_spans(masked):
 SHARED_KEY = "study_guides.shared_challenge"
 # The study guide of the frozen C# family (step c23). Its standard paragraph also appears in lessons/book/study_guides.py.
 FROZEN_CATEGORY_GUIDE = "lessons/study-guides/languages/csharp-linq-xaml-and-ports.md"
-FROZEN_CATEGORY_NOTE = " Este programa congelado imprime los nombres entre paréntesis, en inglés."
+FROZEN_CATEGORY_NOTE = " Esta entrada imprime las categorías en inglés."
 ANCHOR_RE = r"[^)\s]+"
 
 

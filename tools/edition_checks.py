@@ -671,6 +671,8 @@ TITLE_LINK = re.compile(r"\[([^\]\n]+)\]\(([^)\s#]+\.md)\)")
 TITLE_PREFIX = re.compile(r"^(?:guías? de estudio(?: de| sobre)?\s+|por\s+)", re.IGNORECASE)
 TITLE_ARTICLE = re.compile(r"^(?:el|la|los|las)\s+")
 TITLE_NEAR = 0.85
+TITLE_AMBIGUOUS = 0.88     # a guide title this close to a chapter title must be written in full
+TITLE_NEAR_LOOSE = 0.72    # step c01 (X1): "Cómo leer programas adversariales" for "Lectura de programas adversariales"
 
 
 def _title_norm(text):
@@ -686,6 +688,15 @@ def check_e17(ctx, out):
     A link without a fragment is checked. A text far from the title, a text that starts with a lower-case letter and a
     text of fewer than three words are descriptions and stay free."""
     titles = {}
+    # Plan bow-es, step c01 (finding X1): the title of each page, to tell a guide from a chapter with a close title.
+    page_titles = {}
+    for rel in ctx.corpus():
+        if rel.startswith("lessons/cs-source/") or not rel.endswith(".md"):
+            continue
+        for body in ctx.read(rel).splitlines():
+            if body.startswith("# "):
+                page_titles[rel] = body[2:].strip()
+                break
     for rel in ctx.corpus():
         if rel.startswith("lessons/cs-source/"):
             continue
@@ -715,8 +726,24 @@ def check_e17(ctx, out):
                     continue
                 low, form = _title_norm(text), _title_norm(title)
                 if low == form:
+                    # Same words as the title. A guide whose short title is also close to the title of a chapter
+                    # must be named with its full title ("Guía de estudio de ..."), so that the reader knows which one it is.
+                    # A table row (the index of the guides) lists guides only, so the short title is clear there.
+                    if title.casefold().startswith("guía de estudio") and text.strip().casefold() != title.casefold() \
+                            and not line.lstrip().startswith("|"):
+                        for other, other_title in page_titles.items():
+                            if other == full or other_title.casefold().startswith("guía de estudio"):
+                                continue
+                            if difflib.SequenceMatcher(None, low, _title_norm(other_title)).ratio() >= TITLE_AMBIGUOUS \
+                                    and low != _title_norm(other_title):
+                                fail(out, "E17", rel, n, "guide named with a short title that is close to the title of a chapter: "
+                                     "[%s] -> %s (write the full title: %s)" % (text, target, title))
+                                break
                     continue
-                if difflib.SequenceMatcher(None, low, form).ratio() >= TITLE_NEAR:
+                if form.startswith((low + ":", low + ",")) or (form.startswith(low + " ") and not form[len(low):].lstrip().startswith("(")):
+                    fail(out, "E17", rel, n, "link text is only the start of the title of its target: [%s] -> %s (title: %s)"
+                         % (text, target, title))
+                elif difflib.SequenceMatcher(None, low, form).ratio() >= TITLE_NEAR_LOOSE:
                     fail(out, "E17", rel, n, "link text is not the title of its target: [%s] -> %s (title: %s)"
                          % (text, target, title))
 

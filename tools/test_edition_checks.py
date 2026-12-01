@@ -39,7 +39,9 @@ class EditionChecksTest(unittest.TestCase):
         # Step c24 (W2, CR-24): "comparados" and "comparado" are near a title but are not the title. Lower-case
         # descriptions stay free.
         failures = run("E17", "fail")
-        self.assertEqual([f[2] for f in failures], [3, 3])
+        # Plan bow-es, step c01 (X1): lines 6 to 8 are the start of a title, a near title of a guide ("Cómo leer programas
+        # adversariales") and the short title of a guide that is close to a chapter title.
+        self.assertEqual([f[2] for f in failures], [3, 3, 6, 7, 8])
 
     def test_e17_exact_titles_and_descriptions_pass(self):
         self.assertEqual(run("E17", "pass"), [])

@@ -90,4 +90,4 @@ msgstr "Vuelve al [reto](⟦DEST_0001⟧)."
 #: lessons/README.md:24
 msgctxt "s-af737bbdff5b-0016"
 msgid "For publication commands, see [Building the book](⟦DEST_0001⟧), [Building the study guides](⟦DEST_0002⟧) and [Building the curriculum](⟦DEST_0003⟧)."
-msgstr "Para los comandos de publicación, consulta [Construcción del libro](⟦DEST_0001⟧), [Construcción de las guías de estudio](⟦DEST_0002⟧) y [Construcción del programa del curso](⟦DEST_0003⟧)."
+msgstr "Para los comandos de publicación, consulta [Compilación del libro](⟦DEST_0001⟧), [Compilación de las guías de estudio](⟦DEST_0002⟧) y [Compilación del programa del curso](⟦DEST_0003⟧)."

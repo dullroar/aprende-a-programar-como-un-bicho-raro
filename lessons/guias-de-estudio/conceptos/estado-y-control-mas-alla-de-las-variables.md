@@ -13,7 +13,7 @@ Cuando termines, deberías poder:
 5. Enunciar un invariante de un programa y decir cómo su salida podría probarlo o refutarlo.
 6. Etiquetar cada afirmación como comportamiento garantizado, permitido por la implementación o aprovechado por accidente.
 
-**Límites del alcance.** Esta guía usa hechos verificados en las guías de lenguaje y no repite sus trazas. No trata la concurrencia ni el bucle de eventos (consulta [Eventos, retrollamadas y control reactivo](eventos-retrollamadas-y-control-reactivo.md)). Sus capítulos de origen son [¿Qué cuenta como máquina?](../../informatica/02-que-cuenta-como-maquina.md), [Flujo de control y continuaciones](../../informatica/03-flujo-de-control-y-continuaciones.md) y [Estado más allá de las variables](../../informatica/06-estado-mas-alla-de-las-variables.md). `find` y AWK se citan aquí en lugar de tener su propia guía.
+**Límites del alcance.** Esta guía usa hechos verificados en las guías de lenguaje y no repite sus trazas. No trata la concurrencia ni el bucle de eventos (consulta [Guía de estudio de eventos, retrollamadas y control reactivo](eventos-retrollamadas-y-control-reactivo.md)). Sus capítulos de origen son [¿Qué cuenta como máquina?](../../informatica/02-que-cuenta-como-maquina.md), [Flujo de control y continuaciones](../../informatica/03-flujo-de-control-y-continuaciones.md) y [Estado más allá de las variables](../../informatica/06-estado-mas-alla-de-las-variables.md). `find` y AWK se citan aquí en lugar de tener su propia guía.
 
 ## Antes de empezar
 
@@ -146,7 +146,7 @@ Un lenguaje puede ocultarte el estado de control de dos maneras. Puede guardarlo
 
 - **Las guías de lenguaje.** [COBOL](../lenguajes/cobol.md), [Forth](../lenguajes/forth.md), [Make y CMake](../lenguajes/make-y-cmake.md), [Tcl](../lenguajes/tcl.md), [APL](../lenguajes/apl.md), [Common Lisp](../lenguajes/common-lisp.md), [ed y Ex](../lenguajes/ed-y-ex.md) y [tar](../lenguajes/tar.md) trazan cada una una de estas máquinas.
 - **Demanda y pereza.** [Evaluación, demanda y pereza](evaluacion-demanda-y-pereza.md) pregunta *cuándo* se ejecuta un paso; esta guía pregunta *dónde se guarda*. [Haskell](../lenguajes/haskell.md) lo guarda en una dependencia de datos.
-- **Eventos.** [Eventos, retrollamadas y control reactivo](eventos-retrollamadas-y-control-reactivo.md) pregunta quién es dueño del turno siguiente.
+- **Eventos.** [Guía de estudio de eventos, retrollamadas y control reactivo](eventos-retrollamadas-y-control-reactivo.md) pregunta quién es dueño del turno siguiente.
 - **Lectura segura.** [Lectura de programas adversariales](lectura-de-programas-adversariales.md) usa "¿dónde está el estado?" como primera pregunta.
 - **En el libro.** [¿Qué cuenta como máquina?](../../informatica/02-que-cuenta-como-maquina.md), [El contador de programa](../../informatica/03-flujo-de-control-y-continuaciones.md#el-contador-de-programa), [Código automodificable](../../informatica/03-flujo-de-control-y-continuaciones.md#código-automodificable), [Estado](../../informatica/06-estado-mas-alla-de-las-variables.md#estado) y [Grafos de dependencia](../../informatica/06-estado-mas-alla-de-las-variables.md#grafos-de-dependencias).
 

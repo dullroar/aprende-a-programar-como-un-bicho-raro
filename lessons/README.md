@@ -21,4 +21,4 @@ En el libro impreso, las páginas anteriores forman cuatro partes. Parte I, Conc
 
 Vuelve al [reto](../README.md).
 
-Para los comandos de publicación, consulta [Construcción del libro](book/README.md), [Construcción de las guías de estudio](book/README.md#compilación-de-las-guías-de-estudio) y [Construcción del programa del curso](book/README.md#compilación-del-programa-del-curso).
+Para los comandos de publicación, consulta [Compilación del libro](book/README.md), [Compilación de las guías de estudio](book/README.md#compilación-de-las-guías-de-estudio) y [Compilación del programa del curso](book/README.md#compilación-del-programa-del-curso).

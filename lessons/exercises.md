@@ -297,15 +297,15 @@ Criterios de aceptación:
 Con la semilla 42 las tarjetas son `Reuniones 12`, `Programación 17` y `Depuración 17`, así que el total sube a 12, 29 y 46 horas. La ejecución necesita 46 ticks.
 
 1. **Predice** y luego ejecuta: `sh run-clock.sh --seed 42 --ticks 45` y después `--ticks 46`. Mira el estado de salida de cada una (`echo $?`).
-2. **Predice** cuántos *ticks* obtienes con `sh run-clock.sh --seed 42 --ticks 92 --interval 2` y con `--ticks 91 --interval 2`. Luego ejecuta ambos.
+2. **Predice** cuántos *tics* obtienes con `sh run-clock.sh --seed 42 --ticks 92 --interval 2` y con `--ticks 91 --interval 2`. Luego ejecuta ambos.
 3. **Predice** la salida de `sh run-clock.sh --seed 42 --ticks 260 --blocking 4`. ¿Cuántos registros escribe tar?
 4. Abre la cinta de la última ejecución (`tr -d '\000' < tape.tar | wc -c` cuenta los bytes que no son cero). ¿Qué hay en ella y importa el contenido?
 
 Criterios de aceptación:
 
-- Paso 1: con 45 ticks la tercera tarjeta no termina, así que ves dos tarjetas, el mensaje `the clock ran out` y el estado de salida 3. Con 46 ticks la ejecución termina con tres tarjetas y estado de salida 0.
-- Paso 2: con `--interval 2` la retrollamada (*callback*) se ejecuta una vez por cada dos registros. Una retrollamada es una función que el código llama cuando le toca. 92 registros dan 46 ticks, así que la ejecución termina. 91 registros dan 45 ticks, así que se atasca. El último `TAR_CHECKPOINT` en la ejecución terminada es 92, que es el número de registros; la máquina contó 46 llamadas.
-- Paso 3: `-b 4` hace que un registro ocupe cuatro bloques. 260 bloques forman 65 registros y 65 ticks. La ejecución termina con las mismas tres tarjetas y hay 19 ticks inactivos.
+- Paso 1: con 45 tics la tercera tarjeta no termina, así que ves dos tarjetas, el mensaje `the clock ran out` y el estado de salida 3. Con 46 tics la ejecución termina con tres tarjetas y estado de salida 0.
+- Paso 2: con `--interval 2` la retrollamada (*callback*) se ejecuta una vez por cada dos registros. Una retrollamada es una función que el código llama cuando le toca. 92 registros dan 46 tics, así que la ejecución termina. 91 registros dan 45 tics, así que se atasca. El último `TAR_CHECKPOINT` en la ejecución terminada es 92, que es el número de registros; la máquina contó 46 llamadas.
+- Paso 3: `-b 4` hace que un registro ocupe cuatro bloques. 260 bloques forman 65 registros y 65 ticks. La ejecución termina con las mismas tres tarjetas y hay 19 tics inactivos.
 - Paso 4: Casi todo `tape.tar` son ceros. Los únicos otros bytes son el encabezado de 512 bytes del miembro (su nombre, su modo y demás), menos de 100 de ellos. La carga útil no importa. Su *tamaño* es el reloj.
 
 ### B18. ed: mueve la regla de parada y rompe la limpieza (verificado)
@@ -536,7 +536,7 @@ Criterios de aceptación:
 
 ### F2. Trojan Source: oculta un carácter y luego encuéntralo (verificado)
 
-**Lección:** [Trojan Source](informatica/01-lectura-de-un-programa-adversarial.md#trojan-source-caracteres-que-no-puedes-ver). **Entrada:** ninguna. Ninguna entrada de este repositorio puede contener un carácter invisible, así que creas el archivo tú mismo en una carpeta temporal y nunca lo subes con *commit*. La afirmación que debes probar es la de [`CONTRIBUTING.md`](../CONTRIBUTING.md): "no invisible or direction-changing Unicode characters. APL glyphs and other visible Unicode are fine."
+**Lección:** [Trojan Source](informatica/01-lectura-de-un-programa-adversarial.md#trojan-source-caracteres-que-no-puedes-ver). **Entrada:** ninguna. Ninguna entrada de este repositorio puede contener un carácter invisible, así que creas el archivo tú mismo en una carpeta temporal y nunca lo subes con *commit*. La afirmación que debes probar es la de [`CONTRIBUTING.md`](../CONTRIBUTING.md): "sin caracteres Unicode invisibles ni que cambien la dirección del texto. Los glifos de APL y otros caracteres Unicode visibles están permitidos."
 
 1. En una carpeta temporal, crea un programa con un espacio de ancho cero (U+200B) después de `admin` en la primera línea:
 

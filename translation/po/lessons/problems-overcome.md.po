@@ -325,12 +325,12 @@ msgstr "⟦SEP_0007⟧ ⟦CODE_0001⟧ ⟦SEP_0008⟧ ⟦CODE_0002⟧ se aplica 
 #: lessons/problems-overcome.md:82
 msgctxt "s-5a71d749a552-0063"
 msgid "⟦SEP_0004⟧ ⟦CODE_0001⟧ ⟦SEP_0005⟧ tar does not stop when the stop rule fires, and keeps calling the command ⟦SEP_0006⟧ A ⟦CODE_0002⟧ flag makes every later tick change only an ⟦CODE_0003⟧ counter ⟦SEP_0007⟧ Make the work after the end harmless, because you cannot make it not happen ⟦SEP_0008⟧"
-msgstr "⟦SEP_0004⟧ ⟦CODE_0001⟧ ⟦SEP_0005⟧ tar no se detiene cuando se activa la regla de parada y sigue llamando al comando ⟦SEP_0006⟧ Una bandera ⟦CODE_0002⟧ hace que cada tick posterior cambie solo un contador ⟦CODE_0003⟧ ⟦SEP_0007⟧ Haz inofensivo el trabajo posterior al final, porque no puedes evitar que ocurra ⟦SEP_0008⟧"
+msgstr "⟦SEP_0004⟧ ⟦CODE_0001⟧ ⟦SEP_0005⟧ tar no se detiene cuando se activa la regla de parada y sigue llamando al comando ⟦SEP_0006⟧ Una bandera ⟦CODE_0002⟧ hace que cada tic posterior cambie solo un contador ⟦CODE_0003⟧ ⟦SEP_0007⟧ Haz inofensivo el trabajo posterior al final, porque no puedes evitar que ocurra ⟦SEP_0008⟧"
 
 #: lessons/problems-overcome.md:83
 msgctxt "s-1b5872099447-0064"
 msgid "⟦SEP_0003⟧ ⟦CODE_0001⟧ ⟦SEP_0004⟧ What one checkpoint counts depends on the mode (21 when creating, 10 when listing, 21 when extracting the same archive) ⟦SEP_0005⟧ Only creation is used, and ⟦CODE_0002⟧ predicts the tick count from the layout ⟦SEP_0006⟧ Say what a count counts ⟦SEP_0007⟧"
-msgstr "⟦SEP_0003⟧ ⟦CODE_0001⟧ ⟦SEP_0004⟧ Lo que cuenta un punto de control depende del modo (21 al crear, 10 al listar, 21 al extraer el mismo archivo) ⟦SEP_0005⟧ Solo se usa la creación, y ⟦CODE_0002⟧ predice el número de ticks a partir de la disposición ⟦SEP_0006⟧ Indica qué cuenta un contador ⟦SEP_0007⟧"
+msgstr "⟦SEP_0003⟧ ⟦CODE_0001⟧ ⟦SEP_0004⟧ Lo que cuenta un punto de control depende del modo (21 al crear, 10 al listar, 21 al extraer el mismo archivo) ⟦SEP_0005⟧ Solo se usa la creación, y ⟦CODE_0002⟧ predice el número de tics a partir de la disposición ⟦SEP_0006⟧ Indica qué cuenta un contador ⟦SEP_0007⟧"
 
 #: lessons/problems-overcome.md:84
 msgctxt "s-e82929395668-0065"

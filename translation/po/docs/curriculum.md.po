@@ -727,4 +727,4 @@ msgstr "Alcance"
 #: docs/curriculum.md:204
 msgctxt "s-84e12a652ade-0139"
 msgid "This document is a plan. It does not change the [book](⟦DEST_0001⟧), the [study guides](⟦DEST_0002⟧), the [challenge](⟦DEST_0003⟧), the exercises or the solutions. The source and the sample programs are in the [repository's README](⟦DEST_0004⟧)."
-msgstr "Este documento es un plan. No cambia el [libro](⟦DEST_0001⟧), las [guías de estudio](⟦DEST_0002⟧), el [reto](⟦DEST_0003⟧), los ejercicios ni las soluciones. El código fuente y los programas de ejemplo están en el [README del repositorio](⟦DEST_0004⟧)."
+msgstr "Este Programa del curso es un plan. No cambia el [libro](⟦DEST_0001⟧), las [guías de estudio](⟦DEST_0002⟧), el [reto](⟦DEST_0003⟧), los ejercicios ni las soluciones. El código fuente y los programas de ejemplo están en el [README del repositorio](⟦DEST_0004⟧)."

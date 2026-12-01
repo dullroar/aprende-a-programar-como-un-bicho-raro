@@ -194,6 +194,17 @@ class TestEnglishWordsAreUnchanged(Base):
     def test_the_challenge_anchor_is_the_one_the_book_has_always_used(self):
         self.assertEqual(cs.CHALLENGE_ANCHOR, "what-the-challenge-does")
 
+class TestLessonLabel(Base):
+    """Plan bow-es, step c01 (X7): the column "Lección" of the machines table shows the title of the lesson in Spanish and
+    the file name without its suffix in English."""
+    LANG = "es"
+    def test_the_label_is_the_title_in_spanish_and_the_file_name_in_english(self):
+        with open(os.path.join(self.tmp, "lessons", "zzz-prueba.md"), "w", encoding="utf-8") as f:
+            f.write("<!-- nota -->\n# Un título de prueba\n\nTexto.\n")
+        self.assertEqual(cs.lesson_label("zzz-prueba.md#una-seccion"), "Un título de prueba")
+        cs.set_language("en")
+        self.assertEqual(cs.lesson_label("zzz-prueba.md#una-seccion"), "zzz-prueba")
+
 class TestSpanishTeachesContract(Base):
     """The `teaches:` contract in Spanish (P3C-003): the prefix "que" and the printed label "Te enseña:" come from the catalog,
     so a Spanish entry is held to the same rules as an English one. The scratch README of LinqChallenge1 is given Spanish
