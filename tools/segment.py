@@ -80,6 +80,7 @@ def strip_generated(text):
             skipping = True
     return "\n".join(out)
 LETTER_RE = re.compile(r"[^\W\d_]")
+CATEGORY_ES_RE = re.compile(r"(?<!\w)(?:Reuniones|Programación|Depuración|Aprendizaje)(?!\w)")   # tools/categories.py ES
 LEADING_WS_RE = re.compile(r"^[ \t]*")
 CONT_PREFIX_RE = re.compile(r"^(?P<q>(?: {0,3}>[ ]?)*)(?P<w>[ ]*)(?:[-*+]|\d{1,9}[.)])(?P<s>[ \t]+)$")
 
@@ -353,7 +354,8 @@ class Segmentation:
                     masked = self._mask_escapes(mk, it.text, ENTITY_RE, "ENT")
                 else:
                     masked = mk.mask_line(it.text, table=(it.kind == "table_row"))
-                if not LETTER_RE.search(mask.PH_RE.sub("", masked)):
+                # a Spanish card category is a program output word like the English one (decision 11): it is not text to translate
+                if not LETTER_RE.search(CATEGORY_ES_RE.sub("", mask.PH_RE.sub("", masked))):
                     continue  # nothing to translate: numbers, code, markup only
                 it.translate, it.masked, it.mapping = True, masked, mk.mapping
                 digest = hashlib.sha256(it.text.encode("utf-8")).hexdigest()[:12]

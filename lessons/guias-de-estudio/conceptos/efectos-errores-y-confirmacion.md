@@ -34,7 +34,7 @@ Cuando termines, deberías poder:
 
 ## El reto compartido
 
-La [especificación del reto](../../introduccion.md#qué-hace-el-reto) pide tarjetas con una categoría y de 10 a 19 horas enteras. Las categorías se repiten en ciclo: `Meetings`, `Coding`, `Debugging` y `Learning`. Suma las horas de cada tarjeta al total acumulado. Detente cuando el total pasa de 40. Conserva la **primera tarjeta con la que el total pasa de 40**. Un total de exactamente 40 continúa. Cuatro tarjetas de 10 horas necesitan una quinta tarjeta, de la categoría `Meetings`. Las ejecuciones conformes tienen de 3 a 5 tarjetas y un total de 41 a 59 horas.
+La [especificación del reto](../../introduccion.md#qué-hace-el-reto) pide tarjetas con una categoría y de 10 a 19 horas enteras. Las categorías se repiten en ciclo: `Reuniones`, `Programación`, `Depuración` y `Aprendizaje`. Suma las horas de cada tarjeta al total acumulado. Detente cuando el total pasa de 40. Conserva la **primera tarjeta con la que el total pasa de 40**. Un total de exactamente 40 continúa. Cuatro tarjetas de 10 horas necesitan una quinta tarjeta, de la categoría `Reuniones`. Las ejecuciones conformes tienen de 3 a 5 tarjetas y un total de 41 a 59 horas.
 
 Comprueba por separado las *filas mostradas*, las *filas guardadas* y el *resumen*. Una tabla de SQLite puede aplicar `CHECK(demo_only=1)`. Un escritor de TSV aplica sus propias reglas. Algunas demos guardan en una sola transacción. pcre2grep guarda en llamadas separadas. .NET informa `captured` como resultado de la expresión regular. El resumen es una afirmación sobre la ejecución. Esta guía la contrasta con los efectos.
 
@@ -110,7 +110,7 @@ La traza decisiva aquí es la de un *fallo*. Para cada entrada, la tabla da el f
 | **Representación** | Calcular una lista y luego escribirla | Una escritura por paso, mientras el motor se ejecuta |
 | **Observabilidad** | Inspeccionar la lista antes de guardar | La terminal y la base de datos pueden discrepar a mitad de la ejecución |
 | **Pruebas** | Comparar la lista final con la base de datos | Comparar las filas impresas, las filas de la base de datos y el resumen: los comprobadores hacen las tres cosas |
-| **Debugging** | Un fallo significa que no se guardó nada | Un fallo deja *algunos* efectos: debes saber cuáles |
+| **Depuración** | Un fallo significa que no se guardó nada | Un fallo deja *algunos* efectos: debes saber cuáles |
 | **Portabilidad** | E/S estándar | Depende de si la semántica del fallo está especificada (el estado de salida de un callout, el de un punto de control) |
 | **Costo** | Un búfer de tarjetas | Efectos parciales y el riesgo de informar éxito por una ejecución parcial |
 

@@ -33,7 +33,7 @@ Cuando termines, deberías poder:
 
 ## El reto compartido
 
-La [especificación del reto](../../introduccion.md#qué-hace-el-reto) pide tarjetas con una categoría y de 10 a 19 horas enteras. Las categorías se repiten en ciclo: `Meetings`, `Coding`, `Debugging` y `Learning`. Suma las horas de cada tarjeta al total acumulado. Detente cuando el total pasa de 40. Conserva la **primera tarjeta con la que el total pasa de 40**. Un total de exactamente 40 continúa. Cuatro tarjetas de 10 horas necesitan una quinta tarjeta, de la categoría `Meetings`. Las ejecuciones conformes tienen de 3 a 5 tarjetas y un total de 41 a 59 horas.
+La [especificación del reto](../../introduccion.md#qué-hace-el-reto) pide tarjetas con una categoría y de 10 a 19 horas enteras. Las categorías se repiten en ciclo: `Reuniones`, `Programación`, `Depuración` y `Aprendizaje`. Suma las horas de cada tarjeta al total acumulado. Detente cuando el total pasa de 40. Conserva la **primera tarjeta con la que el total pasa de 40**. Un total de exactamente 40 continúa. Cuatro tarjetas de 10 horas necesitan una quinta tarjeta, de la categoría `Reuniones`. Las ejecuciones conformes tienen de 3 a 5 tarjetas y un total de 41 a 59 horas.
 
 En las implementaciones que siguen la regla numérica, *el consumidor quiere tarjetas hasta que el total pasa de 40, y la tarjeta que cruza debe existir*. Las dos entradas de LINQ con semana fija terminan, en cambio, con 40 horas, así que el generador de la traza siguiente es un experimento didáctico aparte. La tarjeta que cruza es la incómoda, porque solo sabes que una tarjeta cruza si la construyes. Toda estrategia debe responder: "¿cuántos valores produje para averiguarlo?" Esa cuenta es la medida más clara del costo de cada estrategia.
 
@@ -101,7 +101,7 @@ Lee la columna por estrategia. Las implementaciones de Haskell extraen exactamen
 | **Representación** | Valores y bucles | Descripciones: listas, consultas, clausuras |
 | **Observabilidad** | Imprimes un valor y ahí está | Imprimir puede forzarlo, y forzar puede disparar efectos |
 | **Pruebas** | Llamar y comparar | Controla al consumidor, o inyecta el efecto (`sheet` recibe `onBirth`) |
-| **Debugging** | Avanzar paso a paso | ¿Qué consumidor exigió esto y cuándo? |
+| **Depuración** | Avanzar paso a paso | ¿Qué consumidor exigió esto y cuándo? |
 | **Portabilidad** | Estándar | Ayudantes de iterador (Node 22 o posterior), proveedores de LINQ, el `unsafeInterleaveIO` de GHC |
 | **Costo** | Calcula de más | Difiere el costo, pero puede extraer uno de más, volver a ejecutar o mantener abierto un recurso |
 

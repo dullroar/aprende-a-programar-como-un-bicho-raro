@@ -1,6 +1,6 @@
 ---
 id: c10-categories-guides
-status: pending
+status: done
 depends_on: [c09-categories-book]
 touches:
   - lessons/guias-de-estudio/**
@@ -25,7 +25,7 @@ gate: test -s plans/v4-es-2/records/c10-traces.md && python3 -I tools/edition_ch
 agent: claude
 claimed_by: ""
 claimed_at: ""
-evidence: ""
+evidence: "2026-11-30: E09 ok for lessons/guias-de-estudio (was 124 failures); verify --fast: all 21 guide files ok, tools tests ok (test_apply, test_invariants, test_segment, test_edition_checks) when lessons/book/diagrams has node_modules for I23 and none for the tool tests; secret_guard --tracked 0 findings; git diff --check clean. Record: plans/v4-es-2/records/c10-traces.md"
 ---
 # Spanish card categories in the study guides, and traces that match the programs
 

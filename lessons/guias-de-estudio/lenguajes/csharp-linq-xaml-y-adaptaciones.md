@@ -145,6 +145,8 @@ El flujo de XAML no tiene arista de bucle. El analizador sintáctico recorre el 
 
 **`ModernChallenge1`: las ranuras del encabezado (encabezado reducido y ejecutado).** Con las horas 15, 19 y 12, las evaluaciones son:
 
+Estas entradas imprimen las categorías en inglés.
+
 | Evaluación | Condición: `Sum() <= 40 && MoveNext()` | Ranura del iterador (después del cuerpo vacío) | Suma después |
 | --- | --- | --- | ---: |
 | 1 | `0 <= 40` es true, `MoveNext()` da Meetings: **true** | Se suman 15 horas, tarjeta Meetings | 15 |
@@ -176,7 +178,7 @@ Al ejecutar la [prueba de consola B7](../../solutions/b7-linq/Program.cs) con el
 | **Representación** | Un bucle y una lista | `for` con cuerpo vacío; estado en un objeto anónimo | Una expresión: operadores LINQ y `Aggregate` | Un documento de nodos `ObjectDataProvider` |
 | **Observabilidad** | Depurador sobre un bucle | Igual, pero el trabajo real está en el encabezado | El *orden* de la expresión es el programa, y un punto de interrupción ve solo una sentencia | El análisis sintáctico es ejecución: no hay nada que recorrer paso a paso salvo el analizador sintáctico |
 | **Pruebas** | Prueba unitaria de una función | Comprobaciones estructurales al estilo de `check.ps1` | `check.ps1` prohíbe nombres auxiliares como `RunEverything` y comprueba las 40.0 h persistidas | Ejecución en Windows Sandbox: el arnés cierra la ventana |
-| **Debugging** | Estándar | Estándar | Las etapas diferidas ocultan cuándo se ejecutan los efectos | Un proveedor defectuoso falla en el *momento del análisis sintáctico*, y el error apunta al marcado |
+| **Depuración** | Estándar | Estándar | Las etapas diferidas ocultan cuándo se ejecutan los efectos | Un proveedor defectuoso falla en el *momento del análisis sintáctico*, y el error apunta al marcado |
 | **Portabilidad** | Cualquier C# | Solo Windows (WPF) | Solo Windows (WPF, EF Core, SQLite) | Solo Windows; `strict.xaml` solo necesita .NET, las demás añaden paquetes |
 | **Costo** | Normal | Normal | Enumerar de nuevo vuelve a ejecutar los efectos | El bucle está desenrollado: cuatro copias, con el número de categorías fijado en el marcado |
 

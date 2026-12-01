@@ -892,5 +892,18 @@ class TestPart2(unittest.TestCase):
             self.assertIn(k, inv.TABLE)
 
 
+class TestCategoryAllow(unittest.TestCase):
+    """c10: a line of the allow list (the English output of a frozen family) is not a mix of the two forms."""
+
+    TEXT = "```text\n  book:   matched Meetings, hours=15, total now 15\n```\n\nUna tarjeta `Reuniones`.\n"
+
+    def test_listed_line_is_not_a_mix(self):
+        rel = "lessons/study-guides/languages/regex-engines-and-sed.md"
+        self.assertEqual(inv.category_findings(self.TEXT, rel), [])
+
+    def test_same_text_in_another_file_is_a_mix(self):
+        self.assertEqual([f.inv for f in inv.category_findings(self.TEXT, "lessons/x.md")], ["I13"])
+
+
 if __name__ == "__main__":
     unittest.main()

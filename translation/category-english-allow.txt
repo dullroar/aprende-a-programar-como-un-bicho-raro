@@ -2,3 +2,11 @@
 # Format: one entry on each line: <path>:<the line text, stripped>
 # Only the literal output of the 10 frozen families may be listed. Start empty. Add a line only with a reason in the commit.
 lessons/lenguajes/regex.md:^(?C"init")(?:(?C"gate")(Meetings|Coding|Debugging|Learning)(?C"book"))*(*COMMIT)(?C"commit")(*FAIL)
+lessons/guias-de-estudio/lenguajes/motores-de-regex-y-sed.md:book:   matched Meetings, hours=15, total now 15
+lessons/guias-de-estudio/lenguajes/motores-de-regex-y-sed.md:book:   matched Coding, hours=19, total now 34
+lessons/guias-de-estudio/lenguajes/motores-de-regex-y-sed.md:book:   matched Debugging, hours=12, total now 46
+# The next four lines are prose lines of the C# guide. Check E09 blanks the code spans before it compares a prose line, so the spans are blanks here.
+lessons/guias-de-estudio/lenguajes/csharp-linq-xaml-y-adaptaciones.md:| 1 |           es true,              da Meetings: **true** | Se suman 15 horas, tarjeta Meetings | 15 |
+lessons/guias-de-estudio/lenguajes/csharp-linq-xaml-y-adaptaciones.md:| 2 |            es true,              da Coding | Se suman 19, Coding | 34 |
+lessons/guias-de-estudio/lenguajes/csharp-linq-xaml-y-adaptaciones.md:| 3 |            es true,              da Debugging | Se suman 12, Debugging | 46 |
+lessons/guias-de-estudio/lenguajes/csharp-linq-xaml-y-adaptaciones.md:1. **Traza.** En el encabezado                   , las horas son 13, 14, 13 y 10. Da la suma cuando se ejecuta cada condición y di cuándo se llama a             . *(Las condiciones ven las sumas 0, 13, 27, 40 y luego 50. Se llama a              en las cuatro primeras y da Meetings, Coding, Debugging y Learning. La quinta condición tiene la suma 50, así que      omite             . La cuarta tarjeta es la que cruza el tope.)*

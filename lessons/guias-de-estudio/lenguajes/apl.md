@@ -132,7 +132,7 @@ Kid←⎕FX Alive/(⊂'Card',(⍕N+1),Locals),Genes,5↓⊂[1]⎕CR 'Card',⍕N
 ⍎Alive/'Card',⍕N+1
 ```
 
-(La línea `D←` es la edición de prueba. En el programa real es `D←10+?10`.) Las líneas 2 a 5 son los genes: tarjeta número 2, categoría 2 (Debugging, con `⎕IO←0`), horas 12, total 46. Todo lo que está debajo de ellas se copia sin cambios del padre.
+(La línea `D←` es la edición de prueba. En el programa real es `D←10+?10`.) Las líneas 2 a 5 son los genes: tarjeta número 2, categoría 2 (Depuración, con `⎕IO←0`), horas 12, total 46. Todo lo que está debajo de ellas se copia sin cambios del padre.
 
 | Función | Genes (N, C, H, T) | Imprime | `Alive←40≥T` | Qué hace después |
 | --- | --- | --- | --- | --- |
@@ -151,7 +151,7 @@ Luego el informe obtiene la lista de funciones del espacio de trabajo con `⎕NL
 | **Representación** | Arreglos. Los datos son el programa: cada línea es una función del arreglo anterior. | Funciones como texto. El estado de cada tarjeta consiste en cuatro líneas literales en su código fuente. |
 | **Observabilidad** | Imprime cualquier arreglo intermedio y ve todo el estado. | El estado está en el texto fuente. `⎕CR 'Card2'` lo muestra, pero solo para las funciones que existen. Una tarjeta que nunca se escribió no deja evidencia. |
 | **Pruebas** | Expresiones puras sobre arreglos: fija `Drawn` y compara `Hours`. | Debes ejecutar la cadena. La comprobación del libro se ejecuta bajo `timeout` porque una regla de parada defectuosa puede impedir que la recursión se detenga. |
-| **Depuración** (Debugging) | Lee un arreglo. | Lee el código fuente generado y recuerda que las variables locales tienen *ámbito dinámico*. Un hijo ve las variables de su padre, a menos que cada tarjeta declare las suyas (para eso sirve `Locals`). |
+| **Depuración** | Lee un arreglo. | Lee el código fuente generado y recuerda que las variables locales tienen *ámbito dinámico*. Un hijo ve las variables de su padre, a menos que cada tarjeta declare las suyas (para eso sirve `Locals`). |
 | **Portabilidad** | Primitivas estándar de arreglos, más `⎕FIO` de GNU APL para archivos y tuberías. | Necesita `⎕CR` y `⎕FX`, y el error de una línea en la copia (`5↓`) es invisible a menos que lo ejecutes. |
 | **Costo** | Extrae cinco valores y recorre los cinco, incluso cuando bastan tres. | Barato: cada tarjeta extrae un valor. Pero define una función nueva por cada tarjeta y las deja en el espacio de trabajo. |
 

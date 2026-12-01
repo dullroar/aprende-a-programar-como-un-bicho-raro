@@ -33,7 +33,7 @@ Cuando termines, deberías poder:
 
 ## El reto compartido
 
-La [especificación del reto](../../introduccion.md#qué-hace-el-reto) pide tarjetas con una categoría y de 10 a 19 horas enteras. Las categorías se repiten en ciclo: `Meetings`, `Coding`, `Debugging` y `Learning`. Suma las horas de cada tarjeta al total acumulado. Detente cuando el total pasa de 40. Conserva la **primera tarjeta con la que el total pasa de 40**. Un total de exactamente 40 continúa. Cuatro tarjetas de 10 horas necesitan una quinta tarjeta, de la categoría `Meetings`. Las ejecuciones conformes tienen de 3 a 5 tarjetas y un total de 41 a 59 horas.
+La [especificación del reto](../../introduccion.md#qué-hace-el-reto) pide tarjetas con una categoría y de 10 a 19 horas enteras. Las categorías se repiten en ciclo: `Reuniones`, `Programación`, `Depuración` y `Aprendizaje`. Suma las horas de cada tarjeta al total acumulado. Detente cuando el total pasa de 40. Conserva la **primera tarjeta con la que el total pasa de 40**. Un total de exactamente 40 continúa. Cuatro tarjetas de 10 horas necesitan una quinta tarjeta, de la categoría `Reuniones`. Las ejecuciones conformes tienen de 3 a 5 tarjetas y un total de 41 a 59 horas.
 
 Para un lector atento a la portabilidad, las entradas esconden dependencias del anfitrión en el reloj, la fuente de aleatoriedad, el almacenamiento y la cadena de herramientas. Averigua cuáles usa de verdad tu entrada. Las semanas fijas de LINQ no necesitan valores aleatorios. Los ejemplos de C con PCRE2 y de expresiones regulares de .NET necesitan una ruta TSV con permiso de escritura. El verificador compartido `lessons/tools/check-demo.sh` comprueba el informe numérico de las ejecuciones que implementan el reto.
 
@@ -81,7 +81,7 @@ Cada fila se ejecutó en el entorno aislado o en una carpeta de prueba. Dos de e
 | **Representación** | Funciones estándar del lenguaje | Una función de una sola implementación, o un uso que nadie prometió |
 | **Observabilidad** | Los diagnósticos del estándar | Las mediciones del propio README: "probado en GNU tar 1.34 y 1.35" |
 | **Pruebas** | Comprueban el resultado | Comprueban el resultado *y* la restricción (palabras prohibidas, una sola cuenta de `ALTER`, una mutación que debe cambiar el comportamiento) |
-| **Debugging** | Estándar | La pregunta "¿esto falla con ruido o en silencio?" |
+| **Depuración** | Estándar | La pregunta "¿esto falla con ruido o en silencio?" |
 | **Portabilidad** | Amplia | Estrecha; el README dice cuánto |
 | **Costo** | Normal | Un precipicio puede ser el propósito |
 

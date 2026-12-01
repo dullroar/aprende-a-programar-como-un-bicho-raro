@@ -41,7 +41,7 @@ Edita solo copias ([Ejecutar cosas de forma segura](../../exercises.md#ejecutar-
 
 ## El reto compartido
 
-La [especificación del reto](../../introduccion.md#qué-hace-el-reto) pide tarjetas con una categoría y de 10 a 19 horas enteras. Las categorías se repiten en ciclo: `Meetings`, `Coding`, `Debugging` y `Learning`. Suma las horas de cada tarjeta al total acumulado. Detente cuando el total pasa de 40. Conserva la **primera tarjeta con la que el total pasa de 40**. Un total de exactamente 40 continúa. Cuatro tarjetas de 10 horas necesitan una quinta tarjeta, de la categoría `Meetings`. Las ejecuciones conformes tienen de 3 a 5 tarjetas y un total de 41 a 59 horas.
+La [especificación del reto](../../introduccion.md#qué-hace-el-reto) pide tarjetas con una categoría y de 10 a 19 horas enteras. Las categorías se repiten en ciclo: `Reuniones`, `Programación`, `Depuración` y `Aprendizaje`. Suma las horas de cada tarjeta al total acumulado. Detente cuando el total pasa de 40. Conserva la **primera tarjeta con la que el total pasa de 40**. Un total de exactamente 40 continúa. Cuatro tarjetas de 10 horas necesitan una quinta tarjeta, de la categoría `Reuniones`. Las ejecuciones conformes tienen de 3 a 5 tarjetas y un total de 41 a 59 horas.
 
 Las tres se detienen en el primer cruce e imprimen un resumen, pero sus límites de escritura en SQLite son distintos. Las dos primeras insertan sobre la marcha. La versión de eventos envuelve la ejecución en una sola transacción. Cada estilo escribe la prueba de parada de forma distinta. En `for`, la condición es `reduce(...) <= 40 ? true : (...show the result..., false)`: `<= 40` es verdadero para 40, así que el bucle se repite ([L54](../../../src/javascript/timecards.mjs#L54)). En el programa raro, `over = total > 40` es falso para 40, así que la máquina sigue respondiendo ([core.mjs L14](../../../src/javascript-weird/core.mjs#L14)). En el programa de eventos, `total > limit` es falso para 40, así que se programa la tarjeta siguiente ([L115](../../../src/javascript-events/timecards.mjs#L115)).
 
@@ -138,21 +138,21 @@ Con `SEED=1105`, los tres programas sortean las horas 15, 19 y 12. Las trazas us
 
 | Evaluación | Condición (`sum <= 40`) | La cláusula del iterador genera | Suma después |
 | --- | --- | --- | ---: |
-| 1 | 0 ≤ 40: verdadero | `10 + rnd() % 10` = 15, guarda Meetings | 15 |
-| 2 | 15 ≤ 40: verdadero | 19, guarda Coding | 34 |
-| 3 | 34 ≤ 40: verdadero | 12, guarda Debugging | 46 |
+| 1 | 0 ≤ 40: verdadero | `10 + rnd() % 10` = 15, guarda Reuniones | 15 |
+| 2 | 15 ≤ 40: verdadero | 19, guarda Programación | 34 |
+| 3 | 34 ≤ 40: verdadero | 12, guarda Depuración | 46 |
 | 4 | 46 ≤ 40: **falso** | ninguna | imprime el resultado y termina |
 
-La condición se ejecuta *después* de cada paso del iterador, excepto el primero. Por eso el iterador guarda la tarjeta que cruza el límite (12 horas) antes de que la prueba se niegue a continuar. La salida fue `Meetings 15 15`, `Coding 19 34`, `Debugging 12 46`.
+La condición se ejecuta *después* de cada paso del iterador, excepto el primero. Por eso el iterador guarda la tarjeta que cruza el límite (12 horas) antes de que la prueba se niegue a continuar. La salida fue `Reuniones 15 15`, `Programación 19 34`, `Depuración 12 46`.
 
 **`javascript-weird`: quién pidió.** Un script de trabajo envolvió la máquina para registrar cada petición:
 
 ```text
 building the pipeline: nothing asked yet (asks = 0)
 pipeline built: asks = 0
-ask 1: machine answers {"category":"Meetings","hours":15,"total":15}
-ask 2: machine answers {"category":"Coding","hours":19,"total":34}
-ask 3: machine answers {"category":"Debugging","hours":12,"total":46}
+ask 1: machine answers {"category":"Reuniones","hours":15,"total":15}
+ask 2: machine answers {"category":"Programación","hours":19,"total":34}
+ask 3: machine answers {"category":"Depuración","hours":12,"total":46}
 ask 4: machine answers undefined (over)
 toArray done: asks = 4 cards = 3
 ```
@@ -173,7 +173,7 @@ emit generate
   [setImmediate queued: next step waits for a new turn]
 --- event loop turn 3 ---
 emit generate
-  ...same shape: Coding 19 34...
+  ...same shape: Programación 19 34...
 --- event loop turn 4 ---
 emit generate
   emit card-created
@@ -194,7 +194,7 @@ emit generate
 | **Representación** | Una sentencia, con un objeto de estado en el inicializador | Tres clausuras; ningún bucle a nivel de sentencia | Escuchadores de eventos registrados en un solo emisor |
 | **Observabilidad** | Abre el objeto de estado en un depurador | El estado es *inaccesible* por diseño: solo puedes llamar a la clausura | Registra cada `emit`: todo el programa es su traza de eventos |
 | **Pruebas** | Comprobación de estructura: el cuerpo debe estar vacío y el programa debe ser una sola sentencia | Un "laboratorio de clausuras" (`node --test check.mjs`) fija las reglas de la máquina, con funciones puras sin `world` | El programa recibe un objeto `world` (`rng`, `schedule`, `open`, ...), así que una prueba puede inyectar el suyo y ejecutar la traza |
-| **Debugging** | Recorre paso a paso las cláusulas del encabezado | Recorre paso a paso las llamadas a `next()` | Una excepción lanzada sube a través de `emit()`; cada escuchador de eventos la captura y emite `failed` una vez |
+| **Depuración** | Recorre paso a paso las cláusulas del encabezado | Recorre paso a paso las llamadas a `next()` | Una excepción lanzada sube a través de `emit()`; cada escuchador de eventos la captura y emite `failed` una vez |
 | **Portabilidad** | Node 22 o posterior para `node:sqlite` | También necesita métodos auxiliares de iteradores (`Iterator.from`, `.map`, `.toArray`) | Solo la semántica de `EventEmitter` de Node (orden de los escuchadores de eventos, `emit` síncrono) |
 | **Costo** | Una pasada | Perezoso: una tarjeta se crea solo cuando se pide | Un salto por tarjeta y una pila de llamadas plana |
 
