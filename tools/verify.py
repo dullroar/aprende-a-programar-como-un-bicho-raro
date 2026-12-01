@@ -156,15 +156,20 @@ def route(path, classes):
         acts.append(("cmd", ("path map", ["python3", "tools/pathmap.py", "--check"])))
     elif path in ("translation/identifiers.yaml", "translation/style-lint.yaml"):
         acts.append(("test", "tools/test_prose_lint.py"))       # the lint configs: the tests load the real files
+    elif path == "translation/edition-blocks.yaml":
+        acts.append(("test", "tools/test_edition_blocks.py"))
     elif path == "translation/dnt.txt":
         acts.append(("cmd", ("dnt", ["python3", "-I", "tools/dnt.py", "--check"])))
     elif path == "translation/humor-register.jsonl":
         acts.append(("cmd", ("humor-register", ["python3", "-I", "tools/humor_register.py", "--check"])))
+    if path in ("translation/edition-blocks.yaml", "tools/edition_blocks.py"):
+        acts.append(("cmd", EDITION_BLOCKS_CMD))      # the list and its code: every entry valid, no orphan anchor (k02)
     if path.startswith("lessons/") and name.endswith(".py") and not name.startswith("test_"):
         acts.append(("cmd", PATH_CMD))           # a build or check tool must not hard-code a renamed path (plan 5.6)
     return acts
 
 
+EDITION_BLOCKS_CMD = ("edition blocks", ["python3", "-I", "tools/edition_blocks.py", "--check"])
 PATH_CMD = ("tooling paths", ["python3", "-I", "tools/tooling_paths.py"])
 LOCALE_CMDS = (
     ("locale phases", ["python3", "-I", "tools/locale_check.py"]),
@@ -211,6 +216,7 @@ def check_file(rel, en_text, es_text, po, ctx, release, cat=None, remap=None):
     to renamed paths in the checkout's layout; the file is compared with that form, the PO and ids with the original.
     Returns problem strings."""
     import apply as apply_mod
+    import edition_blocks
     import invariants
     import segment
     out = []
@@ -224,6 +230,7 @@ def check_file(rel, en_text, es_text, po, ctx, release, cat=None, remap=None):
         if es_text is not None and segment.strip_generated(es_text) != segment.strip_generated(en_view):
             out.append("I16 %s: the file differs from the English source but has no PO file (hand edit)" % rel)
     else:
+        out += ["I16 " + p for p in edition_blocks.problems_for(rel)]       # an orphan edition block (k02)
         found = invariants.check_po(en_text, po, rel, ctx)
         if not release:
             found = [f for f in found if not (f.inv == "I16" and any(k in f.msg for k in RELEASE_ONLY_I16))]

@@ -1,0 +1,11 @@
+# Edition-only blocks: text that only the Spanish edition has (step k02; tools/edition_blocks.py; memory/edition-only-blocks.md).
+# Never put such text in a msgstr. Declare it here. Each entry:
+#
+#   - id: short-unique-name
+#     file: lessons/front-matter.md      # the English path that keys the PO file
+#     after: s-0123456789ab-0003         # the msgctxt of the segment it follows, or `start`, or `end`
+#     text: "One Markdown block, no empty line inside."
+#     decision: d06-credit               # the decision or step that allows it
+#     reason: One sentence in English.
+#     order: 1                           # optional; needed when two entries of one file have the same `after`
+[]

@@ -1,6 +1,6 @@
 ---
 id: k02-edition-blocks
-status: pending
+status: done
 depends_on: [c01-awk-block]
 touches:
   - tools/**
@@ -14,9 +14,9 @@ touches:
 lane: none
 gate: python3 -I tools/test_edition_blocks.py && python3 -I tools/edition_blocks.py --check && python3 -I tools/test_apply.py && python3 -I tools/test_invariants.py && python3 -I tools/test_verify.py && test -s memory/edition-only-blocks.md && test -s plans/v4-es-2/records/k02-edition-blocks.md && python3 scripts/build_indexes.py --check && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: claude sonnet
+claimed_at: "2026-12-01T03:33:01Z"
+evidence: gate passed 2026-12-01 (driver-verified)
 ---
 # Let the tools carry text that only the Spanish edition has
 
