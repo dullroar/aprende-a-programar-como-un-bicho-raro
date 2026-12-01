@@ -8,7 +8,7 @@ La complejidad temporal describe cómo crece el tiempo de ejecución con el tama
 - **Úsalo cuando:** antes de publicar código que maneje entradas de datos grandes u hostiles, pregúntate cuál es el peor caso.
 - **Evítalo cuando:** necesites un reloj o una garantía de tiempo transcurrido.
 
-**Más información:**
+**Lee más:**
 
 - [Complejidad temporal](https://en.wikipedia.org/wiki/Time_complexity) (Wikipedia)
 - [Notación de O grande](https://en.wikipedia.org/wiki/Big_O_notation) (Wikipedia)

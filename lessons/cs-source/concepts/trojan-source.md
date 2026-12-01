@@ -9,7 +9,7 @@ Trojan Source es un ataque contra la persona que revisa. Unicode incluye caracte
 - **Usa la defensa cuando:** aceptes código de otras personas. Busca caracteres invisibles de forma automática.
 - **Evita corregir de más:** no prohíbas todo el texto que no sea ASCII. Prohíbe los caracteres que no tienen forma visible.
 
-**Más información:**
+**Lee más:**
 
 - [Trojan Source](https://en.wikipedia.org/wiki/Trojan_Source) (Wikipedia)
 - [Texto bidireccional](https://en.wikipedia.org/wiki/Bidirectional_text) (Wikipedia)

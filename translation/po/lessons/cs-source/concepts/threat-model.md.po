@@ -45,7 +45,7 @@ msgstr "**\"Es solo una expresión regular.\"** La entrada de Perl (⟦MACRO_000
 #: lessons/cs-source/concepts/threat-model.md:16
 msgctxt "s-250de292f56f-0007"
 msgid "**Read more:**"
-msgstr "**Más información:**"
+msgstr "**Lee más:**"
 
 #: lessons/cs-source/concepts/threat-model.md:18
 msgctxt "s-ad11846434b0-0008"

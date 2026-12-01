@@ -30,7 +30,7 @@ msgstr "**Evita el estado oculto y el estado global.** Es difícil de probar, de
 #: lessons/cs-source/concepts/state.md:11
 msgctxt "s-250de292f56f-0004"
 msgid "**Read more:**"
-msgstr "**Más información:**"
+msgstr "**Lee más:**"
 
 #: lessons/cs-source/concepts/state.md:13
 msgctxt "s-d2946352191f-0005"

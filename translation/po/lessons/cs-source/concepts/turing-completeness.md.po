@@ -30,7 +30,7 @@ msgstr "**Evita usarla como elogio:** \"es Turing completo\" es tantas veces una
 #: lessons/cs-source/concepts/turing-completeness.md:11
 msgctxt "s-250de292f56f-0004"
 msgid "**Read more:**"
-msgstr "**Más información:**"
+msgstr "**Lee más:**"
 
 #: lessons/cs-source/concepts/turing-completeness.md:13
 msgctxt "s-810105789729-0005"

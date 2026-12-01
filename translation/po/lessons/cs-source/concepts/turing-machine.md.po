@@ -30,7 +30,7 @@ msgstr "**Evítala cuando:** necesites predecir la velocidad de un equipo real. 
 #: lessons/cs-source/concepts/turing-machine.md:11
 msgctxt "s-250de292f56f-0004"
 msgid "**Read more:**"
-msgstr "**Más información:**"
+msgstr "**Lee más:**"
 
 #: lessons/cs-source/concepts/turing-machine.md:13
 msgctxt "s-5235e88d26d3-0005"

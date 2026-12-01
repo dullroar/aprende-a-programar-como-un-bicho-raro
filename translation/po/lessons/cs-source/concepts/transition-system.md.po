@@ -30,7 +30,7 @@ msgstr "**Evítalo cuando:** el estado no tenga límite. Una máquina finita no 
 #: lessons/cs-source/concepts/transition-system.md:11
 msgctxt "s-250de292f56f-0004"
 msgid "**Read more:**"
-msgstr "**Más información:**"
+msgstr "**Lee más:**"
 
 #: lessons/cs-source/concepts/transition-system.md:13
 msgctxt "s-1bb721e4edad-0005"

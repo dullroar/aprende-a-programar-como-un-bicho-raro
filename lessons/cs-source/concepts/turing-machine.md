@@ -8,7 +8,7 @@ Una máquina de Turing tiene una cinta sin fin de celdas, un cabezal que lee y e
 - **Úsala cuando:** quieras argumentar que una notación es un computador completo, o entender por qué algunos problemas no se pueden resolver.
 - **Evítala cuando:** necesites predecir la velocidad de un equipo real. Las máquinas reales no recorren una cinta.
 
-**Más información:**
+**Lee más:**
 
 - [Máquina de Turing](https://en.wikipedia.org/wiki/Turing_machine) (Wikipedia)
 - [Problema de la parada](https://en.wikipedia.org/wiki/Halting_problem) (Wikipedia)

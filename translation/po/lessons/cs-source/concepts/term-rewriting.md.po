@@ -30,7 +30,7 @@ msgstr "**Evítalo cuando:** el orden de las reglas importe pero no esté escrit
 #: lessons/cs-source/concepts/term-rewriting.md:11
 msgctxt "s-250de292f56f-0004"
 msgid "**Read more:**"
-msgstr "**Más información:**"
+msgstr "**Lee más:**"
 
 #: lessons/cs-source/concepts/term-rewriting.md:13
 msgctxt "s-07c858890f57-0005"

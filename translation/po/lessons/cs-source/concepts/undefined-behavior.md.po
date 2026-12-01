@@ -30,7 +30,7 @@ msgstr "**Evita depender de él.** Herramientas como AddressSanitizer pueden det
 #: lessons/cs-source/concepts/undefined-behavior.md:11
 msgctxt "s-250de292f56f-0004"
 msgid "**Read more:**"
-msgstr "**Más información:**"
+msgstr "**Lee más:**"
 
 #: lessons/cs-source/concepts/undefined-behavior.md:13
 msgctxt "s-980e88da61e4-0005"
