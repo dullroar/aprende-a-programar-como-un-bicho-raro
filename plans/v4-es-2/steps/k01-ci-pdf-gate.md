@@ -1,6 +1,6 @@
 ---
 id: k01-ci-pdf-gate
-status: pending
+status: blocked
 depends_on: []
 touches:
   - .github/workflows/pdf-release-gate.yml
@@ -67,4 +67,4 @@ If you cannot finish, write "Resume notes" below. Keep the status `in_progress`.
 
 ## Resume notes
 
-(none)
+The three changes are written (workflow, allowlist comment, decisions line) and the record exists. An agent cannot push, so the run of the check was not seen. The operator must push the branch, then send back the log of the check `pdf-release`. Then add the remaining failures and their owners to the record.
