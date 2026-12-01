@@ -1,6 +1,6 @@
 ---
 id: c17-example-comments
-status: pending
+status: done
 depends_on: [c16-calques-and-numbers]
 touches:
   - lessons/*.md
@@ -30,9 +30,9 @@ lane: none
 gate: python3 -I tools/edition_checks.py --only E13 && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
 tier: light
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: claude sonnet
+claimed_at: "2026-12-01T14:43:59Z"
+evidence: gate passed 2026-12-01 (driver-verified)
 ---
 # Spanish comments in example code that the book itself wrote
 
@@ -63,4 +63,4 @@ If you cannot finish, write "Resume notes" below. Keep the status `in_progress`.
 
 ## Resume notes
 
-(none)
+(none) The list of translated book comments is `translation/fence-comments.json`. Add a row there for a new one.

@@ -1,0 +1,4 @@
+{
+  "-- Haskell: composition is a function, and the laws are things you can test.": "-- Haskell: la composición es una función, y las leyes se pueden probar.",
+  "# Python: the same idea. compose(g, f)(x) is g(f(x)).": "# Python: la misma idea. compose(g, f)(x) es g(f(x))."
+}
