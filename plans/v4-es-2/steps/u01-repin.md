@@ -77,3 +77,10 @@ Session 1 (2026-11-30). Status: blocked on a permission, no content change made.
 - Session 2 (2026-11-30): still blocked. The same `git -C <english-clone> diff --name-only 48a4429 b5fd037` command is denied ("don't ask" mode). Nothing changed. The owner must allow read-only git commands on the English clone.
 - Session 3 (2026-11-30): still blocked. The same diff command is denied again. Nothing changed. Do not retry until the owner allows read-only `git -C /home/lehmer/english-source diff` in the permission settings.
 - The change is large (104 files). Plan for several sessions. Commit after each complete group of files.
+- Plan manager (2026-11-30): the block is removed in another way. Do not run `git` on the English clone yourself. Everything that you need is now inside this worktree, in the ignored folder `translation/work/upstream/`:
+  - `changed-files.txt`: `git diff --name-status` between the old pin `48a4429` and the new pin `b5fd037` (118 lines; 86 without plans, PDF and EPUB files).
+  - `english.diff`: the full text diff, without plans, PDF and EPUB files.
+  - `tree-48a4429/` and `tree-b5fd037/`: the complete English trees at the old pin and at the new pin. Copy files from `tree-b5fd037/` for the import.
+  - The English clone is already checked out (detached) at the new pin `b5fd037486b2045c829d3a2bbe414d3c3b352223`. The tools of this repository (`python3 tools/...`) read the clone themselves, and that works.
+  - The last step of the English plan is `done`: see `tree-b5fd037/plans/archive/es-review-upstream/steps/b01-version-and-rebuild.md`.
+  Continue with the order in "Session 1". Commit after each complete group of files.
