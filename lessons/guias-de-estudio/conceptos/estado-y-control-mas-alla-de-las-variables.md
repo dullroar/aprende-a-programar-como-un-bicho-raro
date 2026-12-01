@@ -33,7 +33,7 @@ Cuando termines, deberías poder:
 
 ## El reto compartido
 
-La [especificación del reto](../../introduccion.md#qué-hace-el-reto) pide tarjetas con una categoría y de 10 a 19 horas enteras. Las categorías se repiten en ciclo: `Meetings`, `Coding`, `Debugging` y `Learning`. Suma las horas de cada tarjeta al total acumulado. Detente cuando el total pasa de 40. Conserva la **primera tarjeta con la que el total pasa de 40**. Un total de exactamente 40 continúa. Cuatro tarjetas de 10 horas necesitan una quinta tarjeta, de la categoría `Meetings`. Las ejecuciones conformes tienen de 3 a 5 tarjetas y un total de 41 a 59 horas.
+La [especificación del reto](../../introduccion.md#qué-hace-el-reto) pide tarjetas con una categoría y de 10 a 19 horas enteras. Las categorías se repiten en ciclo: `Reuniones`, `Programación`, `Depuración` y `Aprendizaje`. Suma las horas de cada tarjeta al total acumulado. Detente cuando el total pasa de 40. Conserva la **primera tarjeta con la que el total pasa de 40**. Un total de exactamente 40 continúa. Cuatro tarjetas de 10 horas necesitan una quinta tarjeta, de la categoría `Reuniones`. Las ejecuciones conformes tienen de 3 a 5 tarjetas y un total de 41 a 59 horas.
 
 Como máquina, el reto tiene un estado pequeño: `(cards so far, total)`, más la categoría siguiente. Un paso toma una cantidad de horas, la suma al total, registra la tarjeta y continúa o termina. El *invariante* tras cada tarjeta registrada es "el total es igual a la suma de las horas registradas". En la variante rara de COBOL hay un segundo invariante, que solo se cumple tras cada suma exitosa: `WS-HEADROOM` es igual a 59 más el total. Los ejemplos de esta traza representan esa máquina de maneras distintas. Las demostraciones fijas de LINQ y el techo de XAML muestran dónde el modelo compartido necesita una regla de parada adicional.
 
@@ -87,9 +87,9 @@ Con las horas 15, 19, 12, aquí está la *misma máquina* en tres sustancias. Ca
 
 | Paso | `cobol-weird`: destino de `NEXT-CARD`, margen | `make-gnu`: archivos al inicio de la pasada, total | `ex-weird`: marca `t` (línea de la cinta), instrucción |
 | --- | --- | --- | --- |
-| inicio | Meetings, 59 | ninguno, 0 | 0, `@a` |
-| tarjeta 1 (15) | Coding, 74 | `.tc-0.mk`, 15 | 15, `@a` |
-| tarjeta 2 (19) | Debugging, 93 | `.tc-0.mk` `.tc-1.mk`, 34 | 34, `@a` |
+| inicio | Reuniones, 59 | ninguno, 0 | 0, `@a` |
+| tarjeta 1 (15) | Programación, 74 | `.tc-0.mk`, 15 | 15, `@a` |
+| tarjeta 2 (19) | Depuración, 93 | `.tc-0.mk` `.tc-1.mk`, 34 | 34, `@a` |
 | tarjeta 3 (12) | **FINISH-RUN**, 93 (la suma se desbordó y dejó 93) | tres archivos, 46 | 46, `"` (un comentario: detenerse) |
 
 Lee en horizontal. Tres sustancias distintas guardan los mismos datos: un destino de salto y un número, un conjunto de archivos, una posición en una cinta. El invariante "el total es igual a la suma de las horas" es cierto en todas las columnas, pero hay que *calcularlo* de forma distinta. En COBOL es `headroom - 59` hasta el desbordamiento. En Make es la longitud de la lista `x` construida a partir de los archivos. En Ex es el número que está bajo la marca.
@@ -105,7 +105,7 @@ Lee en horizontal. Tres sustancias distintas guardan los mismos datos: un destin
 | **Representación** | `total`, `count`, una condición de bucle | Un destino de salto, una posición, un conjunto de archivos, capturas, texto fuente |
 | **Observabilidad** | Imprime las variables | Debes mirar en el lugar correcto: el destino, `>in`, `ls`, los registros, `⎕CR` |
 | **Pruebas** | Hacer una prueba unitaria de una función | Probar la máquina completa, con entradas de datos controladas (`DICE`, `SEED`, `--hours`) |
-| **Debugging** | Vigilar variables | Una vigilancia de variables es *incompleta*: no ve el estado de control |
+| **Depuración** | Vigilar variables | Una vigilancia de variables es *incompleta*: no ve el estado de control |
 | **Portabilidad** | Lenguaje estándar | Depende de la característica que guarda el estado (`ALTER`, `>in`, `MAKE_RESTARTS`, `CMAKE_MATCH_n`) |
 | **Costo** | Normal | Revisabilidad y reentrada: dos llamadores no pueden compartir un mismo destino de salto reescrito ni una misma posición de análisis |
 

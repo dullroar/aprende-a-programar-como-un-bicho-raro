@@ -40,9 +40,9 @@ Edita solo copias ([Ejecutar cosas de forma segura](../../exercises.md#ejecutar-
 
 ## El reto compartido
 
-La [especificación del reto](../../introduccion.md#qué-hace-el-reto) pide tarjetas con una categoría y de 10 a 19 horas enteras. Las categorías se repiten en ciclo: `Meetings`, `Coding`, `Debugging` y `Learning`. Suma las horas de cada tarjeta al total acumulado. Detente cuando el total pasa de 40. Conserva la **primera tarjeta con la que el total pasa de 40**. Un total de exactamente 40 continúa. Cuatro tarjetas de 10 horas necesitan una quinta tarjeta, de la categoría `Meetings`. Las ejecuciones conformes tienen de 3 a 5 tarjetas y un total de 41 a 59 horas.
+La [especificación del reto](../../introduccion.md#qué-hace-el-reto) pide tarjetas con una categoría y de 10 a 19 horas enteras. Las categorías se repiten en ciclo: `Reuniones`, `Programación`, `Depuración` y `Aprendizaje`. Suma las horas de cada tarjeta al total acumulado. Detente cuando el total pasa de 40. Conserva la **primera tarjeta con la que el total pasa de 40**. Un total de exactamente 40 continúa. Cuatro tarjetas de 10 horas necesitan una quinta tarjeta, de la categoría `Reuniones`. Las ejecuciones conformes tienen de 3 a 5 tarjetas y un total de 41 a 59 horas.
 
-Las dos entradas de tar informan desde SQLite. El programa del archivo despacha operaciones de miembros, y el programa de puntos de control confirma cada pulso. En `tar-gnu`, el archivo tiene cinco espacios para tarjetas (Meetings, Coding, Debugging, Learning, Meetings). Cada uno va seguido de un miembro `stop-over` que lleva `limit=40` y significa "detente si el total *pasa de* 40". Exactamente 40 no pasa de 40, así que se ejecuta el espacio siguiente. En `tar-gnu-weird`, una tarjeta se cierra en el pulso cuyo número es igual al total acumulado, y `done` se activa cuando `total > 40`. Una ejecución necesita entre 41 y 59 pulsos.
+Las dos entradas de tar informan desde SQLite. El programa del archivo despacha operaciones de miembros, y el programa de puntos de control confirma cada pulso. En `tar-gnu`, el archivo tiene cinco espacios para tarjetas (Reuniones, Programación, Depuración, Aprendizaje, Reuniones). Cada uno va seguido de un miembro `stop-over` que lleva `limit=40` y significa "detente si el total *pasa de* 40". Exactamente 40 no pasa de 40, así que se ejecuta el espacio siguiente. En `tar-gnu-weird`, una tarjeta se cierra en el pulso cuyo número es igual al total acumulado, y `done` se activa cuando `total > 40`. Una ejecución necesita entre 41 y 59 pulsos.
 
 ## La máquina que hay que identificar
 
@@ -111,51 +111,51 @@ El segundo muestra una retrollamada que tar invoca por cada registro. El program
 ```text
 seq  member         decoded
 1    000.begin      format=tarprog/1 seed=7 label=DEMO ONLY
-2    010.card       category=Meetings hours=15
+2    010.card       category=Reuniones hours=15
 3    011.stop-over  limit=40
-4    020.card       category=Coding hours=19
+4    020.card       category=Programación hours=19
 5    021.stop-over  limit=40
-6    030.card       category=Debugging hours=12
+6    030.card       category=Depuración hours=12
 7    031.stop-over  limit=40
-8    040.card       category=Learning hours=10
+8    040.card       category=Aprendizaje hours=10
 9    041.stop-over  limit=40
-10   050.card       category=Meetings hours=10
+10   050.card       category=Reuniones hours=10
 11   051.stop-over  limit=40
 12   990.show       (empty)
 # 12 member(s); 0 the interpreter would refuse
 ```
 
-y la ejecución imprimió `Meetings 15 15`, `Coding 19 34`, `Debugging 12 46` y luego `# committed total=46 entries=3 DEMO ONLY`.
+y la ejecución imprimió `Reuniones 15 15`, `Programación 19 34`, `Depuración 12 46` y luego `# committed total=46 entries=3 DEMO ONLY`.
 
 | Miembro | Significado | Total después | ¿Detenido? |
 | --- | --- | ---: | --- |
 | `000.begin` | inicia una ejecución | 0 | no |
-| `010.card` | Meetings, 15 | 15 | no |
+| `010.card` | Reuniones, 15 | 15 | no |
 | `011.stop-over` | detiene si el total > 40 | 15 | no |
-| `020.card` | Coding, 19 | 34 | no |
+| `020.card` | Programación, 19 | 34 | no |
 | `021.stop-over` | detiene si el total > 40 | 34 | no |
-| `030.card` | Debugging, 12 | 46 | no |
+| `030.card` | Depuración, 12 | 46 | no |
 | `031.stop-over` | detiene si el total > 40 | 46 | **sí** |
 | `040.card` ... `051.stop-over` | se anotan como `ignored: halted` | 46 | sí |
 | `990.show` | imprime las filas | 46 | sí |
 
 tar sigue *leyendo* los miembros posteriores a la detención y se los entrega al despachador, que los anota como ignorados. Un programa detenido no detiene a tar. Detiene al despachador: ya no actúa.
 
-**`tar-gnu-weird`: los pulsos.** Con `--seed 1105` el programa imprimió `Meetings 15 15`, `Coding 19 34`, `Debugging 12 46` y la línea final `# clock: last tick 64, idle ticks after the stop 18, tape 32768 bytes`. La disposición predeterminada es de 64 registros, así que hay 64 pulsos.
+**`tar-gnu-weird`: los pulsos.** Con `--seed 1105` el programa imprimió `Reuniones 15 15`, `Programación 19 34`, `Depuración 12 46` y la línea final `# clock: last tick 64, idle ticks after the stop 18, tape 32768 bytes`. La disposición predeterminada es de 64 registros, así que hay 64 pulsos.
 
 | Pulsos | Qué hace la máquina | Estado |
 | --- | --- | --- |
-| de 1 a 15 | trabaja una hora por pulso en la tarjeta 1 (Meetings), meta 15 | las horas trabajadas suben a 15 |
+| de 1 a 15 | trabaja una hora por pulso en la tarjeta 1 (Reuniones), meta 15 | las horas trabajadas suben a 15 |
 | 15 | las horas trabajadas igualan la meta: escribe la tarjeta 1, la cierra y sortea la duración siguiente (19) | total 15, done no |
-| de 16 a 34 | trabaja la tarjeta 2 (Coding) | las horas trabajadas suben a 19 |
+| de 16 a 34 | trabaja la tarjeta 2 (Programación) | las horas trabajadas suben a 19 |
 | 34 | escribe la tarjeta 2 | total 34 |
-| de 35 a 46 | trabaja la tarjeta 3 (Debugging), meta 12 | las horas trabajadas suben a 12 |
+| de 35 a 46 | trabaja la tarjeta 3 (Depuración), meta 12 | las horas trabajadas suben a 12 |
 | 46 | escribe la tarjeta 3; el total 46 pasa de 40, así que se activa `done` | total 46, **done** |
 | de 47 a 64 | cada pulso solo incrementa `idle` | 18 pulsos inactivos |
 
 Cada tarjeta se cierra en el pulso cuyo número es su total acumulado: 15, 34, 46. La regla de parada se ejecuta *después* de escribir la tarjeta, así que se conserva la tarjeta que cruza el tope. 64 menos 46 son los 18 pulsos inactivos.
 
-**Exactamente 40.** En `tar-gnu`, cuatro tarjetas de 10 llegan a 40, `stop-over` no detiene la ejecución y se ejecuta el quinto espacio (otra vez Meetings). En `tar-gnu-weird`, la tarjeta 4 se cierra en el pulso 40 y `done` sigue sin activarse (40 no pasa de 40). Así, la tarjeta 5 empieza y se cierra en un pulso de 50 o más, que los 64 pulsos predeterminados cubren.
+**Exactamente 40.** En `tar-gnu`, cuatro tarjetas de 10 llegan a 40, `stop-over` no detiene la ejecución y se ejecuta el quinto espacio (otra vez Reuniones). En `tar-gnu-weird`, la tarjeta 4 se cierra en el pulso 40 y `done` sigue sin activarse (40 no pasa de 40). Así, la tarjeta 5 empieza y se cierra en un pulso de 50 o más, que los 64 pulsos predeterminados cubren.
 
 ## Compara los diseños ordinarios y los raros
 
@@ -166,7 +166,7 @@ Las dos entradas son un uso ordinario y una acrobacia de la misma herramienta, y
 | **Representación** | El programa es el contenido del archivo: los nombres de los miembros son códigos de operación y los cuerpos son operandos. | El programa es `tick.sql`; el archivo es un flujo de ceros cuyo tamaño es el reloj. |
 | **Observabilidad** | `tar -tvf` lista el programa. `inspect.sh` lo decodifica sin ejecutar nada. | El estado es una fila de SQLite. `check.sh` tiene una simulación en awk que lo predice. |
 | **Pruebas** | El inspector y una lista fija de `--hours` hacen determinista la ejecución. | La prueba *predice* las tarjetas para 65 combinaciones de disposiciones y las compara. |
-| **Debugging** | Lee la tabla de traza: `ok` o `ignored: halted` para cada miembro. | Un pulso que falla deja a tar ejecutándose y a la máquina sin moverse: la ejecución termina con `the clock ran out` y estado de salida 3. |
+| **Depuración** | Lee la tabla de traza: `ok` o `ignored: halted` para cada miembro. | Un pulso que falla deja a tar ejecutándose y a la máquina sin moverse: la ejecución termina con `the clock ran out` y estado de salida 3. |
 | **Portabilidad** | Solo GNU tar: `--to-command` no existe en BSD tar ni en macOS tar. | Solo GNU tar, y el número de registros que escribe un comando se *midió* en las versiones 1.34 y 1.35. |
 | **Costo** | Un proceso del intérprete de comandos por miembro. | Un arranque de `sqlite3` por pulso: unas décimas de segundo para 64 pulsos. |
 
