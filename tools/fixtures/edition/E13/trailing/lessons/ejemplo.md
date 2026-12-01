@@ -14,3 +14,7 @@ Depuración  12   46      <- crossing card: the total before it was 34
 Reuniones   15   15      <- tarjeta que cruza el tope
 # program output: the die is the one that the program wrote
 ```
+
+```awk
+t > 40 { exit }          # the stop rule
+```

@@ -614,7 +614,7 @@ msgstr "Ejemplo de comparación para Haskell: ⟦CODE_0001⟧ idiomático es una
 #: lessons/answers-key.md:330
 msgctxt "s-f31c1544dec8-0100"
 msgid "Forth is the instructive exception: the weird version is *shorter* because it deletes the ⟦CODE_0001⟧s and the word that updates them, trading them for stack discipline."
-msgstr "Forth es la excepción instructiva: la versión rara es *más corta* porque elimina las ⟦CODE_0001⟧ y la palabra que las actualiza, a cambio de disciplina de pila."
+msgstr "Forth es la excepción instructiva: la versión rara es *más corta* porque elimina las declaraciones ⟦CODE_0001⟧ y la palabra que las actualiza, a cambio de disciplina de pila."
 
 #: lessons/answers-key.md:332
 msgctxt "s-96c52627a3bf-0101"

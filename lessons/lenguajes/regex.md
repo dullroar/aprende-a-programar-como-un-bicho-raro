@@ -159,17 +159,17 @@ Desde [`regex-pcre2`](../../src/regex-pcre2/README.md) ([sección original](../.
 
 ```mermaid
 sequenceDiagram
-    accTitle: regex-pcre2: el motor llama de vuelta a C en cada *callout*
+    accTitle: regex-pcre2: el motor llama de vuelta a C en cada callout
     accDescr: Un diagrama de secuencia. El anfitrión en C compila el patrón y llama a pcre2_match una sola vez. El motor llega a un callout init y el anfitrión abre el archivo temporal y escribe el encabezado. Para cada categoría, el motor llega a un callout gate, que devuelve 0 mientras el total no pase de 40. El motor busca la coincidencia del siguiente nombre de categoría en la cadena de entrada y luego llega a un callout book, donde el anfitrión sortea las horas y escribe el registro. Cuando el callout gate devuelve 1, porque el total pasa de 40, esa pasada falla y el bucle con asterisco termina. El verbo commit prohíbe reintentar con menos pasadas y un callout commit escribe el resumen y cierra el archivo. Un verbo fail final hace que la búsqueda no encuentre coincidencia y el anfitrión imprime el archivo.
     participant H as Anfitrión en C
     participant E as Motor PCRE2
-    participant K as Función de *callout*
+    participant K as Función de callout
     H->>E: pcre2_match, una vez
     E->>K: init: abre el archivo y escribe el encabezado
     loop para cada categoría en el sujeto
         E->>K: gate: devuelve 0 mientras el total no pasa de 40
         E->>E: busca la coincidencia del nombre de la siguiente categoría
-        E->>K: libro: obtiene las horas y escribe el registro
+        E->>K: book: obtiene las horas y escribe el registro
     end
     E->>K: gate: devuelve 1, el total pasa de 40
     Note over E: la pasada falla, el bucle de la estrella termina
@@ -188,17 +188,17 @@ Desde [`regex-pcre2grep`](../../src/regex-pcre2grep/README.md) ([sección origin
 
 ```mermaid
 flowchart TD
-    accTitle: regex-pcre2grep: cada *callout* ejecuta sqlite3 y su código de salida es la decisión
+    accTitle: regex-pcre2grep: cada callout ejecuta sqlite3 y su código de salida es la decisión
     accDescr: Un diagrama de flujo. pcre2grep busca una coincidencia de un patrón en una cinta de una línea. Un callout de inicialización ejecuta sqlite3 para crear las tablas e iniciar una ejecución. Un cuantificador voraz repite una pasada. En cada pasada, un callout de compuerta inserta en una tabla un valor que indica si el total no pasa de 40, y la tabla tiene una restricción que exige que ese valor sea verdadero. Si lo es, sqlite3 termina con 0 y la pasada continúa. Si no lo es, la restricción falla, sqlite3 termina con un código distinto de cero y la rama se veta, así que el bucle termina. La alternancia de categorías coincide con el siguiente nombre de la cinta, y un callout de libro ejecuta sqlite3 para insertar e imprimir la fila. Después del bucle se ejecutan un verbo commit, un callout de resumen y el pulse opcional, y un verbo fail final hace que la coincidencia devuelva falso.
-    A["pcre2grep compara un patrón con una cinta de una línea"] --> B["*Callout* de inicialización: sqlite3 crea las tablas, inicia la ejecución e imprime el encabezado"]
+    A["pcre2grep compara un patrón con una cinta de una línea"] --> B["Callout de inicialización: sqlite3 crea las tablas, inicia la ejecución e imprime el encabezado"]
     B --> C["El cuantificador voraz inicia una pasada"]
-    C --> D["*Callout* de compuerta: sqlite3 inserta un total <= 40 en una columna con CHECK ok = 1"]
+    C --> D["Callout de compuerta: sqlite3 inserta un total <= 40 en una columna con CHECK ok = 1"]
     D --> E{{"Código de salida de sqlite3"}}
     E -->|"0: la fila se acepta"| F["La alternancia coincide con el siguiente nombre de categoría en la cinta"]
-    F --> G["Llamada del libro: sqlite3 sortea las horas, inserta la fila y la imprime"]
+    F --> G["Llamada de book: sqlite3 sortea las horas, inserta la fila y la imprime"]
     G --> C
     E -->|"distinto de cero: la restricción falló y la rama queda vetada"| H["El cuantificador se detiene, COMMIT prohíbe reintentar"]
-    H --> I["*Callout* de resumen y después el pulso si test -t 1 tiene éxito"]
+    H --> I["Callout de resumen y después el pulso si test -t 1 tiene éxito"]
     I --> J["FAIL: la coincidencia devuelve false después de todo el trabajo"]
 ```
 

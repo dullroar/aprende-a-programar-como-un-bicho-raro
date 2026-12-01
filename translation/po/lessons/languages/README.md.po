@@ -80,7 +80,7 @@ msgstr "⟦SEP_0003⟧ [m4](⟦DEST_0001⟧) ⟦SEP_0004⟧ ⟦CODE_0002⟧ ⟦S
 #: lessons/languages/README.md:18
 msgctxt "s-eddf4d360735-0014"
 msgid "⟦SEP_0004⟧ [Make and CMake](⟦DEST_0001⟧) ⟦SEP_0005⟧ ⟦CODE_0002⟧, ⟦CODE_0003⟧ ⟦SEP_0006⟧ Remaking makefiles becomes a loop; regex captures become registers ⟦SEP_0007⟧ Dependency graphs, restart semantics, scope, stateful condition evaluation ⟦SEP_0008⟧"
-msgstr "⟦SEP_0004⟧ [Make y CMake](⟦DEST_0001⟧) ⟦SEP_0005⟧ ⟦CODE_0002⟧, ⟦CODE_0003⟧ ⟦SEP_0006⟧ Rehacer los makefiles se convierte en un bucle; las capturas de regex se convierten en registros ⟦SEP_0007⟧ Grafos de dependencias, semántica de reinicio, ámbito, evaluación de condiciones con estado ⟦SEP_0008⟧"
+msgstr "⟦SEP_0004⟧ [GNU Make y CMake](⟦DEST_0001⟧) ⟦SEP_0005⟧ ⟦CODE_0002⟧, ⟦CODE_0003⟧ ⟦SEP_0006⟧ Rehacer los makefiles se convierte en un bucle; las capturas de regex se convierten en registros ⟦SEP_0007⟧ Grafos de dependencias, semántica de reinicio, ámbito, evaluación de condiciones con estado ⟦SEP_0008⟧"
 
 #: lessons/languages/README.md:19
 msgctxt "s-857ee3fa0d9e-0015"

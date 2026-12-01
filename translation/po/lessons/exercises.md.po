@@ -872,7 +872,7 @@ msgstr "B18. ed: mueve la regla de parada y rompe la limpieza (verificado)"
 #: lessons/exercises.md:313
 msgctxt "s-5858f73c624c-0150"
 msgid "**Lesson:** [ed and Ex](⟦DEST_0001⟧). **Entry:** a copy of ⟦CODE_0002⟧."
-msgstr "**Lección:** [ed and Ex](⟦DEST_0001⟧). **Entrada:** una copia de ⟦CODE_0002⟧."
+msgstr "**Lección:** [ed y Ex](⟦DEST_0001⟧). **Entrada:** una copia de ⟦CODE_0002⟧."
 
 #: lessons/exercises.md:315
 msgctxt "s-9fe0e2421418-0151"
@@ -923,7 +923,7 @@ msgstr "B19. Ex: mueve el límite en la cinta y corta el bucle (verificado)"
 #: lessons/exercises.md:330
 msgctxt "s-d82797db988c-0159"
 msgid "**Lesson:** [ed and Ex](⟦DEST_0001⟧). **Entry:** a copy of ⟦CODE_0002⟧."
-msgstr "**Lección:** [ed and Ex](⟦DEST_0001⟧). **Entrada:** una copia de ⟦CODE_0002⟧."
+msgstr "**Lección:** [ed y Ex](⟦DEST_0001⟧). **Entrada:** una copia de ⟦CODE_0002⟧."
 
 #: lessons/exercises.md:332
 msgctxt "s-9fe0e2421418-0160"
@@ -1390,7 +1390,7 @@ msgstr "También demuestras que **falla** ante un cambio deliberado (un control 
 #: lessons/exercises.md:535
 msgctxt "s-c77af6ce9f3d-0244"
 msgid "You say whether the claim is **guaranteed**, **implementation-permitted** or **accidentally exploited**, and cite the evidence."
-msgstr "Indica si la afirmación es **garantizado**, **permitido por la implementación** o **aprovechado por accidente**, y cita la evidencia."
+msgstr "Indica si la afirmación tiene la etiqueta **garantizado**, **permitido por la implementación** o **aprovechado por accidente**, y cita la evidencia."
 
 #: lessons/exercises.md:537
 msgctxt "s-1b9fee8ff67b-0245"
@@ -1448,7 +1448,7 @@ msgstr "Paso 4: el escaneo no encuentra **ningún archivo** en ⟦CODE_0001⟧. 
 #: lessons/exercises.md:558
 msgctxt "s-cf699c01a45f-0254"
 msgid "Say whether the claim is **guaranteed**, **implementation-permitted** or **accidentally exploited**, and cite the evidence. (Hint: the gate's rule is written down in ⟦CODE_0001⟧, and ⟦CODE_0002⟧ with a character class is its mechanism. The class lists only the characters we know of.)"
-msgstr "Indica si la afirmación es **garantizado**, **permitido por la implementación** o **aprovechado por accidente**, y cita la evidencia. (Pista: la regla de la puerta está escrita en ⟦CODE_0001⟧, y ⟦CODE_0002⟧ con una clase de caracteres es su mecanismo. La clase solo tiene en su lista los caracteres que conocemos.)"
+msgstr "Indica si la afirmación tiene la etiqueta **garantizado**, **permitido por la implementación** o **aprovechado por accidente**, y cita la evidencia. (Pista: la regla de la puerta está escrita en ⟦CODE_0001⟧, y ⟦CODE_0002⟧ con una clase de caracteres es su mecanismo. La clase solo tiene en su lista los caracteres que conocemos.)"
 
 #: lessons/exercises.md:560
 msgctxt "s-c7a5297ed2a0-0255"

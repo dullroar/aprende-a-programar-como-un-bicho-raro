@@ -115,7 +115,7 @@ msgstr "⟦CODE_0001⟧ ([L92-94](⟦DEST_0002⟧)) termina con ⟦CODE_0003⟧.
 #: lessons/languages/forth.md:45
 msgctxt "s-2a4f1e87012b-0021"
 msgid "The memory is the data stack: there is not one ⟦CODE_0001⟧ in the file. The program counter is ⟦CODE_0002⟧."
-msgstr "La memoria es la pila de datos: no hay ni un solo ⟦CODE_0001⟧ en el archivo. El contador de programa es ⟦CODE_0002⟧."
+msgstr "La memoria es la pila de datos: no hay ni una sola palabra ⟦CODE_0001⟧ en el archivo. El contador de programa es ⟦CODE_0002⟧."
 
 #: lessons/languages/forth.md:47
 msgctxt "s-d2bbf037de84-0022"

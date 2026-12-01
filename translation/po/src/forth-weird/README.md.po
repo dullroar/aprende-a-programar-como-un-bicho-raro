@@ -55,7 +55,7 @@ msgstr "El programa es una máquina de dos registros:"
 #: src/forth-weird/README.md:26
 msgctxt "s-b26cfc72c8cf-0009"
 msgid "the **memory** is the data stack: there is not one ⟦CODE_0001⟧ in the file;"
-msgstr "la **memoria** es la pila de datos: no hay ni un solo ⟦CODE_0001⟧ en el archivo;"
+msgstr "la **memoria** es la pila de datos: no hay ni una sola palabra ⟦CODE_0001⟧ en el archivo;"
 
 #: src/forth-weird/README.md:27
 msgctxt "s-81f64b82fafd-0010"

@@ -6371,8 +6371,8 @@
     {
      "en": "Comparative machine design study guide",
      "en_id": "comparative-machine-design-study-guide",
-     "es": "Guía de estudio de diseño comparado de máquinas",
-     "es_id": "guía-de-estudio-de-diseño-comparado-de-máquinas",
+     "es": "Guía de estudio de diseño comparativo de máquinas",
+     "es_id": "guía-de-estudio-de-diseño-comparativo-de-máquinas",
      "level": 1,
      "line": 1
     },
@@ -6467,7 +6467,7 @@
    ],
    "map": {
     "before-you-begin": "antes-de-empezar",
-    "comparative-machine-design-study-guide": "guía-de-estudio-de-diseño-comparado-de-máquinas",
+    "comparative-machine-design-study-guide": "guía-de-estudio-de-diseño-comparativo-de-máquinas",
     "compare-the-ordinary-and-weird-designs": "compara-los-diseños-ordinarios-y-los-raros",
     "connections-across-the-repository": "conexiones-a-lo-largo-del-repositorio",
     "failure-modes-costs-and-boundaries": "modos-de-fallo-costos-y-límites",

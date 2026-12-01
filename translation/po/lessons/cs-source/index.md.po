@@ -25,4 +25,4 @@ msgstr "Los primeros enlaces de cada concepto llevan a Wikipedia. Los demás sol
 #: lessons/cs-source/index.md:7
 msgctxt "s-191aab0505ca-0003"
 msgid "The next two parts read the same material from other directions: [By language](⟦DEST_0001⟧) follows each language in turn, and [By solution patterns](⟦DEST_0002⟧) follows the mechanisms."
-msgstr "Las dos partes siguientes examinan el mismo material desde otras perspectivas. [Por lenguaje](⟦DEST_0001⟧) recorre los lenguajes uno por uno. [Por patrones de solución](⟦DEST_0002⟧) recorre los mecanismos."
+msgstr "Las dos partes siguientes examinan el mismo material desde otras perspectivas. [Por lenguaje](⟦DEST_0001⟧) recorre los lenguajes uno por uno. [Por patrón de solución](⟦DEST_0002⟧) recorre los mecanismos."

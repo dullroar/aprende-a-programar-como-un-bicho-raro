@@ -15,6 +15,7 @@ Each failure prints `ID path:line message`. The exit code is 0 only when every s
 The tool needs only the standard library and PyYAML. The option --root is for the tests (fixtures).
 """
 import argparse
+import difflib
 import fnmatch
 import json
 import os
@@ -58,7 +59,8 @@ E13_ALLOW = {
 }
 # Step c23 (finding F8): the list holds English words that are not Spanish words. A comment needs two of them.
 E13_WORDS = frozenset("the and of to is are that with from this for it its be by not when then until after before "
-                      "into each all was which than on at as returns kept going passes passed".split())
+                      "into each all was which than on at as returns kept going passes passed "
+                      "stop rule final state tally marks".split())
 # A comment after code (`x = 1   # the die`) starts at a marker that follows a space.
 E13_NOTE = re.compile(r"\s<-\s+(\S.*)$")
 E13_TRAILING =re.compile(r"(?:^|\s)(?:#|//|--|;|⍝|<-|%|\(\*|\{-|REM )\s*(\S.*)$")
@@ -83,6 +85,7 @@ CHECKS = [
     ("E14", "Every local Markdown link has a target"),
     ("E15", "A quote of the frozen family regex-pcre2 agrees with its source"),
     ("E16", "No English question in a plain text block"),
+    ("E17", "A link text that quotes a title is the exact title of its target"),
 ]
 
 
@@ -660,6 +663,60 @@ def check_e16(ctx, out):
             for n, line in body:
                 if ENGLISH_QUESTION.match(line):
                     fail(out, "E16", rel, n, "English question in a text block: %s" % line.strip()[:70])
+
+
+TITLE_LINK = re.compile(r"\[([^\]\n]+)\]\(([^)\s#]+\.md)\)")
+TITLE_PREFIX = re.compile(r"^(?:guías? de estudio(?: de| sobre)?\s+|por\s+)", re.IGNORECASE)
+TITLE_ARTICLE = re.compile(r"^(?:el|la|los|las)\s+")
+TITLE_NEAR = 0.85
+
+
+def _title_norm(text):
+    """A title or a link text without marks, case, the lead "Guía de estudio de" or "Por", and a leading article."""
+    low = re.sub(r"[¡!*\"“”]", "", text).strip().casefold()
+    low = TITLE_PREFIX.sub("", low)
+    return TITLE_ARTICLE.sub("", low)
+
+
+def check_e17(ctx, out):
+    """Step c24 (finding W2, CR-24): a cross-reference that quotes a title uses the exact title of its target.
+    A link text that is close to the title of the target (similarity of at least 0.8) but not equal to it fails.
+    A link without a fragment is checked. A text far from the title, a text that starts with a lower-case letter and a
+    text of fewer than three words are descriptions and stay free."""
+    titles = {}
+    for rel in ctx.corpus():
+        if rel.startswith("lessons/cs-source/"):
+            continue
+        prose, _ = scan(ctx.read(rel))
+        for n, line in prose:
+            for m in TITLE_LINK.finditer(line):
+                text, target = m.group(1).strip(), m.group(2)
+                local = _local_target(target)
+                if not local:
+                    continue
+                if local.startswith("/"):
+                    full = local.lstrip("/")
+                else:
+                    full = os.path.normpath(os.path.join(os.path.dirname(rel), local))
+                if full not in titles:
+                    titles[full] = None
+                    if ctx.exists(full):
+                        for body in ctx.read(full).splitlines():
+                            if body.startswith("# "):
+                                titles[full] = body[2:].strip()
+                                break
+                title = titles[full]
+                if not title:
+                    continue
+                # A text that starts with a lower-case letter, or has fewer than three words, is a description.
+                if not text[:1].isupper() or len(text.split()) < 3:
+                    continue
+                low, form = _title_norm(text), _title_norm(title)
+                if low == form:
+                    continue
+                if difflib.SequenceMatcher(None, low, form).ratio() >= TITLE_NEAR:
+                    fail(out, "E17", rel, n, "link text is not the title of its target: [%s] -> %s (title: %s)"
+                         % (text, target, title))
 
 
 FUNCS = {cid: globals()["check_" + cid.lower()] for cid, _ in CHECKS}

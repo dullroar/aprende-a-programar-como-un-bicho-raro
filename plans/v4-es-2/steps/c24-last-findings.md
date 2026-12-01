@@ -1,6 +1,6 @@
 ---
 id: c24-last-findings
-status: pending
+status: done
 depends_on: [k05-audit-fixes]
 touches:
   - "*.pdf"
@@ -17,9 +17,9 @@ touches:
 lane: none
 gate: test -s plans/v4-es-2/records/c24-last-findings.md && grep -q '^hashes-equal: yes$' plans/v4-es-2/records/c24-last-findings.md && test "$(pdftotext -layout aprende-a-programar-como-un-bicho-raro.pdf - | grep -c 'ed and Ex\|ni un solo variable\|las variable \|un unknown global\|\*[Cc]allout\*\|son permitido\|es garantizado')" -eq 0 && test "$(pdftotext -layout aprende-a-programar-como-un-bicho-raro-guias-de-estudio.pdf - | grep -c 'Casos de estudio comparados\|Patrones de solución\|\*[Cc]allout\*')" -eq 0 && python3 -I tools/edition_checks.py && python3 -I tools/humor_register.py --check && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: claude sonnet
+claimed_at: "2026-12-01T17:09:23Z"
+evidence: gate passed 2026-12-01 (driver-verified)
 ---
 # Correct the last findings of the third page check
 

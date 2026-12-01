@@ -40,7 +40,7 @@ msgstr "Explicar una tabla de base de datos como el lugar donde vive un programa
 #: lessons/languages/tcl.md:11
 msgctxt "s-2c38b7b3bfe3-0006"
 msgid "Name the cost: a program that is not in version control, a global ⟦CODE_0001⟧ that anyone who can write the table controls and triggers that stack traces hide."
-msgstr "Nombrar el costo: un programa que no está en el control de versiones, un ⟦CODE_0001⟧ global que controla cualquiera que pueda escribir en la tabla, y disparadores que las trazas de pila ocultan."
+msgstr "Nombrar el costo: un programa que no está en el control de versiones, un comando ⟦CODE_0001⟧ global que controla cualquiera que pueda escribir en la tabla, y disparadores que las trazas de pila ocultan."
 
 #: lessons/languages/tcl.md:13
 msgctxt "s-e0b6410dfbf7-0007"

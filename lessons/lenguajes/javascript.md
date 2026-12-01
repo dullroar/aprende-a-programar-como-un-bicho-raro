@@ -49,7 +49,7 @@ El [README](../../src/javascript/README.md#cómo-funciona-el-truco) contiene la 
 - **El bucle de eventos es un segundo bucle.** Primero se ejecuta `for` hasta el final. Después se ejecuta el temporizador. No se intercalan.
 - **La coma tiene dos significados.** En una declaración separa declaradores. En una expresión es un operador. C# permite mezclar los dos en un inicializador. JavaScript no.
 
-Etiquetas: el comportamiento de la semántica de `for`, `?:`, `&&`, el operador coma y las clausuras es **garantizado** por la especificación ECMAScript. `node:sqlite` es una API de Node.js, fuera del estándar del lenguaje (**permitido por la implementación**).
+Etiquetas: el comportamiento de la semántica de `for`, `?:`, `&&`, el operador coma y las clausuras está **garantizado** por la especificación ECMAScript. `node:sqlite` es una API de Node.js, fuera del estándar del lenguaje (**permitido por la implementación**).
 
 ### Haz esto en producción y te despiden
 

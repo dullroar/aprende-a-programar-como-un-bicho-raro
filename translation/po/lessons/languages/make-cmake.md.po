@@ -211,7 +211,7 @@ msgstr ""
 "Etiquetas: el manual de GNU Make declara **garantizado** que se reconstruyan"
 " los makefiles incluidos y se reinicie. Su uso como bucle es **aprovechado "
 "por accidente**. ⟦CODE_0001⟧ necesita GNU Make 4.2+. Las lecturas de "
-"⟦CODE_0002⟧ son **permitido por la implementación** en Linux."
+"⟦CODE_0002⟧ tienen la etiqueta **permitido por la implementación** en Linux."
 
 #: lessons/languages/make-cmake.md:48
 msgctxt "s-299b7a6f9cbe-0022"

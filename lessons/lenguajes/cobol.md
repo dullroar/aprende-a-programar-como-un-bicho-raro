@@ -61,7 +61,7 @@ END-ADD
 - **El desbordamiento es una decisión.** `ON SIZE ERROR` es un condicional que se dispara porque la aritmética se queda sin dígitos, no por una comparación que alguien escribió.
 - **La programación estructurada ganó por una razón** y este programa es esa razón. Mira el paso siguiente.
 
-Etiquetas: `ALTER` es comportamiento **permitido por la implementación** (se eliminó del estándar, pero GnuCOBOL lo conserva). El comportamiento ante un error de tamaño (campo sin cambios) es **garantizado** por el estándar.
+Etiquetas: `ALTER` es comportamiento **permitido por la implementación** (se eliminó del estándar, pero GnuCOBOL lo conserva). El comportamiento ante un error de tamaño (campo sin cambios) está **garantizado** por el estándar.
 
 ### Haz esto en producción y te despiden
 

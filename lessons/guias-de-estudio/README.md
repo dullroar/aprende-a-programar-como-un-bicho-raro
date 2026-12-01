@@ -48,14 +48,14 @@ Cada guía tiene las mismas once secciones, así que encuentras cada cosa siempr
 
 | Guía | Capítulos del libro | Pregunta central |
 | --- | --- | --- |
-| [Lectura de programas adversariales](conceptos/lectura-de-programas-adversariales.md) | [1](../informatica/01-lectura-de-un-programa-adversarial.md) | ¿Qué puede causar este programa antes de que lo ejecute? |
-| [Estado y control más allá de las variables](conceptos/estado-y-control-mas-alla-de-las-variables.md) | [2](../informatica/02-que-cuenta-como-maquina.md), [3](../informatica/03-flujo-de-control-y-continuaciones.md), [6](../informatica/06-estado-mas-alla-de-las-variables.md) | ¿Dónde se guardan el paso siguiente y el estado recordado? |
-| [Evaluación, demanda y pereza](conceptos/evaluacion-demanda-y-pereza.md) | [4](../informatica/04-evaluacion-y-demanda.md) | ¿Quién exige el trabajo y cuándo? |
-| [Lenguajes formales y máquinas raras](conceptos/lenguajes-formales-y-maquinas-raras.md) | [5](../informatica/05-lenguajes-formales-como-sustratos-de-computacion.md) | ¿Cuándo se convierte una notación en un sustrato ejecutable? |
-| [Efectos, errores y confirmación](conceptos/efectos-errores-y-confirmacion.md) | [7](../informatica/07-efectos-errores-y-confirmacion.md) | ¿Qué efectos sobreviven a un fallo y qué se confirma de verdad? |
-| [Portabilidad, abstracción y costo](conceptos/portabilidad-abstraccion-y-costo.md) | [8](../informatica/08-fugas-de-abstraccion-y-dependencia-de-la-implementacion.md) | ¿Qué está prometido, qué depende del anfitrión y qué es un precipicio de rendimiento? |
-| [Eventos, retrollamadas y control reactivo](conceptos/eventos-retrollamadas-y-control-reactivo.md) | [10](../informatica/10-eventos-retrollamadas-y-flujo-de-control-reactivo.md) | ¿Quién es dueño del turno siguiente y qué cambia la reentrada? |
-| [Diseño comparativo de máquinas](conceptos/diseno-comparativo-de-maquinas.md) | [9](../informatica/09-casos-de-estudio-comparativos.md), [patrones](../patrones.md) | ¿Qué hace de bucle, de estado, de reloj, de decisión y de confirmación? |
+| [Lectura de programas adversariales](conceptos/lectura-de-programas-adversariales.md) | [4](../informatica/01-lectura-de-un-programa-adversarial.md) | ¿Qué puede causar este programa antes de que lo ejecute? |
+| [Estado y control más allá de las variables](conceptos/estado-y-control-mas-alla-de-las-variables.md) | [5](../informatica/02-que-cuenta-como-maquina.md), [6](../informatica/03-flujo-de-control-y-continuaciones.md), [9](../informatica/06-estado-mas-alla-de-las-variables.md) | ¿Dónde se guardan el paso siguiente y el estado recordado? |
+| [Evaluación, demanda y pereza](conceptos/evaluacion-demanda-y-pereza.md) | [7](../informatica/04-evaluacion-y-demanda.md) | ¿Quién exige el trabajo y cuándo? |
+| [Lenguajes formales y máquinas raras](conceptos/lenguajes-formales-y-maquinas-raras.md) | [8](../informatica/05-lenguajes-formales-como-sustratos-de-computacion.md) | ¿Cuándo se convierte una notación en un sustrato ejecutable? |
+| [Efectos, errores y confirmación](conceptos/efectos-errores-y-confirmacion.md) | [10](../informatica/07-efectos-errores-y-confirmacion.md) | ¿Qué efectos sobreviven a un fallo y qué se confirma de verdad? |
+| [Portabilidad, abstracción y costo](conceptos/portabilidad-abstraccion-y-costo.md) | [11](../informatica/08-fugas-de-abstraccion-y-dependencia-de-la-implementacion.md) | ¿Qué está prometido, qué depende del anfitrión y qué es un precipicio de rendimiento? |
+| [Eventos, retrollamadas y control reactivo](conceptos/eventos-retrollamadas-y-control-reactivo.md) | [13](../informatica/10-eventos-retrollamadas-y-flujo-de-control-reactivo.md) | ¿Quién es dueño del turno siguiente y qué cambia la reentrada? |
+| [Diseño comparativo de máquinas](conceptos/diseno-comparativo-de-maquinas.md) | [12](../informatica/09-casos-de-estudio-comparativos.md), [patrones](../patrones.md) | ¿Qué hace de bucle, de estado, de reloj, de decisión y de confirmación? |
 
 `find` y AWK no tienen una guía propia. Aparecen en las guías sobre [lectura de programas adversariales](conceptos/lectura-de-programas-adversariales.md), [estado y control](conceptos/estado-y-control-mas-alla-de-las-variables.md) y [diseño comparativo de máquinas](conceptos/diseno-comparativo-de-maquinas.md).
 

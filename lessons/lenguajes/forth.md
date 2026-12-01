@@ -42,7 +42,7 @@ El intérprete de texto es un bucle que nunca ves. `>in` guarda *hasta dónde ha
 - `step` ([L88](../../src/forth-weird/timecards.fs#L88)) es `>r card r>`: guarda el ancla en la pila de retorno, ejecuta una tarjeta y la restaura.
 - `rewind?` ([L92-94](../../src/forth-weird/timecards.fs#L92-L94)) termina con `over >in @ - and >in @ + >in !`. Una bandera de Forth es **-1** (todos los bits activados) para verdadero y **0** para falso. Así funciona como máscara de bits. `anchor - >in` es la distancia hacia atrás; `and` con la bandera conserva la distancia si es verdadera y la pone en cero si es falsa. Al sumarla a `>in` se obtiene el ancla o "quedarse aquí". No hay `if`. El salto es aritmético.
 
-La memoria es la pila de datos: no hay ni un solo `variable` en el archivo. El contador de programa es `>in`.
+La memoria es la pila de datos: no hay ni una sola palabra `variable` en el archivo. El contador de programa es `>in`.
 
 ### ¿Qué acabamos de aprender?
 

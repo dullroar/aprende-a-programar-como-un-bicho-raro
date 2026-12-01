@@ -8,7 +8,7 @@ Para una ruta de lectura avanzada con trazas y experimentos, consulta la [guía 
 
 - Trazar cómo `unknown` obtiene de SQLite un comando que falta, y por qué todo comando en Tcl es una cadena de texto.
 - Explicar una tabla de base de datos como el lugar donde vive un programa.
-- Nombrar el costo: un programa que no está en el control de versiones, un `unknown` global que controla cualquiera que pueda escribir en la tabla, y disparadores que las trazas de pila ocultan.
+- Nombrar el costo: un programa que no está en el control de versiones, un comando `unknown` global que controla cualquiera que pueda escribir en la tabla, y disparadores que las trazas de pila ocultan.
 
 ## Qué hace especial a Tcl
 

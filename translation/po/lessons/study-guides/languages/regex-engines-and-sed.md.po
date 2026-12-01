@@ -162,7 +162,7 @@ msgstr "**Qué confirma.** En Perl, la transacción se confirma antes de que la 
 #: lessons/study-guides/languages/regex-engines-and-sed.md:67
 msgctxt "s-7c09072003ae-0028"
 msgid "regex-pcre2: the engine calls back into C at each callout"
-msgstr "regex-pcre2: el motor llama de vuelta a C en cada *callout*"
+msgstr "regex-pcre2: el motor llama de vuelta a C en cada callout"
 
 #: lessons/study-guides/languages/regex-engines-and-sed.md:68
 msgctxt "s-591140a37cda-0029"
@@ -182,7 +182,7 @@ msgstr "Motor PCRE2"
 #: lessons/study-guides/languages/regex-engines-and-sed.md:71
 msgctxt "s-dd12b9c54eb3-0032"
 msgid "Callout function"
-msgstr "Función de *callout*"
+msgstr "Función de callout"
 
 #: lessons/study-guides/languages/regex-engines-and-sed.md:72
 msgctxt "s-19d5bf68fed0-0033"
@@ -212,7 +212,7 @@ msgstr "busca la coincidencia del nombre de la siguiente categoría"
 #: lessons/study-guides/languages/regex-engines-and-sed.md:77
 msgctxt "s-27858a1981c8-0038"
 msgid "book: draws hours, writes the record"
-msgstr "libro: obtiene las horas y escribe el registro"
+msgstr "book: obtiene las horas y escribe el registro"
 
 #: lessons/study-guides/languages/regex-engines-and-sed.md:79
 msgctxt "s-eb22578ff761-0039"

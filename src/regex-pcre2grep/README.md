@@ -71,17 +71,17 @@ Compila el [`Dockerfile`](Dockerfile) de esta carpeta y ejecuta el resultado sin
 
 ```mermaid
 flowchart TD
-    accTitle: regex-pcre2grep: cada *callout* ejecuta sqlite3 y su código de salida es la decisión
+    accTitle: regex-pcre2grep: cada callout ejecuta sqlite3 y su código de salida es la decisión
     accDescr: Un diagrama de flujo. pcre2grep busca una coincidencia de un patrón en una cinta de una línea. Un callout de inicialización ejecuta sqlite3 para crear las tablas e iniciar una ejecución. Un cuantificador voraz repite una pasada. En cada pasada, un callout de compuerta inserta en una tabla un valor que indica si el total no pasa de 40, y la tabla tiene una restricción que exige que ese valor sea verdadero. Si lo es, sqlite3 termina con 0 y la pasada continúa. Si no lo es, la restricción falla, sqlite3 termina con un código distinto de cero y la rama se veta, así que el bucle termina. La alternancia de categorías coincide con el siguiente nombre de la cinta, y un callout de libro ejecuta sqlite3 para insertar e imprimir la fila. Después del bucle se ejecutan un verbo commit, un callout de resumen y el pulse opcional, y un verbo fail final hace que la coincidencia devuelva falso.
-    A["pcre2grep compara un patrón con una cinta de una línea"] --> B["*Callout* de inicialización: sqlite3 crea las tablas, inicia la ejecución e imprime el encabezado"]
+    A["pcre2grep compara un patrón con una cinta de una línea"] --> B["Callout de inicialización: sqlite3 crea las tablas, inicia la ejecución e imprime el encabezado"]
     B --> C["El cuantificador voraz inicia una pasada"]
-    C --> D["*Callout* de compuerta: sqlite3 inserta un total <= 40 en una columna con CHECK ok = 1"]
+    C --> D["Callout de compuerta: sqlite3 inserta un total <= 40 en una columna con CHECK ok = 1"]
     D --> E{{"Código de salida de sqlite3"}}
     E -->|"0: la fila se acepta"| F["La alternancia coincide con el siguiente nombre de categoría en la cinta"]
-    F --> G["Llamada del libro: sqlite3 sortea las horas, inserta la fila y la imprime"]
+    F --> G["Llamada de book: sqlite3 sortea las horas, inserta la fila y la imprime"]
     G --> C
     E -->|"distinto de cero: la restricción falló y la rama queda vetada"| H["El cuantificador se detiene, COMMIT prohíbe reintentar"]
-    H --> I["*Callout* de resumen y después el pulso si test -t 1 tiene éxito"]
+    H --> I["Callout de resumen y después el pulso si test -t 1 tiene éxito"]
     I --> J["FAIL: la coincidencia devuelve false después de todo el trabajo"]
 ```
 

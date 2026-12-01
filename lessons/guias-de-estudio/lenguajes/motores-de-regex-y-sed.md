@@ -64,17 +64,17 @@ Perl, PCRE2 y pcre2grep buscan y fallan a propósito después de hacer su trabaj
 
 ```mermaid
 sequenceDiagram
-    accTitle: regex-pcre2: el motor llama de vuelta a C en cada *callout*
+    accTitle: regex-pcre2: el motor llama de vuelta a C en cada callout
     accDescr: Un diagrama de secuencia. El anfitrión en C compila el patrón y llama a pcre2_match una sola vez. El motor llega a un callout init y el anfitrión abre el archivo temporal y escribe el encabezado. Para cada categoría, el motor llega a un callout gate, que devuelve 0 mientras el total no pase de 40. El motor busca la coincidencia del siguiente nombre de categoría en la cadena de entrada y luego llega a un callout book, donde el anfitrión sortea las horas y escribe el registro. Cuando el callout gate devuelve 1, porque el total pasa de 40, esa pasada falla y el bucle con asterisco termina. El verbo commit prohíbe reintentar con menos pasadas y un callout commit escribe el resumen y cierra el archivo. Un verbo fail final hace que la búsqueda no encuentre coincidencia y el anfitrión imprime el archivo.
     participant H as Anfitrión en C
     participant E as Motor PCRE2
-    participant K as Función de *callout*
+    participant K as Función de callout
     H->>E: pcre2_match, una vez
     E->>K: init: abre el archivo y escribe el encabezado
     loop para cada categoría en el sujeto
         E->>K: gate: devuelve 0 mientras el total no pasa de 40
         E->>E: busca la coincidencia del nombre de la siguiente categoría
-        E->>K: libro: obtiene las horas y escribe el registro
+        E->>K: book: obtiene las horas y escribe el registro
     end
     E->>K: gate: devuelve 1, el total pasa de 40
     Note over E: la pasada falla, el bucle de la estrella termina

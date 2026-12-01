@@ -156,7 +156,7 @@ msgstr "⟦CODE_0001⟧ (origen de los índices) es un ajuste a nivel del lengua
 #: lessons/languages/apl.md:63
 msgctxt "s-0f438b8286fb-0028"
 msgid "Tags: array primitives are **guaranteed**. ⟦CODE_0001⟧ (file I/O) and the ⟦CODE_0002⟧/⟦CODE_0003⟧ meanings are **implementation-permitted** and vary by interpreter: in APL2-family interpreters (GNU APL) ⟦CODE_0004⟧ *discloses* and ⟦CODE_0005⟧ is \"first\", and Dyalog swaps them."
-msgstr "Etiquetas: el comportamiento de las primitivas de arreglos es **garantizado**. El comportamiento de ⟦CODE_0001⟧ (E/S de archivos) y de los significados de ⟦CODE_0002⟧/⟦CODE_0003⟧ es **permitido por la implementación** y varía según el intérprete. En los intérpretes de la familia APL2 (GNU APL), ⟦CODE_0004⟧ *revela* y ⟦CODE_0005⟧ es \"primero\"; Dyalog los intercambia."
+msgstr "Etiquetas: el comportamiento de las primitivas de arreglos está **garantizado**. El comportamiento de ⟦CODE_0001⟧ (E/S de archivos) y de los significados de ⟦CODE_0002⟧/⟦CODE_0003⟧ es **permitido por la implementación** y varía según el intérprete. En los intérpretes de la familia APL2 (GNU APL), ⟦CODE_0004⟧ *revela* y ⟦CODE_0005⟧ es \"primero\"; Dyalog los intercambia."
 
 #: lessons/languages/apl.md:65
 msgctxt "s-b97254879216-0029"

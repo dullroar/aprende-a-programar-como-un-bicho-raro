@@ -47,7 +47,7 @@ msgstr ""
 #: lessons/study-guides/concepts/formal-languages-and-weird-machines.md:16
 msgctxt "s-ca94b2a7bcb4-0005"
 msgid "**Scope limits.** The guide is about the *relationship between a notation and the machine it can express*. It is not a course in automata theory: it names the levels and uses them. Its source chapter is [Formal languages as computational substrates](⟦DEST_0001⟧)."
-msgstr "**Límites del alcance.** La guía trata de la *relación entre una notación y la máquina que puede expresar*. No es un curso de teoría de autómatas: nombra los niveles y los usa. Su capítulo de origen es [Lenguajes formales como sustratos computacionales](⟦DEST_0001⟧)."
+msgstr "**Límites del alcance.** La guía trata de la *relación entre una notación y la máquina que puede expresar*. No es un curso de teoría de autómatas: nombra los niveles y los usa. Su capítulo de origen es [Los lenguajes formales como sustratos de cómputo](⟦DEST_0001⟧)."
 
 #: lessons/study-guides/concepts/formal-languages-and-weird-machines.md:18
 msgctxt "s-d5bfdd7d989d-0006"

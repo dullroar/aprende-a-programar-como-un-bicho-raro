@@ -15,7 +15,7 @@ msgstr "tar"
 #: lessons/languages/tar.md:3
 msgctxt "s-2914c0f96fd3-0001"
 msgid "Entries: [⟦CODE_0001⟧](⟦DEST_0002⟧) (the archive is a program) and [⟦CODE_0003⟧](⟦DEST_0004⟧) (the archive is a clock). ⟦CODE_0005⟧ (\"tape archive\") packs many files into one stream of bytes. It was made for magnetic tape, where you cannot jump around, so an archive is a *sequence*: a header, the file's bytes, the next header and so on. That one fact is why a tar archive can be a program. Order is already part of the format."
-msgstr "Entradas: [⟦CODE_0001⟧](⟦DEST_0002⟧) (el archivo es un programa) y [⟦CODE_0003⟧](⟦DEST_0004⟧) (el archivo es un reloj). ⟦CODE_0005⟧ (\"archivo de cinta\") empaqueta muchos archivos en un solo flujo de bytes. Se creó para cinta magnética, donde no puedes saltar de un lugar a otro. Por eso, un archivo es una *secuencia*: una cabecera, los bytes del archivo, la siguiente cabecera y así sucesivamente. Ese hecho explica por qué un archivo tar puede ser un programa. El orden ya forma parte del formato."
+msgstr "Entradas: [⟦CODE_0001⟧](⟦DEST_0002⟧) (el archivo tar es un programa) y [⟦CODE_0003⟧](⟦DEST_0004⟧) (el archivo tar es un reloj). ⟦CODE_0005⟧ (\"archivo de cinta\") empaqueta muchos archivos en un solo flujo de bytes. Se creó para cinta magnética, donde no puedes saltar de un lugar a otro. Por eso, un archivo tar es una *secuencia*: una cabecera, los bytes del archivo miembro, la siguiente cabecera y así sucesivamente. Ese hecho explica por qué un archivo tar puede ser un programa. El orden ya forma parte del formato."
 
 #: lessons/languages/tar.md:5
 msgctxt "s-871aa38ba4a0-0002"

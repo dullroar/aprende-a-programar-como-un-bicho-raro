@@ -35,9 +35,18 @@ class EditionChecksTest(unittest.TestCase):
     def test_e16_english_question_in_text_block(self):
         self.assertEqual([f[2] for f in run("E16", "fail")], [6])
 
-    def test_list_has_16_checks(self):
+    def test_e17_link_text_is_the_title_of_the_target(self):
+        # Step c24 (W2, CR-24): "comparados" and "comparado" are near a title but are not the title. Lower-case
+        # descriptions stay free.
+        failures = run("E17", "fail")
+        self.assertEqual([f[2] for f in failures], [3, 3])
+
+    def test_e17_exact_titles_and_descriptions_pass(self):
+        self.assertEqual(run("E17", "pass"), [])
+
+    def test_list_has_17_checks(self):
         ids = [cid for cid, _ in edition_checks.CHECKS]
-        self.assertEqual(ids, ["E%02d" % n for n in range(1, 17)])
+        self.assertEqual(ids, ["E%02d" % n for n in range(1, 18)])
         self.assertEqual(set(ids), set(edition_checks.FUNCS))
 
     def test_fixtures_exist(self):
@@ -91,8 +100,9 @@ class EditionChecksTest(unittest.TestCase):
     def test_e13_sees_trailing_comments_and_notes(self):
         # Step c23, finding F8: a comment after code, an APL comment and a `<-` note in a text block are checked.
         # Step k05, item 4: the English `#` line in the text block (line 15) is checked too, because it is not listed.
+        # Step c24, finding W4: a comment of three English words such as "the stop rule" (line 19) is checked too.
         failures = run("E13", "trailing")
-        self.assertEqual(sorted(f[2] for f in failures), [4, 9, 13, 15])
+        self.assertEqual(sorted(f[2] for f in failures), [4, 9, 13, 15, 19])
 
     def test_e01_scans_listed_fence_comments(self):
         # Step k05, item 5: an English comment of fence-comments.json in a fenced block fails (line 4 only).

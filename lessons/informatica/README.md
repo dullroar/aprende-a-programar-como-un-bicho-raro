@@ -8,7 +8,7 @@ Las ideas se organizan en ocho grupos. Cada grupo se apoya en los anteriores. La
 
 Los primeros enlaces de cada concepto llevan a Wikipedia. Los demás solo llevan a fuentes antiguas, estables y de libre reutilización, como los RFC del IETF, OWASP y MDN. Si quieres contribuir al libro, etiqueta tu propia entrada. Consulta [`CONTRIBUTING.md`](../../CONTRIBUTING.md).
 
-Las dos partes siguientes examinan el mismo material desde otras perspectivas. [Por lenguaje](../lenguajes/README.md) recorre los lenguajes uno por uno. [Por patrones de solución](../patrones.md) recorre los mecanismos.
+Las dos partes siguientes examinan el mismo material desde otras perspectivas. [Por lenguaje](../lenguajes/README.md) recorre los lenguajes uno por uno. [Por patrón de solución](../patrones.md) recorre los mecanismos.
 
 ## Los capítulos
 

@@ -44,6 +44,14 @@ class ToEnglishTests(unittest.TestCase):
         line = "# una carpeta temporal, y algo mas"
         self.assertEqual(fence_comments.to_english(line, self.root), line)
 
+    def test_placeholder_maps_back_inside_a_line(self):
+        # Step c24: a listed text that is not a comment (a placeholder such as `<your copy>`) may stand anywhere.
+        path = os.path.join(self.tmp.name, fence_comments.PATH)
+        with open(path, "w", encoding="utf-8") as fh:
+            json.dump({"<your copy>": "<tu-copia>"}, fh)
+        line = "run.ps1 <tu-copia> -RunArgs strict.xaml"
+        self.assertEqual(fence_comments.to_english(line, self.root), "run.ps1 <your copy> -RunArgs strict.xaml")
+
     def test_marker_must_follow_a_space(self):
         line = "x=1# una carpeta temporal"
         self.assertEqual(fence_comments.to_english(line, self.root), line)
