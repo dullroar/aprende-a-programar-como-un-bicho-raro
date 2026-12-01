@@ -26,9 +26,9 @@ lane: none
 gate: python3 -I tools/edition_checks.py --only E03 && python3 tools/pathmap.py --check && python3 tools/inventory.py --check && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
 tier: light
-claimed_by: ""
-claimed_at: ""
-evidence: "2026-12-01: the gate command passes (E03 ok, pathmap --check ok, inventory --check OK, verify --fast OK). Six English artifacts git rm'd. inventory.py: three files owned, OMITTED_ENGLISH added, .git file in a worktree handled."
+claimed_by: claude sonnet
+claimed_at: "2026-12-01T13:47:40Z"
+evidence: gate passed 2026-12-01 (driver-verified)
 ---
 # Remove the English PDFs and EPUBs from the root
 
