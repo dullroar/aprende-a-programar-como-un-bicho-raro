@@ -130,6 +130,25 @@ def targets_from_po(po, seg, cat=None, strict=True):
     return targets, stats
 
 
+# A msgstr may mark a text that a frozen family prints in English (the pattern and the subject of regex-pcre2) with
+# KEEP_OPEN ... KEEP_CLOSE. The category passes below never change a marked text. The marks are removed from the output.
+KEEP_OPEN, KEEP_CLOSE = "⁅", "⁆"
+_KEEP_RE = re.compile("%s(.*?)%s" % (KEEP_OPEN, KEEP_CLOSE), re.S)
+
+
+def _protect_kept(text):
+    kept = []
+
+    def hide(m):
+        kept.append(m.group(1))
+        return "%d" % (len(kept) - 1)
+    return _KEEP_RE.sub(hide, text), kept
+
+
+def _restore_kept(text, kept):
+    return re.sub("(\\d+)", lambda m: kept[int(m.group(1))], text)
+
+
 def apply_text(text, po, rel_path="", cat=None, strict=True, blocks=None):
     """Return (new_text, stats): `text` with the PO targets applied, then the edition blocks declared for the file
     (tools/edition_blocks.py; `blocks` is a list of entries, default the list in translation/edition-blocks.yaml)."""
@@ -143,6 +162,7 @@ def apply_text(text, po, rel_path="", cat=None, strict=True, blocks=None):
         out = seg.reassemble(targets, extra)
     except ValueError as e:
         raise ApplyError("%s: %s" % (rel_path, e)) from None
+    out, kept = _protect_kept(out)
     if rel_path in category_files() and any(e.msgstr and e.msgstr != e.msgid and "fuzzy" not in e.flags for e in po):
         out = localize_category_rows(out)
     if rel_path in category_prose_files() and any(e.msgstr and e.msgstr != e.msgid and "fuzzy" not in e.flags for e in po):
@@ -150,6 +170,7 @@ def apply_text(text, po, rel_path="", cat=None, strict=True, blocks=None):
     if any(e.msgstr and e.msgstr != e.msgid and "fuzzy" not in e.flags for e in po):
         out = localize_row_labels(out)
         out = localize_fence_comments(out)
+    out = _restore_kept(out, kept)
     if any(e.msgstr and e.msgstr != e.msgid and "fuzzy" not in e.flags for e in po):       # not an identity or empty PO
         out = wikipedia_map.rewrite_urls(out, wikipedia_map.cached_map(ROOT))     # a link to a page that has a Spanish page (step c14)
     if fills:          # after the category passes: the text of a block is the edition's own and is never rewritten

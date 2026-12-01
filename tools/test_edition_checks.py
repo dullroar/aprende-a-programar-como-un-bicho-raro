@@ -27,9 +27,14 @@ class EditionChecksTest(unittest.TestCase):
     def tearDown(self):
         edition_checks.MIN_LESSONS = self._min
 
-    def test_list_has_14_checks(self):
+    def test_e15_frozen_pcre2_quotes(self):
+        # Step v02 (CR-02, CR-03): the pattern with Spanish names and the Spanish tape named as the PCRE2 subject both fail.
+        failures = run("E15", "fail")
+        self.assertEqual(sorted(f[2] for f in failures), [3, 5])
+
+    def test_list_has_15_checks(self):
         ids = [cid for cid, _ in edition_checks.CHECKS]
-        self.assertEqual(ids, ["E%02d" % n for n in range(1, 15)])
+        self.assertEqual(ids, ["E%02d" % n for n in range(1, 16)])
         self.assertEqual(set(ids), set(edition_checks.FUNCS))
 
     def test_fixtures_exist(self):

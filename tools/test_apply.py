@@ -474,5 +474,16 @@ class CategoryWords(unittest.TestCase):
         self.assertIn("src/lisp/README.md", ap.category_prose_files())
 
 
+class KeptText(unittest.TestCase):
+    """Step v02 (CR-02, CR-03): a marked text keeps the English category words that a frozen family prints."""
+
+    def test_marked_text_is_not_localized_and_marks_go(self):
+        text = "En PCRE2 es %sMeetingsCodingDebuggingLearningMeetings%s. En pcre2grep es Meetings." % (ap.KEEP_OPEN, ap.KEEP_CLOSE)
+        hidden, kept = ap._protect_kept(text)
+        self.assertNotIn("Meetings", hidden.split(". ")[0])
+        out = ap._restore_kept(ap.localize_category_words(hidden), kept)
+        self.assertEqual(out, "En PCRE2 es MeetingsCodingDebuggingLearningMeetings. En pcre2grep es Reuniones.")
+
+
 if __name__ == "__main__":
     unittest.main()
