@@ -23,9 +23,9 @@ touches:
 lane: none
 gate: python3 -I tools/edition_checks.py --only E07,E08 && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
-claimed_by: ""
-claimed_at: ""
-evidence: "2026-11-30: gate (edition_checks --only E07,E08; verify --fast; secret_guard --tracked; git diff --check) passes. build_indexes --check and test_edition_blocks pass. Six edition blocks added in translation/edition-blocks.yaml (credit x3, license note x2, VERSIONS line). Rule 10: in VERSIONS.md.po, old I7 terms callback, computer-science and how-each-program-runs corrected."
+claimed_by: claude sonnet
+claimed_at: "2026-12-01T03:35:24Z"
+evidence: gate passed 2026-12-01 (driver-verified)
 ---
 # Title pages: one subtitle, the credit to the English source, the license note
 
