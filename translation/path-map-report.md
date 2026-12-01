@@ -2,9 +2,9 @@
 
 ## Summary
 
-- English paths in the map: 502
+- English paths in the map: 495
 - Renamed (file or folder): 68
-- Kept: 434
+- Kept: 427
 - Folders renamed: 6
 - Problems: 0
 
@@ -19,7 +19,6 @@
 | `gradle` | `gradle` | kept: keep-list tree gradle/ |
 | `lessons` | `lessons` | kept: holds pinned file lessons/.gitattributes |
 | `lessons/book` | `book` | kept: keep-list tree lessons/book/ |
-| `lessons/book/__pycache__` | `__pycache__` | kept: keep-list tree lessons/book/ |
 | `lessons/book/diagrams` | `diagrams` | kept: keep-list tree lessons/book/ |
 | `lessons/cs` | `informatica` | renamed |
 | `lessons/cs-source` | `cs-source` | kept: keep-list tree lessons/cs-source/ |
@@ -58,8 +57,6 @@ Folders below `src/`, `sandbox/` and `gradle/` are kept (frozen trees) and are n
 | `aprende-a-programar-como-un-bicho-raro.epub` | (same) | kept | tooling or archival file: name kept (moves only with a renamed folder) |
 | `aprende-a-programar-como-un-bicho-raro.pdf` | (same) | kept | tooling or archival file: name kept (moves only with a renamed folder) |
 | `build.gradle` | (same) | kept | frozen: byte lock covers it |
-| `curriculum.epub` | (same) | kept | tooling or archival file: name kept (moves only with a renamed folder) |
-| `curriculum.pdf` | (same) | kept | tooling or archival file: name kept (moves only with a renamed folder) |
 | `docs/My Code Challenge.pdf` | (same) | kept | tooling or archival file: name kept (moves only with a renamed folder) |
 | `docs/curriculum.md` | `docs/plan-de-estudios.md` | renamed | renamed |
 | `docs/images/modern-wpf-demo.png` | (same) | kept | tooling or archival file: name kept (moves only with a renamed folder) |
@@ -72,10 +69,6 @@ Folders below `src/`, `sandbox/` and `gradle/` are kept (frozen trees) and are n
 | `gradlew` | (same) | kept | frozen: byte lock covers it |
 | `gradlew.bat` | (same) | kept | frozen: byte lock covers it |
 | `house-style.md` | `guia-de-estilo.md` | renamed | renamed |
-| `learn-programming-the-weird-way-study-guides.epub` | (same) | kept | tooling or archival file: name kept (moves only with a renamed folder) |
-| `learn-programming-the-weird-way-study-guides.pdf` | (same) | kept | tooling or archival file: name kept (moves only with a renamed folder) |
-| `learn-programming-the-weird-way.epub` | (same) | kept | tooling or archival file: name kept (moves only with a renamed folder) |
-| `learn-programming-the-weird-way.pdf` | (same) | kept | tooling or archival file: name kept (moves only with a renamed folder) |
 | `lessons/.gitattributes` | (same) | kept | frozen: byte lock covers it |
 | `lessons/README.md` | (same) | kept | keep-list: README.md is the folder landing page (the folder may move) |
 | `lessons/answers-key.md` | `lessons/respuestas.md` | renamed | renamed |
@@ -83,7 +76,6 @@ Folders below `src/`, `sandbox/` and `gradle/` are kept (frozen trees) and are n
 | `lessons/book/.gitignore` | (same) | kept | frozen: byte lock covers it |
 | `lessons/book/README.md` | (same) | kept | keep-list tree lessons/book/: build tree (frozen package files and tooling); maintainer docs only |
 | `lessons/book/VERSIONS.md` | (same) | kept | keep-list tree lessons/book/: build tree (frozen package files and tooling); maintainer docs only |
-| `lessons/book/__pycache__/build.cpython-312.pyc` | (same) | kept | frozen: byte lock covers it |
 | `lessons/book/book.css` | (same) | kept | keep-list tree lessons/book/: build tree (frozen package files and tooling); maintainer docs only |
 | `lessons/book/build.py` | (same) | kept | keep-list tree lessons/book/: build tree (frozen package files and tooling); maintainer docs only |
 | `lessons/book/chapters.txt` | (same) | kept | keep-list tree lessons/book/: build tree (frozen package files and tooling); maintainer docs only |

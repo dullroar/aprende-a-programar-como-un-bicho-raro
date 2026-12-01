@@ -41,7 +41,8 @@ OWNED_PREFIXES = ("loop/", "translation/", "tools/", "ralph-kit-es/", ".claude/"
                   "memory/", "plans/", "scripts/")
 OWNED_FILES = {".gitignore", "requirements-es.txt", "lessons/book/book.es.css",
                "AGENTS.md", "CLAUDE.md", "controls.toml", "GUIA-DEL-REPO.md",
-               ".secret-guard-allow",
+               ".secret-guard-allow", ".github/workflows/context.yml",
+               "TRADUCTORIO.md", "TRANSLATING.md",
                "docs/prit.md"}  # the /prit document: a repository document that the installer puts in docs/
 OWNED_GLOBS = (re.compile(r"^SYNTHESIZED-TRANSLATION-PLAN-.*\.md$"),)
 
@@ -57,7 +58,12 @@ SPANISH_OUTPUTS = {"aprende-a-programar-como-un-bicho-raro.pdf", "aprende-a-prog
                    "aprende-a-programar-como-un-bicho-raro-guias-de-estudio.pdf",
                    "aprende-a-programar-como-un-bicho-raro-guias-de-estudio.epub",
                    "plan-de-estudios.pdf", "plan-de-estudios.epub"}
-ARCHIVAL_EXT = {".pdf", ".epub", ".png", ".jpg", ".jpeg", ".gif", ".svg"}
+# English publications that the Spanish repository does not keep (plan v4-es-2, step c04).
+OMITTED_ENGLISH = {"learn-programming-the-weird-way.pdf", "learn-programming-the-weird-way.epub",
+                   "learn-programming-the-weird-way-study-guides.pdf",
+                   "learn-programming-the-weird-way-study-guides.epub",
+                   "curriculum.pdf", "curriculum.epub"}
+ARCHIVAL_EXT ={".pdf", ".epub", ".png", ".jpg", ".jpeg", ".gif", ".svg"}
 
 PROSE_FM_KEYS = {"title", "name", "teaches", "machine", "state", "applies-because",
                  "analogies", "counterexamples"}
@@ -124,7 +130,7 @@ def classify(path: str) -> list[str]:
         hits.append("owned")
     if ext == ".md" and not is_owned(path):
         hits.append("generated" if re.match(r"^lessons/cs/[^/]+\.md$", path) else "authored")
-    if any(p.match(path) for p in TOOLING_PATTERNS):
+    if not is_owned(path) and any(p.match(path) for p in TOOLING_PATTERNS):
         hits.append("tooling")
     if ext in ARCHIVAL_EXT:
         hits.append("archival")
@@ -258,7 +264,7 @@ def full_path(root: str, en: str) -> str:
 
 def list_files(root: str) -> list[str]:
     """Every file of the checkout, named by its ENGLISH path (the key all records use) whatever its name on disk."""
-    if os.path.isdir(os.path.join(root, ".git")):
+    if os.path.exists(os.path.join(root, ".git")):  # a directory, or a file in a linked worktree
         out = subprocess.run(["git", "-C", root, "ls-files", "-z"], check=True,
                              capture_output=True).stdout.decode("utf-8")
         files = [f for f in out.split("\0") if f]
@@ -407,7 +413,7 @@ def main(argv: list[str] | None = None) -> int:
 
     english = None if a.no_english else english_file_set(cfg)
     if english is not None:
-        expected = {f for f in english if not is_owned(f)}
+        expected = {f for f in english if not is_owned(f) and f not in OMITTED_ENGLISH}
         actual = {r["path"] for r in inv["files"]}
         for f in sorted(expected - actual):
             failures.append(f"missing from Spanish repo but in English tree: {f}")
