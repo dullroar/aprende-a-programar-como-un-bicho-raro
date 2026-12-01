@@ -295,13 +295,13 @@ La teoría de categorías estudia la matemática de las **cosas y las flechas en
 En programación, la categoría habitual tiene *tipos* como objetos y *funciones* como flechas. Las reglas dicen algo que ya usas. Puedes encadenar funciones y agrupar la cadena con paréntesis donde quieras. Una función que devuelve su entrada de datos no cambia nada.
 
 ```haskell
--- Haskell: composition is a function, and the laws are things you can test.
+-- Haskell: la composición es una función, y las leyes se pueden probar.
 (show . (+ 1)) 41          -- "42"
 (id . show) 42 == show 42   -- True: identity
 ```
 
 ```python
-# Python: the same idea. compose(g, f)(x) is g(f(x)).
+# Python: la misma idea. compose(g, f)(x) es g(f(x)).
 compose = lambda g, f: lambda x: g(f(x))
 assert compose(str, lambda n: n + 1)(41) == "42"
 ```

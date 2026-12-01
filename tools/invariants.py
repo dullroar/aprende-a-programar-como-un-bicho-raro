@@ -51,6 +51,7 @@ import catalog  # noqa: E402
 import categories  # noqa: E402
 import edition_blocks  # noqa: E402
 import enpath  # noqa: E402
+import fence_comments  # noqa: E402
 import mask  # noqa: E402
 import mermaid  # noqa: E402
 import part2_inv  # noqa: E402
@@ -758,6 +759,7 @@ def category_findings(es_text, rel=""):
 def _en_cats(line):
     """A fence line with each card-category word mapped back to English (decision 11): the approved Spanish forms equal the
     English ones for the fence comparison; a mixed or misspelled file is caught by the category check, not here."""
+    line = fence_comments.to_english(line)      # a listed comment that the book wrote (step c17)
     return categories.WORD_RE.sub(lambda m: categories.to_english(m.group(1)), line).replace("[A-Za-zÁÉÍÓÚáéíóúñ]", "[A-Za-z]")
 
 

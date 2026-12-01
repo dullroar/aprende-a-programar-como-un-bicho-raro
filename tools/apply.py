@@ -47,6 +47,7 @@ import catalog  # noqa: E402
 import edition_authored  # noqa: E402
 import edition_blocks  # noqa: E402
 import enpath  # noqa: E402
+import fence_comments  # noqa: E402
 import segment  # noqa: E402
 import wikipedia_map  # noqa: E402
 
@@ -148,6 +149,7 @@ def apply_text(text, po, rel_path="", cat=None, strict=True, blocks=None):
         out = localize_category_words(out)
     if any(e.msgstr and e.msgstr != e.msgid and "fuzzy" not in e.flags for e in po):
         out = localize_row_labels(out)
+        out = localize_fence_comments(out)
     if any(e.msgstr and e.msgstr != e.msgid and "fuzzy" not in e.flags for e in po):       # not an identity or empty PO
         out = wikipedia_map.rewrite_urls(out, wikipedia_map.cached_map(ROOT))     # a link to a page that has a Spanish page (step c14)
     if fills:          # after the category passes: the text of a block is the edition's own and is never rewritten
@@ -321,6 +323,24 @@ def localize_category_rows(text):
             line = KEYVAL_RE.sub(lambda m: categories.EN_TO_ES[m.group(1)], line)
             if SED_CMD_RE.match(line):
                 line = line.replace("[A-Za-z]", _WIDE)
+        out.append(line)
+    return "\n".join(out)
+
+
+def localize_fence_comments(text):
+    """Inside fenced blocks only, a comment that the book wrote and that is on translation/fence-comments.json gets its
+    Spanish text (step c17). Nothing else in a fence changes."""
+    if not fence_comments.load():
+        return text
+    out, fence = [], None
+    for line in text.split("\n"):
+        s = line.lstrip()
+        if fence is None and (s.startswith("```") or s.startswith("~~~")) and len(line) - len(s) <= 3:
+            fence = s[:3]
+        elif fence is not None and s.startswith(fence):
+            fence = None
+        elif fence is not None:
+            line = fence_comments.to_spanish(line)
         out.append(line)
     return "\n".join(out)
 

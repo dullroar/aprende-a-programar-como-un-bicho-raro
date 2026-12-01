@@ -1,6 +1,6 @@
 ---
 id: c17-example-comments
-status: pending
+status: done
 depends_on: [c16-calques-and-numbers]
 touches:
   - lessons/*.md
@@ -32,7 +32,7 @@ agent: claude
 tier: light
 claimed_by: ""
 claimed_at: ""
-evidence: ""
+evidence: "gate passed 2026-12-01: E13 ok, verify --fast OK, secret_guard 0 findings, diff --check clean. E13 found 1 line (2 comments in 2 files translated). New translation/fence-comments.json + tools/fence_comments.py let apply.py and check I13 accept them. 13 failures in the full tools test run exist at the base commit too."
 ---
 # Spanish comments in example code that the book itself wrote
 
@@ -63,4 +63,4 @@ If you cannot finish, write "Resume notes" below. Keep the status `in_progress`.
 
 ## Resume notes
 
-(none)
+(none) The list of translated book comments is `translation/fence-comments.json`. Add a row there for a new one.
