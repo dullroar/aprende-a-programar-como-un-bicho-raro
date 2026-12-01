@@ -30,9 +30,9 @@ touches:
 lane: none
 gate: test -s plans/v4-es-2/records/b01-rebuild.md && grep -q '^hashes-equal: yes$' plans/v4-es-2/records/b01-rebuild.md && grep -q '^pdf-lint: pass$' plans/v4-es-2/records/b01-rebuild.md && python3 -I tools/edition_checks.py && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
-claimed_by: ""
-claimed_at: ""
-evidence: "2026-12-01: two Spanish builds gave the same six SHA-256 hashes; lint_pdf.py (BOOK_LANG=es) 0 errors; edition_checks, verify --fast pass. The pdf-release CI result is not known yet (no push). See records/b01-rebuild.md."
+claimed_by: claude sonnet
+claimed_at: "2026-12-01T15:11:10Z"
+evidence: gate passed 2026-12-01 (driver-verified)
 ---
 # Build the three PDFs and the three EPUBs twice, compare the hashes and commit them
 
