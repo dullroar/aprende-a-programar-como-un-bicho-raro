@@ -32,7 +32,7 @@ Setenta líneas de comandos de ed. Un lanzador que proporciona cinco dígitos al
 
 ### ¿Cómo demonios funciona eso?
 
-- **El orden de las categorías es el direccionamiento.** `1s/^/Meetings /` coloca un nombre en la línea 1 y `2s/^/Coding /` en la línea 2.
+- **El orden de las categorías es el direccionamiento.** `1s/^/Reuniones /` coloca un nombre en la línea 1 y `2s/^/Programación /` en la línea 2.
 - **Una tabla de reescritura hace la búsqueda.** Hay diez reglas: `g/x7$/s/7$/xxxxxxx/` y nueve más. Un dígito se convierte en esa cantidad de marcas.
 - **Un marcador inicia el registro.** `Start 0|` aporta el total cero encima de la primera tarjeta. Después de la pasada, `g/^Start /d` elimina ese marcador de la salida.
 - **Sumar es escribir marcas una al lado de otra.** `-t.` copia la línea anterior (el total acumulado), `-,.j` la une a la tarjeta y un `s` junta ambos grupos de marcas.
@@ -79,7 +79,7 @@ Un script de unas 100 líneas, en su mayoría una tabla de sesenta líneas numer
 
 - **Una marca es un registro.** `k t` pone una marca en una línea. `'t+17k t` la mueve diecisiete líneas hacia abajo. Eso es `t = t + 17`.
 - **La cinta es la recta numérica.** Sesenta líneas, cada una `total instruction`. La posición de la marca *es* el total acumulado; el texto de la línea expresa ese total en cifras.
-- **El programa escribe su propio comando.** Una sustitución convierte la tarjeta `Meetings 7` en el texto `'t+17k t`. El programa copia ese texto en un registro y lo ejecuta con `@d`.
+- **El programa escribe su propio comando.** Una sustitución convierte la tarjeta `Reuniones 7` en el texto `'t+17k t`. El programa copia ese texto en un registro y lo ejecuta con `@d`.
 - **El bucle es un registro que se ejecuta a sí mismo.** El programa copia la línea numerada de la cinta al final del búfer. Elimina las cifras y el espacio siguiente con `$s/^[0-9]* //` y copia solo la instrucción al registro `n`. Con un total de exactamente 40 o menos es `@a`, que es el programa otra vez. Con más de 40 es una comilla, que indica un comentario, así que no se ejecuta nada.
 - **Nada en el programa dice 40.** El límite es donde `@a` se detiene en la cinta.
 

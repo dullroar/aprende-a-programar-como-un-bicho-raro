@@ -427,6 +427,9 @@ def bold_spans(masked):
 
 
 SHARED_KEY = "study_guides.shared_challenge"
+# The study guide of the frozen C# family (step c23). Its standard paragraph also appears in lessons/book/study_guides.py.
+FROZEN_CATEGORY_GUIDE = "lessons/study-guides/languages/csharp-linq-xaml-and-ports.md"
+FROZEN_CATEGORY_NOTE = " Este programa congelado imprime los nombres entre paréntesis, en inglés."
 ANCHOR_RE = r"[^)\s]+"
 
 
@@ -483,6 +486,11 @@ def i11_shared(src, tgt_text, ctx, rel=""):
     if es is not None:
         # the DNT category names of the msgstr come back as English words; the apply pass writes the Spanish ones (decision 11)
         tgt_text = re.sub(r"`(%s)`" % "|".join(categories.EN), lambda m: "`%s`" % categories.EN_TO_ES[m.group(1)], tgt_text)
+        if rel == FROZEN_CATEGORY_GUIDE:
+            # Step c23 (F5): the guide of the frozen family names each category in Spanish and quotes the English word that
+            # the program prints, `Reuniones (`Meetings`)`, and says so once. Both are removed before the comparison.
+            tgt_text = tgt_text.replace(FROZEN_CATEGORY_NOTE, "")
+            tgt_text = re.sub(r"(%s) \(`\1`\)" % "|".join(categories.ES), r"`\1`", tgt_text)
     if es is None or _template_regex(es).fullmatch(_norm_ws(tgt_text)):
         return []
     return [Finding("I11", "", "the standard shared-challenge paragraph must be the catalog text %s exactly" % SHARED_KEY)]

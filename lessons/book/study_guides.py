@@ -355,9 +355,12 @@ def check_guide(rel, text, repo=None):
     first_paragraph = re.split(r"\n\s*\n", shared.strip(), maxsplit=1)[0]
     expected = SHARED_CHALLENGE.replace("#" + slug(CHALLENGE_HEADING) + ")", "#" + challenge_anchor(repo) + ")")
     if LANG == "es" and rel in FROZEN_CATEGORY_GUIDES:
-        # The entries of this guide print the English card categories (translation/localization-scope.yaml), so the guide names them too.
+        # The entries of this guide print the English card categories (translation/localization-scope.yaml). The standard
+        # paragraph names each category in Spanish and quotes the English word that the program prints (step c23, F5).
         for spanish, english in SPANISH_TO_ENGLISH_CATEGORIES.items():
-            expected = expected.replace(f"`{spanish}`", f"`{english}`")
+            expected = expected.replace(f"`{spanish}`", f"{spanish} (`{english}`)")
+        # keep in step with FROZEN_CATEGORY_NOTE of tools/invariants.py
+        expected = expected.replace("Aprendizaje (`Learning`).", "Aprendizaje (`Learning`). Este programa congelado imprime los nombres entre paréntesis, en inglés.", 1)
     if " ".join(first_paragraph.split()) != expected:
         add(f'"{SECTIONS[S_CHALLENGE]}" must start with the standard paragraph, including the exactly 40 rule')
     if EXACT_FORTY not in shared:

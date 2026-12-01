@@ -16,7 +16,7 @@ Ejemplo de salida de `src/cobol-weird`:
 ```text
 Reuniones   15   15
 Programación     19   34
-Depuración  12   46      <- crossing card: the total before it was 34, which is <= 40
+Depuración  12   46      <- tarjeta que cruza el tope: el total anterior era 34, que es <= 40
 # committed total=46 entries=3 DEMO ONLY
 ```
 
@@ -26,11 +26,11 @@ Depuración  12   46      <- crossing card: the total before it was 34, which is
 ## B1. COBOL: predice y luego rompe `ALTER`
 
 ```bash
-cp -r src/cobol-weird "$WORK/"                                   # run everything from the repo root
+cp -r src/cobol-weird "$WORK/"                                   # ejecuta todo desde la raíz del repositorio
 sed -i 's/PIC 99 VALUE 59\./PIC 99 VALUE 49./' "$WORK/cobol-weird/timecards.cob"
 sandbox/container/run-image.sh "$WORK/cobol-weird" > out.txt 2>&1
 bash lessons/tools/check-demo.sh out.txt 50                      # PASS: 4 rows, total 59 (limit 50)
-sandbox/run.sh "$WORK/cobol-weird"                               # FAIL run N: kept going after the total passed 40
+sandbox/run.sh "$WORK/cobol-weird"                               # FALLO en la ejecución N: siguió después de que el total pasó de 40
 ```
 
 - **Predicción:** `WS-HEADROOM` es `PIC 99`. Se desborda cuando `headroom + total` llega a 100, es decir, cuando `total >= 100 - 49 = 51`. Así que la ejecución se detiene en la primera tarjeta que lleva el total **por encima de 50**. (Con el 59 original, es más de 40.)
@@ -91,7 +91,7 @@ La prueba de parada debe ir **primero** en la condición porque un `MATCHES` fal
 
    ```text
    Reuniones    18    18    ...
-   Programación    17    17    ...        <- total equals hours on every row
+   Programación    17    17    ...        <- el total es igual a las horas en cada fila
    ...
    TIMEOUT after 40s          (exit 124)
    ```
@@ -144,7 +144,7 @@ La semilla 42 da `16 11 11 15 11`. Un `System.Random` con una semilla fija es un
 
 ```bash
 lessons/tools/run-in-sandbox.sh -e TRACE=1 src/regex-sed ./timecards.sh 2> trace.txt
-grep -c 'tot:' trace.txt                  # e.g. 48 for a three-card run
+grep -c 'tot:' trace.txt                  # por ejemplo, 48 en una ejecución de tres tarjetas
 grep -E 'tot:#{41}' trace.txt | tail -1   # the final state: 41+ tally marks
 ```
 
@@ -347,7 +347,7 @@ Al ejecutarse con el archivo real imprime `OK: no control words, no variables, >
 
 ```bash
 sed 's/^drop /begin drop /'              timecards.fs > m1.fs   # FAIL: banned control word: begin
-sed 's/^utime drop/variable v utime drop/' timecards.fs > m2.fs # FAIL: a variable is declared
+sed 's/^utime drop/variable v utime drop/' timecards.fs > m2.fs # FALLO: se declara una variable
 sed 's/>in @/0/g'                         timecards.fs > m3.fs  # FAIL: >in @ appears 0 time(s)
 ```
 
@@ -366,7 +366,7 @@ El bucle es el **bucle principal implícito** de awk: ejecuta la regla una vez p
 Una respuesta de referencia completa en awk está en [`solutions/awk-port`](solutions/awk-port): `timecards.awk`, un `Dockerfile` y un `check.sh`. Ejecútala:
 
 ```bash
-sandbox/container/run-image.sh lessons/solutions/awk-port   # build and run, shows the rows and the SQLite table
+sandbox/container/run-image.sh lessons/solutions/awk-port   # compila y ejecuta; muestra las filas y la tabla SQLite
 sandbox/run.sh lessons/solutions/awk-port                   # its own check: 25 runs
 ```
 
@@ -425,7 +425,7 @@ main = do
 
 ```bash
 lessons/tools/run-in-sandbox.sh lessons/solutions runghc f-takewhile.hs
-# takeWhile: [15,26,38]          <- the crossing total, 49, is dropped
+# takeWhile: [15,26,38]          <- el total que cruza el tope, 49, se descarta
 # span: [15,26,38,49]            <- kept
 ```
 

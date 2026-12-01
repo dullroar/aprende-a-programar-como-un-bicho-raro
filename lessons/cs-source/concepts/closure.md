@@ -6,7 +6,7 @@ order: 45
 Una **clausura** (*closure*) es una función junto con las variables que tenía a su alrededor al crearse. Esas variables son su **entorno léxico**: los nombres que estaban en el ámbito donde se escribió la función. La función las mantiene vivas después de que termina el código que las creó. Por eso una función puede recordar un conteo, un total o una semilla entre llamadas y nada más puede acceder a esos datos.
 
 ```js
-const counter = () => { let n = 0; return () => ++n; };   // `n` lives on, inside the returned function
+const counter = () => { let n = 0; return () => ++n; };   // `n` sigue vivo dentro de la función devuelta
 const next = counter(); next(); next();                   // 1, then 2
 ```
 

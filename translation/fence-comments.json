@@ -1,4 +1,27 @@
 {
   "-- Haskell: composition is a function, and the laws are things you can test.": "-- Haskell: la composición es una función, y las leyes se pueden probar.",
-  "# Python: the same idea. compose(g, f)(x) is g(f(x)).": "# Python: la misma idea. compose(g, f)(x) es g(f(x))."
+  "# Python: the same idea. compose(g, f)(x) is g(f(x)).": "# Python: la misma idea. compose(g, f)(x) es g(f(x)).",
+  "# a scratch folder": "# una carpeta temporal",
+  "# then edit $WORK/cobol-weird/... and run the commands on that folder": "# luego edita $WORK/cobol-weird/... y ejecuta los comandos en esa carpeta",
+  "# the same check against a limit of 50": "# la misma comprobación con un límite de 50",
+  "<- crossing card: the total before it was 34, which is <= 40": "<- tarjeta que cruza el tope: el total anterior era 34, que es <= 40",
+  "# run everything from the repo root": "# ejecuta todo desde la raíz del repositorio",
+  "# FAIL run N: kept going after the total passed 40": "# FALLO en la ejecución N: siguió después de que el total pasó de 40",
+  "<- total equals hours on every row": "<- el total es igual a las horas en cada fila",
+  "# e.g. 48 for a three-card run": "# por ejemplo, 48 en una ejecución de tres tarjetas",
+  "# FAIL: a variable is declared": "# FALLO: se declara una variable",
+  "# build and run, shows the rows and the SQLite table": "# compila y ejecuta; muestra las filas y la tabla SQLite",
+  "<- the crossing total, 49, is dropped": "<- el total que cruza el tope, 49, se descarta",
+  "# not a die roll (see below)": "# no es una tirada de dado (ver abajo)",
+  "# the die, and the running total": "# el dado y el total acumulado",
+  "# the card, as fields": "# la tarjeta, como campos",
+  "# one INSERT to sqlite3": "# un INSERT para sqlite3",
+  "# the same row, for people": "# la misma fila, para personas",
+  "; \"or\" is the method's qualifier": "; \"or\" es el calificador del método",
+  "⍝ 1 until the total passes 40": "⍝ 1 hasta que el total pasa de 40",
+  "<- turn 1: asks for the first card, returns": "<- turno 1: pide la primera tarjeta y vuelve",
+  "<- turn 2: card 1, then the stack is empty": "<- turno 2: tarjeta 1, y luego la pila queda vacía",
+  "<- turn 3: card 2": "<- turno 3: tarjeta 2",
+  "<- turn 4: card 3 (57 hours)": "<- turno 4: tarjeta 3 (57 horas)",
+  "// `n` lives on, inside the returned function": "// `n` sigue vivo dentro de la función devuelta"
 }

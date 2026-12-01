@@ -53,11 +53,11 @@ El programa lee bytes aleatorios e imprime tarjetas de horas. No hay llamada a n
 **Un registro es una tarjeta y un dígito es un dado.** `10 + RT` vale de 10 a 19 horas. El bucle de lectura de registros de awk, que tú no escribiste, ejecuta una pasada por tarjeta. Las reglas ([L52-69](../../src/awk-weird/timecards.awk#L52-L69)):
 
 ```awk
-RT == "" { next }                                   # not a die roll (see below)
-{ t += h = 10 + RT }                                # the die, and the running total
-{ $0 = C[n++ % 4 + 1] "," h "," t "," week }        # the card, as fields
-{ print "INSERT INTO ..." | sql }                   # one INSERT to sqlite3
-{ OFS = "\t"; $1 = $1; print $0, "DEMO ONLY" }      # the same row, for people
+RT == "" { next }                                   # no es una tirada de dado (ver abajo)
+{ t += h = 10 + RT }                                # el dado y el total acumulado
+{ $0 = C[n++ % 4 + 1] "," h "," t "," week }        # la tarjeta, como campos
+{ print "INSERT INTO ..." | sql }                   # un INSERT para sqlite3
+{ OFS = "\t"; $1 = $1; print $0, "DEMO ONLY" }      # la misma fila, para personas
 t > 40 { exit }                                     # the stop rule
 ```
 

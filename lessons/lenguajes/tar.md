@@ -34,7 +34,7 @@ Un archivo tar de doce archivos diminutos. Un despachador de unas 80 líneas. Si
 
 ### ¿Cómo demonios funciona eso?
 
-- **Los miembros son las instrucciones.** `010.card` es "agrega una tarjeta". Su cuerpo es `category=Meetings` y `hours=13`. El nombre lleva el orden y el cuerpo lleva los operandos.
+- **Los miembros son las instrucciones.** `010.card` es "agrega una tarjeta". Su cuerpo es `category=Reuniones` y `hours=13`. El nombre lleva el orden y el cuerpo lleva los operandos.
 - **tar es el bucle.** Lee el siguiente miembro e inicia el despachador, hasta que termina el archivo.
 - **Los dados se tiran al escribir el programa.** Un generador de archivos sortea las cinco horas con un generador con semilla y guarda la semilla en el primer miembro. La misma semilla produce los mismos bytes.
 - **La regla de parada son datos.** Cada tarjeta va seguida de un miembro `011.stop-over` que contiene `limit=40`. El despachador solo sabe qué *significa* `stop-over`: detenerse si el total supera el límite.
