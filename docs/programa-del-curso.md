@@ -55,7 +55,7 @@ Una semana tiene los mismos cuatro pasos. Vienen de las [guías de estudio](../l
 3. **Predice y luego ejecuta.** Escribe tu predicción en el archivo de la bitácora de predicciones y regístrala con un *commit* de Git, un punto fijo en el historial del proyecto. Luego ejecuta el ejercicio verificado en el entorno aislado. El *commit* fija tu predicción antes de la ejecución. Anota el identificador del *commit* en el registro de la ejecución para unir ambos. Compara la predicción con lo observado.
 4. **Demuestra.** Responde la pregunta de evidencia de la guía. Una afirmación necesita una prueba que pueda fallar.
 
-Todos los programas usan datos ficticios marcados con **DEMO ONLY**. Lee primero el código fuente. Ejecútalo solo en el entorno aislado. Consulta [Ejecutar con seguridad](../lessons/exercises.md#ejecutar-con-seguridad).
+Todos los programas usan datos ficticios marcados con **DEMO ONLY** (en español, "solo demostración"). Lee primero el código fuente. Ejecútalo solo en el entorno aislado. Consulta [Ejecutar con seguridad](../lessons/exercises.md#ejecutar-con-seguridad).
 
 ### Cuánto debes hacer
 

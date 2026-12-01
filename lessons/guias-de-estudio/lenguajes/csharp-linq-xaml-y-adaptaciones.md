@@ -19,7 +19,7 @@ Al terminar, deberías poder:
 
 ## Antes de empezar
 
-**Modelo de seguridad.** Toda entrada escribe datos ficticios de **DEMO ONLY** en una base de datos o un archivo locales, y ninguna se conecta a un sistema real de reporte de horas. La entrada XAML es la peligrosa: ejecuta *métodos durante el análisis sintáctico*, y un archivo de marcado que hace eso es un programa. El [ejemplo del modelo de amenazas](../../informatica/01-lectura-de-un-programa-adversarial.md#modelo-de-amenazas) del libro y el proyecto relacionado del repositorio [xaml-write-and-run](https://github.com/dullroar/xaml-write-and-run) muestran lo que eso hace posible. Lee primero el código fuente y ejecuta las entradas de WPF solo en Windows Sandbox:
+**Modelo de seguridad.** Toda entrada escribe datos ficticios de **DEMO ONLY** (en español, "solo demostración") en una base de datos o un archivo locales. Ninguna se conecta a un sistema real de reporte de horas. La entrada XAML es la peligrosa: ejecuta *métodos durante el análisis sintáctico*, y un archivo de marcado que hace eso es un programa. El [ejemplo del modelo de amenazas](../../informatica/01-lectura-de-un-programa-adversarial.md#modelo-de-amenazas) del libro y el proyecto relacionado del repositorio [xaml-write-and-run](https://github.com/dullroar/xaml-write-and-run) muestran lo que eso hace posible. Lee primero el código fuente y ejecuta las entradas de WPF solo en Windows Sandbox:
 
 ```powershell
 sandbox\windows\run.ps1 src\LinqChallenge1

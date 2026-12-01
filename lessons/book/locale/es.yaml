@@ -134,6 +134,19 @@ cs:
     guaranteed: "garantizado"
     implementation_permitted: "permitido por la implementación"
     accidentally_exploited: "aprovechado por accidente"
+  # The words of the columns "kind" and "evaluation" in generated tables, keyed by the frontmatter value (step c23, F4).
+  # The value stays in English in the frontmatter and in the code. The table shows the Spanish term of the glossary.
+  kind:
+    idiomatic: "idiomático"
+    weird: "raro"
+    port: "adaptación"
+  evaluation:
+    eager: "inmediata"
+    lazy: "perezosa"
+    deferred: "diferida"
+    rewriting: "reescritura"
+    search: "búsqueda"
+    declarative: "declarativa"
   # How an entry relates to a concept (the kind shown in the "In this repo" table and in the indexes).
   relation:
     demonstrates: "demuestra"

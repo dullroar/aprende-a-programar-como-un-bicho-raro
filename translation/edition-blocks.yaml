@@ -15,7 +15,7 @@
   file: lessons/front-matter.md
   after: s-64c1fd02217f-0001
   order: 2
-  text: "Edición en español de *Learn Programming the Weird Way!* (v5), de Jim Lehmer y Ken Astl. Traducción y adaptación hechas con modelos de lenguaje. El texto vinculante de la licencia es el archivo `LICENSE`, en inglés."
+  text: "Edición en español de *Learn Programming the Weird Way!* (v5), de Jim Lehmer y Ken Astl. Traducción y adaptación hechas con modelos de lenguaje."
   decision: d06-credit
   reason: The Spanish edition names the English book and its authors on the copyright page.
 - id: license-note-book
@@ -29,7 +29,7 @@
   file: lessons/study-guides/front-matter.md
   after: s-e5aad20b832e-0001
   order: 2
-  text: "Edición en español de *Learn Programming the Weird Way!* (v5), de Jim Lehmer y Ken Astl. Traducción y adaptación hechas con modelos de lenguaje. El texto vinculante de la licencia es el archivo `LICENSE`, en inglés."
+  text: "Edición en español de *Learn Programming the Weird Way!* (v5), de Jim Lehmer y Ken Astl. Traducción y adaptación hechas con modelos de lenguaje."
   decision: d06-credit
   reason: The Spanish edition names the English book and its authors on the copyright page.
 - id: license-note-guides

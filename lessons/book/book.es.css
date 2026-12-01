@@ -1,4 +1,12 @@
 /* Spanish edition only (added after book.css by build.py when BOOK_LANG is not en); keeps book.css byte-identical to English. */
+/* Step c23, finding F7: "DejaVu Sans Mono" is also the fallback of the text fonts. DejaVu Serif and DejaVu Sans have no APL
+   glyphs (U+2395 and others), so an APL glyph outside a code span still prints. Package: fonts-dejavu-core (Debian, Ubuntu). */
+body { font-family: "DejaVu Serif", "DejaVu Sans Mono", Georgia, serif; }
+h1, h2, h3, h4 { font-family: "DejaVu Sans", "DejaVu Sans Mono", sans-serif; }
+/* Steps c23, findings F1 to F3: the credit and the note on the license (edition blocks), small text inside the copyright page
+   of the book and the study guides, or inside the title page of the course document. */
+.edition-note { font-size: 8.5pt; line-height: 1.4; color: #444; margin: 0 0 .8em; }
+.titlepage .edition-note { margin: .8em 0 0; }
 @media print {
   /* The seven-column entry summary otherwise exceeds the page at its minimum auto width; Spanish heading id. */
   #todas-las-entradas-de-un-vistazo + table { table-layout: fixed; }

@@ -62,12 +62,15 @@ WORD_KEYS = (
      "stale_phrases.1", "stale_phrases.2", "teaches_prefix", "teaches_label"]
     + ["assurance." + k for k in ("guaranteed", "implementation_permitted", "accidentally_exploited")]
     + ["relation." + k for k in ("demonstrates", "analogy", "counterexample")]
+    + ["kind." + k for k in ("idiomatic", "weird", "port")]
+    + ["evaluation." + k for k in ("eager", "lazy", "deferred", "rewriting", "search", "declarative")]
     + ["header." + k for k in ("language_tool", "real_machine", "state_lives_long", "lesson", "place", "entry", "name", "evaluation",
                                "languages", "kind", "plays_loop", "assurance", "pairs_with", "language", "teaches", "how_relates",
                                "machine", "state_lives", "concept", "chapter", "used_by")]
 )
 LANG = BANNER = CHALLENGE_ANCHOR = None
 W, ASSURANCE_LABELS, RELATION, STALE_PHRASES = {}, {}, {}, ()
+KIND_LABELS, EVALUATION_LABELS = {}, {}      # frontmatter value -> the word of the generated tables (step c23)
 
 
 def nfc(text):
@@ -78,6 +81,7 @@ def set_language(lang):
     """Load the cs.* words of `lang` into the module constants, and the diagrams.* words too. All or nothing: a missing key
     leaves the old language in place."""
     global LANG, BANNER, CHALLENGE_ANCHOR, W, ASSURANCE_LABELS, RELATION, STALE_PHRASES, CAT, CSOUT
+    global KIND_LABELS, EVALUATION_LABELS
     cat = catalog.load(lang)
     cat.require(["cs." + k for k in WORD_KEYS] + ["study_guides.challenge_heading"])
     words = {k: nfc(cat.text("cs." + k)) for k in WORD_KEYS}
@@ -90,6 +94,8 @@ def set_language(lang):
                         "implementation-permitted": words["assurance.implementation_permitted"],
                         "accidentally-exploited": words["assurance.accidentally_exploited"]}
     RELATION = {k: words["relation." + k] for k in ("demonstrates", "analogy", "counterexample")}
+    KIND_LABELS = {k: words["kind." + k] for k in ("idiomatic", "weird", "port")}
+    EVALUATION_LABELS = {k: words["evaluation." + k] for k in EVALUATION}
     STALE_PHRASES = (words["stale_phrases.1"].lower(), words["stale_phrases.2"].lower())
 
 
@@ -497,12 +503,13 @@ def tbl_control_state(model, L):
 def tbl_evaluation(model, L):
     rows = [(L.entry(e["dir"]), e["name"], e["evaluation"]) for e in sorted_entries(model)]
     rows.sort(key=lambda r: (EVALUATION.index(r[2]), r[1].casefold()))
+    rows = [(entry, name, EVALUATION_LABELS[value]) for entry, name, value in rows]
     return table(heads("entry", "name", "evaluation"), rows)
 
 def tbl_glance(model, L):
     rows = []
     for e in sorted_entries(model):
-        rows.append((L.entry(e["dir"]), model.lang_names(e), e["kind"], L.role(e["loop-by"], model.roles[e["loop-by"]]["title"]), e["evaluation"],
+        rows.append((L.entry(e["dir"]), model.lang_names(e), KIND_LABELS[e["kind"]], L.role(e["loop-by"], model.roles[e["loop-by"]]["title"]), EVALUATION_LABELS[e["evaluation"]],
                      ASSURANCE_LABELS[e["assurance"]], L.entry(e["pairs-with"]) if "pairs-with" in e else ""))
     return table(heads("entry", "languages", "kind", "plays_loop", "evaluation", "assurance", "pairs_with"), rows)
 
@@ -555,7 +562,7 @@ def users_of(model, cid, fmt=lambda d: f"`{d}`"):
 def blk_roles(model, L, expand):
     parts = []
     for rid, r in sorted(model.roles.items(), key=lambda kv: kv[1]["order"]):
-        rows = [(L.entry(e["dir"]), model.lang_names(e), e.get("machine", ""), e.get("state", ""), e["evaluation"], ASSURANCE_LABELS[e["assurance"]])
+        rows = [(L.entry(e["dir"]), model.lang_names(e), e.get("machine", ""), e.get("state", ""), EVALUATION_LABELS[e["evaluation"]], ASSURANCE_LABELS[e["assurance"]])
                 for e in sorted_entries(model, lambda e: e["loop-by"] == rid)]
         body = expand(r["body"])
         if rows:
