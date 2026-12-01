@@ -1,0 +1,15 @@
+# Fixture for tools/test_edition_blocks.py. The `after` of the first entry is filled in by the test (an id depends on the text).
+- id: fx-start
+  file: doc.md
+  after: start
+  text: "Only the Spanish edition has this first block."
+  decision: fixture
+  reason: Test of the start place.
+- id: fx-end
+  file: doc.md
+  after: end
+  text: |
+    - A note item one.
+    - A note item two.
+  decision: fixture
+  reason: Test of the end place, with a group of list items.

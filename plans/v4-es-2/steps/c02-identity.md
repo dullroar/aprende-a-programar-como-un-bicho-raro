@@ -1,7 +1,7 @@
 ---
 id: c02-identity
-status: blocked
-depends_on: [c01-awk-block]
+status: pending
+depends_on: [c01-awk-block, k02-edition-blocks]
 touches:
   - lessons/preliminares.md
   - lessons/guias-de-estudio/preliminares.md
@@ -19,6 +19,7 @@ touches:
   - translation/exception-register.jsonl
   - translation/decisions.md
   - plans/v4-es-2/steps/c02-identity.md
+  - translation/edition-blocks.yaml
 lane: none
 gate: python3 -I tools/edition_checks.py --only E07,E08 && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
@@ -52,6 +53,12 @@ Findings F05, F06. Decisions D6 and D7 in `plans/v4-es-2/records/d01-decisions.m
 
 Set `status: done`. Fill `evidence` with the gate command, the result and the date.
 If you cannot finish, write "Resume notes" below. Keep the status `in_progress`.
+
+## Notes from the plan manager (2026-11-30)
+
+- The owner chose option (a) of the earlier resume notes. Step `k02-edition-blocks` adds a place for text that only the Spanish edition has: `translation/edition-blocks.yaml`. Read `memory/edition-only-blocks.md`. Put the credit paragraph, the license note and the `VERSIONS.md` line there. Never put such text inside a `msgstr`.
+- Read rule 9 and rule 10 of "How to change Spanish text" in `plans/v4-es-2/plan.md`. Rule 10 covers the three I7 findings of `README.md`.
+- The work that the first session committed (subtitle, title marks, study-guide license text) stays.
 
 ## Resume notes
 

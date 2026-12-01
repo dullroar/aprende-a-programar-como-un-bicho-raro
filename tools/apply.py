@@ -44,6 +44,7 @@ sys.path.insert(0, os.path.join(ROOT, "lessons", "book", "locale"))
 import anchors  # noqa: E402
 import categories  # noqa: E402
 import catalog  # noqa: E402
+import edition_blocks  # noqa: E402
 import enpath  # noqa: E402
 import segment  # noqa: E402
 
@@ -126,21 +127,28 @@ def targets_from_po(po, seg, cat=None, strict=True):
     return targets, stats
 
 
-def apply_text(text, po, rel_path="", cat=None, strict=True):
-    """Return (new_text, stats): `text` with the PO targets applied."""
+def apply_text(text, po, rel_path="", cat=None, strict=True, blocks=None):
+    """Return (new_text, stats): `text` with the PO targets applied, then the edition blocks declared for the file
+    (tools/edition_blocks.py; `blocks` is a list of entries, default the list in translation/edition-blocks.yaml)."""
     try:
         seg = segment.Segmentation(text, rel_path)
     except segment.SegmentError as e:
         raise ApplyError("segmenter refused %s: %s" % (rel_path, e)) from None
     targets, stats = targets_from_po(po, seg, cat, strict)
+    extra, fills = edition_blocks.plan(rel_path, edition_blocks.load(ROOT) if blocks is None else blocks)
     try:
-        out = seg.reassemble(targets)
+        out = seg.reassemble(targets, extra)
     except ValueError as e:
         raise ApplyError("%s: %s" % (rel_path, e)) from None
     if rel_path in category_files() and any(e.msgstr and e.msgstr != e.msgid and "fuzzy" not in e.flags for e in po):
         out = localize_category_rows(out)
     if rel_path in category_prose_files() and any(e.msgstr and e.msgstr != e.msgid and "fuzzy" not in e.flags for e in po):
         out = localize_category_words(out)
+    if fills:          # after the category passes: the text of a block is the edition's own and is never rewritten
+        try:
+            out = edition_blocks.fill(out, fills, seg.eol)
+        except edition_blocks.EditionBlockError as e:
+            raise ApplyError("%s: %s" % (rel_path, e)) from None
     return out, stats
 
 
