@@ -162,42 +162,42 @@ msgstr "⟦SEP_0001⟧ Guía ⟦SEP_0002⟧ Capítulos del libro ⟦SEP_0003⟧ 
 #: lessons/study-guides/README.md:51
 msgctxt "s-bc7127be569c-0026"
 msgid "⟦SEP_0003⟧ [Reading adversarial programs](⟦DEST_0001⟧) ⟦SEP_0004⟧ [1](⟦DEST_0002⟧) ⟦SEP_0005⟧ What can this program cause before I run it? ⟦SEP_0006⟧"
-msgstr "⟦SEP_0003⟧ [Lectura de programas adversariales](⟦DEST_0001⟧) ⟦SEP_0004⟧ [4](⟦DEST_0002⟧) ⟦SEP_0005⟧ ¿Qué puede causar este programa antes de que lo ejecute? ⟦SEP_0006⟧"
+msgstr "⟦SEP_0003⟧ [Lectura de programas adversariales](⟦DEST_0001⟧) ⟦SEP_0004⟧ [1](⟦DEST_0002⟧) ⟦SEP_0005⟧ ¿Qué puede causar este programa antes de que lo ejecute? ⟦SEP_0006⟧"
 
 #: lessons/study-guides/README.md:52
 msgctxt "s-ff5f8ee48956-0027"
 msgid "⟦SEP_0005⟧ [State and control beyond variables](⟦DEST_0001⟧) ⟦SEP_0006⟧ [2](⟦DEST_0002⟧), [3](⟦DEST_0003⟧), [6](⟦DEST_0004⟧) ⟦SEP_0007⟧ Where are the next step and the remembered state stored? ⟦SEP_0008⟧"
-msgstr "⟦SEP_0005⟧ [Estado y control más allá de las variables](⟦DEST_0001⟧) ⟦SEP_0006⟧ [5](⟦DEST_0002⟧), [6](⟦DEST_0003⟧), [9](⟦DEST_0004⟧) ⟦SEP_0007⟧ ¿Dónde se guardan el paso siguiente y el estado recordado? ⟦SEP_0008⟧"
+msgstr "⟦SEP_0005⟧ [Estado y control más allá de las variables](⟦DEST_0001⟧) ⟦SEP_0006⟧ [2](⟦DEST_0002⟧), [3](⟦DEST_0003⟧), [6](⟦DEST_0004⟧) ⟦SEP_0007⟧ ¿Dónde se guardan el paso siguiente y el estado recordado? ⟦SEP_0008⟧"
 
 #: lessons/study-guides/README.md:53
 msgctxt "s-a157f0323f3e-0028"
 msgid "⟦SEP_0003⟧ [Evaluation, demand and laziness](⟦DEST_0001⟧) ⟦SEP_0004⟧ [4](⟦DEST_0002⟧) ⟦SEP_0005⟧ Who demands work, and when? ⟦SEP_0006⟧"
-msgstr "⟦SEP_0003⟧ [Evaluación, demanda y pereza](⟦DEST_0001⟧) ⟦SEP_0004⟧ [7](⟦DEST_0002⟧) ⟦SEP_0005⟧ ¿Quién exige el trabajo y cuándo? ⟦SEP_0006⟧"
+msgstr "⟦SEP_0003⟧ [Evaluación, demanda y pereza](⟦DEST_0001⟧) ⟦SEP_0004⟧ [4](⟦DEST_0002⟧) ⟦SEP_0005⟧ ¿Quién exige el trabajo y cuándo? ⟦SEP_0006⟧"
 
 #: lessons/study-guides/README.md:54
 msgctxt "s-811b51c046fe-0029"
 msgid "⟦SEP_0003⟧ [Formal languages and weird machines](⟦DEST_0001⟧) ⟦SEP_0004⟧ [5](⟦DEST_0002⟧) ⟦SEP_0005⟧ When does a notation become an executable substrate? ⟦SEP_0006⟧"
-msgstr "⟦SEP_0003⟧ [Lenguajes formales y máquinas raras](⟦DEST_0001⟧) ⟦SEP_0004⟧ [8](⟦DEST_0002⟧) ⟦SEP_0005⟧ ¿Cuándo se convierte una notación en un sustrato ejecutable? ⟦SEP_0006⟧"
+msgstr "⟦SEP_0003⟧ [Lenguajes formales y máquinas raras](⟦DEST_0001⟧) ⟦SEP_0004⟧ [5](⟦DEST_0002⟧) ⟦SEP_0005⟧ ¿Cuándo se convierte una notación en un sustrato ejecutable? ⟦SEP_0006⟧"
 
 #: lessons/study-guides/README.md:55
 msgctxt "s-0f4d68f6c4f2-0030"
 msgid "⟦SEP_0003⟧ [Effects, errors and commitment](⟦DEST_0001⟧) ⟦SEP_0004⟧ [7](⟦DEST_0002⟧) ⟦SEP_0005⟧ Which effects survive failure, and what truly commits? ⟦SEP_0006⟧"
-msgstr "⟦SEP_0003⟧ [Efectos, errores y confirmación](⟦DEST_0001⟧) ⟦SEP_0004⟧ [10](⟦DEST_0002⟧) ⟦SEP_0005⟧ ¿Qué efectos sobreviven a un fallo y qué se confirma de verdad? ⟦SEP_0006⟧"
+msgstr "⟦SEP_0003⟧ [Efectos, errores y confirmación](⟦DEST_0001⟧) ⟦SEP_0004⟧ [7](⟦DEST_0002⟧) ⟦SEP_0005⟧ ¿Qué efectos sobreviven a un fallo y qué se confirma de verdad? ⟦SEP_0006⟧"
 
 #: lessons/study-guides/README.md:56
 msgctxt "s-ac72a8b3743c-0031"
 msgid "⟦SEP_0003⟧ [Portability, abstraction and cost](⟦DEST_0001⟧) ⟦SEP_0004⟧ [8](⟦DEST_0002⟧) ⟦SEP_0005⟧ What is promised, host-dependent or a performance cliff? ⟦SEP_0006⟧"
-msgstr "⟦SEP_0003⟧ [Portabilidad, abstracción y costo](⟦DEST_0001⟧) ⟦SEP_0004⟧ [11](⟦DEST_0002⟧) ⟦SEP_0005⟧ ¿Qué está prometido, qué depende del anfitrión y qué es un precipicio de rendimiento? ⟦SEP_0006⟧"
+msgstr "⟦SEP_0003⟧ [Portabilidad, abstracción y costo](⟦DEST_0001⟧) ⟦SEP_0004⟧ [8](⟦DEST_0002⟧) ⟦SEP_0005⟧ ¿Qué está prometido, qué depende del anfitrión y qué es un precipicio de rendimiento? ⟦SEP_0006⟧"
 
 #: lessons/study-guides/README.md:57
 msgctxt "s-0ed6c181a6d0-0032"
 msgid "⟦SEP_0003⟧ [Events, callbacks and reactive control](⟦DEST_0001⟧) ⟦SEP_0004⟧ [10](⟦DEST_0002⟧) ⟦SEP_0005⟧ Who owns the next turn, and what does reentrancy change? ⟦SEP_0006⟧"
-msgstr "⟦SEP_0003⟧ [Eventos, retrollamadas y control reactivo](⟦DEST_0001⟧) ⟦SEP_0004⟧ [13](⟦DEST_0002⟧) ⟦SEP_0005⟧ ¿Quién es dueño del turno siguiente y qué cambia la reentrada? ⟦SEP_0006⟧"
+msgstr "⟦SEP_0003⟧ [Eventos, retrollamadas y control reactivo](⟦DEST_0001⟧) ⟦SEP_0004⟧ [10](⟦DEST_0002⟧) ⟦SEP_0005⟧ ¿Quién es dueño del turno siguiente y qué cambia la reentrada? ⟦SEP_0006⟧"
 
 #: lessons/study-guides/README.md:58
 msgctxt "s-dd985f9b8d69-0033"
 msgid "⟦SEP_0004⟧ [Comparative machine design](⟦DEST_0001⟧) ⟦SEP_0005⟧ [9](⟦DEST_0002⟧), [patterns](⟦DEST_0003⟧) ⟦SEP_0006⟧ What plays loop, state, clock, decision and commit? ⟦SEP_0007⟧"
-msgstr "⟦SEP_0004⟧ [Diseño comparativo de máquinas](⟦DEST_0001⟧) ⟦SEP_0005⟧ [12](⟦DEST_0002⟧), [patrones](⟦DEST_0003⟧) ⟦SEP_0006⟧ ¿Qué hace de bucle, de estado, de reloj, de decisión y de confirmación? ⟦SEP_0007⟧"
+msgstr "⟦SEP_0004⟧ [Diseño comparativo de máquinas](⟦DEST_0001⟧) ⟦SEP_0005⟧ [9](⟦DEST_0002⟧), [patrones](⟦DEST_0003⟧) ⟦SEP_0006⟧ ¿Qué hace de bucle, de estado, de reloj, de decisión y de confirmación? ⟦SEP_0007⟧"
 
 #: lessons/study-guides/README.md:60
 msgctxt "s-dacfcf15e2c4-0034"

@@ -5,12 +5,12 @@
 -->
 <section class="titlepage">
 <h1 class="book-title">¡Aprende a programar como un bicho raro! <span class="book-version">Guías de estudio</span></h1>
-<p class="book-subtitle">Trazas, predicciones y evidencia para lectores avanzados.<br/>Complemento de <em>¡Aprende a programar como un bicho raro!</em> v5.</p>
+<p class="book-subtitle">Trazas, predicciones y evidencia para lectores avanzados.<br/>Complemento de <em>¡Aprende a programar como un bicho raro!</em> v6.</p>
 <p class="book-authors">Jim Lehmer<br/>Ken Astl</p>
 </section>
 
 <section class="copyrightpage">
-<p>¡Aprende a programar como un bicho raro! Guías de estudio (complemento de v5)</p>
+<p>¡Aprende a programar como un bicho raro! Guías de estudio (complemento de v6)</p>
 <p>Copyright &#169; 2026 Jim Lehmer y Ken Astl</p>
 <p>Publicado bajo la licencia MIT.</p>
 <p>Por la presente se concede permiso, libre de cargo, a cualquier persona que obtenga una copia de estas guías de estudio y de los archivos de documentación asociados (el &#8220;Software&#8221;), para tratar con el Software sin restricción, incluidos sin limitación los derechos a usar, copiar, modificar, fusionar, publicar, distribuir, sublicenciar y/o vender copias del Software, y para permitir que lo hagan las personas a quienes se proporcione el Software, sujeto a las siguientes condiciones:</p>
@@ -21,4 +21,8 @@
 
 Esta traducción de la licencia es informativa. El texto vinculante es el archivo `LICENSE`, en inglés.
 
-Edición en español de *Learn Programming the Weird Way!* (v5), de Jim Lehmer y Ken Astl. Traducción y adaptación hechas con modelos de lenguaje.
+Edición en español de *Learn Programming the Weird Way!* (v6), de Jim Lehmer y Ken Astl. Traducción y adaptación hechas con modelos de lenguaje.
+
+<section class="otheredition" lang="en">
+<p><strong>Prefer to read in English?</strong> These study guides are the Spanish edition of the <a href="https://github.com/dullroar/learn-programming-the-weird-way/blob/HEAD/learn-programming-the-weird-way-study-guides.pdf"><em>Learn Programming the Weird Way!</em> study guides</a></p>
+</section>

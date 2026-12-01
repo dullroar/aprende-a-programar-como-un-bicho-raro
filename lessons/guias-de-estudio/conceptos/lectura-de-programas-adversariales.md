@@ -116,7 +116,7 @@ Lee el programa raro junto a su hermano ordinario. La diferencia muestra exactam
 | --- | --- | --- |
 | Leer un archivo tar con `tar -xf` no ejecuta su contenido | **garantizado** | Un archivo tar es solo datos. Solo el comando que se le asocia le da un efecto. |
 | El despachador de `tar-gnu` no pasa ninguna parte de un miembro a un intérprete de comandos | **garantizado** por diseño y probado | La comprobación de la entrada lo hace cumplir. |
-| `XamlReader.Load` ejecuta métodos de `ObjectDataProvider` durante el análisis sintáctico | **aprovechado por accidente** | Un lenguaje de interfaz documentado, usado como intérprete. El README de XAML lo clasifica así. |
+| `XamlReader.Load` ejecuta métodos de `ObjectDataProvider` durante el análisis sintáctico | **garantizado** | WPF documenta este comportamiento. El truco es el uso: un lenguaje de interfaz documentado, usado como intérprete. |
 | El `RT` de GNU `awk` contiene el texto que coincidió con `RS` | **permitido por la implementación** | Solo en gawk. mawk no lo tiene. B13 muestra qué ocurre. |
 | `unknown` ejecuta cualquier texto que haya en la tabla | **garantizado** | Tcl documentado. Aquí no entraña riesgo solo porque la tabla es privada. |
 | Un script que escribe en `/dev/fd/3` escribe en lo que haya en el fd 3 | **garantizado** | Comportamiento del sistema operativo. La entrada supone que su envoltorio abrió ahí una tubería. |

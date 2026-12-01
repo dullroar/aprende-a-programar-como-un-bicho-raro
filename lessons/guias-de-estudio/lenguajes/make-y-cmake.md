@@ -185,7 +185,7 @@ La versión "ordinaria" de cada programa es la que los autores descartaron o esc
 
 | Comportamiento | Etiqueta | Por qué |
 | --- | --- | --- |
-| Make se vuelve a ejecutar tras rehacer un makefile incluido, y `MAKE_RESTARTS` cuenta los reinicios | **permitido por la implementación** | Comportamiento documentado de GNU Make (mira "Remaking Makefiles" en el manual de GNU Make, enlazado abajo). Es una característica de GNU, no de POSIX. |
+| Make se vuelve a ejecutar tras rehacer un makefile incluido, y `MAKE_RESTARTS` cuenta los reinicios | **garantizado** | Comportamiento documentado de GNU Make (mira "How Makefiles Are Remade" en el manual de GNU Make, enlazado abajo). El truco es usar el reinicio como bucle. Es una característica de GNU, no de POSIX. |
 | Usar ese reinicio, provocado por un archivo que crea la regla, como un bucle | **aprovechado por accidente** | Es el ejemplo propio del libro para esta etiqueta. La característica existe para mantener al día los makefiles generados. Nadie prometió que sirviera para contar tarjetas. |
 | Una receta que se expande a nada no cuenta como rehacer el archivo | **aprovechado por accidente** | El bucle lo necesita, y se observó en lugar de estar prometido. Se verificó en el ejercicio B4: borra `@:` y el reinicio nunca ocurre. |
 | Un archivo que pasa de faltar a estar presente es un cambio inequívoco; un archivo reescrito puede parecer intacto en un sistema de archivos con marcas de tiempo gruesas | **permitido por la implementación** | El README registra que su primer diseño reescribía un solo archivo de estado y se reiniciaba solo una vez, en WSL. Un archivo por pasada evita el problema. |
