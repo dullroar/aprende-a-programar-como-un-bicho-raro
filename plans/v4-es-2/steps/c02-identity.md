@@ -1,6 +1,6 @@
 ---
 id: c02-identity
-status: pending
+status: blocked
 depends_on: [c01-awk-block]
 touches:
   - lessons/preliminares.md
@@ -55,4 +55,25 @@ If you cannot finish, write "Resume notes" below. Keep the status `in_progress`.
 
 ## Resume notes
 
-(none)
+Status: blocked. The step cannot pass its gate with the files in `touches`.
+
+Done (through the PO files, with the working files rebuilt from them):
+
+- One subtitle (`d07-subtitle`) in `lessons/preliminares.md`, `lessons/book/metadata.yaml`, `README.md` and `lessons/README.md`. E07 passes.
+- The title of `lessons/preliminares.md` has both marks.
+- `lessons/guias-de-estudio/preliminares.md` has the Spanish MIT text ("estas guías de estudio").
+- A scratch script (outside the repository) edited the PO msgstr and rebuilt the Markdown. `README.md` was edited by hand for one sentence, because its working file holds expanded locale macros that the PO does not rebuild.
+
+Not done, and why:
+
+1. The credit paragraph (`d06-credit`), the license-note sentence and the line in `VERSIONS.md` are text that the English source does not have. The PO workflow cannot add a block. I tried a raw `<p>` line inside the msgstr of `translation/po/lessons/front-matter.md.po`. Checks I2, I3 (digit 5, signs < and >), I10 and I13 refuse it. `waive_po` has no waiver for I2 or I13. A lint change is outside `touches`.
+2. E08 (the English title in the three documents) fails for that reason.
+3. `verify --fast` fails on `README.md` with three I7 findings in segments that this step does not change (`computer-science`, `callback`). A change to `README.md` brings the file into the check. Step `c03` or `c08` may own those terms.
+
+Options for the owner:
+
+- (a) Allow an edition-only block: add to the tooling a marker for text that is only in the Spanish edition (steps `r01` or `r02`), then repeat this step.
+- (b) Put the credit and license note inside existing segments as plain text (no new block), and accept that the credit is not "its own paragraph".
+- (c) Waive the I7 findings of `README.md` with a recorded reason, or move the `README.md` edit to the step that owns those terms.
+
+The tests of `tools/` and `scripts/secret_guard.py` were not run.

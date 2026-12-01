@@ -4,8 +4,8 @@
   (book/book.css) gives each page its own sheet. It is not a chapter and is not in chapters.txt.
 -->
 <section class="titlepage">
-<h1 class="book-title">Aprende a programar como un bicho raro <span class="book-version">v5</span></h1>
-<p class="book-subtitle">Programas que no deberías escribir.<br/>Funciones del lenguaje que deberías entender.</p>
+<h1 class="book-title">¡Aprende a programar como un bicho raro! <span class="book-version">v5</span></h1>
+<p class="book-subtitle">Programas que no deberías escribir.<br/>Características de los lenguajes que sí deberías entender.</p>
 <p class="book-authors">Jim Lehmer<br/>Ken Astl</p>
 </section>
 
