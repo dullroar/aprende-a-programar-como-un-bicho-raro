@@ -1,6 +1,6 @@
 ---
 id: c11-exercises-verify
-status: pending
+status: blocked
 depends_on: [c10-categories-guides]
 touches:
   - lessons/exercises.md
@@ -63,8 +63,9 @@ Decisions for the three open items of the record:
 
 ## Resume notes
 
-BLOCKED for the operator. Details are in `plans/v4-es-2/records/c11-verify.md`.
+BLOCKED for the operator on decision 2 only. Details are in `plans/v4-es-2/records/c11-verify.md`.
 
-1. E09 has one failure left: `src/find-posix/README.md:139` ("Meetings" must be "Reuniones"). The file is outside `touches`. Add it to `touches` or fix it.
-2. The frozen verifier (`lessons/tools`) matches English categories, so it fails for localized families (A1 run: 3 of 4 fail). Decide: unfreeze `lessons/tools` and localize the patterns, or accept.
-3. `lessons/exercises.md` and `lessons/respuestas.md` are not changed. Entry-by-entry work waits for decision 2.
+- Done: decision 1 (find-posix README), decision 3 entry work (`lessons/exercises.md` uses the Spanish words). E09 passes.
+- Blocked: the verifier patch (`tools/fixtures/edition/c11-verifier-categories.patch`, 112 of 112 pass) is rejected by the pre-commit code lock, because `tools/loc_apply.py` cannot express it. The operator must choose option (a), (b) or (c) in the record. After that, run `git apply tools/fixtures/edition/c11-verifier-categories.patch` (or the chosen path), and set the step `done`.
+
+Note for the driver: `verify.py --fast` renders the Mermaid diagrams of `src/find-posix/README.md`. It needs `mmdc` on `PATH`. Do not install `node_modules` inside `lessons/book/diagrams`: `tools/test_apply.py` then fails.
