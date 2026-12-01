@@ -26,3 +26,23 @@ msgstr "Los programas de este libro son *adversariales* a propósito: se comport
 msgctxt "s-cb68a85c80fd-0003"
 msgid "This chapter is the reader's safety model. It has two habits. First, **read the weird program next to its ordinary sibling**: [⟦CODE_0001⟧](⟦DEST_0002⟧) beside [⟦CODE_0003⟧](⟦DEST_0004⟧), [⟦CODE_0005⟧](⟦DEST_0006⟧) beside [⟦CODE_0007⟧](⟦DEST_0008⟧). The difference shows you exactly what the stunt costs. Second, **ask what kind of promise stands behind each trick**: guaranteed, implementation-permitted or accidentally exploited (see the [intro](⟦DEST_0009⟧)). The topics below are the security and review ideas that make those habits work. They include one that the tar entries bring out: authority comes from the command that runs a program, not from the data it reads (⟦MACRO_0010⟧)."
 msgstr "Este capítulo presenta el modelo de seguridad del lector. Propone dos hábitos. Primero, **lee el programa raro al lado de su versión ordinaria**: [⟦CODE_0001⟧](⟦DEST_0002⟧) junto a [⟦CODE_0003⟧](⟦DEST_0004⟧) y [⟦CODE_0005⟧](⟦DEST_0006⟧) junto a [⟦CODE_0007⟧](⟦DEST_0008⟧). La diferencia te muestra el costo exacto de la pirueta. Segundo, **pregunta qué clase de promesa respalda cada truco**: comportamiento garantizado, permitido por la implementación o aprovechado por accidente (consulta la [introducción](⟦DEST_0009⟧)). Los temas que siguen son las ideas de seguridad y revisión que sustentan esos hábitos. Entre ellas está la que ilustran las entradas de tar: la autoridad proviene del comando que ejecuta un programa y no de los datos que lee (⟦MACRO_0010⟧)."
+
+#: lessons/cs-source/chapters/01-reading-an-adversarial-program.md:10
+msgctxt "s-1b775604dc67-0004"
+msgid "**After this chapter you can:**"
+msgstr "**Al terminar este capítulo, podrás:**"
+
+#: lessons/cs-source/chapters/01-reading-an-adversarial-program.md:12
+msgctxt "s-240825dc1b83-0005"
+msgid "Explain why an untrusted program is safe to study only inside the sandbox, and name the review habit that you apply before you run it."
+msgstr "Explicar por qué un programa no confiable solo se puede estudiar con seguridad dentro del entorno aislado, y nombrar el hábito de revisión que aplicas antes de ejecutarlo."
+
+#: lessons/cs-source/chapters/01-reading-an-adversarial-program.md:13
+msgctxt "s-518d122d714f-0006"
+msgid "Compare a weird entry with its ordinary sibling and state what the stunt costs."
+msgstr "Comparar una entrada rara con su versión ordinaria y decir cuál es el costo de la pirueta."
+
+#: lessons/cs-source/chapters/01-reading-an-adversarial-program.md:14
+msgctxt "s-91f22cf850b3-0007"
+msgid "Classify a trick as guaranteed, implementation-permitted or accidentally exploited, and explain why authority comes from the command that runs a program and not from the data it reads."
+msgstr "Clasificar un truco como garantizado, permitido por la implementación o aprovechado por accidente, y explicar por qué la autoridad viene del comando que ejecuta un programa y no de los datos que lee."

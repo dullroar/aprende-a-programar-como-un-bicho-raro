@@ -20,7 +20,7 @@ msgstr "Una máquina de Turing tiene una cinta sin fin de celdas, un cabezal que
 #: lessons/cs-source/concepts/turing-machine.md:8
 msgctxt "s-21a5af57dfcc-0002"
 msgid "**Use it when:** you want to argue that a notation is a full computer, or to understand why some problems cannot be solved."
-msgstr "**Úsala cuando:** quieras argumentar que una notación es un computador completo, o entender por qué algunos problemas no se pueden resolver."
+msgstr "**Úsala cuando:** quieras argumentar que una notación es una computadora completa, o entender por qué algunos problemas no se pueden resolver."
 
 #: lessons/cs-source/concepts/turing-machine.md:9
 msgctxt "s-24577c82c779-0003"
@@ -30,7 +30,7 @@ msgstr "**Evítala cuando:** necesites predecir la velocidad de un equipo real. 
 #: lessons/cs-source/concepts/turing-machine.md:11
 msgctxt "s-250de292f56f-0004"
 msgid "**Read more:**"
-msgstr "**Más información:**"
+msgstr "**Lee más:**"
 
 #: lessons/cs-source/concepts/turing-machine.md:13
 msgctxt "s-5235e88d26d3-0005"

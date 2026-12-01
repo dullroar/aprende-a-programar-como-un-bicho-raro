@@ -60,7 +60,7 @@ msgstr "Ejecútalo"
 #: src/apl-weird/README.md:27
 msgctxt "s-398ce9ce0eb3-0010"
 msgid "You need GNU APL (⟦CODE_0001⟧, from [gnu.org/software/apl](⟦DEST_0002⟧)) and ⟦CODE_0003⟧."
-msgstr "Necesitas GNU APL (⟦CODE_0001⟧, de [gnu.org/software/apl](⟦DEST_0002⟧)) y ⟦CODE_0003⟧."
+msgstr "Necesitas GNU APL (⟦CODE_0001⟧, de [gnu.org/software/apl](⟦DEST_0002⟧), en inglés) y ⟦CODE_0003⟧."
 
 #: src/apl-weird/README.md:35
 msgctxt "s-5815f0c01b16-0011"

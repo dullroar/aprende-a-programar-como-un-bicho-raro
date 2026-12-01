@@ -24,7 +24,7 @@ sandbox/container/run-image.sh src/lisp
 sandbox/container/run-image.sh src/lisp-weird
 ```
 
-Edita solo copias ([Ejecutar cosas de forma segura](../../exercises.md#ejecutar-con-seguridad)). Tus números serán distintos de los que se imprimen aquí; la estructura no.
+Edita solo copias ([Ejecutar con seguridad](../../exercises.md#ejecutar-con-seguridad)). Tus números serán distintos de los que se imprimen aquí; la estructura no.
 
 **Regla de predicción.** Antes de cada ejecución, anota qué métodos se ejecutarán, en qué orden y qué devuelve el método que detiene la cadena.
 
@@ -40,7 +40,7 @@ Edita solo copias ([Ejecutar cosas de forma segura](../../exercises.md#ejecutar-
 
 ## El reto compartido
 
-La [especificación del reto](../../introduccion.md#qué-hace-el-reto) pide tarjetas con una categoría y de 10 a 19 horas enteras. Las categorías se repiten en ciclo: `Meetings`, `Coding`, `Debugging` y `Learning`. Suma las horas de cada tarjeta al total acumulado. Detente cuando el total pasa de 40. Conserva la **primera tarjeta con la que el total pasa de 40**. Un total de exactamente 40 continúa. Cuatro tarjetas de 10 horas necesitan una quinta tarjeta, de la categoría `Meetings`. Las ejecuciones conformes tienen de 3 a 5 tarjetas y un total de 41 a 59 horas.
+La [especificación del reto](../../introduccion.md#qué-hace-el-reto) pide tarjetas con una categoría y de 10 a 19 horas enteras. Las categorías se repiten en ciclo: `Reuniones`, `Programación`, `Depuración` y `Aprendizaje`. Suma las horas de cada tarjeta al total acumulado. Detente cuando el total pasa de 40. Conserva la **primera tarjeta con la que el total pasa de 40**. Un total de exactamente 40 continúa. Cuatro tarjetas de 10 horas necesitan una quinta tarjeta, de la categoría `Reuniones`. Las ejecuciones conformes tienen de 3 a 5 tarjetas y un total de 41 a 59 horas.
 
 Ambas entradas de Lisp guardan las tarjetas en una sola transacción de SQLite e imprimen un resumen. Lisp escribe el límite como `(> total 40)`: es falso para 40. En `LOOP` la prueba es `until (> total +limit+)` y va *después de* `collect`, por eso se conserva la tarjeta que cruza el límite ([L39-46](../../../src/lisp/timecards.lisp#L39-L46)). En el programa raro, cada método termina con `(> (total ledger) 40)`, y el método que devuelve verdadero detiene la cadena ([L84](../../../src/lisp-weird/timecards.lisp#L84)).
 
@@ -67,7 +67,7 @@ flowchart TD
     C --> D["suma las horas en el total"]
     D --> E["recoge una tarjeta: número, categoría, horas, total"]
     E --> F{{"¿Hasta que total ≥ 41?"}}
-    F -->|no| B
+    F -->|No| B
     F -->|Sí| G["Construye el script SQL como una cadena de texto, ejecuta sqlite3 con run-program e imprime las filas"]
 ```
 
@@ -84,14 +84,14 @@ sequenceDiagram
     participant P as punch con combinación or
     participant K as métodos card-N
     M->>P: punch en una instancia de card-1
-    P->>A: el método `around` se ejecuta primero
+    P->>A: el método around se ejecuta primero
     A->>A: vincula *sql* a un nuevo flujo de cadena de texto
     A->>P: call-next-method: la cadena de or
     loop cada método aplicable, del más específico al menos específico
         P->>K: card-N reparte una tarjeta: horas, total, impresión, INSERT en *sql*
         K-->>P: ¿el total pasa de 40?
     end
-    Note over P,K: el primer resultado verdadero termina el `or`: los métodos posteriores nunca se ejecutan
+    Note over P,K: el primer resultado verdadero termina el or: los métodos posteriores nunca se ejecutan
     P-->>A: la cadena devuelve
     A->>A: añade COMMIT, canaliza el script a sqlite3
 ```
@@ -104,11 +104,11 @@ Los programas sortean horas aleatorias. Usa las horas **15, 19, 12** para la tra
 
 ```text
 # class precedence list: CARD-1 -> CARD-2 -> CARD-3 -> CARD-4 -> CARD-5 -> LEDGER -> STANDARD-OBJECT -> SLOT-OBJECT -> T
-Meetings	15	15	DEMO ONLY
+Reuniones	15	15	DEMO ONLY
   [method of card-1 ran: total 15, returns NIL (OR goes on)]
-Coding	19	34	DEMO ONLY
+Programación	19	34	DEMO ONLY
   [method of card-2 ran: total 34, returns NIL (OR goes on)]
-Debugging	12	46	DEMO ONLY
+Depuración	12	46	DEMO ONLY
   [method of card-3 ran: total 46, returns T (OR stops)]
 # committed total=46 entries=3 DEMO ONLY
 # PUNCH had 5 OR methods and 3 ran: the class precedence list is the loop, and OR is the stop rule
@@ -138,7 +138,7 @@ Cinco métodos eran aplicables y se ejecutaron tres. La tarjeta que cruza el lí
 | **Representación** | Una lista de estructuras de tarjeta y un bucle. | Una cadena de cinco clases y un método en cada una. |
 | **Observabilidad** | Imprime la lista. | El orden existe en la jerarquía de clases. `class-precedence-list` y `compute-applicable-methods` lo revelan. |
 | **Pruebas** | El bucle es una función: pásale un estado aleatorio y compara las tarjetas. | La cadena necesita una instancia. La regla de parada es un `or` y no se puede cambiar sin editar el calificador de cada método. |
-| **Debugging** | Recorre un bucle paso a paso. | Qué método se ejecuta después depende de la herencia. Un método con el calificador equivocado produce una advertencia del compilador, no un fallo que puedas pasar por alto en tiempo de ejecución. |
+| **Depuración** | Recorre un bucle paso a paso. | Qué método se ejecuta después depende de la herencia. Un método con el calificador equivocado produce una advertencia del compilador, no un fallo que puedas pasar por alto en tiempo de ejecución. |
 | **Portabilidad** | Common Lisp ANSI, más las llamadas de SBCL para `run-program` y las variables de entorno. | También el `sb-mop:compute-applicable-methods` de SBCL para la nota de cierre. |
 | **Costo** | Un bucle y una lista. | Cinco clases definidas por una macro, que se ejecuta una sola vez. Un límite por encima de lo que pueden sumar cinco tarjetas exige más clases. |
 
@@ -163,7 +163,7 @@ La respuesta de una frase que el libro pide en B10 es la mejor prueba. *¿Qué p
 | Los métodos aplicables se ejecutan en orden de precedencia de clases, del más específico al menos específico | **garantizado** | Lo define ANSI Common Lisp. |
 | La combinación de métodos `or` integrada devuelve el primer valor que no sea `NIL` y omite el resto | **garantizado** | Una combinación de métodos estándar. Verificado: las tarjetas 4 y 5 no se ejecutaron. |
 | Un método calificado `or` en una función genérica que usa `progn` no es válido | **garantizado** | El estándar exige que los calificadores coincidan con la combinación. SBCL advierte, como muestra el paso 2 de B10. |
-| `#1=(... . #1#)` lee una lista circular, así que `(nth 4 *week*)` vuelve a ser Meetings | **garantizado** | Sintaxis estándar del lector. El programa no modifica el literal, lo que estaría indefinido. |
+| `#1=(... . #1#)` lee una lista circular, así que `(nth 4 *week*)` vuelve a ser Reuniones | **garantizado** | Sintaxis estándar del lector. El programa no modifica el literal, lo que estaría indefinido. |
 | `make-random-state t` toma la semilla del sistema operativo | **garantizado** que el estado se inicializa al azar | El origen exacto lo define la implementación. |
 | `sb-mop:compute-applicable-methods`, `sb-ext:run-program`, `sb-ext:posix-getenv` | **permitido por la implementación** | Nombres propios de SBCL. Por eso los programas necesitan SBCL y no cualquier Common Lisp. |
 | Cinco clases bastan porque cinco tarjetas de 10 horas llegan a 50 | **garantizado** | Aritmética, no Lisp. El número de clases es una *cota*. |
@@ -197,7 +197,7 @@ Responde cada pregunta con tus propias palabras antes de leer el texto en cursiv
 
 ## Lecturas adicionales
 
-- [Common Lisp](https://en.wikipedia.org/wiki/Common_Lisp) (Wikipedia): el lenguaje y su estándar.
-- [Sistema de objetos de Common Lisp](https://en.wikipedia.org/wiki/Common_Lisp_Object_System) (Wikipedia): funciones genéricas, despacho múltiple y combinación de métodos.
-- [Evaluación de cortocircuito](https://en.wikipedia.org/wiki/Short-circuit_evaluation) (Wikipedia): la idea general detrás de la parada de `or`.
+- [Common Lisp](https://es.wikipedia.org/wiki/Common_Lisp) (Wikipedia): el lenguaje y su estándar.
+- [Sistema de objetos de Common Lisp](https://es.wikipedia.org/wiki/Common_Lisp_Object_System) (Wikipedia): funciones genéricas, despacho múltiple y combinación de métodos.
+- [Evaluación de cortocircuito](https://es.wikipedia.org/wiki/Evaluaci%C3%B3n_de_cortocircuito) (Wikipedia): la idea general detrás de la parada de `or`.
 - [Flujo de control](../../informatica/03-flujo-de-control-y-continuaciones.md#flujo-de-control) y [Evaluación de cortocircuito](../../informatica/04-evaluacion-y-demanda.md#evaluación-de-cortocircuito) (este libro): los conceptos que rodean al tema.

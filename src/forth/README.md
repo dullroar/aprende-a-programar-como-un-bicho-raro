@@ -1,6 +1,6 @@
 ---
 name: "Forth"
-teaches: "que un lenguaje de pila necesita un `begin ... until` y una tubería para ser un programa completo."
+teaches: "que este programa en Forth necesita un `begin ... until` y una tubería para ser un programa completo."
 kind: idiomatic
 languages: [forth]
 lesson: "lenguajes/forth.md"
@@ -14,7 +14,7 @@ tags: [control-flow, stack-data-structure, stack-machine, transaction]
 ---
 # Forth
 
-**Te enseña:** que un lenguaje de pila necesita un `begin ... until` y una tubería para ser un programa completo.
+**Te enseña:** que este programa en Forth necesita un `begin ... until` y una tubería para ser un programa completo.
 
 > **DEMO ONLY.** Tarjetas de horas ficticias en un archivo SQLite temporal. Sin conexión con ningún sistema real de registro de horas.
 
@@ -47,14 +47,14 @@ flowchart TD
     accTitle: forth: un solo bucle begin until sobre una palabra llamada card
     accDescr: Un diagrama de flujo. La palabra main hace la preparación: abre una tubería a sqlite3 y escribe el esquema. La palabra run es un bucle begin until. Cada pasada ejecuta card, que extrae las horas, las suma a la variable total, incrementa el conteo de tarjetas, imprime la fila y envía el INSERT por la tubería. Después, over-40? deja una bandera en la pila y until la consume. Si la bandera es falsa, el bucle se repite. Si es verdadera, run termina, y main confirma la transacción, cierra la tubería e informa.
     A["main: abre la tubería a sqlite3, escribe el esquema"] --> B["run: begin"]
-    B --> C["card: extraer horas, sumar al total, incrementar tarjetas"]
+    B --> C["card: extrae las horas, las suma al total, incrementa las tarjetas"]
     C --> D["Imprime la fila; envía el INSERT por la tubería"]
     D --> E{{"over-40? deja una bandera; until la consume"}}
     E -->|false| B
     E -->|true| F["main: confirma la transacción, cierra la tubería, informa"]
 ```
 
-**Qué muestra:** Forth tiene un solo bucle ordinario, `begin ... until`. El cuerpo del bucle ejecuta `card` y después `over-40?` deja una bandera (un valor booleano) en la pila para que `until` la tome. El estado vive en dos variables, `total` y `cards`, y la pila de datos lleva valores entre palabras.
+**Qué muestra:** este programa en Forth tiene un solo bucle ordinario, `begin ... until`. El cuerpo del bucle ejecuta `card` y después `over-40?` deja una bandera (un valor booleano) en la pila para que `until` la tome. El estado vive en dos variables, `total` y `cards`, y la pila de datos lleva valores entre palabras.
 
 **Por qué importa este mecanismo:** la regla de parada es una bandera, no una condición en el encabezado del bucle. La bandera se calcula después de la tarjeta, así que la tarjeta con la que el total pasa del límite se conserva. El hermano raro [`forth-weird`](../forth-weird/README.md) no tiene `begin` ni `until`.
 

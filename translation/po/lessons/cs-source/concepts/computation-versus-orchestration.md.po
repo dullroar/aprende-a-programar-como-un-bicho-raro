@@ -15,7 +15,7 @@ msgstr "Cálculo frente a orquestación"
 #: lessons/cs-source/concepts/computation-versus-orchestration.md:6
 msgctxt "s-136e0f75b3e6-0001"
 msgid "Two jobs hide in every program. **Computation** makes new values: the sum, the stop decision, the next card. **Orchestration** decides what runs next, and in what order: the loop, the callbacks, the dispatch. When an entry says \"the regex engine does the work\" or \"tar is the loop\", the useful question is which of the two jobs it means."
-msgstr "En cada programa se esconden dos tareas. El **cálculo** produce valores nuevos: la suma, la decisión de detenerse o la siguiente tarjeta. La **orquestación** decide qué se ejecuta después y en qué orden: el bucle, las funciones de devolución de llamada (*callbacks*) o el despacho. Cuando una entrada dice \"el motor de expresiones regulares hace el trabajo\" o \"tar es el bucle\", pregunta a cuál de las dos tareas se refiere."
+msgstr "En cada programa se esconden dos tareas. El **cálculo** produce valores nuevos: la suma, la decisión de detenerse o la siguiente tarjeta. La **orquestación** decide qué se ejecuta después y en qué orden: el bucle, las retrollamadas (*callbacks*) o el despacho. Cuando una entrada dice \"el motor de expresiones regulares hace el trabajo\" o \"tar es el bucle\", pregunta a cuál de las dos tareas se refiere."
 
 #: lessons/cs-source/concepts/computation-versus-orchestration.md:8
 msgctxt "s-81ddb14d5c3d-0002"
@@ -40,7 +40,7 @@ msgstr "En ⟦MACRO_0001⟧ y ⟦MACRO_0002⟧, un lanzador se ocupa de los *ext
 #: lessons/cs-source/concepts/computation-versus-orchestration.md:13
 msgctxt "s-5276ddef8b04-0006"
 msgid "In ⟦MACRO_0001⟧ the regex engine orchestrates by matching and backtracking, and a bodiless C dispatcher computes what each callout means. ⟦MACRO_0002⟧ lets the parser orchestrate: document order is the order of execution."
-msgstr "En ⟦MACRO_0001⟧, el motor de expresiones regulares orquesta mediante coincidencias y retrocesos. Un despachador de C sin cuerpo calcula qué significa cada callout. ⟦MACRO_0002⟧ deja que el analizador sintáctico orqueste: el orden del documento determina el orden de ejecución."
+msgstr "En ⟦MACRO_0001⟧, el motor de expresiones regulares orquesta mediante coincidencias y retrocesos. Un despachador de C sin cuerpo calcula qué significa cada *callout* (llamada de salida). ⟦MACRO_0002⟧ deja que el analizador sintáctico orqueste: el orden del documento determina el orden de ejecución."
 
 #: lessons/cs-source/concepts/computation-versus-orchestration.md:14
 msgctxt "s-61430993c844-0007"
@@ -145,4 +145,4 @@ msgstr "[Separación de responsabilidades](⟦DEST_0001⟧) (Wikipedia)"
 #: lessons/cs-source/concepts/computation-versus-orchestration.md:43
 msgctxt "s-682de74a586e-0027"
 msgid "[Orchestration (computing)](⟦DEST_0001⟧)) (Wikipedia)"
-msgstr "[Orquestación (informática)](⟦DEST_0001⟧)) (Wikipedia)"
+msgstr "[Orquestación (informática)](⟦DEST_0001⟧)) (Wikipedia, en inglés)"

@@ -1,6 +1,6 @@
 ---
 id: c04-english-artifacts
-status: pending
+status: done
 depends_on: [c03-readme]
 touches:
   - learn-programming-the-weird-way.pdf
@@ -17,13 +17,18 @@ touches:
   - tools/pathmap.py
   - translation/decisions.md
   - plans/v4-es-2/steps/c04-english-artifacts.md
+  - translation/**
+  - tools/edition_checks.py
+  - tools/test_edition_checks.py
+  - tools/fixtures/edition/**
+  - tools/**
 lane: none
-gate: python3 -I tools/edition_checks.py --only E03 && python3 tools/pathmap.py --check && python3 tools/inventory.py --check && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py && git diff --check
+gate: python3 -I tools/edition_checks.py --only E03 && python3 tools/pathmap.py --check && python3 tools/inventory.py --check && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
 tier: light
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: claude sonnet
+claimed_at: "2026-12-01T13:47:40Z"
+evidence: gate passed 2026-12-01 (driver-verified)
 ---
 # Remove the English PDFs and EPUBs from the root
 

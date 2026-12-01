@@ -166,4 +166,4 @@ msgstr "[Manejo de excepciones](⟦DEST_0001⟧) (Wikipedia)"
 #: lessons/cs-source/concepts/exception-handling.md:33
 msgctxt "s-5350ed869a1f-0020"
 msgid "[Fail-fast system](⟦DEST_0001⟧) (Wikipedia)"
-msgstr "[Sistema de fallo rápido](⟦DEST_0001⟧) (Wikipedia)"
+msgstr "[Sistema de fallo rápido](⟦DEST_0001⟧) (Wikipedia, en inglés)"

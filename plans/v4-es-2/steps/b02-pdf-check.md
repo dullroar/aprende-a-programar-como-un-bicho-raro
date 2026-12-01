@@ -1,17 +1,16 @@
 ---
 id: b02-pdf-check
-status: pending
-depends_on: [b01-rebuild]
+status: done
+depends_on: [c24-last-findings]
 touches:
   - plans/v4-es-2/records/b02-pdf-check.md
   - plans/v4-es-2/steps/b02-pdf-check.md
 lane: none
 gate: test -s plans/v4-es-2/records/b02-pdf-check.md && grep -q '^result: pass$' plans/v4-es-2/records/b02-pdf-check.md
-agent: claude
-tier: light
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+agent: operator
+claimed_by: operator
+claimed_at: "2026-12-01T17:15:39Z"
+evidence: gate passed 2026-12-01 (operator step, driver-verified)
 ---
 # Look at the title pages, the contents and 12 sample pages of each PDF
 
@@ -25,6 +24,11 @@ A build that passes can still print a wrong page. This step looks at the pages.
 - Do not fix anything in this step. If a check fails, write `result: fail` and the list, and set the step `blocked` with the name of the step that owns the defect.
 - `plans/v4-es-2/records/b02-pdf-check.md`: the pages you looked at, each check and its result, and `result: pass|fail`.
 
+## Notes from the plan manager (2026-12-01)
+
+- The loop agents cannot run the PDF tools, so this is now an operator step: the plan manager starts a reader with those tools and puts the record on the plan branch. The driver runs the gate.
+- The first check is `plans/v4-es-2/records/b02-pdf-check-first.md` (result: fail). Step `c23-pdf-findings` corrects it. This step then checks the new PDFs, and checks each finding of the first record again.
+
 ## Do not change
 
 - Files outside `touches`. The `gate` command. Any fact, number, condition or warning of the book.
@@ -36,4 +40,8 @@ If you cannot finish, write "Resume notes" below. Keep the status `in_progress`.
 
 ## Resume notes
 
-(none)
+Blocked, no work done on the checks. This session runs in "don't ask" mode and denied every Bash call, even a single `pdfinfo`. The step needs `pdftoppm` and `pdftotext`, and no other tool can render or search the PDFs.
+
+Second attempt: `git status` and `ls` ran, but `pdfinfo` and `pdftotext` were denied (don't ask mode). The three PDFs exist in the repository root. Still no check done.
+
+What remains: run the whole step (images of the pages, the text checks, the record file `plans/v4-es-2/records/b02-pdf-check.md`) in a session where Bash is allowed. The three PDFs are in the repository root (rebuilt by b01).

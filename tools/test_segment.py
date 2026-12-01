@@ -128,6 +128,13 @@ class SpikeCases(unittest.TestCase):
         self.assertEqual(h.reassemble({h.segments()[0].id: "a\nb"}), "1. a\n   b\n")
 
 
+class CategoryRows(unittest.TestCase):
+    def test_row_of_a_spanish_category_and_numbers_is_not_a_segment(self):
+        """c10: `| 1 | Reuniones | 10 |` is like `| 1 | Meetings | 10 |` (a DNT word): nothing to translate. Other words still count."""
+        self.assertEqual(seg("| 1 | Reuniones | 10 |\n").segments(), [])
+        self.assertEqual(len(seg("| 1 | Programación y cuatro | 10 |\n").segments()), 1)
+
+
 class Structure(unittest.TestCase):
     def test_only_translated_line_ranges_change(self):
         text = "# Title\n\nPara one\nsecond line.\n\n```py\nprint('x')\n```\n\n| a | b |\n|---|---|\n| c | d |\n\n---\n"

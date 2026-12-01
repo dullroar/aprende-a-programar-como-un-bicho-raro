@@ -10,5 +10,5 @@ El código automodificable cambia sus propias instrucciones mientras se ejecuta.
 
 **Lee más:**
 
-- [Código automodificable](https://en.wikipedia.org/wiki/Self-modifying_code) (Wikipedia)
-- [Compilación en tiempo de ejecución](https://en.wikipedia.org/wiki/Just-in-time_compilation) (Wikipedia)
+- [Código automodificable](https://es.wikipedia.org/wiki/C%C3%B3digo_mutante) (Wikipedia)
+- [Compilación en tiempo de ejecución](https://es.wikipedia.org/wiki/Compilaci%C3%B3n_en_tiempo_de_ejecuci%C3%B3n) (Wikipedia)

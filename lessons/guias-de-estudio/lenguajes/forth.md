@@ -25,7 +25,7 @@ sandbox/container/run-image.sh src/forth
 sandbox/container/run-image.sh src/forth-weird
 ```
 
-Edita solo copias ([Cómo ejecutar los ejemplos de forma segura](../../exercises.md#ejecutar-con-seguridad)). Define `SANDBOX_TIMEOUT=30` en los ejercicios donde el bucle pueda continuar indefinidamente. Una ejecución que supere ese límite imprime `TIMEOUT after 30s`.
+Edita solo copias ([Ejecutar con seguridad](../../exercises.md#ejecutar-con-seguridad)). Define `SANDBOX_TIMEOUT=30` en los ejercicios donde el bucle pueda continuar indefinidamente. Una ejecución que supere ese límite imprime `TIMEOUT after 30s`.
 
 **Regla de predicción.** Anota la pila y el valor de `>in` que esperas antes de cada ejecución. Una traza que no predijiste enseña poco.
 
@@ -64,7 +64,7 @@ flowchart TD
     accTitle: forth: un solo bucle begin until sobre una palabra llamada card
     accDescr: Un diagrama de flujo. La palabra main hace la preparación: abre una tubería a sqlite3 y escribe el esquema. La palabra run es un bucle begin until. Cada pasada ejecuta card, que extrae las horas, las suma a la variable total, incrementa el conteo de tarjetas, imprime la fila y envía el INSERT por la tubería. Después, over-40? deja una bandera en la pila y until la consume. Si la bandera es falsa, el bucle se repite. Si es verdadera, run termina, y main confirma la transacción, cierra la tubería e informa.
     A["main: abre la tubería a sqlite3, escribe el esquema"] --> B["run: begin"]
-    B --> C["card: extraer horas, sumar al total, incrementar tarjetas"]
+    B --> C["card: extrae las horas, las suma al total, incrementa las tarjetas"]
     C --> D["Imprime la fila; envía el INSERT por la tubería"]
     D --> E{{"over-40? deja una bandera; until la consume"}}
     E -->|false| B
@@ -78,13 +78,13 @@ El primer diagrama es un bucle con una prueba de bandera. La bandera se calcula 
 ```mermaid
 flowchart TD
     accTitle: forth-weird: el intérprete de texto vuelve a leer las mismas palabras
-    accDescr: Un diagrama de flujo. El intérprete de texto de Forth lee una línea: cero cero, luego at-in fetch, luego step y luego rewind-question. Cero cero apila el número de tarjeta y el total. At-in fetch apila la posición de análisis, que es el ancla. La palabra step ejecuta una tarjeta con el ancla guardada en la pila de retorno. La palabra rewind-question crea una bandera: menos uno mientras el total no pasa de 40 y cero en cualquier otro caso. Combina la bandera con la distancia de regreso al ancla y suma el resultado a la posición de análisis. Si la bandera era verdadera, la posición de análisis vuelve al ancla y el intérprete lee step otra vez. Si era falsa, la posición de análisis no cambia y el intérprete sigue con drop, commit y report.
+    accDescr: Un diagrama de flujo. El intérprete de texto de Forth lee una línea: cero cero, luego at-in fetch, luego step y luego rewind-question. Cero cero apila el número de tarjeta y el total. At-in fetch apila la posición de lectura, que es el ancla. La palabra step ejecuta una tarjeta con el ancla guardada en la pila de retorno. La palabra rewind-question crea una bandera: menos uno mientras el total no pasa de 40 y cero en cualquier otro caso. Combina la bandera con la distancia de regreso al ancla y suma el resultado a la posición de lectura. Si la bandera era verdadera, la posición de lectura vuelve al ancla y el intérprete lee step otra vez. Si era falsa, la posición de lectura no cambia y el intérprete sigue con drop, commit y report.
     A["El intérprete lee: 0 0 #gt;in @ — la pila contiene n, el total y el ancla"] --> B["El intérprete lee la palabra step: ejecuta una tarjeta y mantiene el ancla en la pila de retorno"]
     B --> C["El intérprete lee rewind?: la bandera es -1 mientras el total no pasa de 40; en otro caso, es 0"]
-    C --> D["Distancia de vuelta al ancla Y bandera, sumada a la posición de análisis #gt;in"]
-    D --> E{{"¿Volvió la posición de análisis al ancla?"}}
-    E -->|"sí: la bandera valía -1"| B
-    E -->|"no: la bandera era 0"| F["El intérprete sigue leyendo: suelta el ancla, confirma la transacción e informa"]
+    C --> D["Distancia de vuelta al ancla combinada con la bandera, sumada a la posición de lectura #gt;in"]
+    D --> E{{"¿Volvió la posición de lectura al ancla?"}}
+    E -->|"Sí: la bandera valía -1"| B
+    E -->|"No: la bandera era 0"| F["El intérprete sigue leyendo: suelta el ancla, confirma la transacción e informa"]
 ```
 
 El segundo no tiene ninguna prueba que elija entre dos *sentencias*. La arista del bucle existe porque `>in` vuelve a fijarse en el ancla. La única "decisión" es aritmética sobre la bandera.
@@ -120,7 +120,7 @@ Fíjate en dos cosas. Primero, `>in` vale 15 después de cada `step` y 23 en cad
 | **Representación** | El estado está en dos variables con nombre. El bucle es `begin ... until`. | El estado son tres números en la pila de datos. El bucle se forma cuando el intérprete retrocede en el búfer. |
 | **Observabilidad** | Inspecciona `total @` y `cards @` en cualquier momento. | El estado existe solo como profundidad de la pila y orden: solo puedes identificar los valores por su posición en la pila. `.s` lo imprime, pero nada tiene nombre. Un efecto de pila incorrecto aparece como basura varias palabras después. |
 | **Pruebas** | Llama a `over-40?` después de establecer `total`. | La regla está dentro de `rewind?`, que necesita una pila y un `>in` activo. Pruebas la línea completa, no la regla. |
-| **Depuración** (Debugging) | Estándar: haz la traza de las variables. | El contador de programa es un dato. Un depurador que muestra la pila, pero no `>in`, no puede decir dónde leerá a continuación. |
+| **Depuración** | Estándar: haz la traza de las variables. | El contador de programa es un dato. Un depurador que muestra la pila, pero no `>in`, no puede decir dónde leerá a continuación. |
 | **Portabilidad** | Palabras de control de Forth estándar dentro de una definición. | Depende de que `>in` se pueda escribir y de que el intérprete vuelva a leer la misma línea. El programa funciona porque la entrada viene de un archivo, línea por línea. |
 | **Costo** | Normal. | Cada pasada vuelve a analizar las palabras (una búsqueda en el diccionario por palabra). Un error de tecleo en los efectos de pila da datos incorrectos en silencio, sin producir un error. |
 
@@ -163,7 +163,7 @@ Ningún comportamiento de las entradas de Forth es solo aprovechado por accident
 - **La posición de lectura como estado de control.** [COBOL](cobol.md) guarda el siguiente paso en un destino de salto. [Make y CMake](make-y-cmake.md) lo guardan en qué archivos existen y en las capturas de regex. [Tcl](tcl.md) lo guarda en un disparador de base de datos. La guía de concepto [Estado y control más allá de las variables](../conceptos/estado-y-control-mas-alla-de-las-variables.md) los compara con una sola hoja de trabajo.
 - **Memoria sin nombres.** El programa raro de [Haskell](haskell.md) también guarda su total acumulado en un lugar sin nombre: dentro de la lista de tarjetas que construye. Allí cada tarjeta lee la anterior.
 - **Relectura del texto.** [m4](m4.md) vuelve a leer sus propias expansiones (reescaneo). Es el pariente, a nivel de texto, de "leer el mismo texto otra vez". [ed y Ex](ed-y-ex.md) ejecutan líneas desde un búfer, así que su contador de programa también es un dato.
-- **Guías de concepto.** [Cómo leer programas adversariales](../conceptos/lectura-de-programas-adversariales.md) y [Diseño comparado de máquinas](../conceptos/diseno-comparativo-de-maquinas.md).
+- **Guías de concepto.** [Cómo leer programas adversariales](../conceptos/lectura-de-programas-adversariales.md) y [Diseño comparativo de máquinas](../conceptos/diseno-comparativo-de-maquinas.md).
 - **En el libro.** [Forth](../../lenguajes/forth.md), [Máquinas de pila](../../informatica/02-que-cuenta-como-maquina.md#máquinas-de-pila) y [La pila como estructura de datos](../../informatica/06-estado-mas-alla-de-las-variables.md#la-pila-como-estructura-de-datos).
 
 ## Autoevaluación
@@ -172,11 +172,11 @@ Responde cada pregunta con tus propias palabras antes de leer el texto en cursiv
 
 1. **Traza.** En el programa raro, las horas son 11, 11, 11, 11. Da la pila `( n total anchor )` después de `step` por cuarta vez y la bandera de `rewind?`. ¿El programa saca una quinta tarjeta? *(Pila `4 44 10`. La bandera es `0`, porque 44 no es menor que 41. No saca una quinta tarjeta. Los totales son 11, 22, 33, 44, y la cuarta tarjeta es aquella con la que el total pasa del límite.)*
 2. **Explica.** ¿Por qué el ancla se mantiene en la pila de retorno mientras se ejecuta `card`, y no en la pila de datos? *(`card` cambia la profundidad de la pila de datos: consume el número de tarjeta y el total, y los reemplaza. Dejar el ancla en la pila de retorno la aparta del camino, y `step` la recupera con `r>`.)*
-3. **Transfiere.** El contador de programa de la máquina rara (*weird machine*: la máquina que el programa raro forma con sus propias piezas) es `>in`. Nombra el contador de programa (o lo más parecido a uno) de la entrada rara de COBOL y de la de Make. *(COBOL: el destino actual de `GO TO` en `NEXT-CARD`, más el paso normal de un párrafo al siguiente. Make: el conjunto de archivos `.tc-N.mk` que existen, que decide si Make se reinicia. La guía de concepto sobre estado y control desarrolla ambos.)*
+3. **Transfiere.** El contador de programa de la máquina rara (*weird machine*: un cómputo no previsto que surge de las piezas de un programa) es `>in`. Nombra el contador de programa (o lo más parecido a uno) de la entrada rara de COBOL y de la de Make. *(COBOL: el destino actual de `GO TO` en `NEXT-CARD`, más el paso normal de un párrafo al siguiente. Make: el conjunto de archivos `.tc-N.mk` que existen, que decide si Make se reinicia. La guía de concepto sobre estado y control desarrolla ambos.)*
 4. **Evidencia.** Un revisor dice: "Solo la posición del ancla determina si el bucle se detiene". Diseña una prueba que pueda fallar. Compara dos ediciones. Predice cuál impide que el bucle se detenga. *(Mueve `0 0` después de `>in @`: el estado se reinicia en cada pasada y el bucle no se detiene. Mueve `0 0` a una línea propia anterior: sigue superando la comprobación. Ejecuta ambas con `SANDBOX_TIMEOUT=30`.)*
 
 ## Lecturas adicionales
 
-- [Forth (lenguaje de programación)](https://en.wikipedia.org/wiki/Forth_(programming_language)) (Wikipedia): la historia del lenguaje, las dos pilas y el diccionario.
-- [Máquina de pila](https://en.wikipedia.org/wiki/Stack_machine) (Wikipedia): por qué una pila puede ser toda la memoria de un programa.
+- [Forth (lenguaje de programación)](https://es.wikipedia.org/wiki/Forth) (Wikipedia): la historia del lenguaje, las dos pilas y el diccionario.
+- [Máquina de pila](https://es.wikipedia.org/wiki/M%C3%A1quina_de_pila) (Wikipedia): por qué una pila puede ser toda la memoria de un programa.
 - [Máquinas de pila](../../informatica/02-que-cuenta-como-maquina.md#máquinas-de-pila) y [El contador de programa](../../informatica/03-flujo-de-control-y-continuaciones.md#el-contador-de-programa) (este libro): las dos ideas que este programa une.

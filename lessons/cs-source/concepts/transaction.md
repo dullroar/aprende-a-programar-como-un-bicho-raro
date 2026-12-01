@@ -34,8 +34,8 @@ sequenceDiagram
 - **Úsalo cuando:** cambies datos almacenados en varios pasos.
 - **Evítalo cuando:** la transacción retendría bloqueos durante mucho tiempo. Los efectos fuera de la base de datos, como un correo o la escritura de un archivo, permanecen después de la reversión.
 
-**Más información:**
+**Lee más:**
 
-- [Transacción de base de datos](https://en.wikipedia.org/wiki/Database_transaction) (Wikipedia)
-- [ACID](https://en.wikipedia.org/wiki/ACID) (Wikipedia)
-- [Confirmación (gestión de datos)](https://en.wikipedia.org/wiki/Commit_(data_management)) (Wikipedia)
+- [Transacción de base de datos](https://es.wikipedia.org/wiki/Transacci%C3%B3n_(inform%C3%A1tica)) (Wikipedia)
+- [ACID](https://es.wikipedia.org/wiki/ACID) (Wikipedia)
+- [Confirmación (gestión de datos)](https://en.wikipedia.org/wiki/Commit_(data_management)) (Wikipedia, en inglés)

@@ -4,6 +4,12 @@ Entradas: [`src/haskell`](../../src/haskell/README.md) (una función pura) y [`s
 
 Para una ruta de lectura avanzada con trazas y experimentos, consulta la [guía de estudio de Haskell](../guias-de-estudio/lenguajes/haskell.md).
 
+**Al terminar esta lección, podrás:**
+
+- Predecir cuándo se disparan los efectos de una lista perezosa: leer la lista hace el trabajo.
+- Explicar por qué `take 1 over` dispara un efecto más de lo que podrías esperar.
+- Explicar por qué los efectos cuyo momento depende del consumidor son difíciles de probar y poco seguros de compartir.
+
 ## Qué hace especial a Haskell
 
 Haskell es **perezoso**: un valor se calcula solo cuando algo lo demanda. La entrada ordinaria usa eso para una regla de parada que no es una condición de bucle, sino *cuánto eliges leer de una lista*.
@@ -17,7 +23,7 @@ Haskell es **perezoso**: un valor se calcula solo cuando algo lo demanda. La ent
 
 ## La E/S perezosa como flujo de control
 
-### Contempla la monstruosidad
+### Contempla el engendro
 
 ```bash
 sandbox/container/run-image.sh src/haskell-weird
@@ -43,9 +49,9 @@ La regla de parada es [`untilOver40` (L82-83)](../../src/haskell-weird/timecards
 
 Etiquetas: la pereza de `span` es comportamiento **garantizado** por la semántica del lenguaje. El orden de `unsafeInterleaveIO` es comportamiento **permitido por la implementación**: el programa es correcto porque la tarjeta n no puede forzarse antes que la tarjeta n-1, no porque el evaluador prometa un orden.
 
-### Haz esto en producción y estás despedido
+### Haz esto en producción y te despiden
 
-- **La historia de guerra del propio README.** El primer borrador contaba con `let entries = length cards`, y el programa imprimió `# committed total=Meetings 12 12 ...` y luego falló con "handle is closed". Como `let` era perezoso, nada forzó las tarjetas hasta que se imprimió el resumen, cuando la tubería ya estaba cerrada. Los efectos de las tarjetas se dispararon *durante la salida de `show`*. La solución: [L144](../../src/haskell-weird/timecards.hs#L144) `entries <- evaluate (length cards)`.
+- **La historia de guerra del propio README.** El primer borrador contaba con `let entries = length cards`, y el programa imprimió `# committed total=Reuniones 12 12 ...` y luego falló con "handle is closed". Como `let` era perezoso, nada forzó las tarjetas hasta que se imprimió el resumen, cuando la tubería ya estaba cerrada. Los efectos de las tarjetas se dispararon *durante la salida de `show`*. La solución: [L144](../../src/haskell-weird/timecards.hs#L144) `entries <- evaluate (length cards)`.
 - **`lazily` debe diferir su propia coincidencia de patrón.** Si el `case` se ejecuta antes de `unsafeInterleaveIO`, forzarlo necesita `before`, que necesita `cards`, que todavía no existe: `<<loop>>`.
 - **`take 1 over` dispara un efecto más.** Hay que leer la tarjeta que cruza el tope para ver que lo cruza, así que se escribe su fila. La pereza hace visible el error por uno.
 - **Pruebas y concurrencia.** Los efectos cuyo momento depende del consumidor no se pueden probar sin el consumidor, y no se pueden compartir de forma segura.
@@ -68,14 +74,14 @@ Consulta los [ejercicios](../exercises.md#b2-haskell-rompe-la-pereza-verificado)
 
 ## Lo raro junto a lo aburrido
 
-[`haskell`](../../src/haskell/README.md) es una función pura más cómo viaja el dato: es fácil de probar y razonar. [`haskell-weird`](../../src/haskell-weird/README.md) pone los efectos dentro de la estructura de datos. La versión rara revela algo que la idiomática oculta: una lista perezosa es un *programa que espera ser leído*.
+[`haskell`](../../src/haskell/README.md) es una función pura más plomería: es fácil de probar y razonar. [`haskell-weird`](../../src/haskell-weird/README.md) pone los efectos dentro de la estructura de datos. La versión rara revela algo que la idiomática oculta: una lista perezosa es un *programa que espera ser leído*.
 
 ## ¿En qué circunstancias esta idea terrible se volvería razonable?
 
 Dentro de una biblioteca que implementa el procesamiento perezoso de flujos y que se ha probado cuidadosamente para comprobar el orden. No en el código de aplicación, donde `evaluate`, la entrada y salida estricta y las bibliotecas de procesamiento de flujos dan los mismos resultados sin sorpresas.
 
 <!-- BEGIN GENERATED program-flow:languages/haskell.md -->
-## Cómo corre cada programa
+## Cómo se ejecuta cada programa
 
 Cada imagen de abajo es la sección `## Flujo del programa` del README de una entrada, copiada aquí por la compilación. Muestra cómo ese programa hace el trabajo: lo que el lenguaje, el entorno de ejecución o la herramienta hacen en realidad. [La introducción](../introduccion.md#qué-hace-el-reto) muestra qué pide el reto y en qué se distinguen las entradas.
 
@@ -129,8 +135,8 @@ sequenceDiagram
 **Por qué importa este mecanismo:** este es un flujo de control dirigido por la demanda y con efectos secundarios, y solo es seguro por cómo están enlazadas las celdas. `unsafeInterleaveIO` se llama *unsafe* por una razón: el orden de los efectos ahora depende del orden de la demanda. La misma evaluación perezosa sin efectos aparece en la entrada simple de [`haskell`](../../src/haskell/README.md).
 <!-- END GENERATED program-flow:languages/haskell.md -->
 
-## Ciencias de la computación detrás de esta página
+## La informática detrás de esta página
 
 <!-- BEGIN GENERATED concepts:languages/haskell.md -->
-Las ideas de ciencias de la computación detrás de esta página: [Flujo de control](../informatica/03-flujo-de-control-y-continuaciones.md#flujo-de-control), [Estrategias de evaluación](../informatica/04-evaluacion-y-demanda.md#estrategias-de-evaluación), [Evaluación perezosa](../informatica/04-evaluacion-y-demanda.md#evaluación-perezosa), [Iteradores y generadores](../informatica/04-evaluacion-y-demanda.md#iteradores-y-generadores), [Transparencia referencial](../informatica/04-evaluacion-y-demanda.md#transparencia-referencial), [Funciones de primera clase y de orden superior](../informatica/04-evaluacion-y-demanda.md#funciones-de-primera-clase-y-de-orden-superior), [Monoides y plegados](../informatica/04-evaluacion-y-demanda.md#monoides-y-plegados), [Estado](../informatica/06-estado-mas-alla-de-las-variables.md#estado), [Efectos secundarios](../informatica/07-efectos-errores-y-confirmacion.md#efectos-secundarios), [Mónadas y sistemas de efectos](../informatica/07-efectos-errores-y-confirmacion.md#mónadas-y-sistemas-de-efectos).
+Las ideas de la informática detrás de esta página: [Flujo de control](../informatica/03-flujo-de-control-y-continuaciones.md#flujo-de-control), [Estrategias de evaluación](../informatica/04-evaluacion-y-demanda.md#estrategias-de-evaluación), [Evaluación perezosa](../informatica/04-evaluacion-y-demanda.md#evaluación-perezosa), [Iteradores y generadores](../informatica/04-evaluacion-y-demanda.md#iteradores-y-generadores), [Transparencia referencial](../informatica/04-evaluacion-y-demanda.md#transparencia-referencial), [Funciones de primera clase y de orden superior](../informatica/04-evaluacion-y-demanda.md#funciones-de-primera-clase-y-de-orden-superior), [Monoides y plegados](../informatica/04-evaluacion-y-demanda.md#monoides-y-plegados), [Estado](../informatica/06-estado-mas-alla-de-las-variables.md#estado), [Efectos secundarios](../informatica/07-efectos-errores-y-confirmacion.md#efectos-secundarios), [Mónadas y sistemas de efectos](../informatica/07-efectos-errores-y-confirmacion.md#mónadas-y-sistemas-de-efectos).
 <!-- END GENERATED concepts:languages/haskell.md -->

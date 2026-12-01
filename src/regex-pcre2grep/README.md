@@ -3,13 +3,13 @@ name: "pcre2grep"
 teaches: "que los códigos de salida de un programa pueden dirigir el flujo de control."
 kind: weird
 languages: [pcre2, regex]
-lesson: "lenguajes/regex.md#pcre2grep-códigos-de-salida-como-flujo-de-control"
+lesson: "lenguajes/regex.md#pcre2grep-estados-de-salida-como-flujo-de-control"
 loop-by: backtracking-search
 evaluation: search
 assurance: implementation-permitted
 pairs-with: regex-pcre2
-machine: "Una búsqueda con retroceso que ejecuta un programa por cada callout"
-state: "Filas de SQLite y el código de salida de cada callout"
+machine: "Una búsqueda con retroceso que ejecuta un programa por cada *callout* (llamada de salida)"
+state: "Filas de SQLite y el código de salida de cada *callout*"
 tags: [backtracking, cut, exit-status, integrity-constraint, portability, regular-expression, side-effect]
 analogies: [callback]
 ---
@@ -17,11 +17,11 @@ analogies: [callback]
 
 **Te enseña:** que los códigos de salida de un programa pueden dirigir el flujo de control.
 
-Aquí el "anfitrión" es un `pcre2grep` estándar y una línea de comandos. No hay C, ni Perl, ni despachador que escribir: las cadenas de texto de callout del patrón nombran los programas que se ejecutan, y los **códigos de salida de esos programas dirigen la coincidencia**. Luego la coincidencia **devuelve falso**. Sigue el plan del reto de expresiones regulares (eliminado desde entonces; está en el historial de git como `plans/regex.md`). **DEMO ONLY**: los registros son ficticios y van a un archivo SQLite desechable, sin conexión con ningún sistema real de registro de horas.
+Aquí el "anfitrión" es un `pcre2grep` estándar y una línea de comandos. No hay C, ni Perl, ni despachador que escribir: las cadenas de texto de *callout* del patrón nombran los programas que se ejecutan, y los **códigos de salida de esos programas dirigen la coincidencia**. Luego la coincidencia **devuelve falso**. Sigue el plan del reto de expresiones regulares (eliminado desde entonces; está en el historial de git como `plans/regex.md`). **DEMO ONLY**: los registros son ficticios y van a un archivo SQLite desechable, sin conexión con ningún sistema real de registro de horas.
 
 ## Ejecútalo
 
-Ubuntu compila su propio `pcre2grep` *sin* scripts de callout, así que necesitas una compilación del proyecto original. En un intérprete de comandos (*shell*) desechable (el programa donde escribes comandos):
+Ubuntu compila su propio `pcre2grep` *sin* scripts de *callout*, así que necesitas una compilación del proyecto original. En un intérprete de comandos (*shell*) desechable (el programa donde escribes comandos):
 
 ```bash
 sudo apt install -y build-essential sqlite3
@@ -42,7 +42,7 @@ PCRE2GREP=~/.local/bin/pcre2grep ./timecards.sh    # or put ~/.local/bin first o
 PCRE2GREP=~/.local/bin/pcre2grep ./check.sh        # 25 runs, asserts the rules below
 ```
 
-`timecards.sh` rechaza (termina con código de salida 2 y muestra un mensaje) un `pcre2grep` que no tiene scripts de callout, así que un binario equivocado no puede fallar en silencio. Los registros van a `$XDG_DATA_HOME/RegexPcre2grep/demo-timecards.db` (por defecto `~/.local/share/RegexPcre2grep/`). Elimina ese directorio para empezar de nuevo. Una ejecución se ve así, seguida de un pulso de tres segundos en una terminal real:
+`timecards.sh` rechaza (termina con código de salida 2 y muestra un mensaje) un `pcre2grep` que no tiene scripts de *callout*, así que un binario equivocado no puede fallar en silencio. Los registros van a `$XDG_DATA_HOME/RegexPcre2grep/demo-timecards.db` (por defecto `~/.local/share/RegexPcre2grep/`). Elimina ese directorio para empezar de nuevo. Una ejecución se ve así, seguida de un pulso de tres segundos en una terminal real:
 
 ```text
 # DEMO ONLY run 1
@@ -65,7 +65,7 @@ Requisito previo: Docker, configurado una sola vez como se describe en [`SANDBOX
 sandbox/container/run-image.sh src/regex-pcre2grep
 ```
 
-Compila el [`Dockerfile`](Dockerfile) de esta carpeta y ejecuta el resultado sin red, con un sistema de archivos de solo lectura y el usuario `nobody`. Después imprime la salida y una vista de solo lectura de las filas que escribió. La imagen contiene un `pcre2grep` con callouts habilitados (compilado a partir de la versión fijada de PCRE2 en la imagen de la cadena de herramientas) y sqlite3 sobre un Ubuntu mínimo.
+Compila el [`Dockerfile`](Dockerfile) de esta carpeta y ejecuta el resultado sin red, con un sistema de archivos de solo lectura y el usuario `nobody`. Después imprime la salida y una vista de solo lectura de las filas que escribió. La imagen contiene un `pcre2grep` con *callouts* habilitados (compilado a partir de la versión fijada de PCRE2 en la imagen de la cadena de herramientas) y sqlite3 sobre un Ubuntu mínimo.
 
 ## Flujo del programa
 
@@ -78,20 +78,20 @@ flowchart TD
     C --> D["Callout de compuerta: sqlite3 inserta un total <= 40 en una columna con CHECK ok = 1"]
     D --> E{{"Código de salida de sqlite3"}}
     E -->|"0: la fila se acepta"| F["La alternancia coincide con el siguiente nombre de categoría en la cinta"]
-    F --> G["Llamada del libro: sqlite3 sortea las horas, inserta la fila y la imprime"]
+    F --> G["Llamada de book: sqlite3 sortea las horas, inserta la fila y la imprime"]
     G --> C
     E -->|"distinto de cero: la restricción falló y la rama queda vetada"| H["El cuantificador se detiene, COMMIT prohíbe reintentar"]
     H --> I["Callout de resumen y después el pulso si test -t 1 tiene éxito"]
     I --> J["FAIL: la coincidencia devuelve false después de todo el trabajo"]
 ```
 
-**Qué muestra:** una cadena de texto de callout que empieza con una ruta ejecuta un programa. El estado de salida 0 permite que la coincidencia continúe, y cualquier otro estado hace fallar esa rama. Así, cada decisión del programa es un estado de salida de `sqlite3`. Una violación de restricción (el total pasa de 40) es la regla de parada.
+**Qué muestra:** una cadena de texto de *callout* que empieza con una ruta ejecuta un programa. El estado de salida 0 permite que la coincidencia continúe, y cualquier otro estado hace fallar esa rama. Así, cada decisión del programa es un estado de salida de `sqlite3`. Una violación de restricción (el total pasa de 40) es la regla de parada.
 
 **Por qué importa este mecanismo:** `pcre2grep` no es un entorno de ejecución de un lenguaje, pero tiene un límite de proceso dentro del comparador. El motor le hace una pregunta a un programa externo y retrocede según la respuesta. Compara [`regex-pcre2`](../regex-pcre2/README.md), donde la pregunta es una llamada a una función en el mismo proceso.
 
 ## Cómo funciona el truco
 
-`pcre2grep` admite dos tipos de cadena de texto de callout. `(?C{|text$n})` repite texto. `(?C{/abs/path/prog|arg|arg})` ejecuta un programa: **el código de salida 0 deja que la coincidencia continúe; cualquier otro código de salida, o un programa que no se puede ejecutar, hace fallar esa rama y el motor retrocede.** El sujeto es una "cinta" de una sola línea: `ReunionesProgramaciónDepuraciónAprendizaje` seguido de 60 tonos de gris de tres dígitos.
+`pcre2grep` admite dos tipos de cadena de texto de *callout*. `(?C{|text$n})` repite texto. `(?C{/abs/path/prog|arg|arg})` ejecuta un programa: **el código de salida 0 deja que la coincidencia continúe; cualquier otro código de salida, o un programa que no se puede ejecutar, hace fallar esa rama y el motor retrocede.** El sujeto es una "cinta" de una sola línea: `ReunionesProgramaciónDepuraciónAprendizaje` seguido de 60 tonos de gris de tres dígitos.
 
 | Pieza | Rol |
 | --- | --- |
@@ -108,15 +108,15 @@ El código de salida es todo el truco. El `random()` de SQLite y la aritmética 
 
 ## Qué hace cumplir `check.sh`
 
-`check.sh` comprueba que `timecards.sh` no tiene ninguna palabra clave de bucle y ejecuta exactamente un `pcre2grep`. Los callouts solo pueden ejecutar `/bin/sleep`, `/usr/bin/sqlite3` y `/usr/bin/test`, nunca un intérprete de comandos (*shell*, el programa que recibe y ejecuta comandos escritos) ni un intérprete. Si se instala un `pcre2grep` sin soporte de callouts, el script debe rechazarlo con el código de salida 2. Después ejecuta el programa 25 veces. Una copia del script en la que cada tarjeta vale 10 horas debe repartir cinco filas (la quinta `Reuniones`, total de 50), lo que demuestra que un total de exactamente 40 continúa. Cada ejecución debe imprimir la línea "returns false", tantas filas como entradas tenga, de 10 a 19 horas y la regla de parada correcta (el total antes de la última tarjeta es como máximo 40, así que un total de exactamente 40 continúa, y el total después de ella pasa de 40; de tres a cinco entradas). El error de la regla de parada debe aparecer en stderr exactamente una vez cuando el total pasa de 40 y nunca en otro caso, y no debe escribirse nada más en stderr. SQLite debe coincidir con la salida, la base de datos debe contener 25 ejecuciones y ninguna fila de prueba, y se debe rechazar una fila que no sea de demostración.
+`check.sh` comprueba que `timecards.sh` no tiene ninguna palabra clave de bucle y ejecuta exactamente un `pcre2grep`. Los *callouts* solo pueden ejecutar `/bin/sleep`, `/usr/bin/sqlite3` y `/usr/bin/test`, nunca un intérprete de comandos (*shell*, el programa que recibe y ejecuta comandos escritos) ni un intérprete. Si se instala un `pcre2grep` sin soporte de *callouts*, el script debe rechazarlo con el código de salida 2. Después ejecuta el programa 25 veces. Una copia del script en la que cada tarjeta vale 10 horas debe repartir cinco filas (la quinta `Reuniones`, total de 50), lo que demuestra que un total de exactamente 40 continúa. Cada ejecución debe imprimir la línea "returns false", tantas filas como entradas tenga, de 10 a 19 horas y la regla de parada correcta (el total antes de la última tarjeta es como máximo 40, así que un total de exactamente 40 continúa, y el total después de ella pasa de 40; de tres a cinco entradas). El error de la regla de parada debe aparecer en stderr exactamente una vez cuando el total pasa de 40 y nunca en otro caso, y no debe escribirse nada más en stderr. SQLite debe coincidir con la salida, la base de datos debe contener 25 ejecuciones y ninguna fila de prueba, y se debe rechazar una fila que no sea de demostración.
 
 ## Trampas que conviene conocer
 
-- **El estado no puede vivir en el patrón.** `pcre2grep` no tiene variables, así que el total acumulado vive en SQLite y cada callout lo vuelve a leer. Así, la aritmética es tarea del programa auxiliar, no de PCRE2; el patrón aporta el bucle, el orden, la ramificación y el fallo.
+- **El estado no puede vivir en el patrón.** `pcre2grep` no tiene variables, así que el total acumulado vive en SQLite y cada *callout* lo vuelve a leer. Así, la aritmética es tarea del programa auxiliar, no de PCRE2; el patrón aporta el bucle, el orden, la ramificación y el fallo.
 - **Esta vez no hay transacción.** Cada auxiliar es su propio proceso `sqlite3`, así que cada sentencia se confirma de inmediato y nada se puede revertir. A diferencia de la transacción única del recorrido de Perl, aquí "rama abandonada, los efectos secundarios se quedan" es literal: las filas ya están en la base de datos antes de que falle la coincidencia.
-- **Los callouts necesitan rutas absolutas.** `pcre2grep` usa `fork` y `execv`, que no buscan en `PATH`. Un `true` o `sleep` sin ruta es en silencio un callout fallido, indistinguible de una rama vetada. Por eso `check.sh` fija la lista de programas.
-- **Salvaguarda.** Los callouts solo pueden ejecutar `/usr/bin/sqlite3`, `/usr/bin/test` y `/bin/sleep`, cada uno con una lista fija de argumentos. `check.sh` falla si aparece cualquier otro programa, en particular un intérprete de comandos (*shell*, el programa que lee comandos escritos y los ejecuta) o un intérprete. El único valor que se interpola en SQL es `$1`, uno de los cuatro nombres de categoría fijos de la cinta.
-- **El anfitrión no es insignificante.** `timecards.sh` busca un `pcre2grep` con soporte de callouts, crea y entra en el directorio temporal de trabajo y pasa la cinta por una tubería a un solo comando `pcre2grep`. No tiene ningún bucle y no decide nada, pero sí contiene una cinta literal de 60 tonos (la rampa de brillo del pulso, precalculada) y una guarda parecida a `if`. La afirmación honesta es "sin código propio", no "sin intérprete de comandos (*shell*, el programa que lee y ejecuta comandos)".
+- **Los *callouts* necesitan rutas absolutas.** `pcre2grep` usa `fork` y `execv`, que no buscan en `PATH`. Un `true` o `sleep` sin ruta es en silencio un *callout* fallido, indistinguible de una rama vetada. Por eso `check.sh` fija la lista de programas.
+- **Salvaguarda.** Los *callouts* solo pueden ejecutar `/usr/bin/sqlite3`, `/usr/bin/test` y `/bin/sleep`, cada uno con una lista fija de argumentos. `check.sh` falla si aparece cualquier otro programa, en particular un intérprete de comandos (*shell*, el programa que lee comandos escritos y los ejecuta) o un intérprete. El único valor que se interpola en SQL es `$1`, uno de los cuatro nombres de categoría fijos de la cinta.
+- **El anfitrión no es insignificante.** `timecards.sh` busca un `pcre2grep` con soporte de *callouts*, crea y entra en el directorio temporal de trabajo y pasa la cinta por una tubería a un solo comando `pcre2grep`. No tiene ningún bucle y no decide nada, pero sí contiene una cinta literal de 60 tonos (la rampa de brillo del pulso, precalculada) y una guarda parecida a `if`. La afirmación honesta es "sin código propio", no "sin intérprete de comandos (*shell*, el programa que lee y ejecuta comandos)".
 - **No es seguro para la concurrencia.** Una ejecución se identifica como `max(id)` en la tabla `runs`, así que dos ejecuciones simultáneas interferirían entre sí. Es un juguete.
 - **La semana ISO se calcula con aritmética de fechas de SQLite**, porque el SQLite de Ubuntu 24.04 (3.45) no tiene `%G`/`%V`. Como en las otras versiones, el año ISO puede diferir del año calendario cerca de Año Nuevo.
 - Solo probé la compilación de `10.49` indicada arriba. No probé otras versiones de PCRE2 ni otras opciones de configuración.

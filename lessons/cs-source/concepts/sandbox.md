@@ -12,5 +12,5 @@ Un entorno aislado (*sandbox*) es un espacio que limita el acceso al sistema anf
 
 **Lee más:**
 
-- [Entorno aislado (seguridad informática)](https://en.wikipedia.org/wiki/Sandbox_(computer_security)) (Wikipedia)
-- [Virtualización a nivel del sistema operativo](https://en.wikipedia.org/wiki/Operating-system-level_virtualization), la idea detrás de los contenedores (Wikipedia)
+- [Entorno aislado (seguridad informática)](https://es.wikipedia.org/wiki/Aislamiento_de_procesos) (Wikipedia)
+- [Virtualización a nivel del sistema operativo](https://es.wikipedia.org/wiki/Virtualizaci%C3%B3n_a_nivel_de_sistema_operativo), la idea detrás de los contenedores (Wikipedia)

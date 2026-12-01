@@ -34,7 +34,7 @@ function sql_quote(text) {
     return "'" text "'"
 }
 
-# 10..19.  rand() está en [0,1), así que int() de eso por 10 da 0..9.
+# 10..19.  rand() está en [0,1), así que int(rand() * 10) da 0..9.
 function random_hours() {
     return HOURS_MIN + int(rand() * (HOURS_MAX - HOURS_MIN + 1))
 }

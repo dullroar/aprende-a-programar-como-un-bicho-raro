@@ -1,6 +1,6 @@
 ---
 id: c18-humor
-status: pending
+status: done
 depends_on: [c17-example-comments]
 touches:
   - lessons/**
@@ -20,12 +20,20 @@ touches:
   - tools/humor_register.py
   - plans/v4-es-2/records/c18-humor.md
   - plans/v4-es-2/steps/c18-humor.md
+  - translation/edition-blocks.yaml
+  - translation/**
+  - tools/edition_checks.py
+  - tools/test_edition_checks.py
+  - tools/fixtures/edition/**
+  - tools/**
+  - plans/v4-es-2/records/**
+  - memory/**
 lane: none
-gate: test -s plans/v4-es-2/records/c18-humor.md && python3 -I tools/humor_register.py --check && python3 -I tools/edition_checks.py --only E04,E05,E14 && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py && git diff --check
+gate: test -s plans/v4-es-2/records/c18-humor.md && python3 -I tools/humor_register.py --check && python3 -I tools/edition_checks.py --only E04,E05,E06 && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: claude sonnet
+claimed_at: "2026-12-01T14:49:35Z"
+evidence: gate passed 2026-12-01 (driver-verified)
 ---
 # Apply the approved humor wordings and review the humor register
 
@@ -60,6 +68,12 @@ Finding F17. Decision D10 in `plans/v4-es-2/records/d01-decisions.md`. Apply onl
 
 Set `status: done`. Fill `evidence` with the gate command, the result and the date.
 If you cannot finish, write "Resume notes" below. Keep the status `in_progress`.
+
+## Notes from the plan manager (2026-11-30)
+
+- The gate of this step was changed. A check of `tools/edition_checks.py` that covers the whole repository can pass only after the last step that owns it. The gate now names only the checks that can pass when this step ends.
+- Still run `python3 -I tools/edition_checks.py --only <the checks in the step text>` while you work, and clear every failure that is in the files of this step. Failures in files of later steps stay.
+- This step is the last one that owns check E06 (banned forms). When this step ends, E06 must report 0 for the whole repository. Fix what earlier steps left, with `translation/edition-terms.yaml`.
 
 ## Resume notes
 

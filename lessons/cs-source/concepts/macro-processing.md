@@ -12,7 +12,7 @@ flowchart TB
     IN(["Texto de entrada de datos: LOOP(3)"]) --> SC["El analizador lee el texto"]
     SC --> Q{{"¿Llamada a una macro?"}}
     Q -->|"no: copiar"| OUT(["Salida de texto simple"])
-    Q -->|"sí"| EX["Expansor: cuerpo, luego LOOP(2)"]
+    Q -->|"Sí"| EX["Expansor: cuerpo, luego LOOP(2)"]
     EX -->|"se vuelve a leer el texto expandido"| SC
 ```
 
@@ -23,6 +23,6 @@ La flecha importante es la que vuelve atrás. El expansor no se limita a imprimi
 
 **Lee más:**
 
-- [Macro (informática)](https://en.wikipedia.org/wiki/Macro_(computer_science)) (Wikipedia)
-- [M4 (lenguaje de programación)](https://en.wikipedia.org/wiki/M4_(computer_language)) (Wikipedia)
-- [Macro higiénica](https://en.wikipedia.org/wiki/Hygienic_macro) (Wikipedia)
+- [Macro (informática)](https://es.wikipedia.org/wiki/Macro) (Wikipedia)
+- [M4 (lenguaje de programación)](https://es.wikipedia.org/wiki/M4_(lenguaje_de_programaci%C3%B3n)) (Wikipedia)
+- [Macro higiénica](https://en.wikipedia.org/wiki/Hygienic_macro) (Wikipedia, en inglés)

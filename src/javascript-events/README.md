@@ -88,7 +88,7 @@ sequenceDiagram
         alt el total es 40 o menos
             E->>Q: setImmediate: generar después
         else el total pasa de 40
-            E->>D: finished, nested: COMMIT, close
+            E->>D: finished, anidado: COMMIT, cierre
         end
     end
 ```
@@ -117,7 +117,7 @@ sequenceDiagram
 
 ### Dos tipos de "luego"
 
-La documentación de Node.js dice lo mismo en dos lugares: [`events`](https://nodejs.org/api/events.html) para `emit()` y la guía sobre el [bucle de eventos, los temporizadores y `process.nextTick()`](https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick) para `setImmediate()`.
+La documentación de Node.js (en inglés) dice lo mismo en dos lugares: [`events`](https://nodejs.org/api/events.html) para `emit()` y la guía sobre el [bucle de eventos, los temporizadores y `process.nextTick()`](https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick) para `setImmediate()`.
 
 Esta es la lección. La tabla dice *ahora* en algunas filas y *en un turno posterior* en otras, y no son lo mismo.
 
@@ -142,7 +142,7 @@ El `>` es "llamadas, dentro". Un turno es todo lo que ocurre entre dos regresos 
 
 ### Cuando un escuchador de eventos lanza una excepción
 
-Un escuchador de eventos que lanza una excepción la envía *hacia arriba*, a través de `emit()`, hasta quien lo llamó. Aquí sería una función de devolución de llamada (*callback*): una función que se entrega a otro código para que la invoque después. Nadie la espera, así que la excepción terminaría el proceso. Por eso cada escuchador de eventos va envuelto: el envoltorio captura la excepción y emite `failed`. El escuchador de eventos de `failed` revierte la transacción, cierra la base de datos, detiene el temporizador, imprime **un** mensaje y elimina **todos** los escuchadores de eventos, incluido él mismo. Un segundo fallo no encuentra a nadie a quien avisar, así que un fallo se informa exactamente una vez.
+Un escuchador de eventos que lanza una excepción la envía *hacia arriba*, a través de `emit()`, hasta quien lo llamó. Aquí sería una retrollamada (*callback*): una función que se entrega a otro código para que la invoque después. Nadie la espera, así que la excepción terminaría el proceso. Por eso cada escuchador de eventos va envuelto: el envoltorio captura la excepción y emite `failed`. El escuchador de eventos de `failed` revierte la transacción, cierra la base de datos, detiene el temporizador, imprime **un** mensaje y elimina **todos** los escuchadores de eventos, incluido él mismo. Un segundo fallo no encuentra a nadie a quien avisar, así que un fallo se informa exactamente una vez.
 
 Node trata el nombre de evento `error` de forma especial: `emit('error', e)` sin ningún escuchador de eventos *lanza* `e`. Este programa registra un escuchador de eventos que convierte un `error` suelto en `failed`, así que solo tiene una forma de fallar. Después de que el programa elimina todos los escuchadores de eventos, un `error` que nadie escucha lanza de nuevo, y el laboratorio también lo comprueba.
 
@@ -192,7 +192,7 @@ Un `EventEmitter` sirve para un programa que *reacciona*: un servidor oye una pe
 
 - **Cuando una llamada a función simple dice lo mismo.** `card-created` tiene exactamente un escuchador de eventos, y siempre es el mismo. Reemplaza el evento por una llamada y el programa queda más corto y un depurador puede recorrerlo paso a paso. Un evento se justifica cuando *más de una* parte puede tener interés, o cuando el emisor no debe saber quién escucha.
 - **Cuando necesitas que el orden sea evidente.** El orden del trabajo vive en los nombres de los eventos y en el orden en que se registraron los escuchadores de eventos. Un lector debe buscar cada `emit` para saber qué sigue a qué.
-- **Cuando los errores importan.** Un error lanzado en un escuchador de eventos llega a quien llama a `emit()`. Ese llamador puede ser una función de devolución de llamada (*callback*, una función que pasas a otro código para que la llame después) que nadie espera. Para evitarlo, este programa necesita un envoltorio alrededor de cada escuchador de eventos.
+- **Cuando los errores importan.** Un error lanzado en un escuchador de eventos llega a quien llama a `emit()`. Ese llamador puede ser una retrollamada (*callback*, una función que pasas a otro código para que la llame después) que nadie espera. Para evitarlo, este programa necesita un envoltorio alrededor de cada escuchador de eventos.
 - **Cuando el productor es más rápido que el consumidor.** Los eventos no tienen contrapresión: un emisor sigue emitiendo. Este programa es seguro porque cada tarjeta espera a la anterior. Una fuente de eventos real necesita una cola con límite o un *stream*.
 - **Cuando los escuchadores de eventos pueden agregar o quitar escuchadores de eventos.** Los escuchadores de eventos que cambian quién escucha, en medio de un `emit`, hacen que el orden sea difícil de predecir. Este programa quita sus escuchadores de eventos solo al final de todo.
 

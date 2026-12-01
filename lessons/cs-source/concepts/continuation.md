@@ -17,13 +17,13 @@ flowchart TB
     end
 ```
 
-A la izquierda, el punto de retorno queda oculto en la pila de quien llama. La función llamada no puede nombrarlo. A la derecha es un valor, `K`, que se puede guardar, pasar y usar después (o nunca). El destino mutable de `GO TO` en COBOL, `>in` en Forth y el estado de reinicio de Make son *analogías* del control guardado fuera de la pila de llamadas. Ninguno captura una continuación de primera clase. Una función de devolución de llamada (*callback*) común o una clausura (*closure*) tampoco lo son.
+A la izquierda, el punto de retorno queda oculto en la pila de quien llama. La función llamada no puede nombrarlo. A la derecha es un valor, `K`, que se puede guardar, pasar y usar después (o nunca). El destino mutable de `GO TO` en COBOL, `>in` en Forth y el estado de reinicio de Make son *analogías* del control guardado fuera de la pila de llamadas. Ninguno captura una continuación de primera clase. Una retrollamada (*callback*) común o una clausura (*closure*) tampoco lo son.
 
-- **Úsala cuando:** escribas un compilador, una biblioteca asíncrona o un marco de trabajo web con funciones de devolución de llamada.
-- **Evítala cuando:** programes a mano en un lenguaje sin llamadas de cola. El código se vuelve una serie de funciones de devolución de llamada anidadas. La pila crece.
+- **Úsala cuando:** escribas un compilador, una biblioteca asíncrona o un marco de trabajo web con retrollamadas.
+- **Evítala cuando:** programes a mano en un lenguaje sin llamadas de cola. El código se vuelve una serie de retrollamadas anidadas. La pila crece.
 
 **Lee más:**
 
-- [Continuación](https://en.wikipedia.org/wiki/Continuation) (Wikipedia)
-- [Estilo de paso de continuaciones](https://en.wikipedia.org/wiki/Continuation-passing_style) (Wikipedia)
-- [Llamada con la continuación actual](https://en.wikipedia.org/wiki/Call-with-current-continuation) (Wikipedia)
+- [Continuación](https://en.wikipedia.org/wiki/Continuation) (Wikipedia, en inglés)
+- [Estilo de paso de continuaciones](https://es.wikipedia.org/wiki/Continuation-passing_style) (Wikipedia)
+- [Llamada con la continuación actual](https://en.wikipedia.org/wiki/Call-with-current-continuation) (Wikipedia, en inglés)

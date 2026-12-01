@@ -130,7 +130,7 @@ msgstr "**Evítalo cuando:** la transacción retendría bloqueos durante mucho t
 #: lessons/cs-source/concepts/transaction.md:37
 msgctxt "s-250de292f56f-0024"
 msgid "**Read more:**"
-msgstr "**Más información:**"
+msgstr "**Lee más:**"
 
 #: lessons/cs-source/concepts/transaction.md:39
 msgctxt "s-f3128fd6f9db-0025"
@@ -145,4 +145,4 @@ msgstr "[ACID](⟦DEST_0001⟧) (Wikipedia)"
 #: lessons/cs-source/concepts/transaction.md:41
 msgctxt "s-df36d601acac-0027"
 msgid "[Commit (data management)](⟦DEST_0001⟧)) (Wikipedia)"
-msgstr "[Confirmación (gestión de datos)](⟦DEST_0001⟧)) (Wikipedia)"
+msgstr "[Confirmación (gestión de datos)](⟦DEST_0001⟧)) (Wikipedia, en inglés)"

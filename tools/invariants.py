@@ -49,13 +49,16 @@ sys.path.insert(0, os.path.join(ROOT, "lessons", "book", "locale"))
 import apply as apply_mod  # noqa: E402
 import catalog  # noqa: E402
 import categories  # noqa: E402
+import edition_blocks  # noqa: E402
 import enpath  # noqa: E402
+import fence_comments  # noqa: E402
 import mask  # noqa: E402
 import mermaid  # noqa: E402
 import part2_inv  # noqa: E402
 import phase_lint  # noqa: E402
 import prose_lint  # noqa: E402
 import segment  # noqa: E402
+import wikipedia_map  # noqa: E402
 
 TRANSLATION = os.path.join(ROOT, "translation")
 TABLE = {
@@ -110,6 +113,7 @@ class Context:
                  sentence_limit=28, tier_of=None, phase_names=None, lang_cat=None, exercise_prefixes=(), prose=None):
         self.dnt = list(dnt)
         self.terms = []                       # [(en regex, es text, banned list, id)]
+        self.short_forms = {}                 # term id -> short forms that also satisfy "must be rendered"
         self.banned_phrases = []              # [(phrase, label)] extra banned phrases (frozen wording)
         self.load_glossary(glossary or {})
         self.cat = cat                        # target-language catalog (phases, acronym), or None
@@ -133,6 +137,10 @@ class Context:
             if plain.match(en) and not t.get("literal"):
                 rx = re.compile(r"(?<!\w)%s(?:s|es)?(?!\w)" % re.escape(en), re.I)
             self.terms.append((rx, es, list(t.get("banned") or []), t.get("id")))
+            # A short form (step k05, item 9) is another approved rendering that a decision allows in running prose
+            # ('este programa' for 'programa del curso'). It counts only for I7 "must be rendered".
+            if t.get("short_forms"):
+                self.short_forms[t.get("id")] = [str(s).lower() for s in t["short_forms"]]
         frozen = data.get("frozen", {}) or {}
         for p in (frozen.get("timecard_rule", {}) or {}).get("banned", []) or []:
             self.banned_phrases.append((p, "timecard rule"))
@@ -344,7 +352,8 @@ def i7(src, target, ctx, rel=""):
         src_words = LEAD_IN_RE.sub(" ", src_words, count=1)
         low = LEAD_IN_RE.sub(" ", low, count=1)
     for rx, es, banned, tid in ctx.terms:
-        if rx is not None and rx.search(src_words) and not any(v in low for v in form_variants(es)):
+        if rx is not None and rx.search(src_words) and not any(v in low for v in form_variants(es)) \
+                and not any(re.search(r"(?<!\w)%s(?!\w)" % re.escape(s), low) for s in ctx.short_forms.get(tid, [])):
             out.append(Finding("I7", "", "glossary term %s must be rendered '%s'" % (tid, es)))
         # A banned rendering is banned FOR its term: it counts only where the English uses that term
         # ('carpeta' for 'folder' and 'mecanismo' for 'mechanism' are not renderings of 'directory' or 'machine').
@@ -424,6 +433,9 @@ def bold_spans(masked):
 
 
 SHARED_KEY = "study_guides.shared_challenge"
+# The study guide of the frozen C# family (step c23). Its standard paragraph also appears in lessons/book/study_guides.py.
+FROZEN_CATEGORY_GUIDE = "lessons/study-guides/languages/csharp-linq-xaml-and-ports.md"
+FROZEN_CATEGORY_NOTE = " Este programa congelado imprime los nombres entre paréntesis, en inglés."
 ANCHOR_RE = r"[^)\s]+"
 
 
@@ -465,7 +477,8 @@ def shared_paragraph_masked(src, ctx):
     out = _norm_ws(es).replace("{anchor}", "\0")
     out = re.sub(r"\(\.\./\.\./(?:intro|introduccion)\.md#\0\)", "(" + dests[0] + ")", out)
     for k in dnts:
-        out = out.replace("`" + src.mapping[k] + "`", "`" + k + "`", 1)
+        word = src.mapping[k]       # the catalog writes the Spanish name of a card category (decision 11)
+        out = out.replace("`" + categories.EN_TO_ES.get(word, word) + "`", "`" + k + "`", 1)
     return out if "\0" not in out else None
 
 
@@ -476,6 +489,14 @@ def i11_shared(src, tgt_text, ctx, rel=""):
     if es is not None and rel:
         import enpath
         tgt_text = enpath.remap_text(tgt_text, rel)
+    if es is not None:
+        # the DNT category names of the msgstr come back as English words; the apply pass writes the Spanish ones (decision 11)
+        tgt_text = re.sub(r"`(%s)`" % "|".join(categories.EN), lambda m: "`%s`" % categories.EN_TO_ES[m.group(1)], tgt_text)
+        if rel == FROZEN_CATEGORY_GUIDE:
+            # Step c23 (F5): the guide of the frozen family names each category in Spanish and quotes the English word that
+            # the program prints, `Reuniones (`Meetings`)`, and says so once. Both are removed before the comparison.
+            tgt_text = tgt_text.replace(FROZEN_CATEGORY_NOTE, "")
+            tgt_text = re.sub(r"(%s) \(`\1`\)" % "|".join(categories.ES), r"`\1`", tgt_text)
     if es is None or _template_regex(es).fullmatch(_norm_ws(tgt_text)):
         return []
     return [Finding("I11", "", "the standard shared-challenge paragraph must be the catalog text %s exactly" % SHARED_KEY)]
@@ -586,11 +607,11 @@ def i15(src, tgt_text, ctx):
     if row is None:
         return []
     status = row.get("status")
-    if status not in ("kept", "transcreated", "deliberately-flattened"):
+    if status not in ("kept", "literal-ok", "transcreated", "needs-native", "deliberately-flattened"):
         return [Finding("I15", "", "playful segment %s has status '%s' in the humor register" % (row["id"], status))]
     if status == "deliberately-flattened" and not row.get("reviewer_note"):
         return [Finding("I15", "", "%s is flattened without a recorded reason" % row["id"])]
-    if status in ("kept", "transcreated") and row.get("spanish") and row["kind"] == "heading" \
+    if status in ("kept", "literal-ok", "transcreated", "needs-native") and row.get("spanish") and row["kind"] == "heading" \
             and row["spanish"].strip() != tgt_text.strip():
         return [Finding("I15", "", "heading differs from the recorded %s '%s'" % (status, row["spanish"]))]
     return []
@@ -720,9 +741,27 @@ def drop_dnt_spans(spans, dnt):
                     if not (k[0] == "`" and (k[1] in dnt or k[1] in categories.ES or k[1] in glued))})
 
 
+def _english_allowed():
+    try:
+        with open(os.path.join(ROOT, "translation", "category-english-allow.txt"), encoding="utf-8") as fh:
+            return {ln.rstrip("\n") for ln in fh if ln.strip() and not ln.startswith("#")}
+    except OSError:
+        return set()
+
+
 def category_findings(es_text, rel=""):
     """Decision 11: the card categories are English or the glossary Spanish word, one form per file, no other spelling."""
     out = []
+    # a line of the English output of a frozen family (translation/category-english-allow.txt, checked by E09) is not a mix
+    allowed = _english_allowed()
+    if rel and allowed:
+        import enpath
+        try:
+            work = os.path.relpath(enpath.locate(rel, ROOT)[1], ROOT)    # the list names the working path of the edition
+        except Exception:
+            work = rel
+        es_text = "\n".join(ln for ln in es_text.split("\n")
+                            if "%s:%s" % (rel, ln.strip()) not in allowed and "%s:%s" % (work, ln.strip()) not in allowed)
     if categories.mixed(es_text):
         out.append(Finding("I13", rel, "card categories mix the English and the Spanish words in one file"))
     bad = categories.wrong_spellings(es_text)
@@ -734,6 +773,7 @@ def category_findings(es_text, rel=""):
 def _en_cats(line):
     """A fence line with each card-category word mapped back to English (decision 11): the approved Spanish forms equal the
     English ones for the fence comparison; a mixed or misspelled file is caught by the category check, not here."""
+    line = fence_comments.to_english(line)      # a listed comment that the book wrote (step c17)
     return categories.WORD_RE.sub(lambda m: categories.to_english(m.group(1)), line).replace("[A-Za-zÁÉÍÓÚáéíóúñ]", "[A-Za-z]")
 
 
@@ -814,11 +854,13 @@ def values(seg_blocks, dnt=()):
     return c
 
 
-def check_files(en_text, es_text, rel="", ctx=None):
+def check_files(en_text, es_text, rel="", ctx=None, blocks=None):
     """File-level invariants for a finished Spanish file against its English source."""
     ctx = ctx or Context()
     out = [Finding("I1", rel, p) for p in segment.check_roundtrip(en_text, rel)]
     en_text, es_text = segment.strip_generated(en_text), segment.strip_generated(es_text)   # the generator owns those lines
+    en_text = wikipedia_map.rewrite_urls(en_text, wikipedia_map.cached_map(ROOT))     # the edition links the Spanish page where one exists (c14)
+    es_text = edition_blocks.strip_blocks(es_text, rel, blocks)       # a declared edition block (k02) is not a difference from the English
     out += [f._replace(where=f.where or rel) for f in i6(en_text, es_text)]
     out += i5(en_text, es_text, rel)
     out += i13_text(en_text, es_text, rel, ctx.dnt)
@@ -841,6 +883,39 @@ def check_files(en_text, es_text, rel="", ctx=None):
             if bold_spans(x.masked).__len__() != bold_spans(y.masked).__len__():
                 out.append(Finding("I11", "%s:%d" % (rel, x.start + 1), "bold spans differ"))
     out += [Finding(h.inv, rel, h.msg) for h in prose_lint.file_hits(en_text, es_text, ctx.prose)]
+    return out
+
+
+def check_authored(es_text, rel="", ctx=None):
+    """The checks that still run on a file that the edition writes itself (k03; tools/edition_authored.py). Nothing here
+    compares the file with the English text or with a PO file. What runs: the card categories (I13), banned glossary
+    renderings and banned phrases on the plain Spanish prose (I7), and the lints that need one text only: diagram edge
+    labels (I23), one gloss per file (I24), closed fences and table shape (I26)."""
+    ctx = ctx or Context()
+    es_text = segment.strip_generated(es_text)
+    out = list(category_findings(es_text, rel))
+    low = prose("\n".join(prose_lint.outside_fences(es_text))).lower()
+    # The glossary bans a rendering only where the English uses the term, so a file with no English text cannot use them.
+    # The edition terms are banned everywhere (translation/edition-terms.yaml); this check uses them.
+    try:
+        with open(os.path.join(ROOT, "translation", "edition-terms.yaml"), encoding="utf-8") as fh:
+            terms = (yaml.safe_load(fh) or {}).get("entries", [])
+    except OSError:
+        terms = []
+    lines = prose("\n".join(prose_lint.outside_fences(es_text))).lower().split("\n")
+    for ent in terms:
+        want = ent.get("scope", "prose")          # `prose` looks at body lines, `heading` at heading lines
+        if want not in ("prose", "heading"):
+            continue
+        pat = r"(?<!\w)%s(?!\w)" % re.escape(ent["banned"].lower())
+        if any(re.search(pat, ln) for ln in lines if bool(re.match(r"\s*#{1,6}\s", ln)) == (want == "heading")):
+            out.append(Finding("I7", rel, "banned form '%s' (use '%s')" % (ent["banned"], ent["use"])))
+    for entry in ctx.banned_phrases:
+        if len(entry) <= 2 and entry[0].lower() in low:
+            out.append(Finding("I7", rel, "banned phrase '%s' (%s)" % (entry[0], entry[1])))
+    out += [Finding(h.inv, rel, h.msg) for h in prose_lint.diagram_hits("", es_text, ctx.prose)]
+    out += [Finding(h.inv, rel, h.msg) for h in prose_lint.gloss_hits(es_text, ctx.prose)]
+    out += [Finding(h.inv, rel, h.msg) for h in prose_lint.layout_hits(es_text, es_text)]
     return out
 
 

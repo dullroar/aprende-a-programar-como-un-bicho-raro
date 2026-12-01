@@ -40,4 +40,4 @@ msgstr "[Principio de mínimo privilegio](⟦DEST_0001⟧) (Wikipedia)"
 #: lessons/cs-source/concepts/least-privilege.md:14
 msgctxt "s-16f00d6cf1a6-0006"
 msgid "[RFC 4949: Internet Security Glossary](⟦DEST_0001⟧), which defines the term (search the page for \"least privilege\")"
-msgstr "[RFC 4949: glosario de seguridad en Internet](⟦DEST_0001⟧), que define el término (busca \"least privilege\" en la página)"
+msgstr "[RFC 4949: glosario de seguridad en Internet](⟦DEST_0001⟧) (en inglés), que define el término (busca \"least privilege\" en la página)"

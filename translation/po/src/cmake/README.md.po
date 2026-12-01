@@ -94,7 +94,7 @@ msgstr "Fin del bucle: el anfitrión lee el log, elige la semana, escribe en SQL
 #: src/cmake/README.md:49
 msgctxt "s-9390298f3fb0-0016"
 msgid "no"
-msgstr "no"
+msgstr "No"
 
 #: src/cmake/README.md:49
 msgctxt "s-ae5b5a8af0b5-0017"

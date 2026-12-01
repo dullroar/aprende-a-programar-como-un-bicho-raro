@@ -25,7 +25,7 @@ sandbox/container/run-image.sh src/apl
 sandbox/container/run-image.sh src/apl-weird
 ```
 
-Edita solo copias ([Ejecutar cosas de forma segura](../../exercises.md#ejecutar-con-seguridad)). Un programa automodificable con un error puede recurrir sin detenerse: fija `SANDBOX_TIMEOUT=40` para cualquier cambio en `apl-weird`.
+Edita solo copias ([Ejecutar con seguridad](../../exercises.md#ejecutar-con-seguridad)). Un programa automodificable con un error puede recurrir sin detenerse: fija `SANDBOX_TIMEOUT=40` para cualquier cambio en `apl-weird`.
 
 **Regla de predicción.** Antes de cada ejecución, anota qué arreglos o qué texto de función generada esperas, e indica qué salida refutaría tu predicción.
 
@@ -61,7 +61,7 @@ APL expresa el límite en una sola comparación, `40≥`, "¿el total es como m�
 
 ```mermaid
 flowchart TD
-    accTitle: apl: dibuja todo primero y luego deja que los arreglos decidan dónde parar
+    accTitle: apl: saca todo primero y luego deja que los arreglos decidan dónde parar
     accDescr: Un diagrama de flujo de los datos a través de operaciones sobre arreglos completos. Se sortean cinco horas aleatorias de 10 a 19 de una sola vez. Una suma acumulada da el total después de cada tarjeta. Al comparar los totales con 40 se obtienen unos y ceros. Al sumar los unos y añadir uno se cuenta cuántas tarjetas se conservan. Al tomar esa cantidad de tarjetas de las horas sorteadas se obtienen las horas conservadas. De ellas se derivan los totales acumulados y los nombres de las categorías, remodelados a la misma longitud. Después, una función aplicada a cada número de fila guarda cada fila y muestra cada fila.
     A["Drawn: cinco horas aleatorias, de 10 a 19, sorteadas a la vez"] --> B["Suma acumulada de Drawn: el total después de cada tarjeta"]
     B --> C["Compara con 40: 1 donde el total no pasa de 40, 0 en caso contrario"]
@@ -132,7 +132,7 @@ Kid←⎕FX Alive/(⊂'Card',(⍕N+1),Locals),Genes,5↓⊂[1]⎕CR 'Card',⍕N
 ⍎Alive/'Card',⍕N+1
 ```
 
-(La línea `D←` es la edición de prueba. En el programa real es `D←10+?10`.) Las líneas 2 a 5 son los genes: tarjeta número 2, categoría 2 (Debugging, con `⎕IO←0`), horas 12, total 46. Todo lo que está debajo de ellas se copia sin cambios del padre.
+(La línea `D←` es la edición de prueba. En el programa real es `D←10+?10`.) Las líneas 2 a 5 son los genes: tarjeta número 2, categoría 2 (Depuración, con `⎕IO←0`), horas 12, total 46. Todo lo que está debajo de ellas se copia sin cambios del padre.
 
 | Función | Genes (N, C, H, T) | Imprime | `Alive←40≥T` | Qué hace después |
 | --- | --- | --- | --- | --- |
@@ -151,7 +151,7 @@ Luego el informe obtiene la lista de funciones del espacio de trabajo con `⎕NL
 | **Representación** | Arreglos. Los datos son el programa: cada línea es una función del arreglo anterior. | Funciones como texto. El estado de cada tarjeta consiste en cuatro líneas literales en su código fuente. |
 | **Observabilidad** | Imprime cualquier arreglo intermedio y ve todo el estado. | El estado está en el texto fuente. `⎕CR 'Card2'` lo muestra, pero solo para las funciones que existen. Una tarjeta que nunca se escribió no deja evidencia. |
 | **Pruebas** | Expresiones puras sobre arreglos: fija `Drawn` y compara `Hours`. | Debes ejecutar la cadena. La comprobación del libro se ejecuta bajo `timeout` porque una regla de parada defectuosa puede impedir que la recursión se detenga. |
-| **Depuración** (Debugging) | Lee un arreglo. | Lee el código fuente generado y recuerda que las variables locales tienen *ámbito dinámico*. Un hijo ve las variables de su padre, a menos que cada tarjeta declare las suyas (para eso sirve `Locals`). |
+| **Depuración** | Lee un arreglo. | Lee el código fuente generado y recuerda que las variables locales tienen *ámbito dinámico*. Un hijo ve las variables de su padre, a menos que cada tarjeta declare las suyas (para eso sirve `Locals`). |
 | **Portabilidad** | Primitivas estándar de arreglos, más `⎕FIO` de GNU APL para archivos y tuberías. | Necesita `⎕CR` y `⎕FX`, y el error de una línea en la copia (`5↓`) es invisible a menos que lo ejecutes. |
 | **Costo** | Extrae cinco valores y recorre los cinco, incluso cuando bastan tres. | Barato: cada tarjeta extrae un valor. Pero define una función nueva por cada tarjeta y las deja en el espacio de trabajo. |
 
@@ -191,7 +191,7 @@ El resumen honesto: el primer programa desperdicia datos para evitar una decisi�
 ## Conexiones a lo largo del repositorio
 
 - **Código como datos en otros lenguajes.** [Tcl](tcl.md) guarda el texto de un programa en una fila de la base de datos y lo define cuando hace falta. [Common Lisp](common-lisp.md) puede construir y ejecutar formas. [COBOL](cobol.md) parchea un salto en lugar de texto.
-- **Evaluación inmediata frente a perezosa.** `apl` calcula cinco valores y descarta dos. [Haskell](haskell.md) lee de una lista infinita solo lo que necesita. Las canalizaciones diferidas de LINQ en [C#, LINQ, XAML y adaptaciones](csharp-linq-xaml-y-adaptaciones.md) esperan a la enumeración. En la versión de C# con `for`, el encabezado enumera con evaluación inmediata mediante `Sum()` cada vez que evalúa la condición. La guía de concepto [Evaluación, demanda y pereza](../conceptos/evaluacion-demanda-y-pereza.md) pone estos tres casos uno junto a otro.
+- **Evaluación inmediata frente a perezosa.** `apl` calcula hasta cinco valores en cada ejecución; la ejecución mostrada descarta dos. [Haskell](haskell.md) lee de una lista infinita solo lo que necesita. Las canalizaciones diferidas de LINQ en [C#, LINQ, XAML y adaptaciones](csharp-linq-xaml-y-adaptaciones.md) esperan a la enumeración. En la versión de C# con `for`, el encabezado enumera con evaluación inmediata mediante `Sum()` cada vez que evalúa la condición. La guía de concepto [Evaluación, demanda y pereza](../conceptos/evaluacion-demanda-y-pereza.md) pone estos tres casos uno junto a otro.
 - **Estado fuera de las variables.** `apl-weird` guarda su estado en líneas de código fuente, como [Make](make-y-cmake.md) lo guarda en archivos y [Forth](forth.md) en una posición de lectura del intérprete. Consulta [Estado y control más allá de las variables](../conceptos/estado-y-control-mas-alla-de-las-variables.md).
 - **Reproducibilidad de "aleatorio".** Las entradas de APL reinician la semilla a partir del reloj. La entrada de sed en [Motores de expresiones regulares y sed](motores-de-regex-y-sed.md) usa un registro de desplazamiento con semilla y da las mismas tarjetas con la misma semilla.
 - **En el libro.** [APL](../../lenguajes/apl.md), [Programación con arreglos](../../informatica/04-evaluacion-y-demanda.md#programación-con-arreglos), [Evaluación inmediata](../../informatica/04-evaluacion-y-demanda.md#evaluación-inmediata) y [Homoiconicidad: el código como datos](../../informatica/06-estado-mas-alla-de-las-variables.md#homoiconicidad-código-como-datos).
@@ -207,7 +207,7 @@ Responde cada pregunta con tus propias palabras antes de leer el texto en cursiv
 
 ## Lecturas adicionales
 
-- [APL (lenguaje de programación)](https://en.wikipedia.org/wiki/APL_(programming_language)) (Wikipedia): la historia de la notación de arreglos y del conjunto de glifos.
-- [Programación con arreglos](https://en.wikipedia.org/wiki/Array_programming) (Wikipedia): por qué las operaciones sobre arreglos completos reemplazan los bucles y qué efecto tiene eso en el costo del trabajo que no se usa.
-- [Homoiconicidad](https://en.wikipedia.org/wiki/Homoiconicity) (Wikipedia): el código como datos. APL no es homoicónico en el sentido de Lisp. `⎕CR` y `⎕FX` dan una vía de texto al mismo efecto.
-- [GNU APL](https://www.gnu.org/software/apl/) (Proyecto GNU): el intérprete que usan estas entradas y la fuente de su extensión `⎕FIO`.
+- [APL (lenguaje de programación)](https://es.wikipedia.org/wiki/APL) (Wikipedia): la historia de la notación de arreglos y del conjunto de glifos.
+- [Programación con arreglos](https://en.wikipedia.org/wiki/Array_programming) (Wikipedia, en inglés): por qué las operaciones sobre arreglos completos reemplazan los bucles y cómo afecta eso al costo del trabajo que no se usa.
+- [Homoiconicidad](https://es.wikipedia.org/wiki/Homoiconicidad) (Wikipedia): el código como datos. APL no es homoicónico en el sentido de Lisp. `⎕CR` y `⎕FX` dan una vía de texto al mismo efecto.
+- [GNU APL](https://www.gnu.org/software/apl/) (Proyecto GNU, en inglés): el intérprete que usan estas entradas y la fuente de su extensión `⎕FIO`.

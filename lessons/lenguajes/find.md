@@ -2,20 +2,26 @@
 
 Entradas: [`src/find-posix`](../../src/find-posix/README.md) (portable) y [`src/find-gnu`](../../src/find-gnu/README.md) (todas las extensiones de GNU). `find` es una herramienta de búsqueda de archivos. Aquí se le pide que ejecute un programa y solo se le permite ser una herramienta de búsqueda de archivos: un comando, cuatro primarios, ninguna variable.
 
+**Al terminar esta lección, podrás:**
+
+- Trazar cómo un recorrido de árbol que excava su propio árbol actúa como un bucle.
+- Explicar un árbol de directorios como un almacén de estado, con la profundidad de una ruta como contador.
+- Nombrar el costo: una ruta con más de cien nombres de profundidad, un `*` que cruza `/` y un recorrido que cambia lo que recorre.
+
 ## Qué hace especial a find
 
-Un comando `find` es una **expresión**. Se evalúa una vez por cada archivo de un árbol, de izquierda a derecha. Se detiene antes de terminar, como `&&` y `||`. Las pruebas (`-name`, `-path`) devuelven verdadero o falso. Las acciones (`-exec`, `-print`) hacen algo y también devuelven verdadero o falso. Eso es todo lo que tiene find: valores booleanos, patrones, efectos secundarios y un recorrido.
+Un comando `find` es una **expresión**. Se evalúa una vez por cada archivo de un árbol, de izquierda a derecha y en cortocircuito, como `&&` y `||`. Las pruebas (`-name`, `-path`) devuelven verdadero o falso. Las acciones (`-exec`, `-print`) hacen algo y también devuelven verdadero o falso. Eso es todo lo que tiene find: valores booleanos, patrones, efectos secundarios y un recorrido.
 
 | Característica | Qué enseña |
 | --- | --- |
 | `-a` (y) está implícito y tiene mayor precedencia que `-o` (o) | `A -a B -o C -a D` significa "si A y B, de lo contrario si C y D". Una cadena de ramas `-o` es una sentencia `case`, con evaluación de cortocircuito gratis. |
-| `-exec` devuelve el estado de salida del programa | Un comando también es una prueba. Un `mkdir` que falla hace falso el resto de la cadena `-a`. Flujo de control mediante código de error. |
+| `-exec` es verdadero si el programa termina con 0 | Un comando también es una prueba. Un `mkdir` que falla hace falso el resto de la cadena `-a`. Flujo de control mediante código de error. |
 | Los patrones `-path` son patrones glob donde `*` cruza `/` | `-path '*/0/*/0/*'` significa "la ruta tiene al menos dos directorios llamados `0`". La ruta es una cadena de texto y un glob es una forma de contar en ella. |
 | El recorrido visita un directorio antes de leer sus entradas | Si `-exec` crea un directorio dentro del que se visita, el recorrido entra en él a continuación. Este es el bucle. POSIX no lo promete. |
 
 ## Un recorrido de árbol que cava su propio árbol
 
-### Contempla la monstruosidad
+### Contempla el engendro
 
 ```bash
 sandbox/container/run-image.sh src/find-posix
@@ -48,9 +54,9 @@ El [README](../../src/find-posix/README.md#cómo-funciona-el-truco) tiene la tab
 
 Etiquetas: `-fprintf`, `%d`, `%T`, `-regex` y `-D` son extensiones de GNU (**permitido por la implementación**). POSIX garantiza la precedencia de `-a`/`-o`, `-name`, `-path` y `-exec` (**garantizado**). Entrar en un directorio que `-exec` acaba de crear es **aprovechado por accidente**. `{}` dentro de un argumento más largo es **permitido por la implementación**: POSIX lo deja sin especificar y GNU find, bfs y busybox lo reemplazan. `mktemp` está fuera de POSIX, pero está en todos los sistemas BSD y Linux.
 
-### Haz esto en producción y estás despedido
+### Haz esto en producción y te despiden
 
-- **Una ejecución terminada deja una ruta con más de cien nombres de profundidad.** La entrada la crea en una carpeta temporal y elimina la carpeta al salir, incluso con Ctrl-C.
+- **Una ejecución terminada deja una ruta con más de cien nombres de profundidad.** La entrada la crea en un directorio temporal y elimina el directorio al salir, incluso con Ctrl-C.
 - **Que `*` cruce `/` es una trampa.** La primera versión hizo coincidir `*/1/b*` con un `1/b...` anterior en la misma ruta y el dígito quedó fijado. Los patrones deben terminar en un nombre de ancho fijo.
 - **Es difícil razonar sobre un recorrido que cambia lo que recorre.** El resultado depende de qué entradas del directorio se leen antes y después de cada visita.
 - **La línea tiene 5.7 KB.** Nadie puede revisarla a simple vista. Por eso existe [`build-line.py`](../../src/find-posix/build-line.py) y por eso `check.sh` comprueba que ambos coincidan.
@@ -62,7 +68,7 @@ Usos legítimos: `find ... -exec ... {} +` y `-prune` son herramientas de uso di
 Mira los [ejercicios](../exercises.md#b14-find-manipula-los-dados-verificado) y [B15](../exercises.md#b15-gnu-find-mueve-la-regla-de-parada-lee-el-perfil-verificado).
 
 <!-- BEGIN GENERATED program-flow:languages/find.md -->
-## Cómo corre cada programa
+## Cómo se ejecuta cada programa
 
 Cada imagen de abajo es la sección `## Flujo del programa` del README de una entrada, copiada aquí por la compilación. Muestra cómo ese programa hace el trabajo: lo que el lenguaje, el entorno de ejecución o la herramienta hacen en realidad. [La introducción](../introduccion.md#qué-hace-el-reto) muestra qué pide el reto y en qué se distinguen las entradas.
 
@@ -91,7 +97,7 @@ Desde [`find-posix`](../../src/find-posix/README.md) ([sección original](../../
 
 ```mermaid
 flowchart TD
-    accTitle: find-posix: `find` recorre los directorios que su propio `-exec` acaba de crear
+    accTitle: find-posix: find recorre los directorios que su propio -exec acaba de crear
     accDescr: Un diagrama de flujo. find visita un directorio. Una cadena de ramas -o ejecuta exactamente una rama, elegida según el nombre y la ruta del directorio. La mayoría de las ramas ejecutan un exec que crea un directorio nuevo un nivel por debajo del actual e imprimen parte de una sentencia SQL. Después de visitar un directorio, find lee sus entradas; así encuentra el directorio nuevo y lo visita a continuación. Al final de una tarjeta cuyo total no pasa de 40, la rama crea el directorio de dados de la tarjeta siguiente. Al final de una tarjeta cuyo total pasa de 40, la rama no crea ningún directorio. Entonces el recorrido termina y sqlite3 lee el texto SQL que find imprimió.
     A["find visita un directorio: su nombre y su ruta eligen una rama -o"] --> B{{"¿La rama cava un directorio nuevo?"}}
     B -->|"sí: hora, cuenta regresiva o los dados de la siguiente tarjeta"| C["-exec mkdir o mktemp -d lo crea; printf y date añaden texto SQL"]
@@ -108,5 +114,5 @@ flowchart TD
 ## La informática detrás de esta página
 
 <!-- BEGIN GENERATED concepts:languages/find.md -->
-Las ideas de ciencias de la computación detrás de esta página: [Sistemas de transición y máquinas de estados](../informatica/02-que-cuenta-como-maquina.md#sistemas-de-transición-y-máquinas-de-estados), [Cómo representar el estado](../informatica/02-que-cuenta-como-maquina.md#cómo-representar-el-estado), [Observabilidad](../informatica/02-que-cuenta-como-maquina.md#observabilidad), [Flujo de control](../informatica/03-flujo-de-control-y-continuaciones.md#flujo-de-control), [Recursión](../informatica/03-flujo-de-control-y-continuaciones.md#recursión), [Evaluación de cortocircuito](../informatica/04-evaluacion-y-demanda.md#evaluación-de-cortocircuito), [Expresiones regulares](../informatica/05-lenguajes-formales-como-sustratos-de-computacion.md#expresiones-regulares), [Lenguajes específicos de dominio](../informatica/05-lenguajes-formales-como-sustratos-de-computacion.md#lenguajes-específicos-de-dominio), [Máquinas raras](../informatica/05-lenguajes-formales-como-sustratos-de-computacion.md#máquinas-raras), [La pila de llamadas](../informatica/06-estado-mas-alla-de-las-variables.md#la-pila-de-llamadas), [Efectos secundarios](../informatica/07-efectos-errores-y-confirmacion.md#efectos-secundarios), [Restricciones de integridad](../informatica/07-efectos-errores-y-confirmacion.md#restricciones-de-integridad), [Comportamiento indefinido, no especificado y definido por la implementación](../informatica/08-fugas-de-abstraccion-y-dependencia-de-la-implementacion.md#comportamiento-indefinido-no-especificado-y-definido-por-la-implementación), [Portabilidad](../informatica/08-fugas-de-abstraccion-y-dependencia-de-la-implementacion.md#portabilidad), [Optimizadores](../informatica/08-fugas-de-abstraccion-y-dependencia-de-la-implementacion.md#optimizadores), [Ley de Hyrum](../informatica/08-fugas-de-abstraccion-y-dependencia-de-la-implementacion.md#ley-de-hyrum).
+Las ideas de la informática detrás de esta página: [Sistemas de transición y máquinas de estados](../informatica/02-que-cuenta-como-maquina.md#sistemas-de-transición-y-máquinas-de-estados), [Cómo representar el estado](../informatica/02-que-cuenta-como-maquina.md#cómo-representar-el-estado), [Observabilidad](../informatica/02-que-cuenta-como-maquina.md#observabilidad), [Flujo de control](../informatica/03-flujo-de-control-y-continuaciones.md#flujo-de-control), [Recursión](../informatica/03-flujo-de-control-y-continuaciones.md#recursión), [Evaluación de cortocircuito](../informatica/04-evaluacion-y-demanda.md#evaluación-de-cortocircuito), [Expresiones regulares](../informatica/05-lenguajes-formales-como-sustratos-de-computacion.md#expresiones-regulares), [Lenguajes específicos de dominio](../informatica/05-lenguajes-formales-como-sustratos-de-computacion.md#lenguajes-específicos-de-dominio), [Máquinas raras](../informatica/05-lenguajes-formales-como-sustratos-de-computacion.md#máquinas-raras), [La pila de llamadas](../informatica/06-estado-mas-alla-de-las-variables.md#la-pila-de-llamadas), [Efectos secundarios](../informatica/07-efectos-errores-y-confirmacion.md#efectos-secundarios), [Restricciones de integridad](../informatica/07-efectos-errores-y-confirmacion.md#restricciones-de-integridad), [Comportamiento indefinido, no especificado y definido por la implementación](../informatica/08-fugas-de-abstraccion-y-dependencia-de-la-implementacion.md#comportamiento-indefinido-no-especificado-y-definido-por-la-implementación), [Portabilidad](../informatica/08-fugas-de-abstraccion-y-dependencia-de-la-implementacion.md#portabilidad), [Optimizadores](../informatica/08-fugas-de-abstraccion-y-dependencia-de-la-implementacion.md#optimizadores), [Ley de Hyrum](../informatica/08-fugas-de-abstraccion-y-dependencia-de-la-implementacion.md#ley-de-hyrum).
 <!-- END GENERATED concepts:languages/find.md -->

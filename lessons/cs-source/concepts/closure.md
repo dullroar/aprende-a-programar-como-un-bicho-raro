@@ -6,7 +6,7 @@ order: 45
 Una **clausura** (*closure*) es una función junto con las variables que tenía a su alrededor al crearse. Esas variables son su **entorno léxico**: los nombres que estaban en el ámbito donde se escribió la función. La función las mantiene vivas después de que termina el código que las creó. Por eso una función puede recordar un conteo, un total o una semilla entre llamadas y nada más puede acceder a esos datos.
 
 ```js
-const counter = () => { let n = 0; return () => ++n; };   // `n` lives on, inside the returned function
+const counter = () => { let n = 0; return () => ++n; };   // n sigue vivo dentro de la función devuelta
 const next = counter(); next(); next();                   // 1, then 2
 ```
 
@@ -31,11 +31,11 @@ Sé preciso en tres puntos:
 
 El entorno vive mientras se pueda acceder a la función. Cuando nada apunta a la función, el motor puede recuperar su memoria y la de sus variables. [[entry:javascript-weird]] arma todo su algoritmo con tres clausuras: una fuente de números con semilla, una máquina de tarjetas y un iterador que la envuelve. Su script de comprobación demuestra cada afirmación de esta página, incluida la del tiempo de vida, con un `WeakRef` y una recolección de basura forzada. [[entry:javascript]] usa una clausura que captura la semilla de sus números aleatorios. [[entry:RustChallenge1]] y [[entry:ModernChallenge1]] usan clausuras (y una lambda de C#) para llevar trabajo a lugares que esperan un valor.
 
-- **Úsala cuando:** necesites estado privado sin una clase, una función que configuras una vez y llamas muchas veces o una función de devolución de llamada (*callback*) que deba recordar algo.
+- **Úsala cuando:** necesites estado privado sin una clase, una función que configuras una vez y llamas muchas veces o una retrollamada (*callback*) que deba recordar algo.
 - **Evítala cuando:** el estado oculto haga difícil probar o leer el programa. Las variables capturadas no aparecen en el depurador como los campos. Una cadena larga de clausuras es difícil de seguir.
 
 **Lee más:**
 
-- [Clausura (programación)](https://en.wikipedia.org/wiki/Closure_(computer_programming)) (Wikipedia)
-- [Ámbito (ciencias de la computación)](https://en.wikipedia.org/wiki/Scope_(computer_science)) (Wikipedia)
-- [Clausuras](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures) (MDN)
+- [Clausura (programación)](https://es.wikipedia.org/wiki/Clausura_(inform%C3%A1tica)) (Wikipedia)
+- [Ámbito (informática)](https://es.wikipedia.org/wiki/%C3%81mbito_(programaci%C3%B3n)) (Wikipedia)
+- [Clausuras](https://developer.mozilla.org/es/docs/Web/JavaScript/Guide/Closures) (MDN)

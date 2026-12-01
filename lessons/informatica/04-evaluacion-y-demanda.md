@@ -11,12 +11,12 @@ Haskell usa evaluación perezosa: un solo `span` sobre una lista infinita basta 
 ```mermaid
 flowchart TB
     accTitle: Pedir el mismo prefijo puede implicar distinto trabajo
-    accDescr: Tres filas muestran a un consumidor que pide solo los dos primeros elementos de una secuencia de cinco. En la fila de evaluación inmediata, primero se calculan los cinco valores, del 1 al 5. El consumidor toma 1 y 2. Los valores del 3 al 5 se calcularon y quedaron sin usar. En la fila de evaluación perezosa por necesidad se crean thunks, cálculos suspendidos que se evalúan cuando se fuerzan. El consumidor pide el valor 1, que se evalúa y se guarda. Luego pide el 2, que también se evalúa y se guarda. Los valores del 3 al 5 nunca se evalúan. En la fila de la canalización diferida, al definirla no se hace ningún cálculo. Al enumerarla, se calculan y se entregan los valores 1 y 2. Enumerarla de nuevo puede repetir el trabajo porque la ejecución diferida no memoiza resultados automáticamente.
+    accDescr: Tres filas muestran a un consumidor que pide solo los dos primeros elementos de una secuencia de cinco. En la fila de evaluación inmediata, primero se calculan los cinco valores, del 1 al 5. El consumidor toma 1 y 2. Los valores del 3 al 5 se calcularon y quedaron sin usar. En la fila de evaluación perezosa por necesidad se crean *thunks* (cómputos diferidos), cálculos suspendidos que se evalúan cuando se fuerzan. El consumidor pide el valor 1, que se evalúa y se guarda. Luego pide el 2, que también se evalúa y se guarda. Los valores del 3 al 5 nunca se evalúan. En la fila de la canalización diferida, al definirla no se hace ningún cálculo. Al enumerarla, se calculan y se entregan los valores 1 y 2. Enumerarla de nuevo puede repetir el trabajo porque la ejecución diferida no memoiza resultados automáticamente.
     subgraph DEFER["Diferida, como en LINQ"]
         D1["Definir: aún sin cálculo"] --> D2["Enumerar: 1, 2"] --> D3["Volver a enumerar: puede recalcular"]
     end
     subgraph LAZY["Perezosa, por necesidad"]
-        L1["Crear thunks"] --> L2["Demanda del 1: guardar"] --> L3["Demanda del 2: guardar"] --> L4["Del 3 al 5: sin ejecución"]
+        L1["Crear thunks (diferidos)"] --> L2["Demanda del 1: guardar"] --> L3["Demanda del 2: guardar"] --> L4["Del 3 al 5: sin ejecución"]
     end
     subgraph EAGER["Inmediata, como en un arreglo"]
         E1["Construir"] --> E2["Calcular del 1 al 5"] --> E3["El consumidor toma 1, 2"] --> E4["Del 3 al 5: sin usar"]
@@ -27,48 +27,54 @@ flowchart TB
 
 Los valores del 1 al 5 son solo una muestra. La llamada por necesidad de Haskell *recuerda* un valor evaluado. En cambio, una canalización enumerable diferida suele recalcularlo cada vez que la enumeras. APL suele evaluar un arreglo entero, así que se parece más a la fila de evaluación inmediata. La imagen compara estrategias sin reproducir la traza exacta de ninguna entrada.
 
+**Al terminar este capítulo, podrás:**
+
+- Predecir cuánto de una secuencia se calcula con evaluación inmediata, perezosa y diferida cuando el consumidor pide solo un prefijo.
+- Explicar por qué `reduce` no puede detenerse antes, y qué hace en su lugar un cortocircuito o un plegado perezoso.
+- Explicar por qué, cuando una lista perezosa hace entrada y salida, leer la lista es lo que hace el trabajo.
+
 | Entrada | Nombre | Evaluación |
 | --- | --- | --- |
-| [`apl`](../../src/apl/README.md) | APL | eager |
-| [`apl-weird`](../../src/apl-weird/README.md) | APL | eager |
-| [`awk`](../../src/awk/README.md) | AWK | eager |
-| [`awk-weird`](../../src/awk-weird/README.md) | AWK | eager |
-| [`ModernChallenge1`](../../src/ModernChallenge1/README.md) | C# `for` | eager |
-| [`cmake`](../../src/cmake/README.md) | CMake | eager |
-| [`cobol`](../../src/cobol/README.md) | COBOL | eager |
-| [`cobol-weird`](../../src/cobol-weird/README.md) | COBOL | eager |
-| [`lisp`](../../src/lisp/README.md) | Common Lisp | eager |
-| [`lisp-weird`](../../src/lisp-weird/README.md) | Common Lisp | eager |
-| [`ex-weird`](../../src/ex-weird/README.md) | Ex | eager |
-| [`forth`](../../src/forth/README.md) | Forth | eager |
-| [`forth-weird`](../../src/forth-weird/README.md) | Forth | eager |
-| [`tar-gnu`](../../src/tar-gnu/README.md) | GNU tar | eager |
-| [`tar-gnu-weird`](../../src/tar-gnu-weird/README.md) | GNU tar | eager |
-| [`GoChallenge1`](../../src/GoChallenge1/README.md) | Go | eager |
-| [`JavaChallenge1`](../../src/JavaChallenge1/README.md) | Java | eager |
-| [`javascript`](../../src/javascript/README.md) | JavaScript | eager |
-| [`javascript-events`](../../src/javascript-events/README.md) | JavaScript | eager |
-| [`tcl`](../../src/tcl/README.md) | Tcl | eager |
-| [`tcl-weird`](../../src/tcl-weird/README.md) | Tcl | eager |
-| [`haskell`](../../src/haskell/README.md) | Haskell | lazy |
-| [`haskell-weird`](../../src/haskell-weird/README.md) | Haskell | lazy |
-| [`javascript-weird`](../../src/javascript-weird/README.md) | JavaScript | lazy |
-| [`KotlinChallenge1`](../../src/KotlinChallenge1/README.md) | Kotlin | lazy |
-| [`PythonChallenge1`](../../src/PythonChallenge1/README.md) | Python | lazy |
-| [`RustChallenge1`](../../src/RustChallenge1/README.md) | Rust | lazy |
-| [`LinqChallenge1`](../../src/LinqChallenge1/README.md) | LINQ | deferred |
-| [`LinqChallenge2`](../../src/LinqChallenge2/README.md) | LINQ | deferred |
-| [`ed-weird`](../../src/ed-weird/README.md) | ed | rewriting |
-| [`regex-sed`](../../src/regex-sed/README.md) | GNU sed | rewriting |
-| [`m4`](../../src/m4/README.md) | m4 | rewriting |
-| [`regex-pcre2`](../../src/regex-pcre2/README.md) | PCRE2 | search |
-| [`regex-pcre2grep`](../../src/regex-pcre2grep/README.md) | pcre2grep | search |
-| [`regex-perl`](../../src/regex-perl/README.md) | Perl | search |
-| [`regex-dotnet`](../../src/regex-dotnet/README.md) | Regex de .NET | search |
-| [`find-gnu`](../../src/find-gnu/README.md) | GNU find | declarative |
-| [`make-gnu`](../../src/make-gnu/README.md) | GNU Make | declarative |
-| [`find-posix`](../../src/find-posix/README.md) | POSIX find | declarative |
-| [`xaml`](../../src/xaml/README.md) | XAML | declarative |
+| [`apl`](../../src/apl/README.md) | APL | inmediata |
+| [`apl-weird`](../../src/apl-weird/README.md) | APL | inmediata |
+| [`awk`](../../src/awk/README.md) | AWK | inmediata |
+| [`awk-weird`](../../src/awk-weird/README.md) | AWK | inmediata |
+| [`ModernChallenge1`](../../src/ModernChallenge1/README.md) | C# `for` | inmediata |
+| [`cmake`](../../src/cmake/README.md) | CMake | inmediata |
+| [`cobol`](../../src/cobol/README.md) | COBOL | inmediata |
+| [`cobol-weird`](../../src/cobol-weird/README.md) | COBOL | inmediata |
+| [`lisp`](../../src/lisp/README.md) | Common Lisp | inmediata |
+| [`lisp-weird`](../../src/lisp-weird/README.md) | Common Lisp | inmediata |
+| [`ex-weird`](../../src/ex-weird/README.md) | Ex | inmediata |
+| [`forth`](../../src/forth/README.md) | Forth | inmediata |
+| [`forth-weird`](../../src/forth-weird/README.md) | Forth | inmediata |
+| [`tar-gnu`](../../src/tar-gnu/README.md) | GNU tar | inmediata |
+| [`tar-gnu-weird`](../../src/tar-gnu-weird/README.md) | GNU tar | inmediata |
+| [`GoChallenge1`](../../src/GoChallenge1/README.md) | Go | inmediata |
+| [`JavaChallenge1`](../../src/JavaChallenge1/README.md) | Java | inmediata |
+| [`javascript`](../../src/javascript/README.md) | JavaScript | inmediata |
+| [`javascript-events`](../../src/javascript-events/README.md) | JavaScript | inmediata |
+| [`tcl`](../../src/tcl/README.md) | Tcl | inmediata |
+| [`tcl-weird`](../../src/tcl-weird/README.md) | Tcl | inmediata |
+| [`haskell`](../../src/haskell/README.md) | Haskell | perezosa |
+| [`haskell-weird`](../../src/haskell-weird/README.md) | Haskell | perezosa |
+| [`javascript-weird`](../../src/javascript-weird/README.md) | JavaScript | perezosa |
+| [`KotlinChallenge1`](../../src/KotlinChallenge1/README.md) | Kotlin | perezosa |
+| [`PythonChallenge1`](../../src/PythonChallenge1/README.md) | Python | perezosa |
+| [`RustChallenge1`](../../src/RustChallenge1/README.md) | Rust | perezosa |
+| [`LinqChallenge1`](../../src/LinqChallenge1/README.md) | LINQ | diferida |
+| [`LinqChallenge2`](../../src/LinqChallenge2/README.md) | LINQ | diferida |
+| [`ed-weird`](../../src/ed-weird/README.md) | ed | reescritura |
+| [`regex-sed`](../../src/regex-sed/README.md) | GNU sed | reescritura |
+| [`m4`](../../src/m4/README.md) | m4 | reescritura |
+| [`regex-pcre2`](../../src/regex-pcre2/README.md) | PCRE2 | búsqueda |
+| [`regex-pcre2grep`](../../src/regex-pcre2grep/README.md) | pcre2grep | búsqueda |
+| [`regex-perl`](../../src/regex-perl/README.md) | Perl | búsqueda |
+| [`regex-dotnet`](../../src/regex-dotnet/README.md) | Regex de .NET | búsqueda |
+| [`find-gnu`](../../src/find-gnu/README.md) | GNU find | declarativa |
+| [`make-gnu`](../../src/make-gnu/README.md) | GNU Make | declarativa |
+| [`find-posix`](../../src/find-posix/README.md) | POSIX find | declarativa |
+| [`xaml`](../../src/xaml/README.md) | XAML | declarativa |
 
 ## Estrategias de evaluación
 
@@ -79,9 +85,9 @@ Una estrategia de evaluación responde a una pregunta: ¿*cuándo* se calcula un
 
 **Lee más:**
 
-- [Estrategia de evaluación](https://en.wikipedia.org/wiki/Evaluation_strategy) (Wikipedia)
-- [Llamada por necesidad](https://en.wikipedia.org/wiki/Call-by-need) (Wikipedia)
-- [Llamada por nombre](https://en.wikipedia.org/wiki/Call-by-name) (Wikipedia)
+- [Estrategia de evaluación](https://en.wikipedia.org/wiki/Evaluation_strategy) (Wikipedia, en inglés)
+- [Llamada por necesidad](https://en.wikipedia.org/wiki/Call-by-need) (Wikipedia, en inglés)
+- [Llamada por nombre](https://en.wikipedia.org/wiki/Call-by-name) (Wikipedia, en inglés)
 
 **En este repositorio:**
 
@@ -100,7 +106,7 @@ La evaluación inmediata calcula un valor en cuanto el código lo pide. Es la op
 
 **Lee más:**
 
-- [Evaluación inmediata](https://en.wikipedia.org/wiki/Eager_evaluation) (Wikipedia)
+- [Evaluación inmediata](https://en.wikipedia.org/wiki/Eager_evaluation) (Wikipedia, en inglés)
 - [Evaluación perezosa](04-evaluacion-y-demanda.md#evaluación-perezosa), la idea opuesta
 
 **En este repositorio:**
@@ -120,7 +126,7 @@ La evaluación perezosa aplaza un cálculo hasta que se necesita su resultado. E
 ```mermaid
 flowchart TB
     accTitle: Evaluación perezosa: el trabajo se aplaza y solo se realiza lo que se pide
-    accDescr: Tres columnas, una por cada celda de una lista. La celda A empieza como un thunk. La primera demanda lo evalúa a 19. El valor se guarda y se comparte para usarlo después. La celda B empieza como un thunk. La segunda demanda lo evalúa a 23 y guarda el valor. La celda C empieza como un thunk. Nadie lo pide y nunca se evalúa.
+    accDescr: Tres columnas, una por cada celda de una lista. La celda A empieza como un *thunk* (cómputo diferido). La primera demanda lo evalúa a 19. El valor se guarda y se comparte para usarlo después. La celda B empieza como un *thunk*. La segunda demanda lo evalúa a 23 y guarda el valor. La celda C empieza como un *thunk*. Nadie lo pide y nunca se evalúa.
     subgraph C["Celda C"]
         direction TB
         c1["thunk"] -.->|"sin demanda"| c2["sin evaluar"]
@@ -135,16 +141,16 @@ flowchart TB
     end
 ```
 
-Un thunk promete calcular un valor. La demanda de una celda ejecuta una vez su thunk y guarda el valor. Así que otra demanda de `A` no tiene costo. Nadie pide la celda `C` y su cálculo nunca se hace. Guardar el valor es parte de la evaluación perezosa en sentido estricto. Una canalización que solo aplaza el trabajo, como un generador, puede volver a calcular el mismo valor en cada pasada. Consulta [Iteradores y generadores](04-evaluacion-y-demanda.md#iteradores-y-generadores).
+Un *thunk* promete calcular un valor. La demanda de una celda ejecuta una vez su *thunk* y guarda el valor. Así que otra demanda de `A` no tiene costo. Nadie pide la celda `C` y su cálculo nunca se hace. Guardar el valor es parte de la evaluación perezosa en sentido estricto. Una canalización que solo aplaza el trabajo, como un generador, puede volver a calcular el mismo valor en cada pasada. Consulta [Iteradores y generadores](04-evaluacion-y-demanda.md#iteradores-y-generadores).
 
 - **Úsala cuando:** el código sea puro (sin efectos), quieras secuencias infinitas o quizá no necesites ciertos resultados.
-- **Evítala cuando:** haya efectos o importe el uso de memoria. Una pila de thunks sin evaluar puede usar mucha memoria (una *fuga de espacio*).
+- **Evítala cuando:** haya efectos o importe el uso de memoria. Una pila de *thunks* sin evaluar puede usar mucha memoria (una *fuga de espacio*).
 
 **Lee más:**
 
-- [Evaluación perezosa](https://en.wikipedia.org/wiki/Lazy_evaluation) (Wikipedia)
-- [Thunk](https://en.wikipedia.org/wiki/Thunk) (Wikipedia)
-- [Reducción de grafos](https://en.wikipedia.org/wiki/Graph_reduction) (Wikipedia)
+- [Evaluación perezosa](https://es.wikipedia.org/wiki/Evaluaci%C3%B3n_perezosa) (Wikipedia)
+- [*Thunk*](https://en.wikipedia.org/wiki/Thunk) (Wikipedia, en inglés)
+- [Reducción de grafos](https://es.wikipedia.org/wiki/Reducci%C3%B3n_de_grafos) (Wikipedia)
 
 **En este repositorio:**
 
@@ -191,9 +197,9 @@ En ambos paneles, el operando izquierdo determina la respuesta y el derecho se o
 
 **Lee más:**
 
-- [Evaluación de cortocircuito](https://en.wikipedia.org/wiki/Short-circuit_evaluation) (Wikipedia)
-- [Sistema de objetos de Common Lisp](https://en.wikipedia.org/wiki/Common_Lisp_Object_System) (Wikipedia)
-- [AND lógico (`&&`)](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Logical_AND) (MDN), que explica el cortocircuito en palabras sencillas
+- [Evaluación de cortocircuito](https://es.wikipedia.org/wiki/Evaluaci%C3%B3n_de_cortocircuito) (Wikipedia)
+- [Sistema de objetos de Common Lisp](https://es.wikipedia.org/wiki/Common_Lisp_Object_System) (Wikipedia)
+- [AND lógico (`&&`)](https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Operators/Logical_AND) (MDN), que explica el cortocircuito en palabras sencillas
 
 **En este repositorio:**
 
@@ -214,9 +220,9 @@ Con la ejecución diferida describes ahora una consulta o una canalización. La 
 
 **Lee más:**
 
-- [Consulta integrada en el lenguaje](https://en.wikipedia.org/wiki/Language_Integrated_Query) (Wikipedia)
-- [Evaluación perezosa](https://en.wikipedia.org/wiki/Lazy_evaluation) (Wikipedia)
-- [Iterador](https://en.wikipedia.org/wiki/Iterator) (Wikipedia)
+- [Consulta integrada en el lenguaje](https://es.wikipedia.org/wiki/Language_Integrated_Query) (Wikipedia)
+- [Evaluación perezosa](https://es.wikipedia.org/wiki/Evaluaci%C3%B3n_perezosa) (Wikipedia)
+- [Iterador](https://es.wikipedia.org/wiki/Iterador) (Wikipedia)
 
 **En este repositorio:**
 
@@ -250,17 +256,17 @@ sequenceDiagram
     Note right of G: conserva el estado interno entre yield
 ```
 
-El consumidor pide y el generador responde. Esto es *demanda* (*pull*): nada se ejecuta hasta que alguien llama a `next()`. El generador solo trabaja lo suficiente para llegar al siguiente `yield`. Un diseño por envío, como el que usa una función de devolución de llamada (*callback*), dibujaría las flechas al revés (consulta [Funciones de devolución de llamada](10-eventos-retrollamadas-y-flujo-de-control-reactivo.md#funciones-de-devolución-de-llamada)). El consumidor también puede detenerse antes si no vuelve a pedir.
+El consumidor pide y el generador responde. Esto es *demanda* (*pull*): nada se ejecuta hasta que alguien llama a `next()`. El generador solo trabaja lo suficiente para llegar al siguiente `yield`. Un diseño por envío, como el que usa una retrollamada (*callback*), dibujaría las flechas al revés (consulta [Retrollamadas](10-eventos-retrollamadas-y-flujo-de-control-reactivo.md#retrollamadas)). El consumidor también puede detenerse antes si no vuelve a pedir.
 
 - **Úsalos cuando:** manejes un flujo de datos o describas una serie sin límite y tomes su parte inicial.
 - **Evítalos cuando:** el iterador tenga efectos ocultos o quien lo llama espere reutilizar un iterador de un solo recorrido.
 
 **Lee más:**
 
-- [Iterador](https://en.wikipedia.org/wiki/Iterator) (Wikipedia)
-- [Generador (programación)](https://en.wikipedia.org/wiki/Generator_(computer_programming)) (Wikipedia)
-- [Flujo (informática)](https://en.wikipedia.org/wiki/Stream_(computing)) (Wikipedia)
-- [Iteradores y generadores](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Iterators_and_generators) (MDN), un tutorial claro sobre la idea
+- [Iterador](https://es.wikipedia.org/wiki/Iterador) (Wikipedia)
+- [Generador (programación)](https://es.wikipedia.org/wiki/Generador_(inform%C3%A1tica)) (Wikipedia)
+- [Flujo (informática)](https://en.wikipedia.org/wiki/Stream_(computing)) (Wikipedia, en inglés)
+- [Iteradores y generadores](https://developer.mozilla.org/es/docs/Web/JavaScript/Guide/Iterators_and_generators) (MDN), un tutorial claro sobre la idea
 
 **En este repositorio:**
 
@@ -274,7 +280,7 @@ El consumidor pide y el generador responde. Esto es *demanda* (*pull*): nada se 
 
 ## Transparencia referencial
 
-Una expresión es referencialmente transparente si puedes reemplazarla por su valor y el programa no cambia. `2 + 3` lo es. `readLine()` no lo es, porque da una respuesta distinta cada vez. Esta es la regla de las funciones *puras*: son fáciles de probar, guardar en caché, ejecutar en paralelo y reordenar. Los efectos rompen esta propiedad. De eso se trata [`haskell-weird`](../../src/haskell-weird/README.md): oculta la entrada de datos y la salida dentro de una lista que parece contener solo datos. Cuando se permita romper la regla, el código debe decirlo bien claro.
+Una expresión es referencialmente transparente si puedes reemplazarla por su valor y el programa no cambia. `2 + 3` lo es. `readLine()` no lo es, porque su resultado depende de una entrada externa, y reemplazar la llamada por un valor omitiría la lectura. Esta es la regla de las funciones *puras*: son fáciles de probar, guardar en caché, ejecutar en paralelo y reordenar. Los efectos rompen esta propiedad. De eso se trata [`haskell-weird`](../../src/haskell-weird/README.md): oculta la entrada de datos y la salida dentro de una lista que parece contener solo datos. Cuando se permita romper la regla, el código debe decirlo bien claro.
 
 ```mermaid
 flowchart LR
@@ -303,9 +309,9 @@ Puedes sustituir el lado izquierdo por `5` en cualquier parte. No puedes hacer l
 
 **Lee más:**
 
-- [Transparencia referencial](https://en.wikipedia.org/wiki/Referential_transparency) (Wikipedia)
-- [Función pura](https://en.wikipedia.org/wiki/Pure_function) (Wikipedia)
-- [Programación funcional](https://en.wikipedia.org/wiki/Functional_programming) (Wikipedia)
+- [Transparencia referencial](https://es.wikipedia.org/wiki/Transparencia_referencial) (Wikipedia)
+- [Función pura](https://en.wikipedia.org/wiki/Pure_function) (Wikipedia, en inglés)
+- [Programación funcional](https://es.wikipedia.org/wiki/Programaci%C3%B3n_funcional) (Wikipedia)
 
 **En este repositorio:**
 
@@ -337,10 +343,10 @@ Lee la imagen de arriba abajo. Cada paso es una operación sobre un arreglo comp
 
 **Lee más:**
 
-- [Programación con arreglos](https://en.wikipedia.org/wiki/Array_programming) (Wikipedia)
-- [APL (lenguaje de programación)](https://en.wikipedia.org/wiki/APL_(programming_language)) (Wikipedia)
-- [Kenneth E. Iverson](https://en.wikipedia.org/wiki/Kenneth_E._Iverson) (Wikipedia)
-- [Una instrucción, múltiples datos](https://en.wikipedia.org/wiki/Single_instruction,_multiple_data) (Wikipedia)
+- [Programación con arreglos](https://en.wikipedia.org/wiki/Array_programming) (Wikipedia, en inglés)
+- [APL (lenguaje de programación)](https://es.wikipedia.org/wiki/APL) (Wikipedia)
+- [Kenneth E. Iverson](https://es.wikipedia.org/wiki/Kenneth_Iverson) (Wikipedia)
+- [Una instrucción, múltiples datos](https://es.wikipedia.org/wiki/SIMD) (Wikipedia)
 
 **En este repositorio:**
 
@@ -355,16 +361,16 @@ Un lenguaje tiene **funciones de primera clase** cuando una función es un valor
 
 La idea existe porque permite separar *qué hacer con cada elemento* de *cómo recorrer los elementos*. El recorrido puede usar evaluación perezosa o inmediata, ir en paralelo o detenerse antes. El código que dice qué hacer queda igual. [`haskell`](../../src/haskell/README.md) describe las tarjetas con `zipWith3` y `scanl1`. [`LinqChallenge1`](../../src/LinqChallenge1/README.md) encadena `Select` y `Aggregate`. [`RustChallenge1`](../../src/RustChallenge1/README.md) dirige un bucle con iteradores y clausuras (*closure*), funciones que conservan acceso a su entorno. [`javascript-weird`](../../src/javascript-weird/README.md) sigue la misma forma de principio a fin: una canalización de llamadas a `map` que reciben clausuras y que termina con `toArray`, seguida de un `reduce` sobre la lista completa.
 
-El precio es que hay que leer el código de otro modo. Cuando el recorrido queda oculto en una llamada de biblioteca, no ves en qué orden ni cuántas veces se ejecutan las funciones de devolución de llamada (*callback*). Tampoco ves si el recorrido se detiene antes de terminar. Eso importa cuando la función de devolución de llamada tiene un efecto. `reduce` no puede detenerse antes, pero `some` sí. El `map` perezoso de un iterador procesa un valor a la vez. El `map` de un arreglo termina cada etapa antes de que empiece la siguiente ([`javascript-weird`](../../src/javascript-weird/README.md) muestra ambos órdenes).
+El precio es que hay que leer el código de otro modo. Cuando el recorrido queda oculto en una llamada de biblioteca, no ves en qué orden ni cuántas veces se ejecutan las retrollamadas (*callback*). Tampoco ves si el recorrido se detiene antes de terminar. Eso importa cuando la retrollamada tiene un efecto. `reduce` no puede detenerse antes, pero `some` sí. El `map` perezoso de un iterador procesa un valor a la vez. El `map` de un arreglo termina cada etapa antes de que empiece la siguiente ([`javascript-weird`](../../src/javascript-weird/README.md) muestra ambos órdenes).
 
-- **Úsalas cuando:** el trabajo de cada elemento sea independiente del recorrido o quieras reutilizar un recorrido con muchas funciones de devolución de llamada.
-- **Evítalas cuando:** la función de devolución de llamada tenga efectos ocultos y el orden importe. Anota el orden o usa un bucle sencillo y explica por qué.
+- **Úsalas cuando:** el trabajo de cada elemento sea independiente del recorrido o quieras reutilizar un recorrido con muchas retrollamadas.
+- **Evítalas cuando:** la retrollamada tenga efectos ocultos y el orden importe. Anota el orden o usa un bucle sencillo y explica por qué.
 
 **Lee más:**
 
-- [Función de primera clase](https://en.wikipedia.org/wiki/First-class_function) (Wikipedia)
-- [Función de orden superior](https://en.wikipedia.org/wiki/Higher-order_function) (Wikipedia)
-- [Funciones](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions) (MDN)
+- [Función de primera clase](https://es.wikipedia.org/wiki/Funciones_de_primera_clase) (Wikipedia)
+- [Función de orden superior](https://es.wikipedia.org/wiki/Funci%C3%B3n_de_orden_superior) (Wikipedia)
+- [Funciones](https://developer.mozilla.org/es/docs/Web/JavaScript/Guide/Functions) (MDN)
 
 **En este repositorio:**
 
@@ -392,8 +398,8 @@ La evaluación perezosa también varía. `map` de Python y un `Select` de LINQ s
 
 **Lee más:**
 
-- [Funtor](https://en.wikipedia.org/wiki/Functor) (Wikipedia)
-- [`Array.prototype.map()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map) (MDN)
+- [Funtor](https://es.wikipedia.org/wiki/Funtor) (Wikipedia)
+- [`Array.prototype.map()`](https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/Array/map) (MDN)
 
 **En este repositorio:**
 
@@ -406,7 +412,7 @@ La evaluación perezosa también varía. `map` de Python y un `Select` de LINQ s
 
 Un **monoide** es un tipo con una operación de combinación *asociativa* y un valor *neutro*. Los enteros con `+` y `0` forman un monoide. También lo forman las cadenas de texto con la concatenación y `""`. Un **plegado** (también llamado `reduce` o `Aggregate`) reduce una lista a un solo valor. Parte de un valor inicial y combina los elementos uno por uno.
 
-Si la operación es asociativa, da igual cómo agrupes los elementos: `(a + b) + c = a + (b + c)`. Eso permite repartir un plegado entre hilos o reanudarlo desde un resultado parcial. Si hay un valor neutro, el plegado de una lista vacía tiene un resultado razonable: el valor inicial.
+Si la operación es asociativa, da igual cómo agrupes los elementos: `(a + b) + c = a + (b + c)`. Eso permite repartir un plegado entre hilos, si cada parte empieza desde el valor neutro y cualquier otro valor inicial se usa una sola vez. Si hay un valor neutro, el plegado de una lista vacía tiene un resultado razonable: el valor inicial.
 
 Un **barrido** (`scanl` en Haskell) es un plegado que conserva cada resultado parcial: `scanl (+) 0 [10,12,15]` es `[0,10,22,37]`. Un total acumulado es un barrido. [`haskell`](../../src/haskell/README.md) usa `scanl1` para obtener cada total acumulado de las horas de las tarjetas. Luego usa `span` para tomar tarjetas hasta la que hace que el total pase de 40. Un plegado solo da el último total y no puede indicar dónde detenerse. En JavaScript, `reduce` es un plegado. No puede detenerse antes por sí solo, porque debe recorrer todo el arreglo (no tiene `break`). Para detenerse hace falta `some`, `find`, un generador u otra herramienta. [`javascript-weird`](../../src/javascript-weird/README.md) muestra cada opción.
 
@@ -417,10 +423,10 @@ Una operación asociativa difiere de una conmutativa. `"ab" + "c"` no es `"c" + 
 
 **Lee más:**
 
-- [Monoide](https://en.wikipedia.org/wiki/Monoid) (Wikipedia)
-- [Plegado (función de orden superior)](https://en.wikipedia.org/wiki/Fold_(higher-order_function)) (Wikipedia)
-- [Suma acumulada](https://en.wikipedia.org/wiki/Prefix_sum) (Wikipedia)
-- [`Array.prototype.reduce()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce) (MDN)
+- [Monoide](https://es.wikipedia.org/wiki/Monoide) (Wikipedia)
+- [Plegado (función de orden superior)](https://en.wikipedia.org/wiki/Fold_(higher-order_function)) (Wikipedia, en inglés)
+- [Suma acumulada](https://es.wikipedia.org/wiki/Suma_prefija) (Wikipedia)
+- [`Array.prototype.reduce()`](https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce) (MDN)
 
 **En este repositorio:**
 
@@ -457,8 +463,8 @@ Esto importa aquí porque varias entradas trasladan el control de las sentencias
 
 **Lee más:**
 
-- [Programación por flujo de datos](https://en.wikipedia.org/wiki/Dataflow_programming) (Wikipedia)
-- [Canalización (software)](https://en.wikipedia.org/wiki/Pipeline_(software)) (Wikipedia)
+- [Programación por flujo de datos](https://en.wikipedia.org/wiki/Dataflow_programming) (Wikipedia, en inglés)
+- [Canalización (software)](https://es.wikipedia.org/wiki/Tuber%C3%ADa_(inform%C3%A1tica)) (Wikipedia)
 
 **En este repositorio:**
 

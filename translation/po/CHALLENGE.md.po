@@ -20,7 +20,7 @@ msgstr "**Una sentencia, dos puntos y coma** es un reto de algoritmos ofuscados:
 #: CHALLENGE.md:5
 msgctxt "s-5d01fc3bc757-0002"
 msgid "What started in C# has escaped into Rust, runtime XAML, Java, Kotlin, Python, Go, and four varieties of executable regex: Perl inline-code regex, PCRE2 callout regex, stock ⟦CODE_0001⟧ callouts, and .NET balancing groups. Bring a language, a constraint, or a feature being used for something its designer would politely discourage."
-msgstr "Lo que empezó en C# se ha escapado a Rust, XAML en tiempo de ejecución, Java, Kotlin, Python y Go. Hay cuatro variedades de regex ejecutable: regex de código en línea de Perl, regex con callouts de PCRE2, callouts estándar de ⟦CODE_0001⟧ y grupos de equilibrio de .NET. Trae un lenguaje, una restricción o una característica que se use para algo que su diseñador desaconsejaría con cortesía."
+msgstr "Lo que empezó en C# se ha escapado a Rust, XAML en tiempo de ejecución, Java, Kotlin, Python y Go. Hay cuatro variedades de regex ejecutable: regex de código en línea de Perl, regex con *callouts* (llamadas de salida) de PCRE2, *callouts* estándar de ⟦CODE_0001⟧ y grupos de equilibrio de .NET. Trae un lenguaje, una restricción o una característica que se use para algo que su diseñador desaconsejaría con cortesía."
 
 #: CHALLENGE.md:7
 msgctxt "s-ae7d69ef2745-0003"
@@ -30,7 +30,7 @@ msgstr "El reto compartido"
 #: CHALLENGE.md:9
 msgctxt "s-1aabc20f8660-0004"
 msgid "In your language's own flavor of bad judgment:"
-msgstr "Con el sabor particular de mal juicio de tu lenguaje:"
+msgstr "Con el toque de mal criterio propio de tu lenguaje:"
 
 #: CHALLENGE.md:11
 msgctxt "s-ac3ad5dcfa8f-0005"
@@ -45,7 +45,7 @@ msgstr "sigue añadiéndolas hasta que el total acumulado pase de 40;"
 #: CHALLENGE.md:13
 msgctxt "s-a985048ad39a-0007"
 msgid "keep all output local, clearly labeled **⟦DNT_0001⟧**, and completely separate from real time reporting; and"
-msgstr "mantén toda la salida en local, claramente marcada como **⟦DNT_0001⟧**, y completamente separada del reporte real de horas; y"
+msgstr "mantén toda la salida localmente, claramente marcada como **⟦DNT_0001⟧**, y completamente separada del reporte real de horas; y"
 
 #: CHALLENGE.md:14
 msgctxt "s-dedf0f4e1c01-0008"
@@ -55,7 +55,7 @@ msgstr "muestra el resultado en una ventana, un navegador, una terminal o lo que
 #: CHALLENGE.md:16
 msgctxt "s-77afd59f6c96-0009"
 msgid "The mechanism is yours. The ⟦CODE_0001⟧ family uses a bodiless loop. Rust twists iterators and closures into shape. XAML turns parsing into execution. The regex entries make matching, backtracking, callouts, or capture stacks do the heavy lifting. Preserve the behavior, then find the most gloriously inappropriate way your language allows you to express it."
-msgstr "El mecanismo es tuyo. La familia ⟦CODE_0001⟧ usa un bucle sin cuerpo. Rust retuerce iteradores y clausuras (*closures*: funciones que recuerdan las variables de donde se crearon) hasta darles forma. XAML convierte el análisis sintáctico en ejecución. Las entradas de regex hacen que la coincidencia, el retroceso, los callouts o las pilas de captura hagan el trabajo pesado. Conserva el comportamiento y luego busca la manera más gloriosamente inapropiada que tu lenguaje te permita para expresarlo."
+msgstr "El mecanismo es tuyo. La familia ⟦CODE_0001⟧ usa un bucle sin cuerpo. Rust retuerce iteradores y clausuras (*closures*: funciones que recuerdan las variables de donde se crearon) hasta darles forma. XAML convierte el análisis sintáctico en ejecución. Las entradas de regex hacen que la coincidencia, el retroceso, los *callouts* o las pilas de captura hagan el trabajo pesado. Conserva el comportamiento y luego busca la manera más gloriosamente inapropiada que tu lenguaje te permita para expresarlo."
 
 #: CHALLENGE.md:18
 msgctxt "s-10b8e18fc83e-0010"

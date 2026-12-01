@@ -12,4 +12,4 @@ En una revisión de código, otra persona lee tu código antes de que se acepte.
 
 **Lee más:**
 
-- [Revisión de código](https://en.wikipedia.org/wiki/Code_review) (Wikipedia)
+- [Revisión de código](https://es.wikipedia.org/wiki/Revisi%C3%B3n_de_c%C3%B3digo) (Wikipedia)

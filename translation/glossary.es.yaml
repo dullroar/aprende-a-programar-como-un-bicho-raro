@@ -35,7 +35,7 @@ frozen:
     stop_phrase_alt: "más de 40"
     exact_forty_phrase: "un total de exactamente 40 continúa"
     es: >-
-      Las categorías se repiten en ciclo: `Meetings`, `Coding`, `Debugging`, `Learning`. Cada tarjeta tiene de 10 a 19
+      Las categorías se repiten en ciclo: `Reuniones`, `Programación`, `Depuración`, `Aprendizaje`. Cada tarjeta tiene de 10 a 19
       horas enteras. Agrega tarjetas y detente cuando el total pasa de 40. Un total de exactamente 40 continúa.
       Conserva la primera tarjeta con la que el total pasa de 40. Las ejecuciones conformes tienen de 3 a 5 tarjetas y un
       total de 41 a 59.
@@ -74,7 +74,7 @@ frozen:
     es_values: [Reuniones, Programación, Depuración, Aprendizaje]
     glosses: {Meetings: reuniones, Coding: programación, Debugging: depuración, Learning: aprendizaje}
   weird_idiomatic_enums:
-    note: "Enum values `weird` and `idiomatic` stay in English; prose uses the terms below."
+    note: "Enum values `weird` and `idiomatic` stay in English in the frontmatter and in code. Generated tables show the terms below (step c23)."
     values: [weird, idiomatic]
 
 # ---------------------------------------------------------------------------
@@ -247,11 +247,11 @@ terms:
     es: método
   - id: callback
     en: callback
-    es: función de devolución de llamada
+    es: retrollamada
     gloss: first-use
     def: "Una función que entregas a otra para que la llame; puede correr de inmediato o más tarde."
-    banned: [retrollamada, retrollamadas, llamada de vuelta, "callback"]
-    note: "Decision C (2026-11-20): retire 'retrollamada'. First use per file: función de devolución de llamada (*callback*); then repeat the full term where the referent could be unclear. A callback can be synchronous: never define it by an event or a delay. Keep API names such as `addEventListener` literal."
+    banned: [función de devolución de llamada, funciones de devolución de llamada, llamada de vuelta, "callback"]
+    note: "Decision d03-callback (plan v4-es-2, 2026-11-30) replaces decision C of 2026-11-20: the term is 'retrollamada', with '(*callback*)' on first use in each chapter. A callback can be synchronous: never define it by an event or a delay. Keep API names such as `addEventListener` literal."
   - id: event
     en: event
     es: evento
@@ -277,7 +277,7 @@ terms:
   - id: reentrancy
     en: reentrancy
     es: reentrada
-    def: "Una función de devolución de llamada que corre mientras lo que la disparó sigue en curso."
+    def: "Una retrollamada que corre mientras lo que la disparó sigue en curso."
   - id: backpressure
     en: backpressure
     es: contrapresión
@@ -314,7 +314,7 @@ terms:
     gloss: first-use
     def: "Un cálculo suspendido que se evalúa cuando se fuerza."
     literal: true
-    note: "No settled Spanish term; keep and gloss."
+    note: "No settled Spanish term; keep the word in italics. First use in each chapter, lesson and guide: *thunk* (cómputo diferido). In a heading: italics, no gloss. In a diagram label (no Markdown): Crear thunks (cómputos diferidos)."
   - id: short-circuit
     en: short-circuit evaluation
     es: evaluación de cortocircuito
@@ -726,6 +726,7 @@ terms:
   - id: timecard
     en: timecard
     es: tarjeta de horas
+    banned: [tarjeta de tiempo]
   - id: hours
     en: hours
     es: horas
@@ -829,7 +830,7 @@ terms:
     en: callout (PCRE2)
     es: callout
     literal: true
-    note: "PCRE2 term of art; keep and gloss once."
+    note: "PCRE2 term of art; keep the word in italics. First use in each chapter, lesson and guide: *callout* (llamada de salida). In a heading: italics, no gloss. In a diagram description (accDescr): plain word, no marks."
   - id: veto
     en: veto
     es: vetar
@@ -866,8 +867,10 @@ terms:
     es: semana
   - id: curriculum
     en: curriculum
-    es: plan de estudios
+    es: programa del curso
     banned: [currículo, "currículum"]
+    short_forms: [este programa]
+    note: "Decision D4 writes 'este programa' in running prose for the course, so the short form also passes rule I7."
   - id: semester
     en: semester
     es: semestre
@@ -908,12 +911,13 @@ terms:
     note: "Never drop a warning."
   - id: do-this-in-production
     en: Do this in production and you're fired
-    es: Haz esto en producción y estás despedido
-    note: "Playful recurring heading; transcreate by effect and record in humor-register.jsonl."
+    es: Haz esto en producción y te despiden
+    banned: [Haz esto en producción y estás despedido]
+    note: "Playful recurring heading; transcreate by effect and record in humor-register.jsonl. Decision d10-humor (b), 2026-11-30."
   - id: bug
     en: bug
     es: bicho
-    note: "Pun with 'bicho raro' (Spain). In technical prose use 'error' unless the pun is intended."
+    note: "Decision d08-bicho-house-word: yes (2026-11-30). 'bicho' is the house word for 'bug'. The introduction says it once: 'En este libro, un *bug* es un bicho. El bicho raro eres tú.' Use 'error' for an error message or an error value."
   - id: debugging
     en: debugging
     es: depuración
@@ -963,9 +967,9 @@ terms:
     banned: [cola perezosa]
   - id: plumbing
     en: plumbing
-    es: cómo viaja el dato
-    banned: [plomería]
-    note: "Decision C: figurative use. Also acceptable: 'la mecánica de la salida'. Never 'plomería'."
+    es: plomería
+    banned: [cómo viaja el dato]
+    note: "Decision D10-c (2026-11-30): figurative use. 'SQLite es pura plomería.' keeps the short metaphor of the English."
   - id: in-place
     en: in place (modify directly)
     es: in situ
@@ -984,6 +988,57 @@ terms:
     es: adaptación
     banned: [portación]
     note: "Decision C: promoted from path_words into the prose glossary."
+  # Plan v4-es-2, step r01 (decisions of 2026-11-30). The machine-readable list is translation/edition-terms.yaml.
+  - id: course-log
+    en: the course log (predictions file)
+    es: bitácora de predicciones
+    banned: [registro de predicciones, archivo de registro]
+    note: "Plan v4-es-2, finding F09."
+  - id: answer-key
+    en: answer key
+    es: solucionario
+    banned: [clave de respuestas]
+    note: "Plan v4-es-2. The style guide still says 'clave de respuestas' in older text; the new term wins."
+  - id: real-timekeeping-system
+    en: real timekeeping system
+    es: sistema real de registro de horas
+    banned: [sistema real de control horario]
+    note: "Plan v4-es-2."
+  - id: computer-science
+    en: computer science (the discipline)
+    es: informática
+    banned: [ciencias de la computación]
+    note: "Decision d09-discipline: 'informática' for the discipline. 'Cómputo' stays for the act of computing."
+  - id: goals-chapter
+    en: goals (the chapter)
+    es: objetivos
+    banned: [metas]
+    note: "Plan v4-es-2. Matches the path word 'objetivos'."
+  - id: quirks-heading
+    en: Quirks (heading)
+    es: Peculiaridades
+    banned: [Rarezas]
+    note: "Plan v4-es-2. 'Particularidades' is also banned as this heading; the scope rule is in edition-terms.yaml."
+  - id: cs-behind-page-heading
+    en: Computer science behind this page (heading)
+    es: La informática detrás de esta página
+    banned: [Las ciencias de la computación detrás de esta página, La ciencia de la computación detrás de esta página, La informática detrás de esta página web]
+    note: "Plan v4-es-2. Uses the D9 word 'informática'."
+  - id: how-each-program-runs-heading
+    en: How each program runs (heading)
+    es: Cómo se ejecuta cada programa
+    banned: [Cómo corre cada programa]
+    note: "Plan v4-es-2."
+  - id: read-more-lead-in
+    en: "Read more:"
+    es: "Lee más:"
+    banned: ["Más información:"]
+    note: "Plan v4-es-2. Lead-in of a link line."
+  - id: locally
+    en: locally
+    es: localmente
+    banned: [en local]
+    note: "Plan v4-es-2."
 
 # ---------------------------------------------------------------------------
 # Path words (plan 5.6, P3B-002). Spanish words that appear ONLY in student-facing file and folder names
@@ -994,7 +1049,6 @@ terms:
 # Paths are ASCII (no accents, no n-tilde); `es` below is the correctly accented prose form of the path word.
 # ---------------------------------------------------------------------------
 path_words:
-  - {en: "computer science (folder lessons/cs)", es: informática}
   - {en: "callbacks (legacy path name, see decisions-provisional)", es: retrollamadas}
   - {en: beyond,                                  es: más allá}
   - {en: stacked,                                 es: apiladas}
@@ -1015,7 +1069,6 @@ path_words:
   - {en: introduction,                            es: introducción}
   - {en: reading,                                 es: lectura}
   - {en: engines,                                 es: motores}
-  - {en: goals,                                   es: objetivos}
   - {en: laziness,                                es: pereza}
   - {en: front matter,                            es: preliminares}
   - {en: problems,                                es: problemas}

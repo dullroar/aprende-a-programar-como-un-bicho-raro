@@ -1,0 +1,83 @@
+# Edition-only blocks: text that only the Spanish edition has (step k02; tools/edition_blocks.py; memory/edition-only-blocks.md).
+# Never put such text in a msgstr. Declare it here. Each entry:
+#
+#   - id: short-unique-name
+#     file: lessons/front-matter.md      # the English path that keys the PO file
+#     after: s-0123456789ab-0003         # the msgctxt of the segment it follows, or `start`, or `end`
+#     text: "One Markdown block, no empty line inside."
+#     decision: d06-credit               # the decision or step that allows it
+#     reason: One sentence in English.
+#     order: 1                           # optional; needed when two entries of one file have the same `after`
+#
+# Note on placement: the copyright section of a title-page file is one segment. A block after it comes after the
+# closing section tag, so it cannot sit inside the section. Step b01 (the build) decides how it prints.
+- id: credit-book
+  file: lessons/front-matter.md
+  after: s-64c1fd02217f-0001
+  order: 2
+  text: "Edición en español de *Learn Programming the Weird Way!* (v5), de Jim Lehmer y Ken Astl. Traducción y adaptación hechas con modelos de lenguaje."
+  decision: d06-credit
+  reason: The Spanish edition names the English book and its authors on the copyright page.
+- id: license-note-book
+  file: lessons/front-matter.md
+  after: s-64c1fd02217f-0001
+  order: 1
+  text: "Esta traducción de la licencia es informativa. El texto vinculante es el archivo `LICENSE`, en inglés."
+  decision: c02-identity
+  reason: The Spanish MIT text is a courtesy translation, and the English file is the binding text.
+- id: credit-guides
+  file: lessons/study-guides/front-matter.md
+  after: s-e5aad20b832e-0001
+  order: 2
+  text: "Edición en español de *Learn Programming the Weird Way!* (v5), de Jim Lehmer y Ken Astl. Traducción y adaptación hechas con modelos de lenguaje."
+  decision: d06-credit
+  reason: The Spanish edition names the English book and its authors on the copyright page.
+- id: license-note-guides
+  file: lessons/study-guides/front-matter.md
+  after: s-e5aad20b832e-0001
+  order: 1
+  text: "Esta traducción de la licencia es informativa. El texto vinculante es el archivo `LICENSE`, en inglés."
+  decision: c02-identity
+  reason: The Spanish MIT text is a courtesy translation, and the English file is the binding text.
+- id: credit-curriculum
+  file: lessons/curriculum/front-matter.md
+  after: s-c0fba093e50b-0000
+  text: "Edición en español de *Learn Programming the Weird Way!* (v5), de Jim Lehmer y Ken Astl. Traducción y adaptación hechas con modelos de lenguaje. El texto vinculante de la licencia es el archivo `LICENSE`, en inglés."
+  decision: d06-credit
+  reason: The Spanish edition names the English book and its authors on the title page.
+- id: versions-source-line
+  file: lessons/book/VERSIONS.md
+  after: s-ae695da2fa9b-0003
+  text: "La edición en español sigue la edición inglesa v5 en el commit fijado en `translation/source.json`."
+  decision: c02-identity
+  reason: The version history says which English version and commit the Spanish edition follows.
+- id: bicho-house-word
+  file: lessons/intro.md
+  after: s-1e9fa41f8d3c-0005
+  text: "En este libro, un *bug* es un bicho. El bicho raro eres tú."
+  decision: d08-bicho-house-word
+  reason: The text uses "bicho" for "bug" and never says so. The owner approved one sentence that introduces the house word.
+- id: categories-english-guide-regex
+  file: lessons/study-guides/languages/regex-engines-and-sed.md
+  after: s-d7f02f801434-0075
+  text: "Esta entrada imprime las categorías en inglés."
+  decision: d11-frozen-categories
+  reason: The PCRE2 entry is a frozen family and prints the English card categories. The trace below copies its output. Decision D11 asks for one note in each guide.
+- id: categories-english-guide-csharp
+  file: lessons/study-guides/languages/csharp-linq-xaml-and-ports.md
+  after: s-dc5764d5a1fd-0082
+  text: "Estas entradas imprimen las categorías en inglés."
+  decision: d11-frozen-categories
+  reason: The C#, LINQ and XAML entries are frozen families and print the English card categories. The trace below names the values that they yield. Decision D11 asks for one note in each guide.
+- id: categories-english-regex
+  file: lessons/languages/regex.md
+  after: s-fe6aad18e1d3-0034
+  text: "Esta entrada imprime las categorías en inglés."
+  decision: d11-frozen-categories
+  reason: The PCRE2 entry is a frozen family and prints the English card categories. The pattern above shows them as they are. Decision D11 asks for one note in each chapter.
+- id: course-plan-definitions
+  file: docs/curriculum.md
+  after: s-81a51588d581-0078
+  text: "Una clausura (*closure*) es una función que conserva las variables del lugar donde se creó. Una retrollamada (*callback*) es una función que otro componente invoca cuando corresponde, por ejemplo al emitir un evento."
+  decision: c15-course-plan
+  reason: The two definitions leave the table cells of weeks 9 and 10 and stand in one sentence under the table.

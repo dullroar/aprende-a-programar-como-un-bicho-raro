@@ -1,0 +1,4 @@
+schema: 1
+entries:
+  - {banned: "tarjetas de tiempo", use: "tarjetas de horas", scope: prose, finding: F09}
+  - {banned: "Rarezas", use: "Peculiaridades", scope: heading, finding: F08}

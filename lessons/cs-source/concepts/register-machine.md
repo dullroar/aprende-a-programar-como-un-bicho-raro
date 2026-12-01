@@ -14,7 +14,7 @@ flowchart TB
         c1["C1 = 2, C2 = 0"] --> c2["DEC C1, INC C2"]
         c2 --> c3{{"¿C1 vale cero?"}}
         c3 -->|"no: repite el bucle"| c2
-        c3 -->|"sí"| c4["C1 = 0, C2 = 2"]
+        c3 -->|"Sí"| c4["C1 = 0, C2 = 2"]
     end
     subgraph REG["Máquina de registros"]
         direction TB
@@ -29,5 +29,5 @@ A la izquierda, la instrucción nombra sus celdas (`R1` y `R2`). A la derecha, l
 
 **Lee más:**
 
-- [Máquina de registros](https://en.wikipedia.org/wiki/Register_machine) (Wikipedia)
-- [Máquina de contadores](https://en.wikipedia.org/wiki/Counter_machine) (Wikipedia)
+- [Máquina de registros](https://es.wikipedia.org/wiki/M%C3%A1quina_de_registro) (Wikipedia)
+- [Máquina de contadores](https://en.wikipedia.org/wiki/Counter_machine) (Wikipedia, en inglés)

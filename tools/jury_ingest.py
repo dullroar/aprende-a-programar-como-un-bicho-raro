@@ -2,7 +2,7 @@
 """tools/jury_ingest.py: ingest the Jury replies in review/inbox/ (plan 7C, task P2-017).
 
 For every reply file (review/inbox/<juror>-<lens>-<date>.md, saved exactly as given):
-  1. parse the header line and the JSONL findings (the format of ralph-kit-es/ADVERSARIAL-REVIEW-PROMPT.md);
+  1. parse the header line and the JSONL findings (the format of translation/ralph-kit-es/ADVERSARIAL-REVIEW-PROMPT.md);
   2. validate every finding (required fields, enums from translation/schemas/finding.schema.json);
   3. discard a finding whose English or Spanish excerpt is not an EXACT substring of the unit the juror saw
      (the unit text comes from review/units.index.jsonl, canary mutations included);

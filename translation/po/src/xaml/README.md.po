@@ -40,12 +40,12 @@ msgstr "**Te enseña:** que un analizador sintáctico de marcado puede ejecutar 
 #: src/xaml/README.md:20
 msgctxt "s-93910f78e558-0006"
 msgid "XAML is supposed to describe a user interface: a tree of objects, declared, not executed. This entry treats that promise as a dare. The C# in this folder is a single expression that hands a ⟦CODE_0001⟧ file to the XAML parser:"
-msgstr "Se supone que XAML describe una interfaz de usuario: un árbol de objetos que se declara sin ejecutarlo. Esta entrada toma esa promesa como un reto. El código C# de esta carpeta se reduce a una sola expresión. Esa expresión entrega un archivo ⟦CODE_0001⟧ al analizador sintáctico de XAML:"
+msgstr "Se supone que XAML describe una interfaz de usuario: un árbol de objetos que se declara sin ejecutarlo. Esta entrada toma esa promesa como un reto. El código C# de este directorio se reduce a una sola expresión. Esa expresión entrega un archivo ⟦CODE_0001⟧ al analizador sintáctico de XAML:"
 
 #: src/xaml/README.md:26
 msgctxt "s-65c43a84fb8e-0007"
 msgid "Every piece of behavior - the random draws, the arithmetic, the stop rule, the database writes, a background thread, the fade animation - lives inside the ⟦CODE_0001⟧ file, and all of it runs **while the file is being parsed**. There is no code-behind and no event handler anywhere in this folder."
-msgstr "Todo el comportamiento reside en el archivo ⟦CODE_0001⟧: los sorteos, la aritmética, la regla de parada, las escrituras en la base de datos, un hilo en segundo plano y el fundido. Todo se ejecuta **mientras se analiza el archivo**. En toda la carpeta no hay código subyacente ni manejadores de eventos."
+msgstr "Todo el comportamiento reside en el archivo ⟦CODE_0001⟧: los sorteos, la aritmética, la regla de parada, las escrituras en la base de datos, un hilo en segundo plano y el fundido. Todo se ejecuta **mientras se analiza el archivo**. En todo el directorio no hay código subyacente ni manejadores de eventos."
 
 #: src/xaml/README.md:28
 msgctxt "s-958ca26c6a61-0008"
@@ -60,7 +60,7 @@ msgstr "Necesitas Windows y el SDK de .NET 10."
 #: src/xaml/README.md:39
 msgctxt "s-acf2f9f84be1-0010"
 msgid "Records land in ⟦CODE_0001⟧; delete that folder to start fresh (the stop rule counts rows already saved). The window says **⟦DNT_0002⟧**: nothing here touches a real time-reporting system."
-msgstr "Los registros se guardan en ⟦CODE_0001⟧. Borra esa carpeta para empezar de cero (la regla de parada cuenta las filas ya guardadas). La ventana dice **⟦DNT_0002⟧**: nada aquí interactúa con un sistema real de registro de horas."
+msgstr "Los registros se guardan en ⟦CODE_0001⟧. Borra ese directorio para empezar de cero (la regla de parada cuenta las filas ya guardadas). La ventana dice **⟦DNT_0002⟧**: nada aquí interactúa con un sistema real de registro de horas."
 
 #: src/xaml/README.md:41
 msgctxt "s-0e33c599399a-0011"
@@ -80,7 +80,7 @@ msgstr "xaml: el análisis sintáctico del archivo ejecuta el programa"
 #: src/xaml/README.md:48
 msgctxt "s-81a18e88482a-0014"
 msgid "A sequence diagram of efcore.xaml. Loader.Main creates the data folder and calls XamlReader.Load. The XAML parser builds the nodes in document order, and each ObjectDataProvider fires as soon as it is built. Four unrolled passes each draw a random number into a carrier array, build a card from it, and insert it with EF Core. A SQL trigger deletes a row if the earlier rows already total more than 40. The parser returns the finished window. Application.Run then shows the window, a Loaded event trigger starts the fade storyboard, and the run ends when the window closes."
-msgstr "Diagrama de secuencia de efcore.xaml. Loader.Main crea la carpeta de datos y llama a XamlReader.Load. El analizador sintáctico de XAML crea los nodos en el orden del documento. Cada ObjectDataProvider se activa en cuanto se crea. En cada una de las cuatro pasadas desenrolladas, se sortea un número y se guarda en un arreglo portador. Con ese número se crea una tarjeta que EF Core inserta. Un disparador SQL borra la fila si el total de las filas anteriores pasa de 40. El analizador devuelve la ventana terminada. Application.Run muestra la ventana y un disparador del evento Loaded inicia la secuencia de animación del fundido. La ejecución termina cuando se cierra la ventana."
+msgstr "Diagrama de secuencia de efcore.xaml. Loader.Main crea el directorio de datos y llama a XamlReader.Load. El analizador sintáctico de XAML crea los nodos en el orden del documento. Cada ObjectDataProvider se activa en cuanto se crea. En cada una de las cuatro pasadas desenrolladas, se sortea un número y se guarda en un arreglo portador. Con ese número se crea una tarjeta que EF Core inserta. Un disparador SQL borra la fila si el total de las filas anteriores pasa de 40. El analizador devuelve la ventana terminada. Application.Run muestra la ventana y un disparador del evento Loaded inicia la secuencia de animación del fundido. La ejecución termina cuando se cierra la ventana."
 
 #: src/xaml/README.md:49
 msgctxt "s-fec9c373de26-0015"

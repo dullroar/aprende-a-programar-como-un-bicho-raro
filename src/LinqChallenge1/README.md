@@ -52,7 +52,7 @@ Ejecuta la entrada en una máquina virtual (VM) desechable con la red desactivad
 
 ```mermaid
 flowchart TD
-    accTitle: LinqChallenge1: una reducción (*fold*) de evaluación inmediata primero y después etapas diferidas que el último Aggregate fuerza
+    accTitle: LinqChallenge1: una reducción (fold) de evaluación inmediata primero y después etapas diferidas que el último Aggregate fuerza
     accDescr: Un diagrama de flujo con dos grupos. El grupo de evaluación inmediata se ejecuta primero porque es el argumento más interno. Un Aggregate acumula los cinco días fijos en entidades rastreadas y rechaza un día que pasaría de 40 horas, y después la tupla llama a SaveChanges. El grupo de ejecución diferida es una cadena de etapas LINQ que no hace nada hasta que se le pide. El Aggregate final lo pide. Esa demanda (pull) activa la consulta de EF Core y el retorno a objetos, luego un segundo Aggregate que reduce las filas guardadas a un informe, luego la etapa que construye y muestra la ventana, y luego la etapa que inicia el pulso y llama a Application.Run, que mantiene en marcha el despachador de WPF hasta que se cierra la ventana.
     subgraph E["Evaluación inmediata"]
         A["Aggregate: acumula días y rechaza lo que pasa de 40 h"] --> B["SaveChanges: guarda las entidades"]
@@ -90,7 +90,7 @@ WPF y EF Core están llenos de métodos `void` (`Add`, `Show`, `BeginAnimation`,
 
 ## Por qué dos llamadas `Enumerable.Repeat(…, 1)` anidadas
 
-C# solo permite unas pocas formas de expresión como sentencia de expresión en el nivel superior: invocación, creación de objeto, asignación, incremento/decremento, `await`. No permite una expresión `&&` o `is` arbitraria. Eso excluye enlazar etapas intermedias a una variable local creada con un patrón (`x is var report && …`) en el nivel superior: la sentencia debe *terminar* en una invocación. Por eso el programa no da nombre al resultado de la reducción ni al informe. En su lugar, cada uno se anida directamente como argumento del siguiente `Enumerable.Repeat(…, 1)`. Esa llamada convierte un único valor calculado otra vez en una secuencia de un elemento. Así, la siguiente etapa puede seguir siendo un operador LINQ genuino (`SelectMany`, `Select`) y no una simple llamada a un método. Toda la sentencia es un único árbol de expresiones muy anidado, cuya llamada más externa es `.Aggregate(…)`: una invocación, que está permitida.
+C# solo permite unas pocas formas de expresión como sentencia de expresión en el nivel superior: invocación, creación de objeto, asignación, incremento/decremento, `await`. No permite una expresión `&&` o `is` arbitraria. Eso excluye enlazar etapas intermedias a una variable local creada con un patrón (`x is var report && …`) en el nivel superior: la sentencia debe ser una de esas formas. Este programa elige una invocación. Por eso el programa no da nombre al resultado de la reducción ni al informe. En su lugar, cada uno se anida directamente como argumento del siguiente `Enumerable.Repeat(…, 1)`. Esa llamada convierte un único valor calculado otra vez en una secuencia de un elemento. Así, la siguiente etapa puede seguir siendo un operador LINQ genuino (`SelectMany`, `Select`) y no una simple llamada a un método. Toda la sentencia es un único árbol de expresiones muy anidado, cuya llamada más externa es `.Aggregate(…)`: una invocación, que está permitida.
 
 ## Qué impone `check.ps1`
 

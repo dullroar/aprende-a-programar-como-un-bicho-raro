@@ -1,6 +1,6 @@
 # Por lenguaje
 
-Cada página explica qué hace especial al lenguaje, con enlaces al repositorio y luego sus rarezas. Los enlaces tienen el aspecto de `file#Lnn`: los números de línea se desplazan, así que también se cita la línea clave.
+Cada página explica qué hace especial al lenguaje, enlaza al repositorio y después recorre sus peculiaridades. Los enlaces tienen el aspecto de `file#Lnn`: los números de línea se desplazan, así que también se cita la línea clave.
 
 | Página | Entradas | El truco raro | La lección de fondo |
 | --- | --- | --- | --- |
@@ -15,7 +15,7 @@ Cada página explica qué hace especial al lenguaje, con enlaces al repositorio 
 | [Haskell](haskell.md) | `haskell`, `haskell-weird` | Evaluar un elemento de una lista realiza E/S | Evaluación perezosa, orden de evaluación, transparencia referencial, operaciones inseguras |
 | [JavaScript](javascript.md) | `javascript`, `javascript-weird`, `javascript-events` | El `for` sin cuerpo del original en Node.js; ningún bucle, de dos maneras: las clausuras recuerdan el estado y un iterador perezoso tira de las tarjetas, o diez escuchadores de eventos en un `EventEmitter` se emiten el paso siguiente unos a otros | Orden de evaluación, clausuras, iteradores y demanda, por qué `reduce` no puede detenerse, `emit()` síncrono frente al bucle de eventos |
 | [m4](m4.md) | `m4` | Una macro cuya última palabra es ella misma: volver a escanear es el bucle | Las comillas como evaluación perezosa, el texto como único tipo de datos, aritmética de 32 bits |
-| [Make y CMake](make-cmake.md) | `make-gnu`, `cmake` | Rehacer los makefiles se convierte en un bucle; las capturas de regex se convierten en registros | Grafos de dependencias, semántica de reinicio, ámbito, evaluación de condiciones con estado |
+| [GNU Make y CMake](make-cmake.md) | `make-gnu`, `cmake` | Rehacer los makefiles se convierte en un bucle; las capturas de regex se convierten en registros | Grafos de dependencias, semántica de reinicio, ámbito, evaluación de condiciones con estado |
 | [Regex](regex.md) | `regex-perl`, `regex-pcre2`, `regex-pcre2grep`, `regex-dotnet`, `regex-sed` | Las sustituciones implementan aritmética y estado; coincidencias que devuelven falso después de hacer el trabajo | Sistemas de reescritura de cadenas de texto, retroceso como búsqueda, precipicios de rendimiento |
 | [tar](tar.md) | `tar-gnu`, `tar-gnu-weird` | Un archivo tar es el programa (tar recorre los miembros, y el `--to-command` del operador les da sentido); y la disposición del archivo es un reloj (cada registro escrito es un tic) | Serialización frente a ejecución, fronteras de confianza, relojes lógicos, intérpretes que fallan cerrados |
 | [Tcl](tcl.md) | `tcl`, `tcl-weird` | El programa es texto en una tabla de SQLite; un disparador recursivo es el bucle | Todo es un comando de cadena de texto, `unknown` como ruta de biblioteca, el código y los datos son una sola cosa |

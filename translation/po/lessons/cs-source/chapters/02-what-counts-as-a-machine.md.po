@@ -70,4 +70,24 @@ msgstr "La imagen muestra las cuatro partes sin nombrar ningún componente físi
 #: lessons/cs-source/chapters/02-what-counts-as-a-machine.md:21
 msgctxt "s-6d6d076be3e3-0012"
 msgid "The first goal of this book is exactly that habit: *name the machine hiding inside the language*. A stack machine, a register machine and a rewriting system can all compute the same things, but they keep their memory in different places. The concepts here are the vocabulary for that: transition systems, operational semantics (state, and one step at a time), Turing machines, Markov algorithms and Turing completeness. One more question goes with them: which part of a design *computes*, and which part only decides what runs next (⟦MACRO_0001⟧)? The chapter \"State beyond variables\" then returns to the question that matters most for this repository: where does the state live?"
-msgstr "El primer objetivo de este libro es precisamente que adquieras ese hábito: *identifica la máquina que se esconde en el lenguaje*. Una máquina de pila, una máquina de registros y un sistema de reescritura pueden computar lo mismo, pero guardan su memoria en lugares distintos. Los conceptos de este capítulo te dan el vocabulario: sistemas de transición, semántica operacional (estado, un paso a la vez), máquinas de Turing, algoritmos de Márkov y completitud de Turing. Hay otra pregunta: ¿qué parte de un diseño *computa* y qué parte solo decide qué se ejecuta después (⟦MACRO_0001⟧)? El capítulo \"Estado más allá de las variables\" retoma la pregunta que más importa en este repositorio: ¿dónde vive el estado?"
+msgstr "El primer objetivo de este libro es precisamente que adquieras ese hábito: *identifica la máquina que se esconde en el lenguaje*. Una máquina de pila, una máquina de registros y un sistema de reescritura pueden computar lo mismo, pero guardan su memoria en lugares distintos. Los conceptos de este capítulo te dan el vocabulario: sistemas de transición, semántica operacional (estado, un paso a la vez), máquinas de Turing, algoritmos de Markov y completitud de Turing. Hay otra pregunta: ¿qué parte de un diseño *computa* y qué parte solo decide qué se ejecuta después (⟦MACRO_0001⟧)? El capítulo \"Estado más allá de las variables\" retoma la pregunta que más importa en este repositorio: ¿dónde vive el estado?"
+
+#: lessons/cs-source/chapters/02-what-counts-as-a-machine.md:23
+msgctxt "s-1b775604dc67-0013"
+msgid "**After this chapter you can:**"
+msgstr "**Al terminar este capítulo, podrás:**"
+
+#: lessons/cs-source/chapters/02-what-counts-as-a-machine.md:25
+msgctxt "s-bd4ce7fd8f06-0014"
+msgid "Name the state, the allowed step, the representation and the invariant of the machine hiding in a notation such as a regex engine, a Make dependency graph or an editor buffer."
+msgstr "Nombrar el estado, el paso permitido, la representación y el invariante de la máquina que se esconde en una notación, como un motor de expresiones regulares, un grafo de dependencias de Make o un búfer de editor."
+
+#: lessons/cs-source/chapters/02-what-counts-as-a-machine.md:26
+msgctxt "s-e47bac9af16b-0015"
+msgid "Explain why Turing completeness does not need a processor, machine instructions or explicit input and output."
+msgstr "Explicar por qué la completitud de Turing no necesita un procesador, instrucciones de máquina ni entrada y salida explícitas."
+
+#: lessons/cs-source/chapters/02-what-counts-as-a-machine.md:27
+msgctxt "s-65c1e2c42330-0016"
+msgid "Classify a part of a design as computation or as orchestration (⟦MACRO_0001⟧)."
+msgstr "Clasificar una parte de un diseño como cálculo o como orquestación (⟦MACRO_0001⟧)."

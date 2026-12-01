@@ -38,6 +38,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(ROOT, "lessons", "book", "locale"))
+import edition_authored  # noqa: E402
 
 ALLOWLIST = "translation/tooling-allowlist.txt"
 FAST_BUDGET_SECONDS = 60
@@ -156,15 +157,23 @@ def route(path, classes):
         acts.append(("cmd", ("path map", ["python3", "tools/pathmap.py", "--check"])))
     elif path in ("translation/identifiers.yaml", "translation/style-lint.yaml"):
         acts.append(("test", "tools/test_prose_lint.py"))       # the lint configs: the tests load the real files
+    elif path == "translation/edition-blocks.yaml":
+        acts.append(("test", "tools/test_edition_blocks.py"))
     elif path == "translation/dnt.txt":
         acts.append(("cmd", ("dnt", ["python3", "-I", "tools/dnt.py", "--check"])))
     elif path == "translation/humor-register.jsonl":
         acts.append(("cmd", ("humor-register", ["python3", "-I", "tools/humor_register.py", "--check"])))
+    if path in ("translation/edition-blocks.yaml", "tools/edition_blocks.py"):
+        acts.append(("cmd", EDITION_BLOCKS_CMD))      # the list and its code: every entry valid, no orphan anchor (k02)
+    if path in ("translation/edition-authored.yaml", "tools/edition_authored.py"):
+        acts.append(("cmd", EDITION_AUTHORED_CMD))    # the list of files that the edition writes itself (k03)
     if path.startswith("lessons/") and name.endswith(".py") and not name.startswith("test_"):
         acts.append(("cmd", PATH_CMD))           # a build or check tool must not hard-code a renamed path (plan 5.6)
     return acts
 
 
+EDITION_BLOCKS_CMD = ("edition blocks", ["python3", "-I", "tools/edition_blocks.py", "--check"])
+EDITION_AUTHORED_CMD = ("edition authored", ["python3", "-I", "tools/edition_authored.py", "--check"])
 PATH_CMD = ("tooling paths", ["python3", "-I", "tools/tooling_paths.py"])
 LOCALE_CMDS = (
     ("locale phases", ["python3", "-I", "tools/locale_check.py"]),
@@ -211,6 +220,7 @@ def check_file(rel, en_text, es_text, po, ctx, release, cat=None, remap=None):
     to renamed paths in the checkout's layout; the file is compared with that form, the PO and ids with the original.
     Returns problem strings."""
     import apply as apply_mod
+    import edition_blocks
     import invariants
     import segment
     out = []
@@ -224,6 +234,7 @@ def check_file(rel, en_text, es_text, po, ctx, release, cat=None, remap=None):
         if es_text is not None and segment.strip_generated(es_text) != segment.strip_generated(en_view):
             out.append("I16 %s: the file differs from the English source but has no PO file (hand edit)" % rel)
     else:
+        out += ["I16 " + p for p in edition_blocks.problems_for(rel)]       # an orphan edition block (k02)
         found = invariants.check_po(en_text, po, rel, ctx)
         if not release:
             found = [f for f in found if not (f.inv == "I16" and any(k in f.msg for k in RELEASE_ONLY_I16))]
@@ -240,6 +251,26 @@ def check_file(rel, en_text, es_text, po, ctx, release, cat=None, remap=None):
         out += [fmt(f) for f in invariants.check_files(en_view, es_text, rel, ctx)]
         for p in apply_mod.identity_check(en_text, rel) if release else []:
             out.append("I1 %s: %s" % (rel, p))
+    return out
+
+
+def authored_problems(rel, es_text, ctx, root=ROOT, cfg=None):
+    """A file that the edition writes itself (k03). It is not compared with the English text or with a PO file: no I16
+    (file equals PO applied, orphan, stale or missing entry), no I4, I5, I6, I13 against the English, no I2. What runs:
+    the file exists, the Spanish lints on its own text (invariants.check_authored) and the hash of its English file."""
+    import invariants
+    if es_text is None:
+        return ["I16 %s: listed in %s but the file does not exist" % (rel, edition_authored.LIST_FILE)]
+    out = [fmt(f) for f in invariants.check_authored(es_text, rel, ctx)]
+    entry = [e for e in edition_authored.load(root) if rel in (e["file"], e["english"])][0]
+    if entry["english"]:
+        now = edition_authored.english_hash(cfg or {}, entry["english"])
+        if now is None:
+            if cfg and cfg.get("english_clone_path") and os.path.isdir(cfg["english_clone_path"]):
+                out.append("I16 %s: the English file %s does not exist in the pinned clone" % (rel, entry["english"]))
+        elif now != entry["english_sha256"]:
+            out.append("I16 %s: the English file changed since the last comparison. Compare the two files, update the "
+                       "Spanish file, then run: python3 -I tools/edition_authored.py --accept %s" % (rel, entry["file"]))
     return out
 
 
@@ -370,6 +401,8 @@ class Env:
         import polib  # noqa: F401  (load_po needs it)
         full = self.layer.full(rel)                 # `rel` is the English key; the file sits at its working path
         es = read_text(full) if os.path.isfile(full) else None
+        if edition_authored.is_authored(rel, self.root):
+            return authored_problems(rel, es, self.ctx, self.root, self.cfg)
         po_path = apply_mod.po_path_for(rel, os.path.join(self.root, "translation", "po"))
         po = None
         if os.path.isfile(po_path):

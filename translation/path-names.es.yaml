@@ -17,13 +17,13 @@ dirs:
   lessons/study-guides: guias-de-estudio
   lessons/study-guides/concepts: conceptos
   lessons/study-guides/languages: lenguajes
-  lessons/curriculum: plan-de-estudios
+  lessons/curriculum: programa-del-curso
 
 # English file path -> Spanish file name (with extension).
 files:
   CHALLENGE.md: RETO.md
   house-style.md: guia-de-estilo.md
-  docs/curriculum.md: plan-de-estudios.md
+  docs/curriculum.md: programa-del-curso.md
   docs/stacked-bar-charts.md: graficos-de-barras-apiladas.md
   lessons/answers-key.md: respuestas.md
   lessons/blocking-problems.md: problemas-bloqueantes.md

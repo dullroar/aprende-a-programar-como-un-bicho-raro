@@ -67,7 +67,7 @@ class NegativeTests(unittest.TestCase):
 
     def test_category_without_code_font_is_caught(self):
         d = good()
-        d["frozen"]["timecard_rule"]["es"] = d["frozen"]["timecard_rule"]["es"].replace("`Coding`", "Coding")
+        d["frozen"]["timecard_rule"]["es"] = d["frozen"]["timecard_rule"]["es"].replace("`Programación`", "Programación")
         self.assertTrue(any("`Coding`" in p for p in gc.check(d)))
 
     def test_literal_phase_letter_is_caught(self):
@@ -133,8 +133,17 @@ class PathWordTests(unittest.TestCase):
 
     def test_removing_a_path_word_entry_is_caught(self):
         d = good()
-        d["path_words"] = [p for p in d["path_words"] if p["es"] != "informática"]
-        problems = gc.check_path_words(d, {"dirs": {"lessons/cs": "informatica"}, "files": {}})
+        d["path_words"] = [p for p in d["path_words"] if p["es"] != "pereza"]
+        problems = gc.check_path_words(d, {"dirs": {"lessons/x": "pereza"}, "files": {}})
+        self.assertTrue(any("pereza" in p for p in problems), problems)
+
+    def test_removing_the_term_of_a_path_word_is_caught(self):
+        # "informática" is a term, so it has no path_words row. Removing the term must be caught.
+        d = good()
+        names = {"dirs": {"lessons/cs": "informatica"}, "files": {}}
+        self.assertEqual(gc.check_path_words(d, names), [])
+        d["terms"] = [t for t in d["terms"] if "informática" not in t["es"]]
+        problems = gc.check_path_words(d, names)
         self.assertTrue(any("informatica" in p for p in problems), problems)
 
     def test_proper_names_and_function_words_pass_but_only_when_listed(self):

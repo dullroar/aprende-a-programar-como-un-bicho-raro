@@ -1,7 +1,7 @@
 ---
 id: z01-native-reader
 status: pending
-depends_on: [v02-cold-read-fixes]
+depends_on: [b02-pdf-check, z00-reader-package]
 touches:
   - review/editors/**
   - plans/v4-es-2/records/z01-sent.md
@@ -26,6 +26,8 @@ Operator step, with a small agent part first. A model cannot certify that Spanis
 - `review/editors/README.md`, in Spanish, one page: what the book is, who it is for (advanced undergraduate and graduate students, self-taught programmers), what to read first (the course document, then the introduction, two lessons, two guides), and what to mark (the six kinds of step v01).
 - `review/editors/pendientes.md`, in Spanish: every item marked `needs-native` in `plans/v4-es-2/records/c18-humor.md`, `h01-harvest.md` and `v02-fixes.md`, each with the sentence, the place, the options and one question. Include the 12 decisions of `d01` with the chosen Spanish wording, so that the reader can object.
 - `review/editors/formato.md`: how to send feedback (the quote, the page, the problem, a proposal).
+
+Note of the plan manager (2026-12-01): step `z00-reader-package` does this agent part.
 
 ## Operator part
 

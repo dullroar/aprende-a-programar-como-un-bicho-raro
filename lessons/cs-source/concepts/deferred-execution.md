@@ -10,6 +10,6 @@ Con la ejecución diferida describes ahora una consulta o una canalización. La 
 
 **Lee más:**
 
-- [Consulta integrada en el lenguaje](https://en.wikipedia.org/wiki/Language_Integrated_Query) (Wikipedia)
-- [Evaluación perezosa](https://en.wikipedia.org/wiki/Lazy_evaluation) (Wikipedia)
-- [Iterador](https://en.wikipedia.org/wiki/Iterator) (Wikipedia)
+- [Consulta integrada en el lenguaje](https://es.wikipedia.org/wiki/Language_Integrated_Query) (Wikipedia)
+- [Evaluación perezosa](https://es.wikipedia.org/wiki/Evaluaci%C3%B3n_perezosa) (Wikipedia)
+- [Iterador](https://es.wikipedia.org/wiki/Iterador) (Wikipedia)

@@ -87,7 +87,7 @@ msgstr "no: repite el bucle"
 #: lessons/cs-source/concepts/register-machine.md:17
 msgctxt "s-8a798890fe93-0009"
 msgid "yes"
-msgstr "sí"
+msgstr "Sí"
 
 #: lessons/cs-source/concepts/register-machine.md:17
 msgctxt "s-56f55f30524f-0010"
@@ -161,4 +161,4 @@ msgstr "[Máquina de registros](⟦DEST_0001⟧) (Wikipedia)"
 #: lessons/cs-source/concepts/register-machine.md:33
 msgctxt "s-f8bd79f6cbc7-0020"
 msgid "[Counter machine](⟦DEST_0001⟧) (Wikipedia)"
-msgstr "[Máquina de contadores](⟦DEST_0001⟧) (Wikipedia)"
+msgstr "[Máquina de contadores](⟦DEST_0001⟧) (Wikipedia, en inglés)"

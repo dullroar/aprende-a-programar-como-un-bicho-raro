@@ -150,7 +150,7 @@ msgstr "**Lee más:**"
 #: lessons/cs-source/concepts/cut.md:28
 msgctxt "s-ba16cfd72aac-0016"
 msgid "[Cut (logic programming)](⟦DEST_0001⟧)) (Wikipedia)"
-msgstr "[Corte (programación lógica)](⟦DEST_0001⟧)) (Wikipedia)"
+msgstr "[Corte (programación lógica)](⟦DEST_0001⟧)) (Wikipedia, en inglés)"
 
 #: lessons/cs-source/concepts/cut.md:29
 msgctxt "s-18adedc8081f-0017"

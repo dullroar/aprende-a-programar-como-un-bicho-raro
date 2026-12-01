@@ -35,7 +35,7 @@ msgstr "Pedir el mismo prefijo puede implicar distinto trabajo"
 #: lessons/cs-source/chapters/04-evaluation-and-demand.md:13
 msgctxt "s-64adb74aef64-0005"
 msgid "Three lanes show a consumer that asks for only the first two elements of a sequence of five. In the eager lane, all five values 1 to 5 are computed first, the consumer takes 1 and 2, and 3 to 5 were computed but unused. In the lazy by-need lane, thunks are built, 1 is demanded, evaluated and cached, 2 is demanded, evaluated and cached, and 3 to 5 are never evaluated. In the deferred pipeline lane, the pipeline is defined and no work happens, then enumerating computes and yields 1 and 2, and enumerating again may repeat the work because deferred is not automatically memoized."
-msgstr "Tres filas muestran a un consumidor que pide solo los dos primeros elementos de una secuencia de cinco. En la fila de evaluación inmediata, primero se calculan los cinco valores, del 1 al 5. El consumidor toma 1 y 2. Los valores del 3 al 5 se calcularon y quedaron sin usar. En la fila de evaluación perezosa por necesidad se crean thunks, cálculos suspendidos que se evalúan cuando se fuerzan. El consumidor pide el valor 1, que se evalúa y se guarda. Luego pide el 2, que también se evalúa y se guarda. Los valores del 3 al 5 nunca se evalúan. En la fila de la canalización diferida, al definirla no se hace ningún cálculo. Al enumerarla, se calculan y se entregan los valores 1 y 2. Enumerarla de nuevo puede repetir el trabajo porque la ejecución diferida no memoiza resultados automáticamente."
+msgstr "Tres filas muestran a un consumidor que pide solo los dos primeros elementos de una secuencia de cinco. En la fila de evaluación inmediata, primero se calculan los cinco valores, del 1 al 5. El consumidor toma 1 y 2. Los valores del 3 al 5 se calcularon y quedaron sin usar. En la fila de evaluación perezosa por necesidad se crean *thunks* (cómputos diferidos), cálculos suspendidos que se evalúan cuando se fuerzan. El consumidor pide el valor 1, que se evalúa y se guarda. Luego pide el 2, que también se evalúa y se guarda. Los valores del 3 al 5 nunca se evalúan. En la fila de la canalización diferida, al definirla no se hace ningún cálculo. Al enumerarla, se calculan y se entregan los valores 1 y 2. Enumerarla de nuevo puede repetir el trabajo porque la ejecución diferida no memoiza resultados automáticamente."
 
 #: lessons/cs-source/chapters/04-evaluation-and-demand.md:14
 msgctxt "s-16e1ca99c424-0006"
@@ -65,7 +65,7 @@ msgstr "Perezosa, por necesidad"
 #: lessons/cs-source/chapters/04-evaluation-and-demand.md:18
 msgctxt "s-78a7eb2da4ae-0011"
 msgid "build thunks"
-msgstr "Crear thunks"
+msgstr "Crear thunks (diferidos)"
 
 #: lessons/cs-source/chapters/04-evaluation-and-demand.md:18
 msgctxt "s-815702da00ff-0012"
@@ -111,3 +111,23 @@ msgstr "Del 3 al 5: sin usar"
 msgctxt "s-90fa3e12abc3-0020"
 msgid "The values 1 to 5 are only a sample. Haskell's call-by-need *remembers* an evaluated value, while a deferred enumerable pipeline usually recomputes it each time you enumerate. APL often evaluates a whole array, so it is closest to the eager lane. The picture compares strategies, and it is not an exact trace of any one entry."
 msgstr "Los valores del 1 al 5 son solo una muestra. La llamada por necesidad de Haskell *recuerda* un valor evaluado. En cambio, una canalización enumerable diferida suele recalcularlo cada vez que la enumeras. APL suele evaluar un arreglo entero, así que se parece más a la fila de evaluación inmediata. La imagen compara estrategias sin reproducir la traza exacta de ninguna entrada."
+
+#: lessons/cs-source/chapters/04-evaluation-and-demand.md:29
+msgctxt "s-1b775604dc67-0021"
+msgid "**After this chapter you can:**"
+msgstr "**Al terminar este capítulo, podrás:**"
+
+#: lessons/cs-source/chapters/04-evaluation-and-demand.md:31
+msgctxt "s-185434e0d5e0-0022"
+msgid "Predict how much of a sequence is computed under eager, lazy and deferred evaluation when the consumer asks for only a prefix."
+msgstr "Predecir cuánto de una secuencia se calcula con evaluación inmediata, perezosa y diferida cuando el consumidor pide solo un prefijo."
+
+#: lessons/cs-source/chapters/04-evaluation-and-demand.md:32
+msgctxt "s-3ba2c7b709fa-0023"
+msgid "Explain why ⟦CODE_0001⟧ cannot stop early, and what a short circuit or a lazy fold does instead."
+msgstr "Explicar por qué ⟦CODE_0001⟧ no puede detenerse antes, y qué hace en su lugar un cortocircuito o un plegado perezoso."
+
+#: lessons/cs-source/chapters/04-evaluation-and-demand.md:33
+msgctxt "s-70c6feff1bd2-0024"
+msgid "Explain why, when a lazy list performs input and output, reading the list is what does the work."
+msgstr "Explicar por qué, cuando una lista perezosa hace entrada y salida, leer la lista es lo que hace el trabajo."

@@ -1,6 +1,8 @@
 # Cómo enviar una entrada
 
-Se aceptan entradas de cualquier persona. Este repositorio es, a propósito, una colección de programas que ejecutan código donde no debería ejecutarse. Son motores de regex, analizadores sintácticos de marcado, herramientas de compilación y el puntero de análisis de un intérprete de texto. Por eso tratamos una entrada de alguien desconocido como no confiable. Sigue así hasta que la hemos leído, la hemos entendido y la hemos ejecutado en un lugar donde no pueda hacer daño a nadie. Nada de esto es personal: es la misma revisión seas quien seas. Si lo que quieres es ayudar con la traducción al español, lee primero [TRADUCTORIO.md](TRADUCTORIO.md).
+Se aceptan entradas de cualquier persona. Este repositorio es, a propósito, una colección de programas que ejecutan código donde no debería ejecutarse. Son motores de regex, analizadores sintácticos de marcado, herramientas de compilación y el puntero de análisis de un intérprete de texto. Por eso tratamos una entrada de alguien desconocido como no confiable. Sigue así hasta que la hemos leído, la hemos entendido y la hemos ejecutado en un lugar donde no pueda hacer daño a nadie. Nada de esto es personal: es la misma revisión seas quien seas.
+
+¿Quieres traducir el libro en lugar de enviar una entrada? Lee primero [TRANSLATING.md](TRANSLATING.md). Describe cómo se hizo la edición en español.
 
 ## Qué puede contener una solicitud de cambios (*pull request*)
 
@@ -110,7 +112,7 @@ flowchart TD
 **Why this mechanism matters:** two to four sentences.
 ````
 
-- **Elige el tipo de diagrama que encaje con la máquina.** `flowchart` para ramas y bucles, `sequenceDiagram` para funciones de devolución de llamada (*callbacks*: funciones que entregas para que otro código las llame después), despacho y quién llama a quién, `stateDiagram-v2` para un estado que cambia (un destino de `GO TO`, un puntero de análisis) y un diagrama de flujo de datos y demanda para la evaluación perezosa. No dibujes un bucle `while` para un programa que no lo tiene. La compilación acepta cualquier familia de diagramas que Mermaid pueda dibujar.
+- **Elige el tipo de diagrama que encaje con la máquina.** `flowchart` para ramas y bucles, `sequenceDiagram` para retrollamadas (*callbacks*: funciones que entregas para que otro código las llame después), despacho y quién llama a quién, `stateDiagram-v2` para un estado que cambia (un destino de `GO TO`, un puntero de análisis) y un diagrama de flujo de datos y demanda para la evaluación perezosa. No dibujes un bucle `while` para un programa que no lo tiene. La compilación acepta cualquier familia de diagramas que Mermaid pueda dibujar.
 - **Dibuja lo que se ejecuta.** Lee el código fuente y ejecútalo primero. No muestres algo que el programa no hace, y no copies la descripción de la tarea.
 - **Hazlo pequeño.** Aproximadamente de 5 a 10 nodos o mensajes, con etiquetas de menos de unos 60 caracteres. Dibuja las decisiones como hexágonos (`{{"text"}}`): un rombo crece demasiado alto alrededor de su texto. Sin etiquetas HTML en los textos, sin colores que lleven significado y sin `;` en un mensaje de diagrama de secuencia (termina la sentencia).
 - **`accTitle` y `accDescr` son obligatorios.** El primero es el pie de la figura y el segundo es su texto alternativo.

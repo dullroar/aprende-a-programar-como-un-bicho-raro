@@ -18,11 +18,11 @@ tags: [array-programming, eager-evaluation, referential-transparency]
 
 > **DEMO ONLY.** Tarjetas de horas ficticias en un archivo SQLite temporal. Sin conexión con ningún sistema real de reporte de horas.
 
-La selección de tarjetas del reto usa cuatro asignaciones de arreglos con nombre. `Drawn` contiene las cinco tiradas, y `Hours`, `Totals` y `Kinds` derivan de ellas las filas conservadas. No hay ningún bucle ni `if`. El resto de [`timecards.apl`](timecards.apl) trata de cómo viaja el dato: la semilla, una tubería hacia `sqlite3` y la impresión.
+La selección de tarjetas del reto usa cuatro asignaciones de arreglos con nombre. `Drawn` contiene las cinco tiradas, y `Hours`, `Totals` y `Kinds` derivan de ellas las filas conservadas. No hay ningún bucle ni `if`. El resto de [`timecards.apl`](timecards.apl) trata de la plomería: la semilla, una tubería hacia `sqlite3` y la impresión.
 
 ## Ejecútalo
 
-Necesitas GNU APL (`apl`, compilado desde [gnu.org/software/apl](https://www.gnu.org/software/apl/)) y `sqlite3`.
+Necesitas GNU APL (`apl`, compilado desde [gnu.org/software/apl](https://www.gnu.org/software/apl/), en inglés) y `sqlite3`.
 
 ```bash
 cd src/apl
@@ -44,7 +44,7 @@ Depuración	16	52	2026-W46	DEMO ONLY
 
 ```mermaid
 flowchart TD
-    accTitle: apl: dibuja todo primero y luego deja que los arreglos decidan dónde parar
+    accTitle: apl: saca todo primero y luego deja que los arreglos decidan dónde parar
     accDescr: Un diagrama de flujo de los datos a través de operaciones sobre arreglos completos. Se sortean cinco horas aleatorias de 10 a 19 de una sola vez. Una suma acumulada da el total después de cada tarjeta. Al comparar los totales con 40 se obtienen unos y ceros. Al sumar los unos y añadir uno se cuenta cuántas tarjetas se conservan. Al tomar esa cantidad de tarjetas de las horas sorteadas se obtienen las horas conservadas. De ellas se derivan los totales acumulados y los nombres de las categorías, remodelados a la misma longitud. Después, una función aplicada a cada número de fila guarda cada fila y muestra cada fila.
     A["Drawn: cinco horas aleatorias, de 10 a 19, sorteadas a la vez"] --> B["Suma acumulada de Drawn: el total después de cada tarjeta"]
     B --> C["Compara con 40: 1 donde el total no pasa de 40, 0 en caso contrario"]
@@ -72,7 +72,7 @@ Lee las cuatro asignaciones bajo "The challenge" en el código fuente con este r
 
 Después, `SaveRow¨⍳≢Hours` y `ShowRow¨⍳≢Hours` aplican una función pequeña (una *dfn*, `{ … }`) a cada número de fila (`¨` significa "cada uno"). Eso es `for` de APL y no es la regla de parada: solo visita las filas que ya están decididas.
 
-### Cómo viaja el dato, en el orden en que aparece
+### La plomería, en el orden en que aparece
 
 | Pieza | Qué hace |
 | --- | --- |

@@ -28,4 +28,7 @@ gist: "Read me when: you must change a PO entry by hand, waive a lint finding (I
 - A first-use gloss such as `bandera` goes in the README prose, never in an accDescr.
 - Write the Write and Edit tools' special characters with `chr()` in a script. These tools decode `\uXXXX` and normalize NBSP and combining marks. Run `python3 -I tools/fixture_check.py` after you touch `tests/fixtures/`.
 - A PO file of code lives under `translation/po/code/`. `verify.route()` must not treat it as Markdown.
+- Text that the English does not have (a credit, a license note, a new sentence) is not a `msgstr`. Declare it in `translation/edition-blocks.yaml`: see `memory/edition-only-blocks.md`.
+- A file that the edition writes itself (the root `README.md`) has no PO workflow. Its PO file is only a record. See `memory/edition-authored-files.md`.
+- A guide or lesson that quotes a frozen family (regex-pcre2, regex-dotnet, ModernChallenge1) inside a file of a localized family: wrap the quoted text in a msgstr with the marks U+2045 and U+2046. `apply.py` does not localize the card words inside the marks and removes the marks. Then add the output line to `translation/category-english-allow.txt` in three forms (raw, link targets as `](...)`, and the form with code spans blanked). Check E15 compares a quote of regex-pcre2 with `src/regex-pcre2/timecards.c`.
 - In a PO msgid, a literal backslash-t in the file is written `\\t`. `\t` alone means a real TAB.

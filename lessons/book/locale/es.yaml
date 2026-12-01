@@ -10,14 +10,14 @@
 acronym:
   word: BICHO
   # Exactly the text counted by the editorial test (one occurrence per publication).
-  expansion: "Bicho raro, Interpreta, Camino indirecto, Hallazgos y Octetos"
+  expansion: "Bicho raro, Impulso, Camino indirecto, Huellas y Octetos"
   # First letter of the word is also the first letter of phase 1: the acronym is recursive.
   recursive_letter: "{{phase.1.letter}}"
   recursive_note: "La {{phase.1.letter}} es recursiva."
   # One-sentence gloss used where the English reads "X stands for Y. The W is recursive."
-  gloss: "**{{acronym.word}}** significa **Bicho raro, Interpreta, Camino indirecto, Hallazgos y Octetos**. La {{phase.1.letter}} es recursiva."
+  gloss: "**{{acronym.word}}** significa **Bicho raro, Impulso, Camino indirecto, Huellas y Octetos**. La {{phase.1.letter}} es recursiva."
   # Self-deflating aside near the opening of the book (English: "It does not, of course.").
-  aside: "{{acronym.word}} significa **Bicho raro, Interpreta, Camino indirecto, Hallazgos y Octetos**. Claro que no."
+  aside: "{{acronym.word}} significa **Bicho raro, Impulso, Camino indirecto, Huellas y Octetos**. Mentira, claro."
   # What the letters give the reader to trace (study-guides opening).
   trace: "Las demás letras te dan algo que seguir: qué se ejecuta, dónde aparece el resultado y qué se trata como datos."
   # Curriculum sentence: the five letters are the five phases.
@@ -33,7 +33,7 @@ phases:
     mermaid_node_id: W
   - n: 2
     letter: I
-    name: Interpreta
+    name: Impulso
     weeks: "3 a 6"
     question: "¿Qué lo hace avanzar?"
     definition: "La ejecución: qué instrucción corre ahora y qué la empuja hacia la siguiente."
@@ -47,7 +47,7 @@ phases:
     mermaid_node_id: I
   - n: 4
     letter: H
-    name: Hallazgos
+    name: Huellas
     weeks: "11 a 13"
     question: "¿Qué sobrevive al fallo?"
     definition: "Los resultados: qué queda cuando algo falla y dónde aparece la evidencia."
@@ -95,7 +95,7 @@ study_guides:
   # The translation of introduccion.md MUST use this exact heading for its "What the challenge does" section.
   challenge_heading: "Qué hace el reto"
   # The standard first paragraph of "The shared challenge". Markdown; {anchor} is filled from challenge_heading.
-  shared_challenge: "La [especificación del reto](../../introduccion.md#{anchor}) pide tarjetas con una categoría y de 10 a 19 horas enteras. Las categorías se repiten en ciclo: `Meetings`, `Coding`, `Debugging` y `Learning`. Suma las horas de cada tarjeta al total acumulado. Detente cuando el total pasa de 40. Conserva la **primera tarjeta con la que el total pasa de 40**. Un total de exactamente 40 continúa. Cuatro tarjetas de 10 horas necesitan una quinta tarjeta, de la categoría `Meetings`. Las ejecuciones conformes tienen de 3 a 5 tarjetas y un total de 41 a 59 horas."
+  shared_challenge: "La [especificación del reto](../../introduccion.md#{anchor}) pide tarjetas con una categoría y de 10 a 19 horas enteras. Las categorías se repiten en ciclo: `Reuniones`, `Programación`, `Depuración` y `Aprendizaje`. Suma las horas de cada tarjeta al total acumulado. Detente cuando el total pasa de 40. Conserva la **primera tarjeta con la que el total pasa de 40**. Un total de exactamente 40 continúa. Cuatro tarjetas de 10 horas necesitan una quinta tarjeta, de la categoría `Reuniones`. Las ejecuciones conformes tienen de 3 a 5 tarjetas y un total de 41 a 59 horas."
   # Text the shared section must contain (the exact-40 rule).
   exact_forty: "exactamente 40"
   # Fixed bold lead-ins (invariant I11): the five questions under "The machine to identify", the four under "Self-check".
@@ -134,6 +134,19 @@ cs:
     guaranteed: "garantizado"
     implementation_permitted: "permitido por la implementación"
     accidentally_exploited: "aprovechado por accidente"
+  # The words of the columns "kind" and "evaluation" in generated tables, keyed by the frontmatter value (step c23, F4).
+  # The value stays in English in the frontmatter and in the code. The table shows the Spanish term of the glossary.
+  kind:
+    idiomatic: "idiomático"
+    weird: "raro"
+    port: "adaptación"
+  evaluation:
+    eager: "inmediata"
+    lazy: "perezosa"
+    deferred: "diferida"
+    rewriting: "reescritura"
+    search: "búsqueda"
+    declarative: "declarativa"
   # How an entry relates to a concept (the kind shown in the "In this repo" table and in the indexes).
   relation:
     demonstrates: "demuestra"
@@ -179,18 +192,18 @@ cs:
   users_machine: "toda entrada que nombra su máquina"
   users_exercise: "un ejercicio"
   role_empty: "Ninguna entrada usa esto todavía."
-  concepts_of: "Las ideas de ciencias de la computación detrás de esta página: {list}."
+  concepts_of: "Las ideas de la informática detrás de esta página: {list}."
   # The "How each program runs" block of a lesson page. {link} points at the introduction's challenge section.
-  program_flow_heading: "Cómo corre cada programa"
+  program_flow_heading: "Cómo se ejecuta cada programa"
   program_flow_intro: "Cada imagen de abajo es la sección `## Flujo del programa` del README de una entrada, copiada aquí por la compilación. Muestra cómo ese programa hace el trabajo: lo que el lenguaje, el entorno de ejecución o la herramienta hacen en realidad. [La introducción]({link}) muestra qué pide el reto y en qué se distinguen las entradas."
   program_flow_of: "Flujo del programa de `{dir}`"
   program_flow_from: "Desde {entry} ([sección original]({link}))."
   # The generated chapter opener and the book index.
-  opener_title: "Por concepto de ciencias de la computación"
+  opener_title: "Por concepto de informática"
   opener_chapters: "Los capítulos"
   opener_index: "Índice de conceptos"
   index_title: "Índice"
-  index_intro: "Tres índices, todos construidos con los metadatos al comienzo del README de cada entrada: los conceptos de ciencias de la computación, los lenguajes y las entradas mismas. En el PDF, un número de página sigue a cada enlace que apunta dentro del libro."
+  index_intro: "Tres índices, todos construidos con los metadatos al comienzo del README de cada entrada: los conceptos de la informática, los lenguajes y las entradas mismas. En el PDF, un número de página sigue a cada enlace que apunta dentro del libro."
   index_concepts: "Índice de conceptos"
   index_languages: "Índice de lenguajes"
   index_entries: "Índice de entradas"
@@ -201,7 +214,11 @@ cs:
   study_guides_languages: "Familias de lenguajes"
   study_guides_concepts: "Conceptos"
 
-# lessons/plan-de-estudios/build.py: the words its checks depend on (the acronym and phase letters come from the acronym and phases blocks).
+# lessons/programa-del-curso/build.py: the words its checks depend on (the acronym and phase letters come from the acronym and phases blocks).
+# Display names of languages (id from lessons/cs-source/languages.txt). languages.txt is shared with English and stays as it is.
+language_names:
+  regex: "Expresiones regulares"
+
 curriculum:
   # Longest descriptive sentence, in words. Same value as sentence_word_limit_N in loop/CONFIG.yaml (house-style.es.md rule 2);
   # recalibrate both together after the pilot. A whole number written as text (the catalog mirror check requires structural integers to be equal in both files).
@@ -249,7 +266,7 @@ identity:
   book_title: "¡Aprende a programar como un bicho raro!"   # the title in metadata.yaml is this, a space and "v<book-version>"
   book_stem: "aprende-a-programar-como-un-bicho-raro"       # the PDF and EPUB are <stem>.pdf and <stem>.epub
   study_guides_stem: "aprende-a-programar-como-un-bicho-raro-guias-de-estudio"
-  curriculum_stem: "plan-de-estudios"
+  curriculum_stem: "programa-del-curso"
   toc_title: "Contenido"                                    # the PDF's table of contents heading
 
 # BEGIN GENERATED paths (tools/pathmap.py --write; do not edit by hand)
@@ -257,14 +274,14 @@ paths:
   layout: "spanish"
   dirs:
     "lessons/cs": "lessons/informatica"
-    "lessons/curriculum": "lessons/plan-de-estudios"
+    "lessons/curriculum": "lessons/programa-del-curso"
     "lessons/languages": "lessons/lenguajes"
     "lessons/study-guides": "lessons/guias-de-estudio"
     "lessons/study-guides/concepts": "lessons/guias-de-estudio/conceptos"
     "lessons/study-guides/languages": "lessons/guias-de-estudio/lenguajes"
   files:
     "CHALLENGE.md": "RETO.md"
-    "docs/curriculum.md": "docs/plan-de-estudios.md"
+    "docs/curriculum.md": "docs/programa-del-curso.md"
     "docs/stacked-bar-charts.md": "docs/graficos-de-barras-apiladas.md"
     "house-style.md": "guia-de-estilo.md"
     "lessons/answers-key.md": "lessons/respuestas.md"
@@ -280,9 +297,9 @@ paths:
     "lessons/cs/09-comparative-case-studies.md": "lessons/informatica/09-casos-de-estudio-comparativos.md"
     "lessons/cs/10-events-callbacks-and-reactive-control-flow.md": "lessons/informatica/10-eventos-retrollamadas-y-flujo-de-control-reactivo.md"
     "lessons/cs/README.md": "lessons/informatica/README.md"
-    "lessons/curriculum/build.py": "lessons/plan-de-estudios/build.py"
-    "lessons/curriculum/front-matter.md": "lessons/plan-de-estudios/preliminares.md"
-    "lessons/curriculum/metadata.yaml": "lessons/plan-de-estudios/metadata.yaml"
+    "lessons/curriculum/build.py": "lessons/programa-del-curso/build.py"
+    "lessons/curriculum/front-matter.md": "lessons/programa-del-curso/preliminares.md"
+    "lessons/curriculum/metadata.yaml": "lessons/programa-del-curso/metadata.yaml"
     "lessons/front-matter.md": "lessons/preliminares.md"
     "lessons/goals.md": "lessons/objetivos.md"
     "lessons/index.md": "lessons/indice.md"

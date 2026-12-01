@@ -39,7 +39,7 @@ msgid ""
 msgstr ""
 "Explicar la diferencia entre *buscar* y *reescribir*. Buscar es una coincidencia que explora y abandona caminos. Reescribir es un bucle de sustituciones sobre una cadena de texto. Decir qué entradas son de cada tipo.\n"
 "2. Decir qué sobrevive a una coincidencia fallida en cada motor. En Perl, el ⟦CODE_0001⟧. En PCRE2, el estado en C. En pcre2grep, las escrituras en la base de datos. En .NET, las capturas. En sed, el espacio de patrones.\n"
-"3. Explicar qué hacen ⟦CODE_0002⟧, ⟦CODE_0003⟧ y el valor de retorno de un callout, y por qué importa el orden de las piezas.\n"
+"3. Explicar qué hacen ⟦CODE_0002⟧, ⟦CODE_0003⟧ y el valor de retorno de un *callout* (llamada de salida), y por qué importa el orden de las piezas.\n"
 "4. Hacer la traza de PCRE2, .NET y sed en una ejecución fija y nombrar el estado en cada paso.\n"
 "5. Explicar cómo un suministro finito de nombres de categoría fijó un techo oculto de cuatro tarjetas. Explicar qué le hizo eso a la regla de que un total de exactamente 40 continúa. Explicar cómo funcionan la corrección de cinco nombres y su prueba, y cómo un patrón con retroceso se vuelve un riesgo de denegación de servicio.\n"
 "6. Etiquetar cada comportamiento como garantizado, permitido por la implementación o aprovechado por accidente."
@@ -47,7 +47,7 @@ msgstr ""
 #: lessons/study-guides/languages/regex-engines-and-sed.md:16
 msgctxt "s-aab1439bf7ab-0005"
 msgid "**Scope limits.** You need to know what a capture group, a greedy quantifier and alternation are. The guide does not teach regex syntax from scratch, the SQL or the terminal \"pulse\" animation. It covers Perl 5, PCRE2 10.x, pcre2grep with callout scripts, .NET 10 and GNU sed. For the theory, see [Regular expressions](⟦DEST_0001⟧) and [Backtracking](⟦DEST_0002⟧) in the book. The language page is [Regular expressions: five engines](⟦DEST_0003⟧)."
-msgstr "**Límites del alcance.** Necesitas saber qué son un grupo de captura, un cuantificador voraz y una alternancia. La guía no enseña desde cero la sintaxis de las expresiones regulares, el SQL ni la animación de \"pulso\" en la terminal. Cubre Perl 5, PCRE2 10.x, pcre2grep con scripts de callout, .NET 10 y GNU sed. Para la teoría, consulta [Expresiones regulares](⟦DEST_0001⟧) y [Retroceso](⟦DEST_0002⟧) en el libro. La página del lenguaje es [Expresiones regulares: cinco motores](⟦DEST_0003⟧)."
+msgstr "**Límites del alcance.** Necesitas saber qué son un grupo de captura, un cuantificador voraz y una alternancia. La guía no enseña desde cero la sintaxis de las expresiones regulares, el SQL ni la animación de \"pulso\" en la terminal. Cubre Perl 5, PCRE2 10.x, pcre2grep con scripts de *callout*, .NET 10 y GNU sed. Para la teoría, consulta [Expresiones regulares](⟦DEST_0001⟧) y [Retroceso](⟦DEST_0002⟧) en el libro. La página del lenguaje es [Expresiones regulares: cinco motores](⟦DEST_0003⟧)."
 
 #: lessons/study-guides/languages/regex-engines-and-sed.md:18
 msgctxt "s-d5bfdd7d989d-0006"
@@ -57,12 +57,12 @@ msgstr "Antes de empezar"
 #: lessons/study-guides/languages/regex-engines-and-sed.md:20
 msgctxt "s-900db9530e49-0007"
 msgid "**Safety model.** Every entry writes fictional **⟦DNT_0001⟧** data. This family is the most dangerous to run unread. A Perl pattern here runs Perl code and starts ⟦CODE_0002⟧, a PCRE2 callout runs host C and ⟦CODE_0003⟧ callouts start programs. Read the source first and run it in the sandbox first:"
-msgstr "**Modelo de seguridad.** Cada entrada escribe datos ficticios marcados con **⟦DNT_0001⟧**. Esta familia es la más peligrosa de ejecutar sin leer. Un patrón de Perl ejecuta código de Perl e inicia ⟦CODE_0002⟧. Un callout de PCRE2 ejecuta código en C del anfitrión, y los callouts de ⟦CODE_0003⟧ inician programas. Lee primero el código fuente y ejecútalo primero en el entorno aislado (*sandbox*) que limita el acceso al sistema anfitrión:"
+msgstr "**Modelo de seguridad.** Cada entrada escribe datos ficticios marcados con **⟦DNT_0001⟧**. Esta familia es la más peligrosa de ejecutar sin leer. Un patrón de Perl ejecuta código de Perl e inicia ⟦CODE_0002⟧. Un *callout* de PCRE2 ejecuta código en C del anfitrión, y los *callouts* de ⟦CODE_0003⟧ inician programas. Lee primero el código fuente y ejecútalo primero en el entorno aislado (*sandbox*) que limita el acceso al sistema anfitrión:"
 
 #: lessons/study-guides/languages/regex-engines-and-sed.md:28
 msgctxt "s-b44c7224120c-0008"
 msgid "Edit only copies ([Running things safely](⟦DEST_0001⟧)). Two warnings from experience. First, ⟦CODE_0002⟧ writes SQL to file descriptor 3. Run its script only through the entry's wrapper, or in the sandbox with ⟦CODE_0003⟧. While this guide was being prepared, a harness that left fd 3 closed let the script's ⟦CODE_0004⟧ open the *script file itself* and overwrite it. Second, run any sed or regex experiment on a scratch copy, never in your checkout."
-msgstr "Edita solo copias ([Ejecutar cosas de forma segura](⟦DEST_0001⟧)). Dos advertencias que nacen de la experiencia. Primera: ⟦CODE_0002⟧ escribe SQL en el descriptor de archivo 3. Ejecuta su script solo mediante el envoltorio de la entrada, o en el entorno aislado con ⟦CODE_0003⟧. Mientras se preparaba esta guía, un arnés que dejó cerrado el descriptor 3 hizo que el ⟦CODE_0004⟧ del script abriera el *propio archivo del script* y lo sobrescribiera. Segunda: ejecuta cualquier experimento con sed o con regex en una copia desechable, nunca en tu copia de trabajo."
+msgstr "Edita solo copias ([Ejecutar con seguridad](⟦DEST_0001⟧)). Dos advertencias que nacen de la experiencia. Primera: ⟦CODE_0002⟧ escribe SQL en el descriptor de archivo 3. Ejecuta su script solo mediante el envoltorio de la entrada, o en el entorno aislado con ⟦CODE_0003⟧. Mientras se preparaba esta guía, un arnés que dejó cerrado el descriptor 3 hizo que el ⟦CODE_0004⟧ del script abriera el *propio archivo del script* y lo sobrescribiera. Segunda: ejecuta cualquier experimento con sed o con regex en una copia desechable, nunca en tu copia de trabajo."
 
 #: lessons/study-guides/languages/regex-engines-and-sed.md:30
 msgctxt "s-dd366465dc08-0009"
@@ -97,7 +97,7 @@ msgstr "⟦SEP_0002⟧ ⟦CODE_0001⟧ ⟦SEP_0003⟧ Falla de inmediato. Aquí 
 #: lessons/study-guides/languages/regex-engines-and-sed.md:39
 msgctxt "s-437dbf3ef187-0015"
 msgid "⟦SEP_0001⟧ Callout ⟦SEP_0002⟧ A point in a PCRE2 pattern where the engine calls out to host code. Its return value says continue, fail this path or abort. ⟦SEP_0003⟧"
-msgstr "⟦SEP_0001⟧ Callout ⟦SEP_0002⟧ Un punto de un patrón de PCRE2 donde el motor llama a código del anfitrión. Su valor de retorno indica que continúe, que este camino falle o que se aborte. ⟦SEP_0003⟧"
+msgstr "⟦SEP_0001⟧ *Callout* ⟦SEP_0002⟧ Un punto de un patrón de PCRE2 donde el motor llama a código del anfitrión. Su valor de retorno indica que continúe, que este camino falle o que se aborte. ⟦SEP_0003⟧"
 
 #: lessons/study-guides/languages/regex-engines-and-sed.md:40
 msgctxt "s-9f3063ea7850-0016"
@@ -137,17 +137,17 @@ msgstr "Perl, PCRE2 y pcre2grep buscan y fallan a propósito después de hacer s
 #: lessons/study-guides/languages/regex-engines-and-sed.md:53
 msgctxt "s-ae4c73493504-0023"
 msgid "**What repeats.** In Perl, a greedy quantifier, ⟦CODE_0001⟧, whose body is a code block ([L7](⟦DEST_0002⟧)). In PCRE2, the same shape with callouts: ⟦CODE_0003⟧ ([L24-26](⟦DEST_0004⟧)). In pcre2grep, the same, with callouts that run ⟦CODE_0005⟧ ([L14-20](⟦DEST_0006⟧)). In .NET, ⟦CODE_0007⟧ over a pattern of balancing groups only ([L13](⟦DEST_0008⟧)). In sed, a jump back to the label ⟦CODE_0009⟧, taken by ⟦CODE_0010⟧ and ⟦CODE_0011⟧ behind regex addresses ([timecards.sed](⟦DEST_0012⟧))."
-msgstr "**Qué se repite.** En Perl, un cuantificador voraz, ⟦CODE_0001⟧, cuyo cuerpo es un bloque de código ([L7](⟦DEST_0002⟧)). En PCRE2, la misma forma con callouts: ⟦CODE_0003⟧ ([L24-26](⟦DEST_0004⟧)). En pcre2grep, lo mismo, con callouts que ejecutan ⟦CODE_0005⟧ ([L14-20](⟦DEST_0006⟧)). En .NET, ⟦CODE_0007⟧ sobre un patrón hecho solo de grupos de equilibrio ([L13](⟦DEST_0008⟧)). En sed, un salto de vuelta a la etiqueta ⟦CODE_0009⟧, que hacen ⟦CODE_0010⟧ y ⟦CODE_0011⟧ detrás de direcciones regex ([timecards.sed](⟦DEST_0012⟧))."
+msgstr "**Qué se repite.** En Perl, un cuantificador voraz, ⟦CODE_0001⟧, cuyo cuerpo es un bloque de código ([L7](⟦DEST_0002⟧)). En PCRE2, la misma forma con *callouts*: ⁅⟦CODE_0003⟧⁆ ([L24-26](⟦DEST_0004⟧)). Esta entrada imprime las categorías en inglés. En pcre2grep, lo mismo, con *callouts* que ejecutan ⟦CODE_0005⟧ ([L14-20](⟦DEST_0006⟧)). En .NET, ⟦CODE_0007⟧ sobre un patrón hecho solo de grupos de equilibrio ([L13](⟦DEST_0008⟧)). En sed, un salto de vuelta a la etiqueta ⟦CODE_0009⟧, que hacen ⟦CODE_0010⟧ y ⟦CODE_0011⟧ detrás de direcciones regex ([timecards.sed](⟦DEST_0012⟧))."
 
 #: lessons/study-guides/languages/regex-engines-and-sed.md:55
 msgctxt "s-417a0413eef1-0024"
 msgid "**Where state lives.** Perl: package variables ⟦CODE_0001⟧ and ⟦CODE_0002⟧, assigned with ⟦CODE_0003⟧. PCRE2: a C struct that the callouts share. pcre2grep: SQLite, which each callout rereads. .NET: *stack depth*, in the captures of group ⟦CODE_0004⟧ (the budget) and group ⟦CODE_0005⟧ (the total). sed: one line of text. Numbers are runs of ⟦CODE_0006⟧ (tally marks), random numbers are a 16-character string of 0s and 1s, and even the return address of a subroutine is text."
-msgstr "**Dónde vive el estado.** Perl: las variables de paquete ⟦CODE_0001⟧ y ⟦CODE_0002⟧, asignadas con ⟦CODE_0003⟧. PCRE2: una estructura de C que comparten los callouts. pcre2grep: SQLite, que cada callout vuelve a leer. .NET: la *profundidad de la pila*, en las capturas del grupo ⟦CODE_0004⟧ (el presupuesto) y del grupo ⟦CODE_0005⟧ (el total). sed: una línea de texto. Los números son series de ⟦CODE_0006⟧ (marcas de conteo). Los números aleatorios son una cadena de texto de 16 caracteres de 0 y 1. Incluso la dirección de retorno de una subrutina es texto."
+msgstr "**Dónde vive el estado.** Perl: las variables de paquete ⟦CODE_0001⟧ y ⟦CODE_0002⟧, asignadas con ⟦CODE_0003⟧. PCRE2: una estructura de C que comparten los *callouts*. pcre2grep: SQLite, que cada *callout* vuelve a leer. .NET: la *profundidad de la pila*, en las capturas del grupo ⟦CODE_0004⟧ (el presupuesto) y del grupo ⟦CODE_0005⟧ (el total). sed: una línea de texto. Los números son series de ⟦CODE_0006⟧ (marcas de conteo). Los números aleatorios son una cadena de texto de 16 caracteres de 0 y 1. Incluso la dirección de retorno de una subrutina es texto."
 
 #: lessons/study-guides/languages/regex-engines-and-sed.md:57
 msgctxt "s-7d9325e5a24f-0025"
 msgid "**What advances the next step.** Perl and PCRE2: the engine reaches the next pass of the quantifier. pcre2grep: the exit code of a program the callout ran. .NET: the engine matches 10 to 19 letters ⟦CODE_0001⟧, each popping one budget token. sed: a ⟦CODE_0002⟧ or ⟦CODE_0003⟧ jump that goes back to ⟦CODE_0004⟧."
-msgstr "**Qué hace avanzar el paso siguiente.** Perl y PCRE2: el motor llega a la siguiente pasada del cuantificador. pcre2grep: el estado de salida de un programa que ejecutó el callout. .NET: el motor encuentra de 10 a 19 letras ⟦CODE_0001⟧ (horas por tarjeta), y cada una retira un token del presupuesto. sed: un salto ⟦CODE_0002⟧ o ⟦CODE_0003⟧ que vuelve a ⟦CODE_0004⟧."
+msgstr "**Qué hace avanzar el paso siguiente.** Perl y PCRE2: el motor llega a la siguiente pasada del cuantificador. pcre2grep: el estado de salida de un programa que ejecutó el *callout*. .NET: el motor encuentra de 10 a 19 letras ⟦CODE_0001⟧ (horas por tarjeta), y cada una retira un token del presupuesto. sed: un salto ⟦CODE_0002⟧ o ⟦CODE_0003⟧ que vuelve a ⟦CODE_0004⟧."
 
 #: lessons/study-guides/languages/regex-engines-and-sed.md:59
 msgctxt "s-4fb8b097f5e3-0026"
@@ -157,7 +157,7 @@ msgstr "**Qué lo detiene.** Perl: un bloque pospuesto que devuelve la siguiente
 #: lessons/study-guides/languages/regex-engines-and-sed.md:61
 msgctxt "s-5b4242b4af67-0027"
 msgid "**What commits.** In Perl the transaction commits before the match returns false. In the C PCRE2 program a callout writes the TSV summary and closes the file before the same deliberate failure. In pcre2grep, each callout is its own ⟦CODE_0001⟧ process, so each statement commits at once. There is no outer transaction. In .NET, *nothing commits inside the match*: a regex cannot write. After a successful match the host reads the captures and appends a TSV report. A failed match yields no cards, but the host still writes a zero-entry report and exits 1. In sed, the SQL goes to fd 3 for ⟦CODE_0002⟧ to read, with ⟦CODE_0003⟧ and ⟦CODE_0004⟧ in the stream."
-msgstr "**Qué confirma.** En Perl, la transacción se confirma antes de que la coincidencia devuelva falso. En el programa PCRE2 en C, un callout escribe el resumen TSV y cierra el archivo antes del mismo fallo deliberado. En pcre2grep, cada callout es su propio proceso ⟦CODE_0001⟧, así que cada sentencia se confirma de inmediato. No hay transacción externa. En .NET, *nada se confirma dentro de la coincidencia*: una regex no puede escribir. Tras una coincidencia correcta, el anfitrión lee las capturas y añade un informe TSV. Una coincidencia fallida no da tarjetas, pero el anfitrión escribe igualmente un informe de cero entradas y termina con estado 1. En sed, el SQL va al descriptor 3 para que lo lea ⟦CODE_0002⟧, con ⟦CODE_0003⟧ y ⟦CODE_0004⟧ en el flujo."
+msgstr "**Qué confirma.** En Perl, la transacción se confirma antes de que la coincidencia devuelva falso. En el programa PCRE2 en C, un *callout* escribe el resumen TSV y cierra el archivo antes del mismo fallo deliberado. En pcre2grep, cada *callout* es su propio proceso ⟦CODE_0001⟧, así que cada sentencia se confirma de inmediato. No hay transacción externa. En .NET, *nada se confirma dentro de la coincidencia*: una regex no puede escribir. Tras una coincidencia correcta, el anfitrión lee las capturas y añade un informe TSV. Una coincidencia fallida no da tarjetas, pero el anfitrión escribe igualmente un informe de cero entradas y termina con estado 1. En sed, el SQL va al descriptor 3 para que lo lea ⟦CODE_0002⟧, con ⟦CODE_0003⟧ y ⟦CODE_0004⟧ en el flujo."
 
 #: lessons/study-guides/languages/regex-engines-and-sed.md:67
 msgctxt "s-7c09072003ae-0028"
@@ -212,7 +212,7 @@ msgstr "busca la coincidencia del nombre de la siguiente categoría"
 #: lessons/study-guides/languages/regex-engines-and-sed.md:77
 msgctxt "s-27858a1981c8-0038"
 msgid "book: draws hours, writes the record"
-msgstr "libro: obtiene las horas y escribe el registro"
+msgstr "book: obtiene las horas y escribe el registro"
 
 #: lessons/study-guides/languages/regex-engines-and-sed.md:79
 msgctxt "s-eb22578ff761-0039"
@@ -277,7 +277,7 @@ msgstr "¿La pila del presupuesto no está vacía?"
 #: lessons/study-guides/languages/regex-engines-and-sed.md:97
 msgctxt "s-8a798890fe93-0051"
 msgid "yes"
-msgstr "sí"
+msgstr "Sí"
 
 #: lessons/study-guides/languages/regex-engines-and-sed.md:97
 msgctxt "s-47c80c5e4327-0052"
@@ -287,7 +287,7 @@ msgstr "Selector de categoría: la primera bandera que aún no está activada in
 #: lessons/study-guides/languages/regex-engines-and-sed.md:98
 msgctxt "s-145611937a30-0053"
 msgid "Match 10 to 19 a's: each pops a budget token if any is left, and pushes one onto the total stack s"
-msgstr "Busca de 10 a 19 horas (letras *a*): cada una extrae un token de presupuesto si queda alguno y apila uno en la pila total s"
+msgstr "Busca de 10 a 19 horas (la letra 'a'): cada una extrae un token de presupuesto si queda alguno y apila uno en la pila total s"
 
 #: lessons/study-guides/languages/regex-engines-and-sed.md:100
 msgctxt "s-2c266a00c512-0054"
@@ -307,7 +307,7 @@ msgstr "El anfitrión lee las capturas: las categorías, las horas y el tamaño 
 #: lessons/study-guides/languages/regex-engines-and-sed.md:104
 msgctxt "s-afbadd8653b6-0057"
 msgid "The .NET diagram has no callback at all. The only output is what the engine captured."
-msgstr "El diagrama de .NET no tiene ninguna función de devolución de llamada (*callback*). La única salida es lo que el motor capturó."
+msgstr "El diagrama de .NET no tiene ninguna retrollamada (*callback*). La única salida es lo que el motor capturó."
 
 #: lessons/study-guides/languages/regex-engines-and-sed.md:110
 msgctxt "s-e277d3104f83-0058"
@@ -332,7 +332,7 @@ msgstr "entrada: ¿41 o más marcas # en el total o no quedan categorías?"
 #: lessons/study-guides/languages/regex-engines-and-sed.md:113
 msgctxt "s-9390298f3fb0-0062"
 msgid "no"
-msgstr "no"
+msgstr "No"
 
 #: lessons/study-guides/languages/regex-engines-and-sed.md:113
 msgctxt "s-913eba0e8d44-0063"
@@ -357,7 +357,7 @@ msgstr "dec y row: convierte a decimal, imprime la fila y escribe INSERT en el d
 #: lessons/study-guides/languages/regex-engines-and-sed.md:118
 msgctxt "s-8a798890fe93-0067"
 msgid "yes"
-msgstr "sí"
+msgstr "Sí"
 
 #: lessons/study-guides/languages/regex-engines-and-sed.md:118
 msgctxt "s-beaf167a0297-0068"
@@ -387,22 +387,22 @@ msgstr "Traza una ejecución"
 #: lessons/study-guides/languages/regex-engines-and-sed.md:127
 msgctxt "s-7e00cfc46e2d-0073"
 msgid "The entries draw random hours, and in this family the hours are not always under your control. For PCRE2 and .NET, the trace uses scratch copies with the random draws replaced by fixed values, run in the sandbox (PCRE2) or locally from a scratch folder (.NET). For sed, the entry has a seed: the README's seed ⟦CODE_0001⟧ always gives the same cards, so it is a fixed run, with hours 15, 14, 14 instead of 15, 19, 12. All three were run to check this section."
-msgstr "Las entradas sortean horas al azar, y en esta familia no siempre controlas las horas. Para PCRE2 y .NET, la traza usa copias de trabajo con los sorteos aleatorios sustituidos por valores fijos. Se ejecutaron en el entorno aislado (PCRE2) o en local desde una carpeta temporal (.NET). Para sed, la entrada tiene una semilla. La semilla ⟦CODE_0001⟧ del README siempre da las mismas tarjetas, así que es una ejecución fija. Sus horas son 15, 14, 14 en lugar de 15, 19, 12. Se ejecutaron los tres para comprobar esta sección."
+msgstr "Las entradas sortean horas al azar, y en esta familia no siempre controlas las horas. Para PCRE2 y .NET, la traza usa copias de trabajo con los sorteos aleatorios sustituidos por valores fijos. Se ejecutaron en el entorno aislado (PCRE2) o localmente desde una carpeta temporal (.NET). Para sed, la entrada tiene una semilla. La semilla ⟦CODE_0001⟧ del README siempre da las mismas tarjetas, así que es una ejecución fija. Sus horas son 15, 14, 14 en lugar de 15, 19, 12. Se ejecutaron los tres para comprobar esta sección."
 
 #: lessons/study-guides/languages/regex-engines-and-sed.md:129
 msgctxt "s-8e95557be5e2-0074"
 msgid "PCRE2: the callout conversation"
-msgstr "PCRE2: la conversación de callouts"
+msgstr "PCRE2: la conversación de *callouts*"
 
 #: lessons/study-guides/languages/regex-engines-and-sed.md:131
 msgctxt "s-d7f02f801434-0075"
 msgid "With hours 15, 19, 12, and a line of output added to stderr at each callout, the run printed:"
-msgstr "Con las horas 15, 19, 12 y una línea de salida añadida a stderr en cada callout, la ejecución imprimió:"
+msgstr "Con las horas 15, 19, 12 y una línea de salida añadida a stderr en cada *callout*, la ejecución imprimió:"
 
 #: lessons/study-guides/languages/regex-engines-and-sed.md:145
 msgctxt "s-6e201f0c3d2d-0076"
 msgid "⟦SEP_0001⟧ Callout ⟦SEP_0002⟧ State before ⟦SEP_0003⟧ Return ⟦SEP_0004⟧ Effect ⟦SEP_0005⟧"
-msgstr "⟦SEP_0001⟧ Callout ⟦SEP_0002⟧ Estado antes ⟦SEP_0003⟧ Retorno ⟦SEP_0004⟧ Efecto ⟦SEP_0005⟧"
+msgstr "⟦SEP_0001⟧ *Callout* ⟦SEP_0002⟧ Estado antes ⟦SEP_0003⟧ Retorno ⟦SEP_0004⟧ Efecto ⟦SEP_0005⟧"
 
 #: lessons/study-guides/languages/regex-engines-and-sed.md:147
 msgctxt "s-a6e3d18e72c6-0077"
@@ -467,7 +467,7 @@ msgstr ".NET: la pila del presupuesto"
 #: lessons/study-guides/languages/regex-engines-and-sed.md:162
 msgctxt "s-987285c75b7c-0089"
 msgid "The scratch copy drew from the command line instead of ⟦CODE_0001⟧. With draws ⟦CODE_0002⟧ it printed three rows and ⟦CODE_0003⟧. The fourth and fifth draws were ignored. The trace in terms of stacks:"
-msgstr "La copia de trabajo sorteaba desde la línea de comandos en lugar de ⟦CODE_0001⟧. Con los sorteos ⟦CODE_0002⟧ imprimió tres filas y ⟦CODE_0003⟧. El cuarto y el quinto sorteo se ignoraron. La traza en términos de pilas:"
+msgstr "La copia de trabajo sorteaba desde la línea de comandos en lugar de ⟦CODE_0001⟧. Con los sorteos ⟦CODE_0002⟧ imprimió tres filas y ⟦CODE_0003⟧. El cuarto y el quinto sorteo se ignoraron. Esta entrada imprime las categorías en inglés. La traza en términos de pilas:"
 
 #: lessons/study-guides/languages/regex-engines-and-sed.md:164
 msgctxt "s-24ac0d620449-0090"
@@ -482,7 +482,7 @@ msgstr "⟦SEP_0002⟧ Inicio ⟦SEP_0003⟧ 41 tokens ⟦SEP_0004⟧ 0 ⟦SEP_0
 #: lessons/study-guides/languages/regex-engines-and-sed.md:167
 msgctxt "s-714a1546b54a-0092"
 msgid "⟦SEP_0007⟧ Pass 1: ⟦DNT_0001⟧ ⟦SEP_0008⟧ 41, then 26 ⟦SEP_0009⟧ 15 ⟦SEP_0010⟧ stack ⟦CODE_0002⟧ non-empty, picker takes ⟦DNT_0003⟧, 15 letters ⟦CODE_0004⟧ each pop one ⟦CODE_0005⟧ and push one ⟦CODE_0006⟧ ⟦SEP_0011⟧"
-msgstr "⟦SEP_0007⟧ Pasada 1: ⟦DNT_0001⟧ ⟦SEP_0008⟧ 41, luego 26 ⟦SEP_0009⟧ 15 ⟦SEP_0010⟧ la pila ⟦CODE_0002⟧ no está vacía, el selector toma ⟦DNT_0003⟧, 15 letras ⟦CODE_0004⟧ retiran cada una un ⟦CODE_0005⟧ y apilan un ⟦CODE_0006⟧ ⟦SEP_0011⟧"
+msgstr "⟦SEP_0007⟧ Pasada 1: ⁅⟦DNT_0001⟧⁆ (Reuniones) ⟦SEP_0008⟧ 41, luego 26 ⟦SEP_0009⟧ 15 ⟦SEP_0010⟧ la pila ⟦CODE_0002⟧ no está vacía, el selector toma ⟦DNT_0003⟧, 15 letras ⟦CODE_0004⟧ retiran cada una un ⟦CODE_0005⟧ y apilan un ⟦CODE_0006⟧ ⟦SEP_0011⟧"
 
 #: lessons/study-guides/languages/regex-engines-and-sed.md:168
 msgctxt "s-9ee1aa82460b-0093"
@@ -512,7 +512,7 @@ msgstr "**El límite: antes y después de la corrección.** Antes de la correcci
 #: lessons/study-guides/languages/regex-engines-and-sed.md:181
 msgctxt "s-8f549827c2eb-0098"
 msgid "The same held for the Perl entry (its postponed block returns ⟦CODE_0001⟧, which fails when the names are used up) and for sed (⟦CODE_0002⟧). The fix is one more name in each: ⟦CODE_0003⟧ in PCRE2's subject and pcre2grep's tape, a fifth ⟦CODE_0004⟧ in Perl's scaffold and ⟦CODE_0005⟧, a fifth tape entry and one more flag group (⟦CODE_0006⟧) in the .NET picker and ⟦CODE_0007⟧ in sed. Each ⟦CODE_0008⟧ now builds a variant whose every card is worth 10 hours and requires five rows (the fourth ⟦CODE_0009⟧, the fifth ⟦CODE_0010⟧, total 50). The new tests were also run against the old code, and each failed there (⟦CODE_0011⟧), so they can fail. All five entries pass them now."
-msgstr "Lo mismo ocurría en la entrada de Perl (su bloque pospuesto devuelve ⟦CODE_0001⟧, que falla cuando se agotan los nombres) y en sed (⟦CODE_0002⟧). La corrección añade un nombre en cada entrada. En PCRE2 y pcre2grep es ⟦CODE_0003⟧, en la cadena de texto de entrada de uno y en la cinta del otro. En Perl es un quinto ⟦CODE_0004⟧ en el armazón y ⟦CODE_0005⟧. En .NET es una quinta entrada de la cinta y un grupo de banderas más (⟦CODE_0006⟧) en el selector. En sed es ⟦CODE_0007⟧. Cada ⟦CODE_0008⟧ hace ahora la compilación de una variante en la que cada tarjeta vale 10 horas. Esa variante exige cinco filas (la cuarta ⟦CODE_0009⟧, la quinta ⟦CODE_0010⟧, total 50). Las pruebas nuevas también se ejecutaron contra el código antiguo y cada una falló allí (⟦CODE_0011⟧), así que pueden fallar. Las cinco entradas las pasan ahora."
+msgstr "Lo mismo ocurría en la entrada de Perl (su bloque pospuesto devuelve ⟦CODE_0001⟧, que falla cuando se agotan los nombres) y en sed (⟦CODE_0002⟧). La corrección añade un nombre en cada entrada. En PCRE2 es ⁅MeetingsCodingDebuggingLearningMeetings⁆, en la cadena de texto de entrada. En pcre2grep es ⟦CODE_0003⟧, en la cinta. En Perl es un quinto ⟦CODE_0004⟧ en el armazón y ⟦CODE_0005⟧. En .NET es una quinta entrada de la cinta y un grupo de banderas más (⟦CODE_0006⟧) en el selector. En sed es ⟦CODE_0007⟧. Cada ⟦CODE_0008⟧ hace ahora la compilación de una variante en la que cada tarjeta vale 10 horas. Esa variante exige cinco filas (la cuarta ⟦CODE_0009⟧, la quinta ⟦CODE_0010⟧, total 50). Las pruebas nuevas también se ejecutaron contra el código antiguo y cada una falló allí (⟦CODE_0011⟧), así que pueden fallar. Las cinco entradas las pasan ahora."
 
 #: lessons/study-guides/languages/regex-engines-and-sed.md:183
 msgctxt "s-faa0763b86e1-0099"
@@ -572,7 +572,7 @@ msgstr "⟦SEP_0001⟧ Dimensión ⟦SEP_0002⟧ Perl ⟦SEP_0003⟧ PCRE2 ⟦SE
 #: lessons/study-guides/languages/regex-engines-and-sed.md:209
 msgctxt "s-0af1e3e1f434-0110"
 msgid "⟦SEP_0001⟧ **Representation** ⟦SEP_0002⟧ Code blocks in the pattern ⟦SEP_0003⟧ Callout names as opcodes ⟦SEP_0004⟧ Callout scripts that name programs ⟦SEP_0005⟧ Balancing groups as stacks ⟦SEP_0006⟧ Substitutions on one line ⟦SEP_0007⟧"
-msgstr "⟦SEP_0001⟧ **Representación** ⟦SEP_0002⟧ Bloques de código en el patrón ⟦SEP_0003⟧ Nombres de callout como códigos de operación ⟦SEP_0004⟧ Scripts de callout que nombran programas ⟦SEP_0005⟧ Grupos de equilibrio como pilas ⟦SEP_0006⟧ Sustituciones sobre una línea ⟦SEP_0007⟧"
+msgstr "⟦SEP_0001⟧ **Representación** ⟦SEP_0002⟧ Bloques de código en el patrón ⟦SEP_0003⟧ Nombres de *callout* como códigos de operación ⟦SEP_0004⟧ Scripts de *callout* que nombran programas ⟦SEP_0005⟧ Grupos de equilibrio como pilas ⟦SEP_0006⟧ Sustituciones sobre una línea ⟦SEP_0007⟧"
 
 #: lessons/study-guides/languages/regex-engines-and-sed.md:210
 msgctxt "s-023af1e71714-0111"
@@ -587,17 +587,17 @@ msgstr "⟦SEP_0004⟧ **Observabilidad** ⟦SEP_0005⟧ Oculto en variables de 
 #: lessons/study-guides/languages/regex-engines-and-sed.md:212
 msgctxt "s-79e28ef13539-0113"
 msgid "⟦SEP_0001⟧ **Tests** ⟦SEP_0002⟧ Run it and read the database ⟦SEP_0003⟧ Compare the callout log with the TSV file ⟦SEP_0004⟧ Black box: the pattern and the exit codes ⟦SEP_0005⟧ Fix the draws and read the captures ⟦SEP_0006⟧ Same seed gives same cards, so the output is testable ⟦SEP_0007⟧"
-msgstr "⟦SEP_0001⟧ **Pruebas** ⟦SEP_0002⟧ Ejecútalo y lee la base de datos ⟦SEP_0003⟧ Compara el registro de callouts con el archivo TSV ⟦SEP_0004⟧ Caja negra: el patrón y los estados de salida ⟦SEP_0005⟧ Fija los sorteos y lee las capturas ⟦SEP_0006⟧ La misma semilla da las mismas tarjetas, así que la salida se puede probar ⟦SEP_0007⟧"
+msgstr "⟦SEP_0001⟧ **Pruebas** ⟦SEP_0002⟧ Ejecútalo y lee la base de datos ⟦SEP_0003⟧ Compara el registro de *callouts* con el archivo TSV ⟦SEP_0004⟧ Caja negra: el patrón y los estados de salida ⟦SEP_0005⟧ Fija los sorteos y lee las capturas ⟦SEP_0006⟧ La misma semilla da las mismas tarjetas, así que la salida se puede probar ⟦SEP_0007⟧"
 
 #: lessons/study-guides/languages/regex-engines-and-sed.md:213
 msgctxt "s-8f1891d7f993-0114"
 msgid "⟦SEP_0005⟧ **Portability** ⟦SEP_0006⟧ Perl 5 code-block features ⟦SEP_0007⟧ Needs a PCRE2 built with callouts; no JIT ⟦SEP_0008⟧ Needs an upstream build with callout scripts ⟦SEP_0009⟧ Any .NET ⟦SEP_0010⟧ GNU sed only (⟦CODE_0001⟧, ⟦CODE_0002⟧, ⟦CODE_0003⟧, ⟦CODE_0004⟧ intervals) ⟦SEP_0011⟧"
-msgstr "⟦SEP_0005⟧ **Portabilidad** ⟦SEP_0006⟧ Funciones de bloques de código de Perl 5 ⟦SEP_0007⟧ Necesita un PCRE2 compilado con callouts y sin JIT ⟦SEP_0008⟧ Necesita una compilación del proyecto original con scripts de callout ⟦SEP_0009⟧ Cualquier .NET ⟦SEP_0010⟧ Solo GNU sed (intervalos ⟦CODE_0001⟧, ⟦CODE_0002⟧, ⟦CODE_0003⟧, ⟦CODE_0004⟧) ⟦SEP_0011⟧"
+msgstr "⟦SEP_0005⟧ **Portabilidad** ⟦SEP_0006⟧ Funciones de bloques de código de Perl 5 ⟦SEP_0007⟧ Necesita un PCRE2 compilado con *callouts* y sin JIT ⟦SEP_0008⟧ Necesita una compilación del proyecto original con scripts de *callout* ⟦SEP_0009⟧ Cualquier .NET ⟦SEP_0010⟧ Solo GNU sed (intervalos ⟦CODE_0001⟧, ⟦CODE_0002⟧, ⟦CODE_0003⟧, ⟦CODE_0004⟧) ⟦SEP_0011⟧"
 
 #: lessons/study-guides/languages/regex-engines-and-sed.md:214
 msgctxt "s-151f677ab401-0115"
 msgid "⟦SEP_0001⟧ **Cost** ⟦SEP_0002⟧ Cheap ⟦SEP_0003⟧ Optimizer switched off to keep callouts honest ⟦SEP_0004⟧ One process per callout ⟦SEP_0005⟧ No side effects possible ⟦SEP_0006⟧ about 137 commands per card; a deliberately slow regex as a clock ⟦SEP_0007⟧"
-msgstr "⟦SEP_0001⟧ **Costo** ⟦SEP_0002⟧ Barato ⟦SEP_0003⟧ Optimizador desactivado para que los callouts sean honestos ⟦SEP_0004⟧ Un proceso por callout ⟦SEP_0005⟧ No es posible ningún efecto secundario ⟦SEP_0006⟧ unos 137 comandos por tarjeta; una regex deliberadamente lenta como reloj ⟦SEP_0007⟧"
+msgstr "⟦SEP_0001⟧ **Costo** ⟦SEP_0002⟧ Barato ⟦SEP_0003⟧ Optimizador desactivado para que los *callouts* sean honestos ⟦SEP_0004⟧ Un proceso por *callout* ⟦SEP_0005⟧ No es posible ningún efecto secundario ⟦SEP_0006⟧ unos 137 comandos por tarjeta; una regex deliberadamente lenta como reloj ⟦SEP_0007⟧"
 
 #: lessons/study-guides/languages/regex-engines-and-sed.md:216
 msgctxt "s-b3422e6f76c1-0116"
@@ -622,7 +622,7 @@ msgstr "⟦SEP_0006⟧ [B8. Regex: qué sobrevive a una coincidencia fallida](�
 #: lessons/study-guides/languages/regex-engines-and-sed.md:223
 msgctxt "s-919912ee3571-0120"
 msgid "⟦SEP_0007⟧ B8, pcre2grep ⟦SEP_0008⟧ Change the first ⟦CODE_0001⟧ to ⟦CODE_0002⟧. What happens? ⟦SEP_0009⟧ No output at all and exit code 0. ⟦CODE_0003⟧ uses ⟦CODE_0004⟧ and ⟦CODE_0005⟧, which do not search ⟦CODE_0006⟧, so a callout that cannot start looks the same as a vetoed branch. ⟦SEP_0010⟧"
-msgstr "⟦SEP_0007⟧ B8, pcre2grep ⟦SEP_0008⟧ Cambia el primer ⟦CODE_0001⟧ por ⟦CODE_0002⟧. ¿Qué pasa? ⟦SEP_0009⟧ No hay ninguna salida y el estado de salida es 0. ⟦CODE_0003⟧ usa ⟦CODE_0004⟧ y ⟦CODE_0005⟧, que no buscan en ⟦CODE_0006⟧, así que un callout que no puede arrancar se ve igual que una rama vetada. ⟦SEP_0010⟧"
+msgstr "⟦SEP_0007⟧ B8, pcre2grep ⟦SEP_0008⟧ Cambia el primer ⟦CODE_0001⟧ por ⟦CODE_0002⟧. ¿Qué pasa? ⟦SEP_0009⟧ No hay ninguna salida y el estado de salida es 0. ⟦CODE_0003⟧ usa ⟦CODE_0004⟧ y ⟦CODE_0005⟧, que no buscan en ⟦CODE_0006⟧, así que un *callout* que no puede arrancar se ve igual que una rama vetada. ⟦SEP_0010⟧"
 
 #: lessons/study-guides/languages/regex-engines-and-sed.md:224
 msgctxt "s-26087a2483cd-0121"
@@ -662,17 +662,17 @@ msgstr "⟦SEP_0004⟧ Perl ejecuta código ⟦CODE_0001⟧ y ⟦CODE_0002⟧ du
 #: lessons/study-guides/languages/regex-engines-and-sed.md:235
 msgctxt "s-811cda47d463-0128"
 msgid "⟦SEP_0001⟧ PCRE2 calls the callout function at each callout point, and a positive return fails the path ⟦SEP_0002⟧ **guaranteed** ⟦SEP_0003⟧ Documented API. ⟦SEP_0004⟧"
-msgstr "⟦SEP_0001⟧ PCRE2 llama a la función de callout en cada punto de callout, y un retorno positivo hace fallar el camino ⟦SEP_0002⟧ **garantizado** ⟦SEP_0003⟧ API documentada. ⟦SEP_0004⟧"
+msgstr "⟦SEP_0001⟧ PCRE2 llama a la función de *callout* en cada punto de *callout*, y un retorno positivo hace fallar el camino ⟦SEP_0002⟧ **garantizado** ⟦SEP_0003⟧ API documentada. ⟦SEP_0004⟧"
 
 #: lessons/study-guides/languages/regex-engines-and-sed.md:236
 msgctxt "s-81ddea527c51-0129"
 msgid "⟦SEP_0004⟧ The optimizer would not skip or reorder callouts, given ⟦CODE_0001⟧, ⟦CODE_0002⟧ and ⟦CODE_0003⟧ and no JIT ⟦SEP_0005⟧ **implementation-permitted** ⟦SEP_0006⟧ The README tested the system PCRE2 with those flags and did not test what the optimizer would elide without them. ⟦SEP_0007⟧"
-msgstr "⟦SEP_0004⟧ El optimizador no omitiría ni reordenaría callouts, con ⟦CODE_0001⟧, ⟦CODE_0002⟧ y ⟦CODE_0003⟧ y sin JIT ⟦SEP_0005⟧ **permitido por la implementación** ⟦SEP_0006⟧ El README probó el PCRE2 del sistema con esas banderas y no probó qué eliminaría el optimizador sin ellas. ⟦SEP_0007⟧"
+msgstr "⟦SEP_0004⟧ El optimizador no omitiría ni reordenaría *callouts*, con ⟦CODE_0001⟧, ⟦CODE_0002⟧ y ⟦CODE_0003⟧ y sin JIT ⟦SEP_0005⟧ **permitido por la implementación** ⟦SEP_0006⟧ El README probó el PCRE2 del sistema con esas banderas y no probó qué eliminaría el optimizador sin ellas. ⟦SEP_0007⟧"
 
 #: lessons/study-guides/languages/regex-engines-and-sed.md:237
 msgctxt "s-95334b62d7fe-0130"
 msgid "⟦SEP_0003⟧ ⟦CODE_0001⟧ callout scripts run programs, and their exit codes steer the match ⟦SEP_0004⟧ **implementation-permitted** ⟦SEP_0005⟧ A build option. Ubuntu's own ⟦CODE_0002⟧ is built without it, so the sandbox pins an upstream build. ⟦SEP_0006⟧"
-msgstr "⟦SEP_0003⟧ Los scripts de callout de ⟦CODE_0001⟧ ejecutan programas, y sus estados de salida dirigen la coincidencia ⟦SEP_0004⟧ **permitido por la implementación** ⟦SEP_0005⟧ Una opción de compilación. El propio ⟦CODE_0002⟧ de Ubuntu se compila sin ella, así que el entorno aislado fija una compilación del proyecto original. ⟦SEP_0006⟧"
+msgstr "⟦SEP_0003⟧ Los scripts de *callout* de ⟦CODE_0001⟧ ejecutan programas, y sus estados de salida dirigen la coincidencia ⟦SEP_0004⟧ **permitido por la implementación** ⟦SEP_0005⟧ Una opción de compilación. El propio ⟦CODE_0002⟧ de Ubuntu se compila sin ella, así que el entorno aislado fija una compilación del proyecto original. ⟦SEP_0006⟧"
 
 #: lessons/study-guides/languages/regex-engines-and-sed.md:238
 msgctxt "s-666548b40bc6-0131"
@@ -717,7 +717,7 @@ msgstr "**Un patrón que ejecuta código es un programa.** El ejemplo de modelo 
 #: lessons/study-guides/languages/regex-engines-and-sed.md:248
 msgctxt "s-909e104b95f2-0139"
 msgid "**Callouts that run programs are command execution.** The entry's ⟦CODE_0001⟧ allows only ⟦CODE_0002⟧, ⟦CODE_0003⟧ and ⟦CODE_0004⟧."
-msgstr "**Los callouts que ejecutan programas son ejecución de comandos.** El ⟦CODE_0001⟧ de la entrada solo permite ⟦CODE_0002⟧, ⟦CODE_0003⟧ y ⟦CODE_0004⟧."
+msgstr "**Los *callouts* que ejecutan programas son ejecución de comandos.** El ⟦CODE_0001⟧ de la entrada solo permite ⟦CODE_0002⟧, ⟦CODE_0003⟧ y ⟦CODE_0004⟧."
 
 #: lessons/study-guides/languages/regex-engines-and-sed.md:249
 msgctxt "s-cb014a490240-0140"
@@ -777,9 +777,9 @@ msgid ""
 "3. **Transfer.** Why must the .NET match succeed to report its cards when the C PCRE2 match can deliberately fail? What is the difference in where each keeps its output? *(The PCRE2 callouts write the TSV before the final failure. The .NET pattern supplies card data via captures, and a failed ⟦CODE_0008⟧ supplies none.)*\n"
 "4. **Evidence.** A reviewer says, \"A total of exactly 40 continues to a fifth card in every regex entry.\" Design a test that could fail. What is the negative control? *(Run each entry, or a copy with every card worth 10 hours, and check for five rows ending at 50. The ⟦CODE_0009⟧ files now do exactly that. The negative control is the entry as it was before the fix, which stops at four rows and a total of 40. Run the new checks against the old code to see them fail.)*"
 msgstr ""
-"**Traza.** En la entrada de PCRE2, las horas son 13, 12, 14, 15. Lista los retornos de ⟦CODE_0001⟧ y el número de filas. *(El gate ve los totales 0, 13, 25 y 39 y devuelve 0 cada vez, así que se registran cuatro tarjetas. Un quinto gate ve 54 y devuelve 1, lo que termina el bucle. Cuatro filas, total 54, y la tarjeta que cruza el tope es la cuarta. Si el total hubiera sido exactamente 40 tras cuatro tarjetas, el quinto gate devolvería 0. Entonces se encontraría y registraría el quinto nombre de la cadena de entrada, ⟦CODE_0002⟧: la corrección descrita arriba. Antes de ella, la cadena de entrada no tenía quinto nombre, y el bucle terminaba en 40.)*\n"
-"2. **Explica.** ¿Por qué PCRE2 necesita ⟦CODE_0003⟧ antes del callout ⟦CODE_0004⟧? *(El ⟦CODE_0005⟧ final hace que el motor retroceda. Sin ⟦CODE_0006⟧ reintentaría bucles más cortos, y ⟦CODE_0007⟧ se ejecutaría más de una vez.)*\n"
-"3. **Transfiere.** ¿Por qué la coincidencia de .NET debe tener éxito para informar de sus tarjetas, cuando la coincidencia de PCRE2 en C puede fallar a propósito? ¿Qué diferencia hay en dónde guarda cada una su salida? *(Los callouts de PCRE2 escriben el TSV antes del fallo final. El patrón de .NET entrega los datos de las tarjetas mediante capturas, y un ⟦CODE_0008⟧ fallido no entrega ninguna.)*\n"
+"**Traza.** En la entrada de PCRE2, las horas son 13, 12, 14, 15. Lista los retornos de ⟦CODE_0001⟧ y el número de filas. *(El gate ve los totales 0, 13, 25 y 39 y devuelve 0 cada vez, así que se registran cuatro tarjetas. Un quinto gate ve 54 y devuelve 1, lo que termina el bucle. Cuatro filas, total 54, y la tarjeta que cruza el tope es la cuarta. Si el total hubiera sido exactamente 40 tras cuatro tarjetas, el quinto gate devolvería 0. Entonces se encontraría y registraría el quinto nombre de la cadena de entrada, ⁅⟦CODE_0002⟧⁆: la corrección descrita arriba. Antes de ella, la cadena de entrada no tenía quinto nombre, y el bucle terminaba en 40.)*\n"
+"2. **Explica.** ¿Por qué PCRE2 necesita ⟦CODE_0003⟧ antes del *callout* ⟦CODE_0004⟧? *(El ⟦CODE_0005⟧ final hace que el motor retroceda. Sin ⟦CODE_0006⟧ reintentaría bucles más cortos, y ⟦CODE_0007⟧ se ejecutaría más de una vez.)*\n"
+"3. **Transfiere.** ¿Por qué la coincidencia de .NET debe tener éxito para informar de sus tarjetas, cuando la coincidencia de PCRE2 en C puede fallar a propósito? ¿Qué diferencia hay en dónde guarda cada una su salida? *(Los *callouts* de PCRE2 escriben el TSV antes del fallo final. El patrón de .NET entrega los datos de las tarjetas mediante capturas, y un ⟦CODE_0008⟧ fallido no entrega ninguna.)*\n"
 "4. **Evidencia.** Un revisor dice: \"Un total de exactamente 40 continúa hasta una quinta tarjeta en cada entrada de regex\". Diseña una prueba que pueda fallar. ¿Cuál es el control negativo? *(Ejecuta cada entrada, o una copia con cada tarjeta de 10 horas, y comprueba que haya cinco filas que terminen en 50. Los archivos ⟦CODE_0009⟧ ahora hacen exactamente eso. El control negativo es la entrada tal como estaba antes de la corrección, que se detiene en cuatro filas y un total de 40. Ejecuta las comprobaciones nuevas contra el código antiguo para verlas fallar.)*"
 
 #: lessons/study-guides/languages/regex-engines-and-sed.md:269
@@ -800,14 +800,14 @@ msgstr "[ReDoS](⟦DEST_0001⟧) (Wikipedia): cómo el retroceso catastrófico s
 #: lessons/study-guides/languages/regex-engines-and-sed.md:273
 msgctxt "s-1331c7f66204-0154"
 msgid "[Regular Expression Denial of Service](⟦DEST_0001⟧) (OWASP): examples and defenses."
-msgstr "[Denegación de servicio mediante expresiones regulares](⟦DEST_0001⟧) (OWASP): ejemplos y defensas."
+msgstr "[Denegación de servicio mediante expresiones regulares](⟦DEST_0001⟧) (OWASP, en inglés): ejemplos y defensas."
 
 #: lessons/study-guides/languages/regex-engines-and-sed.md:274
 msgctxt "s-54c10b98eaa5-0155"
 msgid "[Markov algorithm](⟦DEST_0001⟧) (Wikipedia): the formal model behind sed's find-and-replace machine."
-msgstr "[Algoritmo de Markov](⟦DEST_0001⟧) (Wikipedia): el modelo formal que hay detrás de la máquina de buscar y reemplazar de sed."
+msgstr "[Algoritmo de Markov](⟦DEST_0001⟧) (Wikipedia, en inglés): el modelo formal que hay detrás de la máquina de buscar y reemplazar de sed."
 
 #: lessons/study-guides/languages/regex-engines-and-sed.md:275
 msgctxt "s-ef1205632a1a-0156"
 msgid "[sed, a stream editor](⟦DEST_0001⟧) (GNU Project): the manual for the GNU extensions the sed entry uses."
-msgstr "[sed, un editor de flujo](⟦DEST_0001⟧) (Proyecto GNU): el manual de las extensiones de GNU que usa la entrada de sed."
+msgstr "[sed, un editor de flujo](⟦DEST_0001⟧) (Proyecto GNU, en inglés): el manual de las extensiones de GNU que usa la entrada de sed."

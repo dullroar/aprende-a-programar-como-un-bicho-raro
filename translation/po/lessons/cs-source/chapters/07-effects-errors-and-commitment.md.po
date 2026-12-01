@@ -26,3 +26,23 @@ msgstr "Un programa que no hace nada fuera de sí mismo es un calefactor carísi
 msgctxt "s-0781b570c254-0003"
 msgid "The entries here play with all three. A regex engine runs the whole demo and then *fails on purpose*, so what survives the failure becomes the lesson. A constraint violation, an arithmetic overflow or a program's exit code *is* the stop rule. A database transaction commits only when the work is complete. The concepts below give each of these a name and a reason: side effects, effect systems, exceptions, exit status, constraints, backtracking, the cut, transactions, idempotence and thread safety."
 msgstr "Las entradas de este capítulo juegan con los tres conceptos. Un motor de expresiones regulares ejecuta toda la demostración y luego *provoca un fallo a propósito*. La lección está en lo que sobrevive al fallo. Una infracción de una restricción, un desbordamiento aritmético o el estado de salida de un programa *es* la regla de parada. La confirmación de una transacción de base de datos solo ocurre cuando el trabajo termina. Los conceptos que siguen dan un nombre y una razón a cada caso: efectos secundarios, sistemas de efectos, excepciones, estado de salida, restricciones, retroceso, corte, transacciones, idempotencia y seguridad entre hilos."
+
+#: lessons/cs-source/chapters/07-effects-errors-and-commitment.md:10
+msgctxt "s-1b775604dc67-0004"
+msgid "**After this chapter you can:**"
+msgstr "**Al terminar este capítulo, podrás:**"
+
+#: lessons/cs-source/chapters/07-effects-errors-and-commitment.md:12
+msgctxt "s-abe90a72c671-0005"
+msgid "Distinguish the side effect, the error and the commitment in an entry, and say when each one happens."
+msgstr "Distinguir el efecto secundario, el error y la confirmación en una entrada, y decir cuándo ocurre cada uno."
+
+#: lessons/cs-source/chapters/07-effects-errors-and-commitment.md:13
+msgctxt "s-cb06bd07b50d-0006"
+msgid "Predict what survives when a program fails on purpose, for example after a rollback, a non-zero exit status or a cut."
+msgstr "Predecir qué sobrevive cuando un programa falla a propósito, por ejemplo después de una reversión, de un estado de salida distinto de cero o de un corte."
+
+#: lessons/cs-source/chapters/07-effects-errors-and-commitment.md:14
+msgctxt "s-82199ef7cf38-0007"
+msgid "Explain why a step that may run twice must be idempotent."
+msgstr "Explicar por qué un paso que puede ejecutarse dos veces debe ser idempotente."

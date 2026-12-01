@@ -4,9 +4,15 @@ Entradas: [`src/make-gnu`](../../src/make-gnu/README.md) y [`src/cmake`](../../s
 
 Para una ruta de lectura avanzada con trazas y experimentos, consulta la [guía de estudio de Make y CMake](../guias-de-estudio/lenguajes/make-y-cmake.md).
 
+**Al terminar esta lección, podrás:**
+
+- Trazar cómo Make se reinicia cuando se rehace un makefile, y cómo los archivos que existen guardan el estado.
+- Explicar un grafo de compilación y una prueba de cadenas de texto de CMake como una computadora, y decir por qué "de ausente a presente" es una señal más segura que "modificado".
+- Nombrar el costo: archivos que deja atrás una ejecución abortada, la granularidad de las marcas de tiempo y los límites de las expresiones regulares de CMake.
+
 ## GNU Make
 
-### Contempla la monstruosidad
+### Contempla el engendro
 
 ```bash
 sandbox/container/run-image.sh src/make-gnu
@@ -16,7 +22,7 @@ Un Makefile **sin `$(shell)`, sin `!=`, sin Guile y sin `load`** (`check.sh` los
 
 ### ¿Cómo demonios funciona eso?
 
-- **Los números son listas de `x`.** Una "regla" de 60,000 palabras `x` y `$(words $(wordlist 1,a,$(U)) $(wordlist 1,b,$(U)))` suma; `$(wordlist b+1,a,...)` resta. La regla de parada `total > 40` es "existe la palabra 41": `$(word 41,...)`.
+- **Los números son listas de `x`.** Una "regla" de 60 000 palabras `x` y `$(words $(wordlist 1,a,$(U)) $(wordlist 1,b,$(U)))` suma; `$(wordlist b+1,a,...)` resta. La regla de parada `total > 40` es "existe la palabra 41": `$(word 41,...)`.
 - **Entropía y reloj sin intérprete de comandos (*shell*), el programa que ejecuta órdenes.** `$(file </proc/sys/kernel/random/uuid)` lee un archivo; las `$(subst)` anidadas eliminan letras y dejan un dígito decimal. La hora es `btime` de `/proc/stat` más `/proc/uptime`, sumados dígito por dígito con acarreo.
 - **El bucle consiste en que Make se vuelve a ejecutar.** [`Makefile` L95-101](../../src/make-gnu/Makefile#L95-L101):
 
@@ -37,14 +43,14 @@ Un Makefile **sin `$(shell)`, sin `!=`, sin Guile y sin `load`** (`check.sh` los
 - **El estado puede ser la existencia de archivos.** El estado de Make aquí consiste en cuáles archivos `.tc-N.mk` existen.
 - **El tiempo de expansión y el tiempo de ejecución son fases diferentes** ([Las dos fases de Make](#peculiaridades)) y el programa vive en el intervalo entre ambas.
 
-Etiquetas: el manual de GNU Make declara **garantizado** que se reconstruyan los makefiles incluidos y se reinicie. Su uso como bucle es **aprovechado por accidente**. `$(file <...)` necesita GNU Make 4.2+. Las lecturas de `/proc` son **permitido por la implementación** en Linux.
+Etiquetas: el manual de GNU Make declara **garantizado** que se reconstruyan los makefiles incluidos y se reinicie. Su uso como bucle es **aprovechado por accidente**. `$(file <...)` necesita GNU Make 4.2+. Las lecturas de `/proc` tienen la etiqueta **permitido por la implementación** en Linux.
 
-### Haz esto en producción y estás despedido
+### Haz esto en producción y te despiden
 
 - **Una ejecución que falla deja `.tc-*.mk` atrás**; el siguiente `make` se niega a iniciar (los trataría como tarjetas reales) hasta que se ejecute `make clean`.
 - **Granularidad de las marcas de tiempo.** El primer diseño reescribió un `.state.mk` y se reinició una vez; luego se detuvo. Las marcas de tiempo de los archivos en WSL eran tan poco precisas que la reescritura parecía no cambiar nada. "De ausente a presente" no es ambiguo; "modificado" sí lo es.
 - **Solo UTC**, porque `/etc/localtime` es binario y Make no puede leerlo.
-- **Debugging** significa razonar a la vez sobre las fases de expansión, los reinicios y el estado de los archivos.
+- **Depuración significa** razonar a la vez sobre las fases de expansión, los reinicios y el estado de los archivos.
 
 Usos legítimos: generar archivos incluidos (`-include $(DEPS)`) que causan un reinicio cuando se regeneran es la forma estándar *prevista* para las dependencias automáticas. La versión rara lleva esa forma hasta sus últimas consecuencias.
 
@@ -54,7 +60,7 @@ Consulta los [ejercicios](../exercises.md#b4-make-quita-la-operación-sin-efecto
 
 ## CMake
 
-### Contempla la monstruosidad
+### Contempla el engendro
 
 ```bash
 sandbox/container/run-image.sh src/cmake
@@ -87,7 +93,7 @@ El `MATCHES` `if()`/`while()` de CMake guarda sus grupos de captura en variables
 
 Etiquetas: la documentación establece como **garantizado** asignar `CMAKE_MATCH_n` en una coincidencia y expandir la condición `while()` en cada pasada. Borrar todos los registros ante una coincidencia fallida es **permitido por la implementación**, según lo observado.
 
-### Haz esto en producción y estás despedido
+### Haz esto en producción y te despiden
 
 - **La expresión regular de CMake no tiene repetición contada** (`x{41}` no está disponible, de ahí la prueba literal de 41 caracteres), **ni anticipación ni referencias inversas**. Un tentador `(x?x?...)` x 40 para "como máximo 40" retrocedería exponencialmente ante un fallo.
 - **El anfitrión sigue informando.** La salida no puede ocurrir dentro de una condición. Por eso la impresión, las escrituras en SQLite y el resplandor son CMake ordinario después del bucle.
@@ -118,7 +124,7 @@ La versión "aburrida" de CMake fue el primer borrador: `while()`, `math(EXPR)`,
 Nunca como bucle. Pero "un sistema de construcción que regenera sus propias entradas de datos y se reinicia" es justo en lo que se basa la generación automática de dependencias de compilación. Las capturas de regex de CMake son una forma legítima de analizar versiones y rutas. La pirueta consiste en usar esas funciones para todo.
 
 <!-- BEGIN GENERATED program-flow:languages/make-cmake.md -->
-## Cómo corre cada programa
+## Cómo se ejecuta cada programa
 
 Cada imagen de abajo es la sección `## Flujo del programa` del README de una entrada, copiada aquí por la compilación. Muestra cómo ese programa hace el trabajo: lo que el lenguaje, el entorno de ejecución o la herramienta hacen en realidad. [La introducción](../introduccion.md#qué-hace-el-reto) muestra qué pide el reto y en qué se distinguen las entradas.
 
@@ -133,7 +139,7 @@ flowchart TD
     A["Anfitrión: elige 9 dígitos al azar y guárdalos en las variables CMAKE_MATCH"] --> B{{"while vuelve a expandir su condición"}}
     B --> C{{"Prueba 1: ¿el total más la última tarjeta coincide con 41 x?"}}
     C -->|"sí: más de 40"| G["Fin del bucle: el anfitrión lee el log, elige la semana, escribe en SQLite y reproduce el resplandor"]
-    C -->|no| D{{"Prueba 2: MATCHES sobre un sujeto construido a partir de las últimas capturas"}}
+    C -->|No| D{{"Prueba 2: MATCHES sobre un sujeto construido a partir de las últimas capturas"}}
     D -->|"coincidencia: los registros ahora contienen el nuevo total y la tarjeta"| E["Cuerpo vacío"]
     E --> B
     D -->|"sin coincidencia: se borran los registros"| G
@@ -152,7 +158,7 @@ flowchart TD
     accTitle: make-gnu: Make se reinicia a sí mismo una vez por tarjeta
     accDescr: Un diagrama de flujo. Make lee el makefile e incluye todos los archivos .tc-N.mk escritos hasta ahora. Una regla de patrón comprueba si el total acumulado, guardado como una lista de palabras x, no pasa de 40. Si es así, la regla escribe el siguiente archivo .tc-N.mk. Un makefile regenerado hace que Make se vuelva a ejecutar, y MAKE_RESTARTS cuenta las pasadas. Si el total pasa de 40, la regla no escribe nada, así que no se regenera nada, Make deja de reiniciarse y se ejecuta la meta predeterminada all. Esta imprime el informe mediante una cadena de objetivos phony, muestra un resplandor en una terminal y entrega el script SQL a sqlite3.
     A["Make lee el makefile e incluye todos los .tc-N.mk escritos hasta ahora"] --> B{{"¿El total, una lista de x palabras, es de 40 o menos?"}}
-    B -->|sí| C["Una regla de patrón escribe el siguiente archivo .tc-N.mk con la siguiente tarjeta"]
+    B -->|Sí| C["Una regla de patrón escribe el siguiente archivo .tc-N.mk con la siguiente tarjeta"]
     C --> D["Se rehízo un archivo, así que Make se vuelve a ejecutar a sí mismo: MAKE_RESTARTS aumenta en uno"]
     D --> A
     B -->|"no: existe la palabra 41"| E["No se rehace nada: Make deja de reiniciarse"]
@@ -168,5 +174,5 @@ flowchart TD
 ## La informática detrás de esta página
 
 <!-- BEGIN GENERATED concepts:languages/make-cmake.md -->
-Las ideas de ciencias de la computación detrás de esta página: [Máquinas de registros y máquinas de contadores](../informatica/02-que-cuenta-como-maquina.md#máquinas-de-registros-y-máquinas-de-contadores), [Completitud de Turing](../informatica/02-que-cuenta-como-maquina.md#completitud-de-turing), [Flujo de control](../informatica/03-flujo-de-control-y-continuaciones.md#flujo-de-control), [Iteración de punto fijo](../informatica/03-flujo-de-control-y-continuaciones.md#iteración-de-punto-fijo), [Expresiones regulares](../informatica/05-lenguajes-formales-como-sustratos-de-computacion.md#expresiones-regulares), [Programación declarativa](../informatica/05-lenguajes-formales-como-sustratos-de-computacion.md#programación-declarativa), [Lenguajes específicos de dominio](../informatica/05-lenguajes-formales-como-sustratos-de-computacion.md#lenguajes-específicos-de-dominio), [Automatización de la compilación](../informatica/05-lenguajes-formales-como-sustratos-de-computacion.md#automatización-de-la-compilación), [Estado](../informatica/06-estado-mas-alla-de-las-variables.md#estado), [Grafos de dependencias](../informatica/06-estado-mas-alla-de-las-variables.md#grafos-de-dependencias), [Ley de Hyrum](../informatica/08-fugas-de-abstraccion-y-dependencia-de-la-implementacion.md#ley-de-hyrum).
+Las ideas de la informática detrás de esta página: [Máquinas de registros y máquinas de contadores](../informatica/02-que-cuenta-como-maquina.md#máquinas-de-registros-y-máquinas-de-contadores), [Completitud de Turing](../informatica/02-que-cuenta-como-maquina.md#completitud-de-turing), [Flujo de control](../informatica/03-flujo-de-control-y-continuaciones.md#flujo-de-control), [Iteración de punto fijo](../informatica/03-flujo-de-control-y-continuaciones.md#iteración-de-punto-fijo), [Expresiones regulares](../informatica/05-lenguajes-formales-como-sustratos-de-computacion.md#expresiones-regulares), [Programación declarativa](../informatica/05-lenguajes-formales-como-sustratos-de-computacion.md#programación-declarativa), [Lenguajes específicos de dominio](../informatica/05-lenguajes-formales-como-sustratos-de-computacion.md#lenguajes-específicos-de-dominio), [Automatización de la compilación](../informatica/05-lenguajes-formales-como-sustratos-de-computacion.md#automatización-de-la-compilación), [Estado](../informatica/06-estado-mas-alla-de-las-variables.md#estado), [Grafos de dependencias](../informatica/06-estado-mas-alla-de-las-variables.md#grafos-de-dependencias), [Ley de Hyrum](../informatica/08-fugas-de-abstraccion-y-dependencia-de-la-implementacion.md#ley-de-hyrum).
 <!-- END GENERATED concepts:languages/make-cmake.md -->

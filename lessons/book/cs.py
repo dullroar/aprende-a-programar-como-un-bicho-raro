@@ -62,12 +62,15 @@ WORD_KEYS = (
      "stale_phrases.1", "stale_phrases.2", "teaches_prefix", "teaches_label"]
     + ["assurance." + k for k in ("guaranteed", "implementation_permitted", "accidentally_exploited")]
     + ["relation." + k for k in ("demonstrates", "analogy", "counterexample")]
+    + ["kind." + k for k in ("idiomatic", "weird", "port")]
+    + ["evaluation." + k for k in ("eager", "lazy", "deferred", "rewriting", "search", "declarative")]
     + ["header." + k for k in ("language_tool", "real_machine", "state_lives_long", "lesson", "place", "entry", "name", "evaluation",
                                "languages", "kind", "plays_loop", "assurance", "pairs_with", "language", "teaches", "how_relates",
                                "machine", "state_lives", "concept", "chapter", "used_by")]
 )
 LANG = BANNER = CHALLENGE_ANCHOR = None
 W, ASSURANCE_LABELS, RELATION, STALE_PHRASES = {}, {}, {}, ()
+KIND_LABELS, EVALUATION_LABELS = {}, {}      # frontmatter value -> the word of the generated tables (step c23)
 
 
 def nfc(text):
@@ -78,6 +81,7 @@ def set_language(lang):
     """Load the cs.* words of `lang` into the module constants, and the diagrams.* words too. All or nothing: a missing key
     leaves the old language in place."""
     global LANG, BANNER, CHALLENGE_ANCHOR, W, ASSURANCE_LABELS, RELATION, STALE_PHRASES, CAT, CSOUT
+    global KIND_LABELS, EVALUATION_LABELS
     cat = catalog.load(lang)
     cat.require(["cs." + k for k in WORD_KEYS] + ["study_guides.challenge_heading"])
     words = {k: nfc(cat.text("cs." + k)) for k in WORD_KEYS}
@@ -90,6 +94,8 @@ def set_language(lang):
                         "implementation-permitted": words["assurance.implementation_permitted"],
                         "accidentally-exploited": words["assurance.accidentally_exploited"]}
     RELATION = {k: words["relation." + k] for k in ("demonstrates", "analogy", "counterexample")}
+    KIND_LABELS = {k: words["kind." + k] for k in ("idiomatic", "weird", "port")}
+    EVALUATION_LABELS = {k: words["evaluation." + k] for k in EVALUATION}
     STALE_PHRASES = (words["stale_phrases.1"].lower(), words["stale_phrases.2"].lower())
 
 
@@ -296,7 +302,9 @@ class Model:
                 self.problems.add("lessons/cs-source/languages.txt", f"line {n}: not 'id: Name'")
                 continue
             name = m.group(2)
-            out[m.group(1)] = name[1:-1] if len(name) > 1 and name[0] == name[-1] == '"' else name
+            name = name[1:-1] if len(name) > 1 and name[0] == name[-1] == '"' else name
+            # the catalog may give a display name for a language id (language_names.<id>); languages.txt is shared with English
+            out[m.group(1)] = nfc(str(CAT.flat.get("language_names." + m.group(1), name)))
         return out
 
     def lang_names(self, e):
@@ -495,12 +503,13 @@ def tbl_control_state(model, L):
 def tbl_evaluation(model, L):
     rows = [(L.entry(e["dir"]), e["name"], e["evaluation"]) for e in sorted_entries(model)]
     rows.sort(key=lambda r: (EVALUATION.index(r[2]), r[1].casefold()))
+    rows = [(entry, name, EVALUATION_LABELS[value]) for entry, name, value in rows]
     return table(heads("entry", "name", "evaluation"), rows)
 
 def tbl_glance(model, L):
     rows = []
     for e in sorted_entries(model):
-        rows.append((L.entry(e["dir"]), model.lang_names(e), e["kind"], L.role(e["loop-by"], model.roles[e["loop-by"]]["title"]), e["evaluation"],
+        rows.append((L.entry(e["dir"]), model.lang_names(e), KIND_LABELS[e["kind"]], L.role(e["loop-by"], model.roles[e["loop-by"]]["title"]), EVALUATION_LABELS[e["evaluation"]],
                      ASSURANCE_LABELS[e["assurance"]], L.entry(e["pairs-with"]) if "pairs-with" in e else ""))
     return table(heads("entry", "languages", "kind", "plays_loop", "evaluation", "assurance", "pairs_with"), rows)
 
@@ -553,7 +562,7 @@ def users_of(model, cid, fmt=lambda d: f"`{d}`"):
 def blk_roles(model, L, expand):
     parts = []
     for rid, r in sorted(model.roles.items(), key=lambda kv: kv[1]["order"]):
-        rows = [(L.entry(e["dir"]), model.lang_names(e), e.get("machine", ""), e.get("state", ""), e["evaluation"], ASSURANCE_LABELS[e["assurance"]])
+        rows = [(L.entry(e["dir"]), model.lang_names(e), e.get("machine", ""), e.get("state", ""), EVALUATION_LABELS[e["evaluation"]], ASSURANCE_LABELS[e["assurance"]])
                 for e in sorted_entries(model, lambda e: e["loop-by"] == rid)]
         body = expand(r["body"])
         if rows:
@@ -661,7 +670,7 @@ def generate_cs(model):
         chapters.append(f"- [{title}]({posixpath.basename(P('cs/' + fn))})" + "".join(f"\n  - {item}" for item in ids))
     idx = table(heads("concept", "chapter", "used_by"), [
         (L.concept(cid), model.chapters[model.chapter_files[c["chapter"]][:-3]]["title"], ", ".join(users_of(model, cid)))
-        for cid, c in sorted(model.concepts.items(), key=lambda kv: kv[1]["title"].casefold())])
+        for cid, c in sorted(model.concepts.items(), key=lambda kv: fold(kv[1]["title"]))])   # Spanish collation (CR-21)
     opener = [BANNER, "# " + W["opener_title"], expand(model.index),
               f"## {W['opener_chapters']}\n\n" + "\n".join(chapters), f"## {W['opener_index']}\n\n" + idx]
     out["cs/README.md"] = "\n\n".join(opener) + "\n"  # en-key: generated files are keyed by their English path
@@ -702,9 +711,19 @@ def letter(text):
             return "Ñ" if ch in "ñÑ" else unicodedata.normalize("NFD", ch)[0].upper()
     return "#"
 
+SPANISH_ARTICLE = re.compile(r"(?:el|la|los|las|un|una|unos|unas)\s+(?=\S)", re.I)
+
+def filing_key(key):
+    """The key an index entry is filed under. In Spanish an entry that starts with an article is filed under its noun
+    ("El contador de programa" goes under C). English keys are unchanged. The printed link text is not changed."""
+    if LANG == "es":
+        return SPANISH_ARTICLE.sub("", key, count=1) if SPANISH_ARTICLE.match(key) else key
+    return key
+
 def lettered(items):
     """items: [(sort key, markdown line)] -> markdown with a bold letter heading before each group."""
     out, cur = [], None
+    items = [(filing_key(k), line) for k, line in items]
     for key, line in sorted(items, key=lambda kv: (fold(kv[0]), kv[0])):
         l = letter(key)
         if l != cur:
@@ -749,7 +768,7 @@ def generate_index(model):
         pages = sorted({model.entries[d]["lesson"].partition("#")[0] for d in es})
         langs.append((name, fill("index_language_line", name=name, entries=dirs(es),
                                  pages=", ".join(f"[{lesson_title(p)}]({p})" for p in pages))))
-    entries = [(d, f"- {L.entry(d)}: {model.lang_names(e)}; {e['kind']}; "
+    entries = [(d, f"- {L.entry(d)}: {model.lang_names(e)}; {KIND_LABELS[e['kind']]}; "
                    + L.role(e["loop-by"], model.roles[e["loop-by"]]["title"]))
                for d, e in model.entries.items()]
     roles = [(r["title"], f"- {L.role(rid)}: " + dirs(d for d, e in model.entries.items() if e["loop-by"] == rid))

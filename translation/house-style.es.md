@@ -13,12 +13,36 @@ El inglés tiene niveles de rigor distintos: las guías de estudio y el currícu
 | Nivel | Se aplica a | Rigor |
 | --- | --- | --- |
 | **T1 Estricto** | Guías de estudio, currículo, `SHARED_CHALLENGE`, `teaches` del front matter | Todas las reglas 1 a 13. El lint las hace cumplir |
-| **T2 Estándar** | Capítulos del libro, README de cada entrada, ejercicios, clave de respuestas | Todas las reglas 1 a 13, pero los chistes y los encabezados juguetones se **transcrean** y quedan marcados para revisión humana |
+| **T2 Estándar** | Capítulos del libro, README de cada entrada, ejercicios, solucionario | Todas las reglas 1 a 13, pero los chistes y los encabezados juguetones se **transcrean** y quedan marcados para revisión humana |
 | **T3 Contribuyente** | `CONTRIBUTING.md`, documentos del entorno aislado, README de construcción | Reglas 1 a 6, 9 y 10 |
 
 Si un archivo no aparece en la lista, usa el nivel del directorio que lo contiene. Si hay duda, usa el más estricto y anota la duda en `translation/decisions.md`.
 
 ## 2. Reglas
+
+### Principio de la edición
+
+> La edición nombra su fuente en inglés y, después, se lee como si la hubiera escrito un autor de habla hispana. El inglés aparece solo donde es obligatorio.
+
+El inglés es obligatorio en estos casos:
+
+- Los nombres de archivo `README.md`, `LICENSE`, `CONTRIBUTING.md` y `AGENTS.md`.
+- Las palabras clave, los identificadores y los nombres de API de un lenguaje de programación.
+- La salida literal de un programa.
+- Los nombres de herramientas y de productos.
+- El texto vinculante de `LICENSE`.
+
+El inglés no es obligatorio en un encabezado, una etiqueta de tabla, el texto de un enlace, la etiqueta de un diagrama, un comentario de un ejemplo que escribió el libro, una categoría de tarjeta, un nombre de archivo que ve el estudiante ni el destino de un enlace cuando existe una página en español.
+
+Este principio manda sobre la regla 12 («Sin deriva») y sobre la regla 13 donde chocan. Cada diferencia se registra en `translation/decisions.md`. Tres límites no cambian:
+
+1. Nunca cambies un hecho, un número, una condición ni una advertencia.
+2. Nunca añadas una garantía que el inglés no da.
+3. Nunca cambies el código, salvo los comentarios y las palabras de categoría que gestiona `tools/loc_apply.py`.
+
+Las decisiones aprobadas del plan v4-es-2 están en `translation/decisions.md` y en `plans/v4-es-2/records/d01-decisions.md`.
+
+### Las reglas 1 a 13
 
 Las reglas 1 a 13 son las del plan (sección 6.2). Cada una indica cómo se comprueba.
 
@@ -30,11 +54,11 @@ Las reglas 1 a 13 son las del plan (sección 6.2). Cada una indica cómo se comp
 6. **Como máximo dos complementos con *de* encadenados.** Evita «el valor de retorno de la función de la tarjeta de la lista».
 7. **Primer uso.** Un término difícil recibe una definición breve de una línea la primera vez que aparece. Un término técnico inglés se glosa una vez por capítulo, en cursiva (*weird machine*). Desarrolla cada sigla una sola vez.
 8. **Las palabras lógicas son exactas.** Conserva *si y solo si*, *todos* y *algunos*, *antes* y *después*, *más de*, *al menos*, *puede* y *debe*. Son las palabras de mayor riesgo en la traducción. No las cambies por sinónimos aproximados.
-9. **Números.** Los números van en cifras. Los rangos se escriben «de 10 a 19». Conserva el punto decimal tal como lo imprimen los programas. Usa × para multiplicar. Lint I3.
+9. **Números.** Los números van en cifras. Los rangos se escriben «de 10 a 19». Un número de cinco cifras o más usa un espacio duro como separador de millares (`65 535`). Un número de cuatro cifras no lleva separador (`2048`). Conserva el punto decimal tal como lo imprimen los programas. Usa × para multiplicar. Lint I3.
 10. **Tipografía.** Empareja siempre `¿?` y `¡!`. Normaliza a NFC solo en la prosa, nunca en el código. Usa comillas rectas (`"` y `'`). Los encabezados van en minúscula tras la primera palabra (sentence case). Los ID de ejercicio (por ejemplo `B13`) y los anclajes `#Lnn` no cambian. Lint I10.
 11. **Tono.** Conserva la picardía del original. Traduce los chistes **por su efecto, no palabra por palabra**, y nunca a costa de la precisión. Los modismos son bienvenidos cuando llevan la voz juguetona. Mantén el español neutro: evita la jerga que solo entiende un país. Registra cada pasaje juguetón en `translation/humor-register.jsonl`. Lint I15.
 12. **Sin deriva.** No añadas API, ejemplos, ejercicios ni secciones. No pierdas ninguna advertencia. No reordenes el contenido.
-13. **Nunca traduzcas dentro del código**, la salida de terminal, el SQL, los identificadores, los valores de enumeración, las claves de YAML, las URL, las rutas ni los anclajes. Tampoco las cuatro categorías de tarjeta: `Meetings`, `Coding`, `Debugging`, `Learning`. Tampoco la sintaxis ni los ID de nodo de Mermaid, ni las macros `[[...]]` y `{{...}}`. Su prosa circundante sí se traduce. Lints I1, I2, I5 e I13.
+13. **Nunca traduzcas dentro del código**, la salida de terminal, el SQL, los identificadores, los valores de enumeración, las claves de YAML, las URL, las rutas ni los anclajes. Tampoco la salida de un programa, aunque contenga palabras en inglés. Las cuatro categorías de tarjeta se escriben en español en la prosa (*Reuniones*, *Programación*, *Depuración*, *Aprendizaje*; decisión d11). Donde el texto muestra la salida literal de una de las diez familias congeladas, conserva las categorías en inglés (`Meetings`, `Coding`, `Debugging`, `Learning`). La primera vez en cada capítulo di: «Esta entrada imprime las categorías en inglés.». Los comentarios de un ejemplo que escribió el libro se traducen. Tampoco la sintaxis ni los ID de nodo de Mermaid, ni las macros `[[...]]` y `{{...}}`. Su prosa circundante sí se traduce. Lints I1, I2, I5 e I13.
 
 ### 2.1 Reglas B1 a B8 (primera revisión editorial, 2026-11-20)
 
@@ -68,7 +92,7 @@ Estas reglas salen de `review-decisions-2026-11-20.md` y completan las reglas 1 
 
 ### 2.2 Términos de la revisión editorial
 
-Las decisiones de vocabulario de esa revisión (Parte C) viven en `glossary.es.yaml`. Las más visibles: *función de devolución de llamada* (*callback*; se retira «retrollamada»), *escuchador de eventos*, *evaluación inmediata* (se retira «calcular al escribir»), *ámbito* para el enlace de nombres y *alcance* para lo que cubre una guía, *commit de Git* frente a *confirmación de la transacción*, *intérprete de comandos* (*shell*) frente a *terminal*, y *adaptación* para *port*.
+Las decisiones de vocabulario de esa revisión (Parte C) viven en `glossary.es.yaml`. Las más visibles: *retrollamada* (*callback*; decisión d03 del plan v4-es-2, que sustituye a «función de devolución de llamada» y se glosa con «(*callback*)» en el primer uso de cada capítulo; «plomería» se admite como figura retórica por la decisión d10 c), *escuchador de eventos*, *evaluación inmediata* (se retira «calcular al escribir»), *ámbito* para el enlace de nombres y *alcance* para lo que cubre una guía, *commit de Git* frente a *confirmación de la transacción*, *intérprete de comandos* (*shell*) frente a *terminal*, y *adaptación* para *port*.
 
 ## 3. Decisiones heredadas de la guía en inglés
 
@@ -83,13 +107,16 @@ Esta tabla traduce las reglas de `house-style.md` a su equivalente español. Don
 | Multiplicación en prosa | × | × |
 | Comillas | Rectas | Rectas. Un punto o una coma van fuera del fragmento citado, salvo que pertenezcan a la cita |
 | Rayas | Se evitan; se parte la frase | Igual. Parte la frase en vez de usar una raya |
-| Encabezados | Sentence case | Sentence case. Sin numeración manual en lecciones ni metas. «Program Flow» usa la cadena fija del locale |
+| Encabezados | Sentence case | Sentence case. Sin numeración manual en lecciones ni objetivos. «Program Flow» usa la cadena fija del locale |
 | Voz hacia el lector | «you» | *tú* |
 | Los mantenedores | «we» | Primera persona del plural solo cuando importa quién hizo el trabajo |
 | Repositorio | «repo» o «repository» en el libro; «repository» en las guías | «repositorio» en ambos. No uses «repo» |
 | Identificadores y rutas | Entre comillas invertidas | Igual, sin traducir |
 | Ejecutables | `awk`, `gawk`, `find`, `tar`, `ed`, `sed`, `busybox` en minúscula | Igual. Los lenguajes se escriben AWK, Make y Ex |
 | Contracciones | Fijas en encabezados humorísticos | No aplica. Transcrea el efecto |
+| «callback» | *callback* | *retrollamada*, con «(*callback*)» en el primer uso de cada capítulo (d03). Sin «función de devolución de llamada». Se admite «plomería» como figura retórica (d10 c) |
+| Disciplina | *computer science* | *informática* (d09). *Cómputo* es el acto de computar |
+| «bug» | *bug* | *bicho*, presentado una vez en la introducción (d08). Un mensaje o un valor de error es *error* |
 
 ## 4. Redacción del reto y de la evidencia
 

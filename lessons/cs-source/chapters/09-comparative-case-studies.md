@@ -3,11 +3,17 @@ title: "Casos de estudio comparativos"
 ---
 Para una lectura avanzada con trazas y experimentos, consulta la [guía de estudio sobre diseño comparativo de máquinas](../guias-de-estudio/conceptos/diseno-comparativo-de-maquinas.md).
 
-El [reto compartido](../introduccion.md#qué-hace-el-reto) pide tarjetas ficticias hasta incluir la primera tarjeta con la que el total pasa de 40. También pide un registro local de esas tarjetas y un resultado que el lector pueda ver. Algunas entradas imprimen en una terminal. Otras abren una ventana. Consulta [en qué se distinguen las entradas](../introduccion.md#dónde-difieren-las-entradas) para ver los datos fijos de LINQ, el techo de cuatro pasadas de XAML y las variantes de persistencia. Cada sección pregunta qué cumple un **papel** en particular, desde lo que se repite.
+El [reto compartido](../introduccion.md#qué-hace-el-reto) pide tarjetas ficticias hasta incluir la primera tarjeta con la que el total pasa de 40. También pide un registro local de esas tarjetas y un resultado que el lector pueda ver. Algunas entradas imprimen en una terminal. Otras abren una ventana. Consulta [en qué se distinguen las entradas](../introduccion.md#dónde-difieren-las-entradas) para ver los datos fijos de LINQ, el techo de cuatro pasadas de XAML y las variantes de persistencia. Cada sección parte de lo que se repite y pregunta qué desempeña un **papel** en particular.
 
 Las tablas se generan a partir de los metadatos al inicio del README de cada entrada. Puedes comprobar la clasificación en el README y en el código fuente ejecutable. La evaluación describe qué impulsa el cómputo principal. Por ejemplo, en el `for` de C#, `Sum()` consume de inmediato una proyección diferida de LINQ incluida en el bucle cada vez que se comprueba la condición. La tabla final presenta una lista de todas las entradas con su tipo, su estrategia de evaluación y el grado de garantía más débil que requieren.
 
 {{table:roles}}
+
+**Al terminar este capítulo, podrás:**
+
+- Comparar dos entradas según dónde vive el programa y qué hace que se ejecute el paso siguiente.
+- Trazar cómo una entrada escribe un programa, lo lee de nuevo y lo ejecuta.
+- Explicar qué te dicen sobre una entrada las columnas de evaluación y de grado de garantía más débil de la tabla final.
 
 ## ¿Dónde vive el programa y qué hace que se ejecute el siguiente paso?
 

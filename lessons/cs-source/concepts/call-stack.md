@@ -27,6 +27,6 @@ Cada llamada activa tiene su propio marco y el marco más reciente queda arriba.
 
 **Lee más:**
 
-- [Pila de llamadas](https://en.wikipedia.org/wiki/Call_stack) (Wikipedia)
-- [Desbordamiento de búfer en la pila](https://en.wikipedia.org/wiki/Stack_buffer_overflow) (Wikipedia)
-- [Llamada de cola](https://en.wikipedia.org/wiki/Tail_call) (Wikipedia)
+- [Pila de llamadas](https://es.wikipedia.org/wiki/Pila_de_llamadas) (Wikipedia)
+- [Desbordamiento de búfer en la pila](https://es.wikipedia.org/wiki/Desbordamiento_de_pila) (Wikipedia)
+- [Llamada de cola](https://en.wikipedia.org/wiki/Tail_call) (Wikipedia, en inglés)

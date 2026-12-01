@@ -47,7 +47,7 @@ msgstr ""
 #: lessons/study-guides/languages/javascript.md:16
 msgctxt "s-25323143abfa-0005"
 msgid "**Scope limits.** You need to read modern JavaScript: arrow functions, object literals, spread and the comma operator. The guide does not teach SQLite or the terminal pulse. It uses Node.js 24 with built-in ⟦CODE_0001⟧ and iterator helpers. The language page is [JavaScript](⟦DEST_0002⟧). For events in general, see the chapter [Events, callbacks and reactive control flow](⟦DEST_0003⟧)."
-msgstr "**Límites del alcance.** Necesitas saber leer JavaScript moderno: funciones flecha, literales de objeto, propagación (*spread*) y el operador coma. La guía no enseña SQLite ni el pulso de la terminal. Usa Node.js 24 con ⟦CODE_0001⟧ integrado y los métodos auxiliares de iteradores. La página del lenguaje es [JavaScript](⟦DEST_0002⟧). Para los eventos en general, consulta el capítulo [Eventos, funciones de devolución de llamada y flujo de control reactivo](⟦DEST_0003⟧)."
+msgstr "**Límites del alcance.** Necesitas saber leer JavaScript moderno: funciones flecha, literales de objeto, propagación (*spread*) y el operador coma. La guía no enseña SQLite ni el pulso de la terminal. Usa Node.js 24 con ⟦CODE_0001⟧ integrado y los métodos auxiliares de iteradores. La página del lenguaje es [JavaScript](⟦DEST_0002⟧). Para los eventos en general, consulta el capítulo [Eventos, retrollamadas y flujo de control reactivo](⟦DEST_0003⟧)."
 
 #: lessons/study-guides/languages/javascript.md:18
 msgctxt "s-d5bfdd7d989d-0006"
@@ -62,7 +62,7 @@ msgstr "**Modelo de seguridad.** Cada entrada escribe datos ficticios marcados c
 #: lessons/study-guides/languages/javascript.md:28
 msgctxt "s-e010782e3c63-0008"
 msgid "Edit only copies ([Running things safely](⟦DEST_0001⟧)). All three entries accept ⟦CODE_0002⟧ (an integer) to replay a run, and ⟦CODE_0003⟧ to fix the date. This guide uses ⟦CODE_0004⟧, which gives hours 15, 19, 12 in all three."
-msgstr "Edita solo copias ([Ejecutar cosas de forma segura](⟦DEST_0001⟧)). Las tres entradas aceptan ⟦CODE_0002⟧ (un entero) para repetir una ejecución y ⟦CODE_0003⟧ para fijar la fecha. Esta guía usa ⟦CODE_0004⟧, que da las horas 15, 19 y 12 en las tres."
+msgstr "Edita solo copias ([Ejecutar con seguridad](⟦DEST_0001⟧)). Las tres entradas aceptan ⟦CODE_0002⟧ (un entero) para repetir una ejecución y ⟦CODE_0003⟧ para fijar la fecha. Esta guía usa ⟦CODE_0004⟧, que da las horas 15, 19 y 12 en las tres."
 
 #: lessons/study-guides/languages/javascript.md:30
 msgctxt "s-da7e9736fff6-0009"
@@ -162,7 +162,7 @@ msgstr "javascript: una sentencia for en Node cuya condición imprime el resulta
 #: lessons/study-guides/languages/javascript.md:67
 msgctxt "s-70d1ed8d0c32-0028"
 msgid "A flowchart. The initializer builds one object literal with the seed generator, the SQLite database and the categories. The condition sums the hours with reduce and is true while the total is 40 or less. Then the empty body runs and the iterator pushes random hours and inserts a card with the comma operator. When the condition is false, a comma expression prints the result, starts a setInterval timer if the output is a terminal, and yields false, so the for ends. Node does not exit yet, because the timer is still registered. The event loop runs the timer callback, which pulses the ⟦DNT_0001⟧ line and then clears the timer, so Node exits."
-msgstr "Un diagrama de flujo. El inicializador construye un literal de objeto con el generador de semilla, la base de datos SQLite y las categorías. La condición suma las horas con reduce y es verdadera mientras el total no pase de 40. Luego se ejecuta el cuerpo vacío y el iterador agrega horas aleatorias e inserta una tarjeta con el operador coma. Cuando la condición es falsa, una expresión con coma imprime el resultado, inicia un temporizador setInterval si la salida es una terminal y produce false. Así termina el for. Node todavía no termina, porque el temporizador sigue registrado. El bucle de eventos ejecuta la función de devolución de llamada del temporizador, que hace pulsar la línea ⟦DNT_0001⟧ y después borra el temporizador, así que Node termina."
+msgstr "Un diagrama de flujo. El inicializador construye un literal de objeto con el generador de semilla, la base de datos SQLite y las categorías. La condición suma las horas con reduce y es verdadera mientras el total no pase de 40. Luego se ejecuta el cuerpo vacío y el iterador agrega horas aleatorias e inserta una tarjeta con el operador coma. Cuando la condición es falsa, una expresión con coma imprime el resultado, inicia un temporizador setInterval si la salida es una terminal y produce false. Así termina el for. Node todavía no termina, porque el temporizador sigue registrado. El bucle de eventos ejecuta la retrollamada del temporizador, que hace pulsar la línea ⟦DNT_0001⟧ y después borra el temporizador, así que Node termina."
 
 #: lessons/study-guides/languages/javascript.md:68
 msgctxt "s-c98d76b040d1-0029"
@@ -177,7 +177,7 @@ msgstr "Condición: ¿reduce sum <= 40?"
 #: lessons/study-guides/languages/javascript.md:69
 msgctxt "s-b5bea41b6c62-0031"
 msgid "true"
-msgstr "true"
+msgstr "Sí"
 
 #: lessons/study-guides/languages/javascript.md:69
 msgctxt "s-f4bc948d685c-0032"
@@ -192,7 +192,7 @@ msgstr "Iterador, operador coma: agrega las horas, inserta la tarjeta"
 #: lessons/study-guides/languages/javascript.md:72
 msgctxt "s-fcbcf165908d-0034"
 msgid "false"
-msgstr "false"
+msgstr "No"
 
 #: lessons/study-guides/languages/javascript.md:72
 msgctxt "s-c7a60aae2cb0-0035"
@@ -207,7 +207,7 @@ msgstr "El for termina; la pila de llamadas se vacía"
 #: lessons/study-guides/languages/javascript.md:74
 msgctxt "s-663481a6eecc-0037"
 msgid "Event loop runs the timer callback: pulse the ⟦DNT_0001⟧ line"
-msgstr "El bucle de eventos ejecuta la función de devolución de llamada del temporizador: pulsa la línea ⟦DNT_0001⟧"
+msgstr "El bucle de eventos ejecuta la retrollamada del temporizador: pulsa la línea ⟦DNT_0001⟧"
 
 #: lessons/study-guides/languages/javascript.md:75
 msgctxt "s-93f4ac973a0d-0038"
@@ -392,7 +392,7 @@ msgstr "el total pasa de 40"
 #: lessons/study-guides/languages/javascript.md:126
 msgctxt "s-c4a25438da1b-0074"
 msgid "finished, nested: COMMIT, close"
-msgstr "finished, nested: COMMIT, close"
+msgstr "finished, anidado: COMMIT, cierre"
 
 #: lessons/study-guides/languages/javascript.md:131
 msgctxt "s-00a534687250-0075"
@@ -593,12 +593,12 @@ msgstr "⟦SEP_0001⟧ Una clausura mantiene vivas y privadas las variables que 
 #: lessons/study-guides/languages/javascript.md:227
 msgctxt "s-a3159d34d11f-0113"
 msgid "⟦SEP_0002⟧ On the dense hours array, the reducer visits every card on each call ⟦SEP_0003⟧ **guaranteed** ⟦SEP_0004⟧ ⟦CODE_0001⟧ runs the callback for every present element unless evaluation throws. The plain entry calls it during every condition check. The weird entry folds once after collection. ⟦SEP_0005⟧"
-msgstr "⟦SEP_0002⟧ En el arreglo denso de horas, el reductor visita cada tarjeta en cada llamada ⟦SEP_0003⟧ **garantizado** ⟦SEP_0004⟧ ⟦CODE_0001⟧ ejecuta la función de devolución de llamada (*callback*) para cada elemento presente, salvo que la evaluación lance una excepción. La entrada simple la llama en cada comprobación de la condición. La entrada rara pliega una sola vez después de reunir las tarjetas. ⟦SEP_0005⟧"
+msgstr "⟦SEP_0002⟧ En el arreglo denso de horas, el reductor visita cada tarjeta en cada llamada ⟦SEP_0003⟧ **garantizado** ⟦SEP_0004⟧ ⟦CODE_0001⟧ ejecuta la retrollamada (*callback*) para cada elemento presente, salvo que la evaluación lance una excepción. La entrada simple la llama en cada comprobación de la condición. La entrada rara pliega una sola vez después de reunir las tarjetas. ⟦SEP_0005⟧"
 
 #: lessons/study-guides/languages/javascript.md:228
 msgctxt "s-6e5a8b0eeb7f-0114"
 msgid "⟦SEP_0004⟧ ⟦CODE_0001⟧ calls listeners synchronously, in registration order, before it returns ⟦SEP_0005⟧ **guaranteed** ⟦SEP_0006⟧ Documented Node.js behavior (see [⟦CODE_0002⟧](⟦DEST_0003⟧)). ⟦SEP_0007⟧"
-msgstr "⟦SEP_0004⟧ ⟦CODE_0001⟧ llama a los escuchadores de eventos de forma síncrona, en el orden de registro, antes de regresar ⟦SEP_0005⟧ **garantizado** ⟦SEP_0006⟧ Comportamiento documentado de Node.js (consulta [⟦CODE_0002⟧](⟦DEST_0003⟧)). ⟦SEP_0007⟧"
+msgstr "⟦SEP_0004⟧ ⟦CODE_0001⟧ llama a los escuchadores de eventos de forma síncrona, en el orden de registro, antes de regresar ⟦SEP_0005⟧ **garantizado** ⟦SEP_0006⟧ Comportamiento documentado de Node.js (consulta [⟦CODE_0002⟧](⟦DEST_0003⟧) (en inglés)). ⟦SEP_0007⟧"
 
 #: lessons/study-guides/languages/javascript.md:229
 msgctxt "s-83497db1c1f3-0115"
@@ -608,7 +608,7 @@ msgstr "⟦SEP_0006⟧ ⟦CODE_0001⟧ sin un escuchador de eventos de ⟦CODE_0
 #: lessons/study-guides/languages/javascript.md:230
 msgctxt "s-8e3f439b4e32-0116"
 msgid "⟦SEP_0002⟧ ⟦CODE_0001⟧ runs its callback after the current code finishes and before timers of a later phase ⟦SEP_0003⟧ **guaranteed** ⟦SEP_0004⟧ Documented Node.js scheduling. ⟦SEP_0005⟧"
-msgstr "⟦SEP_0002⟧ ⟦CODE_0001⟧ ejecuta su función de devolución de llamada cuando termina el código actual y antes de los temporizadores de una fase posterior ⟦SEP_0003⟧ **garantizado** ⟦SEP_0004⟧ Planificación documentada de Node.js. ⟦SEP_0005⟧"
+msgstr "⟦SEP_0002⟧ ⟦CODE_0001⟧ ejecuta su retrollamada cuando termina el código actual y antes de los temporizadores de una fase posterior ⟦SEP_0003⟧ **garantizado** ⟦SEP_0004⟧ Planificación documentada de Node.js. ⟦SEP_0005⟧"
 
 #: lessons/study-guides/languages/javascript.md:231
 msgctxt "s-898ad550dc24-0117"
@@ -643,7 +643,7 @@ msgstr "**Costos que conviene declarar.**"
 #: lessons/study-guides/languages/javascript.md:240
 msgctxt "s-59aeaf5b61d7-0123"
 msgid "**A throw in a scheduled callback has no caller.** It would end the process. The events program wraps every listener so that a throw becomes ⟦CODE_0001⟧, and ⟦CODE_0002⟧ removes every listener so that it runs exactly once."
-msgstr "**Una excepción lanzada en una función de devolución de llamada programada no tiene quien la reciba.** Terminaría el proceso. El programa de eventos envuelve cada escuchador de eventos para que una excepción lanzada se convierta en ⟦CODE_0001⟧. Además, ⟦CODE_0002⟧ quita todos los escuchadores de eventos para que se ejecute exactamente una vez."
+msgstr "**Una excepción lanzada en una retrollamada programada no tiene quien la reciba.** Terminaría el proceso. El programa de eventos envuelve cada escuchador de eventos para que una excepción lanzada se convierta en ⟦CODE_0001⟧. Además, ⟦CODE_0002⟧ quita todos los escuchadores de eventos para que se ejecute exactamente una vez."
 
 #: lessons/study-guides/languages/javascript.md:241
 msgctxt "s-c2265f8a5b06-0124"
@@ -678,17 +678,17 @@ msgstr "**El encabezado ⟦CODE_0001⟧ como programa completo.** Otras cuatro a
 #: lessons/study-guides/languages/javascript.md:249
 msgctxt "s-f34a73c51e4f-0130"
 msgid "**Turn boundaries and reentrancy.** [Events, callbacks and reactive control](⟦DEST_0001⟧) generalizes B22. [XAML and thread affinity](⟦DEST_0002⟧) is a related hazard: *where* a callback runs matters."
-msgstr "**Fronteras de turno y reentrada.** [Eventos, funciones de devolución de llamada y control reactivo](⟦DEST_0001⟧) generaliza B22. [XAML y afinidad de hilo](⟦DEST_0002⟧) es un riesgo relacionado: importa *dónde* se ejecuta una función de devolución de llamada."
+msgstr "**Fronteras de turno y reentrada.** [Eventos, retrollamadas y control reactivo](⟦DEST_0001⟧) generaliza B22. [XAML y afinidad de hilo](⟦DEST_0002⟧) es un riesgo relacionado: importa *dónde* se ejecuta una retrollamada."
 
 #: lessons/study-guides/languages/javascript.md:250
 msgctxt "s-c44c9da004c8-0131"
 msgid "**Callbacks in other entries.** The PCRE2 callouts in [Regex engines and sed](⟦DEST_0001⟧) and the checkpoint actions in [tar](⟦DEST_0002⟧) are synchronous callbacks too, but the engine calls them, not an event loop."
-msgstr "**Funciones de devolución de llamada en otras entradas.** Los *callouts* de PCRE2 de [Motores de expresiones regulares y sed](⟦DEST_0001⟧) y las acciones de punto de control de [tar](⟦DEST_0002⟧) también son funciones de devolución de llamada síncronas. Pero las llama el motor, no un bucle de eventos."
+msgstr "**Retrollamadas en otras entradas.** Los *callouts* de PCRE2 de [Motores de expresiones regulares y sed](⟦DEST_0001⟧) y las acciones de punto de control de [tar](⟦DEST_0002⟧) también son retrollamadas síncronas. Pero las llama el motor, no un bucle de eventos."
 
 #: lessons/study-guides/languages/javascript.md:251
 msgctxt "s-2bd77caf508f-0132"
 msgid "**In the book.** [JavaScript](⟦DEST_0001⟧), [Iterators and generators](⟦DEST_0002⟧), [Closures and lexical environments](⟦DEST_0003⟧), [Callbacks](⟦DEST_0004⟧) and [The event loop and scheduling turns](⟦DEST_0005⟧)."
-msgstr "**En el libro.** [JavaScript](⟦DEST_0001⟧), [Iteradores y generadores](⟦DEST_0002⟧), [Clausuras y entornos léxicos](⟦DEST_0003⟧), [Funciones de devolución de llamada](⟦DEST_0004⟧) y [El bucle de eventos y los turnos de planificación](⟦DEST_0005⟧)."
+msgstr "**En el libro.** [JavaScript](⟦DEST_0001⟧), [Iteradores y generadores](⟦DEST_0002⟧), [Clausuras y entornos léxicos](⟦DEST_0003⟧), [Retrollamadas](⟦DEST_0004⟧) y [El bucle de eventos y los turnos de planificación](⟦DEST_0005⟧)."
 
 #: lessons/study-guides/languages/javascript.md:253
 msgctxt "s-50944288ce61-0133"
@@ -731,14 +731,14 @@ msgstr "[Iteradores y generadores](⟦DEST_0001⟧) (MDN): el protocolo de itera
 #: lessons/study-guides/languages/javascript.md:266
 msgctxt "s-fb3916807599-0139"
 msgid "[Using iterator helpers](⟦DEST_0001⟧) (MDN): ⟦CODE_0002⟧, ⟦CODE_0003⟧ and ⟦CODE_0004⟧, and their lazy semantics."
-msgstr "[Uso de los métodos auxiliares de iteradores](⟦DEST_0001⟧) (MDN): ⟦CODE_0002⟧, ⟦CODE_0003⟧ y ⟦CODE_0004⟧ con su semántica perezosa."
+msgstr "[Uso de los métodos auxiliares de iteradores](⟦DEST_0001⟧) (MDN, en inglés): ⟦CODE_0002⟧, ⟦CODE_0003⟧ y ⟦CODE_0004⟧ con su semántica perezosa."
 
 #: lessons/study-guides/languages/javascript.md:267
 msgctxt "s-a9c8e9e759dc-0140"
 msgid "[The Node.js event loop](⟦DEST_0001⟧) (Node.js): why ⟦CODE_0002⟧ runs on a later turn, from the runtime's own documentation."
-msgstr "[El bucle de eventos de Node.js](⟦DEST_0001⟧) (Node.js): por qué ⟦CODE_0002⟧ se ejecuta en un turno posterior, según la propia documentación del entorno de ejecución."
+msgstr "[El bucle de eventos de Node.js](⟦DEST_0001⟧) (Node.js, en inglés): por qué ⟦CODE_0002⟧ se ejecuta en un turno posterior, según la propia documentación del entorno de ejecución."
 
 #: lessons/study-guides/languages/javascript.md:268
 msgctxt "s-ae0c480fa879-0141"
 msgid "[Event loop](⟦DEST_0001⟧) (Wikipedia): the general idea, outside Node."
-msgstr "[Bucle de eventos](⟦DEST_0001⟧) (Wikipedia): la idea general, fuera de Node."
+msgstr "[Bucle de eventos](⟦DEST_0001⟧) (Wikipedia, en inglés): la idea general, fuera de Node."

@@ -17,13 +17,13 @@ flowchart LR
     class cat changed
 ```
 
-Aquí cada flecha va de una entrada de datos al elemento que se construye a partir de ella. Así los cambios viajan por las flechas. (Algunos libros dibujan la flecha al revés, de un elemento al que necesita. Los hechos son los mismos). Solo cambió `categories`, así que solo hay que rehacer lo que depende de ese nodo. `raw cards` conserva su resultado anterior. El grafo dice qué se *debe* recalcular, pero no cuándo llegan los valores. Para eso, consulta [[dataflow-programming]].
+Aquí cada flecha va de una entrada de datos al elemento que se construye a partir de ella. Así los cambios viajan por las flechas. (Algunos libros dibujan la flecha al revés, de un elemento al que necesita. Los hechos son los mismos). Solo cambió `categories` (categorías), así que solo hay que rehacer lo que depende de ese nodo. `raw cards` (tarjetas sin procesar) conserva su resultado anterior. El grafo dice qué se *debe* recalcular, pero no cuándo llegan los valores. Para eso, consulta [[dataflow-programming]].
 
 - **Úsalo cuando:** el problema tenga la forma "A debe ir antes de B".
 - **Evítalo cuando:** las dependencias formen un ciclo o el grafo deje algunas implícitas. Una dependencia oculta da resultados incorrectos en las compilaciones incrementales.
 
 **Lee más:**
 
-- [Grafo de dependencias](https://en.wikipedia.org/wiki/Dependency_graph) (Wikipedia)
-- [Grafo dirigido acíclico](https://en.wikipedia.org/wiki/Directed_acyclic_graph) (Wikipedia)
-- [Ordenación topológica](https://en.wikipedia.org/wiki/Topological_sorting) (Wikipedia)
+- [Grafo de dependencias](https://en.wikipedia.org/wiki/Dependency_graph) (Wikipedia, en inglés)
+- [Grafo dirigido acíclico](https://es.wikipedia.org/wiki/Grafo_ac%C3%ADclico_dirigido) (Wikipedia)
+- [Ordenación topológica](https://es.wikipedia.org/wiki/Ordenamiento_topol%C3%B3gico) (Wikipedia)

@@ -21,6 +21,10 @@ Usage:
   python3 tools/lock_code.py --install-hook    install .git/hooks/pre-commit that runs
                                                --check-staged (refuses to overwrite a foreign hook)
 
+A locked file that the edition patches on purpose is listed in translation/edition-code-patches.yaml.
+Such a file passes in every mode if and only if the pinned English file with the declared patch
+applied (strictly, in memory) equals the file byte for byte. See memory/edition-code-patches.md.
+
 Exit codes: 0 ok, 1 drift or violation, 2 usage or environment error.
 """
 from __future__ import annotations
@@ -40,6 +44,7 @@ import inventory as inv  # noqa: E402
 MANIFEST = "translation/locked-code.sha256"
 LOCALIZED = "translation/localized-code.sha256"
 SCOPE = "translation/localization-scope.yaml"
+PATCHES = "translation/edition-code-patches.yaml"
 INVENTORY = "translation/part2/code-inventory.jsonl"
 IDMAP = "translation/identifier-map.jsonl"
 PO_CODE = "translation/po/code"
@@ -151,7 +156,160 @@ def effective_entries(root: str, entries: dict[str, str]) -> dict[str, str]:
     for path, h in load_localized(root).items():
         if path in ok and path in eff:
             eff[path] = h
+    eff.update(patched_expectations(root, entries)[0])
     return eff
+
+
+# ---------------------------------------------------------------- declared edition patches
+
+def parse_patch_registry(text: str) -> list[dict]:
+    """Read translation/edition-code-patches.yaml: a list of flat mappings (`- file: x`, then `  key: value`)."""
+    out: list[dict] = []
+    for n, raw in enumerate(text.splitlines(), 1):
+        line = raw.rstrip()
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        m = re.match(r"^(- |  )([A-Za-z_0-9]+):\s*(.*)$", line)
+        if not m:
+            raise LockError(f"{PATCHES} line {n} is malformed: {raw!r}")
+        if m.group(1) == "- ":
+            out.append({})
+        elif not out:
+            raise LockError(f"{PATCHES} line {n}: a key before the first entry")
+        val = m.group(3).strip()
+        if len(val) >= 2 and val[0] == val[-1] and val[0] in "\"'":
+            val = val[1:-1]
+        out[-1][m.group(2)] = val
+    for e in out:
+        for k in ("file", "patch", "decision", "reason", "english_sha256", "patched_sha256"):
+            if not e.get(k):
+                raise LockError(f"{PATCHES}: an entry lacks `{k}` ({e.get('file', '?')})")
+        for k in ("english_sha256", "patched_sha256"):
+            if not re.fullmatch(r"[0-9a-f]{64}", e[k]):
+                raise LockError(f"{PATCHES}: `{k}` is not a sha256 hex digest ({e['file']})")
+    return out
+
+
+def patch_sections(patch: str) -> dict[str, list[tuple[int, int, list[str]]]]:
+    """Split a git-style unified diff into {path: [(old_start, old_len, body_lines)]}."""
+    sections: dict[str, list] = {}
+    cur = None
+    lines = patch.split("\n")
+    i = 0
+    while i < len(lines):
+        ln = lines[i]
+        if ln.startswith("+++ "):
+            path = ln[4:].split("\t")[0]
+            cur = sections.setdefault(path[2:] if path.startswith("b/") else path, [])
+        elif ln.startswith("@@"):
+            m = re.match(r"^@@ -(\d+)(?:,(\d+))? \+\d+(?:,\d+)? @@", ln)
+            if not m or cur is None:
+                raise LockError(f"malformed hunk header: {ln!r}")
+            old_len = int(m.group(2)) if m.group(2) is not None else 1
+            body = []
+            i += 1
+            while i < len(lines) and lines[i][:1] in (" ", "+", "-", "\\"):
+                body.append(lines[i])
+                i += 1
+            cur.append((int(m.group(1)), old_len, body))
+            continue
+        i += 1
+    return sections
+
+
+def apply_patch_strict(data: bytes, patch: str, path: str) -> bytes:
+    """Apply the hunks of `path` from a unified diff to `data`. Each hunk must match exactly where it says. No fuzz."""
+    hunks = patch_sections(patch).get(path)
+    if not hunks:
+        raise LockError(f"the patch has no hunk for {path}")
+    src = data.decode("utf-8").splitlines(keepends=True)
+    out: list[str] = []
+    pos = 0
+    for start, old_len, body in hunks:
+        at = start - 1 if old_len else start
+        if at < pos or at > len(src):
+            raise LockError(f"hunk at line {start} is out of order or out of range")
+        out.extend(src[pos:at])
+        pos = at
+        last = ""
+        for ln in body:
+            tag, text = ln[:1], ln[1:]
+            if tag == "\\":                       # "\ No newline at end of file": about the line before
+                if last == "+":
+                    out[-1] = out[-1][:-1]
+                elif last in (" ", "-") and src[pos - 1].endswith("\n"):
+                    raise LockError(f"hunk at line {start}: the file has a final newline here (refresh the patch)")
+                continue
+            if tag in (" ", "-"):
+                if pos >= len(src) or src[pos].rstrip("\n") != text:
+                    raise LockError(f"hunk at line {start} does not match {path}")
+                if tag == " ":
+                    out.append(src[pos])
+                pos += 1
+            else:
+                out.append(text + "\n")
+            last = tag
+    out.extend(src[pos:])
+    return "".join(out).encode("utf-8")
+
+
+def clone_reachable(cfg: dict) -> bool:
+    clone, sha = cfg.get("english_clone_path"), cfg.get("english_commit")
+    return bool(clone and sha and os.path.isdir(clone))
+
+
+def english_blob(cfg: dict, path: str) -> bytes:
+    clone, sha = cfg.get("english_clone_path"), cfg.get("english_commit")
+    if not clone_reachable(cfg):
+        raise LockError(f"English clone not reachable (needed for the patch of {path})")
+    # A pre-commit hook runs with GIT_DIR and GIT_INDEX_FILE set; they would point git at this repository.
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    r = subprocess.run(["git", "-C", clone, "show", f"{sha}:{path}"], capture_output=True, env=env)
+    if r.returncode != 0:
+        raise LockError(f"{path} is not in the English tree at the pin")
+    return r.stdout
+
+
+def patched_expectations(root: str, entries: dict[str, str]) -> tuple[dict[str, str], list[str]]:
+    """The one answer to: is this file patched by the edition, and is the patch exact?
+
+    Returns ({English path: sha256 of the English file with the declared patch applied}, problems).
+    A listed file whose patch does not apply gets a problem and no expectation, so it also fails as CHANGED."""
+    text = _read(root, PATCHES)
+    if not text:
+        return {}, []
+    exp: dict[str, str] = {}
+    problems: list[str] = []
+    cfg = inv.read_config(root)
+    localizing = localizing_paths(root)
+    manifest = load_manifest(root)
+    for e in parse_patch_registry(text):
+        path = e["file"]
+        ptext = _read(root, e["patch"])
+        if path not in entries:
+            problems.append(f"PATCH-UNKNOWN  {path} (not a locked file)")
+        elif path in localizing:
+            problems.append(f"PATCH-LOCALIZED  {path} (a family in localization cannot also be patched)")
+        elif ptext is None:
+            problems.append(f"PATCH-MISSING  {path} ({e['patch']} not found)")
+        elif manifest.get(path) != e["english_sha256"]:      # `entries` may already hold patched hashes
+            problems.append(f"PATCH-HASH  {path} (english_sha256 is not the manifest hash; refresh the entry)")
+        elif not clone_reachable(cfg):
+            # No English clone (for example a CI runner): trust the recorded hash of the patched file.
+            # The file must equal it byte for byte. A clone run proves that the hash is right.
+            exp[path] = e["patched_sha256"]
+        else:
+            try:
+                english = english_blob(cfg, path)
+                if sha256_bytes(english) != e["english_sha256"]:
+                    raise LockError("english_sha256 is not the hash of the English file at the pin")
+                got = sha256_bytes(apply_patch_strict(english, ptext, path))
+                if got != e["patched_sha256"]:
+                    raise LockError("patched_sha256 is not the hash of the English file with the patch")
+                exp[path] = got
+            except (LockError, UnicodeDecodeError) as err:
+                problems.append(f"PATCH-FAILS  {path} ({err}; refresh the patch)")
+    return exp, problems
 
 
 def has_loc_entry(root: str, path: str) -> bool:
@@ -266,6 +424,7 @@ def tree_problems(root: str, entries: dict[str, str]) -> list[str]:
         if path in crlf and sha256_bytes(data.replace(b"\r\n", b"\n")) == entries[path]:
             continue
         problems.append(f"CHANGED  {path}")
+    problems += patched_expectations(root, entries)[1]
     return sorted(problems, key=lambda x: x.split("  ", 1)[1])
 
 
@@ -341,6 +500,7 @@ def staged_violations(root: str, entries: dict[str, str]) -> list[str]:
     except LockError:
         localized = {}
     ok = localizing_paths(root)
+    patched, patch_bad = patched_expectations(root, entries)
     raw = git_bytes(root, "diff", "--cached", "--name-status", "-z", "--no-renames")
     parts = [p for p in raw.decode("utf-8").split("\0") if p]
     bad = []
@@ -355,7 +515,7 @@ def staged_violations(root: str, entries: dict[str, str]) -> list[str]:
             bad.append(f"DELETED  {key}")
             continue
         got = sha256_bytes(git_bytes(root, "show", f":{path}"))
-        if got == entries[key]:
+        if got == entries[key] or got == patched.get(key):
             continue
         if key not in ok:
             bad.append(f"CHANGED  {key}")        # family not localizing: plain frozen violation
@@ -364,6 +524,7 @@ def staged_violations(root: str, entries: dict[str, str]) -> list[str]:
         elif localized.get(key) != got:
             bad.append(f"CHANGED  {key} (UNRECORDED: hash is not the one in {LOCALIZED})")
     bad += localized_problems(root, entries, localized)
+    bad += patch_bad
     return bad
 
 

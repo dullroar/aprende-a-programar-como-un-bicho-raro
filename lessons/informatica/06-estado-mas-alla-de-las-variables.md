@@ -6,7 +6,13 @@ Para una lectura avanzada con trazas y experimentos, consulta la [guía de estud
 
 Si un lenguaje no tiene variables o si no se te permite usarlas, ¿dónde puede guardar un programa lo que recuerda? Este capítulo reúne las respuestas. Una pila de marcas. Una línea de texto que las sustituciones reescriben. Qué archivos existen en el disco. Las capturas que deja una expresión regular. El texto fuente de las funciones. Una tabla temporal de procedimientos. La profundidad de recursión de un disparador. Un montón de caracteres `x`.
 
-Ninguno de estos mecanismos parece un "estado" como lo parece una variable, pero todos lo son. En los conceptos que siguen verás dónde puede esconderse: en la pila de llamadas, en la pila como estructura de datos, en el ámbito y en la vinculación. También en las clausuras (*closure*, una función junto con su entorno), en el código como datos, en la reflexión, en los grafos de dependencias y en los disparadores de bases de datos. También en la serialización: cómo escribir un programa o un estado como bytes y qué hace falta para volver a leerlo y ejecutarlo. El primer concepto es el propio estado. La lección es un hábito: para cada programa, pregunta *¿dónde vive?* Encontrarás una tabla con las respuestas de las entradas en [Por objetivo](../objetivos.md).
+Ninguno de estos mecanismos parece un "estado" como lo parece una variable, pero todos lo son. En los conceptos que siguen verás dónde puede esconderse: en la pila de llamadas, en la pila como estructura de datos, en el ámbito y en el enlace de nombres. También en las clausuras (*closure*, una función junto con su entorno), en el código como datos, en la reflexión, en los grafos de dependencias y en los disparadores de bases de datos. También en la serialización: cómo escribir un programa o un estado como bytes y qué hace falta para volver a leerlo y ejecutarlo. El primer concepto es el propio estado. La lección es un hábito: para cada programa, pregunta *¿dónde vive?* Encontrarás una tabla con las respuestas de las entradas en [Por objetivo](../objetivos.md).
+
+**Al terminar este capítulo, podrás:**
+
+- Nombrar dónde guarda un programa lo que recuerda cuando no tiene variables (una pila de marcas, texto reescrito, archivos en disco, capturas de expresiones regulares).
+- Explicar una clausura como una función más su entorno, y predecir qué recuerda todavía después de que retorna la función que la creó.
+- Explicar qué hace falta para leer de nuevo un programa o un estado serializado y ejecutarlo, y por qué ese paso necesita una comprobación.
 
 ## Estado
 
@@ -15,11 +21,11 @@ El estado es todo lo que un programa recuerda entre un paso y otro. Sin él, no 
 - **Úsalo cuando:** quieras un estado explícito, pequeño y cercano al lugar donde se usa.
 - **Evita el estado oculto y el estado global.** Es difícil de probar, de compartir y de razonar.
 
-**Más información:**
+**Lee más:**
 
-- [Estado (informática)](https://en.wikipedia.org/wiki/State_(computer_science)) (Wikipedia)
-- [Sistema de archivos](https://en.wikipedia.org/wiki/File_system) (Wikipedia), donde la entrada de Make guarda su estado
-- [Variable global](https://en.wikipedia.org/wiki/Global_variable) (Wikipedia)
+- [Estado (informática)](https://es.wikipedia.org/wiki/Estado_(inform%C3%A1tica)) (Wikipedia)
+- [Sistema de archivos](https://es.wikipedia.org/wiki/Sistema_de_archivos) (Wikipedia), donde la entrada de Make guarda su estado
+- [Variable global](https://es.wikipedia.org/wiki/Variable_global) (Wikipedia)
 
 **En este repositorio:**
 
@@ -39,10 +45,10 @@ El estado es todo lo que un programa recuerda entre un paso y otro. Sin él, no 
 | [`lisp-weird`](../../src/lisp-weird/README.md) | Common Lisp | demuestra | Que la combinación de métodos de CLOS es una estructura de control: una jerarquía de clases es un bucle y `or` es una regla de parada. |
 | [`m4`](../../src/m4/README.md) | m4 | demuestra | Que un procesador de macros es un lenguaje de programación: no tiene sentencia de bucle ni variable, solo texto que se analiza de nuevo. |
 | [`make-gnu`](../../src/make-gnu/README.md) | GNU Make | demuestra | Que GNU Make puede hacer aritmética y bucles con su propia sintaxis, sin un intérprete de comandos para ninguno de los dos. Un intérprete de comandos es el programa que recibe y ejecuta los comandos que escribes. |
-| [`regex-dotnet`](../../src/regex-dotnet/README.md) | C#, Regular expressions | demuestra | Que una expresión regular puede usar una pila para contar. |
-| [`regex-pcre2`](../../src/regex-pcre2/README.md) | C, PCRE2, Regular expressions | demuestra | Que los callouts de regex pueden servir como un conjunto diminuto de instrucciones. |
-| [`regex-perl`](../../src/regex-perl/README.md) | Perl, Regular expressions | demuestra | Que Perl puede ejecutar código durante una coincidencia de una expresión regular. |
-| [`regex-sed`](../../src/regex-sed/README.md) | GNU sed, Regular expressions | demuestra | Que un programa puede ser una línea de texto que las sustituciones reescriben hasta que ninguna se aplique: un algoritmo de Markov, con una expresión regular de retroceso catastrófico como reloj. |
+| [`regex-dotnet`](../../src/regex-dotnet/README.md) | C#, Expresiones regulares | demuestra | Que una expresión regular puede usar una pila para contar. |
+| [`regex-pcre2`](../../src/regex-pcre2/README.md) | C, PCRE2, Expresiones regulares | demuestra | Que los *callouts* (llamadas de salida) de regex pueden servir como un conjunto diminuto de instrucciones. |
+| [`regex-perl`](../../src/regex-perl/README.md) | Perl, Expresiones regulares | demuestra | Que Perl puede ejecutar código durante una coincidencia de una expresión regular. |
+| [`regex-sed`](../../src/regex-sed/README.md) | GNU sed, Expresiones regulares | demuestra | Que un programa puede ser una línea de texto que las sustituciones reescriben hasta que ninguna se aplique: un algoritmo de Markov, con una expresión regular de retroceso catastrófico como reloj. |
 | [`tar-gnu-weird`](../../src/tar-gnu-weird/README.md) | GNU tar, SQLite | demuestra | Que la disposición física de un archivo puede marcar el ritmo de un programa: los puntos de control de tar son un reloj y cada pulso hace avanzar un paso a una máquina de estados. |
 | [`tcl-weird`](../../src/tcl-weird/README.md) | Tcl, SQLite | demuestra | Que el código Tcl se compone solo de cadenas de texto. Por eso puede residir en una base de datos, recuperarse, definirse y ejecutarse bajo demanda. Los disparadores de SQLite determinan el flujo de control. |
 | [`xaml`](../../src/xaml/README.md) | XAML, C# | demuestra | Que un analizador sintáctico de marcado puede ejecutar un programa mientras describe una interfaz de usuario. |
@@ -73,9 +79,9 @@ Cada llamada activa tiene su propio marco y el marco más reciente queda arriba.
 
 **Lee más:**
 
-- [Pila de llamadas](https://en.wikipedia.org/wiki/Call_stack) (Wikipedia)
-- [Desbordamiento de búfer en la pila](https://en.wikipedia.org/wiki/Stack_buffer_overflow) (Wikipedia)
-- [Llamada de cola](https://en.wikipedia.org/wiki/Tail_call) (Wikipedia)
+- [Pila de llamadas](https://es.wikipedia.org/wiki/Pila_de_llamadas) (Wikipedia)
+- [Desbordamiento de búfer en la pila](https://es.wikipedia.org/wiki/Desbordamiento_de_pila) (Wikipedia)
+- [Llamada de cola](https://en.wikipedia.org/wiki/Tail_call) (Wikipedia, en inglés)
 
 **En este repositorio:**
 
@@ -116,16 +122,16 @@ Solo puedes acceder a la cima. Apilar agrega un elemento en la cima y desapilar 
 
 **Lee más:**
 
-- [Pila (tipo abstracto de datos)](https://en.wikipedia.org/wiki/Stack_(abstract_data_type)) (Wikipedia)
-- [Autómata de pila](https://en.wikipedia.org/wiki/Pushdown_automaton) (Wikipedia)
+- [Pila (tipo abstracto de datos)](https://es.wikipedia.org/wiki/Pila_(inform%C3%A1tica)) (Wikipedia)
+- [Autómata de pila](https://es.wikipedia.org/wiki/Aut%C3%B3mata_con_pila) (Wikipedia)
 
 **En este repositorio:**
 
 | Entrada | Lenguaje | Cómo se relaciona | Qué enseña |
 | --- | --- | --- | --- |
-| [`forth`](../../src/forth/README.md) | Forth | demuestra | Que un lenguaje de pila necesita un `begin ... until` y una tubería para ser un programa completo. |
+| [`forth`](../../src/forth/README.md) | Forth | demuestra | Que este programa en Forth necesita un `begin ... until` y una tubería para ser un programa completo. |
 | [`forth-weird`](../../src/forth-weird/README.md) | Forth | demuestra | Que la posición de análisis del intérprete de texto es un contador de programa si lo permites, y que la pila de datos puede ser la única memoria de un programa. |
-| [`regex-dotnet`](../../src/regex-dotnet/README.md) | C#, Regular expressions | demuestra | Que una expresión regular puede usar una pila para contar. |
+| [`regex-dotnet`](../../src/regex-dotnet/README.md) | C#, Expresiones regulares | demuestra | Que una expresión regular puede usar una pila para contar. |
 
 ## Ámbito y enlace de nombres
 
@@ -133,7 +139,7 @@ El *ámbito* es la parte de un programa donde un nombre es visible. El *enlace* 
 
 ```mermaid
 flowchart TB
-    accTitle: El ámbito fija dónde se busca un nombre. El enlace es el valor al que remite el nombre
+    accTitle: El ámbito fija dónde se busca un nombre y el enlace une el nombre con el valor al que remite
     accDescr: Dos recuadros anidados. El ámbito exterior enlaza x con 10 e y con 20. El ámbito interior, dibujado dentro del exterior, enlaza x con 99. La expresión x más y se evalúa en el ámbito interior. La búsqueda de x encuentra primero x igual a 99 en el ámbito interior. Esa x oculta la del ámbito exterior. La búsqueda de y no encuentra nada en el ámbito interior, así que sigue hacia afuera y encuentra y igual a 20. El resultado es 99 más 20, que da 119.
     subgraph OUT["Ámbito exterior"]
         direction TB
@@ -154,10 +160,10 @@ La búsqueda de un nombre empieza en el ámbito más interno y sigue hacia afuer
 
 **Lee más:**
 
-- [Ámbito (programación informática)](https://en.wikipedia.org/wiki/Scope_(computer_programming)) (Wikipedia)
-- [Enlace de nombres](https://en.wikipedia.org/wiki/Name_binding) (Wikipedia)
-- [Clausura (programación informática)](https://en.wikipedia.org/wiki/Closure_(computer_programming)) (Wikipedia)
-- [Ámbito](https://developer.mozilla.org/en-US/docs/Glossary/Scope) (glosario de MDN)
+- [Ámbito (programación informática)](https://es.wikipedia.org/wiki/%C3%81mbito_(programaci%C3%B3n)) (Wikipedia)
+- [Enlace de nombres](https://es.wikipedia.org/wiki/Vinculaci%C3%B3n_de_nombres) (Wikipedia)
+- [Clausura (programación informática)](https://es.wikipedia.org/wiki/Clausura_(inform%C3%A1tica)) (Wikipedia)
+- [Ámbito](https://developer.mozilla.org/es/docs/Glossary/Scope) (glosario de MDN)
 
 **En este repositorio:**
 
@@ -176,7 +182,7 @@ La búsqueda de un nombre empieza en el ámbito más interno y sigue hacia afuer
 Una **clausura** (*closure*) es una función junto con las variables que tenía a su alrededor al crearse. Esas variables son su **entorno léxico**: los nombres que estaban en el ámbito donde se escribió la función. La función las mantiene vivas después de que termina el código que las creó. Por eso una función puede recordar un conteo, un total o una semilla entre llamadas y nada más puede acceder a esos datos.
 
 ```js
-const counter = () => { let n = 0; return () => ++n; };   // `n` lives on, inside the returned function
+const counter = () => { let n = 0; return () => ++n; };   // n sigue vivo dentro de la función devuelta
 const next = counter(); next(); next();                   // 1, then 2
 ```
 
@@ -201,14 +207,14 @@ Sé preciso en tres puntos:
 
 El entorno vive mientras se pueda acceder a la función. Cuando nada apunta a la función, el motor puede recuperar su memoria y la de sus variables. [`javascript-weird`](../../src/javascript-weird/README.md) arma todo su algoritmo con tres clausuras: una fuente de números con semilla, una máquina de tarjetas y un iterador que la envuelve. Su script de comprobación demuestra cada afirmación de esta página, incluida la del tiempo de vida, con un `WeakRef` y una recolección de basura forzada. [`javascript`](../../src/javascript/README.md) usa una clausura que captura la semilla de sus números aleatorios. [`RustChallenge1`](../../src/RustChallenge1/README.md) y [`ModernChallenge1`](../../src/ModernChallenge1/README.md) usan clausuras (y una lambda de C#) para llevar trabajo a lugares que esperan un valor.
 
-- **Úsala cuando:** necesites estado privado sin una clase, una función que configuras una vez y llamas muchas veces o una función de devolución de llamada (*callback*) que deba recordar algo.
+- **Úsala cuando:** necesites estado privado sin una clase, una función que configuras una vez y llamas muchas veces o una retrollamada (*callback*) que deba recordar algo.
 - **Evítala cuando:** el estado oculto haga difícil probar o leer el programa. Las variables capturadas no aparecen en el depurador como los campos. Una cadena larga de clausuras es difícil de seguir.
 
 **Lee más:**
 
-- [Clausura (programación)](https://en.wikipedia.org/wiki/Closure_(computer_programming)) (Wikipedia)
-- [Ámbito (ciencias de la computación)](https://en.wikipedia.org/wiki/Scope_(computer_science)) (Wikipedia)
-- [Clausuras](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures) (MDN)
+- [Clausura (programación)](https://es.wikipedia.org/wiki/Clausura_(inform%C3%A1tica)) (Wikipedia)
+- [Ámbito (informática)](https://es.wikipedia.org/wiki/%C3%81mbito_(programaci%C3%B3n)) (Wikipedia)
+- [Clausuras](https://developer.mozilla.org/es/docs/Web/JavaScript/Guide/Closures) (MDN)
 
 **En este repositorio:**
 
@@ -229,9 +235,9 @@ Un lenguaje es *homoicónico* cuando sus programas se escriben en sus propias es
 
 **Lee más:**
 
-- [Homoiconicidad](https://en.wikipedia.org/wiki/Homoiconicity) (Wikipedia)
-- [Lisp (lenguaje de programación)](https://en.wikipedia.org/wiki/Lisp_(programming_language)) (Wikipedia)
-- [Metaprogramación](https://en.wikipedia.org/wiki/Metaprogramming) (Wikipedia)
+- [Homoiconicidad](https://es.wikipedia.org/wiki/Homoiconicidad) (Wikipedia)
+- [Lisp (lenguaje de programación)](https://es.wikipedia.org/wiki/Lisp) (Wikipedia)
+- [Metaprogramación](https://es.wikipedia.org/wiki/Metaprogramaci%C3%B3n) (Wikipedia)
 
 **En este repositorio:**
 
@@ -252,9 +258,9 @@ La *reflexión* permite que un programa examine o cambie su propia estructura mi
 
 **Lee más:**
 
-- [Programación reflexiva](https://en.wikipedia.org/wiki/Reflective_programming) (Wikipedia)
-- [Metaprogramación](https://en.wikipedia.org/wiki/Metaprogramming) (Wikipedia)
-- [Metaobjeto](https://en.wikipedia.org/wiki/Metaobject) (Wikipedia)
+- [Programación reflexiva](https://es.wikipedia.org/wiki/Reflexi%C3%B3n_(inform%C3%A1tica)) (Wikipedia)
+- [Metaprogramación](https://es.wikipedia.org/wiki/Metaprogramaci%C3%B3n) (Wikipedia)
+- [Metaobjeto](https://en.wikipedia.org/wiki/Metaobject) (Wikipedia, en inglés)
 
 **En este repositorio:**
 
@@ -284,16 +290,16 @@ flowchart LR
     class cat changed
 ```
 
-Aquí cada flecha va de una entrada de datos al elemento que se construye a partir de ella. Así los cambios viajan por las flechas. (Algunos libros dibujan la flecha al revés, de un elemento al que necesita. Los hechos son los mismos). Solo cambió `categories`, así que solo hay que rehacer lo que depende de ese nodo. `raw cards` conserva su resultado anterior. El grafo dice qué se *debe* recalcular, pero no cuándo llegan los valores. Para eso, consulta [Programación por flujo de datos](04-evaluacion-y-demanda.md#programación-por-flujo-de-datos).
+Aquí cada flecha va de una entrada de datos al elemento que se construye a partir de ella. Así los cambios viajan por las flechas. (Algunos libros dibujan la flecha al revés, de un elemento al que necesita. Los hechos son los mismos). Solo cambió `categories` (categorías), así que solo hay que rehacer lo que depende de ese nodo. `raw cards` (tarjetas sin procesar) conserva su resultado anterior. El grafo dice qué se *debe* recalcular, pero no cuándo llegan los valores. Para eso, consulta [Programación por flujo de datos](04-evaluacion-y-demanda.md#programación-por-flujo-de-datos).
 
 - **Úsalo cuando:** el problema tenga la forma "A debe ir antes de B".
 - **Evítalo cuando:** las dependencias formen un ciclo o el grafo deje algunas implícitas. Una dependencia oculta da resultados incorrectos en las compilaciones incrementales.
 
 **Lee más:**
 
-- [Grafo de dependencias](https://en.wikipedia.org/wiki/Dependency_graph) (Wikipedia)
-- [Grafo dirigido acíclico](https://en.wikipedia.org/wiki/Directed_acyclic_graph) (Wikipedia)
-- [Ordenación topológica](https://en.wikipedia.org/wiki/Topological_sorting) (Wikipedia)
+- [Grafo de dependencias](https://en.wikipedia.org/wiki/Dependency_graph) (Wikipedia, en inglés)
+- [Grafo dirigido acíclico](https://es.wikipedia.org/wiki/Grafo_ac%C3%ADclico_dirigido) (Wikipedia)
+- [Ordenación topológica](https://es.wikipedia.org/wiki/Ordenamiento_topol%C3%B3gico) (Wikipedia)
 
 **En este repositorio:**
 
@@ -322,8 +328,8 @@ El código anfitrión ejecuta un solo `INSERT` y no tiene bucle. El disparador p
 
 **Lee más:**
 
-- [Disparador de base de datos](https://en.wikipedia.org/wiki/Database_trigger) (Wikipedia)
-- [SQLite](https://en.wikipedia.org/wiki/SQLite) (Wikipedia)
+- [Disparador de base de datos](https://es.wikipedia.org/wiki/Trigger_(base_de_datos)) (Wikipedia)
+- [SQLite](https://es.wikipedia.org/wiki/SQLite) (Wikipedia)
 
 **En este repositorio:**
 
@@ -362,7 +368,7 @@ Las cuatro tarjetas representan promesas distintas y ninguna implica otra. Que l
 
 `decode(encode(x))` puede conservar algunas de estas propiedades y perder otras. Una ida y vuelta en JSON conserva la estructura y pierde la identidad del objeto, sus métodos y sus valores indefinidos. Di qué prometes antes de prometerlo.
 
-**Seguridad.** Los bytes son inertes hasta que un consumidor les da significado. Un archivo tar no puede registrar un gancho por sí mismo: `tar -xf` solo escribe archivos. La opción `--to-command` que pasa el operador hace que tar inicie un programa por cada miembro. JSON tampoco es "seguro por naturaleza". Solo son datos hasta que un consumidor pasa un campo a `eval`, a un intérprete de comandos (*shell*) o a una cadena de texto SQL. Los ataques de deserialización insegura encadenan las *funciones de devolución de llamada* (*callbacks*) que el formato permite al reconstruir (constructores, `__reduce__`, `readObject`). Así ejecutan código que hace algo que el autor no había previsto. Las defensas ya son viejas y aburridas. No deserialices bytes no confiables para obtener objetos activos. Comprueba cada registro con una gramática estricta. Rechaza lo que no conozcas. Ejecuta el consumidor con el mínimo privilegio que necesite.
+**Seguridad.** Los bytes son inertes hasta que un consumidor les da significado. Un archivo tar no puede registrar un gancho por sí mismo: `tar -xf` solo escribe archivos. La opción `--to-command` que pasa el operador hace que tar inicie un programa por cada miembro. JSON tampoco es "seguro por naturaleza". Solo son datos hasta que un consumidor pasa un campo a `eval`, a un intérprete de comandos (*shell*) o a una cadena de texto SQL. Los ataques de deserialización insegura encadenan las *retrollamadas* (*callbacks*) que el formato permite al reconstruir (constructores, `__reduce__`, `readObject`). Así ejecutan código que hace algo que el autor no había previsto. Las defensas ya son viejas y aburridas. No deserialices bytes no confiables para obtener objetos activos. Comprueba cada registro con una gramática estricta. Rechaza lo que no conozcas. Ejecuta el consumidor con el mínimo privilegio que necesite.
 
 **Teoría de categorías.** Un codificador y un decodificador son funciones cuya composición debería cumplir una ley explícita: `decode ∘ encode = id` para los valores que te interesan. Eso vale para algunos tipos y formatos, pero no para otros (un formato puede asignar dos valores a una misma cadena de texto). No llames isomorfismo a un códec a menos que puedas demostrar la ley en ambas direcciones. [Teoría de categorías](05-lenguajes-formales-como-sustratos-de-computacion.md#teoría-de-categorías) explica qué te exige esa palabra.
 
@@ -377,12 +383,12 @@ Las cuatro tarjetas representan promesas distintas y ninguna implica otra. Que l
 
 **Lee más:**
 
-- [Serialización](https://en.wikipedia.org/wiki/Serialization) (Wikipedia)
-- [Pickle (Python)](https://en.wikipedia.org/wiki/Pickle_(Python)) (Wikipedia)
-- [Tar (informática)](https://en.wikipedia.org/wiki/Tar_(computing)) (Wikipedia)
-- [Deserialización de datos no confiables](https://owasp.org/www-community/vulnerabilities/Deserialization_of_untrusted_data) (OWASP)
-- [Guía rápida de deserialización](https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html) (OWASP)
-- [`JSON`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON) (MDN)
+- [Serialización](https://es.wikipedia.org/wiki/Serializaci%C3%B3n) (Wikipedia)
+- [Pickle (Python)](https://en.wikipedia.org/wiki/Pickle_(Python)) (Wikipedia, en inglés)
+- [Tar (informática)](https://es.wikipedia.org/wiki/Tar) (Wikipedia)
+- [Deserialización de datos no confiables](https://owasp.org/www-community/vulnerabilities/Deserialization_of_untrusted_data) (OWASP, en inglés)
+- [Guía rápida de deserialización](https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html) (OWASP, en inglés)
+- [`JSON`](https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/JSON) (MDN)
 
 **En este repositorio:**
 
@@ -390,7 +396,7 @@ Las cuatro tarjetas representan promesas distintas y ninguna implica otra. Que l
 | --- | --- | --- | --- |
 | [`apl-weird`](../../src/apl-weird/README.md) | APL | demuestra | Que `⎕CR`, `⎕FX` y la compresión vuelven opcionales el "if" y el "bucle", y que una función puede ser su propia sucesora. |
 | [`m4`](../../src/m4/README.md) | m4 | analogía | Que un procesador de macros es un lenguaje de programación: no tiene sentencia de bucle ni variable, solo texto que se analiza de nuevo. |
-| [`regex-sed`](../../src/regex-sed/README.md) | GNU sed, Regular expressions | analogía | Que un programa puede ser una línea de texto que las sustituciones reescriben hasta que ninguna se aplique: un algoritmo de Markov, con una expresión regular de retroceso catastrófico como reloj. |
+| [`regex-sed`](../../src/regex-sed/README.md) | GNU sed, Expresiones regulares | analogía | Que un programa puede ser una línea de texto que las sustituciones reescriben hasta que ninguna se aplique: un algoritmo de Markov, con una expresión regular de retroceso catastrófico como reloj. |
 | [`tar-gnu`](../../src/tar-gnu/README.md) | GNU tar, SQLite | demuestra | Que un archivo tar puede ser un programa serializado: tar lee los miembros en orden y solo el comando que indica el operador les da un efecto. |
 | [`tcl-weird`](../../src/tcl-weird/README.md) | Tcl, SQLite | demuestra | Que el código Tcl se compone solo de cadenas de texto. Por eso puede residir en una base de datos, recuperarse, definirse y ejecutarse bajo demanda. Los disparadores de SQLite determinan el flujo de control. |
 | [`xaml`](../../src/xaml/README.md) | XAML, C# | demuestra | Que un analizador sintáctico de marcado puede ejecutar un programa mientras describe una interfaz de usuario. |

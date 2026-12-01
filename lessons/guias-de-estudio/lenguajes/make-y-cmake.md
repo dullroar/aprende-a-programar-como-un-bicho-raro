@@ -14,7 +14,7 @@ Al terminar, deberías poder:
 
 **Límites del alcance.** Necesitas saber leer un Makefile y saber que `$(...)` expande una función o una variable. Necesitas saber que CMake ejecuta scripts con `cmake -P`. Esta guía no enseña la aritmética de calendario de la entrada de Make (que calcula una semana ISO sin intérprete de comandos (*shell*)). Tampoco enseña el resplandor animado ni la compatibilidad con Windows Terminal. Usa GNU Make y CMake 3.19 o posterior.
 
-La página del libro es [Make y CMake](../../lenguajes/make-cmake.md). Para las ideas, consulta [Automatización de la compilación](../../informatica/05-lenguajes-formales-como-sustratos-de-computacion.md#automatización-de-la-compilación), [Grafos de dependencias](../../informatica/06-estado-mas-alla-de-las-variables.md#grafos-de-dependencias) e [Iteración de punto fijo](../../informatica/03-flujo-de-control-y-continuaciones.md#iteración-de-punto-fijo).
+La página del libro es [GNU Make y CMake](../../lenguajes/make-cmake.md). Para las ideas, consulta [Automatización de la compilación](../../informatica/05-lenguajes-formales-como-sustratos-de-computacion.md#automatización-de-la-compilación), [Grafos de dependencias](../../informatica/06-estado-mas-alla-de-las-variables.md#grafos-de-dependencias) e [Iteración de punto fijo](../../informatica/03-flujo-de-control-y-continuaciones.md#iteración-de-punto-fijo).
 
 ## Antes de empezar
 
@@ -25,7 +25,7 @@ sandbox/container/run-image.sh src/make-gnu
 sandbox/container/run-image.sh src/cmake
 ```
 
-Edita solo copias ([Ejecutar cosas de forma segura](../../exercises.md#ejecutar-con-seguridad)). La entrada de Make se niega a empezar si encuentra archivos `.tc-*.mk` sobrantes de una ejecución interrumpida: `make clean` los elimina.
+Edita solo copias ([Ejecutar con seguridad](../../exercises.md#ejecutar-con-seguridad)). La entrada de Make se niega a empezar si encuentra archivos `.tc-*.mk` sobrantes de una ejecución interrumpida: `make clean` los elimina.
 
 **Regla de predicción.** Antes de cada ejecución, anota qué archivos existirán cuando empiece cada pasada, o qué guardará cada `CMAKE_MATCH_n` y qué esperarías ver si te equivocaras.
 
@@ -72,7 +72,7 @@ flowchart TD
     accTitle: make-gnu: Make se reinicia a sí mismo una vez por tarjeta
     accDescr: Un diagrama de flujo. Make lee el makefile e incluye todos los archivos .tc-N.mk escritos hasta ahora. Una regla de patrón comprueba si el total acumulado, guardado como una lista de palabras x, no pasa de 40. Si es así, la regla escribe el siguiente archivo .tc-N.mk. Un makefile regenerado hace que Make se vuelva a ejecutar, y MAKE_RESTARTS cuenta las pasadas. Si el total pasa de 40, la regla no escribe nada, así que no se regenera nada, Make deja de reiniciarse y se ejecuta la meta predeterminada all. Esta imprime el informe mediante una cadena de objetivos phony, muestra un resplandor en una terminal y entrega el script SQL a sqlite3.
     A["Make lee el makefile e incluye todos los .tc-N.mk escritos hasta ahora"] --> B{{"¿El total, una lista de x palabras, es de 40 o menos?"}}
-    B -->|sí| C["Una regla de patrón escribe el siguiente archivo .tc-N.mk con la siguiente tarjeta"]
+    B -->|Sí| C["Una regla de patrón escribe el siguiente archivo .tc-N.mk con la siguiente tarjeta"]
     C --> D["Se rehízo un archivo, así que Make se vuelve a ejecutar a sí mismo: MAKE_RESTARTS aumenta en uno"]
     D --> A
     B -->|"no: existe la palabra 41"| E["No se rehace nada: Make deja de reiniciarse"]
@@ -91,7 +91,7 @@ flowchart TD
     A["Anfitrión: elige 9 dígitos al azar y guárdalos en las variables CMAKE_MATCH"] --> B{{"while vuelve a expandir su condición"}}
     B --> C{{"Prueba 1: ¿el total más la última tarjeta coincide con 41 x?"}}
     C -->|"sí: más de 40"| G["Fin del bucle: el anfitrión lee el log, elige la semana, escribe en SQLite y reproduce el resplandor"]
-    C -->|no| D{{"Prueba 2: MATCHES sobre un sujeto construido a partir de las últimas capturas"}}
+    C -->|No| D{{"Prueba 2: MATCHES sobre un sujeto construido a partir de las últimas capturas"}}
     D -->|"coincidencia: los registros ahora contienen el nuevo total y la tarjeta"| E["Cuerpo vacío"]
     E --> B
     D -->|"sin coincidencia: se borran los registros"| G
@@ -163,7 +163,7 @@ La versión "ordinaria" de cada programa es la que los autores descartaron o esc
 | **Representación** | Un grafo: objetivos, prerrequisitos, recetas. | Los números son listas de `x`. El control es "apareció un archivo". | Los números son cadenas de texto de `x`. El control es una coincidencia de regex cuyas capturas alimentan la siguiente coincidencia. |
 | **Observabilidad** | `make -n` muestra lo que se ejecutaría. | El estado son los archivos del directorio. `ls .tc-*.mk` y `$(info ...)` lo muestran. | El estado está oculto en variables que el programa nunca declara. Hay que imprimirlas (como hizo la ejecución de trabajo) para verlas. |
 | **Pruebas** | Haz la compilación de un objetivo y compara la salida. | `check.sh` ejecuta Make 25 veces en un directorio vacío y exige que el directorio quede vacío después. | `check.sh` lo ejecuta 25 veces y muta el literal de 41 caracteres a 51; luego espera que los totales superen el máximo legal. |
-| **Debugging** | Lee el grafo de dependencias. | Una ejecución interrumpida deja `.tc-*.mk` atrás y el siguiente `make` se niega a empezar. | Una condición que falla borra todos los registros: un error tipográfico en la prueba de parada puede dar un informe vacío, no un error. |
+| **Depuración** | Lee el grafo de dependencias. | Una ejecución interrumpida deja `.tc-*.mk` atrás y el siguiente `make` se niega a empezar. | Una condición que falla borra todos los registros: un error tipográfico en la prueba de parada puede dar un informe vacío, no un error. |
 | **Portabilidad** | GNU Make y POSIX Make difieren en muchos detalles. | Usa extensiones de GNU (`$(file ...)`, `$(wordlist ...)`, `MAKE_RESTARTS`). Lee `/proc` para la entropía y el reloj, así que es específico de Linux. | Necesita CMake 3.19 o posterior. Su regex no tiene repetición contada, ni anticipación (*lookahead*), ni retrorreferencias. |
 | **Costo** | Normal. | Make se reinicia una vez por tarjeta y la aritmética unaria es lenta en proporción a los números (la regla mide 60 000 palabras). | Es barato, pero un `(x?x?...)` de 40 ramas, tentador para "como máximo 40", retrocedería de forma exponencial al fallar. |
 
@@ -173,7 +173,7 @@ La versión "ordinaria" de cada programa es la que los autores descartaron o esc
 
 | Ejercicio | Predice primero | Qué muestra la evidencia |
 | --- | --- | --- |
-| [B4. Make: quita la operación nula y anula el reloj](../../exercises.md#b4-make-quita-la-operación-sin-efecto-y-sobrescribe-el-reloj-verificado), paso 1 | Borra el `@:` final de la receta. ¿Qué pasa? | La ejecución termina `# committed total=0 entries=0` y `make re-executed itself 0 times`. El archivo de la tarjeta se escribe mientras la línea de la receta se *expande*, pero Make solo se reinicia si *se ejecutó* un comando. Una receta que se expande a nada no es un rehacer. El `@:` es el único lugar donde el bucle necesita un intérprete de comandos. |
+| [B4. Make: quita la operación sin efecto y sobrescribe el reloj](../../exercises.md#b4-make-quita-la-operación-sin-efecto-y-sobrescribe-el-reloj-verificado), paso 1 | Borra el `@:` final de la receta. ¿Qué pasa? | La ejecución termina `# committed total=0 entries=0` y `make re-executed itself 0 times`. El archivo de la tarjeta se escribe mientras la línea de la receta se *expande*, pero Make solo se reinicia si *se ejecutó* un comando. Una receta que se expande a nada no es un rehacer. El `@:` es el único lugar donde el bucle necesita un intérprete de comandos. |
 | B4, paso 2 | Ejecuta con `NOW=1700000000`. ¿Qué semana ISO esperas? | `2023-W46`, que coincide con `date -u -d @1700000000 +%G-W%V`. El reloj es una entrada de datos que puedes fijar. |
 | [B5. CMake: muta el literal](../../exercises.md#b5-cmake-muta-el-literal-verificado) | Acorta el literal de 41 `x` a 31. ¿Cuál es la nueva regla de parada? | Detenerse en el primer total que pasa de 30. El verificador compartido pasa con el límite 30, y la comprobación propia de la entrada falla. El literal *es* la regla de parada. |
 | B5, la pregunta del orden | ¿Por qué la prueba de parada debe ir primero en la condición de `while()`? | La coincidencia de la primera prueba borra o reescribe los registros de captura. La coincidencia principal debe ejecutarse al final para que sus capturas sean las que sobreviven. La traza de trabajo muestra la consecuencia: la coincidencia principal se ejecuta incluso en la última evaluación. |
@@ -208,7 +208,7 @@ La versión "ordinaria" de cada programa es la que los autores descartaron o esc
 - **Reescribir hasta que nada cambie.** [m4](m4.md) reescanea su salida y [sed](motores-de-regex-y-sed.md) puede hacer un bucle con una rama. El reinicio de Make es la misma idea de punto fijo, con archivos en lugar de texto.
 - **Una regex que es el programa.** [Motores de regex y sed](motores-de-regex-y-sed.md) pone el bucle dentro de una sola coincidencia. CMake deja que el bucle vuelva a expandir una regex en cada pasada.
 - **Reproducibilidad.** [Portabilidad, abstracción y costo](../conceptos/portabilidad-abstraccion-y-costo.md) trata las compilaciones deterministas y lo que un reloj fijo demuestra y no demuestra.
-- **En el libro.** [Make y CMake](../../lenguajes/make-cmake.md), [Automatización de la compilación](../../informatica/05-lenguajes-formales-como-sustratos-de-computacion.md#automatización-de-la-compilación) y [Grafos de dependencias](../../informatica/06-estado-mas-alla-de-las-variables.md#grafos-de-dependencias).
+- **En el libro.** [GNU Make y CMake](../../lenguajes/make-cmake.md), [Automatización de la compilación](../../informatica/05-lenguajes-formales-como-sustratos-de-computacion.md#automatización-de-la-compilación) y [Grafos de dependencias](../../informatica/06-estado-mas-alla-de-las-variables.md#grafos-de-dependencias).
 
 ## Autoevaluación
 
@@ -221,8 +221,8 @@ Responde cada pregunta con tus propias palabras antes de leer el texto en cursiv
 
 ## Lecturas adicionales
 
-- [Make (software)](https://en.wikipedia.org/wiki/Make_(software)) (Wikipedia): para qué sirve Make y cómo funcionan sus reglas de dependencia.
-- [CMake](https://en.wikipedia.org/wiki/CMake) (Wikipedia): una orientación general. El manual de CMake describe las condiciones `if()` y `while()`. Pero su anfitrión no está en la lista de permitidos de este libro, así que léelo en tu copia instalada con `cmake --help-command while`.
-- [Remaking Makefiles](https://www.gnu.org/software/make/manual/html_node/Remaking-Makefiles.html) (manual de GNU Make): la declaración oficial de que Make se vuelve a ejecutar tras rehacer un makefile incluido. Todo lo de la entrada de Make descansa en ella.
-- [Compilaciones reproducibles](https://en.wikipedia.org/wiki/Reproducible_builds) (Wikipedia): por qué una compilación que lee el reloj necesita una anulación como `SOURCE_DATE_EPOCH`.
+- [Make (software)](https://es.wikipedia.org/wiki/Make) (Wikipedia): para qué sirve Make y cómo funcionan sus reglas de dependencia.
+- [CMake](https://es.wikipedia.org/wiki/CMake) (Wikipedia): una orientación general. El manual de CMake describe las condiciones `if()` y `while()`. Pero su anfitrión no está en la lista de permitidos de este libro, así que léelo en tu copia instalada con `cmake --help-command while`.
+- [Remaking Makefiles](https://www.gnu.org/software/make/manual/html_node/Remaking-Makefiles.html) (manual de GNU Make, en inglés): la declaración oficial de que Make se vuelve a ejecutar tras rehacer un makefile incluido. Todo lo de la entrada de Make descansa en ella.
+- [Compilaciones reproducibles](https://en.wikipedia.org/wiki/Reproducible_builds) (Wikipedia, en inglés): por qué una compilación que lee el reloj necesita una anulación como `SOURCE_DATE_EPOCH`.
 - [Iteración de punto fijo](../../informatica/03-flujo-de-control-y-continuaciones.md#iteración-de-punto-fijo) y [Reproducibilidad y compilaciones deterministas](../../informatica/08-fugas-de-abstraccion-y-dependencia-de-la-implementacion.md#reproducibilidad-y-compilaciones-deterministas) (este libro): las dos ideas en las que se apoyan estos programas.

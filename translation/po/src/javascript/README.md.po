@@ -99,7 +99,7 @@ msgstr "javascript: una sentencia for en Node cuya condición imprime el resulta
 #: src/javascript/README.md:69
 msgctxt "s-70d1ed8d0c32-0017"
 msgid "A flowchart. The initializer builds one object literal with the seed generator, the SQLite database and the categories. The condition sums the hours with reduce and is true while the total is 40 or less. Then the empty body runs and the iterator pushes random hours and inserts a card with the comma operator. When the condition is false, a comma expression prints the result, starts a setInterval timer if the output is a terminal, and yields false, so the for ends. Node does not exit yet, because the timer is still registered. The event loop runs the timer callback, which pulses the ⟦DNT_0001⟧ line and then clears the timer, so Node exits."
-msgstr "Un diagrama de flujo. El inicializador construye un literal de objeto con el generador de semilla, la base de datos SQLite y las categorías. La condición suma las horas con reduce y es verdadera mientras el total no pase de 40. Luego se ejecuta el cuerpo vacío y el iterador agrega horas aleatorias e inserta una tarjeta con el operador coma. Cuando la condición es falsa, una expresión con coma imprime el resultado, inicia un temporizador setInterval si la salida es una terminal y produce false. Así termina el for. Node todavía no termina, porque el temporizador sigue registrado. El bucle de eventos ejecuta la función de devolución de llamada del temporizador, que hace pulsar la línea ⟦DNT_0001⟧ y después borra el temporizador, así que Node termina."
+msgstr "Un diagrama de flujo. El inicializador construye un literal de objeto con el generador de semilla, la base de datos SQLite y las categorías. La condición suma las horas con reduce y es verdadera mientras el total no pase de 40. Luego se ejecuta el cuerpo vacío y el iterador agrega horas aleatorias e inserta una tarjeta con el operador coma. Cuando la condición es falsa, una expresión con coma imprime el resultado, inicia un temporizador setInterval si la salida es una terminal y produce false. Así termina el for. Node todavía no termina, porque el temporizador sigue registrado. El bucle de eventos ejecuta la retrollamada del temporizador, que hace pulsar la línea ⟦DNT_0001⟧ y después borra el temporizador, así que Node termina."
 
 #: src/javascript/README.md:70
 msgctxt "s-c98d76b040d1-0018"
@@ -114,7 +114,7 @@ msgstr "Condición: ¿reduce sum <= 40?"
 #: src/javascript/README.md:71
 msgctxt "s-b5bea41b6c62-0020"
 msgid "true"
-msgstr "true"
+msgstr "Sí"
 
 #: src/javascript/README.md:71
 msgctxt "s-f4bc948d685c-0021"
@@ -129,7 +129,7 @@ msgstr "Iterador, operador coma: agrega las horas, inserta la tarjeta"
 #: src/javascript/README.md:74
 msgctxt "s-fcbcf165908d-0023"
 msgid "false"
-msgstr "false"
+msgstr "No"
 
 #: src/javascript/README.md:74
 msgctxt "s-c7a60aae2cb0-0024"
@@ -144,7 +144,7 @@ msgstr "El for termina; la pila de llamadas se vacía"
 #: src/javascript/README.md:76
 msgctxt "s-663481a6eecc-0026"
 msgid "Event loop runs the timer callback: pulse the ⟦DNT_0001⟧ line"
-msgstr "El bucle de eventos ejecuta la función de devolución de llamada del temporizador: pulsa la línea ⟦DNT_0001⟧"
+msgstr "El bucle de eventos ejecuta la retrollamada del temporizador: pulsa la línea ⟦DNT_0001⟧"
 
 #: src/javascript/README.md:77
 msgctxt "s-93f4ac973a0d-0027"
@@ -414,7 +414,7 @@ msgstr "**La coma tiene dos significados.** En ⟦CODE_0001⟧ separa declarador
 #: src/javascript/README.md:153
 msgctxt "s-80cf494da73f-0080"
 msgid "**⟦CODE_0001⟧ is not the object.** The pulse callback is a ⟦CODE_0002⟧ and not an arrow, only because ⟦CODE_0003⟧ needs the timer object that Node passes as ⟦CODE_0004⟧. Everything else uses arrows, which read ⟦CODE_0005⟧ from the enclosing scope."
-msgstr "**⟦CODE_0001⟧ no es el objeto.** La función de devolución de llamada del pulso (*callback*: una función que entregas a otro código para que la ejecute más tarde) es ⟦CODE_0002⟧ y no una función flecha, solo porque ⟦CODE_0003⟧ necesita el objeto del temporizador que Node pasa como ⟦CODE_0004⟧. Todo lo demás usa funciones flecha, que leen ⟦CODE_0005⟧ del ámbito que las contiene."
+msgstr "**⟦CODE_0001⟧ no es el objeto.** La retrollamada del pulso (*callback*: una función que entregas a otro código para que la ejecute más tarde) es ⟦CODE_0002⟧ y no una función flecha, solo porque ⟦CODE_0003⟧ necesita el objeto del temporizador que Node pasa como ⟦CODE_0004⟧. Todo lo demás usa funciones flecha, que leen ⟦CODE_0005⟧ del ámbito que las contiene."
 
 #: src/javascript/README.md:154
 msgctxt "s-1c3a77fbdd26-0081"

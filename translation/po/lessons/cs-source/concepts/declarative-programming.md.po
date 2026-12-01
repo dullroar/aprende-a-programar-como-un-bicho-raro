@@ -40,4 +40,4 @@ msgstr "[Programación declarativa](⟦DEST_0001⟧) (Wikipedia)"
 #: lessons/cs-source/concepts/declarative-programming.md:14
 msgctxt "s-da026d0c9514-0006"
 msgid "[Rule of least power](⟦DEST_0001⟧) (Wikipedia)"
-msgstr "[Regla de la menor potencia](⟦DEST_0001⟧) (Wikipedia)"
+msgstr "[Regla de la menor potencia](⟦DEST_0001⟧) (Wikipedia, en inglés)"

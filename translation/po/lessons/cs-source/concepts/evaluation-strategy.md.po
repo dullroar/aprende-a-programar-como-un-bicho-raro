@@ -35,14 +35,14 @@ msgstr "**Lee más:**"
 #: lessons/cs-source/concepts/evaluation-strategy.md:13
 msgctxt "s-2c1a41736244-0005"
 msgid "[Evaluation strategy](⟦DEST_0001⟧) (Wikipedia)"
-msgstr "[Estrategia de evaluación](⟦DEST_0001⟧) (Wikipedia)"
+msgstr "[Estrategia de evaluación](⟦DEST_0001⟧) (Wikipedia, en inglés)"
 
 #: lessons/cs-source/concepts/evaluation-strategy.md:14
 msgctxt "s-b2405151c1f2-0006"
 msgid "[Call-by-need](⟦DEST_0001⟧) (Wikipedia)"
-msgstr "[Llamada por necesidad](⟦DEST_0001⟧) (Wikipedia)"
+msgstr "[Llamada por necesidad](⟦DEST_0001⟧) (Wikipedia, en inglés)"
 
 #: lessons/cs-source/concepts/evaluation-strategy.md:15
 msgctxt "s-6a715fdf4ccc-0007"
 msgid "[Call-by-name](⟦DEST_0001⟧) (Wikipedia)"
-msgstr "[Llamada por nombre](⟦DEST_0001⟧) (Wikipedia)"
+msgstr "[Llamada por nombre](⟦DEST_0001⟧) (Wikipedia, en inglés)"

@@ -24,7 +24,7 @@ sandbox/container/run-image.sh src/tcl
 sandbox/container/run-image.sh src/tcl-weird
 ```
 
-Edita solo copias ([Ejecutar cosas de forma segura](../../exercises.md#ejecutar-con-seguridad)). Cuando editas `tcl-weird`, editas un programa en Tcl *dentro de una cadena de texto SQL dentro de un script de Tcl*. Por eso las llaves se anidan y nada se sustituye hasta que se ejecuta el texto.
+Edita solo copias ([Ejecutar con seguridad](../../exercises.md#ejecutar-con-seguridad)). Cuando editas `tcl-weird`, editas un programa en Tcl *dentro de una cadena de texto SQL dentro de un script de Tcl*. Por eso las llaves se anidan y nada se sustituye hasta que se ejecuta el texto.
 
 **Regla de predicción.** Antes de cada ejecución, anota qué motor (Tcl o SQLite) actúa en cada paso y qué imprime cada uno. En este programa los motores se pasan el control el uno al otro.
 
@@ -40,7 +40,7 @@ Edita solo copias ([Ejecutar cosas de forma segura](../../exercises.md#ejecutar-
 
 ## El reto compartido
 
-La [especificación del reto](../../introduccion.md#qué-hace-el-reto) pide tarjetas con una categoría y de 10 a 19 horas enteras. Las categorías se repiten en ciclo: `Meetings`, `Coding`, `Debugging` y `Learning`. Suma las horas de cada tarjeta al total acumulado. Detente cuando el total pasa de 40. Conserva la **primera tarjeta con la que el total pasa de 40**. Un total de exactamente 40 continúa. Cuatro tarjetas de 10 horas necesitan una quinta tarjeta, de la categoría `Meetings`. Las ejecuciones conformes tienen de 3 a 5 tarjetas y un total de 41 a 59 horas.
+La [especificación del reto](../../introduccion.md#qué-hace-el-reto) pide tarjetas con una categoría y de 10 a 19 horas enteras. Las categorías se repiten en ciclo: `Reuniones`, `Programación`, `Depuración` y `Aprendizaje`. Suma las horas de cada tarjeta al total acumulado. Detente cuando el total pasa de 40. Conserva la **primera tarjeta con la que el total pasa de 40**. Un total de exactamente 40 continúa. Cuatro tarjetas de 10 horas necesitan una quinta tarjeta, de la categoría `Reuniones`. Las ejecuciones conformes tienen de 3 a 5 tarjetas y un total de 41 a 59 horas.
 
 Las dos entradas de Tcl guardan las tarjetas en una transacción de SQLite e imprimen un resumen. Tcl escribe la frontera de dos maneras. En `tcl`, `while {$total <= $limit}` ([L40](../../../src/tcl/timecards.tcl#L40)): se cumple con 40, así que el bucle se repite. En `tcl-weird`, el disparador inserta la tarjeta siguiente `WHERE NEW.running_total <= 40` ([L113](../../../src/tcl-weird/timecards.tcl#L113)). Se inserta una tarjeta solo si el total de la tarjeta *anterior* era de 40 o menos. Por eso la tarjeta que cruza el tope es la última que se inserta.
 
@@ -82,14 +82,14 @@ sequenceDiagram
     participant U as Manejador unknown
     participant T as Tabla tcl_code
     H->>D: INSERT de la primera tarjeta
-    loop Cada INSERT activa el disparador mientras el total es de 40 o menos
+    loop cada INSERT activa el disparador
         D->>H: La función SQL tcl llama al comando Tcl born
         H->>U: born aún no existe: Tcl llama a unknown
         U->>T: Busca los parámetros y el cuerpo
         T-->>U: Texto del procedimiento
         U->>H: Define el procedimiento y repite la llamada
         H-->>D: Se imprime la fila
-        D->>D: INSERT de la siguiente tarjeta: se repite el disparo
+        D->>D: extrae y haz INSERT de la siguiente tarjeta, solo mientras el total es de 40 o menos
     end
     D-->>H: El total pasa de 40: cesan las inserciones y los disparos
     H->>H: Imprime el resumen
@@ -124,9 +124,9 @@ Los programas sortean horas al azar. Para esta traza, usa las horas **15, 19, 12
   (born: card of 19 hours, total 34)
   (hours proc: handing out 12)
   (born: card of 12 hours, total 46)
-Meetings	15	15	DEMO ONLY
-Coding	19	34	DEMO ONLY
-Debugging	12	46	DEMO ONLY
+Reuniones	15	15	DEMO ONLY
+Programación	19	34	DEMO ONLY
+Depuración	12	46	DEMO ONLY
 # committed total=46 entries=3 DEMO ONLY
 # every proc that ran was fetched from SQLite by unknown: born category hours init runid week
 ```
@@ -155,9 +155,9 @@ Los procedimientos recuperados de la tabla fueron `born`, `category`, `hours`, `
 | **Representación** | Un procedimiento con un bucle y una lista de dicts. | Filas. El programa son datos en `tcl_code`, el bucle es un disparador y la ventana (con `--gui`) también son filas. |
 | **Observabilidad** | Imprime `$cards`. | Tienes que leer la tabla y el disparador. Los procedimientos que reparten e imprimen tarjetas no existen hasta que algo los llama. |
 | **Pruebas** | Llama a `timecards::draw`. | Ejecuta todo. La regla de parada es un `WHERE` dentro de un disparador y no se puede probar sola. |
-| **Debugging** | Trazas de pila normales de Tcl. | Un error de Tcl dentro de una función SQL se informa a través de SQLite. La pila mezcla `unknown`, `uplevel` y `db eval`. |
+| **Depuración** | Trazas de pila normales de Tcl. | Un error de Tcl dentro de una función SQL se informa a través de SQLite. La pila mezcla `unknown`, `uplevel` y `db eval`. |
 | **Portabilidad** | Tcl 8.6 y el paquete `sqlite3`. | Lo mismo, más la semántica de los disparadores y de la recursión de SQLite. Además, la regla de SQLite según la cual el nombre simple de tabla en un disparador TEMP se resuelve a la tabla de `main`. |
-| **Costo** | Un bucle. | Un disparo del disparador por tarjeta, con una función de devolución de llamada de Tcl en cada uno. La profundidad de recursión está limitada (1000 de forma predeterminada). El reto necesita de 3 a 5. |
+| **Costo** | Un bucle. | Un disparo del disparador por tarjeta, con una retrollamada (*callback*) de Tcl en cada uno. La profundidad de recursión está limitada (1000 de forma predeterminada). El reto necesita de 3 a 5. |
 
 La diferencia que hay que recordar: `tcl` tiene *un* motor y `tcl-weird` tiene *dos*. Son SQLite y Tcl. Cada uno llama al otro. El control pasa de uno a otro, y ninguno tiene la imagen completa.
 
@@ -178,7 +178,7 @@ La diferencia que hay que recordar: `tcl` tiene *un* motor y `tcl-weird` tiene *
 | Tcl llama a `unknown` para un comando que no existe | **garantizado** | Un gancho documentado de Tcl. |
 | Los argumentos de un comando son cadenas de texto, y el código se puede construir y ejecutar como texto | **garantizado** | El modelo central de Tcl. |
 | Un disparador de SQLite se activa por cada fila insertada. Las inserciones del propio disparador activan disparadores solo con `recursive_triggers` activado | **garantizado** | Comportamiento documentado de SQLite. Verificado por el paso 1 de B12. |
-| La cadena de disparadores debe caber en el límite de profundidad configurado de SQLite | **permitido por la implementación** | SQLite documenta un máximo predeterminado de 1,000. Una compilación o conexión concreta puede fijar otro límite. Esta entrada solo necesita de 3 a 5 pasos. |
+| La cadena de disparadores debe caber en el límite de profundidad configurado de SQLite | **permitido por la implementación** | SQLite documenta un máximo predeterminado de 1000. Una compilación o conexión concreta puede fijar otro límite. Esta entrada solo necesita de 3 a 5 pasos. |
 | Las mismas horas aparecen como `h` y dentro de `NEW.running_total + h` | **garantizado** por diseño (tras la corrección) | Las horas se escriben en la tabla TEMP de una fila `draw` y se leen de ella dos veces. Antes de la corrección venían de una subconsulta. SQLite evaluaba su función una vez por fila por casualidad, algo que no promete para las funciones no deterministas (**aprovechado por accidente**). El `check.sh` de la entrada ahora cuenta las llamadas al procedimiento `hours`: una por tarjeta. |
 | Las tablas y los disparadores `TEMP` desaparecen con la conexión | **garantizado** | Está documentado. Mantiene el programa fuera del archivo en disco. |
 | `INSERT INTO main.demo_timecards` se rechaza dentro de un disparador, así que el cuerpo del disparador usa el nombre simple | **permitido por la implementación** | La regla de SQLite sobre los nombres calificados en los disparadores. El disparador `TEMP` resuelve el nombre simple a la única tabla de `main`. |
@@ -212,7 +212,7 @@ Responde cada pregunta con tus propias palabras antes de leer el texto en cursiv
 
 ## Lecturas adicionales
 
-- [Tcl](https://en.wikipedia.org/wiki/Tcl) (Wikipedia): el lenguaje y por qué "todo es una cadena de texto" lo define.
-- [Disparador de base de datos](https://en.wikipedia.org/wiki/Database_trigger) (Wikipedia): para qué sirven los disparadores y dónde causan sorpresas.
-- [Inyección de código](https://owasp.org/www-community/attacks/Code_Injection) (OWASP): el riesgo general cuando el texto se convierte en código, que `unknown` vuelve concreto.
+- [Tcl](https://en.wikipedia.org/wiki/Tcl) (Wikipedia, en inglés): el lenguaje y por qué "todo es una cadena de texto" lo define.
+- [Disparador de base de datos](https://es.wikipedia.org/wiki/Trigger_(base_de_datos)) (Wikipedia): para qué sirven los disparadores y dónde causan sorpresas.
+- [Inyección de código](https://owasp.org/www-community/attacks/Code_Injection) (OWASP, en inglés): el riesgo general cuando el texto se convierte en código, que `unknown` vuelve concreto.
 - [Disparadores de base de datos](../../informatica/06-estado-mas-alla-de-las-variables.md#disparadores-de-base-de-datos) y [Ejecución de código arbitrario](../../informatica/01-lectura-de-un-programa-adversarial.md#ejecución-de-código-arbitrario) (este libro): los conceptos detrás de esta entrada.

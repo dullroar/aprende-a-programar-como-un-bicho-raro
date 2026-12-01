@@ -84,4 +84,5 @@ msgstr "[Patrón de publicación y suscripción](⟦DEST_0001⟧) (Wikipedia)"
 #: lessons/cs-source/concepts/publish-subscribe.md:16
 msgctxt "s-9339f2ec19ad-0007"
 msgid "[Events: EventEmitter](⟦DEST_0001⟧) (Node.js documentation)"
-msgstr "[Eventos: EventEmitter](⟦DEST_0001⟧) (documentación de Node.js)"
+msgstr ""
+"[Eventos: EventEmitter](⟦DEST_0001⟧) (documentación de Node.js, en inglés)"

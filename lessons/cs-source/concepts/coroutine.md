@@ -32,5 +32,5 @@ El control cambia solo cuando una corrutina lo cede, así que solo se ejecuta un
 
 **Lee más:**
 
-- [Corrutina](https://en.wikipedia.org/wiki/Coroutine) (Wikipedia)
+- [Corrutina](https://es.wikipedia.org/wiki/Corrutina) (Wikipedia)
 - [[generators]] en "Evaluación y demanda"

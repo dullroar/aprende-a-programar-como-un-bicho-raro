@@ -32,7 +32,7 @@ Cada entrada rara te obliga a nombrar la máquina que se esconde dentro de un le
 | GNU tar | Una máquina de estados finitos que avanza con un reloj lógico de tar | Una fila de SQLite (los registros de la máquina) y el número de registros que tar ha escrito | [tar](lenguajes/tar.md#el-archivo-es-el-reloj) |
 | Go | Tres posiciones de expresión, con funciones auxiliares en ellas | Campos de una estructura anónima | [csharp-linq-xaml](lenguajes/csharp-linq-xaml.md#las-adaptaciones-de-una-sola-sentencia-mismo-truco-distinta-maquinaria) |
 | Haskell | Ordinario: una lista perezosa que un solo `span` lee hasta que la prueba falla | Las partes sin evaluar de las listas, leídas bajo demanda | [haskell](lenguajes/haskell.md) |
-| Haskell | Un reductor de grafos perezoso | Thunks: qué partes de una lista se han demandado | [haskell](lenguajes/haskell.md#la-es-perezosa-como-flujo-de-control) |
+| Haskell | Un reductor de grafos perezoso | *Thunks* (cómputos diferidos): qué partes de una lista se han demandado | [haskell](lenguajes/haskell.md#la-es-perezosa-como-flujo-de-control) |
 | Java | Tres posiciones de expresión | Campos de una clase anónima | [csharp-linq-xaml](lenguajes/csharp-linq-xaml.md#las-adaptaciones-de-una-sola-sentencia-mismo-truco-distinta-maquinaria) |
 | JavaScript | Tres espacios para expresiones | Propiedades de un objeto literal | [javascript](lenguajes/javascript.md#el-for-sin-cuerpo-en-node) |
 | JavaScript | Un conjunto de escuchadores de eventos en un solo EventEmitter, que juntos son una máquina de estados | El total acumulado y el número de tarjetas, guardados en un objeto que solo tocan los escuchadores de eventos | [javascript](lenguajes/javascript.md#escuchadores-de-eventos-hasta-el-fondo) |
@@ -42,7 +42,7 @@ Cada entrada rara te obliga a nombrar la máquina que se esconde dentro de un le
 | LINQ | Una consulta perezosa cuyo `Single()` final demanda su evaluación | Una suma acumulada hasta el día actual recalculada en cada `where`, y la base de datos; sin variable acumuladora | [csharp-linq-xaml](lenguajes/csharp-linq-xaml.md#la-ejecución-diferida-y-el-truco-de-convertir-void-en-valor) |
 | m4 | Una máquina que reescanea texto | El flujo de entrada de datos: todo el texto de macros sin leer | [m4](lenguajes/m4.md#un-bucle-hecho-de-reescaneo) |
 | PCRE2 | Una búsqueda con retroceso y ganchos | Una struct de C que nunca retrocede | [regex](lenguajes/regex.md#pcre2-los-callouts-como-conjunto-de-instrucciones) |
-| pcre2grep | Una búsqueda con retroceso que ejecuta un programa por cada callout | Filas de SQLite y el código de salida de cada callout | [regex](lenguajes/regex.md#pcre2grep-códigos-de-salida-como-flujo-de-control) |
+| pcre2grep | Una búsqueda con retroceso que ejecuta un programa por cada *callout* (llamada de salida) | Filas de SQLite y el código de salida de cada *callout* | [regex](lenguajes/regex.md#pcre2grep-estados-de-salida-como-flujo-de-control) |
 | Perl | Una búsqueda con retroceso y ganchos | Variables `local` que se deshacen (los efectos no) | [regex](lenguajes/regex.md#perl-código-dentro-de-la-coincidencia) |
 | POSIX find | Un recorrido de árbol que hace crecer el árbol que recorre | La ruta desde el directorio de inicio hasta el directorio que se visita | [find](lenguajes/find.md) |
 | Python | Una función que `iter` llama hasta que devuelve el valor centinela `False` | Atributos de un objeto de estado que se pasa a la lambda | [csharp-linq-xaml](lenguajes/csharp-linq-xaml.md#las-adaptaciones-de-una-sola-sentencia-mismo-truco-distinta-maquinaria) |
@@ -63,7 +63,7 @@ El lema del repositorio es **NO HAY BLOQUEOS, SOLO FALTA IMAGINACIÓN.** Las mis
 
 Tres hábitos que puedes llevarte de ahí:
 
-- **Pregunta dónde se permite que ocurra el trabajo.** La regla era una sola sentencia, así que las cláusulas del bucle, una canalización LINQ, un analizador sintáctico, un iterador y el retroceso de un motor de expresiones regulares se convirtieron en lugares donde hacer el trabajo. ¿Qué partes de tu pila habitual son "así se hace y punto" y cuáles son realmente obligatorias?
+- **Pregunta dónde se permite que ocurra el trabajo.** La regla era una sola sentencia, así que las cláusulas del bucle, una canalización LINQ, un analizador sintáctico, un iterador y el retroceso de un motor de expresiones regulares se convirtieron en lugares donde hacer el trabajo. ¿Qué partes de tu pila de herramientas habitual son "así se hace y punto" y cuáles son realmente obligatorias?
 - **Compara lo raro con lo común.** [`apl`](../src/apl/README.md) usa cinco tiradas y un *take-while*; [`apl-weird`](../src/apl-weird/README.md) usa una función que se copia y se reescribe a sí misma. [`haskell`](../src/haskell/README.md) usa un solo `span`; [`haskell-weird`](../src/haskell-weird/README.md) pone los efectos dentro de la lista. [`lisp`](../src/lisp/README.md) es un solo `LOOP`; [`lisp-weird`](../src/lisp-weird/README.md) no tiene ningún bucle y deja que una jerarquía de clases haga la cuenta. [`tcl`](../src/tcl/README.md) es un `while`; [`tcl-weird`](../src/tcl-weird/README.md) guarda su código en una tabla de una base de datos. Cada par muestra qué gana cada enfoque y cuál es su costo.
 - **Documenta los límites con honestidad.** [`RETO.md`](../RETO.md) dice: "Una limitación bien demostrada es más interesante que esquivarla con trampas." La página de [problemas de bloqueo](problemas-bloqueantes.md) se construye a partir de esos límites.
 
@@ -76,16 +76,16 @@ No sabes para qué sirve una característica hasta que sabes qué pasa cuando la
 | Lenguaje | Fortaleza que revela la versión rara | Debilidad que revela |
 | --- | --- | --- |
 | APL | El pensamiento con arreglos reemplaza la mayoría de los bucles; el código son datos | Difícil de leer, de teclear y de escribir en una pizarra (consulta [APL](lenguajes/apl.md)) |
-| AWK | El bucle de registros y las reglas de patrón-acción hacen que el análisis sintáctico y el filtrado sean muy breves | El subconjunto portable es pequeño y el estándar no incluye las expresiones regulares `RS` y `RT`, que son extensiones de gawk |
+| AWK | El bucle de registros y las reglas de patrón-acción hacen que el análisis sintáctico y el filtrado sean muy breves | El subconjunto portable es pequeño y el estándar no incluye `RS` como expresión regular ni la variable `RT`, que son extensiones de gawk |
 | C# | Rico en expresiones: LINQ, los tipos anónimos, la reflexión y XAML en tiempo de ejecución pueden convivir en un mismo encabezado `for` | `void` no se compone; `DbContext` no es seguro para hilos; en el nivel superior se requieren sentencias, no expresiones |
 | CMake | `while()` vuelve a expandir su condición, y `MATCHES` deja capturas en variables | Su expresión regular no admite repetición contada, anticipación (*lookahead*) ni referencias inversas |
 | COBOL | Aritmética decimal y cláusulas *picture* de campo que hacen el redondeo y las comprobaciones de rango como datos | Un flujo de control que `ALTER` puede volver ilegible; columnas fijas; un vocabulario difícil de extender |
 | Common Lisp | El lector, las macros y el sistema de objetos son programables, así que el flujo de control se puede reconstruir a partir de tipos | El resultado es invisible: nada en el código dice "bucle", y las herramientas solo muestran llamadas a funciones genéricas |
-| Forth | Minúsculo y con control total: puedes acceder a la posición de análisis del propio intérprete | Sin barandillas de protección: los efectos sobre la pila existen solo por convención |
+| Forth | Minúsculo y con control total: puedes acceder a la posición de análisis del propio intérprete | Sin red de seguridad: los efectos sobre la pila existen solo por convención |
 | GNU Make | El seguimiento de dependencias y el reinicio vienen incluidos | Es una herramienta de compilación: no tiene enteros ni E/S real, y la granularidad de las marcas de tiempo importa |
 | Haskell | La evaluación perezosa convierte "cuánto leer" en la regla de parada | La evaluación perezosa hace que "¿cuándo se ejecuta esto?" forme parte del significado cuando hay efectos |
-| m4 | Las comillas dan evaluación perezosa en un lenguaje que no tiene nada más; son ideales para generar texto | Todo es texto global: no hay ámbito ni tipos, y un solo paréntesis que falte causa recursión infinita |
-| Motores de expresiones regulares | El retroceso es una búsqueda general; los callouts y los bloques de código lo convierten en un programa | Precipicios de rendimiento; diferencias entre motores; el fallo descarta las capturas (en .NET) |
+| m4 | Las comillas dan evaluación perezosa en un lenguaje que no tiene nada más; son ideales para generar texto | Todo es texto global: no hay ámbito ni tipos, y un solo corchete de cita que falte causa recursión infinita |
+| Motores de expresiones regulares | El retroceso es una búsqueda general; los *callouts* (llamadas de salida) y los bloques de código lo convierten en un programa | Precipicios de rendimiento; diferencias entre motores; el fallo descarta las capturas (en .NET) |
 | Tcl | Todo es un comando de cadena de texto, así que el código se puede cargar, enganchar y generar desde cualquier lugar (incluso desde una fila de una base de datos) | Dos niveles de comillas y cadenas de texto en todas las capas: los errores aparecen tarde |
 | XAML | Un formato declarativo, así que las herramientas pueden leerlo y escribirlo | El analizador sintáctico puede ejecutar métodos arbitrarios, algo que los formatos declarativos no están pensados para hacer |
 

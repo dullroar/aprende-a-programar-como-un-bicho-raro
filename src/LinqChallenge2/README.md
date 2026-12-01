@@ -61,9 +61,9 @@ flowchart TD
     G --> H["Single: fuerza la canalización perezosa y devuelve su único valor"]
 ```
 
-**Qué muestra:** la misma ruta de datos que [`LinqChallenge1`](../LinqChallenge1/README.md), escrita con sintaxis de consulta. La cláusula `where` es la regla de parada: recalcula para cada día la suma acumulada hasta ese día (*prefix sum*) en lugar de mantener un total acumulado en una variable. Nada se ejecuta hasta el `Single()` final.
+**Qué muestra:** la misma ruta de datos que [`LinqChallenge1`](../LinqChallenge1/README.md), escrita con sintaxis de consulta. La cláusula `where` aplica el tope: recalcula para cada día la suma acumulada hasta ese día (*prefix sum*) en lugar de mantener un total acumulado en una variable. Nada se ejecuta hasta el `Single()` final.
 
-**Por qué importa este mecanismo:** la sintaxis de consultas es solo una forma de escribir llamadas a métodos. El compilador convierte `where`, `let` y `select` en las mismas llamadas a `Where`, `Select` y `SelectMany`, así que el motor de ejecución no cambia. La consulta de una sola fila que rodea cada llamada a un método que devuelve `void` es una broma que demuestra hasta dónde llega la sintaxis.
+**Por qué importa este mecanismo:** la sintaxis de consultas es solo una forma de escribir llamadas a métodos. El compilador convierte `where` en `Where`, `let` en una proyección `Select` y un `from` adicional en `SelectMany`. Un `select` de identidad puede descartarse. Por eso el motor de ejecución no cambia. La consulta de una sola fila que rodea cada llamada a un método que devuelve `void` es una broma que demuestra hasta dónde llega la sintaxis.
 
 ## Cómo funciona el truco
 

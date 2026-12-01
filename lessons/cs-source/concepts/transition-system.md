@@ -8,7 +8,7 @@ Un sistema de transición es la máquina más simple: un conjunto de *estados* y
 - **Úsalo cuando:** el comportamiento dependa del historial de forma acotada, como en "¿qué vi antes?"
 - **Evítalo cuando:** el estado no tenga límite. Una máquina finita no puede contar paréntesis que coinciden a cualquier profundidad. Para eso necesitas una pila (mira [[stack-machine]]). Ten cuidado también con la *explosión de estados*: el número de estados puede crecer más rápido de lo que puedes dibujarlos.
 
-**Más información:**
+**Lee más:**
 
-- [Sistema de transición](https://en.wikipedia.org/wiki/Transition_system) (Wikipedia)
-- [Máquina de estados finitos](https://en.wikipedia.org/wiki/Finite-state_machine) (Wikipedia)
+- [Sistema de transición](https://en.wikipedia.org/wiki/Transition_system) (Wikipedia, en inglés)
+- [Máquina de estados finitos](https://es.wikipedia.org/wiki/Aut%C3%B3mata_finito) (Wikipedia)

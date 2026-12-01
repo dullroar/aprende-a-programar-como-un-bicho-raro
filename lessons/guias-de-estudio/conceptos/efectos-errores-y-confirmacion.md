@@ -10,14 +10,14 @@ Cuando termines, deberías poder:
 2. Explicar qué es una confirmación y por qué es el punto sin retorno, e identificar la confirmación en varias entradas.
 3. Explicar por qué los efectos perezosos y un recurso cerrado rompen una confirmación, con los ejemplos de Haskell y PCRE2.
 4. Explicar cómo un error puede ser una *señal*: un error de tamaño, una violación de restricción, un estado de salida.
-5. Decir cómo se ve desde fuera una función de devolución de llamada fallida, una coincidencia fallida y un proceso fallido.
+5. Decir cómo se ve desde fuera una retrollamada (*callback*) fallida, una coincidencia fallida y un proceso fallido.
 6. Etiquetar afirmaciones como garantizado, permitido por la implementación o aprovechado por accidente.
 
 **Límites del alcance.** La guía usa hechos comprobados en las guías de lenguaje y en los ejercicios. No enseña el funcionamiento interno de las bases de datos ni las jerarquías de excepciones. Su capítulo de origen es [Efectos, errores y confirmación](../../informatica/07-efectos-errores-y-confirmacion.md).
 
 ## Antes de empezar
 
-**Modelo de seguridad.** Las tarjetas son datos ficticios marcados con **DEMO ONLY**. Los programas pueden escribir en archivos o bases de datos locales de prueba y pueden iniciar procesos. Lee primero el código fuente y ejecútalo antes en un entorno aislado (*sandbox*) que limita el acceso al sistema anfitrión, por ejemplo `sandbox/container/run-image.sh src/regex-perl`. Trabaja con copias ([Ejecutar cosas con seguridad](../../exercises.md#ejecutar-con-seguridad)). Los experimentos de fallo pueden dejar archivos de prueba escritos a medias, así que usa una copia y una carpeta de datos de prueba.
+**Modelo de seguridad.** Las tarjetas son datos ficticios marcados con **DEMO ONLY**. Los programas pueden escribir en archivos o bases de datos locales de prueba y pueden iniciar procesos. Lee primero el código fuente y ejecútalo antes en un entorno aislado (*sandbox*) que limita el acceso al sistema anfitrión, por ejemplo `sandbox/container/run-image.sh src/regex-perl`. Trabaja con copias ([Ejecutar con seguridad](../../exercises.md#ejecutar-con-seguridad)). Los experimentos de fallo pueden dejar archivos de prueba escritos a medias, así que usa una copia y una carpeta de datos de prueba.
 
 **Regla de predicción.** Antes de cada experimento de fallo, escribe tres listas: qué se *deshará*, qué *permanecerá* y qué *verás en la terminal*. Suelen ser distintas.
 
@@ -34,7 +34,7 @@ Cuando termines, deberías poder:
 
 ## El reto compartido
 
-La [especificación del reto](../../introduccion.md#qué-hace-el-reto) pide tarjetas con una categoría y de 10 a 19 horas enteras. Las categorías se repiten en ciclo: `Meetings`, `Coding`, `Debugging` y `Learning`. Suma las horas de cada tarjeta al total acumulado. Detente cuando el total pasa de 40. Conserva la **primera tarjeta con la que el total pasa de 40**. Un total de exactamente 40 continúa. Cuatro tarjetas de 10 horas necesitan una quinta tarjeta, de la categoría `Meetings`. Las ejecuciones conformes tienen de 3 a 5 tarjetas y un total de 41 a 59 horas.
+La [especificación del reto](../../introduccion.md#qué-hace-el-reto) pide tarjetas con una categoría y de 10 a 19 horas enteras. Las categorías se repiten en ciclo: `Reuniones`, `Programación`, `Depuración` y `Aprendizaje`. Suma las horas de cada tarjeta al total acumulado. Detente cuando el total pasa de 40. Conserva la **primera tarjeta con la que el total pasa de 40**. Un total de exactamente 40 continúa. Cuatro tarjetas de 10 horas necesitan una quinta tarjeta, de la categoría `Reuniones`. Las ejecuciones conformes tienen de 3 a 5 tarjetas y un total de 41 a 59 horas.
 
 Comprueba por separado las *filas mostradas*, las *filas guardadas* y el *resumen*. Una tabla de SQLite puede aplicar `CHECK(demo_only=1)`. Un escritor de TSV aplica sus propias reglas. Algunas demos guardan en una sola transacción. pcre2grep guarda en llamadas separadas. .NET informa `captured` como resultado de la expresión regular. El resumen es una afirmación sobre la ejecución. Esta guía la contrasta con los efectos.
 
@@ -46,11 +46,11 @@ Aquí las cinco preguntas tratan de los *efectos*.
 
 **Dónde vive el estado.** Los efectos viven en tres lugares que fallan de forma distinta. *Dentro de la transacción*: las filas guardadas. *Fuera de ella*: las filas impresas, los archivos y la salida de los procesos. *En el motor*: el estado de retroceso que se desenrolla (el `local` de Perl), frente al estado que no se desenrolla (una estructura C de PCRE2).
 
-**Qué hace avanzar el paso siguiente.** En el código con efectos, el orden de los efectos sigue el orden de *evaluación*. En programas perezosos o dirigidos por funciones de devolución de llamada, ese orden no coincide con el del texto fuente. Una función de devolución de llamada de tar ignora el estado de salida del comando que ejecuta, así que un tic fallido no hace avanzar nada.
+**Qué hace avanzar el paso siguiente.** En el código con efectos, el orden de los efectos sigue el orden de *evaluación*. En programas perezosos o dirigidos por retrollamadas, ese orden no coincide con el del texto fuente. Una retrollamada de tar ignora el estado de salida del comando que ejecuta, así que un tic fallido no hace avanzar nada.
 
-**Qué lo detiene.** Un efecto puede detener una ejecución *fallando*. Por ejemplo: una violación de restricción (`stop rule fired: total exceeds 40`), un error de tamaño controlado, una rama de callout vetada, una bandera de parada o un estado de salida. Detenerse por fallo solo funciona si el fallo es *distinguible* de un error real.
+**Qué lo detiene.** Un efecto puede detener una ejecución *fallando*. Por ejemplo: una violación de restricción (`stop rule fired: total exceeds 40`), un error de tamaño controlado, una rama de *callout* (llamada de salida) vetada, una bandera de parada o un estado de salida. Detenerse por fallo solo funciona si el fallo es *distinguible* de un error real.
 
-**Qué confirma.** Algunas entradas emiten un solo `COMMIT` de SQLite después del bucle. En pcre2grep, las conexiones separadas de SQLite confirman automáticamente cuando terminan las sentencias auxiliares. CMake y Make emiten su sondeo final de la regla de parada después de las escrituras de las tarjetas. El anfitrión de .NET añade un informe TSV después de la coincidencia. El anfitrión de PCRE2 en C escribe y cierra un TSV en los callouts antes del fallo final. En ed y Ex, SQLite recibe las filas del lanzador cuando el editor termina.
+**Qué confirma.** Algunas entradas emiten un solo `COMMIT` de SQLite después del bucle. En pcre2grep, las conexiones separadas de SQLite confirman automáticamente cuando terminan las sentencias auxiliares. CMake y Make emiten su sondeo final de la regla de parada después de las escrituras de las tarjetas. El anfitrión de .NET añade un informe TSV después de la coincidencia. El anfitrión de PCRE2 en C escribe y cierra un TSV en los *callouts* antes del fallo final. En ed y Ex, SQLite recibe las filas del lanzador cuando el editor termina.
 
 <!-- diagram-source: lessons/cs-source/concepts/transaction.md#block-1 -->
 
@@ -88,7 +88,7 @@ La traza decisiva aquí es la de un *fallo*. Para cada entrada, la tabla da el f
 | --- | --- | --- | --- |
 | `haskell-weird`, conteo vuelto perezoso (B2) | nada: sin confirmación | se imprimió la primera tarjeta | `handle is closed`, y la línea de resumen imprimió basura antes del cierre abrupto |
 | `regex-dotnet`, añadir `(?!)` (B8) | todas las capturas | el anfitrión aún añade un informe de una ejecución vacía | `match returned: false`, `total=0 entries=0`, estado de salida 1 |
-| `regex-pcre2grep`, ruta relativa del callout (B8) | no ocurrió nada | nada | **sin salida, estado de salida 0**: un callout que no puede iniciarse parece una rama vetada |
+| `regex-pcre2grep`, ruta relativa del *callout* (B8) | no ocurrió nada | nada | **sin salida, estado de salida 0**: un *callout* que no puede iniciarse parece una rama vetada |
 | `regex-perl` ejecución normal | `local` total e índice | filas impresas, los `INSERT`, la transacción | la coincidencia devuelve *falso* y los datos se guardan |
 | `regex-pcre2` ejecución normal | no se revierte nada | el archivo, las filas, el resumen | `pcre2_match returned -1` y los datos se guardan |
 | `make-gnu`, borrar `@:` (B4) | no se escribió ningún archivo de tarjetas que haya que rehacer | nada | `entries=0`, `re-executed 0 times` |
@@ -97,7 +97,7 @@ La traza decisiva aquí es la de un *fallo*. Para cada entrada, la tabla da el f
 | `cobol-weird`, error de tamaño | la suma que desborda deja el campo | la tarjeta se registra primero | el manejador reconecta `NEXT-CARD`: un *error como regla de parada* |
 | `javascript-events`, un escuchador de eventos lanza una excepción | una inserción sin confirmar: `ROLLBACK` una vez | filas ya impresas | `timecards: <message>` y estado de salida 1 |
 
-**Cómo leer la tabla.** Las inserciones de SQLite, las impresiones en Perl y las escrituras de archivos en los callouts de C sobreviven al fallo final de la coincidencia. En .NET el motor solo devuelve el estado de la coincidencia. Una coincidencia fallida no deja capturas de tarjetas al anfitrión, aunque este aún escribe su encabezado de informe y su resumen. En el experimento de ruta relativa de pcre2grep, el proceso auxiliar inicial no logra iniciarse, así que no hay filas ni salida.
+**Cómo leer la tabla.** Las inserciones de SQLite, las impresiones en Perl y las escrituras de archivos en los *callouts* de C sobreviven al fallo final de la coincidencia. En .NET el motor solo devuelve el estado de la coincidencia. Una coincidencia fallida no deja capturas de tarjetas al anfitrión, aunque este aún escribe su encabezado de informe y su resumen. En el experimento de ruta relativa de pcre2grep, el proceso auxiliar inicial no logra iniciarse, así que no hay filas ni salida.
 
 **Los tres tipos de "error como señal".** En `cobol-weird`, `ON SIZE ERROR` es un control local de errores aritméticos: el campo es demasiado pequeño, la cláusula se ejecuta y el programa la toma como regla de parada. En `make-gnu` y `cmake`, la última sentencia inserta `total <= 40` en una columna `CHECK(ok=1)`. SQLite la rechaza, imprime en stderr un error de restricción con nombre y la ejecución sigue hasta imprimir su resumen. La comprobación de la entrada exige que ese error aparezca *exactamente una vez*. El envoltorio de pcre2grep convierte en éxito el estado 1 de "sin coincidencia" del motor. El programa de sed también termina a propósito con estado 1. Su envoltorio exige además que SQLite termine con 0.
 
@@ -110,8 +110,8 @@ La traza decisiva aquí es la de un *fallo*. Para cada entrada, la tabla da el f
 | **Representación** | Calcular una lista y luego escribirla | Una escritura por paso, mientras el motor se ejecuta |
 | **Observabilidad** | Inspeccionar la lista antes de guardar | La terminal y la base de datos pueden discrepar a mitad de la ejecución |
 | **Pruebas** | Comparar la lista final con la base de datos | Comparar las filas impresas, las filas de la base de datos y el resumen: los comprobadores hacen las tres cosas |
-| **Debugging** | Un fallo significa que no se guardó nada | Un fallo deja *algunos* efectos: debes saber cuáles |
-| **Portabilidad** | E/S estándar | Depende de si la semántica del fallo está especificada (el estado de salida de un callout, el de un punto de control) |
+| **Depuración** | Un fallo significa que no se guardó nada | Un fallo deja *algunos* efectos: debes saber cuáles |
+| **Portabilidad** | E/S estándar | Depende de si la semántica del fallo está especificada (el estado de salida de un *callout*, el de un punto de control) |
 | **Costo** | Un búfer de tarjetas | Efectos parciales y el riesgo de informar éxito por una ejecución parcial |
 
 La entrada ordinaria `haskell` construye todo el script SQL como una cadena de texto pura, ejecuta `sqlite3` y solo entonces imprime las filas. La entrada rara imprime sobre la marcha. Ambas confirman una sola vez, pero solo la primera garantiza que *lo que se imprime es lo que se guardó*.
@@ -138,13 +138,13 @@ La entrada ordinaria `haskell` construye todo el script SQL como una cadena de t
 | Una inserción normal de 0 en `demo_only INTEGER NOT NULL CHECK(demo_only=1)` falla | **garantizado** con las comprobaciones de restricciones de SQLite activadas | SQLite aplica las restricciones de columna declaradas. Las entradas de TSV no usan ninguna restricción así. |
 | `SYSTEM` devuelve un estado de espera sin procesar (el estado de salida 3 aparece como 768) | **permitido por la implementación** | Un detalle del anfitrión del entorno de ejecución de COBOL probado. |
 | tar ignora el estado de salida del comando de punto de control | **aprovechado por accidente** | Observado en las versiones probadas. La entrada hace que la máquina sea segura frente a ello. |
-| `pcre2grep` no puede distinguir un callout que no logró iniciarse de una rama vetada | **permitido por la implementación** | Es su propio diseño y la causa del resultado silencioso de B8. |
+| `pcre2grep` no puede distinguir un *callout* que no logró iniciarse de una rama vetada | **permitido por la implementación** | Es su propio diseño y la causa del resultado silencioso de B8. |
 | SQLite rechaza una inserción que viola un `CHECK` e imprime un error con nombre | **garantizado** | Semántica de las bases de datos. Las entradas *eligen* que ese mensaje sea el anuncio de la regla de parada y lo exigen exactamente una vez. |
 
 **Costos que debes declarar.**
 
 - **Informar éxito por un trabajo parcial.** La línea de resumen dice `committed` pase lo que pase. Los comprobadores la comparan con las filas.
-- **Fallo silencioso.** Un callout que no se inicia, un `s` fallido, un reloj demasiado corto, una receta que se expande a nada: todos se detienen en silencio.
+- **Fallo silencioso.** Un *callout* que no se inicia, un `s` fallido, un reloj demasiado corto, una receta que se expande a nada: todos se detienen en silencio.
 - **Efectos fuera de la transacción.** Nada de lo que se imprime, envía o escribe en otro lugar se revierte.
 - **Idempotencia.** Volver a ejecutar una entrada añade *otra* ejecución a la base de datos. Las tablas conservan el historial de cada ejecución. Reintentar no es inofensivo.
 - **Dónde es legítimo.** Un error usado como señal normal es habitual en los scripts del intérprete de comandos (*shell*) y en el diseño basado en restricciones. Por ejemplo, `grep` termina con estado 1 para "sin coincidencia". La acrobacia consiste en terminar un programa de esa manera.
@@ -168,8 +168,8 @@ Responde cada pregunta con tus propias palabras antes de leer el texto en cursiv
 
 ## Lecturas adicionales
 
-- [Transacción de base de datos](https://en.wikipedia.org/wiki/Database_transaction) (Wikipedia): atomicidad y confirmación.
-- [ACID](https://en.wikipedia.org/wiki/ACID) (Wikipedia): las cuatro promesas que hace una transacción.
-- [Estado de salida](https://en.wikipedia.org/wiki/Exit_status) (Wikipedia): la forma en que un proceso dice cómo terminó.
-- [Restricción de integridad](https://en.wikipedia.org/wiki/Integrity_constraint) (Wikipedia): reglas que aplica la base de datos.
-- [Idempotencia](https://en.wikipedia.org/wiki/Idempotence) (Wikipedia): por qué un reintento puede ser seguro o no.
+- [Transacción de base de datos](https://es.wikipedia.org/wiki/Transacci%C3%B3n_(inform%C3%A1tica)) (Wikipedia): atomicidad y confirmación.
+- [ACID](https://es.wikipedia.org/wiki/ACID) (Wikipedia): las cuatro promesas que hace una transacción.
+- [Estado de salida](https://es.wikipedia.org/wiki/Estado_de_salida) (Wikipedia): la forma en que un proceso dice cómo terminó.
+- [Restricción de integridad](https://en.wikipedia.org/wiki/Integrity_constraint) (Wikipedia, en inglés): reglas que aplica la base de datos.
+- [Idempotencia](https://es.wikipedia.org/wiki/Idempotencia) (Wikipedia): por qué un reintento puede ser seguro o no.

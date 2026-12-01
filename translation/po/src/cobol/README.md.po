@@ -15,7 +15,7 @@ msgstr "COBOL"
 #: src/cobol/README.md:3
 msgctxt "s-7c9d548b4f3c-0001"
 msgid "that a stop rule can be declared as data, and that a number's picture can do your rounding."
-msgstr "que una regla de parada se puede declarar como datos, y que la imagen de un número puede encargarse de tu redondeo."
+msgstr "que una regla de parada se puede declarar como datos, y que la cláusula PICTURE de un número puede encargarse de tu redondeo."
 
 #: src/cobol/README.md:11
 msgctxt "s-a0c407920910-0002"
@@ -35,7 +35,7 @@ msgstr "COBOL"
 #: src/cobol/README.md:17
 msgctxt "s-e30cffb0bb3c-0005"
 msgid "**Teaches you:** that a stop rule can be declared as data, and that a number's picture can do your rounding."
-msgstr "**Te enseña:** que una regla de parada se puede declarar como datos, y que la imagen de un número puede encargarse de tu redondeo."
+msgstr "**Te enseña:** que una regla de parada se puede declarar como datos, y que la cláusula PICTURE de un número puede encargarse de tu redondeo."
 
 #: src/cobol/README.md:19
 msgctxt "s-5ca333b42af1-0006"
@@ -115,7 +115,7 @@ msgstr "COMMIT-SCRIPT: ejecuta sqlite3"
 #: src/cobol/README.md:56
 msgctxt "s-8063f52f8de4-0021"
 msgid "DISPLAY summary, STOP RUN"
-msgstr "DISPLAY summary, STOP RUN"
+msgstr "DISPLAY del resumen, STOP RUN"
 
 #: src/cobol/README.md:59
 msgctxt "s-f147bc981918-0022"

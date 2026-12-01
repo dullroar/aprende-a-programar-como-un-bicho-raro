@@ -30,7 +30,7 @@ msgstr "**Evita depender de él.** Herramientas como AddressSanitizer pueden det
 #: lessons/cs-source/concepts/undefined-behavior.md:11
 msgctxt "s-250de292f56f-0004"
 msgid "**Read more:**"
-msgstr "**Más información:**"
+msgstr "**Lee más:**"
 
 #: lessons/cs-source/concepts/undefined-behavior.md:13
 msgctxt "s-980e88da61e4-0005"
@@ -40,9 +40,9 @@ msgstr "[Comportamiento indefinido](⟦DEST_0001⟧) (Wikipedia)"
 #: lessons/cs-source/concepts/undefined-behavior.md:14
 msgctxt "s-2fba66e1edd4-0006"
 msgid "[Unspecified behavior](⟦DEST_0001⟧) (Wikipedia)"
-msgstr "[Comportamiento no especificado](⟦DEST_0001⟧) (Wikipedia)"
+msgstr "[Comportamiento no especificado](⟦DEST_0001⟧) (Wikipedia, en inglés)"
 
 #: lessons/cs-source/concepts/undefined-behavior.md:15
 msgctxt "s-3252ca50621d-0007"
 msgid "[AddressSanitizer](⟦DEST_0001⟧) (Wikipedia)"
-msgstr "[AddressSanitizer](⟦DEST_0001⟧) (Wikipedia)"
+msgstr "[AddressSanitizer](⟦DEST_0001⟧) (Wikipedia, en inglés)"

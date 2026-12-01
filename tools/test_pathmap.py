@@ -323,7 +323,7 @@ class RealRepoTests(unittest.TestCase):
         m = self.res["map"]
         self.assertEqual(m["lessons/study-guides/languages/make-and-cmake.md"],
                          "lessons/guias-de-estudio/lenguajes/make-y-cmake.md")
-        self.assertEqual(m["docs/curriculum.md"], "docs/plan-de-estudios.md")
+        self.assertEqual(m["docs/curriculum.md"], "docs/programa-del-curso.md")
         self.assertEqual(m["CHALLENGE.md"], "RETO.md")
         self.assertEqual(m["lessons/cs/01-reading-an-adversarial-program.md"].split("/")[1], "informatica")
 

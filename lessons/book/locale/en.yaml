@@ -124,6 +124,18 @@ cs:
     guaranteed: "guaranteed"
     implementation_permitted: "implementation-permitted"
     accidentally_exploited: "accidentally exploited"
+  # The words of the columns "kind" and "evaluation" in generated tables, keyed by the frontmatter value.
+  kind:
+    idiomatic: "idiomatic"
+    weird: "weird"
+    port: "port"
+  evaluation:
+    eager: "eager"
+    lazy: "lazy"
+    deferred: "deferred"
+    rewriting: "rewriting"
+    search: "search"
+    declarative: "declarative"
   # How an entry relates to a concept (the kind shown in the "In this repo" table and in the indexes).
   relation:
     demonstrates: "demonstrates"
@@ -192,6 +204,10 @@ cs:
   study_guides_concepts: "Concepts"
 
 # lessons/curriculum/build.py: the words its checks depend on (the acronym and phase letters come from the acronym and phases blocks).
+# Display names of languages (id from lessons/cs-source/languages.txt). The English value equals languages.txt, so the output is the same.
+language_names:
+  regex: "Regular expressions"
+
 curriculum:
   # Longest descriptive sentence, in words (Simplified Technical English). A whole number written as text (the catalog mirror check requires structural integers to be equal in both files).
   max_words: "25"

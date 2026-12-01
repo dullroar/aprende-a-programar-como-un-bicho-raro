@@ -59,7 +59,7 @@ msgstr "**Lee más:**"
 #: lessons/cs-source/concepts/observability.md:13
 msgctxt "s-ac39695450fb-0005"
 msgid "[Observability (software)](⟦DEST_0001⟧)) (Wikipedia)"
-msgstr "[Observabilidad (software)](⟦DEST_0001⟧)) (Wikipedia)"
+msgstr "[Observabilidad (software)](⟦DEST_0001⟧)) (Wikipedia, en inglés)"
 
 #: lessons/cs-source/concepts/observability.md:14
 msgctxt "s-c15fc8a8af76-0006"

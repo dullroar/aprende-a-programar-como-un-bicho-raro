@@ -124,7 +124,7 @@ msgstr "g: ¿hay otra línea de tarjeta que visitar?"
 #: src/ed-weird/README.md:66
 msgctxt "s-8a798890fe93-0022"
 msgid "yes"
-msgstr "sí"
+msgstr "Sí"
 
 #: src/ed-weird/README.md:66
 msgctxt "s-c6b220102685-0023"
@@ -139,7 +139,7 @@ msgstr "Sustituciones con guarda: 41 o más marcas convierten la barra en !, una
 #: src/ed-weird/README.md:69
 msgctxt "s-9390298f3fb0-0025"
 msgid "no"
-msgstr "no"
+msgstr "No"
 
 #: src/ed-weird/README.md:69
 msgctxt "s-e58053964608-0026"
@@ -159,7 +159,7 @@ msgstr "**Qué muestra:** ⟦CODE_0001⟧ tiene un solo bucle (el comando global
 #: src/ed-weird/README.md:75
 msgctxt "s-431262939da2-0029"
 msgid "**Why this mechanism matters:** the stop rule is a regex over the ledger (41 or more marks), and it runs *after* the card is written, so the crossing card is kept. The ⟦CODE_0001⟧ that it writes is a state that later cards read. It is the whole memory of \"we are over\"."
-msgstr "**Por qué importa este mecanismo:** la regla de parada es una expresión regular sobre el registro (41 marcas o más) y se ejecuta *después* de escribir la tarjeta, así que la tarjeta del cruce se conserva. ⟦CODE_0001⟧, que la regla escribe, es un estado que leen las tarjetas posteriores. Es toda la memoria de \"estamos por encima\"."
+msgstr "**Por qué importa este mecanismo:** la regla de parada es una expresión regular sobre el registro (41 marcas o más) y se ejecuta *después* de escribir la tarjeta, así que la tarjeta del cruce se conserva. ⟦CODE_0001⟧, que la regla escribe, es un estado que leen las tarjetas posteriores. Es toda la memoria de \"ya pasamos del tope\"."
 
 #: src/ed-weird/README.md:77
 msgctxt "s-7f97d965b4c0-0030"
@@ -189,7 +189,7 @@ msgstr "⟦SEP_0003⟧ 2. Horas ⟦SEP_0004⟧ ⟦CODE_0001⟧: diez reglas, una
 #: src/ed-weird/README.md:85
 msgctxt "s-01554f0ce598-0035"
 msgid "⟦SEP_0003⟧ 3. The ledger ⟦SEP_0004⟧ ⟦CODE_0001⟧, then ⟦CODE_0002⟧ ⟦SEP_0005⟧ **Text input.** A line above the first card that says \"the total so far is nothing\" ⟦SEP_0006⟧"
-msgstr "⟦SEP_0003⟧ 3. El libro de cuentas ⟦SEP_0004⟧ ⟦CODE_0001⟧, luego ⟦CODE_0002⟧ ⟦SEP_0005⟧ **Entrada de datos de texto.** Una línea encima de la primera tarjeta que dice \"el total hasta ahora es nada\" ⟦SEP_0006⟧"
+msgstr "⟦SEP_0003⟧ 3. El libro mayor ⟦SEP_0004⟧ ⟦CODE_0001⟧, luego ⟦CODE_0002⟧ ⟦SEP_0005⟧ **Entrada de datos de texto.** Una línea encima de la primera tarjeta que dice \"el total hasta ahora es nada\" ⟦SEP_0006⟧"
 
 #: src/ed-weird/README.md:86
 msgctxt "s-aeaab12b7bc1-0036"
@@ -379,7 +379,7 @@ msgstr "**GNU ed permite ⟦CODE_0001⟧ en una lista de comandos. Nosotros no l
 #: src/ed-weird/README.md:140
 msgctxt "s-10ffc213c945-0071"
 msgid "**Positions matter.** ⟦CODE_0001⟧ and ⟦CODE_0002⟧ reach the ledger by position: it is the line directly above the card. If anything put another line between them, every total would be wrong. This is why the ledger line is created before the run starts, and why dead cards stay in place until the cleanup."
-msgstr "**Las posiciones importan.** ⟦CODE_0001⟧ y ⟦CODE_0002⟧ llegan al libro de registro por posición: es la línea justo encima de la tarjeta. Si algo pusiera otra línea entre las dos, todos los totales serían incorrectos. Por eso la línea del libro de registro se crea antes de que empiece la ejecución, y por eso las tarjetas muertas permanecen en su lugar hasta la limpieza."
+msgstr "**Las posiciones importan.** ⟦CODE_0001⟧ y ⟦CODE_0002⟧ llegan al libro de registro por posición: es la línea justo encima de la tarjeta. Si algo pusiera otra línea entre las dos, todos los totales serían incorrectos. Por eso la línea del libro mayor se crea antes de que empiece la ejecución, y por eso las tarjetas muertas permanecen en su lugar hasta la limpieza."
 
 #: src/ed-weird/README.md:141
 msgctxt "s-4c21825801cb-0072"

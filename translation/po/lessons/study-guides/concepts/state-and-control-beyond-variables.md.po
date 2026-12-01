@@ -47,7 +47,7 @@ msgstr ""
 #: lessons/study-guides/concepts/state-and-control-beyond-variables.md:16
 msgctxt "s-0df4b1fffa4b-0005"
 msgid "**Scope limits.** The guide uses facts verified in the language guides and does not repeat their traces. It does not cover concurrency or the event loop (see [Events, callbacks and reactive control](⟦DEST_0001⟧)). Its source chapters are [What counts as a machine?](⟦DEST_0002⟧), [Control flow and continuations](⟦DEST_0003⟧) and [State beyond variables](⟦DEST_0004⟧). ⟦CODE_0005⟧ and AWK are cited here rather than given their own guide."
-msgstr "**Límites del alcance.** Esta guía usa hechos verificados en las guías de lenguaje y no repite sus trazas. No trata la concurrencia ni el bucle de eventos (consulta [Eventos, funciones de devolución de llamada y control reactivo](⟦DEST_0001⟧)). Sus capítulos de origen son [¿Qué cuenta como una máquina?](⟦DEST_0002⟧), [Flujo de control y continuaciones](⟦DEST_0003⟧) y [Estado más allá de las variables](⟦DEST_0004⟧). ⟦CODE_0005⟧ y AWK se citan aquí en lugar de tener su propia guía."
+msgstr "**Límites del alcance.** Esta guía usa hechos verificados en las guías de lenguaje y no repite sus trazas. No trata la concurrencia ni el bucle de eventos (consulta [Eventos, retrollamadas y control reactivo](⟦DEST_0001⟧)). Sus capítulos de origen son [¿Qué cuenta como máquina?](⟦DEST_0002⟧), [Flujo de control y continuaciones](⟦DEST_0003⟧) y [Estado más allá de las variables](⟦DEST_0004⟧). ⟦CODE_0005⟧ y AWK se citan aquí en lugar de tener su propia guía."
 
 #: lessons/study-guides/concepts/state-and-control-beyond-variables.md:18
 msgctxt "s-d5bfdd7d989d-0006"
@@ -57,7 +57,7 @@ msgstr "Antes de empezar"
 #: lessons/study-guides/concepts/state-and-control-beyond-variables.md:20
 msgctxt "s-47f65dc793ba-0007"
 msgid "**Safety model.** The cards are fictional **⟦DNT_0001⟧** data. Programs can write to local scratch files or databases and can start processes. Read the source first and run it in the sandbox first, for example ⟦CODE_0002⟧. Work on copies ([Running things safely](⟦DEST_0003⟧))."
-msgstr "**Modelo de seguridad.** Las tarjetas son datos ficticios marcados con **⟦DNT_0001⟧**. Los programas pueden escribir en archivos o bases de datos locales de prueba y pueden iniciar procesos. Lee primero el código fuente y ejecútalo antes en un entorno aislado (*sandbox*) que limita el acceso al sistema anfitrión, por ejemplo ⟦CODE_0002⟧. Trabaja con copias ([Ejecutar cosas con seguridad](⟦DEST_0003⟧))."
+msgstr "**Modelo de seguridad.** Las tarjetas son datos ficticios marcados con **⟦DNT_0001⟧**. Los programas pueden escribir en archivos o bases de datos locales de prueba y pueden iniciar procesos. Lee primero el código fuente y ejecútalo antes en un entorno aislado (*sandbox*) que limita el acceso al sistema anfitrión, por ejemplo ⟦CODE_0002⟧. Trabaja con copias ([Ejecutar con seguridad](⟦DEST_0003⟧))."
 
 #: lessons/study-guides/concepts/state-and-control-beyond-variables.md:22
 msgctxt "s-6c097d3aba0d-0008"
@@ -187,7 +187,7 @@ msgstr "⟦SEP_0005⟧ [⟦CODE_0001⟧](⟦DEST_0002⟧) ⟦SEP_0006⟧ el regi
 #: lessons/study-guides/concepts/state-and-control-beyond-variables.md:59
 msgctxt "s-e9d30ba61020-0033"
 msgid "⟦SEP_0004⟧ [⟦CODE_0001⟧](⟦DEST_0002⟧) ⟦SEP_0005⟧ tar's checkpoint callbacks ⟦SEP_0006⟧ one ⟦CODE_0003⟧ row in SQLite ⟦SEP_0007⟧"
-msgstr "⟦SEP_0004⟧ [⟦CODE_0001⟧](⟦DEST_0002⟧) ⟦SEP_0005⟧ las funciones de devolución de llamada de los puntos de control de tar ⟦SEP_0006⟧ una fila ⟦CODE_0003⟧ en SQLite ⟦SEP_0007⟧"
+msgstr "⟦SEP_0004⟧ [⟦CODE_0001⟧](⟦DEST_0002⟧) ⟦SEP_0005⟧ las retrollamadas (*callbacks*) de los puntos de control de tar ⟦SEP_0006⟧ una fila ⟦CODE_0003⟧ en SQLite ⟦SEP_0007⟧"
 
 #: lessons/study-guides/concepts/state-and-control-beyond-variables.md:60
 msgctxt "s-6c9306c46f8c-0034"
@@ -307,7 +307,7 @@ msgstr "**Mira el estado en que se detiene.** En COBOL, ⟦CODE_0001⟧ contuvo 
 #: lessons/study-guides/concepts/state-and-control-beyond-variables.md:99
 msgctxt "s-690135dc2c88-0057"
 msgid "**Exactly 40.** A conforming entry has a fifth card available even though there are four different category names. A supply of four slots makes that impossible, as in XAML and the original four-name implementations ([Comparative machine design](⟦DEST_0001⟧) traces the fixes). The machine's *representation* decides what boundary it can express."
-msgstr "**Exactamente 40.** Una entrada conforme tiene disponible una quinta tarjeta aunque haya cuatro nombres de categoría distintos. Un suministro de cuatro ranuras lo hace imposible, como en XAML y en las implementaciones originales de cuatro nombres ([Diseño comparado de máquinas](⟦DEST_0001⟧) traza las correcciones). La *representación* de la máquina decide qué frontera puede expresar."
+msgstr "**Exactamente 40.** Una entrada conforme tiene disponible una quinta tarjeta aunque haya cuatro nombres de categoría distintos. Un suministro de cuatro ranuras lo hace imposible, como en XAML y en las implementaciones originales de cuatro nombres ([Diseño comparativo de máquinas](⟦DEST_0001⟧) traza las correcciones). La *representación* de la máquina decide qué frontera puede expresar."
 
 #: lessons/study-guides/concepts/state-and-control-beyond-variables.md:101
 msgctxt "s-405c1b857089-0058"
@@ -377,7 +377,7 @@ msgstr "⟦SEP_0003⟧ [B3. Forth: mueve el ancla](⟦DEST_0001⟧) ⟦SEP_0004�
 #: lessons/study-guides/concepts/state-and-control-beyond-variables.md:120
 msgctxt "s-13c95c8eaf2a-0071"
 msgid "⟦SEP_0004⟧ [B4. Make: remove the no-op, and override the clock](⟦DEST_0001⟧) ⟦SEP_0005⟧ Delete ⟦CODE_0002⟧. ⟦SEP_0006⟧ ⟦CODE_0003⟧: no command ran, so no file was \"remade\" and Make never restarted. ⟦SEP_0007⟧"
-msgstr "⟦SEP_0004⟧ [B4. Make: quita la operación nula y anula el reloj](⟦DEST_0001⟧) ⟦SEP_0005⟧ Borra ⟦CODE_0002⟧. ⟦SEP_0006⟧ ⟦CODE_0003⟧: no se ejecutó ningún comando, así que ningún archivo se \"rehízo\" y Make nunca se reinició. ⟦SEP_0007⟧"
+msgstr "⟦SEP_0004⟧ [B4. Make: quita la operación sin efecto y sobrescribe el reloj](⟦DEST_0001⟧) ⟦SEP_0005⟧ Borra ⟦CODE_0002⟧. ⟦SEP_0006⟧ ⟦CODE_0003⟧: no se ejecutó ningún comando, así que ningún archivo se \"rehízo\" y Make nunca se reinició. ⟦SEP_0007⟧"
 
 #: lessons/study-guides/concepts/state-and-control-beyond-variables.md:121
 msgctxt "s-3c1655a695e4-0072"
@@ -487,7 +487,7 @@ msgstr "**Demanda y pereza.** [Evaluación, demanda y pereza](⟦DEST_0001⟧) p
 #: lessons/study-guides/concepts/state-and-control-beyond-variables.md:149
 msgctxt "s-07d908ea1cf1-0093"
 msgid "**Events.** [Events, callbacks and reactive control](⟦DEST_0001⟧) asks who owns the next turn."
-msgstr "**Eventos.** [Eventos, funciones de devolución de llamada y control reactivo](⟦DEST_0001⟧) pregunta quién es dueño del turno siguiente."
+msgstr "**Eventos.** [Eventos, retrollamadas y control reactivo](⟦DEST_0001⟧) pregunta quién es dueño del turno siguiente."
 
 #: lessons/study-guides/concepts/state-and-control-beyond-variables.md:150
 msgctxt "s-5a3756a43cfb-0094"
@@ -497,7 +497,7 @@ msgstr "**Lectura segura.** [Lectura de programas adversariales](⟦DEST_0001⟧
 #: lessons/study-guides/concepts/state-and-control-beyond-variables.md:151
 msgctxt "s-87fae675ebb6-0095"
 msgid "**In the book.** [What counts as a machine?](⟦DEST_0001⟧), [The program counter](⟦DEST_0002⟧), [Self-modifying code](⟦DEST_0003⟧), [State](⟦DEST_0004⟧) and [Dependency graphs](⟦DEST_0005⟧)."
-msgstr "**En el libro.** [¿Qué cuenta como una máquina?](⟦DEST_0001⟧), [El contador de programa](⟦DEST_0002⟧), [Código automodificable](⟦DEST_0003⟧), [Estado](⟦DEST_0004⟧) y [Grafos de dependencia](⟦DEST_0005⟧)."
+msgstr "**En el libro.** [¿Qué cuenta como máquina?](⟦DEST_0001⟧), [El contador de programa](⟦DEST_0002⟧), [Código automodificable](⟦DEST_0003⟧), [Estado](⟦DEST_0004⟧) y [Grafos de dependencia](⟦DEST_0005⟧)."
 
 #: lessons/study-guides/concepts/state-and-control-beyond-variables.md:153
 msgctxt "s-50944288ce61-0096"
@@ -510,17 +510,17 @@ msgid "Answer each question in your own words before you read the italic text. S
 msgstr "Responde cada pregunta con tus propias palabras antes de leer el texto en cursiva. Di qué evidencia respaldaría cada respuesta."
 
 #: lessons/study-guides/concepts/state-and-control-beyond-variables.md:157
-msgctxt "s-36f47e17f045-0098"
+msgctxt "s-0e8e31c797c7-0098"
 msgid ""
 "**Trace.** In ⟦CODE_0001⟧ with ⟦CODE_0002⟧ (12 hours each), give the mark position and tape instruction after each pass. *(12 ⟦CODE_0003⟧, 24 ⟦CODE_0004⟧, 36 ⟦CODE_0005⟧, 48 ⟦CODE_0006⟧. Four cards. The fifth die is unused.)*\n"
 "2. **Explain.** Why does a debugger that watches ⟦CODE_0007⟧ and ⟦CODE_0008⟧ in ⟦CODE_0009⟧ give an incomplete picture? *(The next category is stored in the target of the ⟦CODE_0010⟧ in ⟦CODE_0011⟧, which is not a variable. You must also know the last ⟦CODE_0012⟧ that ran.)*\n"
 "3. **Transfer.** Name where the next step is stored in a recursive-descent parser, and in a game's main loop. *(A parser: the call stack and the input position. A game loop: the loop statement and the game-state object, with the frame as the clock.)*\n"
-"4. **Evidence.** A reviewer says, \"Make's loop state is only the set of ⟦CODE_0013⟧ files.\" Design a test that could fail. *(Run in an empty directory, record the files after each pass and check that deleting one changes the card count and the restart count. The negative control is a run that leaves a stale file, which the entry refuses. Claim label: implementation-permitted.)*"
+"4. **Evidence.** A reviewer says, \"The files carry the loop state of Make.\" Design a test that could fail. *(Run in an empty directory, record the files after each pass and check that deleting one changes the card count and the restart count. The negative control is a run that leaves a stale file, which the entry refuses. Claim label: implementation-permitted.)*"
 msgstr ""
 "**Traza.** En ⟦CODE_0001⟧ con ⟦CODE_0002⟧ (12 horas cada una), indica la posición de la marca y la instrucción de la cinta después de cada pasada. *(12 ⟦CODE_0003⟧, 24 ⟦CODE_0004⟧, 36 ⟦CODE_0005⟧, 48 ⟦CODE_0006⟧. Cuatro tarjetas. El quinto dado no se usa.)*\n"
 "2. **Explica.** ¿Por qué un depurador que vigila ⟦CODE_0007⟧ y ⟦CODE_0008⟧ en ⟦CODE_0009⟧ da una imagen incompleta? *(La categoría siguiente se guarda en el destino del ⟦CODE_0010⟧ de ⟦CODE_0011⟧, que no es una variable. También debes conocer el último ⟦CODE_0012⟧ que se ejecutó.)*\n"
 "3. **Transfiere.** Nombra dónde se guarda el paso siguiente en un analizador sintáctico descendente recursivo y en el bucle principal de un juego. *(Un analizador sintáctico: la pila de llamadas y la posición de entrada. Un bucle de juego: la sentencia de bucle y el objeto de estado del juego, con el fotograma como reloj.)*\n"
-"4. **Evidencia.** Un revisor dice: \"El estado de bucle de Make es solo el conjunto de archivos ⟦CODE_0013⟧\". Diseña una prueba que pueda fallar. *(Ejecuta en un directorio vacío, registra los archivos después de cada pasada y comprueba que borrar uno cambia el número de tarjetas y el número de reinicios. El control negativo es una ejecución que deja un archivo obsoleto, que la entrada rechaza. Etiqueta de la afirmación: permitido por la implementación.)*"
+"4. **Evidencia.** Un revisor dice: \"Los archivos llevan el estado de bucle de Make\". Diseña una prueba que pueda fallar. *(Ejecuta en un directorio vacío, registra los archivos después de cada pasada y comprueba que borrar uno cambia el número de tarjetas y el número de reinicios. El control negativo es una ejecución que deja un archivo obsoleto, que la entrada rechaza. Etiqueta de la afirmación: permitido por la implementación.)*"
 
 #: lessons/study-guides/concepts/state-and-control-beyond-variables.md:162
 msgctxt "s-4082f515b2f4-0099"
@@ -545,4 +545,4 @@ msgstr "[Contador de programa](⟦DEST_0001⟧) (Wikipedia): el registro detrás
 #: lessons/study-guides/concepts/state-and-control-beyond-variables.md:167
 msgctxt "s-1287c4364d0c-0103"
 msgid "[Continuation](⟦DEST_0001⟧) (Wikipedia): the idea that \"the rest of the computation\" can be stored as a value."
-msgstr "[Continuación](⟦DEST_0001⟧) (Wikipedia): la idea de que \"el resto de la computación\" puede guardarse como un valor."
+msgstr "[Continuación](⟦DEST_0001⟧) (Wikipedia, en inglés): la idea de que \"el resto de la computación\" puede guardarse como un valor."

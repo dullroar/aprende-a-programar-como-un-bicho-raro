@@ -1,6 +1,6 @@
 # Problemas superados
 
-Qué se interpuso en el camino de cada enfoque y cómo lo sorteó. Cada fila nace de un obstáculo que alguien encontró de verdad; la mayoría están documentadas en la sección "Gotchas worth knowing" de la entrada.
+Qué se interpuso en el camino de cada enfoque y cómo lo sorteó. Cada fila nace de un obstáculo que alguien encontró de verdad; la mayoría están documentadas en la sección "Trampas que conviene conocer" de la entrada.
 
 Las filas están agrupadas por el *tipo* de obstáculo, así que puedes leer un mismo tema en muchos lenguajes. El orden va de afuera hacia adentro: primero la forma del programa, luego dónde vive su estado, luego su flujo de control, luego cuándo se ejecutan las cosas, luego los límites del anfitrión y por último cómo se hace visible el fallo. Dentro de cada grupo, las filas siguen el orden en que se encontraron.
 
@@ -31,14 +31,14 @@ Algunos lenguajes no tienen variables, o tienen un lugar para ellas que no sirve
 | `forth-weird` | Sin variables ni palabras de bucle | Estado en la pila; `>in` rebobinado como contador de programa; la bandera (-1/0) como máscara | El estado propio del intérprete es accesible |
 | **GNU Make** | Sin aritmética, sin bucle, sin `$(shell)` | Números como listas de `x`; reejecución con `include` de makefiles generados | Reiniciar es un bucle |
 | **Regex de Perl** | Las sentencias no pueden vivir en un patrón | Bloques de código `(?{ })` y `(??{ })`; variables de paquete con `local` | Estado que reconoce el retroceso |
-| **pcre2grep** | No hay variables en el patrón y los callouts no buscan `PATH` | El estado vive en SQLite; rutas absolutas a los programas | Externaliza el estado |
+| **pcre2grep** | No hay variables en el patrón y los *callouts* (llamadas de salida) no buscan `PATH` | El estado vive en SQLite; rutas absolutas a los programas | Externaliza el estado |
 | **Regex de .NET** | Una regex no tiene contador | Grupos de equilibrio: una pila de capturas | Una pila es un contador |
 | **sed** | Sin aritmética y sin variables | Marcas de conteo, un registro de desplazamiento codificado como texto, reglas de sustitución | Un algoritmo de Markov calcula |
 | **m4** | Una cadena de texto que crece, en un lenguaje sin variables | `defn` devuelve el texto de una macro, así que una macro se redefine como ella misma más otro fragmento | El estado puede ser texto que se reescribe a sí mismo |
 | **find** | Sin variables, sin aritmética y sin contador | Los nombres y las rutas guardan el estado: un directorio es una hora, y su nombre es el último dígito o las horas que quedan. Los patrones `-path` cuentan al coincidir con `/0/` tantas veces como haga falta | El sistema de archivos es la memoria |
 | `ed-weird` | `ed` no tiene aritmética ni números | Los números son filas de marcas `x`: sumar es unir dos líneas, y las reglas de reescritura convierten las marcas en dígitos | Elige la representación que tus operaciones puedan cambiar |
 | `ex-weird` | Ex tampoco tiene aritmética | Una marca es un registro, y una dirección (`'t+17k t`) es la suma. Una cinta de líneas numeradas guarda los totales decimales | El propio estado del editor (marcas, línea actual) es memoria |
-| `tar-gnu-weird` | Un comando que tar ejecuta en cada punto de control no tiene memoria entre llamadas | Una fila de SQLite guarda los registros y una transacción es una transición | Guarda el estado de la máquina fuera de la función de devolución de llamada (*callback*), que es una función que pasas a otro programa para que la ejecute más tarde |
+| `tar-gnu-weird` | Un comando que tar ejecuta en cada punto de control no tiene memoria entre llamadas | Una fila de SQLite guarda los registros y una transacción es una transición | Guarda el estado de la máquina fuera de la retrollamada (*callback*), que es una función que pasas a otro programa para que la ejecute más tarde |
 | `javascript-weird` | No debería existir ninguna variable que otro código pueda cambiar | Tres clausuras (*closures*, funciones que recuerdan las variables de su entorno): cada una guarda su estado en variables capturadas a las que solo ella puede acceder | Una clausura es estado privado con una función asociada |
 
 ## ¿No hay bucle? Construye el flujo de control con otra cosa
@@ -93,7 +93,7 @@ Ancho de los enteros, precisión de las marcas de tiempo, comportamiento del opt
 | **GNU Make** | Las marcas de tiempo imprecisas de WSL hicieron que un archivo de estado reescrito pareciera no haber cambiado | Un archivo nuevo por pasada: "falta" frente a "presente" no deja lugar a dudas | No confíes en mtime para el estado |
 | **GNU Make / CMake** | `wt.exe` trata `;` como su propio separador de subcomandos | Las líneas de comando no contienen `;` | Conoce las reglas de separadores del anfitrión |
 | **CMake** | Sin cuantificador `{n}`, *lookahead* ni referencia inversa | Prueba literal de 41-`x`; el sujeto y el patrón se reconstruyen a partir de las capturas del último paso | Trabaja dentro de los límites de la regex más débil |
-| **PCRE2** | El optimizador puede omitir los callouts; el JIT no los admite | `PCRE2_NO_AUTO_POSSESS`, `_NO_START_OPTIMIZE`, `_NO_DOTSTAR_ANCHOR`; sin JIT | Conoce lo que el optimizador puede omitir |
+| **PCRE2** | El optimizador puede omitir los *callouts*; el JIT no los admite | `PCRE2_NO_AUTO_POSSESS`, `_NO_START_OPTIMIZE`, `_NO_DOTSTAR_ANCHOR`; sin JIT | Conoce lo que el optimizador puede omitir |
 | **sed** | Un temporizador sin reloj | Una expresión regular con retroceso catastrófico, calibrada para unos 50 ms por cuadro | Los precipicios de rendimiento son un recurso |
 | **Lisp** | SBCL no tiene una función de semana ISO, y una escrita a mano puede ser incorrecta cerca del Año Nuevo | La aritmética del calendario se escribió a mano y se comprobó con `date(1)` en 22 fechas límite, y después con `isocalendar` de Python en 1 139 fechas | Verifica un algoritmo con un oráculo independiente |
 | **m4** | `eval` es de 32 bits, así que el `16807 * seed` de un generador se desborda sin avisar (`2147483647*4` es `-4`) | Park-Miller con el truco de Schrage mantiene cada valor intermedio en 32 bits; verificado contra Python en 20 000 valores generados | Conoce el ancho de tus enteros |
@@ -118,7 +118,7 @@ Una acrobacia solo es una lección si puedes saber cuándo falla y si una prueba
 
 | Enfoque | El obstáculo | Cómo se superó | Qué enseña |
 | --- | --- | --- | --- |
-| **PCRE2** | Un error de callout podría confundirse con "sin coincidencia" | Devuelve `PCRE2_ERROR_CALLOUT`, no `-1` | Haz que un fallo se distinga del éxito por fallo |
+| **PCRE2** | Un error de *callout* podría confundirse con "sin coincidencia" | Devuelve `PCRE2_ERROR_CALLOUT`, no `-1` | Haz que un fallo se distinga del éxito por fallo |
 | **sed** | La semilla de solo ceros dejaría atascado el registro | Se reemplazó dentro del script | Trata como casos especiales tus puntos fijos |
 | `lisp-weird` | La nota de cierre decía primero "6 métodos", al contar el método `:around` | Cuenta solo los métodos cuyos calificadores son `(or)` | La introspección informa de lo que pides, no de lo que querías decir |
 | `awk-weird` | Un archivo finito deja un último registro vacío, que se contaría como una tarjeta | `RT == "" { next }` | Protege el borde de un flujo |

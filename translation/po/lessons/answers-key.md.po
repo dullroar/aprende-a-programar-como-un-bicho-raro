@@ -10,7 +10,7 @@ msgstr ""
 #: lessons/answers-key.md:1
 msgctxt "s-c0dd4061bb00-0000"
 msgid "Answer key"
-msgstr "Clave de respuestas"
+msgstr "Solucionario"
 
 #: lessons/answers-key.md:3
 msgctxt "s-9eae0e6e9b43-0001"
@@ -134,7 +134,7 @@ msgstr "**¿Por qué solo (b)?** La posición de análisis es un contador de pro
 #: lessons/answers-key.md:70
 msgctxt "s-f163fae749c3-0024"
 msgid "B4. Make: remove the no-op, and override the clock"
-msgstr "B4. Make: elimina la operación nula y reemplaza el reloj"
+msgstr "B4. Make: quita la operación sin efecto y sobrescribe el reloj"
 
 #: lessons/answers-key.md:72
 msgctxt "s-17d81dca9bed-0025"
@@ -178,7 +178,7 @@ msgstr "⟦CODE_0001⟧ descarta solo el encabezado y *tres* líneas de genes. P
 #: lessons/answers-key.md:99
 msgctxt "s-b799b7d57c85-0032"
 msgid "On the laptop used for the 2026-11-16 rerun the recursion filled the container's 2 GB memory limit first, so the run ended with ⟦CODE_0001⟧ (exit 137) after about 2,000 lines instead of the timeout. Either way it never reaches ⟦CODE_0002⟧; which one you see depends on the machine."
-msgstr "En la computadora portátil usada para la nueva ejecución del 2026-11-16, la recursión llenó primero el límite de memoria de 2 GB del contenedor. Por eso la ejecución terminó con ⟦CODE_0001⟧ (salida 137) tras unas 2,000 líneas, en vez de agotar el tiempo. En ambos casos nunca llega a ⟦CODE_0002⟧; cuál observas depende de la máquina."
+msgstr "En la computadora portátil usada para la nueva ejecución del 2026-11-16, la recursión llenó primero el límite de memoria de 2 GB del contenedor. Por eso la ejecución terminó con ⟦CODE_0001⟧ (salida 137) tras unas 2000 líneas, en vez de agotar el tiempo. En ambos casos nunca llega a ⟦CODE_0002⟧; cuál observas depende de la máquina."
 
 #: lessons/answers-key.md:101
 msgctxt "s-480e41197a9d-0033"
@@ -247,12 +247,12 @@ msgstr "Por eso la entrada .NET debe *devolver true*, mientras que las entradas 
 #: lessons/answers-key.md:140
 msgctxt "s-4e44eacad9ef-0045"
 msgid "**pcre2grep:** ⟦CODE_0001⟧ starts a callout program with ⟦CODE_0002⟧ and ⟦CODE_0003⟧, which does not search ⟦CODE_0004⟧. A bare ⟦CODE_0005⟧ fails to start, which the engine treats exactly like a callout that returned non-zero, i.e. a vetoed branch. The run prints **nothing**, exits 0 and writes no rows."
-msgstr "**pcre2grep:** ⟦CODE_0001⟧ inicia un programa de callout con ⟦CODE_0002⟧ y ⟦CODE_0003⟧, que no busca en ⟦CODE_0004⟧. Un ⟦CODE_0005⟧ sin más no logra iniciarse. El motor lo trata igual que un callout que devolvió un valor distinto de cero: una rama vetada. La ejecución no imprime **nada**, sale con 0 y no escribe filas."
+msgstr "**pcre2grep:** ⟦CODE_0001⟧ inicia un programa de *callout* (llamada de salida) con ⟦CODE_0002⟧ y ⟦CODE_0003⟧, que no busca en ⟦CODE_0004⟧. Un ⟦CODE_0005⟧ sin más no logra iniciarse. El motor lo trata igual que un *callout* que devolvió un valor distinto de cero: una rama vetada. La ejecución no imprime **nada**, sale con 0 y no escribe filas."
 
 #: lessons/answers-key.md:141
 msgctxt "s-42f68bb80625-0046"
 msgid "**Contrast (three sentences):** In Perl, ⟦CODE_0001⟧ variables unwind on backtracking but ⟦CODE_0002⟧s and ⟦CODE_0003⟧s already happened, so the work survives a failed match. In the C PCRE2 entry, state lives in a host struct and the completion callout closes the TSV before deliberate failure. In the .NET entry, failed-match captures are unavailable to the host, so its report has zero card rows."
-msgstr "**Contraste (tres frases):** En Perl, las variables ⟦CODE_0001⟧ se deshacen durante el retroceso, pero los ⟦CODE_0002⟧ y ⟦CODE_0003⟧ ya ocurrieron, así que el trabajo sobrevive a una coincidencia fallida. En la entrada C de PCRE2, el estado vive en una estructura del anfitrión y el callout de finalización cierra el TSV antes del fallo deliberado. En la entrada .NET, el anfitrión no dispone de las capturas de una coincidencia fallida, así que su informe tiene cero filas de tarjetas."
+msgstr "**Contraste (tres frases):** En Perl, las variables ⟦CODE_0001⟧ se deshacen durante el retroceso, pero los ⟦CODE_0002⟧ y ⟦CODE_0003⟧ ya ocurrieron, así que el trabajo sobrevive a una coincidencia fallida. En la entrada C de PCRE2, el estado vive en una estructura del anfitrión y el *callout* de finalización cierra el TSV antes del fallo deliberado. En la entrada .NET, el anfitrión no dispone de las capturas de una coincidencia fallida, así que su informe tiene cero filas de tarjetas."
 
 #: lessons/answers-key.md:143
 msgctxt "s-daac4fb9908d-0047"
@@ -397,7 +397,7 @@ msgstr ""
 #: lessons/answers-key.md:245
 msgctxt "s-c04578a1f4cb-0069"
 msgid "B14. find: rig the dice"
-msgstr "B14. find: carga los dados"
+msgstr "B14. find: manipula los dados"
 
 #: lessons/answers-key.md:247
 msgctxt "s-0e0af817f5ba-0070"
@@ -464,8 +464,8 @@ msgid ""
 "4. The payload is zeros, and the only other bytes are the member's header (a name and some numbers; 74 non-zero bytes in the test run). Nothing reads the content for its meaning. Only the size counts, because the size decides how many records tar writes."
 msgstr ""
 "Con 45 tics la máquina alcanza 45 horas de trabajo, pero la tercera tarjeta necesita el tic 46. Imprime las dos tarjetas cerradas (⟦CODE_0001⟧, ⟦CODE_0002⟧), informa ⟦CODE_0003⟧ y sale con 3. Con 46 tics termina: tres tarjetas, total 46, salida 0.\n"
-"2. ⟦CODE_0004⟧: 92 registros, una función de devolución de llamada cada dos registros, así que hay 46 funciones de devolución de llamada y la ejecución termina. ⟦CODE_0005⟧: 45 funciones de devolución de llamada y se atasca. ⟦CODE_0006⟧ es el número de registro, así que el último valor de la ejecución terminada es 92 y ⟦CODE_0007⟧ lo muestra. La máquina ha contado 46 horas. El script de comprobación lo expresa así: último ⟦CODE_0008⟧ = tics x K.\n"
-"3. 260 bloques con ⟦CODE_0009⟧ son 65 registros, así que hay ⟦CODE_0010⟧ tics. Las mismas tres tarjetas, un total de 46 y 65 - 46 = 19 tics inactivos. La cinta tiene 65 × 2,048 = 133,120 bytes.\n"
+"2. ⟦CODE_0004⟧: 92 registros, una retrollamada (*callback*) cada dos registros, así que hay 46 retrollamadas y la ejecución termina. ⟦CODE_0005⟧: 45 retrollamadas y se atasca. ⟦CODE_0006⟧ es el número de registro, así que el último valor de la ejecución terminada es 92 y ⟦CODE_0007⟧ lo muestra. La máquina ha contado 46 horas. El script de comprobación lo expresa así: último ⟦CODE_0008⟧ = tics x K.\n"
+"3. 260 bloques con ⟦CODE_0009⟧ son 65 registros, así que hay ⟦CODE_0010⟧ tics. Las mismas tres tarjetas, un total de 46 y 65 - 46 = 19 tics inactivos. La cinta tiene 65 × 2048 = 133 120 bytes.\n"
 "4. La carga útil son ceros y los únicos otros bytes son los de la cabecera del miembro (un nombre y algunos números; 74 bytes distintos de cero en la ejecución de prueba). Nada lee el contenido por su significado. Solo cuenta el tamaño, porque decide cuántos registros escribe tar."
 
 #: lessons/answers-key.md:280
@@ -482,7 +482,7 @@ msgid ""
 msgstr ""
 "⟦CODE_0001⟧: cinco tarjetas de 10 horas, totales 10, 20, 30, 40, 50. La ejecución continúa en 40, porque 40 no es más de 40. La quinta tarjeta recibe la categoría de la línea 5, ⟦CODE_0002⟧ (la lista de categorías es ⟦DNT_0003⟧, ⟦DNT_0004⟧, ⟦DNT_0005⟧, ⟦DNT_0006⟧, ⟦DNT_0007⟧). ⟦CODE_0008⟧: tres tarjetas de 19 horas, 19, 38, 57.\n"
 "2. ⟦CODE_0009⟧ son 13 horas por tarjeta. Con ⟦CODE_0010⟧: 13, 26, 39, 52, cuatro tarjetas. Con ⟦CODE_0011⟧: 13, 26, 39, tres tarjetas, porque 39 es más de 30 y la barra se convierte en un signo de exclamación. ⟦CODE_0012⟧ pasa la prueba. La regla de parada es la expresión regular sobre las marcas.\n"
-"3. La salida tiene una quinta línea, ⟦CODE_0013⟧. En la tarjeta 4 el total es 52, así que la línea del libro de registro tiene un ⟦CODE_0014⟧. La tarjeta 5 se une a ella, la regla Dead reescribe la línea unida como ⟦CODE_0015⟧ más las marcas y las reglas decimales imprimen el total. Con la limpieza activa ⟦CODE_0016⟧ la elimina. **Características:** el paso 1 es la tabla de reescritura y el direccionamiento (una cantidad distinta de marcas); el paso 2 es un intervalo de expresión regular; el paso 3 es ⟦CODE_0017⟧ con ⟦CODE_0018⟧."
+"3. La salida tiene una quinta línea, ⟦CODE_0013⟧. En la tarjeta 4 el total es 52, así que la línea del libro mayor tiene un ⟦CODE_0014⟧. La tarjeta 5 se une a ella, la regla Dead reescribe la línea unida como ⟦CODE_0015⟧ más las marcas y las reglas decimales imprimen el total. Con la limpieza activa ⟦CODE_0016⟧ la elimina. **Características:** el paso 1 es la tabla de reescritura y el direccionamiento (una cantidad distinta de marcas); el paso 2 es un intervalo de expresión regular; el paso 3 es ⟦CODE_0017⟧ con ⟦CODE_0018⟧."
 
 #: lessons/answers-key.md:286
 msgctxt "s-49c5349ef8b3-0081"
@@ -614,7 +614,7 @@ msgstr "Ejemplo de comparación para Haskell: ⟦CODE_0001⟧ idiomático es una
 #: lessons/answers-key.md:330
 msgctxt "s-f31c1544dec8-0100"
 msgid "Forth is the instructive exception: the weird version is *shorter* because it deletes the ⟦CODE_0001⟧s and the word that updates them, trading them for stack discipline."
-msgstr "Forth es la excepción instructiva: la versión rara es *más corta* porque elimina las ⟦CODE_0001⟧ y la palabra que las actualiza, a cambio de disciplina de pila."
+msgstr "Forth es la excepción instructiva: la versión rara es *más corta* porque elimina las declaraciones ⟦CODE_0001⟧ y la palabra que las actualiza, a cambio de disciplina de pila."
 
 #: lessons/answers-key.md:332
 msgctxt "s-96c52627a3bf-0101"

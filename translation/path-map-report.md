@@ -2,9 +2,9 @@
 
 ## Summary
 
-- English paths in the map: 502
+- English paths in the map: 495
 - Renamed (file or folder): 68
-- Kept: 434
+- Kept: 427
 - Folders renamed: 6
 - Problems: 0
 
@@ -19,14 +19,13 @@
 | `gradle` | `gradle` | kept: keep-list tree gradle/ |
 | `lessons` | `lessons` | kept: holds pinned file lessons/.gitattributes |
 | `lessons/book` | `book` | kept: keep-list tree lessons/book/ |
-| `lessons/book/__pycache__` | `__pycache__` | kept: keep-list tree lessons/book/ |
 | `lessons/book/diagrams` | `diagrams` | kept: keep-list tree lessons/book/ |
 | `lessons/cs` | `informatica` | renamed |
 | `lessons/cs-source` | `cs-source` | kept: keep-list tree lessons/cs-source/ |
 | `lessons/cs-source/chapters` | `chapters` | kept: keep-list tree lessons/cs-source/ |
 | `lessons/cs-source/concepts` | `concepts` | kept: keep-list tree lessons/cs-source/ |
 | `lessons/cs-source/roles` | `roles` | kept: keep-list tree lessons/cs-source/ |
-| `lessons/curriculum` | `plan-de-estudios` | renamed |
+| `lessons/curriculum` | `programa-del-curso` | renamed |
 | `lessons/languages` | `lenguajes` | renamed |
 | `lessons/solutions` | `solutions` | kept: keep-list tree lessons/solutions/ |
 | `lessons/solutions/awk-port` | `awk-port` | kept: keep-list tree lessons/solutions/ |
@@ -58,10 +57,8 @@ Folders below `src/`, `sandbox/` and `gradle/` are kept (frozen trees) and are n
 | `aprende-a-programar-como-un-bicho-raro.epub` | (same) | kept | tooling or archival file: name kept (moves only with a renamed folder) |
 | `aprende-a-programar-como-un-bicho-raro.pdf` | (same) | kept | tooling or archival file: name kept (moves only with a renamed folder) |
 | `build.gradle` | (same) | kept | frozen: byte lock covers it |
-| `curriculum.epub` | (same) | kept | tooling or archival file: name kept (moves only with a renamed folder) |
-| `curriculum.pdf` | (same) | kept | tooling or archival file: name kept (moves only with a renamed folder) |
 | `docs/My Code Challenge.pdf` | (same) | kept | tooling or archival file: name kept (moves only with a renamed folder) |
-| `docs/curriculum.md` | `docs/plan-de-estudios.md` | renamed | renamed |
+| `docs/curriculum.md` | `docs/programa-del-curso.md` | renamed | renamed |
 | `docs/images/modern-wpf-demo.png` | (same) | kept | tooling or archival file: name kept (moves only with a renamed folder) |
 | `docs/images/stacked-bar-ragged-query.png` | (same) | kept | tooling or archival file: name kept (moves only with a renamed folder) |
 | `docs/images/xaml-demo.png` | (same) | kept | tooling or archival file: name kept (moves only with a renamed folder) |
@@ -72,10 +69,6 @@ Folders below `src/`, `sandbox/` and `gradle/` are kept (frozen trees) and are n
 | `gradlew` | (same) | kept | frozen: byte lock covers it |
 | `gradlew.bat` | (same) | kept | frozen: byte lock covers it |
 | `house-style.md` | `guia-de-estilo.md` | renamed | renamed |
-| `learn-programming-the-weird-way-study-guides.epub` | (same) | kept | tooling or archival file: name kept (moves only with a renamed folder) |
-| `learn-programming-the-weird-way-study-guides.pdf` | (same) | kept | tooling or archival file: name kept (moves only with a renamed folder) |
-| `learn-programming-the-weird-way.epub` | (same) | kept | tooling or archival file: name kept (moves only with a renamed folder) |
-| `learn-programming-the-weird-way.pdf` | (same) | kept | tooling or archival file: name kept (moves only with a renamed folder) |
 | `lessons/.gitattributes` | (same) | kept | frozen: byte lock covers it |
 | `lessons/README.md` | (same) | kept | keep-list: README.md is the folder landing page (the folder may move) |
 | `lessons/answers-key.md` | `lessons/respuestas.md` | renamed | renamed |
@@ -83,7 +76,6 @@ Folders below `src/`, `sandbox/` and `gradle/` are kept (frozen trees) and are n
 | `lessons/book/.gitignore` | (same) | kept | frozen: byte lock covers it |
 | `lessons/book/README.md` | (same) | kept | keep-list tree lessons/book/: build tree (frozen package files and tooling); maintainer docs only |
 | `lessons/book/VERSIONS.md` | (same) | kept | keep-list tree lessons/book/: build tree (frozen package files and tooling); maintainer docs only |
-| `lessons/book/__pycache__/build.cpython-312.pyc` | (same) | kept | frozen: byte lock covers it |
 | `lessons/book/book.css` | (same) | kept | keep-list tree lessons/book/: build tree (frozen package files and tooling); maintainer docs only |
 | `lessons/book/build.py` | (same) | kept | keep-list tree lessons/book/: build tree (frozen package files and tooling); maintainer docs only |
 | `lessons/book/chapters.txt` | (same) | kept | keep-list tree lessons/book/: build tree (frozen package files and tooling); maintainer docs only |
@@ -235,9 +227,9 @@ Folders below `src/`, `sandbox/` and `gradle/` are kept (frozen trees) and are n
 | `lessons/cs/09-comparative-case-studies.md` | `lessons/informatica/09-casos-de-estudio-comparativos.md` | renamed | renamed |
 | `lessons/cs/10-events-callbacks-and-reactive-control-flow.md` | `lessons/informatica/10-eventos-retrollamadas-y-flujo-de-control-reactivo.md` | renamed | renamed |
 | `lessons/cs/README.md` | `lessons/informatica/README.md` | renamed | keep-list: README.md is the folder landing page (the folder may move); folder renamed |
-| `lessons/curriculum/build.py` | `lessons/plan-de-estudios/build.py` | renamed | tooling or archival file: name kept (moves only with a renamed folder); folder renamed |
-| `lessons/curriculum/front-matter.md` | `lessons/plan-de-estudios/preliminares.md` | renamed | renamed |
-| `lessons/curriculum/metadata.yaml` | `lessons/plan-de-estudios/metadata.yaml` | renamed | tooling or archival file: name kept (moves only with a renamed folder); folder renamed |
+| `lessons/curriculum/build.py` | `lessons/programa-del-curso/build.py` | renamed | tooling or archival file: name kept (moves only with a renamed folder); folder renamed |
+| `lessons/curriculum/front-matter.md` | `lessons/programa-del-curso/preliminares.md` | renamed | renamed |
+| `lessons/curriculum/metadata.yaml` | `lessons/programa-del-curso/metadata.yaml` | renamed | tooling or archival file: name kept (moves only with a renamed folder); folder renamed |
 | `lessons/exercises.md` | (same) | kept | reference closure: lessons/tools/verify-exercises.sh (frozen) mentions it |
 | `lessons/front-matter.md` | `lessons/preliminares.md` | renamed | renamed |
 | `lessons/goals.md` | `lessons/objetivos.md` | renamed | renamed |
@@ -299,8 +291,8 @@ Folders below `src/`, `sandbox/` and `gradle/` are kept (frozen trees) and are n
 | `lessons/tools/run-in-sandbox.sh` | (same) | kept | frozen: byte lock covers it |
 | `lessons/tools/verify-exercises.sh` | (same) | kept | frozen: byte lock covers it |
 | `lessons/tools/verify-windows.ps1` | (same) | kept | frozen: byte lock covers it |
-| `plan-de-estudios.epub` | (same) | kept | tooling or archival file: name kept (moves only with a renamed folder) |
-| `plan-de-estudios.pdf` | (same) | kept | tooling or archival file: name kept (moves only with a renamed folder) |
+| `programa-del-curso.epub` | (same) | kept | tooling or archival file: name kept (moves only with a renamed folder) |
+| `programa-del-curso.pdf` | (same) | kept | tooling or archival file: name kept (moves only with a renamed folder) |
 | `sandbox/.gitattributes` | (same) | kept | frozen: byte lock covers it |
 | `sandbox/README.md` | (same) | kept | keep-list tree sandbox/: frozen sandbox scripts |
 | `sandbox/container/Dockerfile` | (same) | kept | frozen: byte lock covers it |

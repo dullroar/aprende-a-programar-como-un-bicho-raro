@@ -1,17 +1,17 @@
 ---
 id: v01-cold-read
-status: pending
-depends_on: [b02-pdf-check]
+status: done
+depends_on: [c23-pdf-findings]
 touches:
   - review/cold-read-*.md
   - plans/v4-es-2/records/v01-cold-read.md
   - plans/v4-es-2/steps/v01-cold-read.md
 lane: none
 gate: ls review/cold-read-*.md > /dev/null && test -s plans/v4-es-2/records/v01-cold-read.md && grep -q '^reader-model: ' plans/v4-es-2/records/v01-cold-read.md && grep -q '^pages-read: ' plans/v4-es-2/records/v01-cold-read.md
-agent: claude
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+agent: operator
+claimed_by: operator
+claimed_at: "2026-12-01T16:01:20Z"
+evidence: gate passed 2026-12-01 (operator step, driver-verified)
 ---
 # A model that did not work on the text reads the three PDFs cold
 

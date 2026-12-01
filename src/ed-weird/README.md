@@ -63,16 +63,16 @@ flowchart TD
     A["Lanzador: cinco dígitos aleatorios se convierten en el búfer de ed, una línea por tarjeta"] --> B["Tablas de reescritura: las direcciones de línea añaden categorías; un dígito se convierte en horas como marcas"]
     B --> C["Añade una línea de libro mayor encima de la primera tarjeta"]
     C --> D{{"g: ¿hay otra línea de tarjeta que visitar?"}}
-    D -->|sí| E["Copia el registro de arriba, une, fusiona las marcas: sumar es escribir marcas una al lado de otra"]
+    D -->|Sí| E["Copia el registro de arriba, une, fusiona las marcas: sumar es escribir marcas una al lado de otra"]
     E --> F["Sustituciones con guarda: 41 o más marcas convierten la barra en !, una tarjeta después de ! pasa a ser Dead"]
     F --> D
-    D -->|no| G["Elimina las líneas Dead y Start, pasa las marcas a decimal, imprime las filas"]
+    D -->|No| G["Elimina las líneas Dead y Start, pasa las marcas a decimal, imprime las filas"]
     G --> H["El lanzador carga las filas en SQLite"]
 ```
 
 **Qué muestra:** `ed` tiene un solo bucle (el comando global `g`) y no tiene `if`. Una sustitución que no encuentra nada que reemplazar no hace nada; por eso cada sustitución con guarda significa "si la línea tiene este patrón, reescríbela". El estado es texto: marcas que se añaden al escribirlas una junto a otra.
 
-**Por qué importa este mecanismo:** la regla de parada es una expresión regular sobre el registro (41 marcas o más) y se ejecuta *después* de escribir la tarjeta, así que la tarjeta del cruce se conserva. `!`, que la regla escribe, es un estado que leen las tarjetas posteriores. Es toda la memoria de "estamos por encima".
+**Por qué importa este mecanismo:** la regla de parada es una expresión regular sobre el registro (41 marcas o más) y se ejecuta *después* de escribir la tarjeta, así que la tarjeta del cruce se conserva. `!`, que la regla escribe, es un estado que leen las tarjetas posteriores. Es toda la memoria de "ya pasamos del tope".
 
 ## Cómo funciona el truco
 
@@ -82,7 +82,7 @@ Lee [`timecards.ed`](timecards.ed) de principio a fin. Tiene seis pasos.
 |---|---|---|
 | 1. Categorías | `1s/^/Reuniones /`, `2s/^/Programación /` y así sucesivamente | **Direcciones.** La línea 1 es la primera tarjeta. El orden de las categorías es el orden de los números de línea |
 | 2. Horas | `g/x7$/s/7$/xxxxxxx/`: diez reglas, una por dígito | **Una tabla de reescritura.** El dígito 7 se convierte en las horas `17` y diecisiete marcas (diez más siete) |
-| 3. El libro de cuentas | `0a`, luego `Start 0\|` | **Entrada de datos de texto.** Una línea encima de la primera tarjeta que dice "el total hasta ahora es nada" |
+| 3. El libro mayor | `0a`, luego `Start 0\|` | **Entrada de datos de texto.** Una línea encima de la primera tarjeta que dice "el total hasta ahora es nada" |
 | 4. La ejecución | Un comando `g` sobre las líneas de las tarjetas | **El comando global.** El único bucle del programa es el propio de ed |
 | 5. Limpieza | `g/^Dead /d`, `g/^Start /d` | **Eliminar líneas** que coinciden con un patrón |
 | 6. Decimales | `g/[\|!]x\{50\}/s/[\|!]x\{50\}/ 5/` y así sucesivamente | **Una tabla de reescritura** otra vez: cincuenta marcas se convierten en el dígito 5 |
@@ -137,7 +137,7 @@ El lanzador, [`timecards.sh`](timecards.sh), tiene cuatro tareas: generar cinco 
 - **ed escribe sus errores en la salida estándar.** Con `H` como primer comando, un comando fallido imprime `?` y luego un motivo. Ambos van a stdout, así que el lanzador comprueba el estado de salida de ed (1 si hay un error). Un `?` suelto en las filas haría fallar la carga de la base de datos.
 - **`Newline appended` también va a stdout.** Si el archivo del búfer no termina con un salto de línea, ed lo avisa en stdout incluso con `-s`. El lanzador agrega el salto de línea.
 - **GNU ed permite `!` en una lista de comandos. Nosotros no lo usamos.** El manual dice "se permite cualquier comando, excepto `g`, `G`, `v` y `V`", así que un escape al intérprete de comandos (*shell*, el programa que ejecuta comandos del sistema) funcionaría dentro de una lista global. Usar uno convertiría esto en un programa del intérprete de comandos. La comprobación lo prohíbe.
-- **Las posiciones importan.** `-t.` y `-,.j` llegan al libro de registro por posición: es la línea justo encima de la tarjeta. Si algo pusiera otra línea entre las dos, todos los totales serían incorrectos. Por eso la línea del libro de registro se crea antes de que empiece la ejecución, y por eso las tarjetas muertas permanecen en su lugar hasta la limpieza.
+- **Las posiciones importan.** `-t.` y `-,.j` llegan al libro de registro por posición: es la línea justo encima de la tarjeta. Si algo pusiera otra línea entre las dos, todos los totales serían incorrectos. Por eso la línea del libro mayor se crea antes de que empiece la ejecución, y por eso las tarjetas muertas permanecen en su lugar hasta la limpieza.
 - **Unario es lento.** Los totales son cadenas de texto de hasta 59 marcas. Un millón serían un millón de caracteres.
 - **Los dados son del lanzador.** La aleatoriedad es lo único que ed no puede hacer, así que es lo único que hace el lanzador.
 

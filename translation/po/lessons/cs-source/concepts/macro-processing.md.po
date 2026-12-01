@@ -91,7 +91,7 @@ msgstr "Salida de texto simple"
 #: lessons/cs-source/concepts/macro-processing.md:15
 msgctxt "s-8a798890fe93-0009"
 msgid "yes"
-msgstr "sí"
+msgstr "Sí"
 
 #: lessons/cs-source/concepts/macro-processing.md:15
 msgctxt "s-dd956f3b26ad-0010"
@@ -158,4 +158,4 @@ msgstr "[M4 (lenguaje de programación)](⟦DEST_0001⟧)) (Wikipedia)"
 #: lessons/cs-source/concepts/macro-processing.md:28
 msgctxt "s-e78c8f669c41-0018"
 msgid "[Hygienic macro](⟦DEST_0001⟧) (Wikipedia)"
-msgstr "[Macro higiénica](⟦DEST_0001⟧) (Wikipedia)"
+msgstr "[Macro higiénica](⟦DEST_0001⟧) (Wikipedia, en inglés)"

@@ -29,5 +29,5 @@ El `return` normal de `save` y `process` nunca se ejecuta. La excepción sale de
 
 **Lee más:**
 
-- [Manejo de excepciones](https://en.wikipedia.org/wiki/Exception_handling) (Wikipedia)
-- [Sistema de fallo rápido](https://en.wikipedia.org/wiki/Fail-fast_system) (Wikipedia)
+- [Manejo de excepciones](https://es.wikipedia.org/wiki/Manejo_de_excepciones) (Wikipedia)
+- [Sistema de fallo rápido](https://en.wikipedia.org/wiki/Fail-fast_system) (Wikipedia, en inglés)

@@ -10,7 +10,7 @@ msgstr ""
 #: lessons/study-guides/concepts/comparative-machine-design.md:1
 msgctxt "s-933c476258c9-0000"
 msgid "Comparative machine design study guide"
-msgstr "Guía de estudio de diseño comparado de máquinas"
+msgstr "Guía de estudio de diseño comparativo de máquinas"
 
 #: lessons/study-guides/concepts/comparative-machine-design.md:3
 msgctxt "s-4e718de9279e-0001"
@@ -47,7 +47,7 @@ msgstr ""
 #: lessons/study-guides/concepts/comparative-machine-design.md:16
 msgctxt "s-5923d7822338-0005"
 msgid "**Scope limits.** The guide compares; it does not re-teach each entry. It uses facts checked in the language guides and the concept guides. Its sources are [Comparative case studies](⟦DEST_0001⟧) and [Solution patterns](⟦DEST_0002⟧)."
-msgstr "**Límites del alcance.** La guía compara, pero no vuelve a enseñar cada entrada. Usa hechos comprobados en las guías de lenguaje y en las guías de concepto. Sus fuentes son [Casos de estudio comparados](⟦DEST_0001⟧) y [Patrones de solución](⟦DEST_0002⟧)."
+msgstr "**Límites del alcance.** La guía compara, pero no vuelve a enseñar cada entrada. Usa hechos comprobados en las guías de lenguaje y en las guías de concepto. Sus fuentes son [Casos de estudio comparativos](⟦DEST_0001⟧) y [Por patrón de solución](⟦DEST_0002⟧)."
 
 #: lessons/study-guides/concepts/comparative-machine-design.md:18
 msgctxt "s-d5bfdd7d989d-0006"
@@ -57,7 +57,7 @@ msgstr "Antes de empezar"
 #: lessons/study-guides/concepts/comparative-machine-design.md:20
 msgctxt "s-4e19cf22f47a-0007"
 msgid "**Safety model.** The cards are fictional **⟦DNT_0001⟧** data. Programs can write to local scratch files or databases and can start processes. Read the source first and run it in the sandbox first. Work on copies ([Running things safely](⟦DEST_0002⟧)). Comparing entries means running several: run them one at a time, and use a scratch data folder."
-msgstr "**Modelo de seguridad.** Las tarjetas son datos ficticios marcados con **⟦DNT_0001⟧**. Los programas pueden escribir en archivos o bases de datos locales de prueba y pueden iniciar procesos. Lee primero el código fuente y ejecútalo antes en un entorno aislado (*sandbox*) que limita el acceso al sistema anfitrión. Trabaja con copias ([Ejecutar cosas con seguridad](⟦DEST_0002⟧)). Comparar entradas implica ejecutar varias: ejecútalas una a una y usa un directorio de datos de prueba."
+msgstr "**Modelo de seguridad.** Las tarjetas son datos ficticios marcados con **⟦DNT_0001⟧**. Los programas pueden escribir en archivos o bases de datos locales de prueba y pueden iniciar procesos. Lee primero el código fuente y ejecútalo antes en un entorno aislado (*sandbox*) que limita el acceso al sistema anfitrión. Trabaja con copias ([Ejecutar con seguridad](⟦DEST_0002⟧)). Comparar entradas implica ejecutar varias: ejecútalas una a una y usa un directorio de datos de prueba."
 
 #: lessons/study-guides/concepts/comparative-machine-design.md:22
 msgctxt "s-13b02ebaaf19-0008"
@@ -202,7 +202,7 @@ msgstr "**Qué lo detiene.** Una bandera, una ausencia (ningún archivo, ninguna
 #: lessons/study-guides/concepts/comparative-machine-design.md:76
 msgctxt "s-f5454e815291-0036"
 msgid "**What commits.** Some entries commit all cards together, while others save at each step. PCRE2 callouts write the TSV during the match; the .NET host writes its TSV from the returned captures. pcre2grep uses separate SQLite processes. The regex verb ⟦CODE_0001⟧ rules out backtracking retries. SQLite transactions belong to the helper."
-msgstr "**Qué confirma.** Algunas entradas confirman todas las tarjetas juntas, y otras guardan en cada paso. Los callouts de PCRE2 escriben el TSV durante la coincidencia. El anfitrión de .NET escribe su TSV a partir de las capturas devueltas. pcre2grep usa procesos de SQLite separados. El verbo de expresión regular ⟦CODE_0001⟧ descarta los reintentos por retroceso. Las transacciones de SQLite pertenecen a la función auxiliar."
+msgstr "**Qué confirma.** Algunas entradas confirman todas las tarjetas juntas, y otras guardan en cada paso. Los *callouts* (llamadas de salida) de PCRE2 escriben el TSV durante la coincidencia. El anfitrión de .NET escribe su TSV a partir de las capturas devueltas. pcre2grep usa procesos de SQLite separados. El verbo de expresión regular ⟦CODE_0001⟧ descarta los reintentos por retroceso. Las transacciones de SQLite pertenecen a la función auxiliar."
 
 #: lessons/study-guides/concepts/comparative-machine-design.md:82
 msgctxt "s-8fe60b74bf09-0037"
@@ -382,7 +382,7 @@ msgstr "⟦SEP_0004⟧ ⟦CODE_0001⟧ ⟦SEP_0005⟧ ⟦CODE_0002⟧ ⟦SEP_000
 #: lessons/study-guides/concepts/comparative-machine-design.md:122
 msgctxt "s-37249990eb17-0072"
 msgid "⟦SEP_0002⟧ ⟦CODE_0001⟧ ⟦SEP_0003⟧ one pattern with callouts ⟦SEP_0004⟧ a C struct ⟦SEP_0005⟧ the quantifier ⟦SEP_0006⟧"
-msgstr "⟦SEP_0002⟧ ⟦CODE_0001⟧ ⟦SEP_0003⟧ un patrón con callouts ⟦SEP_0004⟧ una estructura de C ⟦SEP_0005⟧ el cuantificador ⟦SEP_0006⟧"
+msgstr "⟦SEP_0002⟧ ⟦CODE_0001⟧ ⟦SEP_0003⟧ un patrón con *callouts* ⟦SEP_0004⟧ una estructura de C ⟦SEP_0005⟧ el cuantificador ⟦SEP_0006⟧"
 
 #: lessons/study-guides/concepts/comparative-machine-design.md:123
 msgctxt "s-7027c323a7ec-0073"
@@ -477,7 +477,7 @@ msgstr "⟦SEP_0003⟧ ⟦CODE_0001⟧ ⟦SEP_0004⟧ un punto de control ⟦SEP
 #: lessons/study-guides/concepts/comparative-machine-design.md:143
 msgctxt "s-111add5d0a82-0091"
 msgid "⟦SEP_0003⟧ ⟦CODE_0001⟧ ⟦SEP_0004⟧ the engine's next pass ⟦SEP_0005⟧ ⟦CODE_0002⟧ returns 1 ⟦SEP_0006⟧ callouts write ⟦SEP_0007⟧ callout log (gate 0, 0, 0, then 1) ⟦SEP_0008⟧"
-msgstr "⟦SEP_0003⟧ ⟦CODE_0001⟧ ⟦SEP_0004⟧ la siguiente pasada del motor ⟦SEP_0005⟧ ⟦CODE_0002⟧ devuelve 1 ⟦SEP_0006⟧ los callouts escriben ⟦SEP_0007⟧ registro de callouts (compuerta 0, 0, 0 y luego 1) ⟦SEP_0008⟧"
+msgstr "⟦SEP_0003⟧ ⟦CODE_0001⟧ ⟦SEP_0004⟧ la siguiente pasada del motor ⟦SEP_0005⟧ ⟦CODE_0002⟧ devuelve 1 ⟦SEP_0006⟧ los *callouts* escriben ⟦SEP_0007⟧ registro de *callouts* (compuerta 0, 0, 0 y luego 1) ⟦SEP_0008⟧"
 
 #: lessons/study-guides/concepts/comparative-machine-design.md:144
 msgctxt "s-b8d44ff0808d-0092"
@@ -552,7 +552,7 @@ msgstr "⟦SEP_0014⟧ Ciclo ⟦SEP_0015⟧ ⟦CODE_0001⟧, ⟦CODE_0002⟧, �
 #: lessons/study-guides/concepts/comparative-machine-design.md:163
 msgctxt "s-1ae80519b4d8-0106"
 msgid "The probability was one run in 10,000, so none of this was visible in ordinary testing. The entries' own checks had accepted \"four entries\" as a legitimate stop, so they passed. Only the shared checker caught the case. The lesson stands after the fix: a specification and its checks must agree *at the edge*, and the way to make them agree is a test that *forces* the edge. That is what each new ⟦CODE_0001⟧ does."
-msgstr "La probabilidad era de una ejecución en 10,000, así que nada de esto se veía en las pruebas ordinarias. Las verificaciones propias de las entradas aceptaban \"cuatro entradas\" como una parada legítima, así que pasaban. Solo el verificador compartido detectó el caso. La lección sigue en pie tras la corrección: una especificación y sus verificaciones deben coincidir *en el borde*. La forma de lograrlo es una prueba que *fuerce* el borde. Eso hace cada nuevo ⟦CODE_0001⟧."
+msgstr "La probabilidad era de una ejecución en 10 000, así que nada de esto se veía en las pruebas ordinarias. Las verificaciones propias de las entradas aceptaban \"cuatro entradas\" como una parada legítima, así que pasaban. Solo el verificador compartido detectó el caso. La lección sigue en pie tras la corrección: una especificación y sus verificaciones deben coincidir *en el borde*. La forma de lograrlo es una prueba que *fuerce* el borde. Eso hace cada nuevo ⟦CODE_0001⟧."
 
 #: lessons/study-guides/concepts/comparative-machine-design.md:165
 msgctxt "s-405c1b857089-0107"
@@ -660,9 +660,9 @@ msgid "⟦SEP_0003⟧ In ⟦CODE_0001⟧, a total of 40 admits a next insert ⟦
 msgstr "⟦SEP_0003⟧ En ⟦CODE_0001⟧, un total de 40 admite una inserción siguiente ⟦SEP_0004⟧ **garantizado** por la comparación de enteros en el disparador ⟦SEP_0005⟧ El disparador evalúa ⟦CODE_0002⟧. La cadena de disparadores y su transacción tienen sus propios requisitos previos. ⟦SEP_0006⟧"
 
 #: lessons/study-guides/concepts/comparative-machine-design.md:196
-msgctxt "s-5f6ce3caea56-0128"
-msgid "⟦SEP_0003⟧ Three entries share the stop-rule label \"accidentally exploited\" because of a specific observed behavior (Make's remake, CMake's ⟦CODE_0001⟧, ed's silent ⟦CODE_0002⟧) ⟦SEP_0004⟧ **accidentally exploited** ⟦SEP_0005⟧ Each is observed, not promised. ⟦SEP_0006⟧"
-msgstr "⟦SEP_0003⟧ Tres entradas comparten la etiqueta de regla de parada \"aprovechado por accidente\" por un comportamiento observado concreto (la reconstrucción de Make, ⟦CODE_0001⟧ de CMake, el ⟦CODE_0002⟧ silencioso de ed) ⟦SEP_0004⟧ **aprovechado por accidente** ⟦SEP_0005⟧ Cada uno se observa, no se promete. ⟦SEP_0006⟧"
+msgctxt "s-bbc4535a3a04-0128"
+msgid "⟦SEP_0003⟧ Three entries share the stop-rule label \"accidentally exploited\" because of a specific observed behavior (Make's use of the remake as a loop, CMake's ⟦CODE_0001⟧, ed's silent ⟦CODE_0002⟧) ⟦SEP_0004⟧ **accidentally exploited** ⟦SEP_0005⟧ Each is observed, not promised. The GNU Make manual documents the remake itself. The use of it as a loop is the accident. ⟦SEP_0006⟧"
+msgstr "⟦SEP_0003⟧ Tres entradas comparten la etiqueta de regla de parada \"aprovechado por accidente\". Se basan en un comportamiento observado concreto (el uso de la reconstrucción de Make como bucle, ⟦CODE_0001⟧ de CMake, el ⟦CODE_0002⟧ silencioso de ed) ⟦SEP_0004⟧ **aprovechado por accidente** ⟦SEP_0005⟧ Cada uno se observa, no se promete. El manual de GNU Make documenta la reconstrucción en sí. Usarla como bucle es el accidente. ⟦SEP_0006⟧"
 
 #: lessons/study-guides/concepts/comparative-machine-design.md:197
 msgctxt "s-e4140d1a9794-0129"
@@ -732,7 +732,7 @@ msgstr "**Qué se promete.** [Portabilidad, abstracción y costo](⟦DEST_0001�
 #: lessons/study-guides/concepts/comparative-machine-design.md:214
 msgctxt "s-5f1f4b91fa68-0142"
 msgid "**In the book.** [Comparative case studies](⟦DEST_0001⟧), including the table of every entry at a glance, and [Solution patterns](⟦DEST_0002⟧), in particular [Control state outside variables](⟦DEST_0003⟧) and [Programs stored as data](⟦DEST_0004⟧)."
-msgstr "**En el libro.** [Casos de estudio comparados](⟦DEST_0001⟧), con la tabla de todas las entradas de un vistazo, y [Patrones de solución](⟦DEST_0002⟧), en particular [Estado de control fuera de las variables](⟦DEST_0003⟧) y [Programas guardados como datos](⟦DEST_0004⟧)."
+msgstr "**En el libro.** [Casos de estudio comparativos](⟦DEST_0001⟧), con la tabla de todas las entradas de un vistazo, y [Por patrón de solución](⟦DEST_0002⟧), en particular [Estado de control fuera de las variables](⟦DEST_0003⟧) y [Programas guardados como datos](⟦DEST_0004⟧)."
 
 #: lessons/study-guides/concepts/comparative-machine-design.md:216
 msgctxt "s-50944288ce61-0143"
@@ -765,12 +765,12 @@ msgstr "Lecturas adicionales"
 #: lessons/study-guides/concepts/comparative-machine-design.md:227
 msgctxt "s-ce2b0425ee11-0147"
 msgid "[Comparative case studies](⟦DEST_0001⟧) (this book): the role tables and the table of every entry at a glance."
-msgstr "[Casos de estudio comparados](⟦DEST_0001⟧) (este libro): las tablas de papeles y la tabla de todas las entradas de un vistazo."
+msgstr "[Casos de estudio comparativos](⟦DEST_0001⟧) (este libro): las tablas de papeles y la tabla de todas las entradas de un vistazo."
 
 #: lessons/study-guides/concepts/comparative-machine-design.md:228
 msgctxt "s-992dd171fe76-0148"
 msgid "[Solution patterns](⟦DEST_0001⟧) (this book): mechanisms grouped across languages."
-msgstr "[Patrones de solución](⟦DEST_0001⟧) (este libro): mecanismos agrupados entre lenguajes."
+msgstr "[Por patrón de solución](⟦DEST_0001⟧) (este libro): mecanismos agrupados entre lenguajes."
 
 #: lessons/study-guides/concepts/comparative-machine-design.md:229
 msgctxt "s-6386e7c3ef5d-0149"
@@ -780,4 +780,4 @@ msgstr "[Completitud de Turing](⟦DEST_0001⟧) (Wikipedia): qué significa \"p
 #: lessons/study-guides/concepts/comparative-machine-design.md:230
 msgctxt "s-d3594eb9a42b-0150"
 msgid "[Transition system](⟦DEST_0001⟧) (Wikipedia): the formal reading of \"state plus allowed step\"."
-msgstr "[Sistema de transiciones](⟦DEST_0001⟧) (Wikipedia): la lectura formal de \"estado más paso permitido\"."
+msgstr "[Sistema de transiciones](⟦DEST_0001⟧) (Wikipedia, en inglés): la lectura formal de \"estado más paso permitido\"."

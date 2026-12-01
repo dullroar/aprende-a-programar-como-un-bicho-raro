@@ -47,8 +47,8 @@ msgid "# TEXT as an SQL string literal: doubling the quotes is the whole rule."
 msgstr "# TEXT como literal de cadena SQL: duplicar las comillas es toda la regla."
 
 msgctxt "L37"
-msgid "# 10..19.  rand() is in [0,1), so int() of it times 10 is 0..9."
-msgstr "# 10..19.  rand() está en [0,1), así que int() de eso por 10 da 0..9."
+msgid "# 10..19.  rand() is in [0,1), so int(rand() * 10) is 0..9."
+msgstr "# 10..19.  rand() está en [0,1), así que int(rand() * 10) da 0..9."
 
 msgctxt "L42"
 msgid "# One tab-separated row.  Assigning to a field rebuilds $0 joined with OFS,"

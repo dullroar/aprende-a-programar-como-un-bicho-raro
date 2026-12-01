@@ -10,5 +10,5 @@ Una abstracción oculta detalles para que puedas pensar a un nivel más alto. Un
 
 **Lee más:**
 
-- [Abstracción con fugas](https://en.wikipedia.org/wiki/Leaky_abstraction) (Wikipedia)
-- [Abstracción (informática)](https://en.wikipedia.org/wiki/Abstraction_(computer_science)) (Wikipedia)
+- [Abstracción con fugas](https://en.wikipedia.org/wiki/Leaky_abstraction) (Wikipedia, en inglés)
+- [Abstracción (informática)](https://es.wikipedia.org/wiki/Abstracci%C3%B3n_(inform%C3%A1tica)) (Wikipedia)

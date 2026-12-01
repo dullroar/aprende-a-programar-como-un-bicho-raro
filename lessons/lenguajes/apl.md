@@ -6,6 +6,12 @@ Para una ruta de lectura avanzada con trazas y experimentos, consulta la [guía 
 
 APL tiene una página propia porque es la excepción de todo el repositorio. Todos los demás lenguajes de aquí se construyeron para *ejecutar* programas. APL nació como una forma de *describirlos*.
 
+**Al terminar esta lección, podrás:**
+
+- Leer la entrada ordinaria de APL como operaciones sobre arreglos completos y decir qué reemplaza a su bucle.
+- Explicar cómo una función que escribe a su sucesora guarda un programa como datos.
+- Nombrar los riesgos del código generado: el ámbito dinámico, un fallo estructural silencioso y `⍎` sobre texto ensamblado como forma de inyección.
+
 ## APL se pensó para la pizarra
 
 Kenneth Iverson ideó la notación a finales de la década de 1950. La publicó en *A Programming Language* (1962) para escribir algoritmos y, como es bien sabido, para especificar la arquitectura de las computadoras. Primero fue un **lenguaje de diseño**. Las implementaciones llegaron después, cuando la gente se dio cuenta de que la notación se podía ejecutar. Ese origen explica todo lo raro que tiene:
@@ -24,7 +30,7 @@ El resumen honesto: APL es una notación para *pensar* asombrosamente buena y un
 
 ## El pensamiento en arreglos reemplaza al flujo de control (`apl`)
 
-### Contempla la monstruosidad
+### Contempla el engendro
 
 ```bash
 sandbox/container/run-image.sh src/apl
@@ -47,18 +53,18 @@ Lee cada una de derecha a izquierda.
 
 1. **Sortea todo desde el principio.** `5⍴10` son cinco dieces, `?` tira cada uno y `10-⎕IO` los desplaza al rango de 10 a 19 horas. ¿Por qué cinco? Cada tarjeta vale al menos 10, así que cinco suman siempre al menos 50. Cinco es una *cota que nunca puede quedarse corta*, no un número de repeticiones del bucle.
 2. **Aplica la regla de parada como datos.** `+\Drawn` es el total acumulado; `40≥` lo convierte en `1 1 0 0 ...`; `+/` cuenta los 1; `1+` suma la tarjeta que cruza; `↑⍨` toma esa cantidad.
-3. **Deriva el resto.** `⍴` *recicla* cuando el argumento derecho es más corto que el destino, así que cuatro nombres de categoría llenan un espacio por cada tarjeta conservada, hasta cinco. El quinto espacio, si lo hay, vuelve a recibir `Meetings`.
+3. **Deriva el resto.** `⍴` *recicla* cuando el argumento derecho es más corto que el destino, así que cuatro nombres de categoría llenan un espacio por cada tarjeta conservada, hasta cinco. El quinto espacio, si lo hay, vuelve a recibir `Reuniones`.
 
 ### ¿Qué acabamos de aprender?
 
 - Un bucle con condición de parada puede reemplazarse por **el cálculo de un prefijo de una secuencia precalculada.** El [`span` sobre una lista perezosa](haskell.md) de Haskell hace lo mismo con evaluación perezosa en lugar de una cota. Los dos lenguajes discrepan sobre *cuándo* se crea la lista y coinciden en *qué* es.
 - `⎕IO` (origen de los índices) es un ajuste a nivel del lenguaje. La entrada directa nunca lo da por sentado; la rara fija `⎕IO←0` y depende de él.
 
-Etiquetas: el comportamiento de las primitivas de arreglos es **garantizado**. El comportamiento de `⎕FIO` (E/S de archivos) y de los significados de `⊃`/`↑` es **permitido por la implementación** y varía según el intérprete. En los intérpretes de la familia APL2 (GNU APL), `⊃` *revela* y `↑` es "primero"; Dyalog los intercambia.
+Etiquetas: el comportamiento de las primitivas de arreglos está **garantizado**. El comportamiento de `⎕FIO` (E/S de archivos) y de los significados de `⊃`/`↑` es **permitido por la implementación** y varía según el intérprete. En los intérpretes de la familia APL2 (GNU APL), `⊃` *revela* y `↑` es "primero"; Dyalog los intercambia.
 
 ## Funciones que se modifican a sí mismas (`apl-weird`)
 
-### Contempla la monstruosidad
+### Contempla el engendro
 
 ```bash
 sandbox/container/run-image.sh src/apl-weird
@@ -72,7 +78,7 @@ Mira [`apl-weird/timecards.apl` L51-54](../../src/apl-weird/timecards.apl#L51-L5
 
 ```apl
 Genes←('N←',⍕N+1) ('C←',⍕4|C+1) ('H←',⍕D) ('T←',⍕T+D)
-Alive←40≥T                                       ⍝ 1 until the total passes 40
+Alive←40≥T                                       ⍝ 1 hasta que el total pasa de 40
 Kid←⎕FX Alive/(⊂'Card',(⍕N+1),Locals),Genes,5↓⊂[1]⎕CR 'Card',⍕N
 ⍎Alive/'Card',⍕N+1
 ```
@@ -91,12 +97,12 @@ El estado del programa no está en variables. **Está en el texto del programa.*
 - **Una recursión puede ser una cadena de funciones distintas** en lugar de una función que se llama a sí misma.
 - **Comprimir es un condicional.** `0/x` está vacío y `1/x` es `x`. "Si" es una multiplicación por un booleano.
 
-### Haz esto en producción y estás despedido
+### Haz esto en producción y te despiden
 
 - **Ámbito dinámico.** Los locales de APL son visibles para todo lo que se *llama* desde la función. Cada tarjeta generada debe declarar `N;C;H;T;...` ([L36](../../src/apl-weird/timecards.apl#L36) `Locals`) o los genes de un hijo sobrescribirían los de su padre.
 - **Fallo estructural silencioso.** La propia anécdota de guerra del README: el primer borrador descartó cuatro líneas en lugar de cinco al copiar el cuerpo. Por eso cada hijo conservaba la línea `T←H` de su padre y reiniciaba el total acumulado. La regla de parada nunca se activó y el programa recursionó hasta que lo mataron. Por esa razón [`check.sh`](../../src/apl-weird/check.sh) se ejecuta bajo `timeout`.
 - **Sin independencia de `⎕IO`**: la versión rara depende de `⎕IO←0`.
-- **Debugging y seguridad.** El comportamiento que depende de código fuente generado deja sin efecto a las herramientas estáticas; `⍎` sobre texto ensamblado es la forma clásica de inyección. (Aquí, todo valor es un número que calculó el programa.)
+- **Depuración y seguridad.** El comportamiento que depende de código fuente generado deja sin efecto a las herramientas estáticas; `⍎` sobre texto ensamblado es la forma clásica de inyección. (Aquí, todo valor es un número que calculó el programa.)
 
 Usos legítimos: metaprogramación, exploración interactiva y generación de código, donde el modelo de espacio de trabajo de APL (funciones como datos editables) es una fortaleza real.
 
@@ -104,7 +110,7 @@ Usos legítimos: metaprogramación, exploración interactiva y generación de c�
 
 Consulta los [ejercicios](../exercises.md#b6-apl-la-reescritura-del-error-por-uno-verificada).
 
-## Rarezas
+## Peculiaridades
 
 - **Glifos.** `⎕` debe ser una caja vacía (se llama "quad"). Si otros símbolos aparecen como cajas, tu fuente no tiene el rango de APL. Funcionan DejaVu Sans Mono y APL385 Unicode; los programas de Windows no usan las fuentes instaladas dentro de WSL.
 - **Semilla.** GNU APL inicia cada sesión con `⎕RL` en 16807, así que sin una semilla cada ejecución sortearía las mismas tarjetas ([`apl` L19](../../src/apl/timecards.apl)).
@@ -123,7 +129,7 @@ Ambas entradas son APL y ninguna es idiomática en el sentido que le da un progr
 La primera no es una idea terrible; así piensan en realidad los programadores de APL. La segunda se vuelve razonable cuando generas código a partir de datos en un entorno diseñado para ello. Y como notación de *diseño*, el verdadero hogar de APL, fue razonable desde el principio: se pensó para describir el cálculo en una pizarra, mucho antes de que alguien lo ejecutara.
 
 <!-- BEGIN GENERATED program-flow:languages/apl.md -->
-## Cómo corre cada programa
+## Cómo se ejecuta cada programa
 
 Cada imagen de abajo es la sección `## Flujo del programa` del README de una entrada, copiada aquí por la compilación. Muestra cómo ese programa hace el trabajo: lo que el lenguaje, el entorno de ejecución o la herramienta hacen en realidad. [La introducción](../introduccion.md#qué-hace-el-reto) muestra qué pide el reto y en qué se distinguen las entradas.
 
@@ -133,7 +139,7 @@ Desde [`apl`](../../src/apl/README.md) ([sección original](../../src/apl/README
 
 ```mermaid
 flowchart TD
-    accTitle: apl: dibuja todo primero y luego deja que los arreglos decidan dónde parar
+    accTitle: apl: saca todo primero y luego deja que los arreglos decidan dónde parar
     accDescr: Un diagrama de flujo de los datos a través de operaciones sobre arreglos completos. Se sortean cinco horas aleatorias de 10 a 19 de una sola vez. Una suma acumulada da el total después de cada tarjeta. Al comparar los totales con 40 se obtienen unos y ceros. Al sumar los unos y añadir uno se cuenta cuántas tarjetas se conservan. Al tomar esa cantidad de tarjetas de las horas sorteadas se obtienen las horas conservadas. De ellas se derivan los totales acumulados y los nombres de las categorías, remodelados a la misma longitud. Después, una función aplicada a cada número de fila guarda cada fila y muestra cada fila.
     A["Drawn: cinco horas aleatorias, de 10 a 19, sorteadas a la vez"] --> B["Suma acumulada de Drawn: el total después de cada tarjeta"]
     B --> C["Compara con 40: 1 donde el total no pasa de 40, 0 en caso contrario"]
@@ -169,8 +175,8 @@ flowchart TD
 **Por qué importa este mecanismo:** el programa se modifica a sí mismo y su estado es texto fuente: los "genes" son cuatro líneas que cada hijo recibe con valores nuevos. Una regla de parada rota no falla. Recurre sin fin, y por eso la comprobación ejecuta el programa con un límite de tiempo.
 <!-- END GENERATED program-flow:languages/apl.md -->
 
-## Las ciencias de la computación detrás de esta página
+## La informática detrás de esta página
 
 <!-- BEGIN GENERATED concepts:languages/apl.md -->
-Las ideas de ciencias de la computación detrás de esta página: [Flujo de control](../informatica/03-flujo-de-control-y-continuaciones.md#flujo-de-control), [Código automodificable](../informatica/03-flujo-de-control-y-continuaciones.md#código-automodificable), [Evaluación inmediata](../informatica/04-evaluacion-y-demanda.md#evaluación-inmediata), [Transparencia referencial](../informatica/04-evaluacion-y-demanda.md#transparencia-referencial), [Programación con arreglos](../informatica/04-evaluacion-y-demanda.md#programación-con-arreglos), [Estado](../informatica/06-estado-mas-alla-de-las-variables.md#estado), [Ámbito y enlace de nombres](../informatica/06-estado-mas-alla-de-las-variables.md#ámbito-y-enlace-de-nombres), [Homoiconicidad: código como datos](../informatica/06-estado-mas-alla-de-las-variables.md#homoiconicidad-código-como-datos), [Reflexión y metaprogramación](../informatica/06-estado-mas-alla-de-las-variables.md#reflexión-y-metaprogramación), [Serialización, deserialización y pickling de objetos](../informatica/06-estado-mas-alla-de-las-variables.md#serialización-deserialización-y-pickling-de-objetos).
+Las ideas de la informática detrás de esta página: [Flujo de control](../informatica/03-flujo-de-control-y-continuaciones.md#flujo-de-control), [Código automodificable](../informatica/03-flujo-de-control-y-continuaciones.md#código-automodificable), [Evaluación inmediata](../informatica/04-evaluacion-y-demanda.md#evaluación-inmediata), [Transparencia referencial](../informatica/04-evaluacion-y-demanda.md#transparencia-referencial), [Programación con arreglos](../informatica/04-evaluacion-y-demanda.md#programación-con-arreglos), [Estado](../informatica/06-estado-mas-alla-de-las-variables.md#estado), [Ámbito y enlace de nombres](../informatica/06-estado-mas-alla-de-las-variables.md#ámbito-y-enlace-de-nombres), [Homoiconicidad: código como datos](../informatica/06-estado-mas-alla-de-las-variables.md#homoiconicidad-código-como-datos), [Reflexión y metaprogramación](../informatica/06-estado-mas-alla-de-las-variables.md#reflexión-y-metaprogramación), [Serialización, deserialización y pickling de objetos](../informatica/06-estado-mas-alla-de-las-variables.md#serialización-deserialización-y-pickling-de-objetos).
 <!-- END GENERATED concepts:languages/apl.md -->

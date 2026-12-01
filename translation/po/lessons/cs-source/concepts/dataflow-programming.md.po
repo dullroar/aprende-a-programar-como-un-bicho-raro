@@ -85,7 +85,7 @@ msgstr "**Lee más:**"
 #: lessons/cs-source/concepts/dataflow-programming.md:29
 msgctxt "s-1db248084834-0015"
 msgid "[Dataflow programming](⟦DEST_0001⟧) (Wikipedia)"
-msgstr "[Programación por flujo de datos](⟦DEST_0001⟧) (Wikipedia)"
+msgstr "[Programación por flujo de datos](⟦DEST_0001⟧) (Wikipedia, en inglés)"
 
 #: lessons/cs-source/concepts/dataflow-programming.md:30
 msgctxt "s-b11b27f79d68-0016"

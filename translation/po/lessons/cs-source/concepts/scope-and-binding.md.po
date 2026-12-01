@@ -18,9 +18,9 @@ msgid "*Scope* is the part of a program where a name can be seen. *Binding* is t
 msgstr "El *ámbito* es la parte de un programa donde un nombre es visible. El *enlace* es la asociación entre un nombre y un valor. La mayoría de los lenguajes usa el ámbito *léxico*: el significado de un nombre depende de dónde está escrito. Algunos usan el ámbito *dinámico*: el nombre significa lo que le asignó el invocador más reciente. El ámbito dinámico puede ser útil y también peligroso. En ⟦MACRO_0001⟧ permitiría que una función reescrita sobrescribiera las variables de su función padre. Por eso cada encabezado generado vuelve a declarar sus variables locales. En Tcl, ⟦CODE_0002⟧ ejecuta código en el ámbito de otro marco de pila. ⟦MACRO_0003⟧ usa ⟦CODE_0004⟧, que indica el ámbito global. En m4 y Make todos los nombres son globales."
 
 #: lessons/cs-source/concepts/scope-and-binding.md:10
-msgctxt "s-e12c65b619d0-0002"
-msgid "Scope sets the search region for a name, and binding is the value the name resolves to"
-msgstr "El ámbito fija dónde se busca un nombre. El enlace es el valor al que remite el nombre"
+msgctxt "s-2f96866bd76c-0002"
+msgid "Scope sets the search region for a name, and binding links the name to the value it resolves to"
+msgstr "El ámbito fija dónde se busca un nombre y el enlace une el nombre con el valor al que remite"
 
 #: lessons/cs-source/concepts/scope-and-binding.md:11
 msgctxt "s-68b66de60da0-0003"

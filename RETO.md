@@ -2,18 +2,18 @@
 
 **Una sentencia, dos puntos y coma** es un reto de algoritmos ofuscados: toma un programa pequeño y corriente, impón una regla sintáctica absurda y haz que funcione de todos modos. No basta con que compile. Tiene que funcionar.
 
-Lo que empezó en C# se ha escapado a Rust, XAML en tiempo de ejecución, Java, Kotlin, Python y Go. Hay cuatro variedades de regex ejecutable: regex de código en línea de Perl, regex con callouts de PCRE2, callouts estándar de `pcre2grep` y grupos de equilibrio de .NET. Trae un lenguaje, una restricción o una característica que se use para algo que su diseñador desaconsejaría con cortesía.
+Lo que empezó en C# se ha escapado a Rust, XAML en tiempo de ejecución, Java, Kotlin, Python y Go. Hay cuatro variedades de regex ejecutable: regex de código en línea de Perl, regex con *callouts* (llamadas de salida) de PCRE2, *callouts* estándar de `pcre2grep` y grupos de equilibrio de .NET. Trae un lenguaje, una restricción o una característica que se use para algo que su diseñador desaconsejaría con cortesía.
 
 ## El reto compartido
 
-Con el sabor particular de mal juicio de tu lenguaje:
+Con el toque de mal criterio propio de tu lenguaje:
 
-- genera tarjetas de horas ficticias, de 10 a 19 horas cada una, para Meetings, Coding, Debugging o Learning;
+- genera tarjetas de horas ficticias, de 10 a 19 horas cada una, para Reuniones, Programación, Depuración o Aprendizaje;
 - sigue añadiéndolas hasta que el total acumulado pase de 40;
-- mantén toda la salida en local, claramente marcada como **DEMO ONLY**, y completamente separada del reporte real de horas; y
+- mantén toda la salida localmente, claramente marcada como **DEMO ONLY**, y completamente separada del reporte real de horas; y
 - muestra el resultado en una ventana, un navegador, una terminal o lo que tenga más sentido.
 
-El mecanismo es tuyo. La familia `for` usa un bucle sin cuerpo. Rust retuerce iteradores y clausuras (*closures*: funciones que recuerdan las variables de donde se crearon) hasta darles forma. XAML convierte el análisis sintáctico en ejecución. Las entradas de regex hacen que la coincidencia, el retroceso, los callouts o las pilas de captura hagan el trabajo pesado. Conserva el comportamiento y luego busca la manera más gloriosamente inapropiada que tu lenguaje te permita para expresarlo.
+El mecanismo es tuyo. La familia `for` usa un bucle sin cuerpo. Rust retuerce iteradores y clausuras (*closures*: funciones que recuerdan las variables de donde se crearon) hasta darles forma. XAML convierte el análisis sintáctico en ejecución. Las entradas de regex hacen que la coincidencia, el retroceso, los *callouts* o las pilas de captura hagan el trabajo pesado. Conserva el comportamiento y luego busca la manera más gloriosamente inapropiada que tu lenguaje te permita para expresarlo.
 
 ## Qué hacer y qué no
 

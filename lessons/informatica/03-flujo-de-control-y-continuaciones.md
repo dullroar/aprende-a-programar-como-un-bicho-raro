@@ -6,7 +6,13 @@ Para una lectura avanzada con trazas y experimentos, consulta la [guía de estud
 
 "¿Qué se ejecuta después?" es una de las dos preguntas básicas sobre cualquier programa. (La otra es "¿qué recuerda?", en el capítulo "Estado más allá de las variables".) La mayoría de los lenguajes la responden con un contador de programa y una pila de llamadas. La mayoría de los programadores no vuelve a pensar en ella. Las entradas de este libro guardan el control en otro lugar, de modo que puedes verlo con claridad.
 
-En COBOL, el control reside en el destino de un `GO TO` que `ALTER` puede cambiar. En Forth, reside en la posición de lectura del intérprete, `>in`, que el programa puede mover hacia atrás. En GNU Make, reside en el conjunto de archivos que existen. La compilación se reinicia cuando se vuelve a generar un makefile. En XAML, reside en el orden de los elementos del documento. Cada mecanismo es una *continuación* disfrazada: el resto del cómputo se guarda en algo distinto de un marco de pila. Este capítulo te da el vocabulario: programación estructurada, recursión, puntos fijos, corrutinas, continuaciones y código automodificable. Termina con una idea sobre *cuándo* se ejecuta el código: los relojes lógicos, que miden el tiempo contando eventos. Las entradas de tar la usan. En otro capítulo de esta parte verás los eventos, las funciones de devolución de llamada (*callback*) y el bucle de eventos, donde otro componente invoca tu código.
+En COBOL, el control reside en el destino de un `GO TO` que `ALTER` puede cambiar. En Forth, reside en la posición de lectura del intérprete, `>in`, que el programa puede mover hacia atrás. En GNU Make, reside en el conjunto de archivos que existen. La compilación se reinicia cuando se vuelve a generar un makefile. En XAML, reside en el orden de los elementos del documento. Cada mecanismo es una *continuación* disfrazada: el resto del cómputo se guarda en algo distinto de un marco de pila. Este capítulo te da el vocabulario: programación estructurada, recursión, puntos fijos, corrutinas, continuaciones y código automodificable. Termina con una idea sobre *cuándo* se ejecuta el código: los relojes lógicos, que miden el tiempo contando eventos. Las entradas de tar la usan. En otro capítulo de esta parte verás los eventos, las retrollamadas (*callback*) y el bucle de eventos, donde otro componente invoca tu código.
+
+**Al terminar este capítulo, podrás:**
+
+- Nombrar dónde guarda una entrada su control (el destino de un `GO TO`, la posición de lectura, el conjunto de archivos que existen) y trazar un paso de ese control.
+- Explicar una continuación como el resto del cómputo guardado en algo distinto de un marco de pila, y dar un ejemplo.
+- Predecir qué cambia en el paso siguiente cuando el código reescribe su propio destino de salto o cuando una compilación se reinicia.
 
 ## Flujo de control
 
@@ -17,8 +23,8 @@ El flujo de control es el orden en que se ejecutan los pasos de un programa. Los
 
 **Lee más:**
 
-- [Flujo de control](https://en.wikipedia.org/wiki/Control_flow) (Wikipedia)
-- [Grafo de flujo de control](https://en.wikipedia.org/wiki/Control-flow_graph) (Wikipedia)
+- [Flujo de control](https://es.wikipedia.org/wiki/Estructuras_de_control) (Wikipedia)
+- [Grafo de flujo de control](https://es.wikipedia.org/wiki/Grafo_de_control_de_flujo) (Wikipedia)
 
 **En este repositorio:**
 
@@ -28,11 +34,11 @@ El flujo de control es el orden en que se ejecutan los pasos de un programa. Los
 | [`awk`](../../src/awk/README.md) | AWK | demuestra | Que AWK portable puede construir registros a partir de campos y enviar su salida por una tubería, con arreglos y variables locales de parámetro para el estado. |
 | [`awk-weird`](../../src/awk-weird/README.md) | AWK | demuestra | Que una expresión regular como separador de registros convierte un flujo de bytes aleatorios en dados, y que el bucle principal implícito de awk más un patrón es un programa completo. |
 | [`cmake`](../../src/cmake/README.md) | CMake | demuestra | Que `while()` y una regex pueden formar una pequeña máquina de registros. |
-| [`cobol`](../../src/cobol/README.md) | COBOL | demuestra | Que una regla de parada se puede declarar como datos, y que la imagen de un número puede encargarse de tu redondeo. |
+| [`cobol`](../../src/cobol/README.md) | COBOL | demuestra | Que una regla de parada se puede declarar como datos, y que la cláusula PICTURE de un número puede encargarse de tu redondeo. |
 | [`cobol-weird`](../../src/cobol-weird/README.md) | COBOL | demuestra | Que un programa puede reescribir su propio flujo de control y que la programación estructurada facilita trazar esos cambios. |
 | [`find-gnu`](../../src/find-gnu/README.md) | find, SQLite | demuestra | Que los extras de GNU para find (profundidad de ruta, marcas de tiempo de los archivos, expresiones regulares y un perfilador integrado) pueden reemplazar una tabla entera de ramas, y que el optimizador de find no tiene nada que reordenar cuando cada rama termina en un efecto secundario. |
 | [`find-posix`](../../src/find-posix/README.md) | find, SQLite | demuestra | Que un recorrido de directorios puede ser un bucle y un programa: find cava el árbol que está recorriendo, y la ruta al directorio actual es toda la máquina. |
-| [`forth`](../../src/forth/README.md) | Forth | demuestra | Que un lenguaje de pila necesita un `begin ... until` y una tubería para ser un programa completo. |
+| [`forth`](../../src/forth/README.md) | Forth | demuestra | Que este programa en Forth necesita un `begin ... until` y una tubería para ser un programa completo. |
 | [`forth-weird`](../../src/forth-weird/README.md) | Forth | demuestra | Que la posición de análisis del intérprete de texto es un contador de programa si lo permites, y que la pila de datos puede ser la única memoria de un programa. |
 | [`GoChallenge1`](../../src/GoChallenge1/README.md) | Go | demuestra | Que un solo `for` de tres partes con un cuerpo vacío puede ejecutar todo el programa en Go. |
 | [`haskell-weird`](../../src/haskell-weird/README.md) | Haskell | demuestra | Que leer una lista perezosa puede dirigir un programa cuando forzar cada elemento tiene un efecto secundario. |
@@ -55,9 +61,9 @@ El flujo de control es el orden en que se ejecutan los pasos de un programa. Los
 
 **Lee más:**
 
-- [Goto](https://en.wikipedia.org/wiki/Goto) (Wikipedia)
-- [Teorema de la programación estructurada](https://en.wikipedia.org/wiki/Structured_program_theorem) (Wikipedia)
-- [Considerado perjudicial](https://en.wikipedia.org/wiki/Considered_harmful) (Wikipedia)
+- [Goto](https://es.wikipedia.org/wiki/GOTO) (Wikipedia)
+- [Teorema de la programación estructurada](https://es.wikipedia.org/wiki/Teorema_del_programa_estructurado) (Wikipedia)
+- [Considerado perjudicial](https://en.wikipedia.org/wiki/Considered_harmful) (Wikipedia, en inglés)
 
 **En este repositorio:**
 
@@ -67,15 +73,15 @@ El flujo de control es el orden en que se ejecutan los pasos de un programa. Los
 
 ## El contador de programa
 
-El contador de programa es un registro que guarda la dirección de la siguiente instrucción. Tras cada paso avanza una posición, salvo que un salto le asigne otra. Existe porque una máquina necesita saber "¿dónde estoy?". Todo intérprete tiene uno, aunque lleve otro nombre. En [`forth-weird`](../../src/forth-weird/README.md) ese papel lo cumple `>in`, la posición de lectura del intérprete de texto en la línea actual. El programa *mueve `>in` hacia atrás* para repetirse. En [`cobol-weird`](../../src/cobol-weird/README.md) es el destino de un `GO TO`.
+El contador de programa es un registro que guarda la dirección de la siguiente instrucción. Tras cada paso avanza, salvo que un salto le asigne otra. En un modelo de índice de instrucciones, avanza una posición. En una máquina con direcciones de bytes, avanza el ancho de la instrucción. `>in` avanza por el texto. Existe porque una máquina necesita saber "¿dónde estoy?". Todo intérprete tiene uno, aunque lleve otro nombre. En [`forth-weird`](../../src/forth-weird/README.md) ese papel lo cumple `>in`, la posición de lectura del intérprete de texto en la línea actual. El programa *mueve `>in` hacia atrás* para repetirse. En [`cobol-weird`](../../src/cobol-weird/README.md) es el destino de un `GO TO`.
 
 - **Usa esta idea cuando:** depures o escribas un intérprete, un depurador o una máquina virtual. En esos casos tiene sentido consultar el valor que responde a "¿dónde estoy?".
 - **Evítalo cuando:** el código común de una aplicación necesite acceder directamente al contador.
 
 **Lee más:**
 
-- [Contador de programa](https://en.wikipedia.org/wiki/Program_counter) (Wikipedia)
-- [Intérprete (informática)](https://en.wikipedia.org/wiki/Interpreter_(computing)) (Wikipedia)
+- [Contador de programa](https://es.wikipedia.org/wiki/Contador_de_programa) (Wikipedia)
+- [Intérprete (informática)](https://es.wikipedia.org/wiki/Int%C3%A9rprete_(inform%C3%A1tica)) (Wikipedia)
 
 **En este repositorio:**
 
@@ -111,9 +117,9 @@ Al descender, cada llamada pasa una instancia más pequeña del problema a la si
 
 **Lee más:**
 
-- [Recursión (informática)](https://en.wikipedia.org/wiki/Recursion_(computer_science)) (Wikipedia)
-- [Llamada de cola](https://en.wikipedia.org/wiki/Tail_call) (Wikipedia)
-- [Recursión](https://developer.mozilla.org/en-US/docs/Glossary/Recursion) (glosario de MDN)
+- [Recursión (informática)](https://es.wikipedia.org/wiki/Recursi%C3%B3n_(ciencias_de_computaci%C3%B3n)) (Wikipedia)
+- [Llamada de cola](https://en.wikipedia.org/wiki/Tail_call) (Wikipedia, en inglés)
+- [Recursión](https://developer.mozilla.org/es/docs/Glossary/Recursion) (glosario de MDN)
 
 **En este repositorio:**
 
@@ -144,8 +150,8 @@ Cada pasada aplica la misma función `f`. La ejecución se detiene cuando una pa
 
 **Lee más:**
 
-- [Iteración de punto fijo](https://en.wikipedia.org/wiki/Fixed-point_iteration) (Wikipedia)
-- [Punto fijo (matemáticas)](https://en.wikipedia.org/wiki/Fixed_point_(mathematics)) (Wikipedia)
+- [Iteración de punto fijo](https://es.wikipedia.org/wiki/M%C3%A9todo_del_punto_fijo) (Wikipedia)
+- [Punto fijo (matemáticas)](https://es.wikipedia.org/wiki/Punto_fijo) (Wikipedia)
 
 **En este repositorio:**
 
@@ -153,7 +159,7 @@ Cada pasada aplica la misma función `f`. La ejecución se detiene cuando una pa
 | --- | --- | --- | --- |
 | [`m4`](../../src/m4/README.md) | m4 | demuestra | Que un procesador de macros es un lenguaje de programación: no tiene sentencia de bucle ni variable, solo texto que se analiza de nuevo. |
 | [`make-gnu`](../../src/make-gnu/README.md) | GNU Make | demuestra | Que GNU Make puede hacer aritmética y bucles con su propia sintaxis, sin un intérprete de comandos para ninguno de los dos. Un intérprete de comandos es el programa que recibe y ejecuta los comandos que escribes. |
-| [`regex-sed`](../../src/regex-sed/README.md) | GNU sed, Regular expressions | demuestra | Que un programa puede ser una línea de texto que las sustituciones reescriben hasta que ninguna se aplique: un algoritmo de Markov, con una expresión regular de retroceso catastrófico como reloj. |
+| [`regex-sed`](../../src/regex-sed/README.md) | GNU sed, Expresiones regulares | demuestra | Que un programa puede ser una línea de texto que las sustituciones reescriben hasta que ninguna se aplique: un algoritmo de Markov, con una expresión regular de retroceso catastrófico como reloj. |
 
 ## Corrutinas
 
@@ -186,7 +192,7 @@ El control cambia solo cuando una corrutina lo cede, así que solo se ejecuta un
 
 **Lee más:**
 
-- [Corrutina](https://en.wikipedia.org/wiki/Coroutine) (Wikipedia)
+- [Corrutina](https://es.wikipedia.org/wiki/Corrutina) (Wikipedia)
 - [Iteradores y generadores](04-evaluacion-y-demanda.md#iteradores-y-generadores) en "Evaluación y demanda"
 
 **En este repositorio:**
@@ -215,16 +221,16 @@ flowchart TB
     end
 ```
 
-A la izquierda, el punto de retorno queda oculto en la pila de quien llama. La función llamada no puede nombrarlo. A la derecha es un valor, `K`, que se puede guardar, pasar y usar después (o nunca). El destino mutable de `GO TO` en COBOL, `>in` en Forth y el estado de reinicio de Make son *analogías* del control guardado fuera de la pila de llamadas. Ninguno captura una continuación de primera clase. Una función de devolución de llamada (*callback*) común o una clausura (*closure*) tampoco lo son.
+A la izquierda, el punto de retorno queda oculto en la pila de quien llama. La función llamada no puede nombrarlo. A la derecha es un valor, `K`, que se puede guardar, pasar y usar después (o nunca). El destino mutable de `GO TO` en COBOL, `>in` en Forth y el estado de reinicio de Make son *analogías* del control guardado fuera de la pila de llamadas. Ninguno captura una continuación de primera clase. Una retrollamada (*callback*) común o una clausura (*closure*) tampoco lo son.
 
-- **Úsala cuando:** escribas un compilador, una biblioteca asíncrona o un marco de trabajo web con funciones de devolución de llamada.
-- **Evítala cuando:** programes a mano en un lenguaje sin llamadas de cola. El código se vuelve una serie de funciones de devolución de llamada anidadas. La pila crece.
+- **Úsala cuando:** escribas un compilador, una biblioteca asíncrona o un marco de trabajo web con retrollamadas.
+- **Evítala cuando:** programes a mano en un lenguaje sin llamadas de cola. El código se vuelve una serie de retrollamadas anidadas. La pila crece.
 
 **Lee más:**
 
-- [Continuación](https://en.wikipedia.org/wiki/Continuation) (Wikipedia)
-- [Estilo de paso de continuaciones](https://en.wikipedia.org/wiki/Continuation-passing_style) (Wikipedia)
-- [Llamada con la continuación actual](https://en.wikipedia.org/wiki/Call-with-current-continuation) (Wikipedia)
+- [Continuación](https://en.wikipedia.org/wiki/Continuation) (Wikipedia, en inglés)
+- [Estilo de paso de continuaciones](https://es.wikipedia.org/wiki/Continuation-passing_style) (Wikipedia)
+- [Llamada con la continuación actual](https://en.wikipedia.org/wiki/Call-with-current-continuation) (Wikipedia, en inglés)
 
 **En este repositorio:**
 
@@ -245,8 +251,8 @@ El código automodificable cambia sus propias instrucciones mientras se ejecuta.
 
 **Lee más:**
 
-- [Código automodificable](https://en.wikipedia.org/wiki/Self-modifying_code) (Wikipedia)
-- [Compilación en tiempo de ejecución](https://en.wikipedia.org/wiki/Just-in-time_compilation) (Wikipedia)
+- [Código automodificable](https://es.wikipedia.org/wiki/C%C3%B3digo_mutante) (Wikipedia)
+- [Compilación en tiempo de ejecución](https://es.wikipedia.org/wiki/Compilaci%C3%B3n_en_tiempo_de_ejecuci%C3%B3n) (Wikipedia)
 
 **En este repositorio:**
 
@@ -267,8 +273,8 @@ En [`tar-gnu-weird`](../../src/tar-gnu-weird/README.md), un punto de control de 
 
 **Lee más:**
 
-- [Reloj lógico](https://en.wikipedia.org/wiki/Logical_clock) (Wikipedia)
-- [Marca de tiempo de Lamport](https://en.wikipedia.org/wiki/Lamport_timestamp) (Wikipedia)
+- [Reloj lógico](https://en.wikipedia.org/wiki/Logical_clock) (Wikipedia, en inglés)
+- [Marca de tiempo de Lamport](https://es.wikipedia.org/wiki/Tiempos_l%C3%B3gicos_de_Lamport) (Wikipedia)
 
 **En este repositorio:**
 

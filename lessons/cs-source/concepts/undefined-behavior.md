@@ -8,8 +8,8 @@ Los estándares usan tres palabras distintas para decir "el estándar no lo dice
 - **Úsalo cuando:** leas un estándar: averigua en qué tipo de "no especificado" te estás apoyando.
 - **Evita depender de él.** Herramientas como AddressSanitizer pueden detectar parte del comportamiento indefinido de C y C++ durante la ejecución.
 
-**Más información:**
+**Lee más:**
 
-- [Comportamiento indefinido](https://en.wikipedia.org/wiki/Undefined_behavior) (Wikipedia)
-- [Comportamiento no especificado](https://en.wikipedia.org/wiki/Unspecified_behavior) (Wikipedia)
-- [AddressSanitizer](https://en.wikipedia.org/wiki/AddressSanitizer) (Wikipedia)
+- [Comportamiento indefinido](https://es.wikipedia.org/wiki/Comportamiento_indefinido) (Wikipedia)
+- [Comportamiento no especificado](https://en.wikipedia.org/wiki/Unspecified_behavior) (Wikipedia, en inglés)
+- [AddressSanitizer](https://en.wikipedia.org/wiki/AddressSanitizer) (Wikipedia, en inglés)

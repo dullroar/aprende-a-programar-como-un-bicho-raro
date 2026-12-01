@@ -10,26 +10,26 @@ Estos programas escriben archivos e inician procesos. No ejecutes en tu propia m
 
 | Quieres... | Comando (desde la raíz del repositorio) | Dónde se ejecuta |
 | --- | --- | --- |
-| **Mira** cómo se ejecuta una entrada de Linux | `sandbox/container/run-image.sh <folder>` | Docker: sin red, raíz de solo lectura, usuario `nobody`, límites, tiempo de espera |
-| Ejecuta la **propia verificación** de una entrada | `sandbox/run.sh <folder>` | Imagen Docker con las herramientas, carpeta copiada en un tmpfs |
-| Ejecuta **cualquier comando** en ese modo restringido, con las variables de entorno | `lessons/tools/run-in-sandbox.sh [-e NAME=VALUE] <folder> <command...>` | el mismo modo restringido, sobre una copia privada de la carpeta |
-| Ejecuta una entrada **Windows/WPF** | `sandbox\windows\run.ps1 <folder>` | Windows Sandbox: una máquina virtual desechable con la red desactivada |
+| **Ver** cómo se ejecuta una entrada de Linux | `sandbox/container/run-image.sh <folder>` | Docker: sin red, raíz de solo lectura, usuario `nobody`, límites, tiempo de espera |
+| Ejecutar la **propia verificación** de una entrada | `sandbox/run.sh <folder>` | Imagen Docker con las herramientas, carpeta copiada en un tmpfs |
+| Ejecutar **cualquier comando** en ese modo restringido, con las variables de entorno | `lessons/tools/run-in-sandbox.sh [-e NAME=VALUE] <folder> <command...>` | el mismo modo restringido, sobre una copia privada de la carpeta |
+| Ejecutar una entrada **Windows/WPF** | `sandbox\windows\run.ps1 <folder>` | Windows Sandbox: una máquina virtual desechable con la red desactivada |
 
 `<folder>` puede ser cualquier carpeta, no solo una dentro de `src/`. **Trabaja sobre una copia** para que tu copia de trabajo se mantenga limpia:
 
 ```bash
-WORK=$(mktemp -d)                  # a scratch folder
-cp -r src/cobol-weird "$WORK/"     # then edit $WORK/cobol-weird/... and run the commands on that folder
+WORK=$(mktemp -d)                  # una carpeta temporal
+cp -r src/cobol-weird "$WORK/"     # luego edita $WORK/cobol-weird/... y ejecuta los comandos en esa carpeta
 ```
 
 (`run-image.sh` da a su imagen de Docker el nombre de la carpeta, así que conserva el nombre de la carpeta.)
 
 Reglas básicas:
 
-1. **Datos DEMO ONLY.** Nada se conecta a un sistema real de control horario, y tu ejercicio tampoco debe hacerlo.
+1. **Datos DEMO ONLY.** Nada se conecta a un sistema real de registro de horas, y tu ejercicio tampoco debe hacerlo.
 2. **Se espera que los ejercicios de ruptura fallen en el propio `check.sh` de una entrada.** Ese es el objetivo: la comprobación demostró que la restricción era real.
 3. **Los tiempos de espera agotados son resultados.** Algunas rupturas se ejecutan para siempre. Define `SANDBOX_TIMEOUT=30`; la ejecución imprime entonces `TIMEOUT after 30s` y termina con `124`.
-4. **La salida es aleatoria.** El número de filas y los totales cambian en cada ejecución. Los criterios siguientes están escritos para cumplirse en *todas* las ejecuciones, así que no compares tus números con la clave de respuestas; compara las propiedades.
+4. **La salida es aleatoria.** El número de filas y los totales cambian en cada ejecución. Los criterios siguientes están escritos para cumplirse en *todas* las ejecuciones, así que no compares tus números con el solucionario; compara las propiedades.
 
 ### El verificador compartido
 
@@ -38,7 +38,7 @@ Reglas básicas:
 ```bash
 sandbox/container/run-image.sh src/cobol-weird > out.txt 2>&1
 bash lessons/tools/check-demo.sh out.txt          # PASS: 3 rows, total 46 (limit 40)
-bash lessons/tools/check-demo.sh out.txt 50       # the same check against a limit of 50
+bash lessons/tools/check-demo.sh out.txt 50       # la misma comprobación con un límite de 50
 ```
 
 ## A. Calentamiento: predice y luego ejecuta
@@ -166,7 +166,7 @@ Criterios de aceptación:
 Criterios de aceptación:
 
 - .NET: el patrón sin mutar devuelve true, con cinco filas, un total de 50 y salida 0. El fallo forzado devuelve false, con cero filas, un total de cero y salida 1. El anfitrión sigue añadiendo el encabezado y el resumen a su TSV.
-- pcre2grep: **ninguna salida**, código de salida 0, ninguna fila; `check-demo.sh` falla. Un callout que no puede iniciarse es indistinguible de una rama vetada.
+- pcre2grep: **ninguna salida**, código de salida 0, ninguna fila; `check-demo.sh` falla. Un *callout* (llamada de salida) que no puede iniciarse es indistinguible de una rama vetada.
 - Escribe tres oraciones que contrasten qué sobrevive a una coincidencia fallida en Perl (`local` se deshace, los efectos secundarios permanecen), PCRE2 (la estructura de C persiste) y .NET (se devuelven cero capturas, y el anfitrión aun así imprime y escribe su informe vacío).
 
 ### B9. sed: observa un cálculo (verificado)
@@ -208,7 +208,7 @@ Criterios de aceptación:
 
 Criterios de aceptación:
 
-- Paso 1: las filas de tarjetas son idénticas en ambas ejecuciones (`Meetings 19`, `Coding 13`, `Debugging 16`, con totales 19, 32 y 48); solo el id de ejecución (contiene el reloj) puede diferir. Explica por qué una semilla fija produce las mismas tarjetas: el generador es una fórmula y el programa no tiene ninguna otra fuente de aleatoriedad.
+- Paso 1: las filas de tarjetas son idénticas en ambas ejecuciones (`Reuniones 19`, `Programación 13`, `Depuración 16`, con totales 19, 32 y 48); solo el id de ejecución (contiene el reloj) puede diferir. Explica por qué una semilla fija produce las mismas tarjetas: el generador es una fórmula y el programa no tiene ninguna otra fuente de aleatoriedad.
 - Paso 2: sin `-L` la ejecución termina en `TIMEOUT after 20s` (exit 124) y no imprime nada; con `-L 50` m4 se detiene con `recursion limit of 50 exceeded`, termina con un código distinto de cero y no hay ninguna línea `# committed`. Explica, en términos de *cuándo expande m4 los argumentos*, por qué los corchetes son la regla de parada.
 - Paso 3: `check-demo.sh out.txt 60` pasa.
 
@@ -237,8 +237,8 @@ Criterios de aceptación:
 
 Criterios de aceptación:
 
-- Paso 1: dos tarjetas, `Meetings 11 11`, `Coding 12 23` y `# committed total=23 entries=2`. El salto de línea final del archivo deja un último registro vacío que la regla 1 omite.
-- Paso 2: **tres** tarjetas; la tercera es `Debugging 10 33` y el resumen dice `entries=3`. Explica por qué un `RT` vacío contó como una tarjeta de 10 horas (`10 + ""`).
+- Paso 1: dos tarjetas, `Reuniones 11 11`, `Programación 12 23` y `# committed total=23 entries=2`. El salto de línea final del archivo deja un último registro vacío que la regla 1 omite.
+- Paso 2: **tres** tarjetas; la tercera es `Depuración 10 33` y el resumen dice `entries=3`. Explica por qué un `RT` vacío contó como una tarjeta de 10 horas (`10 + ""`).
 - Paso 3: aparecen el encabezado y `# committed total=0 entries=0`, sin error, con código de salida 0. Explica por qué: mawk no tiene `RT`, así que `RT == ""` es verdadero para todos los registros y la regla 1 los omite todos. Di qué enseña esto sobre el código que "parece portable" y de qué [nivel de conocimiento](introduccion.md#tres-tipos-de-conocimiento) es `RT`.
 - Paso 4: `check-demo.sh out.txt 80` pasa.
 
@@ -259,9 +259,9 @@ Criterios de aceptación:
 
 Criterios de aceptación:
 
-- Paso 1: tres tarjetas, `Meetings 19 19`, `Coding 19 38`, `Debugging 19 57` y `# committed total=57 entries=3`. Cada dado muestra el mismo grupo, así que cada tarjeta tiene 19 horas.
+- Paso 1: tres tarjetas, `Reuniones 19 19`, `Programación 19 38`, `Depuración 19 57` y `# committed total=57 entries=3`. Cada dado muestra el mismo grupo, así que cada tarjeta tiene 19 horas.
 - Paso 2: el recorrido lee el carácter anterior a `Y`. Ese carácter es `x`, del grupo `stuvwx`, el cuarto grupo, así que cada tarjeta tiene 13 horas: `13 13`, `26`, `39`, `52`. Son cuatro tarjetas, y el 39 *continúa*, porque 39 no pasa de 40. Explica por qué la regla de parada necesita aquí una cuarta tarjeta.
-- Paso 3: se descartan los dos caracteres, así que las horas son 10. Cinco tarjetas: totales de 10, 20, 30, 40 y 50. El 40 continúa (un total de exactamente 40 no pasa de 40), y la quinta tarjeta vuelve a ser `Meetings`, porque solo hay cuatro categorías.
+- Paso 3: se descartan los dos caracteres, así que las horas son 10. Cinco tarjetas: totales de 10, 20, 30, 40 y 50. El 40 continúa (un total de exactamente 40 no pasa de 40), y la quinta tarjeta vuelve a ser `Reuniones`, porque solo hay cuatro categorías.
 
 ### B15. GNU find: mueve la regla de parada, lee el perfil (verificado)
 
@@ -285,8 +285,8 @@ Criterios de aceptación:
 
 Criterios de aceptación:
 
-- Paso 1: cuatro tarjetas (`Meetings 12 12`, `Coding 12 24`, `Debugging 12 36`, `Learning 12 48`); el programa lee la quinta posición y la ignora. `check-demo.sh` pasa.
-- Paso 2: dos tarjetas (`Meetings 12 12`, `Coding 12 24`). El límite está en el archivo, así que cambiar un miembro cambió la regla de parada, y `dispatch.sh` no cambió. La traza muestra `ok` para las dos primeras tarjetas y `ignored: halted` para el resto. `check-demo.sh out.txt 20` pasa.
+- Paso 1: cuatro tarjetas (`Reuniones 12 12`, `Programación 12 24`, `Depuración 12 36`, `Aprendizaje 12 48`); el programa lee la quinta posición y la ignora. `check-demo.sh` pasa.
+- Paso 2: dos tarjetas (`Reuniones 12 12`, `Programación 12 24`). El límite está en el archivo, así que cambiar un miembro cambió la regla de parada, y `dispatch.sh` no cambió. La traza muestra `ok` para las dos primeras tarjetas y `ignored: halted` para el resto. `check-demo.sh out.txt 20` pasa.
 - Paso 3: el inspector imprime la línea `REFUSE (unknown record type)` y termina con código 4. `interpret.sh` termina con código 4 y dice que no se ejecutó nada. No existe ningún archivo `pwned`. Explica por qué `tar -xf` simple del mismo archivo comprimido tampoco lo crearía.
 - En una frase para cada uno: ¿qué paso *analizó* el programa, qué paso lo *ejecutó* y dónde estaba la frontera de confianza?
 
@@ -294,7 +294,7 @@ Criterios de aceptación:
 
 **Lección:** [tar](lenguajes/tar.md#el-archivo-es-el-reloj). **Entrada:** una copia de `src/tar-gnu-weird`.
 
-Con la semilla 42 las tarjetas son `Meetings 12`, `Coding 17` y `Debugging 17`, así que el total sube a 12, 29 y 46 horas. La ejecución necesita 46 ticks.
+Con la semilla 42 las tarjetas son `Reuniones 12`, `Programación 17` y `Depuración 17`, así que el total sube a 12, 29 y 46 horas. La ejecución necesita 46 ticks.
 
 1. **Predice** y luego ejecuta: `sh run-clock.sh --seed 42 --ticks 45` y después `--ticks 46`. Mira el estado de salida de cada una (`echo $?`).
 2. **Predice** cuántos *ticks* obtienes con `sh run-clock.sh --seed 42 --ticks 92 --interval 2` y con `--ticks 91 --interval 2`. Luego ejecuta ambos.
@@ -304,30 +304,30 @@ Con la semilla 42 las tarjetas son `Meetings 12`, `Coding 17` y `Debugging 17`, 
 Criterios de aceptación:
 
 - Paso 1: con 45 ticks la tercera tarjeta no termina, así que ves dos tarjetas, el mensaje `the clock ran out` y el estado de salida 3. Con 46 ticks la ejecución termina con tres tarjetas y estado de salida 0.
-- Paso 2: con `--interval 2` la función de devolución de llamada (*callback*) se ejecuta una vez por cada dos registros. Una función de devolución de llamada es una función que el código llama cuando le toca. 92 registros dan 46 ticks, así que la ejecución termina. 91 registros dan 45 ticks, así que se atasca. El último `TAR_CHECKPOINT` en la ejecución terminada es 92, que es el número de registros; la máquina contó 46 llamadas.
+- Paso 2: con `--interval 2` la retrollamada (*callback*) se ejecuta una vez por cada dos registros. Una retrollamada es una función que el código llama cuando le toca. 92 registros dan 46 ticks, así que la ejecución termina. 91 registros dan 45 ticks, así que se atasca. El último `TAR_CHECKPOINT` en la ejecución terminada es 92, que es el número de registros; la máquina contó 46 llamadas.
 - Paso 3: `-b 4` hace que un registro ocupe cuatro bloques. 260 bloques forman 65 registros y 65 ticks. La ejecución termina con las mismas tres tarjetas y hay 19 ticks inactivos.
 - Paso 4: Casi todo `tape.tar` son ceros. Los únicos otros bytes son el encabezado de 512 bytes del miembro (su nombre, su modo y demás), menos de 100 de ellos. La carga útil no importa. Su *tamaño* es el reloj.
 
 ### B18. ed: mueve la regla de parada y rompe la limpieza (verificado)
 
-**Lección:** [ed and Ex](lenguajes/editores.md#el-búfer-es-la-máquina). **Entrada:** una copia de `src/ed-weird`.
+**Lección:** [ed y Ex](lenguajes/editores.md#el-búfer-es-la-máquina). **Entrada:** una copia de `src/ed-weird`.
 
 El lanzador recibe `DICE="a b c d e"`: cinco dígitos. Cada tarjeta tiene 10 horas más el valor de su dígito.
 
-1. **Predice** y luego ejecuta: `DICE="0 0 0 0 0" sh timecards.sh` y `DICE="9 9 9 9 9" sh timecards.sh`. ¿Cuántas tarjetas imprimirá cada uno y por qué la quinta tarjeta del primero vuelve a ser `Meetings`?
+1. **Predice** y luego ejecuta: `DICE="0 0 0 0 0" sh timecards.sh` y `DICE="9 9 9 9 9" sh timecards.sh`. ¿Cuántas tarjetas imprimirá cada uno y por qué la quinta tarjeta del primero vuelve a ser `Reuniones`?
 2. En la copia, cambia `x\{41,\}` en `timecards.ed` por `x\{31,\}`. **Predice** las filas de `DICE="3 3 3 3 3"` antes y después del cambio. Luego ejecuta ambos.
 3. Borra la línea `g/^Dead /d` de `timecards.ed`. Ejecuta el programa de ed por separado: `printf '3\n3\n3\n3\n3\n' > d.txt; ed -s d.txt < timecards.ed`. **Predice** la línea extra.
 
 Criterios de aceptación:
 
-- Paso 1: todas las tarjetas de diez horas dan cinco tarjetas con totales de 10, 20, 30, 40 y 50 (un total de exactamente 40 no detiene la ejecución, y solo hay cuatro categorías, así que la quinta es `Meetings` otra vez). Todas las tarjetas de 19 horas dan tres tarjetas: 19, 38 y 57.
+- Paso 1: todas las tarjetas de diez horas dan cinco tarjetas con totales de 10, 20, 30, 40 y 50 (un total de exactamente 40 no detiene la ejecución, y solo hay cuatro categorías, así que la quinta es `Reuniones` otra vez). Todas las tarjetas de 19 horas dan tres tarjetas: 19, 38 y 57.
 - Paso 2: antes del cambio, `13 13 13 13 13` dan cuatro tarjetas (13, 26, 39, 52). Después, tres tarjetas (13, 26, 39): la ejecución ahora se detiene después del primer total que pasa de 30. `check-demo.sh out.txt 30` pasa. Un número en una expresión regular movió la regla de parada.
 - Paso 3: la salida termina con una línea extra `Dead 0 52`. Es la quinta tarjeta, que se convirtió en una tarjeta muerta porque el total pasó de 40 en la tarjeta 4. La regla `Dead` es la que impide que las tarjetas cuenten; la limpieza solo las oculta.
 - En una frase: ¿qué función de ed hizo posible cada uno de los tres cambios?
 
 ### B19. Ex: mueve el límite en la cinta y corta el bucle (verificado)
 
-**Lección:** [ed and Ex](lenguajes/editores.md#un-programa-que-puedes-editar). **Entrada:** una copia de `src/ex-weird`.
+**Lección:** [ed y Ex](lenguajes/editores.md#un-programa-que-puedes-editar). **Entrada:** una copia de `src/ex-weird`.
 
 El lanzador recibe `DICE="a b c d e"`: cinco dígitos. Cada tarjeta dura 10 horas más las horas de su dígito.
 
@@ -340,7 +340,7 @@ Criterios de aceptación:
 
 - Paso 1: cuatro tarjetas, 11, 22, 33 y 44. El total pasa de 40 en la cuarta tarjeta, así que la fila de la cinta `44` es la primera instrucción "stop" que lee el programa, y la ejecución termina ahí. `check-demo.sh` pasa.
 - Paso 2: cinco tarjetas, 11, 22, 33, 44 y 55. La fila 44 ahora dice `@a`, así que la ejecución continúa; la fila 55 sigue diciendo `"`. `check-demo.sh out.txt 45` pasa. El programa no cambió: solo cambió una línea de datos.
-- Paso 3: una tarjeta. El programa se ejecuta una vez y no vuelve a iniciarse solo, porque ya nada ejecuta el registro `n`. Con `DICE="5 5 5 5 5"` la fila es `Meetings 15 15`.
+- Paso 3: una tarjeta. El programa se ejecuta una vez y no vuelve a iniciarse solo, porque ya nada ejecuta el registro `n`. Con `DICE="5 5 5 5 5"` la fila es `Reuniones 15 15`.
 - Paso 4: `@n` es el bucle, y el registro `n` guarda la instrucción de la línea de la cinta. La línea que lo detiene es la primera cuya instrucción es `"`, que es la del total de 41.
 
 ### B20. JavaScript: lee las cláusulas, mueve el límite y haz fallar la comprobación de estructura (verificado)
@@ -354,7 +354,7 @@ Criterios de aceptación:
 
 Criterios de aceptación:
 
-- Paso 1: tres tarjetas, `Meetings 12 12`, `Coding 17 29`, `Debugging 17 46`, y la tercera tarjeta hace que el total pase de 40. `check-demo.sh` pasa.
+- Paso 1: tres tarjetas, `Reuniones 12 12`, `Programación 17 29`, `Depuración 17 46`, y la tercera tarjeta hace que el total pase de 40. `check-demo.sh` pasa.
 - Paso 2: dos tarjetas, 12 y 29. La condición se evalúa después de que el iterador añade una tarjeta, así que se guarda la tarjeta que lleva el total de 12 a 29 y luego la prueba (29 es más de 20) termina el bucle. `check-demo.sh out.txt 20` pasa.
 - Paso 3: el programa sigue ejecutándose e imprime las mismas tarjetas (la sentencia adicional cambia un contador que nadie lee), y la comprobación de estructura **falla** con un mensaje sobre el cuerpo. La restricción era una regla que rompiste, y la comprobación es la prueba de que era real.
 - Paso 4: `2026-W53` y `2025-W01`. La semana es la semana ISO, y el año impreso es el año ISO, que puede diferir del año calendario en Año Nuevo.
@@ -380,13 +380,13 @@ Criterios de aceptación:
 Criterios de aceptación:
 
 - Paso 1: pasan las 12 pruebas.
-- Paso 2: dos tarjetas (`Meetings 12 12`, `Coding 17 29`): la máquina dice `over` en cuanto el total pasa de 20. El laboratorio **no** pasa: fallan 7 de las 12 pruebas, y son las que fijan la regla de parada (la tarjeta que cruza el límite, exactamente 40, el número de sorteos, la repetición de la semilla 42). Las 5 que pasan tratan de las clausuras (*closure*: una función que recuerda las variables del lugar donde se creó) y no dependen del límite. En una frase: ¿por qué las pruebas de clausuras no dependen del límite?
+- Paso 2: dos tarjetas (`Reuniones 12 12`, `Programación 17 29`): la máquina dice `over` en cuanto el total pasa de 20. El laboratorio **no** pasa: fallan 7 de las 12 pruebas, y son las que fijan la regla de parada (la tarjeta que cruza el límite, exactamente 40, el número de sorteos, la repetición de la semilla 42). Las 5 que pasan tratan de las clausuras (*closure*: una función que recuerda las variables del lugar donde se creó) y no dependen del límite. En una frase: ¿por qué las pruebas de clausuras no dependen del límite?
 - Paso 3: `built`, luego `drawn` y luego `[ 15 ]`. Construir la canalización no sortea nada. `take(1)` pide una tarjeta, así que se sortea un valor de horas.
 - Paso 4: dos líneas `drawn` (y `[ 15, 30 ]`). El consumidor decide cuántas tarjetas existen.
 
 ### B22. JavaScript, dirigido por eventos: predice la traza y luego elimina el límite (verificado)
 
-**Lección:** [JavaScript](lenguajes/javascript.md#escuchadores-de-eventos-hasta-el-fondo). **Capítulo:** [Eventos, funciones de devolución de llamada y flujo de control reactivo](informatica/10-eventos-retrollamadas-y-flujo-de-control-reactivo.md). **Entrada:** una copia de `src/javascript-events`.
+**Lección:** [JavaScript](lenguajes/javascript.md#escuchadores-de-eventos-hasta-el-fondo). **Capítulo:** [Eventos, retrollamadas y flujo de control reactivo](informatica/10-eventos-retrollamadas-y-flujo-de-control-reactivo.md). **Entrada:** una copia de `src/javascript-events`.
 
 1. Ejecuta el laboratorio de eventos en la copia sin modificar: `node --test check.mjs`. ¿Cuántas pruebas pasan?
 2. **Predice** el orden de las tres líneas que imprime esto y luego ejecútalo:
@@ -469,7 +469,7 @@ Criterios de aceptación:
 
 ## D. Adapta el reto (verificado: respuesta de referencia en awk)
 
-**Objetivo:** implementa la demostración compartida en un lenguaje que todavía no esté en el repositorio (Lua, Ruby, Prolog, una CTE recursiva de SQL, PowerShell, Scheme, Perl...). Desde entonces el repositorio incorporó entradas de Common Lisp, m4, Tcl y awk, así que esos ya no están disponibles según las reglas de [`RETO.md`](../RETO.md); ejecútala solo en el entorno aislado.
+**Objetivo:** implementa la demostración compartida en un lenguaje que todavía no esté en el repositorio (Lua, Ruby, Prolog, una CTE recursiva de SQL, PowerShell, Scheme, Perl...). Después de que se escribió este ejercicio, el repositorio incorporó entradas de Common Lisp, m4, Tcl y awk, así que esos ya no están disponibles según las reglas de [`RETO.md`](../RETO.md); ejecútala solo en el entorno aislado.
 
 Criterios de aceptación:
 
@@ -482,12 +482,12 @@ Criterios de aceptación:
 
 ```bash
 for i in $(seq 25); do
-  sandbox/container/run-image.sh <your-folder> > out.txt 2>&1 || { echo "run $i failed"; break; }
+  sandbox/container/run-image.sh <tu-carpeta> > out.txt 2>&1 || { echo "run $i failed"; break; }
   bash lessons/tools/check-demo.sh out.txt || { echo "run $i bad"; break; }
 done
 ```
 
-Consulta [`CONTRIBUTING.md`](../CONTRIBUTING.md) si quieres enviarlo. Una respuesta de referencia está en [`lessons/solutions/awk-port`](solutions/awk-port) (consulta la [clave de respuestas](respuestas.md#d-adaptación-del-reto)); intenta primero la tuya. Se escribió antes de que awk estuviera en el repositorio y es un tercer diseño breve (quien llama pasa por la tubería cinco registros y un patrón es la regla de parada), distinto de [`src/awk`](../src/awk/README.md) (un bucle `BEGIN`) y de [`src/awk-weird`](../src/awk-weird/README.md) (gawk y `RS`/`RT`): compara los tres.
+Consulta [`CONTRIBUTING.md`](../CONTRIBUTING.md) si quieres enviarlo. Una respuesta de referencia está en [`lessons/solutions/awk-port`](solutions/awk-port) (consulta el [solucionario](respuestas.md#d-adaptación-del-reto)); intenta primero la tuya. Se escribió antes de que awk estuviera en el repositorio y es un tercer diseño breve (quien llama pasa por la tubería cinco registros y un patrón es la regla de parada), distinto de [`src/awk`](../src/awk/README.md) (un bucle `BEGIN`) y de [`src/awk-weird`](../src/awk-weird/README.md) (gawk y `RS`/`RT`): compara los tres.
 
 ## E. Pista de Windows Sandbox (verificada en Windows 11 Pro)
 
@@ -511,7 +511,7 @@ Criterios de aceptación:
 
 Trabaja sobre una copia de `src\xaml`. En `strict.xaml`, la variable es el `Random` creado en [L13](../src/xaml/strict.xaml#L13): `<x:Arguments><sys:Int32>42</sys:Int32></x:Arguments>`.
 
-1. Cambia `42` por `7` y ejecuta `sandbox\windows\run.ps1 <your copy> -RunArgs strict.xaml`.
+1. Cambia `42` por `7` y ejecuta `sandbox\windows\run.ps1 <tu-copia> -RunArgs strict.xaml`.
 2. **Predice:** ¿cambian las horas? Con el proyecto de consola de B7, calcula las primeras cinco horas para las semillas 42 y 7.
 
 Criterios de aceptación:
@@ -524,7 +524,7 @@ Criterios de aceptación:
 
 ### F1. Prueba una afirmación de tu elección
 
-Cada README tiene una sección "Gotchas" o "Walls". Elige **una afirmación** y escribe una prueba que fallaría si fuera falsa. Encuentras un ejemplo resuelto en la [clave de respuestas](respuestas.md#f-demuestra-una-afirmación-del-readme): "`takeWhile` no basta" ([`src/haskell/README.md`](../src/haskell/README.md#trampas-que-conviene-conocer)).
+Cada README tiene una sección "Gotchas" o "Walls". Elige **una afirmación** y escribe una prueba que fallaría si fuera falsa. Encuentras un ejemplo resuelto en el [solucionario](respuestas.md#f-demuestra-una-afirmación-del-readme): "`takeWhile` no basta" ([`src/haskell/README.md`](../src/haskell/README.md#trampas-que-conviene-conocer)).
 
 Otras afirmaciones válidas: "`SYSTEM` devuelve el estado de espera sin procesar (el código de salida 3 vuelve como 768)", "GnuCOBOL emite cinco advertencias sobre `ALTER`", "pcre2grep no busca en `PATH`".
 
@@ -532,7 +532,7 @@ Criterios de aceptación:
 
 - La prueba se ejecuta en el entorno aislado y **pasa** con el comportamiento actual.
 - También demuestras que **falla** ante un cambio deliberado (un control negativo).
-- Indica si la afirmación es **garantizado**, **permitido por la implementación** o **aprovechado por accidente**, y cita la evidencia.
+- Indica si la afirmación tiene la etiqueta **garantizado**, **permitido por la implementación** o **aprovechado por accidente**, y cita la evidencia.
 
 ### F2. Trojan Source: oculta un carácter y luego encuéntralo (verificado)
 
@@ -555,11 +555,11 @@ Criterios de aceptación:
 - Paso 2: el escaneo imprime la línea 1 de `greet.js` y `od` muestra los tres bytes `342 200 213` después de `admin`.
 - Paso 3: el escaneo no encuentra nada en `clean.js` y el programa imprime `true`. Este es el control negativo: el escaneo se activa con el carácter oculto y con nada más.
 - Paso 4: el escaneo no encuentra **ningún archivo** en `src/apl-weird`. El Unicode visible (`⍴`, `⍳`, `⎕`) no está en la clase, así que un revisor puede leerlo y la compuerta lo deja pasar. Explica en una oración por qué prohibir todo el texto que no sea ASCII sería la defensa equivocada.
-- Indica si la afirmación es **garantizado**, **permitido por la implementación** o **aprovechado por accidente**, y cita la evidencia. (Pista: la regla de la puerta está escrita en `sandbox/scope-check.sh`, y `grep -P` con una clase de caracteres es su mecanismo. La clase solo tiene en su lista los caracteres que conocemos.)
+- Indica si la afirmación tiene la etiqueta **garantizado**, **permitido por la implementación** o **aprovechado por accidente**, y cita la evidencia. (Pista: la regla de la puerta está escrita en `sandbox/scope-check.sh`, y `grep -P` con una clase de caracteres es su mecanismo. La clase solo tiene en su lista los caracteres que conocemos.)
 
 ## G. Retos abiertos (sin verificar; pueden ser imposibles)
 
-Estos son los huecos de [problemas bloqueantes](problemas-bloqueantes.md). **Nadie ha demostrado que se puedan cerrar**, y no hay clave de respuestas. Ese es el objetivo: un muro bien documentado es un buen resultado ([`RETO.md`](../RETO.md)). Si resuelves uno, envíalo; si no puedes, documenta exactamente dónde falla.
+Estos son los huecos de [problemas bloqueantes](problemas-bloqueantes.md). **Nadie ha demostrado que se puedan cerrar**, y no hay solucionario. Ese es el objetivo: un muro bien documentado es un buen resultado ([`RETO.md`](../RETO.md)). Si resuelves uno, envíalo; si no puedes, documenta exactamente dónde falla.
 
 | Bloqueo | Tarea | Cómo se ve el éxito |
 | --- | --- | --- |

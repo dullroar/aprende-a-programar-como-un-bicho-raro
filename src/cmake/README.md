@@ -46,7 +46,7 @@ flowchart TD
     A["Anfitrión: elige 9 dígitos al azar y guárdalos en las variables CMAKE_MATCH"] --> B{{"while vuelve a expandir su condición"}}
     B --> C{{"Prueba 1: ¿el total más la última tarjeta coincide con 41 x?"}}
     C -->|"sí: más de 40"| G["Fin del bucle: el anfitrión lee el log, elige la semana, escribe en SQLite y reproduce el resplandor"]
-    C -->|no| D{{"Prueba 2: MATCHES sobre un sujeto construido a partir de las últimas capturas"}}
+    C -->|No| D{{"Prueba 2: MATCHES sobre un sujeto construido a partir de las últimas capturas"}}
     D -->|"coincidencia: los registros ahora contienen el nuevo total y la tarjeta"| E["Cuerpo vacío"]
     E --> B
     D -->|"sin coincidencia: se borran los registros"| G

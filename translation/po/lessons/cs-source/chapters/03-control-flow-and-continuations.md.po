@@ -25,4 +25,24 @@ msgstr "\"¿Qué se ejecuta después?\" es una de las dos preguntas básicas sob
 #: lessons/cs-source/chapters/03-control-flow-and-continuations.md:8
 msgctxt "s-0a55e0cecc5e-0003"
 msgid "In COBOL it is the target of a ⟦CODE_0001⟧ that ⟦CODE_0002⟧ can change. In Forth it is the parse position ⟦CODE_0003⟧, which the program can move backward. In GNU Make it is the set of files that exist, and the build restarts when a makefile is remade. In XAML it is the order of the elements in the document. Each of these is a *continuation* in disguise: the rest of the computation, stored as something other than a stack frame. This chapter gives you the vocabulary: structured programming, recursion, fixed points, coroutines, continuations and self-modifying code. It ends with an idea about *when* code runs: logical clocks, where time is a count of events. The tar entries use it. Events, callbacks and the event loop, where something else calls your code, have their own chapter later in this part."
-msgstr "En COBOL, el control reside en el destino de un ⟦CODE_0001⟧ que ⟦CODE_0002⟧ puede cambiar. En Forth, reside en la posición de lectura del intérprete, ⟦CODE_0003⟧, que el programa puede mover hacia atrás. En GNU Make, reside en el conjunto de archivos que existen. La compilación se reinicia cuando se vuelve a generar un makefile. En XAML, reside en el orden de los elementos del documento. Cada mecanismo es una *continuación* disfrazada: el resto del cómputo se guarda en algo distinto de un marco de pila. Este capítulo te da el vocabulario: programación estructurada, recursión, puntos fijos, corrutinas, continuaciones y código automodificable. Termina con una idea sobre *cuándo* se ejecuta el código: los relojes lógicos, que miden el tiempo contando eventos. Las entradas de tar la usan. En otro capítulo de esta parte verás los eventos, las funciones de devolución de llamada (*callback*) y el bucle de eventos, donde otro componente invoca tu código."
+msgstr "En COBOL, el control reside en el destino de un ⟦CODE_0001⟧ que ⟦CODE_0002⟧ puede cambiar. En Forth, reside en la posición de lectura del intérprete, ⟦CODE_0003⟧, que el programa puede mover hacia atrás. En GNU Make, reside en el conjunto de archivos que existen. La compilación se reinicia cuando se vuelve a generar un makefile. En XAML, reside en el orden de los elementos del documento. Cada mecanismo es una *continuación* disfrazada: el resto del cómputo se guarda en algo distinto de un marco de pila. Este capítulo te da el vocabulario: programación estructurada, recursión, puntos fijos, corrutinas, continuaciones y código automodificable. Termina con una idea sobre *cuándo* se ejecuta el código: los relojes lógicos, que miden el tiempo contando eventos. Las entradas de tar la usan. En otro capítulo de esta parte verás los eventos, las retrollamadas (*callback*) y el bucle de eventos, donde otro componente invoca tu código."
+
+#: lessons/cs-source/chapters/03-control-flow-and-continuations.md:10
+msgctxt "s-1b775604dc67-0004"
+msgid "**After this chapter you can:**"
+msgstr "**Al terminar este capítulo, podrás:**"
+
+#: lessons/cs-source/chapters/03-control-flow-and-continuations.md:12
+msgctxt "s-25c833a8e1b4-0005"
+msgid "Name where an entry keeps its control (a ⟦CODE_0001⟧ target, the parse position, the set of files that exist) and trace one step of it."
+msgstr "Nombrar dónde guarda una entrada su control (el destino de un ⟦CODE_0001⟧, la posición de lectura, el conjunto de archivos que existen) y trazar un paso de ese control."
+
+#: lessons/cs-source/chapters/03-control-flow-and-continuations.md:13
+msgctxt "s-8aa6c0b47fbb-0006"
+msgid "Explain a continuation as the rest of the computation stored as something other than a stack frame, and give one example."
+msgstr "Explicar una continuación como el resto del cómputo guardado en algo distinto de un marco de pila, y dar un ejemplo."
+
+#: lessons/cs-source/chapters/03-control-flow-and-continuations.md:14
+msgctxt "s-361c3d645e74-0007"
+msgid "Predict what changes in the next step when code rewrites its own jump target or a build restarts."
+msgstr "Predecir qué cambia en el paso siguiente cuando el código reescribe su propio destino de salto o cuando una compilación se reinicia."

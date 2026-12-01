@@ -25,7 +25,7 @@ sandbox/container/run-image.sh src/haskell
 sandbox/container/run-image.sh src/haskell-weird
 ```
 
-Trabaja sobre una copia para cualquier edición ([Ejecutar cosas de forma segura](../../exercises.md#ejecutar-con-seguridad)). La salida es aleatoria, así que compara propiedades, no números.
+Trabaja sobre una copia para cualquier edición ([Ejecutar con seguridad](../../exercises.md#ejecutar-con-seguridad)). La salida es aleatoria, así que compara propiedades, no números.
 
 **Regla de predicción.** Antes de cada ejecución, anota (a) qué celdas de la lista se forzarán, (b) qué efectos se dispararán y (c) qué salida demostraría que te equivocas.
 
@@ -34,14 +34,14 @@ Trabaja sobre una copia para cualquier edición ([Ejecutar cosas de forma segura
 | Término | Significado aquí |
 | --- | --- |
 | Perezoso / no estricto | Un valor se calcula solo cuando algo lo demanda. |
-| Thunk | Un cálculo suspendido que ocupa el lugar de un valor hasta que se fuerza. |
-| Forzar | Evaluar un thunk hasta donde lo necesite el código que lo demanda (normalmente hasta su constructor más externo). |
+| *Thunk* (cómputo diferido) | Un cálculo suspendido que ocupa el lugar de un valor hasta que se fuerza. |
+| Forzar | Evaluar un *thunk* hasta donde lo necesite el código que lo demanda (normalmente hasta su constructor más externo). |
 | `fix` | `fix f = f (fix f)`: da a una función su propio resultado, así que un valor puede definirse en términos de sí mismo. |
 | `unsafeInterleaveIO` | Aplaza una acción de IO hasta que se demanda su *resultado*. |
 
 ## El reto compartido
 
-La [especificación del reto](../../introduccion.md#qué-hace-el-reto) pide tarjetas con una categoría y de 10 a 19 horas enteras. Las categorías se repiten en ciclo: `Meetings`, `Coding`, `Debugging` y `Learning`. Suma las horas de cada tarjeta al total acumulado. Detente cuando el total pasa de 40. Conserva la **primera tarjeta con la que el total pasa de 40**. Un total de exactamente 40 continúa. Cuatro tarjetas de 10 horas necesitan una quinta tarjeta, de la categoría `Meetings`. Las ejecuciones conformes tienen de 3 a 5 tarjetas y un total de 41 a 59 horas.
+La [especificación del reto](../../introduccion.md#qué-hace-el-reto) pide tarjetas con una categoría y de 10 a 19 horas enteras. Las categorías se repiten en ciclo: `Reuniones`, `Programación`, `Depuración` y `Aprendizaje`. Suma las horas de cada tarjeta al total acumulado. Detente cuando el total pasa de 40. Conserva la **primera tarjeta con la que el total pasa de 40**. Un total de exactamente 40 continúa. Cuatro tarjetas de 10 horas necesitan una quinta tarjeta, de la categoría `Reuniones`. Las ejecuciones conformes tienen de 3 a 5 tarjetas y un total de 41 a 59 horas.
 
 Ambas entradas de Haskell guardan las tarjetas en una sola transacción de SQLite e imprimen un resumen. En Haskell la regla aparece como el predicado `(<= 40)` dentro de `span`. Ese detalle importa. `<= 40` es verdadero para exactamente 40, así que un total de exactamente 40 se queda en la mitad "under" y se lee la tarjeta siguiente. La tarjeta que cruza el límite es el *primer elemento de la otra mitad*, y por eso el programa escribe `under ++ take 1 over`.
 
@@ -129,11 +129,11 @@ Los programas sortean horas al azar. Para la traza, usa las horas **15, 19, 12**
 ```text
 # DEMO ONLY run <id>
   [effect fired for a card of 15 hours]
-Meetings	15	15	DEMO ONLY
+Reuniones	15	15	DEMO ONLY
   [effect fired for a card of 19 hours]
-Coding	19	34	DEMO ONLY
+Programación	19	34	DEMO ONLY
   [effect fired for a card of 12 hours]
-Debugging	12	46	DEMO ONLY
+Depuración	12	46	DEMO ONLY
 # committed total=46 entries=3 DEMO ONLY
 ```
 
@@ -143,9 +143,9 @@ Debugging	12	46	DEMO ONLY
 
 | Paso | `span` demanda | La prueba `total <= 40` | Resultado |
 | --- | --- | --- | --- |
-| 1 | celda 1: Meetings, 15 horas, total 15 | verdadero | entra en `under` |
-| 2 | celda 2: Coding, 19 horas, total 34 | verdadero | entra en `under` |
-| 3 | celda 3: Debugging, 12 horas, total 46 | **falso** | pasa a ser la cabeza de `over`, y `span` se detiene |
+| 1 | celda 1: Reuniones, 15 horas, total 15 | verdadero | entra en `under` |
+| 2 | celda 2: Programación, 19 horas, total 34 | verdadero | entra en `under` |
+| 3 | celda 3: Depuración, 12 horas, total 46 | **falso** | pasa a ser la cabeza de `over`, y `span` se detiene |
 | después | `take 1 over` toma la celda 3 | ninguna | no se demanda la celda 4, así que el 4.º valor de horas nunca se evalúa |
 
 La tarjeta que cruza el límite ya está construida cuando `span` la rechaza, porque el predicado necesitó su total. Por eso la regla de "conservar la tarjeta que cruza el límite" no tiene ningún costo:`take 1 over` devuelve un elemento que ya existe. También por eso `takeWhile` es incorrecto aquí. `takeWhile (<= 40)` se detiene en el mismo punto, pero descarta la tarjeta que cruza el límite.
@@ -163,7 +163,7 @@ La tarjeta que cruza el límite ya está construida cuando `span` la rechaza, po
 
 **Las mismas celdas, forzadas demasiado tarde.** Mueve el paso 5 *antes* de forzar las tarjetas y los efectos no tienen adónde ir. En el propio historial del repositorio, el primer borrador contaba con `let entries = length cards`. Ese enlace es perezoso, así que nada forzó las tarjetas hasta que se imprimió la línea del resumen, después de cerrar la tubería. La salida empezó con `# committed total=` y falló con `handle is closed`. La solución es `entries <- evaluate (length cards)` ([L144](../../../src/haskell-weird/timecards.hs#L144)). `evaluate` no es decoración: es la línea que decide *cuándo* existen las filas.
 
-**Exactamente 40.** Con cuatro tarjetas de 10 horas, los totales son 10, 20, 30, 40. La prueba `40 <= 40` es verdadera, así que la tarjeta 4 entra en `under`, y `span` demanda la tarjeta 5. Su total es de al menos 50, así que es la tarjeta que cruza el límite. Predice la categoría de la tarjeta 5 y luego compruébalo. (`cycle [minBound ..]` se repite desde `Meetings`.)
+**Exactamente 40.** Con cuatro tarjetas de 10 horas, los totales son 10, 20, 30, 40. La prueba `40 <= 40` es verdadera, así que la tarjeta 4 entra en `under`, y `span` demanda la tarjeta 5. Su total es de al menos 50, así que es la tarjeta que cruza el límite. Predice la categoría de la tarjeta 5 y luego compruébalo. (`cycle [minBound ..]` se repite desde `Reuniones`.)
 
 ## Compara los diseños ordinarios y los raros
 
@@ -172,7 +172,7 @@ La tarjeta que cruza el límite ya está construida cuando `span` la rechaza, po
 | **Representación** | Todo el reto es una sola función pura, `timecards :: Word64 -> [Card]`. La salida y el SQL se derivan de su resultado. | La lista de tarjetas *es* el programa. Cada celda lleva una acción de `IO` que se ejecuta cuando se fuerza la celda. |
 | **Observabilidad** | Determinista: la misma semilla da siempre la misma lista, y puedes imprimirla. | La lista parece pura y no lo es. Mirar `cards` en un depurador fuerza celdas y dispara efectos. |
 | **Pruebas** | Llama a `timecards seed` y comprueba la lista. No hace falta E/S. | El efecto se inyecta (`sheet` recibe `onBirth`), así que una prueba puede pasar un registrador en lugar de una tubería. Pero el orden de los efectos depende del consumidor, así que también debes controlarlo. |
-| **Debugging** | Estándar. Un valor incorrecto tiene una sola causa pura. | El *orden de los efectos* lo decide el evaluador. Un cambio que añade un segundo consumidor, o un consumidor distinto, cambia lo que se escribe. |
+| **Depuración** | Estándar. Un valor incorrecto tiene una sola causa pura. | El *orden de los efectos* lo decide el evaluador. Un cambio que añade un segundo consumidor, o un consumidor distinto, cambia lo que se escribe. |
 | **Portabilidad** | Haskell 2010 a secas más los paquetes `time`, `directory`, `process` y `unix` que distribuye GHC. | Los mismos paquetes, más `unsafeInterleaveIO` y `fixIO`, que son funciones de la biblioteca de GHC con un comportamiento documentado pero delicado. |
 | **Costo** | Una lista se construye de forma perezosa, así que se construyen pocas tarjetas. La salida ocurre después de generar el SQL. | Los efectos se intercalan con la evaluación, así que un fallo a medias deja una salida parcial y una tubería escrita a medias. |
 
@@ -222,14 +222,14 @@ Ningún comportamiento de aquí es *aprovechado por accidente* en el sentido del
 
 Responde cada pregunta con tus propias palabras antes de leer el texto en cursiva. Di qué evidencia respaldaría cada respuesta.
 
-1. **Traza.** Las horas son 10, 10, 10, 10, 14. Para `haskell`, enumera las tarjetas que fuerza `span`, di cuál es la tarjeta que cruza el límite y di cuántas tarjetas tiene la lista final. *(Se fuerzan cinco tarjetas. Los totales son 10, 20, 30, 40, 54. La quinta, Meetings con 14 horas, es la tarjeta que cruza el límite. La lista final tiene cinco tarjetas.)*
+1. **Traza.** Las horas son 10, 10, 10, 10, 14. Para `haskell`, enumera las tarjetas que fuerza `span`, di cuál es la tarjeta que cruza el límite y di cuántas tarjetas tiene la lista final. *(Se fuerzan cinco tarjetas. Los totales son 10, 20, 30, 40, 54. La quinta, Reuniones con 14 horas, es la tarjeta que cruza el límite. La lista final tiene cinco tarjetas.)*
 2. **Explica.** En `haskell-weird`, ¿por qué el programa no necesita un contador ni un acumulador para saber el total de la tarjeta *n*? ¿Qué característica del lenguaje permite usar `cards` antes de que exista? *(El total de cada tarjeta se lee de la tarjeta anterior, un elemento de la misma lista. `fixIO` pasa la lista a `sheet` de forma perezosa, así que leer la tarjeta *n-1* funciona una vez que esa celda existe.)*
 3. **Transfiere.** En un lenguaje con generadores, como las entradas de JavaScript o de Python, ¿qué construcción hace el papel de `span` y cuál es el equivalente de "dejar de demandar"? *(El consumidor que demanda elementos al generador, y detenerse significa no volver a llamar a `next`. Un bucle `for` que se interrumpe es la forma habitual.)*
 4. **Evidencia.** Un revisor dice: "`take 1 over` nunca construye una cuarta tarjeta". Diseña una prueba que pueda fallar. ¿Cuál es el control negativo? *(Sustituye el flujo de horas por una lista fija cuya cola sea un error que se dispara si se fuerza. El programa debe terminar. Para el control, escribe una variante que haga correspondencia de patrones con una celda más allá de la tarjeta que cruza el límite. Entonces el error debe dispararse.)*
 
 ## Lecturas adicionales
 
-- [Evaluación perezosa](https://en.wikipedia.org/wiki/Lazy_evaluation) (Wikipedia): llamada por necesidad, thunks y compartición, con el vocabulario que se usa aquí.
-- [Transparencia referencial](https://en.wikipedia.org/wiki/Referential_transparency) (Wikipedia): la propiedad que `unsafeInterleaveIO` deja de respetar.
+- [Evaluación perezosa](https://es.wikipedia.org/wiki/Evaluaci%C3%B3n_perezosa) (Wikipedia): llamada por necesidad, *thunks* y compartición, con el vocabulario que se usa aquí.
+- [Transparencia referencial](https://es.wikipedia.org/wiki/Transparencia_referencial) (Wikipedia): la propiedad que `unsafeInterleaveIO` deja de respetar.
 - [Evaluación y demanda](../../informatica/04-evaluacion-y-demanda.md) (este libro): las mismas ideas en Haskell, LINQ, APL y JavaScript, con la tabla de la estrategia de cada entrada.
 - [Mónadas y sistemas de efectos](../../informatica/07-efectos-errores-y-confirmacion.md#mónadas-y-sistemas-de-efectos) (este libro): la forma habitual y segura en que Haskell mantiene en orden los efectos, y que `unsafeInterleaveIO` rodea a propósito.

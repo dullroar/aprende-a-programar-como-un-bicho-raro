@@ -17,5 +17,5 @@ La evaluación perezosa también varía. `map` de Python y un `Select` de LINQ s
 
 **Lee más:**
 
-- [Funtor](https://en.wikipedia.org/wiki/Functor) (Wikipedia)
-- [`Array.prototype.map()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map) (MDN)
+- [Funtor](https://es.wikipedia.org/wiki/Funtor) (Wikipedia)
+- [`Array.prototype.map()`](https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/Array/map) (MDN)

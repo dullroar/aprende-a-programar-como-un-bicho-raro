@@ -1,6 +1,6 @@
 ---
 id: d02-open-work
-status: pending
+status: done
 depends_on: []
 touches:
   - plans/v4-es-2/records/d02-open-work.md
@@ -8,9 +8,9 @@ touches:
 lane: none
 gate: test -s plans/v4-es-2/records/d02-open-work.md && grep -q '^approved-on: ' plans/v4-es-2/records/d02-open-work.md && grep -q '^review-branch: ' plans/v4-es-2/records/d02-open-work.md && grep -q '^upstream-first: ' plans/v4-es-2/records/d02-open-work.md
 agent: operator
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: operator
+claimed_at: "2026-12-01T01:44:09Z"
+evidence: gate passed 2026-12-01 (operator step, driver-verified)
 ---
 # Operator: merge the review branch and decide what happens to the old plan branches
 

@@ -2,7 +2,7 @@
 
 *Trazas, predicciones y evidencia para lectores avanzados de* ¡Aprende a programar como un bicho raro!
 
-**BICHO** significa **Bicho raro, Interpreta, Camino indirecto, Hallazgos y Octetos**. La B es recursiva. El resto te da algo que trazar: qué se ejecuta, dónde aparece el resultado y qué trata el programa como datos sin que nadie lo note.
+**BICHO** significa **Bicho raro, Impulso, Camino indirecto, Huellas y Octetos**. La B es recursiva. Es la de Bicho raro. El resto te da algo que trazar: qué se ejecuta, dónde aparece el resultado y qué trata el programa como datos sin que nadie lo note.
 
 Muchos capítulos de lenguajes emparejan un programa idiomático con uno raro. Estas guías dan el paso siguiente. Para cada familia de lenguajes y cada idea, una guía te pide **identificar la máquina, trazar una ejecución fija, predecir antes de ejecutar y probar la afirmación con evidencia**. Las escribimos para un lector avanzado de licenciatura o de posgrado. No enseñan qué es un bucle. Enseñan por qué *esta* máquina parecida a un bucle tiene consecuencias particulares.
 
@@ -12,7 +12,7 @@ Las guías están escritas a mano. Empezaron con una guía de estudio de COBOL d
 
 Cada guía tiene las mismas once secciones, así que encuentras cada cosa siempre en el mismo lugar:
 
-1. **Para qué sirve esta guía**: de tres a seis resultados de aprendizaje, y lo que queda fuera del ámbito de la guía.
+1. **Para qué sirve esta guía**: de tres a seis resultados de aprendizaje, y lo que queda fuera del alcance de la guía.
 2. **Antes de empezar**: el modelo de seguridad (datos ficticios marcados con **DEMO ONLY**, revisión del código y ejecución previa en el entorno aislado), la regla de predicción y el vocabulario.
 3. **El reto compartido**: la [especificación de la tarjeta de horas](../introduccion.md#qué-hace-el-reto) y cómo se comportan las entradas de esta guía. Una ejecución conforme conserva la **primera tarjeta que lleva el total a más de 40**, así que un total de exactamente 40 continúa. Comprueba por separado la parada, el almacenamiento y la salida.
 4. **La máquina que hay que identificar**: lo que se repite, dónde vive el estado, lo que hace avanzar el paso siguiente, qué lo detiene y qué efectos se confirman.
@@ -42,20 +42,20 @@ Cada guía tiene las mismas once secciones, así que encuentras cada cosa siempr
 | [m4](lenguajes/m4.md) | `m4` | ¿Qué deciden las comillas, el orden de expansión y el reescaneo? |
 | [Tcl](lenguajes/tcl.md) | `tcl`, `tcl-weird` | Si el código es solo una cadena de texto, ¿quién puede escribirlo y qué motor se ejecuta después? |
 | [ed y Ex](lenguajes/ed-y-ex.md) | `ed-weird`, `ex-weird` | Cuando el programa es un búfer que se edita, ¿cuáles son las direcciones, los registros y el contador de programa? |
-| [tar](lenguajes/tar.md) | `tar-gnu`, `tar-gnu-weird` | Un archivo comprimido es un dato. ¿Qué le da un efecto y qué hace seguro leerlo? |
+| [tar](lenguajes/tar.md) | `tar-gnu`, `tar-gnu-weird` | Un archivo tar es un dato. ¿Qué le da un efecto y qué hace seguro leerlo? |
 
 ## Guías de conceptos
 
 | Guía | Capítulos del libro | Pregunta central |
 | --- | --- | --- |
-| [Lectura de programas adversariales](conceptos/lectura-de-programas-adversariales.md) | [1](../informatica/01-lectura-de-un-programa-adversarial.md) | ¿Qué puede causar este programa antes de que lo ejecute? |
-| [Estado y control más allá de las variables](conceptos/estado-y-control-mas-alla-de-las-variables.md) | [2](../informatica/02-que-cuenta-como-maquina.md), [3](../informatica/03-flujo-de-control-y-continuaciones.md), [6](../informatica/06-estado-mas-alla-de-las-variables.md) | ¿Dónde se guardan el paso siguiente y el estado recordado? |
-| [Evaluación, demanda y pereza](conceptos/evaluacion-demanda-y-pereza.md) | [4](../informatica/04-evaluacion-y-demanda.md) | ¿Quién exige el trabajo y cuándo? |
-| [Lenguajes formales y máquinas raras](conceptos/lenguajes-formales-y-maquinas-raras.md) | [5](../informatica/05-lenguajes-formales-como-sustratos-de-computacion.md) | ¿Cuándo se convierte una notación en un sustrato ejecutable? |
-| [Efectos, errores y confirmación](conceptos/efectos-errores-y-confirmacion.md) | [7](../informatica/07-efectos-errores-y-confirmacion.md) | ¿Qué efectos sobreviven a un fallo y qué se confirma de verdad? |
-| [Portabilidad, abstracción y costo](conceptos/portabilidad-abstraccion-y-costo.md) | [8](../informatica/08-fugas-de-abstraccion-y-dependencia-de-la-implementacion.md) | ¿Qué está prometido, qué depende del anfitrión y qué es un precipicio de rendimiento? |
-| [Eventos, funciones de devolución de llamada y control reactivo](conceptos/eventos-retrollamadas-y-control-reactivo.md) | [10](../informatica/10-eventos-retrollamadas-y-flujo-de-control-reactivo.md) | ¿Quién es dueño del turno siguiente y qué cambia la reentrada? |
-| [Diseño comparativo de máquinas](conceptos/diseno-comparativo-de-maquinas.md) | [9](../informatica/09-casos-de-estudio-comparativos.md), [patrones](../patrones.md) | ¿Qué hace de bucle, de estado, de reloj, de decisión y de confirmación? |
+| [Lectura de programas adversariales](conceptos/lectura-de-programas-adversariales.md) | [4](../informatica/01-lectura-de-un-programa-adversarial.md) | ¿Qué puede causar este programa antes de que lo ejecute? |
+| [Estado y control más allá de las variables](conceptos/estado-y-control-mas-alla-de-las-variables.md) | [5](../informatica/02-que-cuenta-como-maquina.md), [6](../informatica/03-flujo-de-control-y-continuaciones.md), [9](../informatica/06-estado-mas-alla-de-las-variables.md) | ¿Dónde se guardan el paso siguiente y el estado recordado? |
+| [Evaluación, demanda y pereza](conceptos/evaluacion-demanda-y-pereza.md) | [7](../informatica/04-evaluacion-y-demanda.md) | ¿Quién exige el trabajo y cuándo? |
+| [Lenguajes formales y máquinas raras](conceptos/lenguajes-formales-y-maquinas-raras.md) | [8](../informatica/05-lenguajes-formales-como-sustratos-de-computacion.md) | ¿Cuándo se convierte una notación en un sustrato ejecutable? |
+| [Efectos, errores y confirmación](conceptos/efectos-errores-y-confirmacion.md) | [10](../informatica/07-efectos-errores-y-confirmacion.md) | ¿Qué efectos sobreviven a un fallo y qué se confirma de verdad? |
+| [Portabilidad, abstracción y costo](conceptos/portabilidad-abstraccion-y-costo.md) | [11](../informatica/08-fugas-de-abstraccion-y-dependencia-de-la-implementacion.md) | ¿Qué está prometido, qué depende del anfitrión y qué es un precipicio de rendimiento? |
+| [Eventos, retrollamadas y control reactivo](conceptos/eventos-retrollamadas-y-control-reactivo.md) | [13](../informatica/10-eventos-retrollamadas-y-flujo-de-control-reactivo.md) | ¿Quién es dueño del turno siguiente y qué cambia la reentrada? |
+| [Diseño comparativo de máquinas](conceptos/diseno-comparativo-de-maquinas.md) | [12](../informatica/09-casos-de-estudio-comparativos.md), [patrones](../patrones.md) | ¿Qué hace de bucle, de estado, de reloj, de decisión y de confirmación? |
 
 `find` y AWK no tienen una guía propia. Aparecen en las guías sobre [lectura de programas adversariales](conceptos/lectura-de-programas-adversariales.md), [estado y control](conceptos/estado-y-control-mas-alla-de-las-variables.md) y [diseño comparativo de máquinas](conceptos/diseno-comparativo-de-maquinas.md).
 

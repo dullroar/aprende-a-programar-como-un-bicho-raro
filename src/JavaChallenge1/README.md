@@ -81,18 +81,18 @@ flowchart TD
     accTitle: JavaChallenge1: una sentencia for cuya rama falsa abre un cuadro de diálogo modal
     accDescr: Un diagrama de flujo. El inicializador construye un objeto anónimo con el contexto de Spring, el repositorio, las horas, un iterador de categorías y un cerrojo. La condición es verdadera mientras el total no pasa de 40 y queda una categoría. Entonces se ejecuta el cuerpo vacío y la actualización adquiere el bloqueo, suma horas, prepara una tarjeta, libera el bloqueo e inicia un hilo que guarda mediante reflexión. Cuando la condición es falsa, la rama else construye un diálogo de Swing a partir de XML de Spring en tiempo de ejecución y lo muestra. El diálogo modal bloquea mientras un bean Timer desvanece gradualmente los colores de la etiqueta. Cuando se cierra, Double.isNaN convierte el resultado en false y el for termina.
     A["Inicializador: la clase anónima contiene el contexto de Spring, el repositorio, las horas, las categorías y el cerrojo"] --> B{{"Condición: ¿total <= 40 y categories.hasNext()?"}}
-    B -->|true| C["Cuerpo vacío"]
+    B -->|Sí| C["Cuerpo vacío"]
     C --> D["Actualización: bloquea, suma horas, deja una tarjeta en preparación, desbloquea e inicia un hilo"]
     D --> B
     D -.-> T["Hilo: saveAll mediante ReflectionUtils"]
-    B -->|false| E["Rama else: construye un diálogo Swing a partir de XML de Spring en tiempo de ejecución"]
+    B -->|No| E["Rama else: construye un diálogo Swing a partir de XML de Spring en tiempo de ejecución"]
     E --> F["setVisible bloquea mientras un bean Timer desvanece los colores"]
     F --> G["El diálogo se cierra: Double.isNaN convierte el resultado en false"]
 ```
 
 **Qué muestra:** el `for (init; condition; update) { }` literal de tres cláusulas. La condición decide entre "vuelve a dar otra vuelta" y "muestra la ventana y luego devuelve false". La ventana se construye a partir de definiciones de beans de Spring en XML cuando se necesita, y el diálogo modal bloquea la llamada hasta que el usuario lo cierra.
 
-**Por qué importa este mecanismo:** esta entrada mantiene el flujo de control en el `for` y coloca la llamada bloqueante de un framework (un diálogo modal con su propio manejo de eventos) dentro de la condición. La arista punteada lleva al hilo del guardado en segundo plano del original, torpe a propósito.
+**Por qué importa este mecanismo:** esta entrada mantiene el flujo de control en el `for` y coloca la llamada bloqueante de un marco de trabajo (un diálogo modal con su propio manejo de eventos) dentro de la condición. La arista punteada lleva al hilo del guardado en segundo plano del original, torpe a propósito.
 
 ## Cómo funciona el truco
 
@@ -101,7 +101,7 @@ Cada versión divide el trabajo en tres partes: un **inicializador** que constru
 Java usa la forma original literal: `for (init; condition; update) { }`, con los dos puntos y coma que separan las cláusulas.
 
 - **Inicializador.** `var i = new Object() { ... }`. Una clase anónima es el contenedor del estado, porque el inicializador de `for` permite solo una declaración. `var` conserva el tipo anónimo para que sus campos sigan siendo accesibles. Campos: el contexto de Spring Boot, el repositorio, la lista de horas, un iterador de categorías, un cerrojo y un fragmento de XML.
-- **Condición.** `total <= 40 && categories.hasNext() ? true : (BooleanSupplier) () -> ...`. Cuando el bucle debe terminar, la rama else construye la ventana, la muestra y convierte el resultado en `false` con `Double.isNaN(int)`, el truco del original.
+- **Condición.** `total <= 40 && categories.hasNext() ? true : (BooleanSupplier) () -> ...`. Cuando el bucle debe terminar, la rama else construye la ventana, la muestra y convierte el resultado en `false` con `Double.isNaN(double)`, el truco del original. El resultado `int` se amplía a `double`.
 - **Actualización.** La actualización es una lista separada por comas: bloquear, sumar horas, preparar una tarjeta, desbloquear y, por último, `new Thread(...).start()`.
 - **Varios pasos en una expresión.** Encadénalos: `Stream.of(x).peek(...).peek(...)`.
 - **Ventana.** La ventana es un `JDialog` de Swing, descrito por definiciones de beans XML de Spring que se construyen en tiempo de ejecución (`GenericXmlApplicationContext` sobre una cadena de texto). Un bean `javax.swing.Timer` desvanece los colores de las etiquetas. El diálogo modal bloquea la ejecución hasta que se cierra.

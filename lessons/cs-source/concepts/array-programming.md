@@ -22,7 +22,7 @@ Lee la imagen de arriba abajo. Cada paso es una operación sobre un arreglo comp
 
 **Lee más:**
 
-- [Programación con arreglos](https://en.wikipedia.org/wiki/Array_programming) (Wikipedia)
-- [APL (lenguaje de programación)](https://en.wikipedia.org/wiki/APL_(programming_language)) (Wikipedia)
-- [Kenneth E. Iverson](https://en.wikipedia.org/wiki/Kenneth_E._Iverson) (Wikipedia)
-- [Una instrucción, múltiples datos](https://en.wikipedia.org/wiki/Single_instruction,_multiple_data) (Wikipedia)
+- [Programación con arreglos](https://en.wikipedia.org/wiki/Array_programming) (Wikipedia, en inglés)
+- [APL (lenguaje de programación)](https://es.wikipedia.org/wiki/APL) (Wikipedia)
+- [Kenneth E. Iverson](https://es.wikipedia.org/wiki/Kenneth_Iverson) (Wikipedia)
+- [Una instrucción, múltiples datos](https://es.wikipedia.org/wiki/SIMD) (Wikipedia)

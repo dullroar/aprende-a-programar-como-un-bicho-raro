@@ -13,11 +13,11 @@ Cuando termines, deberías poder:
 5. Predecir qué cambia cuando se mueve el punto donde hay que forzar un valor respecto a la vida útil de un recurso.
 6. Etiquetar afirmaciones como garantizado, permitido por la implementación o aprovechado por accidente.
 
-**Límites del alcance.** La guía compara las entradas con hechos comprobados en las guías de lenguaje. No enseña mónadas, teoría de categorías ni los sistemas de tipos que intervienen. Su capítulo de origen es [Evaluación y demanda](../../informatica/04-evaluacion-y-demanda.md). Para los eventos, un pariente de estilo *push*, consulta [Eventos, funciones de devolución de llamada y control reactivo](eventos-retrollamadas-y-control-reactivo.md).
+**Límites del alcance.** La guía compara las entradas con hechos comprobados en las guías de lenguaje. No enseña mónadas, teoría de categorías ni los sistemas de tipos que intervienen. Su capítulo de origen es [Evaluación y demanda](../../informatica/04-evaluacion-y-demanda.md). Para los eventos, un pariente de estilo *push*, consulta [Eventos, retrollamadas y control reactivo](eventos-retrollamadas-y-control-reactivo.md).
 
 ## Antes de empezar
 
-**Modelo de seguridad.** Las tarjetas son datos ficticios marcados con **DEMO ONLY**. Los programas pueden escribir en archivos o bases de datos locales de prueba y pueden iniciar procesos. Lee primero el código fuente y ejecútalo antes en un entorno aislado (*sandbox*) que limita el acceso al sistema anfitrión (`sandbox/container/run-image.sh src/haskell-weird`). Trabaja con copias ([Ejecutar cosas con seguridad](../../exercises.md#ejecutar-con-seguridad)).
+**Modelo de seguridad.** Las tarjetas son datos ficticios marcados con **DEMO ONLY**. Los programas pueden escribir en archivos o bases de datos locales de prueba y pueden iniciar procesos. Lee primero el código fuente y ejecútalo antes en un entorno aislado (*sandbox*) que limita el acceso al sistema anfitrión (`sandbox/container/run-image.sh src/haskell-weird`). Trabaja con copias ([Ejecutar con seguridad](../../exercises.md#ejecutar-con-seguridad)).
 
 **Regla de predicción.** Antes de cada ejecución, escribe cuántos valores de horas se *extraerán* y qué habrá *ocurrido* en cada momento. En este tema el orden de los efectos forma parte de la respuesta.
 
@@ -33,7 +33,7 @@ Cuando termines, deberías poder:
 
 ## El reto compartido
 
-La [especificación del reto](../../introduccion.md#qué-hace-el-reto) pide tarjetas con una categoría y de 10 a 19 horas enteras. Las categorías se repiten en ciclo: `Meetings`, `Coding`, `Debugging` y `Learning`. Suma las horas de cada tarjeta al total acumulado. Detente cuando el total pasa de 40. Conserva la **primera tarjeta con la que el total pasa de 40**. Un total de exactamente 40 continúa. Cuatro tarjetas de 10 horas necesitan una quinta tarjeta, de la categoría `Meetings`. Las ejecuciones conformes tienen de 3 a 5 tarjetas y un total de 41 a 59 horas.
+La [especificación del reto](../../introduccion.md#qué-hace-el-reto) pide tarjetas con una categoría y de 10 a 19 horas enteras. Las categorías se repiten en ciclo: `Reuniones`, `Programación`, `Depuración` y `Aprendizaje`. Suma las horas de cada tarjeta al total acumulado. Detente cuando el total pasa de 40. Conserva la **primera tarjeta con la que el total pasa de 40**. Un total de exactamente 40 continúa. Cuatro tarjetas de 10 horas necesitan una quinta tarjeta, de la categoría `Reuniones`. Las ejecuciones conformes tienen de 3 a 5 tarjetas y un total de 41 a 59 horas.
 
 En las implementaciones que siguen la regla numérica, *el consumidor quiere tarjetas hasta que el total pasa de 40, y la tarjeta que cruza debe existir*. Las dos entradas de LINQ con semana fija terminan, en cambio, con 40 horas, así que el generador de la traza siguiente es un experimento didáctico aparte. La tarjeta que cruza es la incómoda, porque solo sabes que una tarjeta cruza si la construyes. Toda estrategia debe responder: "¿cuántos valores produje para averiguarlo?" Esa cuenta es la medida más clara del costo de cada estrategia.
 
@@ -54,12 +54,12 @@ En las implementaciones que siguen la regla numérica, *el consumidor quiere tar
 ```mermaid
 flowchart TB
     accTitle: Pedir el mismo prefijo puede implicar distinto trabajo
-    accDescr: Tres filas muestran a un consumidor que pide solo los dos primeros elementos de una secuencia de cinco. En la fila de evaluación inmediata, primero se calculan los cinco valores, del 1 al 5. El consumidor toma 1 y 2. Los valores del 3 al 5 se calcularon y quedaron sin usar. En la fila de evaluación perezosa por necesidad se crean thunks, cálculos suspendidos que se evalúan cuando se fuerzan. El consumidor pide el valor 1, que se evalúa y se guarda. Luego pide el 2, que también se evalúa y se guarda. Los valores del 3 al 5 nunca se evalúan. En la fila de la canalización diferida, al definirla no se hace ningún cálculo. Al enumerarla, se calculan y se entregan los valores 1 y 2. Enumerarla de nuevo puede repetir el trabajo porque la ejecución diferida no memoiza resultados automáticamente.
+    accDescr: Tres filas muestran a un consumidor que pide solo los dos primeros elementos de una secuencia de cinco. En la fila de evaluación inmediata, primero se calculan los cinco valores, del 1 al 5. El consumidor toma 1 y 2. Los valores del 3 al 5 se calcularon y quedaron sin usar. En la fila de evaluación perezosa por necesidad se crean *thunks* (cómputos diferidos), cálculos suspendidos que se evalúan cuando se fuerzan. El consumidor pide el valor 1, que se evalúa y se guarda. Luego pide el 2, que también se evalúa y se guarda. Los valores del 3 al 5 nunca se evalúan. En la fila de la canalización diferida, al definirla no se hace ningún cálculo. Al enumerarla, se calculan y se entregan los valores 1 y 2. Enumerarla de nuevo puede repetir el trabajo porque la ejecución diferida no memoiza resultados automáticamente.
     subgraph DEFER["Diferida, como en LINQ"]
         D1["Definir: aún sin cálculo"] --> D2["Enumerar: 1, 2"] --> D3["Volver a enumerar: puede recalcular"]
     end
     subgraph LAZY["Perezosa, por necesidad"]
-        L1["Crear thunks"] --> L2["Demanda del 1: guardar"] --> L3["Demanda del 2: guardar"] --> L4["Del 3 al 5: sin ejecución"]
+        L1["Crear thunks (diferidos)"] --> L2["Demanda del 1: guardar"] --> L3["Demanda del 2: guardar"] --> L4["Del 3 al 5: sin ejecución"]
     end
     subgraph EAGER["Inmediata, como en un arreglo"]
         E1["Construir"] --> E2["Calcular del 1 al 5"] --> E3["El consumidor toma 1, 2"] --> E4["Del 3 al 5: sin usar"]
@@ -101,7 +101,7 @@ Lee la columna por estrategia. Las implementaciones de Haskell extraen exactamen
 | **Representación** | Valores y bucles | Descripciones: listas, consultas, clausuras |
 | **Observabilidad** | Imprimes un valor y ahí está | Imprimir puede forzarlo, y forzar puede disparar efectos |
 | **Pruebas** | Llamar y comparar | Controla al consumidor, o inyecta el efecto (`sheet` recibe `onBirth`) |
-| **Debugging** | Avanzar paso a paso | ¿Qué consumidor exigió esto y cuándo? |
+| **Depuración** | Avanzar paso a paso | ¿Qué consumidor exigió esto y cuándo? |
 | **Portabilidad** | Estándar | Ayudantes de iterador (Node 22 o posterior), proveedores de LINQ, el `unsafeInterleaveIO` de GHC |
 | **Costo** | Calcula de más | Difiere el costo, pero puede extraer uno de más, volver a ejecutar o mantener abierto un recurso |
 
@@ -122,15 +122,15 @@ Las tres estrategias que no son de evaluación inmediata fallan de forma distint
 | Comportamiento | Etiqueta | Por qué |
 | --- | --- | --- |
 | `span` y `take` leen de una lista solo lo que deben | **garantizado** | La semántica no estricta de Haskell. |
-| Un valor perezoso se fuerza como máximo una vez | **garantizado** (compartición) | La semántica habitual de llamada por necesidad; GHC la implementa, y el informe del lenguaje deja cierta libertad. |
+| Un valor perezoso se fuerza como máximo una vez | **permitido por la implementación** (compartición) | La semántica habitual de llamada por necesidad; GHC la implementa, y el informe del lenguaje deja cierta libertad. |
 | `unsafeInterleaveIO` difiere su acción hasta que se pide el resultado | **garantizado** | Está documentado, y es "unsafe" por lo que no promete. |
 | Dónde cae ese efecto respecto a efectos no relacionados | **permitido por la implementación** | El programa es correcto por la dependencia de datos. |
 | El `Select` de LINQ to Objects en B7 difiere su proyección y otra enumeración repite el trabajo | **garantizado** para la canalización mostrada | B7 ejecuta el efecto cero veces al construir y tres veces por enumeración completa. El `Sum()` terminal enumera de inmediato en la condición de C#. |
-| `reduce` no puede detenerse antes | **garantizado** | Visita todos los elementos. |
+| `reduce` visita todos los elementos a menos que una excepción lo detenga | **garantizado** | No tiene `break`. |
 | `emit()` es síncrono y `setImmediate` es un turno posterior | **garantizado** | Comportamiento documentado de Node.js. |
 | El `or` de Lisp se detiene en el primer método verdadero | **garantizado** | Combinación de métodos estándar. |
 | El `AND` de CMake evalúa los dos operandos | **aprovechado por accidente** | Observado; hasta donde la guía pudo encontrar, la documentación no lo promete y el programa lo necesita. |
-| m4 expande los argumentos antes de la llamada | **garantizado** | Está documentado. Es la regla de parada. |
+| m4 expande los argumentos sin comillas antes de la llamada | **garantizado** | Está documentado. Es la regla de parada. |
 
 **Costos que hay que declarar.**
 
@@ -145,21 +145,21 @@ Las tres estrategias que no son de evaluación inmediata fallan de forma distint
 - **Guías de lenguaje.** [Haskell](../lenguajes/haskell.md), [C#, LINQ, XAML y adaptaciones](../lenguajes/csharp-linq-xaml-y-adaptaciones.md), [JavaScript](../lenguajes/javascript.md), [APL](../lenguajes/apl.md), [Common Lisp](../lenguajes/common-lisp.md), [m4](../lenguajes/m4.md) y [Make y CMake](../lenguajes/make-y-cmake.md) trazan cada una una de estas estrategias.
 - **Estado.** [Estado y control más allá de las variables](estado-y-control-mas-alla-de-las-variables.md) pregunta dónde se guarda el paso siguiente. La demanda es una respuesta: una dependencia de datos.
 - **Confirmación.** [Efectos, errores y confirmación](efectos-errores-y-confirmacion.md) pregunta qué efectos sobreviven.
-- **Eventos.** [Eventos, funciones de devolución de llamada y control reactivo](eventos-retrollamadas-y-control-reactivo.md) es la versión *push* de esta pregunta.
+- **Eventos.** [Eventos, retrollamadas y control reactivo](eventos-retrollamadas-y-control-reactivo.md) es la versión *push* de esta pregunta.
 - **En el libro.** [Estrategias de evaluación](../../informatica/04-evaluacion-y-demanda.md#estrategias-de-evaluación), [Evaluación perezosa](../../informatica/04-evaluacion-y-demanda.md#evaluación-perezosa), [Ejecución diferida](../../informatica/04-evaluacion-y-demanda.md#ejecución-diferida), [Evaluación de cortocircuito](../../informatica/04-evaluacion-y-demanda.md#evaluación-de-cortocircuito) y [Transparencia referencial](../../informatica/04-evaluacion-y-demanda.md#transparencia-referencial).
 
 ## Autoevaluación
 
 Responde cada pregunta con tus propias palabras antes de leer el texto en cursiva. Di qué evidencia respaldaría cada respuesta.
 
-1. **Traza.** Las horas son 10, 10, 10, 10, 14. ¿Cuántos valores extraen `haskell`, `apl` y un generador LINQ `TakeWhile`? *(Haskell: 5. Los totales van 10, 20, 30, 40, 54 y `span` fuerza cinco tarjetas. APL: 5, todas extracciones por adelantado. El generador: 6. `TakeWhile` conserva la quinta tarjeta, la que cruza, y debe extraer una sexta para ver fallar su prueba.)*
+1. **Traza.** Las horas son 10, 10, 10, 10, 14. ¿Cuántos valores extraen `haskell`, `apl` y un generador LINQ `TakeWhile`? *(Haskell: 5. Los totales van 10, 20, 30, 40, 54 y `span` fuerza cinco tarjetas. APL: 5, todas las extracciones por adelantado. El generador: 6. `TakeWhile` conserva la quinta tarjeta, la que cruza, y debe extraer una sexta para ver fallar su prueba.)*
 2. **Explica.** ¿Por qué un `let entries = length cards` perezoso hace fallar a `haskell-weird`, cuando `evaluate (length cards)` no? *(El enlace perezoso no se fuerza hasta la línea de resumen, que se ejecuta después de cerrar la tubería. `evaluate` lo fuerza antes de `COMMIT` y `hClose`.)*
 3. **Transfiere.** En un lenguaje que uses, ¿qué operación fuerza una colección perezosa a convertirse en lista, y dónde la pondrías para mantener los efectos dentro de una transacción? *(Por ejemplo `toArray`, `ToList`, `list(...)` o `collect`. Ponla dentro de la transacción, antes de la confirmación de la transacción.)*
 4. **Evidencia.** Un revisor dice: "`take 1 over` nunca fuerza una cuarta tarjeta." Diseña una prueba que pueda fallar. *(Reemplaza las horas por una lista fija cuya cola sea un error, como hizo la ejecución de prueba. El control negativo es una variante con coincidencia en una celda más allá de la tarjeta que cruza, donde el error debe dispararse.)*
 
 ## Lecturas adicionales
 
-- [Estrategia de evaluación](https://en.wikipedia.org/wiki/Evaluation_strategy) (Wikipedia): llamada por valor, llamada por nombre y llamada por necesidad.
-- [Evaluación perezosa](https://en.wikipedia.org/wiki/Lazy_evaluation) (Wikipedia): thunks, compartición y estructuras infinitas.
-- [Evaluación de cortocircuito](https://en.wikipedia.org/wiki/Short-circuit_evaluation) (Wikipedia): `and` y `or` como flujo de control.
-- [Iteradores y generadores](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Iterators_and_generators) (MDN): el protocolo de demanda en JavaScript.
+- [Estrategia de evaluación](https://en.wikipedia.org/wiki/Evaluation_strategy) (Wikipedia, en inglés): llamada por valor, llamada por nombre y llamada por necesidad.
+- [Evaluación perezosa](https://es.wikipedia.org/wiki/Evaluaci%C3%B3n_perezosa) (Wikipedia): *thunks*, compartición y estructuras infinitas.
+- [Evaluación de cortocircuito](https://es.wikipedia.org/wiki/Evaluaci%C3%B3n_de_cortocircuito) (Wikipedia): `and` y `or` como flujo de control.
+- [Iteradores y generadores](https://developer.mozilla.org/es/docs/Web/JavaScript/Guide/Iterators_and_generators) (MDN): el protocolo de demanda en JavaScript.

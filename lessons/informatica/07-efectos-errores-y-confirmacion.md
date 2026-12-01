@@ -8,6 +8,12 @@ Un programa que no hace nada fuera de sí mismo es un calefactor carísimo. Los 
 
 Las entradas de este capítulo juegan con los tres conceptos. Un motor de expresiones regulares ejecuta toda la demostración y luego *provoca un fallo a propósito*. La lección está en lo que sobrevive al fallo. Una infracción de una restricción, un desbordamiento aritmético o el estado de salida de un programa *es* la regla de parada. La confirmación de una transacción de base de datos solo ocurre cuando el trabajo termina. Los conceptos que siguen dan un nombre y una razón a cada caso: efectos secundarios, sistemas de efectos, excepciones, estado de salida, restricciones, retroceso, corte, transacciones, idempotencia y seguridad entre hilos.
 
+**Al terminar este capítulo, podrás:**
+
+- Distinguir el efecto secundario, el error y la confirmación en una entrada, y decir cuándo ocurre cada uno.
+- Predecir qué sobrevive cuando un programa falla a propósito, por ejemplo después de una reversión, de un estado de salida distinto de cero o de un corte.
+- Explicar por qué un paso que puede ejecutarse dos veces debe ser idempotente.
+
 ## Efectos secundarios
 
 Un efecto secundario es cualquier cosa que una operación hace además de devolver un valor: escribir un archivo, cambiar una variable, imprimir o insertar una fila en una base de datos. Los programas existen para producir efectos, así que los efectos no son malos. El problema es que *el orden, la cantidad y el momento* empiezan a importar. Ejecuta la operación dos veces y podrías obtener dos filas. Ejecútala más tarde y podrías obtener otra respuesta. Varias entradas esconden un efecto en lo que parece una simple descripción: una lista perezosa de Haskell, una consulta LINQ o un árbol XAML. De ahí sale una regla: **quien lee la estructura decide si ocurre el efecto y cuándo.** `evaluate (length cards)` en Haskell y el `Aggregate` final en LINQ significan "fuerza la evaluación ahora".
@@ -34,7 +40,7 @@ Ambas llamadas devuelven un valor. Solo la segunda cambia también algo fuera de
 
 **Lee más:**
 
-- [Efecto secundario (informática)](https://en.wikipedia.org/wiki/Side_effect_(computer_science)) (Wikipedia)
+- [Efecto secundario (informática)](https://es.wikipedia.org/wiki/Efecto_secundario_(inform%C3%A1tica)) (Wikipedia)
 - [Transparencia referencial](04-evaluacion-y-demanda.md#transparencia-referencial) en "Evaluación y demanda"
 
 **En este repositorio:**
@@ -54,9 +60,9 @@ Ambas llamadas devuelven un valor. Solo la segunda cambia también algo fuera de
 | [`LinqChallenge2`](../../src/LinqChallenge2/README.md) | C#, LINQ | demuestra | Que la sintaxis de consulta de C# puede expresar el cálculo y ordenar sus efectos. |
 | [`ModernChallenge1`](../../src/ModernChallenge1/README.md) | C# | demuestra | Que una sentencia `for` con el cuerpo vacío puede controlar XAML en tiempo de ejecución, LINQ to Objects, EF Core y la animación de WPF. |
 | [`PythonChallenge1`](../../src/PythonChallenge1/README.md) | Python | demuestra | Que Python puede controlar un programa completo con `iter(step, False)`, que llama a `step` hasta que devuelve `False`. |
-| [`regex-pcre2`](../../src/regex-pcre2/README.md) | C, PCRE2, Regular expressions | demuestra | Que los callouts de regex pueden servir como un conjunto diminuto de instrucciones. |
-| [`regex-pcre2grep`](../../src/regex-pcre2grep/README.md) | PCRE2, Regular expressions | demuestra | Que los códigos de salida de un programa pueden dirigir el flujo de control. |
-| [`regex-perl`](../../src/regex-perl/README.md) | Perl, Regular expressions | demuestra | Que Perl puede ejecutar código durante una coincidencia de una expresión regular. |
+| [`regex-pcre2`](../../src/regex-pcre2/README.md) | C, PCRE2, Expresiones regulares | demuestra | Que los *callouts* (llamadas de salida) de regex pueden servir como un conjunto diminuto de instrucciones. |
+| [`regex-pcre2grep`](../../src/regex-pcre2grep/README.md) | PCRE2, Expresiones regulares | demuestra | Que los códigos de salida de un programa pueden dirigir el flujo de control. |
+| [`regex-perl`](../../src/regex-perl/README.md) | Perl, Expresiones regulares | demuestra | Que Perl puede ejecutar código durante una coincidencia de una expresión regular. |
 | [`RustChallenge1`](../../src/RustChallenge1/README.md) | Rust | demuestra | Que los iteradores y las clausuras (*closures*, funciones que capturan variables de su entorno) pueden expresar el flujo de control de un programa completo en Rust. |
 | [`tar-gnu-weird`](../../src/tar-gnu-weird/README.md) | GNU tar, SQLite | demuestra | Que la disposición física de un archivo puede marcar el ritmo de un programa: los puntos de control de tar son un reloj y cada pulso hace avanzar un paso a una máquina de estados. |
 | [`xaml`](../../src/xaml/README.md) | XAML, C# | demuestra | Que un analizador sintáctico de marcado puede ejecutar un programa mientras describe una interfaz de usuario. |
@@ -70,9 +76,9 @@ Los lenguajes funcionales puros tienen una respuesta ingeniosa a los efectos sec
 
 **Lee más:**
 
-- [Mónada (programación funcional)](https://en.wikipedia.org/wiki/Monad_(functional_programming)) (Wikipedia)
-- [Sistema de efectos](https://en.wikipedia.org/wiki/Effect_system) (Wikipedia)
-- [Haskell](https://en.wikipedia.org/wiki/Haskell) (Wikipedia)
+- [Mónada (programación funcional)](https://es.wikipedia.org/wiki/M%C3%B3nada_(programaci%C3%B3n_funcional)) (Wikipedia)
+- [Sistema de efectos](https://es.wikipedia.org/wiki/Sistema_de_efectos) (Wikipedia)
+- [Haskell](https://es.wikipedia.org/wiki/Haskell) (Wikipedia)
 
 **En este repositorio:**
 
@@ -108,8 +114,8 @@ El `return` normal de `save` y `process` nunca se ejecuta. La excepción sale de
 
 **Lee más:**
 
-- [Manejo de excepciones](https://en.wikipedia.org/wiki/Exception_handling) (Wikipedia)
-- [Sistema de fallo rápido](https://en.wikipedia.org/wiki/Fail-fast_system) (Wikipedia)
+- [Manejo de excepciones](https://es.wikipedia.org/wiki/Manejo_de_excepciones) (Wikipedia)
+- [Sistema de fallo rápido](https://en.wikipedia.org/wiki/Fail-fast_system) (Wikipedia, en inglés)
 
 **En este repositorio:**
 
@@ -138,14 +144,14 @@ El estado es un solo número pequeño. Quien llama solo aprende qué rama tomar,
 
 **Lee más:**
 
-- [Estado de salida](https://en.wikipedia.org/wiki/Exit_status) (Wikipedia)
+- [Estado de salida](https://es.wikipedia.org/wiki/Estado_de_salida) (Wikipedia)
 
 **En este repositorio:**
 
 | Entrada | Lenguaje | Cómo se relaciona | Qué enseña |
 | --- | --- | --- | --- |
-| [`regex-pcre2grep`](../../src/regex-pcre2grep/README.md) | PCRE2, Regular expressions | demuestra | Que los códigos de salida de un programa pueden dirigir el flujo de control. |
-| [`regex-sed`](../../src/regex-sed/README.md) | GNU sed, Regular expressions | demuestra | Que un programa puede ser una línea de texto que las sustituciones reescriben hasta que ninguna se aplique: un algoritmo de Markov, con una expresión regular de retroceso catastrófico como reloj. |
+| [`regex-pcre2grep`](../../src/regex-pcre2grep/README.md) | PCRE2, Expresiones regulares | demuestra | Que los códigos de salida de un programa pueden dirigir el flujo de control. |
+| [`regex-sed`](../../src/regex-sed/README.md) | GNU sed, Expresiones regulares | demuestra | Que un programa puede ser una línea de texto que las sustituciones reescriben hasta que ninguna se aplique: un algoritmo de Markov, con una expresión regular de retroceso catastrófico como reloj. |
 | [`tar-gnu`](../../src/tar-gnu/README.md) | GNU tar, SQLite | demuestra | Que un archivo tar puede ser un programa serializado: tar lee los miembros en orden y solo el comando que indica el operador les da un efecto. |
 | [`tar-gnu-weird`](../../src/tar-gnu-weird/README.md) | GNU tar, SQLite | demuestra | Que la disposición física de un archivo puede marcar el ritmo de un programa: los puntos de control de tar son un reloj y cada pulso hace avanzar un paso a una máquina de estados. |
 
@@ -158,19 +164,19 @@ Una restricción de integridad es una regla que la propia base de datos hace cum
 
 **Lee más:**
 
-- [Restricción de integridad](https://en.wikipedia.org/wiki/Integrity_constraint) (Wikipedia)
-- [Restricción de comprobación](https://en.wikipedia.org/wiki/Check_constraint) (Wikipedia)
+- [Restricción de integridad](https://en.wikipedia.org/wiki/Integrity_constraint) (Wikipedia, en inglés)
+- [Restricción de comprobación](https://en.wikipedia.org/wiki/Check_constraint) (Wikipedia, en inglés)
 
 **En este repositorio:**
 
 | Entrada | Lenguaje | Cómo se relaciona | Qué enseña |
 | --- | --- | --- | --- |
-| [`cobol`](../../src/cobol/README.md) | COBOL | demuestra | Que una regla de parada se puede declarar como datos, y que la imagen de un número puede encargarse de tu redondeo. |
+| [`cobol`](../../src/cobol/README.md) | COBOL | demuestra | Que una regla de parada se puede declarar como datos, y que la cláusula PICTURE de un número puede encargarse de tu redondeo. |
 | [`find-gnu`](../../src/find-gnu/README.md) | find, SQLite | demuestra | Que los extras de GNU para find (profundidad de ruta, marcas de tiempo de los archivos, expresiones regulares y un perfilador integrado) pueden reemplazar una tabla entera de ramas, y que el optimizador de find no tiene nada que reordenar cuando cada rama termina en un efecto secundario. |
 | [`find-posix`](../../src/find-posix/README.md) | find, SQLite | demuestra | Que un recorrido de directorios puede ser un bucle y un programa: find cava el árbol que está recorriendo, y la ruta al directorio actual es toda la máquina. |
 | [`javascript`](../../src/javascript/README.md) | JavaScript, SQLite | demuestra | Que una sentencia for consta de tres expresiones y un cuerpo vacío, y que el orden de evaluación propio de JavaScript, la veracidad de los valores y el operador coma bastan para ejecutar un programa completo a partir de las tres cláusulas. |
 | [`javascript-events`](../../src/javascript-events/README.md) | JavaScript, SQLite | demuestra | Que un programa puede ser un conjunto de escuchadores de eventos, cada uno con una sola tarea pequeña que termina emitiendo el evento que espera el siguiente; y que emit() llama a sus escuchadores de inmediato, así que solo un límite de planificación explícito da un turno al bucle de eventos. |
-| [`regex-pcre2grep`](../../src/regex-pcre2grep/README.md) | PCRE2, Regular expressions | demuestra | Que los códigos de salida de un programa pueden dirigir el flujo de control. |
+| [`regex-pcre2grep`](../../src/regex-pcre2grep/README.md) | PCRE2, Expresiones regulares | demuestra | Que los códigos de salida de un programa pueden dirigir el flujo de control. |
 | [`tar-gnu`](../../src/tar-gnu/README.md) | GNU tar, SQLite | demuestra | Que un archivo tar puede ser un programa serializado: tar lee los miembros en orden y solo el comando que indica el operador les da un efecto. |
 | [`tar-gnu-weird`](../../src/tar-gnu-weird/README.md) | GNU tar, SQLite | demuestra | Que la disposición física de un archivo puede marcar el ritmo de un programa: los puntos de control de tar son un reloj y cada pulso hace avanzar un paso a una máquina de estados. |
 
@@ -196,17 +202,17 @@ La búsqueda recuerda las elecciones que aún tienen alternativas sin probar. Cu
 
 **Lee más:**
 
-- [Retroceso](https://en.wikipedia.org/wiki/Backtracking) (Wikipedia)
-- [Expresión regular](https://en.wikipedia.org/wiki/Regular_expression) (Wikipedia)
+- [Retroceso](https://es.wikipedia.org/wiki/Vuelta_atr%C3%A1s) (Wikipedia)
+- [Expresión regular](https://es.wikipedia.org/wiki/Expresi%C3%B3n_regular) (Wikipedia)
 
 **En este repositorio:**
 
 | Entrada | Lenguaje | Cómo se relaciona | Qué enseña |
 | --- | --- | --- | --- |
-| [`regex-dotnet`](../../src/regex-dotnet/README.md) | C#, Regular expressions | demuestra | Que una expresión regular puede usar una pila para contar. |
-| [`regex-pcre2`](../../src/regex-pcre2/README.md) | C, PCRE2, Regular expressions | demuestra | Que los callouts de regex pueden servir como un conjunto diminuto de instrucciones. |
-| [`regex-pcre2grep`](../../src/regex-pcre2grep/README.md) | PCRE2, Regular expressions | demuestra | Que los códigos de salida de un programa pueden dirigir el flujo de control. |
-| [`regex-perl`](../../src/regex-perl/README.md) | Perl, Regular expressions | demuestra | Que Perl puede ejecutar código durante una coincidencia de una expresión regular. |
+| [`regex-dotnet`](../../src/regex-dotnet/README.md) | C#, Expresiones regulares | demuestra | Que una expresión regular puede usar una pila para contar. |
+| [`regex-pcre2`](../../src/regex-pcre2/README.md) | C, PCRE2, Expresiones regulares | demuestra | Que los *callouts* (llamadas de salida) de regex pueden servir como un conjunto diminuto de instrucciones. |
+| [`regex-pcre2grep`](../../src/regex-pcre2grep/README.md) | PCRE2, Expresiones regulares | demuestra | Que los códigos de salida de un programa pueden dirigir el flujo de control. |
+| [`regex-perl`](../../src/regex-perl/README.md) | Perl, Expresiones regulares | demuestra | Que Perl puede ejecutar código durante una coincidencia de una expresión regular. |
 
 ## El corte: cómo fijar una elección
 
@@ -232,16 +238,16 @@ Compara este dibujo con el retroceso simple. En ese caso, la búsqueda probaría
 
 **Lee más:**
 
-- [Corte (programación lógica)](https://en.wikipedia.org/wiki/Cut_(logic_programming)) (Wikipedia)
-- [Prolog](https://en.wikipedia.org/wiki/Prolog) (Wikipedia)
+- [Corte (programación lógica)](https://en.wikipedia.org/wiki/Cut_(logic_programming)) (Wikipedia, en inglés)
+- [Prolog](https://es.wikipedia.org/wiki/Prolog) (Wikipedia)
 
 **En este repositorio:**
 
 | Entrada | Lenguaje | Cómo se relaciona | Qué enseña |
 | --- | --- | --- | --- |
-| [`regex-pcre2`](../../src/regex-pcre2/README.md) | C, PCRE2, Regular expressions | demuestra | Que los callouts de regex pueden servir como un conjunto diminuto de instrucciones. |
-| [`regex-pcre2grep`](../../src/regex-pcre2grep/README.md) | PCRE2, Regular expressions | demuestra | Que los códigos de salida de un programa pueden dirigir el flujo de control. |
-| [`regex-perl`](../../src/regex-perl/README.md) | Perl, Regular expressions | demuestra | Que Perl puede ejecutar código durante una coincidencia de una expresión regular. |
+| [`regex-pcre2`](../../src/regex-pcre2/README.md) | C, PCRE2, Expresiones regulares | demuestra | Que los *callouts* (llamadas de salida) de regex pueden servir como un conjunto diminuto de instrucciones. |
+| [`regex-pcre2grep`](../../src/regex-pcre2grep/README.md) | PCRE2, Expresiones regulares | demuestra | Que los códigos de salida de un programa pueden dirigir el flujo de control. |
+| [`regex-perl`](../../src/regex-perl/README.md) | Perl, Expresiones regulares | demuestra | Que Perl puede ejecutar código durante una coincidencia de una expresión regular. |
 
 ## Transacciones
 
@@ -276,18 +282,18 @@ sequenceDiagram
 - **Úsalo cuando:** cambies datos almacenados en varios pasos.
 - **Evítalo cuando:** la transacción retendría bloqueos durante mucho tiempo. Los efectos fuera de la base de datos, como un correo o la escritura de un archivo, permanecen después de la reversión.
 
-**Más información:**
+**Lee más:**
 
-- [Transacción de base de datos](https://en.wikipedia.org/wiki/Database_transaction) (Wikipedia)
-- [ACID](https://en.wikipedia.org/wiki/ACID) (Wikipedia)
-- [Confirmación (gestión de datos)](https://en.wikipedia.org/wiki/Commit_(data_management)) (Wikipedia)
+- [Transacción de base de datos](https://es.wikipedia.org/wiki/Transacci%C3%B3n_(inform%C3%A1tica)) (Wikipedia)
+- [ACID](https://es.wikipedia.org/wiki/ACID) (Wikipedia)
+- [Confirmación (gestión de datos)](https://en.wikipedia.org/wiki/Commit_(data_management)) (Wikipedia, en inglés)
 
 **En este repositorio:**
 
 | Entrada | Lenguaje | Cómo se relaciona | Qué enseña |
 | --- | --- | --- | --- |
-| [`forth`](../../src/forth/README.md) | Forth | demuestra | Que un lenguaje de pila necesita un `begin ... until` y una tubería para ser un programa completo. |
-| [`regex-perl`](../../src/regex-perl/README.md) | Perl, Regular expressions | demuestra | Que Perl puede ejecutar código durante una coincidencia de una expresión regular. |
+| [`forth`](../../src/forth/README.md) | Forth | demuestra | Que este programa en Forth necesita un `begin ... until` y una tubería para ser un programa completo. |
+| [`regex-perl`](../../src/regex-perl/README.md) | Perl, Expresiones regulares | demuestra | Que Perl puede ejecutar código durante una coincidencia de una expresión regular. |
 | [`tcl`](../../src/tcl/README.md) | Tcl | demuestra | Que el Tcl idiomático agrupa los procedimientos en un espacio de nombres y usa diccionarios para los registros. Usa `expr` entre llaves y `db eval` para enlazar variables Tcl en SQL. |
 
 ## Idempotencia
@@ -313,9 +319,9 @@ Para una operación `f` sobre un estado `s`, la idempotencia significa `f(f(s)) 
 
 **Lee más:**
 
-- [Idempotencia](https://en.wikipedia.org/wiki/Idempotence) (Wikipedia)
-- [Idempotente](https://developer.mozilla.org/en-US/docs/Glossary/Idempotent) (glosario de MDN)
-- [RFC 9110, sección 9.2.2: métodos idempotentes](https://www.rfc-editor.org/rfc/rfc9110)
+- [Idempotencia](https://es.wikipedia.org/wiki/Idempotencia) (Wikipedia)
+- [Idempotente](https://developer.mozilla.org/en-US/docs/Glossary/Idempotent) (glosario de MDN, en inglés)
+- [RFC 9110, sección 9.2.2: métodos idempotentes](https://www.rfc-editor.org/rfc/rfc9110) (en inglés)
 
 **En este repositorio:**
 
@@ -330,10 +336,10 @@ Un código es seguro entre hilos (*thread-safe*) si se comporta bien cuando vari
 - **Úsalo cuando:** compartas datos entre hilos: usa bloqueos, datos inmutables o un contexto por hilo.
 - **Evítalo cuando:** los hilos compartirían un objeto modificable sin sincronización. Una prueba que pasa no basta para demostrar la seguridad.
 
-**Más información:**
+**Lee más:**
 
-- [Seguridad entre hilos](https://en.wikipedia.org/wiki/Thread_safety) (Wikipedia)
-- [Condición de carrera](https://en.wikipedia.org/wiki/Race_condition) (Wikipedia)
+- [Seguridad entre hilos](https://es.wikipedia.org/wiki/Seguridad_en_hilos) (Wikipedia)
+- [Condición de carrera](https://es.wikipedia.org/wiki/Condici%C3%B3n_de_carrera) (Wikipedia)
 
 **En este repositorio:**
 

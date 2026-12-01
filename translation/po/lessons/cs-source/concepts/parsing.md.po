@@ -67,16 +67,18 @@ msgstr "**Lee más:**"
 #: lessons/cs-source/concepts/parsing.md:13
 msgctxt "s-de9a40133799-0005"
 msgid "[Parsing](⟦DEST_0001⟧) (Wikipedia)"
-msgstr "[Análisis sintáctico](⟦DEST_0001⟧) (Wikipedia)"
+msgstr "[Análisis sintáctico](⟦DEST_0001⟧) (Wikipedia, en inglés)"
 
 #: lessons/cs-source/concepts/parsing.md:14
 msgctxt "s-cda2aaaa2a00-0006"
 msgid "[Recursive descent parser](⟦DEST_0001⟧) (Wikipedia)"
 msgstr ""
-"[Analizador sintáctico de descenso recursivo](⟦DEST_0001⟧) (Wikipedia)"
+"[Analizador sintáctico de descenso recursivo](⟦DEST_0001⟧) (Wikipedia, en "
+"inglés)"
 
 #: lessons/cs-source/concepts/parsing.md:15
 msgctxt "s-cd6fa71bdd1b-0007"
 msgid "[RFC 8259: the JSON format](⟦DEST_0001⟧), a small, precise grammar"
 msgstr ""
-"[RFC 8259: el formato JSON](⟦DEST_0001⟧), una gramática breve y precisa"
+"[RFC 8259: el formato JSON](⟦DEST_0001⟧) (en inglés), una gramática breve y "
+"precisa"

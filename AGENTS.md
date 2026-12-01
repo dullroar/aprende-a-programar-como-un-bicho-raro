@@ -17,7 +17,7 @@ The layout follows `repo-template`. The work runs on the Ralph runner.
 
 ## Authorization limits
 
-These limits come from section 11.8 of `SYNTHESIZED-TRANSLATION-PLAN-es-bicho-raro.md`. The limits are the same.
+These limits come from section 11.8 of `translation/SYNTHESIZED-TRANSLATION-PLAN-es-bicho-raro.md`. The limits are the same.
 
 - You may create local commits and branches at any time.
 - Pushing the release candidate to a private remote needs the owner to say "go".

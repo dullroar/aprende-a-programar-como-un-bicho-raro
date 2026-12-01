@@ -16,4 +16,5 @@ gist: "Read me when: locked code, a CRLF file, a .pyc file or the lock check (I1
 - In a fresh clone, run `python3 tools/lock_code.py --install-hook` first. Then run `scripts/install_hooks.sh`. Never use the other order.
 - Run book scripts as `env PYTHONDONTWRITEBYTECODE=1 BOOK_LANG=es python3 -B ...`.
 - After a book test, run `git status --short`. Restore a changed `.pyc` with `git checkout -- <file>`.
+- A locked tooling script may differ from the English one only by a declared patch. Read `memory/edition-code-patches.md`.
 - Never edit locked code to pass a task. Never bypass the pre-commit hook.

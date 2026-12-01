@@ -22,5 +22,5 @@ El código anfitrión ejecuta un solo `INSERT` y no tiene bucle. El disparador p
 
 **Lee más:**
 
-- [Disparador de base de datos](https://en.wikipedia.org/wiki/Database_trigger) (Wikipedia)
-- [SQLite](https://en.wikipedia.org/wiki/SQLite) (Wikipedia)
+- [Disparador de base de datos](https://es.wikipedia.org/wiki/Trigger_(base_de_datos)) (Wikipedia)
+- [SQLite](https://es.wikipedia.org/wiki/SQLite) (Wikipedia)

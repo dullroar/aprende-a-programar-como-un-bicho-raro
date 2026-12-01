@@ -8,8 +8,8 @@ order: 110
 - **Úsalo cuando:** revises una superficie de ataque, y cuando quieras entender cómo calcula una función "inofensiva".
 - **Evita construirlas en producción.** Si debes hacerlo, describe la máquina en el README, como hacen las entradas de aquí.
 
-**Más información:**
+**Lee más:**
 
-- [Máquina rara](https://en.wikipedia.org/wiki/Weird_machine) (Wikipedia)
-- [Programación orientada al retorno](https://en.wikipedia.org/wiki/Return-oriented_programming) (Wikipedia)
+- [Máquina rara](https://en.wikipedia.org/wiki/Weird_machine) (Wikipedia, en inglés)
+- [Programación orientada al retorno](https://es.wikipedia.org/wiki/Programaci%C3%B3n_orientada_al_retorno) (Wikipedia)
 - [[langsec]]

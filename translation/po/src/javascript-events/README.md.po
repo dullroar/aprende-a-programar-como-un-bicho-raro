@@ -189,7 +189,7 @@ msgstr "el total pasa de 40"
 #: src/javascript-events/README.md:91
 msgctxt "s-c4a25438da1b-0035"
 msgid "finished, nested: COMMIT, close"
-msgstr "finished, nested: COMMIT, close"
+msgstr "finished, anidado: COMMIT, cierre"
 
 #: src/javascript-events/README.md:96
 msgctxt "s-5245c74e0c8d-0036"
@@ -274,7 +274,7 @@ msgstr "Dos tipos de \"luego\""
 #: src/javascript-events/README.md:120
 msgctxt "s-c81095c1aae6-0052"
 msgid "The Node.js documentation says the same in two places: [⟦CODE_0001⟧](⟦DEST_0002⟧) for ⟦CODE_0003⟧, and the guide to the [event loop, timers and ⟦CODE_0004⟧](⟦DEST_0005⟧) for ⟦CODE_0006⟧."
-msgstr "La documentación de Node.js dice lo mismo en dos lugares: [⟦CODE_0001⟧](⟦DEST_0002⟧) para ⟦CODE_0003⟧ y la guía sobre el [bucle de eventos, los temporizadores y ⟦CODE_0004⟧](⟦DEST_0005⟧) para ⟦CODE_0006⟧."
+msgstr "La documentación de Node.js (en inglés) dice lo mismo en dos lugares: [⟦CODE_0001⟧](⟦DEST_0002⟧) para ⟦CODE_0003⟧ y la guía sobre el [bucle de eventos, los temporizadores y ⟦CODE_0004⟧](⟦DEST_0005⟧) para ⟦CODE_0006⟧."
 
 #: src/javascript-events/README.md:122
 msgctxt "s-3005680d4c70-0053"
@@ -319,7 +319,7 @@ msgstr "Cuando un escuchador de eventos lanza una excepción"
 #: src/javascript-events/README.md:145
 msgctxt "s-029593dd47a0-0061"
 msgid "A listener that throws sends its exception *up* through ⟦CODE_0001⟧ to whoever called it. Here that would be a callback that nobody waits for, so the exception would kill the process. So every listener is wrapped: the wrapper catches the exception and emits ⟦CODE_0002⟧. The ⟦CODE_0003⟧ listener rolls the transaction back, closes the database, stops the timer, prints **one** message and removes **every** listener, itself included. A second failure finds nobody to tell, so a failure is reported exactly once."
-msgstr "Un escuchador de eventos que lanza una excepción la envía *hacia arriba*, a través de ⟦CODE_0001⟧, hasta quien lo llamó. Aquí sería una función de devolución de llamada (*callback*): una función que se entrega a otro código para que la invoque después. Nadie la espera, así que la excepción terminaría el proceso. Por eso cada escuchador de eventos va envuelto: el envoltorio captura la excepción y emite ⟦CODE_0002⟧. El escuchador de eventos de ⟦CODE_0003⟧ revierte la transacción, cierra la base de datos, detiene el temporizador, imprime **un** mensaje y elimina **todos** los escuchadores de eventos, incluido él mismo. Un segundo fallo no encuentra a nadie a quien avisar, así que un fallo se informa exactamente una vez."
+msgstr "Un escuchador de eventos que lanza una excepción la envía *hacia arriba*, a través de ⟦CODE_0001⟧, hasta quien lo llamó. Aquí sería una retrollamada (*callback*): una función que se entrega a otro código para que la invoque después. Nadie la espera, así que la excepción terminaría el proceso. Por eso cada escuchador de eventos va envuelto: el envoltorio captura la excepción y emite ⟦CODE_0002⟧. El escuchador de eventos de ⟦CODE_0003⟧ revierte la transacción, cierra la base de datos, detiene el temporizador, imprime **un** mensaje y elimina **todos** los escuchadores de eventos, incluido él mismo. Un segundo fallo no encuentra a nadie a quien avisar, así que un fallo se informa exactamente una vez."
 
 #: src/javascript-events/README.md:147
 msgctxt "s-646ad610ad52-0062"
@@ -489,7 +489,7 @@ msgstr "**Cuando necesitas que el orden sea evidente.** El orden del trabajo viv
 #: src/javascript-events/README.md:195
 msgctxt "s-18fb85c39eac-0095"
 msgid "**When errors matter.** A throw in a listener goes to the caller of ⟦CODE_0001⟧, which may be a callback that nobody awaits. This program needs a wrapper around every listener to avoid it."
-msgstr "**Cuando los errores importan.** Un error lanzado en un escuchador de eventos llega a quien llama a ⟦CODE_0001⟧. Ese llamador puede ser una función de devolución de llamada (*callback*, una función que pasas a otro código para que la llame después) que nadie espera. Para evitarlo, este programa necesita un envoltorio alrededor de cada escuchador de eventos."
+msgstr "**Cuando los errores importan.** Un error lanzado en un escuchador de eventos llega a quien llama a ⟦CODE_0001⟧. Ese llamador puede ser una retrollamada (*callback*, una función que pasas a otro código para que la llame después) que nadie espera. Para evitarlo, este programa necesita un envoltorio alrededor de cada escuchador de eventos."
 
 #: src/javascript-events/README.md:196
 msgctxt "s-a0b788aff428-0096"

@@ -62,7 +62,7 @@ msgstr "**Modelo de seguridad.** Las tarjetas son datos ficticios marcados con *
 #: lessons/study-guides/concepts/reading-adversarial-programs.md:26
 msgctxt "s-6c55f1bbc93c-0008"
 msgid "The supported runners are ⟦CODE_0001⟧, ⟦CODE_0002⟧ and ⟦CODE_0003⟧, and on Windows ⟦CODE_0004⟧. See [Running things safely](⟦DEST_0005⟧)."
-msgstr "Los ejecutores admitidos son ⟦CODE_0001⟧, ⟦CODE_0002⟧ y ⟦CODE_0003⟧; en Windows, ⟦CODE_0004⟧. Consulta [Ejecutar cosas con seguridad](⟦DEST_0005⟧)."
+msgstr "Los ejecutores admitidos son ⟦CODE_0001⟧, ⟦CODE_0002⟧ y ⟦CODE_0003⟧; en Windows, ⟦CODE_0004⟧. Consulta [Ejecutar con seguridad](⟦DEST_0005⟧)."
 
 #: lessons/study-guides/concepts/reading-adversarial-programs.md:28
 msgctxt "s-cac7bce705e9-0009"
@@ -312,12 +312,12 @@ msgstr "⟦SEP_0004⟧ [B16. tar: lee el programa y luego ejecútalo](⟦DEST_00
 #: lessons/study-guides/concepts/reading-adversarial-programs.md:108
 msgctxt "s-37429fc04bcd-0058"
 msgid "⟦SEP_0005⟧ [B13. AWK: the missing RT](⟦DEST_0001⟧) ⟦SEP_0006⟧ Run the unmodified program under ⟦CODE_0002⟧ on a finite file. ⟦SEP_0007⟧ ⟦CODE_0003⟧, no error, exit 0. mawk has no ⟦CODE_0004⟧, so every record is skipped. \"Portable-looking\" code can fail *silently* on the wrong implementation. ⟦SEP_0008⟧"
-msgstr "⟦SEP_0005⟧ [B13. AWK: la RT que falta](⟦DEST_0001⟧) ⟦SEP_0006⟧ Ejecuta el programa sin modificar con ⟦CODE_0002⟧ sobre un archivo finito. ⟦SEP_0007⟧ ⟦CODE_0003⟧, sin error, estado de salida 0. mawk no tiene ⟦CODE_0004⟧, así que omite cada registro. El código \"de apariencia portátil\" puede fallar *en silencio* en la implementación equivocada. ⟦SEP_0008⟧"
+msgstr "⟦SEP_0005⟧ [B13. AWK: la RT que falta](⟦DEST_0001⟧) ⟦SEP_0006⟧ Ejecuta el programa sin modificar con ⟦CODE_0002⟧ sobre un archivo finito. ⟦SEP_0007⟧ ⟦CODE_0003⟧, sin error, estado de salida 0. mawk no tiene ⟦CODE_0004⟧, así que omite cada registro. El código \"que parece portable\" puede fallar *en silencio* en la implementación equivocada. ⟦SEP_0008⟧"
 
 #: lessons/study-guides/concepts/reading-adversarial-programs.md:109
 msgctxt "s-799ecac89008-0059"
 msgid "⟦SEP_0006⟧ [B14. find: rig the dice](⟦DEST_0001⟧) ⟦SEP_0007⟧ Put a fake ⟦CODE_0002⟧ first on ⟦CODE_0003⟧. What changes? ⟦SEP_0008⟧ The dice are rigged: with name ⟦CODE_0004⟧, every card has 19 hours. A program that finds its tools through ⟦CODE_0005⟧ takes whatever is first on it. ⟦SEP_0009⟧"
-msgstr "⟦SEP_0006⟧ [B14. find: trucar los dados](⟦DEST_0001⟧) ⟦SEP_0007⟧ Pon un ⟦CODE_0002⟧ falso primero en ⟦CODE_0003⟧. ¿Qué cambia? ⟦SEP_0008⟧ Los dados están trucados: con el nombre ⟦CODE_0004⟧, cada tarjeta tiene 19 horas. Un programa que encuentra sus herramientas mediante ⟦CODE_0005⟧ toma lo primero que haya ahí. ⟦SEP_0009⟧"
+msgstr "⟦SEP_0006⟧ [B14. find: manipula los dados](⟦DEST_0001⟧) ⟦SEP_0007⟧ Pon un ⟦CODE_0002⟧ falso primero en ⟦CODE_0003⟧. ¿Qué cambia? ⟦SEP_0008⟧ Los dados están trucados: con el nombre ⟦CODE_0004⟧, cada tarjeta tiene 19 horas. Un programa que encuentra sus herramientas mediante ⟦CODE_0005⟧ toma lo primero que haya ahí. ⟦SEP_0009⟧"
 
 #: lessons/study-guides/concepts/reading-adversarial-programs.md:110
 msgctxt "s-472c702f7ea5-0060"
@@ -397,7 +397,7 @@ msgstr "**Un lector hostil también es un riesgo.** Una herramienta que analiza 
 #: lessons/study-guides/concepts/reading-adversarial-programs.md:130
 msgctxt "s-68c65a2d8e6a-0075"
 msgid "**Where this habit is legitimate everywhere.** It is the ordinary review habit applied to deserializers, templates, plugin loaders and ⟦CODE_0001⟧."
-msgstr "**Dónde este hábito es legítimo en todas partes.** Es el hábito ordinario de revisión aplicado a deserializadores, plantillas, cargadores de complementos y ⟦CODE_0001⟧."
+msgstr "**Dónde es legítimo este hábito: en todas partes.** Es el hábito ordinario de revisión aplicado a deserializadores, plantillas, cargadores de complementos y ⟦CODE_0001⟧."
 
 #: lessons/study-guides/concepts/reading-adversarial-programs.md:132
 msgctxt "s-061eb6da82a8-0076"
@@ -427,12 +427,12 @@ msgstr "**Código en un patrón.** [Motores de regex y sed](⟦DEST_0001⟧) eje
 #: lessons/study-guides/concepts/reading-adversarial-programs.md:138
 msgctxt "s-1e6436233a1b-0081"
 msgid "**State and control, and the comparison.** [State and control beyond variables](⟦DEST_0001⟧), [Effects, errors and commitment](⟦DEST_0002⟧) and [Comparative machine design](⟦DEST_0003⟧)."
-msgstr "**Estado, control y comparación.** [Estado y control más allá de las variables](⟦DEST_0001⟧), [Efectos, errores y confirmación](⟦DEST_0002⟧) y [Diseño comparado de máquinas](⟦DEST_0003⟧)."
+msgstr "**Estado, control y comparación.** [Estado y control más allá de las variables](⟦DEST_0001⟧), [Efectos, errores y confirmación](⟦DEST_0002⟧) y [Diseño comparativo de máquinas](⟦DEST_0003⟧)."
 
 #: lessons/study-guides/concepts/reading-adversarial-programs.md:139
 msgctxt "s-3b085b431366-0082"
 msgid "**In the book.** [How to read an adversarial program](⟦DEST_0001⟧), including [Arbitrary code execution](⟦DEST_0002⟧), [Principle of least privilege](⟦DEST_0003⟧) and [Capability and authority](⟦DEST_0004⟧)."
-msgstr "**En el libro.** [Cómo leer un programa adversarial](⟦DEST_0001⟧), incluidos [Ejecución arbitraria de código](⟦DEST_0002⟧), [Principio de mínimo privilegio](⟦DEST_0003⟧) y [Capacidad y autoridad](⟦DEST_0004⟧)."
+msgstr "**En el libro.** [Cómo leer un programa adversarial](⟦DEST_0001⟧), incluidos [Ejecución de código arbitrario](⟦DEST_0002⟧), [Principio de mínimo privilegio](⟦DEST_0003⟧) y [Capacidad y autoridad](⟦DEST_0004⟧)."
 
 #: lessons/study-guides/concepts/reading-adversarial-programs.md:141
 msgctxt "s-50944288ce61-0083"
@@ -465,19 +465,19 @@ msgstr "Lecturas adicionales"
 #: lessons/study-guides/concepts/reading-adversarial-programs.md:152
 msgctxt "s-c93836467af0-0087"
 msgid "[Arbitrary code execution](⟦DEST_0001⟧) (Wikipedia): the general problem this reading habit defends against."
-msgstr "[Ejecución arbitraria de código](⟦DEST_0001⟧) (Wikipedia): el problema general del que se defiende este hábito de lectura."
+msgstr "[Ejecución de código arbitrario](⟦DEST_0001⟧) (Wikipedia): el problema general del que se defiende este hábito de lectura."
 
 #: lessons/study-guides/concepts/reading-adversarial-programs.md:153
 msgctxt "s-8b60b1401823-0088"
 msgid "[Code injection](⟦DEST_0001⟧) (OWASP): how text becomes code, with defenses."
-msgstr "[Inyección de código](⟦DEST_0001⟧) (OWASP): cómo el texto se convierte en código, con defensas."
+msgstr "[Inyección de código](⟦DEST_0001⟧) (OWASP, en inglés): cómo el texto se convierte en código, con defensas."
 
 #: lessons/study-guides/concepts/reading-adversarial-programs.md:154
 msgctxt "s-a938011973ed-0089"
 msgid "[Threat model](⟦DEST_0001⟧) (Wikipedia): what to write down before you decide what to trust."
-msgstr "[Modelo de amenazas](⟦DEST_0001⟧) (Wikipedia): qué escribir antes de decidir en qué confiar."
+msgstr "[Modelo de amenazas](⟦DEST_0001⟧) (Wikipedia, en inglés): qué escribir antes de decidir en qué confiar."
 
 #: lessons/study-guides/concepts/reading-adversarial-programs.md:155
 msgctxt "s-ec85ebfd94e5-0090"
 msgid "[RFC 3552, section 3: the Internet threat model](⟦DEST_0001⟧) (IETF): a short, practical example from the standards world."
-msgstr "[RFC 3552, sección 3: el modelo de amenazas de Internet](⟦DEST_0001⟧) (IETF): un ejemplo breve y práctico del mundo de los estándares."
+msgstr "[RFC 3552, sección 3: el modelo de amenazas de Internet](⟦DEST_0001⟧) (IETF, en inglés): un ejemplo breve y práctico del mundo de los estándares."

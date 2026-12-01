@@ -30,7 +30,7 @@ msgstr "**Evítalo cuando:** los hilos compartirían un objeto modificable sin s
 #: lessons/cs-source/concepts/thread-safety.md:11
 msgctxt "s-250de292f56f-0004"
 msgid "**Read more:**"
-msgstr "**Más información:**"
+msgstr "**Lee más:**"
 
 #: lessons/cs-source/concepts/thread-safety.md:13
 msgctxt "s-e5491522f1e9-0005"

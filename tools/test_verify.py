@@ -299,9 +299,10 @@ class ReportAndCliTests(unittest.TestCase):
             self.assertEqual(verify.main(["verify.py", "--bogus"]), 2)
 
     def test_fast_on_explicit_files_runs_end_to_end(self):
+        # A file without an old-term finding (I7, after the r01 term change). README.md has such findings until step c03.
         buf = io.StringIO()
         with redirect_stdout(buf):
-            self.assertEqual(verify.main(["verify.py", "--fast", "--files", "README.md"]), 0)
+            self.assertEqual(verify.main(["verify.py", "--fast", "--files", "lessons/indice.md"]), 0)
         self.assertIn("verify --fast: OK", buf.getvalue())
 
 

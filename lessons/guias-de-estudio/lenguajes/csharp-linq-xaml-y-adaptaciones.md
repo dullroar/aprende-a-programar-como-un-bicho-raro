@@ -19,14 +19,14 @@ Al terminar, deberías poder:
 
 ## Antes de empezar
 
-**Modelo de seguridad.** Toda entrada escribe datos ficticios de **DEMO ONLY** en una base de datos o un archivo locales, y ninguna se conecta a un sistema real de reporte de horas. La entrada XAML es la peligrosa: ejecuta *métodos durante el análisis sintáctico*, y un archivo de marcado que hace eso es un programa. El [ejemplo del modelo de amenazas](../../informatica/01-lectura-de-un-programa-adversarial.md#modelo-de-amenazas) del libro y el proyecto relacionado del repositorio [xaml-write-and-run](https://github.com/dullroar/xaml-write-and-run) muestran lo que eso hace posible. Lee primero el código fuente y ejecuta las entradas de WPF solo en Windows Sandbox:
+**Modelo de seguridad.** Toda entrada escribe datos ficticios de **DEMO ONLY** (en español, "solo demostración") en una base de datos o un archivo locales. Ninguna se conecta a un sistema real de reporte de horas. La entrada XAML es la peligrosa: ejecuta *métodos durante el análisis sintáctico*, y un archivo de marcado que hace eso es un programa. El [ejemplo del modelo de amenazas](../../informatica/01-lectura-de-un-programa-adversarial.md#modelo-de-amenazas) del libro y el proyecto relacionado del repositorio [xaml-write-and-run](https://github.com/dullroar/xaml-write-and-run) muestran lo que eso hace posible. Lee primero el código fuente y ejecuta las entradas de WPF solo en Windows Sandbox:
 
 ```powershell
 sandbox\windows\run.ps1 src\LinqChallenge1
 sandbox\windows\run.ps1 src\xaml -RunArgs strict.xaml
 ```
 
-Las adaptaciones a Go, Java, Kotlin, Python y Rust se ejecutan en el entorno aislado (*sandbox*) de Linux, que limita el acceso al sistema anfitrión, con `sandbox/container/run-image.sh src/<entry>`. Edita solo copias ([Ejecutar cosas con seguridad](../../exercises.md#ejecutar-con-seguridad)).
+Las adaptaciones a Go, Java, Kotlin, Python y Rust se ejecutan en el entorno aislado (*sandbox*) de Linux, que limita el acceso al sistema anfitrión, con `sandbox/container/run-image.sh src/<entrada>`. Edita solo copias ([Ejecutar con seguridad](../../exercises.md#ejecutar-con-seguridad)).
 
 **Regla de predicción.** Antes de cada ejecución, anota qué se ejecuta *primero*, qué queda diferido y en qué hilo. En esta familia el orden de evaluación es el programa.
 
@@ -41,12 +41,12 @@ Las adaptaciones a Go, Java, Kotlin, Python y Rust se ejecutan en el entorno ais
 
 ## El reto compartido
 
-La [especificación del reto](../../introduccion.md#qué-hace-el-reto) pide tarjetas con una categoría y de 10 a 19 horas enteras. Las categorías se repiten en ciclo: `Meetings`, `Coding`, `Debugging` y `Learning`. Suma las horas de cada tarjeta al total acumulado. Detente cuando el total pasa de 40. Conserva la **primera tarjeta con la que el total pasa de 40**. Un total de exactamente 40 continúa. Cuatro tarjetas de 10 horas necesitan una quinta tarjeta, de la categoría `Meetings`. Las ejecuciones conformes tienen de 3 a 5 tarjetas y un total de 41 a 59 horas.
+La [especificación del reto](../../introduccion.md#qué-hace-el-reto) pide tarjetas con una categoría y de 10 a 19 horas enteras. Las categorías se repiten en ciclo: Reuniones (`Meetings`), Programación (`Coding`), Depuración (`Debugging`) y Aprendizaje (`Learning`). Este programa congelado imprime los nombres entre paréntesis, en inglés. Suma las horas de cada tarjeta al total acumulado. Detente cuando el total pasa de 40. Conserva la **primera tarjeta con la que el total pasa de 40**. Un total de exactamente 40 continúa. Cuatro tarjetas de 10 horas necesitan una quinta tarjeta, de la categoría Reuniones (`Meetings`). Las ejecuciones conformes tienen de 3 a 5 tarjetas y un total de 41 a 59 horas.
 
 Las dos demos de LINQ y XAML se apartan de ese contrato. Los encabezados antiguos de cuatro nombres explican cómo afectaba antes el mismo caso límite a las adaptaciones.
 
 1. **`LinqChallenge1` y `LinqChallenge2` no sortean horas al azar.** Su semana laboral son cinco días fijos de 8 horas, y rechazan cualquier día que haga que el total pase de 40. El resultado es exactamente 40.0 horas en cinco filas, en cada ejecución. Enseñan la ejecución diferida, no la regla de parada. El ejercicio E1 lo indica.
-2. **Las entradas con encabezado `for` solían detenerse tras cuatro tarjetas, y `xaml` todavía lo hace.** El original y las adaptaciones a Java, Go, Kotlin, Python y Rust prueban `total <= 40 && a category remains` y toman cada categoría una sola vez. En `ModernChallenge1` la condición es `Sum() <= 40d && i.categories.MoveNext()`, donde `categories` es un enumerador de una sola pasada. Con cuatro nombres de categoría, una reducción de ese encabezado ejecutada en un proyecto de consola, con todas las tarjetas de 10 horas, se detuvo con `stop: total 40 after 4 cards`. Eso ocurre una vez de cada 10,000 con horas al azar y contradice la regla de que un total de exactamente 40 continúa. El original de 2008 tenía cuatro nombres, y los README de las entradas lo describían con fidelidad. Ahora está corregido en `ModernChallenge1` y en las cinco adaptaciones con un quinto nombre (`Meetings` se repite). Tras la corrección, la misma reducción se detiene con `stop: total 50 after 5 cards`. El proyecto de C# compila. Las pruebas unitarias de Rust pasan (ahora afirman que un total de exactamente 40 continúa). Go, Java y Kotlin compilan. Las cuatro pasadas desenrolladas de la entrada XAML conservan el techo. No se pudo probar una quinta pasada sin Windows, así que no se agregó. Con la semilla incluida (`Random(42)`: 16, 11, 11, 15) reparte cuatro tarjetas y termina en 53. Por eso el caso nunca se da, salvo que cambies la semilla (ejercicio E2).
+2. **Las entradas con encabezado `for` solían detenerse tras cuatro tarjetas, y `xaml` todavía lo hace.** El original y las adaptaciones a Java, Go, Kotlin, Python y Rust prueban `total <= 40 && quedan categorías` y toman cada categoría una sola vez. En `ModernChallenge1` la condición es `Sum() <= 40d && i.categories.MoveNext()`, donde `categories` es un enumerador de una sola pasada. Con cuatro nombres de categoría, una reducción de ese encabezado ejecutada en un proyecto de consola, con todas las tarjetas de 10 horas, se detuvo con `stop: total 40 after 4 cards`. Eso ocurre una vez de cada 10 000 con horas al azar y contradice la regla de que un total de exactamente 40 continúa. El original de 2008 tenía cuatro nombres, y los README de las entradas lo describían con fidelidad. Ahora está corregido en `ModernChallenge1` y en las cinco adaptaciones con un quinto nombre (Reuniones, que el programa imprime como `Meetings`, se repite). Tras la corrección, la misma reducción se detiene con `stop: total 50 after 5 cards`. El proyecto de C# compila. Las pruebas unitarias de Rust pasan (ahora afirman que un total de exactamente 40 continúa). Go, Java y Kotlin compilan. Las cuatro pasadas desenrolladas de la entrada XAML conservan el techo. No se pudo probar una quinta pasada sin Windows, así que no se agregó. Con la semilla incluida (`Random(42)`: 16, 11, 11, 15) reparte cuatro tarjetas y termina en 53. Por eso el caso nunca se da, salvo que cambies la semilla (ejercicio E2).
 3. **El almacenamiento depende de la variante de XAML.** La variante con EF Core tiene un disparador de SQLite que borra una fila si las filas anteriores ya suman más de 40. La variante de SQLite directo pone la prueba equivalente en la sentencia de inserción. Ambas conservan la tarjeta que cruza el tope. La variante estricta escribe XML. Consulta [dónde difieren las entradas](../../introduccion.md#dónde-difieren-las-entradas).
 
 ## La máquina que hay que identificar
@@ -68,11 +68,11 @@ flowchart TD
     accTitle: ModernChallenge1: una sentencia for cuya rama falsa ejecuta el bucle de mensajes de WPF
     accDescr: Un diagrama de flujo. El inicializador construye un objeto anónimo con el contexto de EF Core, un enumerador de categorías, una Application de WPF, un Mutex y un XElement. La condición es verdadera mientras la suma de LINQ no pasa de 40 y MoveNext tiene éxito. Entonces se ejecuta el cuerpo vacío y el iterador sortea horas, agrega una fila al contexto e inicia un hilo que espera en el Mutex y guarda mediante MethodInfo.Invoke. Cuando la condición es falsa, XamlReader.Load construye la ventana a partir de una cadena de texto y el XElement se convierte en su DoubleAnimation. Después Application.Run ejecuta el bucle de mensajes de WPF hasta que se cierra la ventana. IsNaN de su resultado es false, así que el for termina.
     A["Inicializador: un objeto anónimo contiene el contexto de EF, el enumerador, la Application de WPF, el Mutex y el XElement"] --> B{{"Condición: ¿LINQ Sum <= 40 y MoveNext()?"}}
-    B -->|true| C["Cuerpo vacío"]
+    B -->|Sí| C["Cuerpo vacío"]
     C --> D["Iterador: sortea horas, agrega una fila e inicia un hilo"]
     D --> B
     D -.-> T["Hilo: Mutex.WaitOne, SaveChanges mediante MethodInfo.Invoke, ReleaseMutex"]
-    B -->|false| E["XamlReader.Load construye la ventana a partir de una cadena de texto; el XElement es su DoubleAnimation"]
+    B -->|No| E["XamlReader.Load construye la ventana a partir de una cadena de texto; el XElement es su DoubleAnimation"]
     E --> F["Application.Run: el bucle de mensajes de WPF se ejecuta hasta que la ventana se cierra"]
     F --> G["Double.IsNaN del resultado es false: el for termina"]
 ```
@@ -83,7 +83,7 @@ El flujo del original es un bucle con una salida condicional. Su condición es d
 
 ```mermaid
 flowchart TD
-    accTitle: LinqChallenge1: una reducción (*fold*) de evaluación inmediata primero y después etapas diferidas que el último Aggregate fuerza
+    accTitle: LinqChallenge1: una reducción (fold) de evaluación inmediata primero y después etapas diferidas que el último Aggregate fuerza
     accDescr: Un diagrama de flujo con dos grupos. El grupo de evaluación inmediata se ejecuta primero porque es el argumento más interno. Un Aggregate acumula los cinco días fijos en entidades rastreadas y rechaza un día que pasaría de 40 horas, y después la tupla llama a SaveChanges. El grupo de ejecución diferida es una cadena de etapas LINQ que no hace nada hasta que se le pide. El Aggregate final lo pide. Esa demanda (pull) activa la consulta de EF Core y el retorno a objetos, luego un segundo Aggregate que reduce las filas guardadas a un informe, luego la etapa que construye y muestra la ventana, y luego la etapa que inicia el pulso y llama a Application.Run, que mantiene en marcha el despachador de WPF hasta que se cierra la ventana.
     subgraph E["Evaluación inmediata"]
         A["Aggregate: acumula días y rechaza lo que pasa de 40 h"] --> B["SaveChanges: guarda las entidades"]
@@ -121,7 +121,7 @@ LinqChallenge2 es la misma idea en sintaxis de consulta, que el compilador reesc
 ```mermaid
 sequenceDiagram
     accTitle: xaml: el análisis sintáctico del archivo ejecuta el programa
-    accDescr: Diagrama de secuencia de efcore.xaml. Loader.Main crea la carpeta de datos y llama a XamlReader.Load. El analizador sintáctico de XAML crea los nodos en el orden del documento. Cada ObjectDataProvider se activa en cuanto se crea. En cada una de las cuatro pasadas desenrolladas, se sortea un número y se guarda en un arreglo portador. Con ese número se crea una tarjeta que EF Core inserta. Un disparador SQL borra la fila si el total de las filas anteriores pasa de 40. El analizador devuelve la ventana terminada. Application.Run muestra la ventana y un disparador del evento Loaded inicia la secuencia de animación del fundido. La ejecución termina cuando se cierra la ventana.
+    accDescr: Diagrama de secuencia de efcore.xaml. Loader.Main crea el directorio de datos y llama a XamlReader.Load. El analizador sintáctico de XAML crea los nodos en el orden del documento. Cada ObjectDataProvider se activa en cuanto se crea. En cada una de las cuatro pasadas desenrolladas, se sortea un número y se guarda en un arreglo portador. Con ese número se crea una tarjeta que EF Core inserta. Un disparador SQL borra la fila si el total de las filas anteriores pasa de 40. El analizador devuelve la ventana terminada. Application.Run muestra la ventana y un disparador del evento Loaded inicia la secuencia de animación del fundido. La ejecución termina cuando se cierra la ventana.
     participant L as Loader.Main
     participant P as Analizador sintáctico de XAML
     participant O as Nodos ObjectDataProvider
@@ -145,6 +145,8 @@ El flujo de XAML no tiene arista de bucle. El analizador sintáctico recorre el 
 
 **`ModernChallenge1`: las ranuras del encabezado (encabezado reducido y ejecutado).** Con las horas 15, 19 y 12, las evaluaciones son:
 
+Estas entradas imprimen las categorías en inglés.
+
 | Evaluación | Condición: `Sum() <= 40 && MoveNext()` | Ranura del iterador (después del cuerpo vacío) | Suma después |
 | --- | --- | --- | ---: |
 | 1 | `0 <= 40` es true, `MoveNext()` da Meetings: **true** | Se suman 15 horas, tarjeta Meetings | 15 |
@@ -157,10 +159,10 @@ El enumerador de categorías avanza solo cuando la prueba del total tiene éxito
 **LINQ: ejecución diferida (ejecutado).** El experimento B7 declara `q = Enumerable.Range(1, 3).Select(i => { print "effect i"; return i; })`. En un proyecto de consola imprimió:
 
 ```text
-declared q:             (no effect lines)
-q.Sum():                effect 1, effect 2, effect 3
-q.Sum() then q.ToList():  effect 1..3, then effect 1..3 again
-q.ToList() once, then Sum on the list:  effect 1..3 once
+q declarada:             (sin líneas de efecto)
+q.Sum():                efecto 1, efecto 2, efecto 3
+q.Sum() y luego q.ToList():  efecto 1..3, luego efecto 1..3 otra vez
+q.ToList() una vez, luego Sum sobre la lista:  efecto 1..3 una vez
 ```
 
 Al ejecutar la [prueba de consola B7](../../solutions/b7-linq/Program.cs) con el SDK de .NET 10.0.401 se reproducen 0, 3, 6 y 3 líneas de efecto. `Select` guarda una descripción; cada enumeración la ejecuta de nuevo. Un segundo experimento es propio de esta guía. Construye un generador perezoso de tarjetas (15, 19, 12, 10, 10) y toma `TakeWhile(c => c.total - c.hours <= 40)`, que conserva la tarjeta que cruza el tope. Imprimió *cuatro* líneas `drew` para tres tarjetas conservadas. Para conservar esa tarjeta, `TakeWhile` debe mirar la tarjeta *siguiente* y ver que la prueba falla, así que el generador sorteó una tarjeta de más. El `span` de Haskell no tiene ese costo (consulta [Haskell](haskell.md)). Un tope que conserva esa tarjeta sin sortear de más necesita un iterador con estado. Un ejemplo es la bandera `over` de la máquina rara de JavaScript. Otro es un `Aggregate` que rechaza.
@@ -176,7 +178,7 @@ Al ejecutar la [prueba de consola B7](../../solutions/b7-linq/Program.cs) con el
 | **Representación** | Un bucle y una lista | `for` con cuerpo vacío; estado en un objeto anónimo | Una expresión: operadores LINQ y `Aggregate` | Un documento de nodos `ObjectDataProvider` |
 | **Observabilidad** | Depurador sobre un bucle | Igual, pero el trabajo real está en el encabezado | El *orden* de la expresión es el programa, y un punto de interrupción ve solo una sentencia | El análisis sintáctico es ejecución: no hay nada que recorrer paso a paso salvo el analizador sintáctico |
 | **Pruebas** | Prueba unitaria de una función | Comprobaciones estructurales al estilo de `check.ps1` | `check.ps1` prohíbe nombres auxiliares como `RunEverything` y comprueba las 40.0 h persistidas | Ejecución en Windows Sandbox: el arnés cierra la ventana |
-| **Debugging** | Estándar | Estándar | Las etapas diferidas ocultan cuándo se ejecutan los efectos | Un proveedor defectuoso falla en el *momento del análisis sintáctico*, y el error apunta al marcado |
+| **Depuración** | Estándar | Estándar | Las etapas diferidas ocultan cuándo se ejecutan los efectos | Un proveedor defectuoso falla en el *momento del análisis sintáctico*, y el error apunta al marcado |
 | **Portabilidad** | Cualquier C# | Solo Windows (WPF) | Solo Windows (WPF, EF Core, SQLite) | Solo Windows; `strict.xaml` solo necesita .NET, las demás añaden paquetes |
 | **Costo** | Normal | Normal | Enumerar de nuevo vuelve a ejecutar los efectos | El bucle está desenrollado: cuatro copias, con el número de categorías fijado en el marcado |
 
@@ -234,21 +236,21 @@ Las adaptaciones muestran que el "bucle sin cuerpo" es una *forma*, no una carac
 - **La misma pregunta que en Haskell y JavaScript.** Las canalizaciones LINQ diferidas, las listas perezosas de [Haskell](haskell.md) y la iteración por demanda (pull) de [JavaScript](javascript.md) preguntan lo mismo: cuándo se ejecuta una descripción. [Evaluación, demanda y pereza](../conceptos/evaluacion-demanda-y-pereza.md) las compara. La diferencia que conviene recordar: Haskell recuerda un valor calculado y LINQ vuelve a ejecutar.
 - **El orden del documento como programa.** La entrada XAML, [tar](tar.md) y [Tcl](tcl.md) convierten datos en un programa. La guía de concepto [Lectura de programas adversariales](../conceptos/lectura-de-programas-adversariales.md) las toma como un solo caso.
 - **El mismo techo de cuatro tarjetas, ya corregido.** Las entradas de regex de [Motores de regex y sed](motores-de-regex-y-sed.md) también lo tenían y se corrigieron del mismo modo. [Diseño comparativo de máquinas](../conceptos/diseno-comparativo-de-maquinas.md) da la lista de las entradas que cumplen que un total de exactamente 40 continúa.
-- **Hilos y funciones de devolución de llamada.** [Eventos, funciones de devolución de llamada y control reactivo](../conceptos/eventos-retrollamadas-y-control-reactivo.md) compara quién es dueño del turno siguiente, que es lo que decide aquí el despachador de WPF.
-- **En el libro.** [C#, LINQ y XAML](../../lenguajes/csharp-linq-xaml.md), [Ejecución diferida](../../informatica/04-evaluacion-y-demanda.md#ejecución-diferida), [Lenguajes específicos de dominio](../../informatica/05-lenguajes-formales-como-sustratos-de-computacion.md#lenguajes-específicos-de-dominio) y [Ejecución arbitraria de código](../../informatica/01-lectura-de-un-programa-adversarial.md#ejecución-de-código-arbitrario).
+- **Hilos y retrollamadas.** [Eventos, retrollamadas y control reactivo](../conceptos/eventos-retrollamadas-y-control-reactivo.md) compara quién es dueño del turno siguiente, que es lo que decide aquí el despachador de WPF.
+- **En el libro.** [C#, LINQ y XAML](../../lenguajes/csharp-linq-xaml.md), [Ejecución diferida](../../informatica/04-evaluacion-y-demanda.md#ejecución-diferida), [Lenguajes específicos de dominio](../../informatica/05-lenguajes-formales-como-sustratos-de-computacion.md#lenguajes-específicos-de-dominio) y [Ejecución de código arbitrario](../../informatica/01-lectura-de-un-programa-adversarial.md#ejecución-de-código-arbitrario).
 
 ## Autoevaluación
 
 Responde cada pregunta con tus propias palabras antes de leer el texto en cursiva. Di qué evidencia respaldaría cada respuesta.
 
-1. **Traza.** En el encabezado `ModernChallenge1`, las horas son 13, 14, 13 y 10. Da la suma cuando se ejecuta cada condición y di cuándo se llama a `MoveNext()`. *(Las condiciones ven las sumas 0, 13, 27, 40 y luego 50. Se llama a `MoveNext()` en las cuatro primeras y da Meetings, Coding, Debugging y Learning. La quinta condición tiene la suma 50, así que `&&` omite `MoveNext()`. La cuarta tarjeta es la que cruza el tope.)*
+1. **Traza.** En el encabezado `ModernChallenge1`, las horas son 13, 14, 13 y 10. Da la suma cuando se ejecuta cada condición y di cuándo se llama a `MoveNext()`. *(Las condiciones ven las sumas 0, 13, 27, 40 y luego 50. Se llama a `MoveNext()` en las cuatro primeras y da las cuatro categorías, que el programa imprime en inglés: Meetings (Reuniones), Coding (Programación), Debugging (Depuración) y Learning (Aprendizaje). La quinta condición tiene la suma 50, así que `&&` omite `MoveNext()`. La cuarta tarjeta es la que cruza el tope.)*
 2. **Explica.** ¿Por qué `q.Sum()` seguido de `q.ToList()` imprime los efectos dos veces? ¿Qué predice eso para el encabezado de C#? *(Cada llamada enumera la canalización `Select`, así que sus efectos se ejecutan dos veces. En el encabezado, cada comprobación de la condición construye su proyección y la suma de inmediato, así que la suma se calcula antes de cualquier sorteo siguiente. Materializar la proyección de B7 con `ToList()` permite que los consumidores posteriores reutilicen sus resultados.)*
 3. **Transfiere.** ¿Qué construcción de Python hace el papel de la ranura de condición del encabezado `for` de C# en `iter(step, False)`? *(El centinela: el bucle termina cuando `step` devuelve `False`, así que la prueba de parada vive dentro de la función que produce la tarjeta siguiente.)*
 4. **Evidencia.** Una revisora dice: "Cuatro tarjetas de 10 horas en una entrada con encabezado `for` continúan con una quinta". Diseña una prueba que pueda fallar. *(Reproduce el encabezado con todas las horas en 10, como hizo la reducción anterior, y comprueba que haya cinco tarjetas y un total de 50. El control negativo es el encabezado con cuatro nombres, que se detiene en cuatro tarjetas y 40. La reducción se ejecutó para C#. Las pruebas unitarias de Rust lo afirman directamente, y Go, Java y Kotlin solo se compilaron, así que en esos casos se lee del código fuente.)*
 
 ## Lecturas adicionales
 
-- [Consulta integrada en el lenguaje](https://en.wikipedia.org/wiki/Language_Integrated_Query) (Wikipedia): LINQ y su sintaxis de consulta.
-- [Evaluación perezosa](https://en.wikipedia.org/wiki/Lazy_evaluation) (Wikipedia): la idea general detrás de la ejecución diferida.
-- [XAML](https://en.wikipedia.org/wiki/Extensible_Application_Markup_Language) (Wikipedia): para qué sirve XAML y para qué nunca se pensó su analizador sintáctico.
+- [Consulta integrada en el lenguaje](https://es.wikipedia.org/wiki/Language_Integrated_Query) (Wikipedia): LINQ y su sintaxis de consulta.
+- [Evaluación perezosa](https://es.wikipedia.org/wiki/Evaluaci%C3%B3n_perezosa) (Wikipedia): la idea general detrás de la ejecución diferida.
+- [XAML](https://es.wikipedia.org/wiki/XAML) (Wikipedia): para qué sirve XAML y para qué nunca se pensó su analizador sintáctico.
 - [Seguridad entre hilos y afinidad de hilo](../../informatica/07-efectos-errores-y-confirmacion.md#seguridad-entre-hilos-y-afinidad-de-hilo) y [Ejecución diferida](../../informatica/04-evaluacion-y-demanda.md#ejecución-diferida) (este libro): las dos ideas que sostienen esta familia.

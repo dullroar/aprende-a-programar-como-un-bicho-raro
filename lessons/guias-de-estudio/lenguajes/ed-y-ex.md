@@ -13,7 +13,7 @@ Al terminar, deberías poder:
 5. Explicar por qué cinco dados siempre bastan, y cómo se reparten el trabajo el lanzador y el editor.
 6. Etiquetar cada comportamiento como garantizado, permitido por la implementación o aprovechado por accidente.
 
-**Límites del alcance.** Necesitas leer comandos básicos de `ed`: `s/re/new/`, `g/re/cmd`, `a`, `d`, `j`, `t`, `p`. La guía no enseña todos los comandos de Ex, ni el SQL ni Vim. Usa `ed` y `ex` de POSIX tal como se entregan en el entorno aislado (*sandbox*). Ese entorno limita el acceso al sistema anfitrión. Para Ex se usa nvi (Vim en modo Ex funciona con otras banderas). La página del libro es [ed y Ex](../../lenguajes/editores.md). Para las ideas, consulta [Cómputo frente a orquestación](../../informatica/02-que-cuenta-como-maquina.md#cálculo-frente-a-orquestación), [Capacidad y autoridad](../../informatica/01-lectura-de-un-programa-adversarial.md#capacidad-y-autoridad) y [Representar el estado](../../informatica/02-que-cuenta-como-maquina.md#cómo-representar-el-estado).
+**Límites del alcance.** Necesitas leer comandos básicos de `ed`: `s/re/new/`, `g/re/cmd`, `a`, `d`, `j`, `t`, `p`. La guía no enseña todos los comandos de Ex, ni el SQL ni Vim. Usa `ed` y `ex` de POSIX tal como se entregan en el entorno aislado (*sandbox*). Ese entorno limita el acceso al sistema anfitrión. Para Ex se usa nvi (Vim en modo Ex funciona con otras banderas). La página del libro es [ed y Ex](../../lenguajes/editores.md). Para las ideas, consulta [Cálculo frente a orquestación](../../informatica/02-que-cuenta-como-maquina.md#cálculo-frente-a-orquestación), [Capacidad y autoridad](../../informatica/01-lectura-de-un-programa-adversarial.md#capacidad-y-autoridad) y [Cómo representar el estado](../../informatica/02-que-cuenta-como-maquina.md#cómo-representar-el-estado).
 
 ## Antes de empezar
 
@@ -24,7 +24,7 @@ sandbox/container/run-image.sh src/ed-weird
 sandbox/container/run-image.sh src/ex-weird
 ```
 
-Edita solo copias ([Ejecutar cosas de forma segura](../../exercises.md#ejecutar-con-seguridad)). Ambos lanzadores aceptan `DICE="a b c d e"`: cinco dígitos, y las horas de cada tarjeta son 10 más su dígito. Usa `DICE="5 9 2 0 0"` para las horas 15, 19, 12, 10, 10.
+Edita solo copias ([Ejecutar con seguridad](../../exercises.md#ejecutar-con-seguridad)). Ambos lanzadores aceptan `DICE="a b c d e"`: cinco dígitos, y las horas de cada tarjeta son 10 más su dígito. Usa `DICE="5 9 2 0 0"` para las horas 15, 19, 12, 10, 10.
 
 **Regla de predicción.** Antes de cada ejecución, escribe el búfer, línea por línea, como esperas que quede después de cada etapa.
 
@@ -40,15 +40,15 @@ Edita solo copias ([Ejecutar cosas de forma segura](../../exercises.md#ejecutar-
 
 ## El reto compartido
 
-La [especificación del reto](../../introduccion.md#qué-hace-el-reto) pide tarjetas con una categoría y de 10 a 19 horas enteras. Las categorías se repiten en ciclo: `Meetings`, `Coding`, `Debugging` y `Learning`. Suma las horas de cada tarjeta al total acumulado. Detente cuando el total pasa de 40. Conserva la **primera tarjeta con la que el total pasa de 40**. Un total de exactamente 40 continúa. Cuatro tarjetas de 10 horas necesitan una quinta tarjeta, de la categoría `Meetings`. Las ejecuciones conformes tienen de 3 a 5 tarjetas y un total de 41 a 59 horas.
+La [especificación del reto](../../introduccion.md#qué-hace-el-reto) pide tarjetas con una categoría y de 10 a 19 horas enteras. Las categorías se repiten en ciclo: `Reuniones`, `Programación`, `Depuración` y `Aprendizaje`. Suma las horas de cada tarjeta al total acumulado. Detente cuando el total pasa de 40. Conserva la **primera tarjeta con la que el total pasa de 40**. Un total de exactamente 40 continúa. Cuatro tarjetas de 10 horas necesitan una quinta tarjeta, de la categoría `Reuniones`. Las ejecuciones conformes tienen de 3 a 5 tarjetas y un total de 41 a 59 horas.
 
 Los lanzadores cargan la salida del editor en SQLite. Ambos scripts limitan la entrada de datos de la misma manera: el lanzador da **cinco** dados, porque cinco tarjetas de al menos 10 horas siempre llegan a 50. El script del editor decide cuántos de los cinco cuentan. ed marca la primera tarjeta cuyas marcas llegan a 41 (`x\{41,\}`, [L46](../../../src/ed-weird/timecards.ed#L46)) y convierte cada tarjeta posterior en una tarjeta "Dead". Ex lee una línea de la cinta por cada total nuevo. Las líneas de 0 a 40 dicen `@a` (sigue) y las líneas de 41 a 59 dicen `"` (un comentario: no hagas nada) ([L53](../../../src/ex-weird/timecards.ex#L53)). Un total de exactamente 40 lee la línea 40 de la cinta, que dice que siga.
 
 ## La máquina que hay que identificar
 
-El lanzador sortea cinco dígitos, carga el editor y después guarda las filas en SQLite. Es orquestación, no cómputo: "ed toma cada decisión sobre las tarjetas, el total y la parada" (o Ex). Consulta [Cómputo frente a orquestación](../../informatica/02-que-cuenta-como-maquina.md#cálculo-frente-a-orquestación).
+El lanzador sortea cinco dígitos, carga el editor y después guarda las filas en SQLite. Es orquestación, no cómputo: "ed toma cada decisión sobre las tarjetas, el total y la parada" (o Ex). Consulta [Cálculo frente a orquestación](../../informatica/02-que-cuenta-como-maquina.md#cálculo-frente-a-orquestación).
 
-**Qué se repite.** En `ed-weird`, un comando global sobre las líneas de tarjeta, en el orden del búfer: `g/^[A-Za-z]* [0-9][0-9] x*$/` ([L42-46](../../../src/ed-weird/timecards.ed#L42-L46)). El comando global es el bucle propio de ed. En `ex-weird`, `@n`: el registro `n` ejecuta el programa otra vez, así que el programa se ejecuta a sí mismo ([L91](../../../src/ex-weird/timecards.ex#L91)).
+**Qué se repite.** En `ed-weird`, un comando global sobre las líneas de tarjeta, en el orden del búfer: `g/^[A-Za-zÁÉÍÓÚáéíóúñ]* [0-9][0-9] x*$/` ([L42-46](../../../src/ed-weird/timecards.ed#L42-L46)). El comando global es el bucle propio de ed. En `ex-weird`, `@n`: el registro `n` ejecuta el programa otra vez, así que el programa se ejecuta a sí mismo ([L91](../../../src/ex-weird/timecards.ex#L91)).
 
 **Dónde vive el estado.** En `ed-weird`, en el texto de las líneas: una tarjeta es `Name hours marks` y el total acumulado es el número de marcas `x`. Una línea de "libro mayor" encima de la primera tarjeta guarda el total hasta ese punto. Sumar es escribir marcas una junto a otra. En `ex-weird`, en una *posición*. Una marca `t` dice en qué punto de la cinta de 60 líneas estamos. Bajarla tantas líneas como horas tiene la tarjeta es la suma. La línea de la cinta bajo la marca tiene el total como número.
 
@@ -67,10 +67,10 @@ flowchart TD
     A["Lanzador: cinco dígitos aleatorios se convierten en el búfer de ed, una línea por tarjeta"] --> B["Tablas de reescritura: las direcciones de línea añaden categorías; un dígito se convierte en horas como marcas"]
     B --> C["Añade una línea de libro mayor encima de la primera tarjeta"]
     C --> D{{"g: ¿hay otra línea de tarjeta que visitar?"}}
-    D -->|sí| E["Copia el registro de arriba, une, fusiona las marcas: sumar es escribir marcas una al lado de otra"]
+    D -->|Sí| E["Copia el registro de arriba, une, fusiona las marcas: sumar es escribir marcas una al lado de otra"]
     E --> F["Sustituciones con guarda: 41 o más marcas convierten la barra en !, una tarjeta después de ! pasa a ser Dead"]
     F --> D
-    D -->|no| G["Elimina las líneas Dead y Start, pasa las marcas a decimal, imprime las filas"]
+    D -->|No| G["Elimina las líneas Dead y Start, pasa las marcas a decimal, imprime las filas"]
     G --> H["El lanzador carga las filas en SQLite"]
 ```
 
@@ -105,35 +105,35 @@ La copia de trabajo imprimió el búfer (`,p`) después de cada etapa:
 
 ```text
 after step 1 (categories are addresses):        after step 2 (hours as rewrite rules):
-Meetings 5                                      Meetings 15 xxxxxxxxxxxxxxx
-Coding 9                                        Coding 19 xxxxxxxxxxxxxxxxxxx
-Debugging 2                                     Debugging 12 xxxxxxxxxxxx
-Learning 0                                      Learning 10 xxxxxxxxxx
-Meetings 0                                      Meetings 10 xxxxxxxxxx
+Reuniones 5                                      Reuniones 15 xxxxxxxxxxxxxxx
+Programación 9                                        Programación 19 xxxxxxxxxxxxxxxxxxx
+Depuración 2                                     Depuración 12 xxxxxxxxxxxx
+Aprendizaje 0                                      Aprendizaje 10 xxxxxxxxxx
+Reuniones 0                                      Reuniones 10 xxxxxxxxxx
 ```
 
 Después del paso 3 hay una línea de libro mayor `Start 0|` al principio. Después del paso 4 (el comando global), con las marcas abreviadas aquí como cuentas, el búfer era:
 
 ```text
 Start 0|
-Meetings 15|(15 x)
-Coding 19|(34 x)
-Debugging 12!(46 x)
+Reuniones 15|(15 x)
+Programación 19|(34 x)
+Depuración 12!(46 x)
 Dead 0!(46 x)
 Dead 0!(46 x)
 ```
 
-Después del paso 5 se borran las líneas `Dead` y `Start`, y una reescritura decimal convierte las marcas en dígitos. La salida final fue `Meetings 15 15`, `Coding 19 34`, `Debugging 12 46`.
+Después del paso 5 se borran las líneas `Dead` y `Start`, y una reescritura decimal convierte las marcas en dígitos. La salida final fue `Reuniones 15 15`, `Programación 19 34`, `Depuración 12 46`.
 
 | Tarjeta | Libro mayor sobre ella | Sustitución que se activa | Resultado |
 | --- | --- | --- | --- |
-| Meetings 15 | `Start 0\|` | la primera: el libro mayor tiene `\|` | `Meetings 15\|` y 15 marcas |
-| Coding 19 | `...\|` (15 marcas) | la primera | `Coding 19\|` y 34 marcas |
-| Debugging 12 | `...\|` (34 marcas) | la primera y luego la tercera: las marcas llegan a 41 | `Debugging 12!` y 46 marcas: el `!` significa "ya se pasó" |
-| Learning 10 | `...!` | la segunda: el libro mayor tiene `!` | `Dead 0!` y 46 marcas |
-| Meetings 10 | `...!` | la segunda | `Dead 0!` |
+| Reuniones 15 | `Start 0\|` | la primera: el libro mayor tiene `\|` | `Reuniones 15\|` y 15 marcas |
+| Programación 19 | `...\|` (15 marcas) | la primera | `Programación 19\|` y 34 marcas |
+| Depuración 12 | `...\|` (34 marcas) | la primera y luego la tercera: las marcas llegan a 41 | `Depuración 12!` y 46 marcas: el `!` significa "ya se pasó" |
+| Aprendizaje 10 | `...!` | la segunda: el libro mayor tiene `!` | `Dead 0!` y 46 marcas |
+| Reuniones 10 | `...!` | la segunda | `Dead 0!` |
 
-La tarjeta que cruza el tope (Debugging) se conserva porque la *tercera* sustitución la marca, y cada tarjeta posterior ve `!` y muere. Una `s` fallida dentro de un comando `g` no hace nada y no es un error. Así, las tres sustituciones actúan como una cadena `if`/`else if` según el patrón que coincida.
+La tarjeta que cruza el tope (Depuración) se conserva porque la *tercera* sustitución la marca, y cada tarjeta posterior ve `!` y muere. Una `s` fallida dentro de un comando `g` no hace nada y no es un error. Así, las tres sustituciones actúan como una cadena `if`/`else if` según el patrón que coincida.
 
 ### Ex: la marca en la cinta
 
@@ -141,11 +141,11 @@ La copia de trabajo del programa de Ex añadió un comando (`'tp`, "imprime la l
 
 ```text
 15 @a
-Meetings 15 15
+Reuniones 15 15
 34 @a
-Coding 19 34
+Programación 19 34
 46 "
-Debugging 12 46
+Depuración 12 46
 ```
 
 Después de la tarjeta 1, la línea de la cinta es `15 @a`. El script copia esa línea al final del búfer y quita los dígitos iniciales y el espacio con `$s/^[0-9]* //`. Luego copia el resto, `@a`, en el registro `n` y borra la copia ([fuente](../../../src/ex-weird/timecards.ex#L85-L88)). Esta es una segunda copia de la línea de la cinta. La primera copia dio el total de la fila impresa. Después de la tarjeta 3, la línea de la cinta es `46 "`, así que `n` recibe solo el comentario y `@n` termina la ejecución.
@@ -158,7 +158,7 @@ Después de la tarjeta 1, la línea de la cinta es `15 @a`. El script copia esa 
 
 Sumar es bajar la marca por la cinta tantas líneas como horas tiene la tarjeta. La cinta tiene una línea para cada total de 0 a 59, así que el total *es* la posición. Los dados 4 y 5 nunca se usan.
 
-**Exactamente 40.** Con `DICE="0 0 0 0 0"` (todas de 10 horas) los totales son 10, 20, 30, 40, 50. La línea de la cinta para 40 dice `@a`, así que se saca una quinta tarjeta, con la categoría Meetings (B18 paso 1, B19 paso 1). Ambos scripts limitan la ejecución a cinco tarjetas, que es justo el peor caso.
+**Exactamente 40.** Con `DICE="0 0 0 0 0"` (todas de 10 horas) los totales son 10, 20, 30, 40, 50. La línea de la cinta para 40 dice `@a`, así que se saca una quinta tarjeta, con la categoría Reuniones (B18 paso 1, B19 paso 1). Ambos scripts limitan la ejecución a cinco tarjetas, que es justo el peor caso.
 
 ## Compara los diseños ordinarios y los raros
 
@@ -167,7 +167,7 @@ Sumar es bajar la marca por la cinta tantas líneas como horas tiene la tarjeta.
 | **Representación** | Variables y un bucle | Líneas de texto; los números son series de `x` | Una cinta de líneas; un total es una posición |
 | **Observabilidad** | Imprime la variable | `,p` muestra toda la máquina en cualquier etapa | `'tp` muestra la línea de la cinta; los registros y las marcas hay que imprimirlos a propósito |
 | **Pruebas** | Prueba unitaria de una función | `DICE` fija la entrada de datos, así que la salida se puede probar | Igual; `EX_PROGRAM` cambia el script |
-| **Debugging** | Paso | Inserta `,p` donde quieras | El programa es un registro que se reescribe mientras se ejecuta, así que imprime su contenido |
+| **Depuración** | Paso | Inserta `,p` donde quieras | El programa es un registro que se reescribe mientras se ejecuta, así que imprime su contenido |
 | **Portabilidad** | Un solo lenguaje | Solo GNU ed: busybox ed no puede ejecutarlo | Necesita un Ex con marcas, registros y `@`: nvi funciona, Vim necesita `-s -u NONE -N` |
 | **Costo** | Ninguno | Tres tablas de reglas de diez reescrituras | Una cinta de 60 líneas y un límite que no puede superarla |
 
@@ -177,7 +177,7 @@ Los dos scripts reparten el mismo trabajo de forma distinta. ed representa *qué
 
 | Ejercicio | Predice primero | Qué muestra la evidencia |
 | --- | --- | --- |
-| [B18. ed: mueve la regla de parada y rompe la limpieza](../../exercises.md#b18-ed-mueve-la-regla-de-parada-y-rompe-la-limpieza-verificado), paso 1 | `DICE="0 0 0 0 0"` y `"9 9 9 9 9"`: ¿cuántas tarjetas? | Cinco (10, 20, 30, 40, 50) y tres (19, 38, 57). Un total de exactamente 40 no detiene la ejecución, y la quinta categoría vuelve a Meetings. |
+| [B18. ed: mueve la regla de parada y rompe la limpieza](../../exercises.md#b18-ed-mueve-la-regla-de-parada-y-rompe-la-limpieza-verificado), paso 1 | `DICE="0 0 0 0 0"` y `"9 9 9 9 9"`: ¿cuántas tarjetas? | Cinco (10, 20, 30, 40, 50) y tres (19, 38, 57). Un total de exactamente 40 no detiene la ejecución, y la quinta categoría vuelve a Reuniones. |
 | B18, paso 2 | Cambia `x\{41,\}` por `x\{31,\}`. | La ejecución se detiene después del primer total que pasa de 30. Un número en una expresión regular movió la regla de parada. |
 | B18, paso 3 | Borra `g/^Dead /d`. | Una línea extra `Dead 0 52`. La regla `Dead` impide que las tarjetas cuenten. La limpieza solo las oculta. |
 | [B19. Ex: mueve el límite en la cinta y corta el bucle](../../exercises.md#b19-ex-mueve-el-límite-en-la-cinta-y-corta-el-bucle-verificado), pasos 1-2 | `DICE="1 1 1 1 1"`: ¿cuántas tarjetas? Luego haz que la cinta diga "sigue" hasta 45. | Cuatro tarjetas (11, 22, 33, 44) y luego cinco (de 11 a 55). El programa no cambió: solo cambió una línea de datos. |
@@ -230,7 +230,7 @@ Responde cada pregunta con tus propias palabras antes de leer el texto en cursiv
 
 ## Lecturas adicionales
 
-- [ed (editor de texto)](https://en.wikipedia.org/wiki/Ed_(text_editor)) (Wikipedia): el editor de líneas, su historia y por qué `g/re/p` pasó a ser `grep`.
-- [Ex (editor de texto)](https://en.wikipedia.org/wiki/Ex_(text_editor)) (Wikipedia): el editor de líneas que hay bajo `vi`.
-- [Algoritmo de Markov](https://en.wikipedia.org/wiki/Markov_algorithm) (Wikipedia): el modelo que hay detrás de reescribir marcas para sumar.
-- [Cómputo frente a orquestación](../../informatica/02-que-cuenta-como-maquina.md#cálculo-frente-a-orquestación) (este libro): dónde cae la línea entre el editor y el lanzador.
+- [ed (editor de texto)](https://es.wikipedia.org/wiki/Ed_(Unix)) (Wikipedia): el editor de líneas, su historia y por qué `g/re/p` pasó a ser `grep`.
+- [Ex (editor de texto)](https://es.wikipedia.org/wiki/Ex_(editor_de_texto)) (Wikipedia): el editor de líneas que hay bajo `vi`.
+- [Algoritmo de Markov](https://en.wikipedia.org/wiki/Markov_algorithm) (Wikipedia, en inglés): el modelo que hay detrás de reescribir marcas para sumar.
+- [Cálculo frente a orquestación](../../informatica/02-que-cuenta-como-maquina.md#cálculo-frente-a-orquestación) (este libro): dónde cae la línea entre el editor y el lanzador.

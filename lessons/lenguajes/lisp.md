@@ -4,6 +4,12 @@ Entradas: [`src/lisp`](../../src/lisp/README.md) (una forma `LOOP`) y [`src/lisp
 
 Para una ruta de lectura avanzada con trazas y experimentos, consulta la [guía de estudio de Common Lisp](../guias-de-estudio/lenguajes/common-lisp.md).
 
+**Al terminar esta lección, podrás:**
+
+- Trazar qué métodos se ejecutan en una llamada, con la lista de precedencia de clases como bucle y `OR` como regla de parada.
+- Explicar la combinación de métodos como un flujo de control que depende del orden de las definiciones de clases.
+- Nombrar el costo: un flujo de control que no se ve cerca de la llamada, y un límite que forma parte del diseño de la clase.
+
 ## Qué hace especial a Common Lisp
 
 En Common Lisp, casi todos los mecanismos que el lenguaje *usa* son también mecanismos a los que puedes *acceder*: el lector que convierte texto en datos, el expansor de macros, el despacho del sistema de objetos y el sistema de condiciones. La entrada idiomática usa muy poco de eso. La rara usa el sistema de objetos como una construcción de flujo de control.
@@ -17,7 +23,7 @@ En Common Lisp, casi todos los mecanismos que el lenguaje *usa* son también mec
 
 ## Combinación de métodos como flujo de control
 
-### Contempla la monstruosidad
+### Contempla el engendro
 
 ```bash
 sandbox/container/run-image.sh src/lisp-weird
@@ -38,7 +44,7 @@ Existen cinco métodos. Se ejecutan tres o cuatro de ellos. Nada en el programa 
 ```lisp
 (defgeneric punch (ledger)
   (:method-combination or))            ; L60-61
-(defmethod punch or ((ledger card-3)) ...)   ; "or" is the method's qualifier
+(defmethod punch or ((ledger card-3)) ...)   ; "or" es el calificador del método
 ```
 
 `punch` ahora es `(or (method-for-card-1 ...) (method-for-card-2 ...) ...)` en orden de especificidad. Tiene el mismo cortocircuito que el `or` ordinario: el primer resultado verdadero lo termina.
@@ -49,7 +55,7 @@ Existen cinco métodos. Se ejecutan tres o cuatro de ellos. Nada en el programa 
 
 **Enlace dinámico como argumento implícito.** Un [método `:around`](../../src/lisp-weird/timecards.lisp#L93) enlaza la variable especial `*sql*` a un flujo de cadena de texto. Llama a `call-next-method` (toda la cadena `or`) y luego envía el script terminado por una tubería a `sqlite3`. Cada `format *sql*` más abajo en la pila de llamadas escribe en ese flujo, sin que se le pase el flujo.
 
-**El lector construye un anillo.** [`*week*`](../../src/lisp-weird/timecards.lisp#L44-L46) es `'#1=("Meetings" "Coding" "Debugging" "Learning" . #1#)`: `#1=` etiqueta la lista y `#1#` vuelve a apuntar a ella. Las categorías se repiten sin `mod`.
+**El lector construye un anillo.** [`*week*`](../../src/lisp-weird/timecards.lisp#L44-L46) es `'#1=("Reuniones" "Programación" "Depuración" "Aprendizaje" . #1#)`: `#1=` etiqueta la lista y `#1#` vuelve a apuntar a ella. Las categorías se repiten sin `mod`.
 
 **El programa se audita a sí mismo.** La nota final se calcula con el protocolo de metaobjetos: `sb-mop:compute-applicable-methods` pregunta al sistema qué métodos se aplican a este registro. El programa cuenta cuántos se ejecutaron.
 
@@ -62,7 +68,7 @@ Existen cinco métodos. Se ejecutan tres o cuatro de ellos. Nada en el programa 
 
 Etiquetas: la combinación de métodos `or`, `:around`, la sintaxis `#n=`, `defmacro` y `eval-when` son comportamiento **garantizado** por ANSI Common Lisp. `sb-mop:compute-applicable-methods` es el MOP, **permitido por la implementación** (SBCL, CCL y otros lo ofrecen; no está en el estándar ANSI). `sb-ext:run-program` es específico de SBCL (**permitido por la implementación**).
 
-### Haz esto en producción y estás despedido
+### Haz esto en producción y te despiden
 
 - **El flujo de control es invisible.** Nada cerca de `punch` dice "esto es un bucle". Un mantenedor debe saber que el orden de definición de las clases determina el orden de ejecución. Insertar una clase en la cadena cambia el comportamiento sin tocar un método.
 - **El límite está incorporado en el diseño.** Cinco clases manejan "de 10 a 19 horas, detenerse con más de 40". Otras reglas necesitan una cadena más larga o más corta; la versión ordinaria no tiene ese límite. (Pruébalo en [B10](../exercises.md#b10-lisp-cambia-la-combinación-de-métodos-verificado).)
@@ -75,10 +81,10 @@ Usos legítimos: **las combinaciones de `or`/`and` son herramientas reales** par
 
 Consulta los [ejercicios](../exercises.md#b10-lisp-cambia-la-combinación-de-métodos-verificado).
 
-## Particularidades
+## Peculiaridades
 
 - **El orden de las cláusulas de `LOOP` importa.** Mueve `until` por encima de `collect` y se descarta la tarjeta que cruza el tope. Es la misma trampa que en `takeWhile` de Haskell ([por qué `span`](haskell.md)).
-- **Las definiciones deben ejecutarse en orden.** Una clase debe existir antes de que otra pueda heredar de ella, así que `defcard` va primero por la cola. Las implementaciones difieren en si una referencia adelantada es una advertencia.
+- **Las definiciones se ejecutan en orden.** Este programa define `defcard` empezando por el final, de modo que cada superclase ya esté definida. CLOS permite una referencia hacia adelante, pero las implementaciones difieren en si eso produce una advertencia.
 - **`sql-quote` no escapa.** Cada valor es un número o una de cuatro palabras fijas; no lo reutilices para nada más.
 - **No existe un formateador** para Common Lisp; la disposición sigue a mano la sangría de `lisp-mode` de Emacs.
 
@@ -91,7 +97,7 @@ Consulta los [ejercicios](../exercises.md#b10-lisp-cambia-la-combinación-de-mé
 Cuando el "bucle" es en realidad *un conjunto de participantes registrados de manera independiente* (complementos, validadores, escuchadores de eventos) y el lenguaje te da una regla para combinarlos. Usar cinco clases vacías para contar hasta cinco es una pirueta; usar `or` para encontrar el primer escuchador de eventos que acepta un evento es el diseño previsto.
 
 <!-- BEGIN GENERATED program-flow:languages/lisp.md -->
-## Cómo corre cada programa
+## Cómo se ejecuta cada programa
 
 Cada imagen de abajo es la sección `## Flujo del programa` del README de una entrada, copiada aquí por la compilación. Muestra cómo ese programa hace el trabajo: lo que el lenguaje, el entorno de ejecución o la herramienta hacen en realidad. [La introducción](../introduccion.md#qué-hace-el-reto) muestra qué pide el reto y en qué se distinguen las entradas.
 
@@ -108,7 +114,7 @@ flowchart TD
     C --> D["suma las horas en el total"]
     D --> E["recoge una tarjeta: número, categoría, horas, total"]
     E --> F{{"¿Hasta que total ≥ 41?"}}
-    F -->|no| B
+    F -->|No| B
     F -->|Sí| G["Construye el script SQL como una cadena de texto, ejecuta sqlite3 con run-program e imprime las filas"]
 ```
 
@@ -129,14 +135,14 @@ sequenceDiagram
     participant P as punch con combinación or
     participant K as métodos card-N
     M->>P: punch en una instancia de card-1
-    P->>A: el método `around` se ejecuta primero
+    P->>A: el método around se ejecuta primero
     A->>A: vincula *sql* a un nuevo flujo de cadena de texto
     A->>P: call-next-method: la cadena de or
     loop cada método aplicable, del más específico al menos específico
         P->>K: card-N reparte una tarjeta: horas, total, impresión, INSERT en *sql*
         K-->>P: ¿el total pasa de 40?
     end
-    Note over P,K: el primer resultado verdadero termina el `or`: los métodos posteriores nunca se ejecutan
+    Note over P,K: el primer resultado verdadero termina el or: los métodos posteriores nunca se ejecutan
     P-->>A: la cadena devuelve
     A->>A: añade COMMIT, canaliza el script a sqlite3
 ```
@@ -149,5 +155,5 @@ sequenceDiagram
 ## La informática detrás de esta página
 
 <!-- BEGIN GENERATED concepts:languages/lisp.md -->
-Las ideas de ciencias de la computación detrás de esta página: [Flujo de control](../informatica/03-flujo-de-control-y-continuaciones.md#flujo-de-control), [Evaluación de cortocircuito](../informatica/04-evaluacion-y-demanda.md#evaluación-de-cortocircuito), [Macros y expansión de texto](../informatica/05-lenguajes-formales-como-sustratos-de-computacion.md#macros-y-expansión-de-texto), [Lenguajes específicos de dominio](../informatica/05-lenguajes-formales-como-sustratos-de-computacion.md#lenguajes-específicos-de-dominio), [Estado](../informatica/06-estado-mas-alla-de-las-variables.md#estado), [Ámbito y enlace de nombres](../informatica/06-estado-mas-alla-de-las-variables.md#ámbito-y-enlace-de-nombres), [Homoiconicidad: código como datos](../informatica/06-estado-mas-alla-de-las-variables.md#homoiconicidad-código-como-datos), [Reflexión y metaprogramación](../informatica/06-estado-mas-alla-de-las-variables.md#reflexión-y-metaprogramación).
+Las ideas de la informática detrás de esta página: [Flujo de control](../informatica/03-flujo-de-control-y-continuaciones.md#flujo-de-control), [Evaluación de cortocircuito](../informatica/04-evaluacion-y-demanda.md#evaluación-de-cortocircuito), [Macros y expansión de texto](../informatica/05-lenguajes-formales-como-sustratos-de-computacion.md#macros-y-expansión-de-texto), [Lenguajes específicos de dominio](../informatica/05-lenguajes-formales-como-sustratos-de-computacion.md#lenguajes-específicos-de-dominio), [Estado](../informatica/06-estado-mas-alla-de-las-variables.md#estado), [Ámbito y enlace de nombres](../informatica/06-estado-mas-alla-de-las-variables.md#ámbito-y-enlace-de-nombres), [Homoiconicidad: código como datos](../informatica/06-estado-mas-alla-de-las-variables.md#homoiconicidad-código-como-datos), [Reflexión y metaprogramación](../informatica/06-estado-mas-alla-de-las-variables.md#reflexión-y-metaprogramación).
 <!-- END GENERATED concepts:languages/lisp.md -->

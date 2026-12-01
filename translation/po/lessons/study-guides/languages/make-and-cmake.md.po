@@ -50,7 +50,7 @@ msgstr "**Límites del alcance.** Necesitas saber leer un Makefile y saber que �
 #: lessons/study-guides/languages/make-and-cmake.md:17
 msgctxt "s-59d5eb46824c-0006"
 msgid "The book's page is [Make and CMake](⟦DEST_0001⟧). For the ideas, see [Build automation](⟦DEST_0002⟧), [Dependency graphs](⟦DEST_0003⟧) and [Fixed-point iteration](⟦DEST_0004⟧)."
-msgstr "La página del libro es [Make y CMake](⟦DEST_0001⟧). Para las ideas, consulta [Automatización de la compilación](⟦DEST_0002⟧), [Grafos de dependencias](⟦DEST_0003⟧) e [Iteración de punto fijo](⟦DEST_0004⟧)."
+msgstr "La página del libro es [GNU Make y CMake](⟦DEST_0001⟧). Para las ideas, consulta [Automatización de la compilación](⟦DEST_0002⟧), [Grafos de dependencias](⟦DEST_0003⟧) e [Iteración de punto fijo](⟦DEST_0004⟧)."
 
 #: lessons/study-guides/languages/make-and-cmake.md:19
 msgctxt "s-d5bfdd7d989d-0007"
@@ -65,7 +65,7 @@ msgstr "**Modelo de seguridad.** Cada entrada escribe datos ficticios marcados c
 #: lessons/study-guides/languages/make-and-cmake.md:28
 msgctxt "s-a214c0deec8b-0009"
 msgid "Work on a copy for any edit ([Running things safely](⟦DEST_0001⟧)). The Make entry refuses to start if it finds a leftover ⟦CODE_0002⟧ file from an interrupted run: ⟦CODE_0003⟧ removes them."
-msgstr "Edita solo copias ([Ejecutar cosas de forma segura](⟦DEST_0001⟧)). La entrada de Make se niega a empezar si encuentra archivos ⟦CODE_0002⟧ sobrantes de una ejecución interrumpida: ⟦CODE_0003⟧ los elimina."
+msgstr "Edita solo copias ([Ejecutar con seguridad](⟦DEST_0001⟧)). La entrada de Make se niega a empezar si encuentra archivos ⟦CODE_0002⟧ sobrantes de una ejecución interrumpida: ⟦CODE_0003⟧ los elimina."
 
 #: lessons/study-guides/languages/make-and-cmake.md:30
 msgctxt "s-12ed65cbfb7e-0010"
@@ -205,7 +205,7 @@ msgstr "¿El total, una lista de x palabras, es de 40 o menos?"
 #: lessons/study-guides/languages/make-and-cmake.md:75
 msgctxt "s-8a798890fe93-0037"
 msgid "yes"
-msgstr "sí"
+msgstr "Sí"
 
 #: lessons/study-guides/languages/make-and-cmake.md:75
 msgctxt "s-8579aa1da0b3-0038"
@@ -280,7 +280,7 @@ msgstr "Fin del bucle: el anfitrión lee el log, elige la semana, escribe en SQL
 #: lessons/study-guides/languages/make-and-cmake.md:94
 msgctxt "s-9390298f3fb0-0052"
 msgid "no"
-msgstr "no"
+msgstr "No"
 
 #: lessons/study-guides/languages/make-and-cmake.md:94
 msgctxt "s-ae5b5a8af0b5-0053"
@@ -475,7 +475,7 @@ msgstr "⟦SEP_0001⟧ Ejercicio ⟦SEP_0002⟧ Predice primero ⟦SEP_0003⟧ Q
 #: lessons/study-guides/languages/make-and-cmake.md:176
 msgctxt "s-b8a4707a8e3d-0091"
 msgid "⟦SEP_0006⟧ [B4. Make: remove the no-op, and override the clock](⟦DEST_0001⟧), step 1 ⟦SEP_0007⟧ Delete the trailing ⟦CODE_0002⟧ from the recipe. What happens? ⟦SEP_0008⟧ The run ends ⟦CODE_0003⟧ and ⟦CODE_0004⟧. The card file is written while the recipe line is *expanded*, but Make restarts only if a command *ran*. A recipe that expands to nothing is not a remake. The ⟦CODE_0005⟧ is the one place the loop needs a shell at all. ⟦SEP_0009⟧"
-msgstr "⟦SEP_0006⟧ [B4. Make: quita la operación nula y anula el reloj](⟦DEST_0001⟧), paso 1 ⟦SEP_0007⟧ Borra el ⟦CODE_0002⟧ final de la receta. ¿Qué pasa? ⟦SEP_0008⟧ La ejecución termina ⟦CODE_0003⟧ y ⟦CODE_0004⟧. El archivo de la tarjeta se escribe mientras la línea de la receta se *expande*, pero Make solo se reinicia si *se ejecutó* un comando. Una receta que se expande a nada no es un rehacer. El ⟦CODE_0005⟧ es el único lugar donde el bucle necesita un intérprete de comandos. ⟦SEP_0009⟧"
+msgstr "⟦SEP_0006⟧ [B4. Make: quita la operación sin efecto y sobrescribe el reloj](⟦DEST_0001⟧), paso 1 ⟦SEP_0007⟧ Borra el ⟦CODE_0002⟧ final de la receta. ¿Qué pasa? ⟦SEP_0008⟧ La ejecución termina ⟦CODE_0003⟧ y ⟦CODE_0004⟧. El archivo de la tarjeta se escribe mientras la línea de la receta se *expande*, pero Make solo se reinicia si *se ejecutó* un comando. Una receta que se expande a nada no es un rehacer. El ⟦CODE_0005⟧ es el único lugar donde el bucle necesita un intérprete de comandos. ⟦SEP_0009⟧"
 
 #: lessons/study-guides/languages/make-and-cmake.md:177
 msgctxt "s-eb597bf8a1c2-0092"
@@ -610,7 +610,7 @@ msgstr "**Reproducibilidad.** [Portabilidad, abstracción y costo](⟦DEST_0001�
 #: lessons/study-guides/languages/make-and-cmake.md:211
 msgctxt "s-754d76318fcd-0118"
 msgid "**In the book.** [Make and CMake](⟦DEST_0001⟧), [Build automation](⟦DEST_0002⟧) and [Dependency graphs](⟦DEST_0003⟧)."
-msgstr "**En el libro.** [Make y CMake](⟦DEST_0001⟧), [Automatización de la compilación](⟦DEST_0002⟧) y [Grafos de dependencias](⟦DEST_0003⟧)."
+msgstr "**En el libro.** [GNU Make y CMake](⟦DEST_0001⟧), [Automatización de la compilación](⟦DEST_0002⟧) y [Grafos de dependencias](⟦DEST_0003⟧)."
 
 #: lessons/study-guides/languages/make-and-cmake.md:213
 msgctxt "s-50944288ce61-0119"
@@ -653,12 +653,12 @@ msgstr "[CMake](⟦DEST_0001⟧) (Wikipedia): una orientación general. El manua
 #: lessons/study-guides/languages/make-and-cmake.md:226
 msgctxt "s-0c5c99225ec2-0125"
 msgid "[Remaking Makefiles](⟦DEST_0001⟧) (GNU Make manual): the official statement that Make re-executes itself after it remakes an included makefile. Everything in the Make entry rests on it."
-msgstr "[Remaking Makefiles](⟦DEST_0001⟧) (manual de GNU Make): la declaración oficial de que Make se vuelve a ejecutar tras rehacer un makefile incluido. Todo lo de la entrada de Make descansa en ella."
+msgstr "[Remaking Makefiles](⟦DEST_0001⟧) (manual de GNU Make, en inglés): la declaración oficial de que Make se vuelve a ejecutar tras rehacer un makefile incluido. Todo lo de la entrada de Make descansa en ella."
 
 #: lessons/study-guides/languages/make-and-cmake.md:227
 msgctxt "s-bb9ce1cf6b35-0126"
 msgid "[Reproducible builds](⟦DEST_0001⟧) (Wikipedia): why a build that reads the clock needs an override like ⟦CODE_0002⟧."
-msgstr "[Compilaciones reproducibles](⟦DEST_0001⟧) (Wikipedia): por qué una compilación que lee el reloj necesita una anulación como ⟦CODE_0002⟧."
+msgstr "[Compilaciones reproducibles](⟦DEST_0001⟧) (Wikipedia, en inglés): por qué una compilación que lee el reloj necesita una anulación como ⟦CODE_0002⟧."
 
 #: lessons/study-guides/languages/make-and-cmake.md:228
 msgctxt "s-9c80024e1266-0127"

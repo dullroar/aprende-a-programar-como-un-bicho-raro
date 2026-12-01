@@ -1,4 +1,4 @@
-# Guía de estudio de diseño comparado de máquinas
+# Guía de estudio de diseño comparativo de máquinas
 
 ## Para qué sirve esta guía
 
@@ -13,24 +13,24 @@ Cuando termines, deberías poder:
 5. Elegir, para una necesidad dada (facilidad de prueba, observabilidad, portabilidad), el diseño que mejor la satisface y decir cuál es su costo.
 6. Etiquetar cada afirmación con una de estas tres etiquetas: garantizado, permitido por la implementación o aprovechado por accidente.
 
-**Límites del alcance.** La guía compara, pero no vuelve a enseñar cada entrada. Usa hechos comprobados en las guías de lenguaje y en las guías de concepto. Sus fuentes son [Casos de estudio comparados](../../informatica/09-casos-de-estudio-comparativos.md) y [Patrones de solución](../../patrones.md).
+**Límites del alcance.** La guía compara, pero no vuelve a enseñar cada entrada. Usa hechos comprobados en las guías de lenguaje y en las guías de concepto. Sus fuentes son [Casos de estudio comparativos](../../informatica/09-casos-de-estudio-comparativos.md) y [Por patrón de solución](../../patrones.md).
 
 ## Antes de empezar
 
-**Modelo de seguridad.** Las tarjetas son datos ficticios marcados con **DEMO ONLY**. Los programas pueden escribir en archivos o bases de datos locales de prueba y pueden iniciar procesos. Lee primero el código fuente y ejecútalo antes en un entorno aislado (*sandbox*) que limita el acceso al sistema anfitrión. Trabaja con copias ([Ejecutar cosas con seguridad](../../exercises.md#ejecutar-con-seguridad)). Comparar entradas implica ejecutar varias: ejecútalas una a una y usa un directorio de datos de prueba.
+**Modelo de seguridad.** Las tarjetas son datos ficticios marcados con **DEMO ONLY**. Los programas pueden escribir en archivos o bases de datos locales de prueba y pueden iniciar procesos. Lee primero el código fuente y ejecútalo antes en un entorno aislado (*sandbox*) que limita el acceso al sistema anfitrión. Trabaja con copias ([Ejecutar con seguridad](../../exercises.md#ejecutar-con-seguridad)). Comparar entradas implica ejecutar varias: ejecútalas una a una y usa un directorio de datos de prueba.
 
 **Regla de predicción.** Para cada entrada que compares, completa la hoja de trabajo *antes* de leer la respuesta del README. Después comprueba la evidencia. Una celda de la hoja que no puedas respaldar con una ejecución o con una línea de código fuente es una conjetura.
 
 **La hoja de trabajo.**
 
 ```text
-Where is the program?
-Where is the state?
-What repeats?
-What advances the next step?
-What makes a decision?
-What commits effects?
-What evidence proves the claim?
+¿Dónde está el programa?
+¿Dónde está el estado?
+¿Qué se repite?
+¿Qué hace avanzar el paso siguiente?
+¿Qué toma una decisión?
+¿Qué confirma los efectos?
+¿Qué evidencia respalda la afirmación?
 ```
 
 **Vocabulario.**
@@ -43,7 +43,7 @@ What evidence proves the claim?
 
 ## El reto compartido
 
-La [especificación del reto](../../introduccion.md#qué-hace-el-reto) pide tarjetas con una categoría y de 10 a 19 horas enteras. Las categorías se repiten en ciclo: `Meetings`, `Coding`, `Debugging` y `Learning`. Suma las horas de cada tarjeta al total acumulado. Detente cuando el total pasa de 40. Conserva la **primera tarjeta con la que el total pasa de 40**. Un total de exactamente 40 continúa. Cuatro tarjetas de 10 horas necesitan una quinta tarjeta, de la categoría `Meetings`. Las ejecuciones conformes tienen de 3 a 5 tarjetas y un total de 41 a 59 horas.
+La [especificación del reto](../../introduccion.md#qué-hace-el-reto) pide tarjetas con una categoría y de 10 a 19 horas enteras. Las categorías se repiten en ciclo: `Reuniones`, `Programación`, `Depuración` y `Aprendizaje`. Suma las horas de cada tarjeta al total acumulado. Detente cuando el total pasa de 40. Conserva la **primera tarjeta con la que el total pasa de 40**. Un total de exactamente 40 continúa. Cuatro tarjetas de 10 horas necesitan una quinta tarjeta, de la categoría `Reuniones`. Las ejecuciones conformes tienen de 3 a 5 tarjetas y un total de 41 a 59 horas.
 
 El libro registra [dónde difieren las entradas](../../introduccion.md#dónde-difieren-las-entradas). Las demostraciones de LINQ usan cinco días fijos de 8 horas, y XAML puede quedarse sin pasadas en 40. Las entradas de expresiones regulares siguen la regla numérica: los ejemplos en C y .NET usan TSV, mientras que pcre2grep guarda las tarjetas en llamadas separadas a SQLite. Un resumen puede aparecer en una terminal o en una ventana. Antes de comparar el mecanismo, pregunta qué resultado demuestra la entrada.
 
@@ -73,7 +73,7 @@ Compara en dos cortes. Empieza por identificar los papeles y luego contrasta las
 
 **Qué lo detiene.** Una bandera, una ausencia (ningún archivo, ninguna entrada de datos pendiente), la longitud de un literal, un comentario, una compresión vacía, una coincidencia fallida. La regla de parada es un valor o una estructura, pocas veces un `if` visible.
 
-**Qué confirma.** Algunas entradas confirman todas las tarjetas juntas, y otras guardan en cada paso. Los callouts de PCRE2 escriben el TSV durante la coincidencia. El anfitrión de .NET escribe su TSV a partir de las capturas devueltas. pcre2grep usa procesos de SQLite separados. El verbo de expresión regular `(*COMMIT)` descarta los reintentos por retroceso. Las transacciones de SQLite pertenecen a la función auxiliar.
+**Qué confirma.** Algunas entradas confirman todas las tarjetas juntas, y otras guardan en cada paso. Los *callouts* (llamadas de salida) de PCRE2 escriben el TSV durante la coincidencia. El anfitrión de .NET escribe su TSV a partir de las capturas devueltas. pcre2grep usa procesos de SQLite separados. El verbo de expresión regular `(*COMMIT)` descarta los reintentos por retroceso. Las transacciones de SQLite pertenecen a la función auxiliar.
 
 <!-- diagram-new: cross-language-state - groups every entry by what holds its next step and its remembered state, a relationship no single entry's diagram shows -->
 
@@ -119,7 +119,7 @@ La hoja de trabajo, completada para entradas representativas. El testigo habitua
 | `apl-weird` | funciones escritas en tiempo de ejecución | líneas "gene" del código fuente | llamadas a lo largo de una cadena |
 | `tar-gnu` | miembros del archivo tar | fila `runs` de SQLite | el recorrido de tar por los miembros |
 | `tar-gnu-weird` | `tick.sql` | una fila `fsm` | los puntos de control de tar |
-| `regex-pcre2` | un patrón con callouts | una estructura de C | el cuantificador |
+| `regex-pcre2` | un patrón con *callouts* | una estructura de C | el cuantificador |
 | `regex-dotnet` | un patrón de grupos de equilibrio | dos pilas de captura | el cuantificador |
 | `regex-sed` | un script de sustituciones | una línea de texto | saltos de vuelta a `:entry` |
 | `ed-weird` | un script de comandos de ed | `x` marcas en las líneas | un comando global |
@@ -140,7 +140,7 @@ La hoja de trabajo, completada para entradas representativas. El testigo habitua
 | `apl-weird` | `⎕FX` y `⍎` | compresión `Alive/` | `COMMIT` tras la cadena | `⎕CR` de `Card2` que muestra los genes `T←46` |
 | `tar-gnu` | el recorrido de tar | un miembro `stop-over` | el SQL del despachador | los miembros decodificados del inspector y la ejecución |
 | `tar-gnu-weird` | un punto de control | `done = total > 40` | una transacción por tic | línea final: último tic 64, 18 ociosos |
-| `regex-pcre2` | la siguiente pasada del motor | `gate` devuelve 1 | los callouts escriben | registro de callouts (compuerta 0, 0, 0 y luego 1) |
+| `regex-pcre2` | la siguiente pasada del motor | `gate` devuelve 1 | los *callouts* escriben | registro de *callouts* (compuerta 0, 0, 0 y luego 1) |
 | `regex-dotnet` | el motor | `(?(b)...\|(?!))` veta la pasada siguiente y la coincidencia tiene éxito | el anfitrión agrega el TSV a partir de las capturas | sortea `15 19 12 17 11`: tres filas, las dos últimas sin usar |
 | `regex-sed` | `b` salta | `/ tot:#{41}/` | `fd 3` en `sqlite3` | testigo alterno: la semilla documentada da `TRACE=1` totales de 15, 29, 43 marcas |
 | `ed-weird` | el comando global | qué `s` coincide | el lanzador | búfer impreso después de cada etapa |
@@ -153,14 +153,14 @@ La hoja de trabajo, completada para entradas representativas. El testigo habitua
 
 | Grupo | Entradas | Suministro | Evidencia |
 | --- | --- | --- | --- |
-| Eran cuatro nombres, ahora son cinco | `regex-perl`, `regex-pcre2`, `regex-pcre2grep`, `regex-dotnet`, `regex-sed` | un sujeto, un andamio, una cinta o una lista `cats:`, ahora con `Meetings` repetido | **ejecución**: antes de la corrección, cuatro sorteos de 10 horas daban `total=40 entries=4` (PCRE2 y .NET; el verificador compartido decía `FAIL: final total 40 does not pass 40`). Cada `check.sh` ahora fuerza tarjetas de 10 horas en todas y exige cinco filas que terminan en 50, y cada verificación nueva falla con el código anterior |
-| Eran cuatro nombres, ahora son cinco | `ModernChallenge1` y las adaptaciones a Java, Go, Kotlin, Python y Rust | un iterador o lista de categorías de una sola pasada, ahora con `Meetings` repetido | **ejecución para el encabezado de C#** (una reducción): `stop: total 50 after 5 cards`. Las pruebas unitarias de Rust lo afirman. Go, Java y Kotlin compilan. El cambio de lista de Python se comprobó con una reducción de su condición |
+| Eran cuatro nombres, ahora son cinco | `regex-perl`, `regex-pcre2`, `regex-pcre2grep`, `regex-dotnet`, `regex-sed` | un sujeto, un andamio, una cinta o una lista `cats:`, ahora con `Reuniones` repetido | **ejecución**: antes de la corrección, cuatro sorteos de 10 horas daban `total=40 entries=4` (PCRE2 y .NET; el verificador compartido decía `FAIL: final total 40 does not pass 40`). Cada `check.sh` ahora fuerza tarjetas de 10 horas en todas y exige cinco filas que terminan en 50, y cada verificación nueva falla con el código anterior |
+| Eran cuatro nombres, ahora son cinco | `ModernChallenge1` y las adaptaciones a Java, Go, Kotlin, Python y Rust | un iterador o lista de categorías de una sola pasada, ahora con `Reuniones` repetido | **ejecución para el encabezado de C#** (una reducción): `stop: total 50 after 5 cards`. Las pruebas unitarias de Rust lo afirman. Go, Java y Kotlin compilan. El cambio de lista de Python se comprobó con una reducción de su condición |
 | Semana laboral fija | `LinqChallenge1`, `LinqChallenge2` | cinco días de 8 horas | lectura del código fuente: 40.0 horas en cinco filas, fuera del reto aleatorio |
 | Siguen siendo cuatro pasadas | `xaml` | cuatro pasadas copiadas en el marcado | se lee en el README, no se ejecutó (solo Windows). Con la semilla incluida siempre reparte cuatro tarjetas que suman 53, así que el caso nunca se presenta |
 | Cinco ranuras | `tar-gnu`, `ed-weird`, `ex-weird`, `lisp-weird`, `apl` | exactamente el peor caso (cinco tarjetas de al menos 10 horas suman 50) | las cinco ranuras cubren el peor caso, según se lee en el código fuente. **Ejecución** para `ed-weird` (B18: los dados que dan todos 10 producen cinco tarjetas, con totales de 10 a 50) |
 | Ciclo | `cobol`, `cobol-weird`, `haskell`, `forth`, `make-gnu`, `cmake`, familia `javascript`, `m4`, `tcl` | la categoría se calcula a partir de un contador | **ejecución** para `cobol-weird` (una ejecución de prueba con todas las horas en 10), `m4` (semilla 4020, ahora también en su `check.sh`) y `tcl-weird` (B12 paso 2). El resto se lee en el código fuente |
 
-La probabilidad era de una ejecución en 10,000, así que nada de esto se veía en las pruebas ordinarias. Las verificaciones propias de las entradas aceptaban "cuatro entradas" como una parada legítima, así que pasaban. Solo el verificador compartido detectó el caso. La lección sigue en pie tras la corrección: una especificación y sus verificaciones deben coincidir *en el borde*. La forma de lograrlo es una prueba que *fuerce* el borde. Eso hace cada nuevo `check.sh`.
+La probabilidad era de una ejecución en 10 000, así que nada de esto se veía en las pruebas ordinarias. Las verificaciones propias de las entradas aceptaban "cuatro entradas" como una parada legítima, así que pasaban. Solo el verificador compartido detectó el caso. La lección sigue en pie tras la corrección: una especificación y sus verificaciones deben coincidir *en el borde*. La forma de lograrlo es una prueba que *fuerce* el borde. Eso hace cada nuevo `check.sh`.
 
 ## Compara los diseños ordinarios y los raros
 
@@ -169,7 +169,7 @@ La probabilidad era de una ejecución en 10,000, así que nada de esto se veía 
 | **Representación** | Variables, bucles, funciones | Un salto, una posición, archivos, capturas, filas, texto | La misma máquina, distinta sustancia |
 | **Observabilidad** | Imprimir variables | Imprimir el estado de *control* (`>in`, el destino del salto, los archivos) | Elige el diseño según cómo necesites observarlo |
 | **Pruebas** | Pruebas unitarias | Ejecuta con una entrada de datos controlada (`DICE`, `SEED`, `--hours`, `NOW`) y compara | Registra la entrada de datos y etiqueta la evidencia que solo viene del código fuente cuando no hay un entorno de ejecución |
-| **Debugging** | Herramientas estándar | Instrumenta sin perturbar (los registros de CMake, el búfer de ed) | El acto de mirar puede cambiar la máquina |
+| **Depuración** | Herramientas estándar | Instrumenta sin perturbar (los registros de CMake, el búfer de ed) | El acto de mirar puede cambiar la máquina |
 | **Portabilidad** | Amplia | Estrecha, con una etiqueta declarada | Mira la columna de etiquetas más abajo |
 | **Costo** | Normal | Revisabilidad, reentrada, un suministro finito | El techo es un costo que nadie anunció |
 
@@ -193,7 +193,7 @@ La clave `assurance` del README resume la dependencia más débil que necesita e
 | Afirmación | Etiqueta | Por qué |
 | --- | --- | --- |
 | En `tcl-weird`, un total de 40 admite una inserción siguiente | **garantizado** por la comparación de enteros en el disparador | El disparador evalúa `NEW.running_total <= 40`. La cadena de disparadores y su transacción tienen sus propios requisitos previos. |
-| Tres entradas comparten la etiqueta de regla de parada "aprovechado por accidente" por un comportamiento observado concreto (la reconstrucción de Make, `AND` de CMake, el `s` silencioso de ed) | **aprovechado por accidente** | Cada uno se observa, no se promete. |
+| Tres entradas comparten la etiqueta de regla de parada "aprovechado por accidente". Se basan en un comportamiento observado concreto (el uso de la reconstrucción de Make como bucle, `AND` de CMake, el `s` silencioso de ed) | **aprovechado por accidente** | Cada uno se observa, no se promete. El manual de GNU Make documenta la reconstrucción en sí. Usarla como bucle es el accidente. |
 | El número de nombres o ranuras limita el número de tarjetas | **garantizado** por construcción y probado | Un límite de cinco es exactamente el peor caso. Con cuatro nombres (antes de la corrección y todavía en `xaml`) contradecía el reto compartido en exactamente 40. |
 | Los grupos de equilibrio de .NET restan capturas de un grupo con nombre | **garantizado** dentro del motor de expresiones regulares documentado de .NET | La coincidencia exitosa es el canal de retorno. Un motor sin grupos de equilibrio no puede ejecutar este patrón. |
 
@@ -211,7 +211,7 @@ La clave `assurance` del README resume la dependencia más débil que necesita e
 - **Quién demanda el trabajo.** [Evaluación, demanda y pereza](evaluacion-demanda-y-pereza.md) desarrolla la columna "qué hace avanzar el paso siguiente".
 - **Qué confirma.** [Efectos, errores y confirmación](efectos-errores-y-confirmacion.md) desarrolla las últimas columnas.
 - **Qué se promete.** [Portabilidad, abstracción y costo](portabilidad-abstraccion-y-costo.md) desarrolla las etiquetas.
-- **En el libro.** [Casos de estudio comparados](../../informatica/09-casos-de-estudio-comparativos.md), con la tabla de todas las entradas de un vistazo, y [Patrones de solución](../../patrones.md), en particular [Estado de control fuera de las variables](../../patrones.md#el-estado-de-control-fuera-de-las-variables) y [Programas guardados como datos](../../patrones.md#programas-guardados-como-datos).
+- **En el libro.** [Casos de estudio comparativos](../../informatica/09-casos-de-estudio-comparativos.md), con la tabla de todas las entradas de un vistazo, y [Por patrón de solución](../../patrones.md), en particular [Estado de control fuera de las variables](../../patrones.md#el-estado-de-control-fuera-de-las-variables) y [Programas guardados como datos](../../patrones.md#programas-guardados-como-datos).
 
 ## Autoevaluación
 
@@ -224,7 +224,7 @@ Responde cada pregunta con tus propias palabras antes de leer el texto en cursiv
 
 ## Lecturas adicionales
 
-- [Casos de estudio comparados](../../informatica/09-casos-de-estudio-comparativos.md) (este libro): las tablas de papeles y la tabla de todas las entradas de un vistazo.
-- [Patrones de solución](../../patrones.md) (este libro): mecanismos agrupados entre lenguajes.
-- [Completitud de Turing](https://en.wikipedia.org/wiki/Turing_completeness) (Wikipedia): qué significa "puede expresar cualquier cómputo" y por qué muchos sistemas insólitos califican.
-- [Sistema de transiciones](https://en.wikipedia.org/wiki/Transition_system) (Wikipedia): la lectura formal de "estado más paso permitido".
+- [Casos de estudio comparativos](../../informatica/09-casos-de-estudio-comparativos.md) (este libro): las tablas de papeles y la tabla de todas las entradas de un vistazo.
+- [Por patrón de solución](../../patrones.md) (este libro): mecanismos agrupados entre lenguajes.
+- [Completitud de Turing](https://es.wikipedia.org/wiki/Turing_completo) (Wikipedia): qué significa "puede expresar cualquier cómputo" y por qué muchos sistemas insólitos califican.
+- [Sistema de transiciones](https://en.wikipedia.org/wiki/Transition_system) (Wikipedia, en inglés): la lectura formal de "estado más paso permitido".

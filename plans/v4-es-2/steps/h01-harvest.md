@@ -1,6 +1,6 @@
 ---
 id: h01-harvest
-status: pending
+status: done
 depends_on: [d02-open-work, c19-openers]
 touches:
   - review/**
@@ -19,13 +19,17 @@ touches:
   - translation/exception-register.jsonl
   - translation/decisions.md
   - plans/v4-es-2/steps/h01-harvest.md
+  - translation/**
+  - tools/**
+  - plans/v4-es-2/records/**
+  - memory/**
 lane: none
-gate: test -s plans/v4-es-2/records/h01-harvest.md && grep -q '^open-after-triage: 0$' plans/v4-es-2/records/h01-harvest.md && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py && git diff --check
+gate: test -s plans/v4-es-2/records/h01-harvest.md && grep -q '^open-after-triage: 0$' plans/v4-es-2/records/h01-harvest.md && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
 tier: light
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: claude sonnet
+claimed_at: "2026-12-01T15:04:03Z"
+evidence: gate passed 2026-12-01 (driver-verified)
 ---
 # Triage the findings of the paid batch pilot that are still open
 

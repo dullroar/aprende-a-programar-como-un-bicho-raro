@@ -62,7 +62,7 @@ msgstr "**Modelo de seguridad.** Cada entrada escribe datos ficticios marcados c
 #: lessons/study-guides/languages/tcl.md:27
 msgctxt "s-15b340297cc1-0008"
 msgid "Edit only copies ([Running things safely](⟦DEST_0001⟧)). When you edit ⟦CODE_0002⟧, you are editing a Tcl program *inside a SQL string inside a Tcl script*, so braces nest and nothing is substituted until the text is run."
-msgstr "Edita solo copias ([Ejecutar cosas de forma segura](⟦DEST_0001⟧)). Cuando editas ⟦CODE_0002⟧, editas un programa en Tcl *dentro de una cadena de texto SQL dentro de un script de Tcl*. Por eso las llaves se anidan y nada se sustituye hasta que se ejecuta el texto."
+msgstr "Edita solo copias ([Ejecutar con seguridad](⟦DEST_0001⟧)). Cuando editas ⟦CODE_0002⟧, editas un programa en Tcl *dentro de una cadena de texto SQL dentro de un script de Tcl*. Por eso las llaves se anidan y nada se sustituye hasta que se ejecuta el texto."
 
 #: lessons/study-guides/languages/tcl.md:29
 msgctxt "s-3fdfd0afe51a-0009"
@@ -235,9 +235,9 @@ msgid "INSERT the first card"
 msgstr "INSERT de la primera tarjeta"
 
 #: lessons/study-guides/languages/tcl.md:85
-msgctxt "s-81dfdf185a28-0043"
-msgid "each INSERT fires the trigger, while the total is 40 or less"
-msgstr "Cada INSERT activa el disparador mientras el total es de 40 o menos"
+msgctxt "s-695005ca40b5-0043"
+msgid "each INSERT fires the trigger"
+msgstr "cada INSERT activa el disparador"
 
 #: lessons/study-guides/languages/tcl.md:86
 msgctxt "s-cf0a8ebe69d8-0044"
@@ -270,9 +270,9 @@ msgid "the row is printed"
 msgstr "Se imprime la fila"
 
 #: lessons/study-guides/languages/tcl.md:92
-msgctxt "s-c017e69b4d40-0050"
-msgid "INSERT the next card: the trigger fires again"
-msgstr "INSERT de la siguiente tarjeta: se repite el disparo"
+msgctxt "s-9862a202f88b-0050"
+msgid "draw and INSERT the next card, only while the total is 40 or less"
+msgstr "extrae y haz INSERT de la siguiente tarjeta, solo mientras el total es de 40 o menos"
 
 #: lessons/study-guides/languages/tcl.md:94
 msgctxt "s-e21355536745-0051"
@@ -447,7 +447,7 @@ msgstr "⟦SEP_0003⟧ **Portabilidad** ⟦SEP_0004⟧ Tcl 8.6 y el paquete ⟦C
 #: lessons/study-guides/languages/tcl.md:160
 msgctxt "s-7dec673bf957-0085"
 msgid "⟦SEP_0001⟧ **Cost** ⟦SEP_0002⟧ A loop. ⟦SEP_0003⟧ One trigger firing per card, with a Tcl callback at each. The recursion depth is limited (1000 by default), and the challenge needs 3 to 5. ⟦SEP_0004⟧"
-msgstr "⟦SEP_0001⟧ **Costo** ⟦SEP_0002⟧ Un bucle. ⟦SEP_0003⟧ Un disparo del disparador por tarjeta, con una función de devolución de llamada de Tcl en cada uno. La profundidad de recursión está limitada (1000 de forma predeterminada). El reto necesita de 3 a 5. ⟦SEP_0004⟧"
+msgstr "⟦SEP_0001⟧ **Costo** ⟦SEP_0002⟧ Un bucle. ⟦SEP_0003⟧ Un disparo del disparador por tarjeta, con una retrollamada (*callback*) de Tcl en cada uno. La profundidad de recursión está limitada (1000 de forma predeterminada). El reto necesita de 3 a 5. ⟦SEP_0004⟧"
 
 #: lessons/study-guides/languages/tcl.md:162
 msgctxt "s-1fda83cc590e-0086"
@@ -517,7 +517,7 @@ msgstr "⟦SEP_0002⟧ Un disparador de SQLite se activa por cada fila insertada
 #: lessons/study-guides/languages/tcl.md:181
 msgctxt "s-50f7c4b0e962-0099"
 msgid "⟦SEP_0001⟧ The trigger chain must fit the configured SQLite depth limit ⟦SEP_0002⟧ **implementation-permitted** ⟦SEP_0003⟧ SQLite documents a default maximum of 1,000. A particular build or connection can set a different limit. This entry needs only 3 to 5 steps. ⟦SEP_0004⟧"
-msgstr "⟦SEP_0001⟧ La cadena de disparadores debe caber en el límite de profundidad configurado de SQLite ⟦SEP_0002⟧ **permitido por la implementación** ⟦SEP_0003⟧ SQLite documenta un máximo predeterminado de 1,000. Una compilación o conexión concreta puede fijar otro límite. Esta entrada solo necesita de 3 a 5 pasos. ⟦SEP_0004⟧"
+msgstr "⟦SEP_0001⟧ La cadena de disparadores debe caber en el límite de profundidad configurado de SQLite ⟦SEP_0002⟧ **permitido por la implementación** ⟦SEP_0003⟧ SQLite documenta un máximo predeterminado de 1000. Una compilación o conexión concreta puede fijar otro límite. Esta entrada solo necesita de 3 a 5 pasos. ⟦SEP_0004⟧"
 
 #: lessons/study-guides/languages/tcl.md:182
 msgctxt "s-0bd1f2b08eca-0100"
@@ -630,7 +630,7 @@ msgstr "Lecturas adicionales"
 #: lessons/study-guides/languages/tcl.md:215
 msgctxt "s-e93d65543ce4-0120"
 msgid "[Tcl](⟦DEST_0001⟧) (Wikipedia): the language, and why \"everything is a string\" shapes it."
-msgstr "[Tcl](⟦DEST_0001⟧) (Wikipedia): el lenguaje y por qué \"todo es una cadena de texto\" lo define."
+msgstr "[Tcl](⟦DEST_0001⟧) (Wikipedia, en inglés): el lenguaje y por qué \"todo es una cadena de texto\" lo define."
 
 #: lessons/study-guides/languages/tcl.md:216
 msgctxt "s-0a89b96dbace-0121"
@@ -640,7 +640,7 @@ msgstr "[Disparador de base de datos](⟦DEST_0001⟧) (Wikipedia): para qué si
 #: lessons/study-guides/languages/tcl.md:217
 msgctxt "s-179e7e8965ac-0122"
 msgid "[Code injection](⟦DEST_0001⟧) (OWASP): the general risk when text becomes code, which ⟦CODE_0002⟧ makes concrete."
-msgstr "[Inyección de código](⟦DEST_0001⟧) (OWASP): el riesgo general cuando el texto se convierte en código, que ⟦CODE_0002⟧ vuelve concreto."
+msgstr "[Inyección de código](⟦DEST_0001⟧) (OWASP, en inglés): el riesgo general cuando el texto se convierte en código, que ⟦CODE_0002⟧ vuelve concreto."
 
 #: lessons/study-guides/languages/tcl.md:218
 msgctxt "s-a5e0cbf6f6dc-0123"

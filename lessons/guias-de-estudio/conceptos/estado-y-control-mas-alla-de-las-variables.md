@@ -13,11 +13,11 @@ Cuando termines, deberías poder:
 5. Enunciar un invariante de un programa y decir cómo su salida podría probarlo o refutarlo.
 6. Etiquetar cada afirmación como comportamiento garantizado, permitido por la implementación o aprovechado por accidente.
 
-**Límites del alcance.** Esta guía usa hechos verificados en las guías de lenguaje y no repite sus trazas. No trata la concurrencia ni el bucle de eventos (consulta [Eventos, funciones de devolución de llamada y control reactivo](eventos-retrollamadas-y-control-reactivo.md)). Sus capítulos de origen son [¿Qué cuenta como una máquina?](../../informatica/02-que-cuenta-como-maquina.md), [Flujo de control y continuaciones](../../informatica/03-flujo-de-control-y-continuaciones.md) y [Estado más allá de las variables](../../informatica/06-estado-mas-alla-de-las-variables.md). `find` y AWK se citan aquí en lugar de tener su propia guía.
+**Límites del alcance.** Esta guía usa hechos verificados en las guías de lenguaje y no repite sus trazas. No trata la concurrencia ni el bucle de eventos (consulta [Eventos, retrollamadas y control reactivo](eventos-retrollamadas-y-control-reactivo.md)). Sus capítulos de origen son [¿Qué cuenta como máquina?](../../informatica/02-que-cuenta-como-maquina.md), [Flujo de control y continuaciones](../../informatica/03-flujo-de-control-y-continuaciones.md) y [Estado más allá de las variables](../../informatica/06-estado-mas-alla-de-las-variables.md). `find` y AWK se citan aquí en lugar de tener su propia guía.
 
 ## Antes de empezar
 
-**Modelo de seguridad.** Las tarjetas son datos ficticios marcados con **DEMO ONLY**. Los programas pueden escribir en archivos o bases de datos locales de prueba y pueden iniciar procesos. Lee primero el código fuente y ejecútalo antes en un entorno aislado (*sandbox*) que limita el acceso al sistema anfitrión, por ejemplo `sandbox/container/run-image.sh src/cobol-weird`. Trabaja con copias ([Ejecutar cosas con seguridad](../../exercises.md#ejecutar-con-seguridad)).
+**Modelo de seguridad.** Las tarjetas son datos ficticios marcados con **DEMO ONLY**. Los programas pueden escribir en archivos o bases de datos locales de prueba y pueden iniciar procesos. Lee primero el código fuente y ejecútalo antes en un entorno aislado (*sandbox*) que limita el acceso al sistema anfitrión, por ejemplo `sandbox/container/run-image.sh src/cobol-weird`. Trabaja con copias ([Ejecutar con seguridad](../../exercises.md#ejecutar-con-seguridad)).
 
 **Regla de predicción.** Antes de cada ejecución, escribe los *dos* datos que necesita una traza: dónde está el programa y qué recuerda. Son columnas distintas. En el `ALTER` de COBOL, una te dice dónde *está* la ejecución y la otra te dice adónde *irá* el siguiente `GO TO`.
 
@@ -33,9 +33,9 @@ Cuando termines, deberías poder:
 
 ## El reto compartido
 
-La [especificación del reto](../../introduccion.md#qué-hace-el-reto) pide tarjetas con una categoría y de 10 a 19 horas enteras. Las categorías se repiten en ciclo: `Meetings`, `Coding`, `Debugging` y `Learning`. Suma las horas de cada tarjeta al total acumulado. Detente cuando el total pasa de 40. Conserva la **primera tarjeta con la que el total pasa de 40**. Un total de exactamente 40 continúa. Cuatro tarjetas de 10 horas necesitan una quinta tarjeta, de la categoría `Meetings`. Las ejecuciones conformes tienen de 3 a 5 tarjetas y un total de 41 a 59 horas.
+La [especificación del reto](../../introduccion.md#qué-hace-el-reto) pide tarjetas con una categoría y de 10 a 19 horas enteras. Las categorías se repiten en ciclo: `Reuniones`, `Programación`, `Depuración` y `Aprendizaje`. Suma las horas de cada tarjeta al total acumulado. Detente cuando el total pasa de 40. Conserva la **primera tarjeta con la que el total pasa de 40**. Un total de exactamente 40 continúa. Cuatro tarjetas de 10 horas necesitan una quinta tarjeta, de la categoría `Reuniones`. Las ejecuciones conformes tienen de 3 a 5 tarjetas y un total de 41 a 59 horas.
 
-Como máquina, el reto tiene un estado pequeño: `(cards so far, total)`, más la categoría siguiente. Un paso toma una cantidad de horas, la suma al total, registra la tarjeta y continúa o termina. El *invariante* tras cada tarjeta registrada es "el total es igual a la suma de las horas registradas". En la variante rara de COBOL hay un segundo invariante, que solo se cumple tras cada suma exitosa: `WS-HEADROOM` es igual a 59 más el total. Los ejemplos de esta traza representan esa máquina de maneras distintas. Las demostraciones fijas de LINQ y el techo de XAML muestran dónde el modelo compartido necesita una regla de parada adicional.
+Como máquina, el reto tiene un estado pequeño: `(tarjetas hasta ahora, total)`, más la categoría siguiente. Un paso toma una cantidad de horas, la suma al total, registra la tarjeta y continúa o termina. El *invariante* tras cada tarjeta registrada es "el total es igual a la suma de las horas registradas". En la variante rara de COBOL hay un segundo invariante, que solo se cumple tras cada suma exitosa: `WS-HEADROOM` es igual a 59 más el total. Los ejemplos de esta traza representan esa máquina de maneras distintas. Las demostraciones fijas de LINQ y el techo de XAML muestran dónde el modelo compartido necesita una regla de parada adicional.
 
 ## La máquina que hay que identificar
 
@@ -56,7 +56,7 @@ Usa esta hoja de trabajo para cada entrada. Las cinco respuestas de la primera c
 | [`lisp-weird`](../lenguajes/common-lisp.md) | la lista de precedencia de clases | el objeto `ledger` |
 | [`ed-weird`](../lenguajes/ed-y-ex.md) | la siguiente línea que coincide con un comando global | marcas (`x`) en cada línea y una línea de registro |
 | [`ex-weird`](../lenguajes/ed-y-ex.md) | el registro `n`, copiado de una línea de la cinta | la posición de la marca `t` en la cinta: el total |
-| [`tar-gnu-weird`](../lenguajes/tar.md) | las funciones de devolución de llamada de los puntos de control de tar | una fila `fsm` en SQLite |
+| [`tar-gnu-weird`](../lenguajes/tar.md) | las retrollamadas (*callbacks*) de los puntos de control de tar | una fila `fsm` en SQLite |
 | [`find-gnu`](../../../src/find-gnu/README.md) | el recorrido hacia el directorio recién creado | la profundidad de la ruta: el total |
 | [`awk-weird`](../../../src/awk-weird/README.md) | el propio bucle de registros de awk | el flujo y el separador de registros `RS` |
 
@@ -87,16 +87,16 @@ Con las horas 15, 19, 12, aquí está la *misma máquina* en tres sustancias. Ca
 
 | Paso | `cobol-weird`: destino de `NEXT-CARD`, margen | `make-gnu`: archivos al inicio de la pasada, total | `ex-weird`: marca `t` (línea de la cinta), instrucción |
 | --- | --- | --- | --- |
-| inicio | Meetings, 59 | ninguno, 0 | 0, `@a` |
-| tarjeta 1 (15) | Coding, 74 | `.tc-0.mk`, 15 | 15, `@a` |
-| tarjeta 2 (19) | Debugging, 93 | `.tc-0.mk` `.tc-1.mk`, 34 | 34, `@a` |
+| inicio | Reuniones, 59 | ninguno, 0 | 0, `@a` |
+| tarjeta 1 (15) | Programación, 74 | `.tc-0.mk`, 15 | 15, `@a` |
+| tarjeta 2 (19) | Depuración, 93 | `.tc-0.mk` `.tc-1.mk`, 34 | 34, `@a` |
 | tarjeta 3 (12) | **FINISH-RUN**, 93 (la suma se desbordó y dejó 93) | tres archivos, 46 | 46, `"` (un comentario: detenerse) |
 
 Lee en horizontal. Tres sustancias distintas guardan los mismos datos: un destino de salto y un número, un conjunto de archivos, una posición en una cinta. El invariante "el total es igual a la suma de las horas" es cierto en todas las columnas, pero hay que *calcularlo* de forma distinta. En COBOL es `headroom - 59` hasta el desbordamiento. En Make es la longitud de la lista `x` construida a partir de los archivos. En Ex es el número que está bajo la marca.
 
 **Mira el estado en que se detiene.** En COBOL, `WS-HEADROOM` contuvo 93 *dos veces*: una después de una suma exitosa y otra después de una fallida. Un campo puede tener el mismo valor en dos momentos con dos significados distintos. Eso indica que el estado del programa está en parte en otro lugar: aquí, en el destino de salto.
 
-**Exactamente 40.** Una entrada conforme tiene disponible una quinta tarjeta aunque haya cuatro nombres de categoría distintos. Un suministro de cuatro ranuras lo hace imposible, como en XAML y en las implementaciones originales de cuatro nombres ([Diseño comparado de máquinas](diseno-comparativo-de-maquinas.md) traza las correcciones). La *representación* de la máquina decide qué frontera puede expresar.
+**Exactamente 40.** Una entrada conforme tiene disponible una quinta tarjeta aunque haya cuatro nombres de categoría distintos. Un suministro de cuatro ranuras lo hace imposible, como en XAML y en las implementaciones originales de cuatro nombres ([Diseño comparativo de máquinas](diseno-comparativo-de-maquinas.md) traza las correcciones). La *representación* de la máquina decide qué frontera puede expresar.
 
 ## Compara los diseños ordinarios y los raros
 
@@ -105,7 +105,7 @@ Lee en horizontal. Tres sustancias distintas guardan los mismos datos: un destin
 | **Representación** | `total`, `count`, una condición de bucle | Un destino de salto, una posición, un conjunto de archivos, capturas, texto fuente |
 | **Observabilidad** | Imprime las variables | Debes mirar en el lugar correcto: el destino, `>in`, `ls`, los registros, `⎕CR` |
 | **Pruebas** | Hacer una prueba unitaria de una función | Probar la máquina completa, con entradas de datos controladas (`DICE`, `SEED`, `--hours`) |
-| **Debugging** | Vigilar variables | Una vigilancia de variables es *incompleta*: no ve el estado de control |
+| **Depuración** | Vigilar variables | Una vigilancia de variables es *incompleta*: no ve el estado de control |
 | **Portabilidad** | Lenguaje estándar | Depende de la característica que guarda el estado (`ALTER`, `>in`, `MAKE_RESTARTS`, `CMAKE_MATCH_n`) |
 | **Costo** | Normal | Revisabilidad y reentrada: dos llamadores no pueden compartir un mismo destino de salto reescrito ni una misma posición de análisis |
 
@@ -117,7 +117,7 @@ Un lenguaje puede ocultarte el estado de control de dos maneras. Puede guardarlo
 | --- | --- | --- |
 | [B1. COBOL: predice y luego rompe ALTER](../../exercises.md#b1-cobol-predice-y-luego-rompe-alter-verificado) | Empieza el margen en 49. ¿Dónde se detiene la ejecución? | Por encima de 50. Un número de los datos codifica la regla, y la comprobación propia de la entrada falla porque tiene el 40 fijo en el código. |
 | [B3. Forth: mueve el ancla](../../exercises.md#b3-forth-mueve-el-ancla-verificado) | Escribe `>in @ 0 0 step rewind?` (estado después del ancla). | No se detiene: el estado se vuelve a crear en cada pasada. El *orden* del estado y del ancla forma parte del programa. |
-| [B4. Make: quita la operación nula y anula el reloj](../../exercises.md#b4-make-quita-la-operación-sin-efecto-y-sobrescribe-el-reloj-verificado) | Borra `@:`. | `entries=0`: no se ejecutó ningún comando, así que ningún archivo se "rehízo" y Make nunca se reinició. |
+| [B4. Make: quita la operación sin efecto y sobrescribe el reloj](../../exercises.md#b4-make-quita-la-operación-sin-efecto-y-sobrescribe-el-reloj-verificado) | Borra `@:`. | `entries=0`: no se ejecutó ningún comando, así que ningún archivo se "rehízo" y Make nunca se reinició. |
 | [B5. CMake: muta el literal](../../exercises.md#b5-cmake-muta-el-literal-verificado) | Acorta el literal de 41 `x`. | La regla de parada se mueve, porque el literal *es* la regla. |
 | [B19. Ex: mueve el límite en la cinta y corta el bucle](../../exercises.md#b19-ex-mueve-el-límite-en-la-cinta-y-corta-el-bucle-verificado) | Quita `\|@n`. | Una tarjeta. Nada vuelve a ejecutar el registro, así que el programa nunca se reinicia solo. |
 | [C3. Un bucle cuyo estado no es una variable](../../exercises.md#c3-un-bucle-cuyo-estado-no-es-una-variable-verificado) | En awk, sin ninguna palabra clave de bucle, imprime de 1 a N para una N que elige quien llama. ¿Dónde puede vivir el estado? | En la entrada de datos: los datos de *quien llama* son el contador. |
@@ -146,9 +146,9 @@ Un lenguaje puede ocultarte el estado de control de dos maneras. Puede guardarlo
 
 - **Las guías de lenguaje.** [COBOL](../lenguajes/cobol.md), [Forth](../lenguajes/forth.md), [Make y CMake](../lenguajes/make-y-cmake.md), [Tcl](../lenguajes/tcl.md), [APL](../lenguajes/apl.md), [Common Lisp](../lenguajes/common-lisp.md), [ed y Ex](../lenguajes/ed-y-ex.md) y [tar](../lenguajes/tar.md) trazan cada una una de estas máquinas.
 - **Demanda y pereza.** [Evaluación, demanda y pereza](evaluacion-demanda-y-pereza.md) pregunta *cuándo* se ejecuta un paso; esta guía pregunta *dónde se guarda*. [Haskell](../lenguajes/haskell.md) lo guarda en una dependencia de datos.
-- **Eventos.** [Eventos, funciones de devolución de llamada y control reactivo](eventos-retrollamadas-y-control-reactivo.md) pregunta quién es dueño del turno siguiente.
+- **Eventos.** [Eventos, retrollamadas y control reactivo](eventos-retrollamadas-y-control-reactivo.md) pregunta quién es dueño del turno siguiente.
 - **Lectura segura.** [Lectura de programas adversariales](lectura-de-programas-adversariales.md) usa "¿dónde está el estado?" como primera pregunta.
-- **En el libro.** [¿Qué cuenta como una máquina?](../../informatica/02-que-cuenta-como-maquina.md), [El contador de programa](../../informatica/03-flujo-de-control-y-continuaciones.md#el-contador-de-programa), [Código automodificable](../../informatica/03-flujo-de-control-y-continuaciones.md#código-automodificable), [Estado](../../informatica/06-estado-mas-alla-de-las-variables.md#estado) y [Grafos de dependencia](../../informatica/06-estado-mas-alla-de-las-variables.md#grafos-de-dependencias).
+- **En el libro.** [¿Qué cuenta como máquina?](../../informatica/02-que-cuenta-como-maquina.md), [El contador de programa](../../informatica/03-flujo-de-control-y-continuaciones.md#el-contador-de-programa), [Código automodificable](../../informatica/03-flujo-de-control-y-continuaciones.md#código-automodificable), [Estado](../../informatica/06-estado-mas-alla-de-las-variables.md#estado) y [Grafos de dependencia](../../informatica/06-estado-mas-alla-de-las-variables.md#grafos-de-dependencias).
 
 ## Autoevaluación
 
@@ -157,11 +157,11 @@ Responde cada pregunta con tus propias palabras antes de leer el texto en cursiv
 1. **Traza.** En `ex-weird` con `DICE="2 2 2 2 2"` (12 horas cada una), indica la posición de la marca y la instrucción de la cinta después de cada pasada. *(12 `@a`, 24 `@a`, 36 `@a`, 48 `"`. Cuatro tarjetas. El quinto dado no se usa.)*
 2. **Explica.** ¿Por qué un depurador que vigila `WS-TOTAL` y `WS-ENTRIES` en `cobol-weird` da una imagen incompleta? *(La categoría siguiente se guarda en el destino del `GO TO` de `NEXT-CARD`, que no es una variable. También debes conocer el último `ALTER` que se ejecutó.)*
 3. **Transfiere.** Nombra dónde se guarda el paso siguiente en un analizador sintáctico descendente recursivo y en el bucle principal de un juego. *(Un analizador sintáctico: la pila de llamadas y la posición de entrada. Un bucle de juego: la sentencia de bucle y el objeto de estado del juego, con el fotograma como reloj.)*
-4. **Evidencia.** Un revisor dice: "El estado de bucle de Make es solo el conjunto de archivos `.tc-N.mk`". Diseña una prueba que pueda fallar. *(Ejecuta en un directorio vacío, registra los archivos después de cada pasada y comprueba que borrar uno cambia el número de tarjetas y el número de reinicios. El control negativo es una ejecución que deja un archivo obsoleto, que la entrada rechaza. Etiqueta de la afirmación: permitido por la implementación.)*
+4. **Evidencia.** Un revisor dice: "Los archivos llevan el estado de bucle de Make". Diseña una prueba que pueda fallar. *(Ejecuta en un directorio vacío, registra los archivos después de cada pasada y comprueba que borrar uno cambia el número de tarjetas y el número de reinicios. El control negativo es una ejecución que deja un archivo obsoleto, que la entrada rechaza. Etiqueta de la afirmación: permitido por la implementación.)*
 
 ## Lecturas adicionales
 
-- [Estado (informática)](https://en.wikipedia.org/wiki/State_(computer_science)) (Wikipedia): qué cuenta como estado.
-- [Máquina de estados finitos](https://en.wikipedia.org/wiki/Finite-state_machine) (Wikipedia): el sentido formal de "estado y paso".
-- [Contador de programa](https://en.wikipedia.org/wiki/Program_counter) (Wikipedia): el registro detrás de "qué se ejecuta después".
-- [Continuación](https://en.wikipedia.org/wiki/Continuation) (Wikipedia): la idea de que "el resto de la computación" puede guardarse como un valor.
+- [Estado (informática)](https://es.wikipedia.org/wiki/Estado_(inform%C3%A1tica)) (Wikipedia): qué cuenta como estado.
+- [Máquina de estados finitos](https://es.wikipedia.org/wiki/Aut%C3%B3mata_finito) (Wikipedia): el sentido formal de "estado y paso".
+- [Contador de programa](https://es.wikipedia.org/wiki/Contador_de_programa) (Wikipedia): el registro detrás de "qué se ejecuta después".
+- [Continuación](https://en.wikipedia.org/wiki/Continuation) (Wikipedia, en inglés): la idea de que "el resto de la computación" puede guardarse como un valor.

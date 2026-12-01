@@ -276,6 +276,16 @@ class TestI7(Base):
     def test_regular_plural_of_the_approved_form_is_accepted(self):
         self.assertClean(self.run_seg("Two loops run.", "Dos bucles corren."))
 
+    def test_short_form_of_a_term_is_accepted_only_when_listed(self):
+        # Step k05, item 9: 'este programa' stands for 'programa del curso' when the glossary lists it as a short form.
+        plain = {"terms": [{"id": "curriculum", "en": "curriculum", "es": "programa del curso"}]}
+        short = {"terms": [{"id": "curriculum", "en": "curriculum", "es": "programa del curso",
+                            "short_forms": ["este programa"]}]}
+        text, target = "This curriculum has 16 weeks.", "Este programa tiene 16 semanas."
+        self.assertFires(self.run_seg(text, target, glossary=plain), "I7")
+        self.assertClean(self.run_seg(text, target, glossary=short))
+        self.assertFires(self.run_seg(text, "Ese programa tiene 16 semanas.", glossary=short), "I7")
+
     def test_plural_variants_of_multiword_forms(self):
         self.assertIn("tarjetas de horas", inv.form_variants("tarjeta de horas"))
         self.assertIn("totales acumulados", inv.form_variants("total acumulado"))
@@ -890,6 +900,19 @@ class TestPart2(unittest.TestCase):
     def test_table_lists_the_new_ids(self):
         for k in ("I28", "I29", "I30", "I31"):
             self.assertIn(k, inv.TABLE)
+
+
+class TestCategoryAllow(unittest.TestCase):
+    """c10: a line of the allow list (the English output of a frozen family) is not a mix of the two forms."""
+
+    TEXT = "```text\n  book:   matched Meetings, hours=15, total now 15\n```\n\nUna tarjeta `Reuniones`.\n"
+
+    def test_listed_line_is_not_a_mix(self):
+        rel = "lessons/study-guides/languages/regex-engines-and-sed.md"
+        self.assertEqual(inv.category_findings(self.TEXT, rel), [])
+
+    def test_same_text_in_another_file_is_a_mix(self):
+        self.assertEqual([f.inv for f in inv.category_findings(self.TEXT, "lessons/x.md")], ["I13"])
 
 
 if __name__ == "__main__":

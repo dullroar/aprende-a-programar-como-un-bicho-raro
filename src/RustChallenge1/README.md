@@ -55,10 +55,10 @@ flowchart TD
     A["first: Some(DemoBatch) es el primer valor"] --> B["Vacío para el cuerpo"]
     B --> C["successors llama a next(batch)"]
     C --> D{{"¿total <= 40 y quedan categorías?"}}
-    D -->|sí| E["Some(batch.extended(hours)): un nuevo lote inmutable con una tarjeta más"]
+    D -->|Sí| E["Some(batch.extended(hours)): un nuevo lote inmutable con una tarjeta más"]
     E --> B
-    D -->|no| F["thread::scope: un hilo de trabajo guarda el lote en una transacción; join espera"]
-    F --> G["El XML de GTK Builder crea la ventana; `MainLoop.run` de glib bloquea el hilo y un temporizador redibuja"]
+    D -->|No| F["thread::scope: un hilo de trabajo guarda el lote en una transacción; join espera"]
+    F --> G["El XML de GTK Builder crea la ventana; MainLoop.run de glib bloquea el hilo y un temporizador redibuja"]
     G --> H["Cierras la ventana: next devuelve None y el for termina"]
 ```
 
@@ -83,7 +83,7 @@ Dos trucos sustituyen a las sentencias que Rust usaría normalmente:
 - `match value { name => ... }` es un `let` que es una expresión.
 - `(a, b, c).2` es el operador coma: evalúa `a`, `b` y `c` en orden y produce el último valor.
 
-El bucle comprueba el total acumulado antes de cada registro. Mientras el total no pasa de 40 y quedan categorías, suma de 10 a 19 horas para la siguiente categoría. Hay cinco nombres de categoría (`Meetings` se repite), así que un total de exactamente 40 después de cuatro tarjetas continúa con una quinta tarjeta. Cuando el lote termina, un hilo de trabajo con ámbito lo guarda en una sola transacción de SQLite. El hilo toma prestadas las tarjetas, así que no se clona nada. El programa une el hilo (espera a que termine) antes de que la ventana afirme que se guardó algo. Los errores terminan el programa con un mensaje, y el programa nunca informa de éxito tras un fallo. La única excepción es la función de devolución de llamada (*callback*) de dibujo de GTK: una función que GTK llama cuando necesita dibujar. Ahí se ignoran los errores de Cairo, porque un *panic* abortaría el programa al cruzar la frontera de C. El año calendario y la semana ISO coinciden con los campos separados del original. Alrededor de Año Nuevo, el año ISO basado en semanas puede diferir del año calendario.
+El bucle comprueba el total acumulado antes de cada registro. Mientras el total no pasa de 40 y quedan categorías, suma de 10 a 19 horas para la siguiente categoría. Hay cinco nombres de categoría (`Meetings` se repite), así que un total de exactamente 40 después de cuatro tarjetas continúa con una quinta tarjeta. Cuando el lote termina, un hilo de trabajo con ámbito lo guarda en una sola transacción de SQLite. El hilo toma prestadas las tarjetas, así que no se clona nada. El programa une el hilo (espera a que termine) antes de que la ventana afirme que se guardó algo. Los errores terminan el programa con un mensaje, y el programa nunca informa de éxito tras un fallo. La única excepción es la retrollamada (*callback*) de dibujo de GTK: una función que GTK llama cuando necesita dibujar. Ahí se ignoran los errores de Cairo, porque un *panic* abortaría el programa al cruzar la frontera de C. El año calendario y la semana ISO coinciden con los campos separados del original. Alrededor de Año Nuevo, el año ISO basado en semanas puede diferir del año calendario.
 
 | Original y adaptaciones de Ken | Complemento en Rust |
 | --- | --- |
@@ -101,7 +101,7 @@ El hilo de trabajo no toca GTK. La interfaz y su bucle de eventos permanecen en 
 
 - **Una prueba impone la regla de una sola sentencia.** `tests/one_statement.rs` analiza `src/main.rs` y falla si aparece un `;`, un `let` o un `return` en `main`.
 - **Necesitas una sesión de escritorio.** Fuera del contenedor, la ventana necesita WSLg. Las dependencias bloqueadas se probaron con Rust y Cargo 1.75 de Ubuntu, y Cargo necesita la red para descargar crates en la primera compilación.
-- **Los errores de Cairo se ignoran en la función de devolución de llamada (*callback*, una función que se entrega a otro código para que la llame después) de dibujo,** porque un *panic* ahí abortaría al cruzar el límite con C. En todo lo demás, los errores finalizan el programa con un mensaje.
+- **Los errores de Cairo se ignoran en la retrollamada (*callback*, una función que se entrega a otro código para que la llame después) de dibujo,** porque un *panic* ahí abortaría al cruzar el límite con C. En todo lo demás, los errores finalizan el programa con un mensaje.
 - **Alrededor de Año Nuevo, el año basado en semanas ISO puede diferir del año calendario.**
 - **El hilo es un guiño al original.** El trabajador espera a la persistencia a propósito, así que no es una fuente de concurrencia.
 - **No hay perfil de Windows Sandbox ni script de verificación,** así que el control de un entorno aislado (*sandbox*) que limita el acceso al sistema anfitrión todavía no cubre esta adaptación. La imagen del contenedor pesa unos 350 MB, porque GTK 4 es grande.

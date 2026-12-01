@@ -61,7 +61,7 @@ Compila el [`Dockerfile`](Dockerfile) de esta carpeta y ejecuta el resultado sin
 
 ```mermaid
 flowchart TD
-    accTitle: find-posix: `find` recorre los directorios que su propio `-exec` acaba de crear
+    accTitle: find-posix: find recorre los directorios que su propio -exec acaba de crear
     accDescr: Un diagrama de flujo. find visita un directorio. Una cadena de ramas -o ejecuta exactamente una rama, elegida según el nombre y la ruta del directorio. La mayoría de las ramas ejecutan un exec que crea un directorio nuevo un nivel por debajo del actual e imprimen parte de una sentencia SQL. Después de visitar un directorio, find lee sus entradas; así encuentra el directorio nuevo y lo visita a continuación. Al final de una tarjeta cuyo total no pasa de 40, la rama crea el directorio de dados de la tarjeta siguiente. Al final de una tarjeta cuyo total pasa de 40, la rama no crea ningún directorio. Entonces el recorrido termina y sqlite3 lee el texto SQL que find imprimió.
     A["find visita un directorio: su nombre y su ruta eligen una rama -o"] --> B{{"¿La rama cava un directorio nuevo?"}}
     B -->|"sí: hora, cuenta regresiva o los dados de la siguiente tarjeta"| C["-exec mkdir o mktemp -d lo crea; printf y date añaden texto SQL"]
@@ -136,7 +136,7 @@ Diez líneas de código para el intérprete de comandos:`while [ $total -le 40 ]
 
 `check.sh` comprueba que la proeza es real. `timecards.sh` puede contener exactamente un `find` y ningún `for`, `while`, `until`, `case` ni `if` en ninguna parte. El `find` solo puede usar `-exec`, `-name`, `-o` y `-path`. `-exec` solo puede ejecutar `date`, `mkdir`, `mktemp` y `printf`. La línea `find` debe ser exactamente lo que imprime `build-line.py`.
 
-Luego, para cada implementación de find que pueda ver, ejecuta la demo 25 veces. Cada ejecución debe tener horas de 10 a 19, categorías en orden (la quinta tarjeta vuelve a ser Meetings), totales acumulados correctos, `DEMO ONLY` en cada fila, la semana ISO de `date` y una parada exactamente cuando el total pasa de 40. El error de la regla de parada debe aparecer en stderr exactamente una vez y nada más puede aparecer. Las filas de SQLite deben coincidir con las impresas. La carpeta temporal debe haber desaparecido al final y, en las 25 ejecuciones, deben aparecer al menos ocho valores de horas distintos.
+Luego, para cada implementación de find que pueda ver, ejecuta la demo 25 veces. Cada ejecución debe tener horas de 10 a 19, categorías en orden (la quinta tarjeta vuelve a ser Reuniones), totales acumulados correctos, `DEMO ONLY` en cada fila, la semana ISO de `date` y una parada exactamente cuando el total pasa de 40. El error de la regla de parada debe aparecer en stderr exactamente una vez y nada más puede aparecer. Las filas de SQLite deben coincidir con las impresas. La carpeta temporal debe haber desaparecido al final y, en las 25 ejecuciones, deben aparecer al menos ocho valores de horas distintos.
 
 Luego fuerza los dados. Un `mktemp` falso, el primero en `PATH`, entrega los nombres elegidos, así que siete escenarios ejercitan las tablas a propósito. Cubren cada dígito de las decenas de 1 a 5, muchos dígitos de las unidades, un total de exactamente 40 (que debe continuar) y las rutas de nueva tirada para un último carácter `Y` y para `YZ`. Las filas esperadas se calculan con aritmética simple de bash. Por último, SQLite debe rechazar una fila que no es de demostración.
 

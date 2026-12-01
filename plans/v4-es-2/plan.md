@@ -49,6 +49,12 @@ The Spanish Markdown is not edited directly. The source of each translated file 
 6. **A lint that now forbids the right Spanish** (for example I3 on a number format, or a do-not-translate token on a category word) is changed in step `r01` or `r02`, or it gets a waiver with `tools/waive_po.py`. Never edit around a lint in silence. Record each waiver.
 7. **Before each commit**: `python3 -I tools/verify.py --fast`, `python3 -I tools/edition_checks.py --only <the check ids of your step>`, `python3 scripts/secret_guard.py`, `git diff --check`.
 8. **If a tool refuses the edit** and the memory files do not explain why, stop. Set `status: blocked` and write the command and the message. Do not hand-edit the Markdown to pass.
+9. **Text that only the Spanish edition has** (the credit to the English source, the house-word sentence, a note that an entry prints English words) has no English segment. Do not put it inside a `msgstr`. Declare it in `translation/edition-blocks.yaml`. Follow `memory/edition-only-blocks.md` (step `k02`).
+10. **An old finding in a file that you change.** `verify.py --fast` checks every file that you touch. If it reports a finding in a segment that you did not change, and the finding is a term that step `r01` changed (check I7, for example `callback` or `computer-science`), correct that term in that file now with `translation/edition-terms.yaml`. This is inside your scope, because the file is. Write it in your record. For any other old finding, use a recorded waiver or stop.
+11. **A file that the edition writes itself.** `translation/edition-authored.yaml` lists the few front-door files that are written in Spanish directly (first: the root `README.md`). Edit such a file directly. Follow `memory/edition-authored-files.md` (step `k03`). Do not add a file to the list without a decision of the owner or the plan manager.
+12. **Files under `translation/`** (the path map, the waiver register, the anchors, the edition blocks) are in the scope of every content step. Change them only with the tools and the rules of the memory files.
+13. **A tool that cannot do the edit.** The files under `tools/` are in the scope of every content step. You may extend a tool so that it can carry a correct Spanish form (for example a new row shape in `apply.py`, a Spanish word in a glossary rule, a new option). Rules: add or change a test for each tool change; never relax a check for text that is not the target of your step; never disable a check; run the tests of each tool that you change (`python3 -I tools/test_<tool>.py`); list each tool change and its reason in your record. If the right change is large or you are not sure that it is safe, stop and write it in "Resume notes".
+14. **Scope of a content step.** From step `c14` on, each content step has the whole book in `touches` (`lessons/**`, `docs/**`, the entry READMEs, the root documents, `translation/**`, `tools/**`, the records folder). The reason: a change in one PO file or one tool often regenerates files in other folders. This is not a licence to change other text. Change only what your step names, plus the files that the tools regenerate because of it.
 
 ## Steps
 
@@ -61,7 +67,9 @@ The Spanish Markdown is not edited directly. The source of each translated file 
 | [r02-edition-checks](./steps/r02-edition-checks.md) | agent | `tools/edition_checks.py`: deterministic checks for the systemic findings, with tests. | r01 |
 | [u01-repin](./steps/u01-repin.md) | agent | After the English fixes merge upstream: move the pin and translate the difference. | d02, r02 |
 | [c01-awk-block](./steps/c01-awk-block.md) | agent, light | Regenerate the English block of the AWK lesson in Spanish. | u01 |
+| [k02-edition-blocks](./steps/k02-edition-blocks.md) | agent | Tools: a declared, checked list of blocks that only the Spanish edition has. | c01 |
 | [c02-identity](./steps/c02-identity.md) | agent | Title pages, one subtitle, the credit to the English source, the license note. | r02 |
+| [k03-authored-files](./steps/k03-authored-files.md) | agent | Tools: a declared, checked list of files that the edition writes itself. First file: the root README. | c02 |
 | [c03-readme](./steps/c03-readme.md) | agent, light | README: links to the Spanish files, the table, the repository map. | c02 |
 | [c04-english-artifacts](./steps/c04-english-artifacts.md) | agent, light | Remove the English PDFs and EPUBs from the root. | c03 |
 | [c05-style-guide-file](./steps/c05-style-guide-file.md) | agent, light | `guia-de-estilo.md` becomes the real Spanish style guide. | r01 |
@@ -71,6 +79,7 @@ The Spanish Markdown is not edited directly. The source of each translated file 
 | [c09-categories-book](./steps/c09-categories-book.md) | agent | Spanish card categories in the book prose. | c08 |
 | [c10-categories-guides](./steps/c10-categories-guides.md) | agent | Spanish card categories in the study guides and their traces. | c09 |
 | [c11-exercises-verify](./steps/c11-exercises-verify.md) | agent | Exercises and answer key agree with the programs. Run the verifier. | c10 |
+| [k04-edition-code-patches](./steps/k04-edition-code-patches.md) | agent | Tools: the code lock accepts a declared patch of a locked file. First use: the exercise verifier accepts both languages. | c11 |
 | [c12-diagram-labels](./steps/c12-diagram-labels.md) | agent, light | One form for decision labels and for terms in diagrams. | c11 |
 | [c13-labels-and-vocabulary](./steps/c13-labels-and-vocabulary.md) | agent, light | "Lee más:", the language names, the index order. | c12 |
 | [c14-wikipedia-links](./steps/c14-wikipedia-links.md) | agent | Spanish link targets where a Spanish page exists. A mark where it does not. | c13 |
@@ -84,8 +93,14 @@ The Spanish Markdown is not edited directly. The source of each translated file 
 | [h01-harvest](./steps/h01-harvest.md) | agent, light | Triage the findings of the paid batch pilot that are still open. | d02, c19 |
 | [b01-rebuild](./steps/b01-rebuild.md) | script | Build the three PDFs and EPUBs twice. Compare the hashes. Commit. | c21, h01, k01 |
 | [b02-pdf-check](./steps/b02-pdf-check.md) | agent, light | Look at the title pages, the contents and 12 sample pages of each PDF. | b01 |
+| [c22-course-file-rename](./steps/c22-course-file-rename.md) | agent | Rename the files of the course document to `programa-del-curso` (decision D4), with the workflow paths. | b02 |
+| [c23-pdf-findings](./steps/c23-pdf-findings.md) | agent | Correct what the first page check of the PDFs found (17 findings), and build again. | c22 |
 | [v01-cold-read](./steps/v01-cold-read.md) | agent | A model that did not work on the text reads the three PDFs. | b02 |
 | [v02-cold-read-fixes](./steps/v02-cold-read-fixes.md) | agent | Fix the accepted findings of the cold read. Rebuild. | v01 |
+| [k05-audit-fixes](./steps/k05-audit-fixes.md) | agent | Close what the audit of the tool changes found: red checks, lost coverage, weak waivers. | v02 |
+| [c24-last-findings](./steps/c24-last-findings.md) | agent | Correct the last findings of the third page check, and build again. | k05 |
+| [z00-reader-package](./steps/z00-reader-package.md) | agent | Write the package for the native reader (what to read, what to mark, the open questions). | b02 |
+| [k06-ci-green](./steps/k06-ci-green.md) | agent | Make the two workflows of the pull request pass (no English clone on the runner; one generated-page test). | z00 |
 | [z01-native-reader](./steps/z01-native-reader.md) | operator | The owner sends the package to a native reader. | v02 |
 
 ## Operator touchpoints

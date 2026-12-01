@@ -1,6 +1,6 @@
 ---
 id: r01-rules
-status: pending
+status: done
 depends_on: [d01-decisions]
 touches:
   - translation/house-style.es.md
@@ -13,11 +13,11 @@ touches:
   - memory/AGENTS.md
   - plans/v4-es-2/steps/r01-rules.md
 lane: none
-gate: grep -q 'Principio de la edición' translation/house-style.es.md && test -s translation/edition-terms.yaml && python3 -I tools/glossary_check.py && python3 scripts/build_indexes.py --check && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py && git diff --check
+gate: grep -q 'Principio de la edición' translation/house-style.es.md && test -s translation/edition-terms.yaml && python3 -I tools/glossary_check.py && python3 scripts/build_indexes.py --check && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: claude sonnet
+claimed_at: "2026-12-01T01:48:36Z"
+evidence: gate passed 2026-12-01 (driver-verified)
 ---
 # Write the edition principle and the approved decisions into the style guide and the glossary
 
@@ -68,4 +68,7 @@ If you cannot finish, write "Resume notes" below. Keep the status `in_progress`.
 
 ## Resume notes
 
-(none)
+Work is done except for two deviations. Status stays `in_progress` for the owner or the driver to judge.
+
+1. `translation/humor-register.jsonl`: `tools/humor_register.py --check` (part of `verify --fast`) accepts only the statuses `pending`, `kept`, `transcreated` and `deliberately-flattened`. It also needs the recorded Spanish text in the book. The book is not edited in this step, so a new `spanish` text or the status `approved-by-owner` fails the gate. I kept the old `spanish` text and status in H002, H004, H012 and H044. The new text and the approval date are in `reviewer_note`. The step that edits the book must set `spanish` and the status together, and `tools/humor_register.py` must then accept `approved-by-owner`. The README heading "Psst, hey, kid" has no row in the register. A new row failed the check, so I added none. The wording "Pst, oye, tú" is in `translation/edition-terms.yaml`.
+2. The gate command `python3 scripts/secret_guard.py` exits 2 with no argument (it needs `--staged`, `--tracked` or `--paths`). I did not change the gate. I ran `python3 scripts/secret_guard.py --paths <the changed files>`: 0 findings. The other gate parts pass: `grep`, `test -s`, `glossary_check` (234 terms), `build_indexes --check`, `verify --fast`, `git diff --check`.

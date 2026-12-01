@@ -30,7 +30,7 @@ msgstr "**Evítalo cuando:** el orden de las reglas importe pero no esté escrit
 #: lessons/cs-source/concepts/term-rewriting.md:11
 msgctxt "s-250de292f56f-0004"
 msgid "**Read more:**"
-msgstr "**Más información:**"
+msgstr "**Lee más:**"
 
 #: lessons/cs-source/concepts/term-rewriting.md:13
 msgctxt "s-07c858890f57-0005"
@@ -40,9 +40,9 @@ msgstr "[Reescritura](⟦DEST_0001⟧) (Wikipedia)"
 #: lessons/cs-source/concepts/term-rewriting.md:14
 msgctxt "s-9dfa78c99b2e-0006"
 msgid "[Confluence (abstract rewriting)](⟦DEST_0001⟧)) (Wikipedia)"
-msgstr "[Confluencia (reescritura abstracta)](⟦DEST_0001⟧)) (Wikipedia)"
+msgstr "[Confluencia (reescritura abstracta)](⟦DEST_0001⟧)) (Wikipedia, en inglés)"
 
 #: lessons/cs-source/concepts/term-rewriting.md:15
 msgctxt "s-80033d693d30-0007"
 msgid "⟦MACRO_0001⟧ in \"What counts as a machine?\""
-msgstr "⟦MACRO_0001⟧ en \"¿Qué cuenta como una máquina?\""
+msgstr "⟦MACRO_0001⟧ en \"¿Qué cuenta como máquina?\""

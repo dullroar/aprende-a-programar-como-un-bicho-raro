@@ -13,9 +13,9 @@ msgid "Optimizers"
 msgstr "Optimizadores"
 
 #: lessons/cs-source/concepts/compiler-optimization.md:6
-msgctxt "s-5af0270dd7b1-0001"
-msgid "An optimizing compiler rewrites your program so that it runs faster or uses less memory, but it must keep the *observable behavior* that the language defines (the \"as-if\" rule). It exists so that you can write clear code and still get fast code. The leak is that anything the language does not count as observable may disappear. In ⟦MACRO_0001⟧ callouts only mean something if the engine visits them, and the optimizer may skip them. So the program compiles the pattern with ⟦CODE_0002⟧, ⟦CODE_0003⟧ and ⟦CODE_0004⟧, and it does not use the JIT, which has no callout support."
-msgstr "Un compilador optimizador reescribe tu programa para que se ejecute más rápido o use menos memoria. Debe conservar el *comportamiento observable* que define el lenguaje (la regla \"como si\"). Así puedes escribir código claro y aun así obtener código rápido. La fuga está en que todo lo que el lenguaje no considera observable puede desaparecer. En ⟦MACRO_0001⟧, los callouts solo tienen efecto si el motor pasa por ellos. El optimizador puede saltárselos. Por eso el programa compila el patrón con ⟦CODE_0002⟧, ⟦CODE_0003⟧ y ⟦CODE_0004⟧. Tampoco usa el JIT, que no admite callouts."
+msgctxt "s-6849ed79fe49-0001"
+msgid "An optimizing compiler rewrites your program so that it runs faster or uses less memory, but it must keep the *observable behavior* that the language defines (the \"as-if\" rule). It exists so that you can write clear code and still get fast code. The leak is that anything the language does not count as observable may disappear. In ⟦MACRO_0001⟧ callouts only mean something if the engine visits them, and the optimizer may skip them. So the program compiles the pattern with ⟦CODE_0002⟧, ⟦CODE_0003⟧ and ⟦CODE_0004⟧, and it does not use the JIT. It uses the interpreter, which runs every callout in order."
+msgstr "Un compilador optimizador reescribe tu programa para que se ejecute más rápido o use menos memoria. Debe conservar el *comportamiento observable* que define el lenguaje (la regla \"como si\"). Así puedes escribir código claro y aun así obtener código rápido. La fuga está en que todo lo que el lenguaje no considera observable puede desaparecer. En ⟦MACRO_0001⟧, los *callouts* (llamadas de salida) solo tienen efecto si el motor pasa por ellos. El optimizador puede saltárselos. Por eso el programa compila el patrón con ⟦CODE_0002⟧, ⟦CODE_0003⟧ y ⟦CODE_0004⟧. No usa el JIT: usa el intérprete, que ejecuta cada *callout* en orden."
 
 #: lessons/cs-source/concepts/compiler-optimization.md:8
 msgctxt "s-8ce5b78e13b1-0002"
@@ -40,7 +40,7 @@ msgstr "[Compilador optimizador](⟦DEST_0001⟧) (Wikipedia)"
 #: lessons/cs-source/concepts/compiler-optimization.md:14
 msgctxt "s-c71ba2416d89-0006"
 msgid "[As-if rule](⟦DEST_0001⟧) (Wikipedia)"
-msgstr "[Regla \"como si\"](⟦DEST_0001⟧) (Wikipedia)"
+msgstr "[Regla \"como si\"](⟦DEST_0001⟧) (Wikipedia, en inglés)"
 
 #: lessons/cs-source/concepts/compiler-optimization.md:15
 msgctxt "s-453444778478-0007"

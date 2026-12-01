@@ -71,9 +71,9 @@ flowchart TD
     A["Semilla: una expresión de objeto guarda el estado"] --> B["Cuerpo vacío del for"]
     B --> C["generateSequence pide el siguiente valor"]
     C --> D{{"takeIf: ¿total <= 40 y quedan categorías?"}}
-    D -->|sí| E["Cadena de llamadas a also: bloquea, agrega horas, prepara una tarjeta, desbloquea, inicia un hilo"]
+    D -->|Sí| E["Cadena de llamadas a also: bloquea, agrega horas, prepara una tarjeta, desbloquea, inicia un hilo"]
     E --> B
-    D -->|no| F["Rama else: muestra el diálogo de Swing y luego la llamada a let { false }"]
+    D -->|No| F["Rama else: muestra el diálogo de Swing y luego la llamada a let { false }"]
     F --> G["takeIf devuelve null: la secuencia terminó"]
 ```
 
@@ -85,7 +85,7 @@ flowchart TD
 
 El trabajo se divide en tres partes: un **inicializador** que construye el estado del bucle, una **condición** que decide si el bucle sigue (y, en la última comprobación, muestra la ventana) y una **actualización** que hace una pasada de trabajo. Los comentarios destacados del código fuente marcan los límites entre cláusulas.
 
-Kotlin no tiene un `for` de tres partes ni puntos y comas, así que el bucle recorre una secuencia: `for (pass in generateSequence(seed) { ... }) { }`.
+Kotlin no tiene un encabezado `for` de tres cláusulas, así que el bucle recorre una secuencia: `for (pass in generateSequence(seed) { ... }) { }`.
 
 - **Inicializador.** Una expresión `object { ... }` es la semilla de la secuencia.
 - **Condición.** `takeIf { if ... else ... }`. Un resultado null termina la secuencia. Cuando el bucle tiene que terminar, la rama else muestra la ventana y acaba con `.let { false }`, así que `takeIf` devuelve null.

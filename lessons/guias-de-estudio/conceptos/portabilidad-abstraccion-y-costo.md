@@ -17,7 +17,7 @@ Cuando termines, deberías poder:
 
 ## Antes de empezar
 
-**Modelo de seguridad.** Las tarjetas son datos ficticios marcados con **DEMO ONLY**. Los programas pueden escribir en archivos o bases de datos locales de prueba y pueden iniciar procesos. Lee primero el código fuente y ejecútalo antes en un entorno aislado (*sandbox*) que limita el acceso al sistema anfitrión, por ejemplo `sandbox/container/run-image.sh src/awk-weird`. Trabaja con copias ([Ejecutar cosas con seguridad](../../exercises.md#ejecutar-con-seguridad)). Nunca ejecutes un experimento descontrolado fuera de un límite de tiempo: usa `SANDBOX_TIMEOUT=30`, y no ejecutes `awk-weird` con mawk en `/dev/urandom`.
+**Modelo de seguridad.** Las tarjetas son datos ficticios marcados con **DEMO ONLY**. Los programas pueden escribir en archivos o bases de datos locales de prueba y pueden iniciar procesos. Lee primero el código fuente y ejecútalo antes en un entorno aislado (*sandbox*) que limita el acceso al sistema anfitrión, por ejemplo `sandbox/container/run-image.sh src/awk-weird`. Trabaja con copias ([Ejecutar con seguridad](../../exercises.md#ejecutar-con-seguridad)). Nunca ejecutes un experimento descontrolado fuera de un límite de tiempo: usa `SANDBOX_TIMEOUT=30`, y no ejecutes `awk-weird` con mawk en `/dev/urandom`.
 
 **Regla de predicción.** Por cada afirmación que hagas, escribe la evidencia que demostraría que es *falsa*. Una afirmación sin esa evidencia es una esperanza.
 
@@ -33,7 +33,7 @@ Cuando termines, deberías poder:
 
 ## El reto compartido
 
-La [especificación del reto](../../introduccion.md#qué-hace-el-reto) pide tarjetas con una categoría y de 10 a 19 horas enteras. Las categorías se repiten en ciclo: `Meetings`, `Coding`, `Debugging` y `Learning`. Suma las horas de cada tarjeta al total acumulado. Detente cuando el total pasa de 40. Conserva la **primera tarjeta con la que el total pasa de 40**. Un total de exactamente 40 continúa. Cuatro tarjetas de 10 horas necesitan una quinta tarjeta, de la categoría `Meetings`. Las ejecuciones conformes tienen de 3 a 5 tarjetas y un total de 41 a 59 horas.
+La [especificación del reto](../../introduccion.md#qué-hace-el-reto) pide tarjetas con una categoría y de 10 a 19 horas enteras. Las categorías se repiten en ciclo: `Reuniones`, `Programación`, `Depuración` y `Aprendizaje`. Suma las horas de cada tarjeta al total acumulado. Detente cuando el total pasa de 40. Conserva la **primera tarjeta con la que el total pasa de 40**. Un total de exactamente 40 continúa. Cuatro tarjetas de 10 horas necesitan una quinta tarjeta, de la categoría `Reuniones`. Las ejecuciones conformes tienen de 3 a 5 tarjetas y un total de 41 a 59 horas.
 
 Para un lector atento a la portabilidad, las entradas esconden dependencias del anfitrión en el reloj, la fuente de aleatoriedad, el almacenamiento y la cadena de herramientas. Averigua cuáles usa de verdad tu entrada. Las semanas fijas de LINQ no necesitan valores aleatorios. Los ejemplos de C con PCRE2 y de expresiones regulares de .NET necesitan una ruta TSV con permiso de escritura. El verificador compartido `lessons/tools/check-demo.sh` comprueba el informe numérico de las ejecuciones que implementan el reto.
 
@@ -81,7 +81,7 @@ Cada fila se ejecutó en el entorno aislado o en una carpeta de prueba. Dos de e
 | **Representación** | Funciones estándar del lenguaje | Una función de una sola implementación, o un uso que nadie prometió |
 | **Observabilidad** | Los diagnósticos del estándar | Las mediciones del propio README: "probado en GNU tar 1.34 y 1.35" |
 | **Pruebas** | Comprueban el resultado | Comprueban el resultado *y* la restricción (palabras prohibidas, una sola cuenta de `ALTER`, una mutación que debe cambiar el comportamiento) |
-| **Debugging** | Estándar | La pregunta "¿esto falla con ruido o en silencio?" |
+| **Depuración** | Estándar | La pregunta "¿esto falla con ruido o en silencio?" |
 | **Portabilidad** | Amplia | Estrecha; el README dice cuánto |
 | **Costo** | Normal | Un precipicio puede ser el propósito |
 
@@ -90,7 +90,7 @@ La clave `assurance` del README de cada entrada registra la dependencia más dé
 | Recuento de garantías | Entradas |
 | --- | --- |
 | **17** entradas tienen la garantía "garantizado" | Las versiones portadas, las entradas de LINQ, COBOL simple, Haskell, Forth, Lisp y awk, las entradas de JavaScript y `regex-dotnet`. |
-| **16** tienen la garantía "permitido por la implementación" | APL, `awk-weird`, `cobol-weird`, `forth-weird`, `haskell-weird`, `lisp-weird`, `m4`, `regex-perl`, `regex-pcre2`, `regex-pcre2grep`, las dos entradas de tar, Tcl, `tcl-weird` y `ex-weird`. |
+| **16** tienen la garantía "permitido por la implementación" | Las dos entradas de APL, `awk-weird`, `cobol-weird`, `forth-weird`, `haskell-weird`, `lisp-weird`, `m4`, `regex-perl`, `regex-pcre2`, `regex-pcre2grep`, las dos entradas de tar, Tcl, `tcl-weird` y `ex-weird`. |
 | **7** tienen la garantía "aprovechado por accidente" | `cmake`, `ed-weird`, `find-gnu`, `find-posix`, `make-gnu`, `regex-sed` y `xaml`. |
 
 Una versión anterior de `tcl-weird` dependía del orden de evaluación de SQLite. La entrada actual sortea las horas en una tabla.
@@ -100,7 +100,7 @@ Una versión anterior de `tcl-weird` dependía del orden de evaluación de SQLit
 | Ejercicio | Predice primero | Qué muestra la evidencia |
 | --- | --- | --- |
 | [B13. AWK: el RT que falta](../../exercises.md#b13-awk-el-rt-que-falta-verificado) | Ejecuta con mawk sobre un archivo finito. | Cero tarjetas, estado de salida 0: un fallo silencioso de código que "parece portable". `RT` es permitido por la implementación. |
-| [B4. Make: quita la operación nula y anula el reloj](../../exercises.md#b4-make-quita-la-operación-sin-efecto-y-sobrescribe-el-reloj-verificado), paso 2 | `make NOW=1700000000`: ¿qué semana ISO? | `2023-W46`, que coincide con `date -u`. Un reloj que se puede fijar se puede probar. |
+| [B4. Make: quita la operación sin efecto y sobrescribe el reloj](../../exercises.md#b4-make-quita-la-operación-sin-efecto-y-sobrescribe-el-reloj-verificado), paso 2 | `make NOW=1700000000`: ¿qué semana ISO? | `2023-W46`, que coincide con `date -u`. Un reloj que se puede fijar se puede probar. |
 | [B20. JavaScript](../../exercises.md#b20-javascript-lee-las-cláusulas-mueve-el-límite-y-haz-fallar-la-comprobación-de-estructura-verificado), paso 4 | `NOW=2026-12-31` y `NOW=2024-12-30`: ¿qué semana? | `2026-W53` y `2025-W01`. El año ISO puede diferir del año del calendario cerca de Año Nuevo. |
 | [B15. GNU find: mueve la regla de parada, lee el perfil](../../exercises.md#b15-gnu-find-mueve-la-regla-de-parada-lee-el-perfil-verificado) | `FIND_D=rates`: ¿qué imprime find? | Una tasa de éxito real para cada prueba; la estimación del propio find está muy lejos. La estimación de un optimizador no es el comportamiento. |
 | [B17. tar, más raro: predice el reloj](../../exercises.md#b17-tar-más-raro-predice-el-reloj-verificado) | Predice los tics de `--interval 2`. | `floor(records / K)`. Una regla medida en GNU tar y luego predicha por una simulación. |
@@ -115,8 +115,8 @@ Una versión anterior de `tcl-weird` dependía del orden de evaluación de SQLit
 | El desbordamiento sin tratar de COBOL descarta el dígito inicial | **permitido por la implementación** | La compilación probada; el estándar no promete ningún resultado utilizable. |
 | `ALTER` | **permitido por la implementación** | Eliminado del estándar en 2002; GnuCOBOL todavía lo ejecuta. |
 | El `eval` de m4 es de 32 bits | **permitido por la implementación** | GNU m4 1.4.x. `2147483647*4` da `-4` en silencio. |
-| Las funciones de devolución de llamada de los puntos de control de GNU tar y su conteo de registros | **permitido por la implementación** | Opciones documentadas de GNU. Los conteos se midieron en 1.34 y 1.35. |
-| Listar un archivo tar da una cuenta de tics distinta de la de crearlo | conocimiento **aprovechado por accidente** | Tar omite los datos que no necesita leer. Nadie lo promete. |
+| Las retrollamadas (*callbacks*) de los puntos de control de GNU tar y su conteo de registros | **permitido por la implementación** | Opciones documentadas de GNU. Los conteos se midieron en 1.34 y 1.35. |
+| Listar un archivo tar da una cuenta de tics distinta de la de crearlo | **aprovechado por accidente** | Tar omite los datos que no necesita leer. Nadie lo promete. |
 | `find -exec` de POSIX sustituye `{}` como argumento completo | **garantizado** dentro de la sintaxis POSIX | POSIX deja sin especificar la sustitución dentro de un argumento más largo, como `{}/b09`; GNU find 4.9, bfs 3.1.2 y busybox 1.36.1 la hacen en la entrada probada. |
 | `find-posix` visita un directorio creado mientras el recorrido está en curso | **aprovechado por accidente** | Observado en esas mismas tres implementaciones. POSIX no promete nada sobre el recorrido cuando algo cambia durante él. Esta es la dependencia más débil y determina la etiqueta del README. |
 | Los grupos de equilibrio de .NET quitan una captura de otro grupo | **garantizado** dentro de la API documentada de .NET | El motor de .NET lo documenta. La garantía vale para ese motor y no promete portabilidad a otras implementaciones de expresiones regulares. |
@@ -136,7 +136,7 @@ Una versión anterior de `tcl-weird` dependía del orden de evaluación de SQLit
 - **Guías de lenguaje.** [COBOL](../lenguajes/cobol.md), [Make y CMake](../lenguajes/make-y-cmake.md), [Motores de regex y sed](../lenguajes/motores-de-regex-y-sed.md), [m4](../lenguajes/m4.md), [tar](../lenguajes/tar.md) y [ed y Ex](../lenguajes/ed-y-ex.md) dan la evidencia detrás de cada etiqueta.
 - **Lectura segura.** [Lectura de programas adversariales](lectura-de-programas-adversariales.md): una función ausente que falla en silencio también es una cuestión de seguridad.
 - **Efectos.** [Efectos, errores y confirmación](efectos-errores-y-confirmacion.md) pregunta qué semántica de fallo se promete.
-- **La comparación.** [Diseño comparado de máquinas](diseno-comparativo-de-maquinas.md) enumera cada entrada con su etiqueta.
+- **La comparación.** [Diseño comparativo de máquinas](diseno-comparativo-de-maquinas.md) enumera cada entrada con su etiqueta.
 - **En el libro.** [Abstracciones con fugas](../../informatica/08-fugas-de-abstraccion-y-dependencia-de-la-implementacion.md#abstracciones-con-fugas), [Comportamiento indefinido, no especificado y definido por la implementación](../../informatica/08-fugas-de-abstraccion-y-dependencia-de-la-implementacion.md#comportamiento-indefinido-no-especificado-y-definido-por-la-implementación), [Portabilidad](../../informatica/08-fugas-de-abstraccion-y-dependencia-de-la-implementacion.md#portabilidad), [Ley de Hyrum](../../informatica/08-fugas-de-abstraccion-y-dependencia-de-la-implementacion.md#ley-de-hyrum) y [Reproducibilidad y compilaciones deterministas](../../informatica/08-fugas-de-abstraccion-y-dependencia-de-la-implementacion.md#reproducibilidad-y-compilaciones-deterministas).
 
 ## Autoevaluación
@@ -146,12 +146,12 @@ Responde cada pregunta con tus propias palabras antes de leer el texto en cursiv
 1. **Traza.** `m4 -Dtc_seed=230` y `SEED=1105 node ...` dan las horas 15, 19, 12. ¿Se deduce que los dos programas comparten un generador? *(No. Ambos usan una recurrencia de Park-Miller, pero con multiplicadores distintos y distinta extracción de dígitos. Las semillas se encontraron por separado. Una salida igual con una semilla es una coincidencia de la búsqueda.)*
 2. **Explica.** ¿Por qué es mejor un fallo de portabilidad ruidoso que uno silencioso, y cuál da mawk con `awk-weird`? *(Un fallo ruidoso te detiene antes de que confíes en un resultado equivocado. mawk da uno silencioso: cero tarjetas, estado de salida 0.)*
 3. **Transfiere.** Dependes de `date +%G-W%V` en un script. ¿Qué etiqueta le das a esa dependencia y qué dejarías por escrito? *(Permitido por la implementación: GNU `date` y los compatibles. Escribe la herramienta, la versión mínima y qué hace el año ISO cerca de Año Nuevo.)*
-4. **Evidencia.** Un README dice: "GNU tar cuenta 21 tics al crear un archivo de 21 bloques." Diseña una prueba que pueda fallar. ¿Qué etiqueta se aplica a la afirmación? *(Crea archivos de varios tamaños, factores de bloqueo e intervalos y compara la cuenta de tics de tar con `floor(ceil(blocks / b) / K)`. El control negativo es listar el archivo, que da otra cuenta. La afirmación tiene la etiqueta permitido por la implementación, y el comportamiento al listar es conocimiento aprovechado por accidente.)*
+4. **Evidencia.** Un README dice: "GNU tar cuenta 21 tics al crear un archivo de 21 bloques." Diseña una prueba que pueda fallar. ¿Qué etiqueta se aplica a la afirmación? *(Crea archivos de varios tamaños, factores de bloqueo e intervalos y compara la cuenta de tics de tar con `floor(ceil(blocks / b) / K)`. El control negativo es listar el archivo, que da otra cuenta. La afirmación tiene la etiqueta permitido por la implementación, y el comportamiento al listar se aprovecha por accidente.)*
 
 ## Lecturas adicionales
 
-- [Portabilidad del software](https://en.wikipedia.org/wiki/Software_portability) (Wikipedia): qué hace que el software se mueva entre plataformas.
-- [Comportamiento indefinido](https://en.wikipedia.org/wiki/Undefined_behavior) (Wikipedia): el caso más fuerte de "nadie lo prometió".
-- [Ley de Hyrum](https://en.wikipedia.org/wiki/Hyrum%27s_law) (Wikipedia): por qué el comportamiento observable se vuelve un contrato.
-- [Compilaciones reproducibles](https://en.wikipedia.org/wiki/Reproducible_builds) (Wikipedia): qué puede demostrar una entrada fija.
-- [Denegación de servicio mediante expresiones regulares](https://owasp.org/www-community/attacks/Regular_expression_Denial_of_Service_-_ReDoS) (OWASP): cómo un precipicio se vuelve un ataque.
+- [Portabilidad del software](https://es.wikipedia.org/wiki/Portabilidad) (Wikipedia): qué hace que el software se mueva entre plataformas.
+- [Comportamiento indefinido](https://es.wikipedia.org/wiki/Comportamiento_indefinido) (Wikipedia): el caso más fuerte de "nadie lo prometió".
+- [Ley de Hyrum](https://en.wikipedia.org/wiki/Hyrum%27s_law) (Wikipedia, en inglés): por qué el comportamiento observable se vuelve un contrato.
+- [Compilaciones reproducibles](https://en.wikipedia.org/wiki/Reproducible_builds) (Wikipedia, en inglés): qué puede demostrar una entrada fija.
+- [Denegación de servicio mediante expresiones regulares](https://owasp.org/www-community/attacks/Regular_expression_Denial_of_Service_-_ReDoS) (OWASP, en inglés): cómo un precipicio se vuelve un ataque.

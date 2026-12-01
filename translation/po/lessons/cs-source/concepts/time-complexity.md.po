@@ -30,7 +30,7 @@ msgstr "**Evítalo cuando:** necesites un reloj o una garantía de tiempo transc
 #: lessons/cs-source/concepts/time-complexity.md:11
 msgctxt "s-250de292f56f-0004"
 msgid "**Read more:**"
-msgstr "**Más información:**"
+msgstr "**Lee más:**"
 
 #: lessons/cs-source/concepts/time-complexity.md:13
 msgctxt "s-02889a75c63f-0005"

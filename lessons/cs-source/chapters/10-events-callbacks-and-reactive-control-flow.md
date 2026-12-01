@@ -1,11 +1,17 @@
 ---
-title: "Eventos, funciones de devolución de llamada y flujo de control reactivo"
+title: "Eventos, retrollamadas y flujo de control reactivo"
 ---
-Para una ruta de lectura avanzada con trazas y experimentos, consulta la [guía de estudio sobre eventos, funciones de devolución de llamada y control reactivo](../guias-de-estudio/conceptos/eventos-retrollamadas-y-control-reactivo.md). Una función de devolución de llamada (*callback*) es una función que se entrega para que otro código la llame.
+Para una ruta de lectura avanzada con trazas y experimentos, consulta la [guía de estudio sobre eventos, retrollamadas y control reactivo](../guias-de-estudio/conceptos/eventos-retrollamadas-y-control-reactivo.md). Una retrollamada (*callback*) es una función que se entrega para que otro código la llame.
 
 Cada entrada de este libro responde una pregunta: **¿quién decide qué se ejecuta después?** En un bucle `for`, el bucle decide. En una canalización con evaluación perezosa, decide quien pide el siguiente valor. En este capítulo decide otra cosa: un *evento*, un aviso de que ocurrió algo. Un programa registra funciones pequeñas y otra parte del sistema las llama cuando ocurre algo. El programa no dice cuándo.
 
 Eso suena a una ventana con botones, pero es una forma general de organizar el flujo de control. Este libro la muestra con ejemplos pequeños y sin trucos ocultos. [[entry:javascript-events]] usa solo diez escuchadores de eventos en un emisor. Un escuchador es una función que se registra para un evento y el emisor anuncia el evento. No hay ninguna sentencia de bucle. Los demás capítulos muestran cómo un contador, una demanda o una reescritura decide qué código se ejecuta. Este muestra qué cambia cuando la que decide es una *notificación*.
+
+**Al terminar este capítulo, podrás:**
+
+- Nombrar quién decide qué se ejecuta a continuación en un bucle, en una canalización perezosa y en una versión por eventos del mismo trabajo.
+- Predecir el orden en que se ejecutan las retrollamadas en la traza de un emisor, incluida una retrollamada que vuelve a emitir.
+- Explicar cuándo la falta de contrapresión hace que los eventos sean la herramienta equivocada.
 
 ## ¿Quién decide qué se ejecuta después?
 
@@ -25,7 +31,7 @@ Hay dos formas de saber que algo ocurrió: **sondeo** y **notificación**. El so
 | Quién inicia la siguiente tarjeta | La sentencia `for` | El último escuchador de eventos, que llama a `emit` | El último escuchador de eventos, que se lo pide al bucle de eventos |
 | La pila de llamadas (que guarda las llamadas activas) entre dos tarjetas | Vacía | **Crece** unos cuantos marcos por cada tarjeta | Vacía |
 | Una ejecución de un millón de tarjetas | Sin problemas | `RangeError: Maximum call stack size exceeded` | Sin problemas |
-| Un escuchador de eventos que lanza una excepción | No aplica | La excepción sube a quien llamó a `emit` y pasa por todas las tarjetas anteriores | La excepción llega a la función de devolución de llamada programada, así que cada escuchador captura la suya |
+| Un escuchador de eventos que lanza una excepción | No aplica | La excepción sube a quien llamó a `emit` y pasa por todas las tarjetas anteriores | La excepción llega a la retrollamada programada, así que cada escuchador captura la suya |
 | Qué más se puede ejecutar entre dos tarjetas | Nada | Nada | Cualquier tarea del bucle de eventos: temporizadores, entrada y salida (I/O) u otros escuchadores de eventos |
 
 La columna del medio tiene trampa. *Parece* un caso de eventos, pero se comporta como una recursión. En Node, `EventEmitter.emit()` llama a todos los escuchadores del evento en el orden en que se registraron **antes de retornar**. Si un escuchador de eventos vuelve a emitir, la pila crece. El bucle de eventos no interviene en absoluto. Solo una llamada a algo como `setImmediate()` le deja el siguiente paso al bucle de eventos. Primero se vacía la pila.
@@ -35,16 +41,16 @@ La columna del medio tiene trampa. *Parece* un caso de eventos, pero se comporta
 Una ejecución de [[entry:javascript-events]] con tres tarjetas de 19 horas. `>name` marca el inicio de un `emit` y `<name` marca su retorno:
 
 ```text
->start <start                              <- turn 1: asks for the first card, returns
+>start <start                              <- turno 1: pide la primera tarjeta y vuelve
 >generate >card-created >card-saved >total-updated
-<total-updated <card-saved <card-created <generate     <- turn 2: card 1, then the stack is empty
+<total-updated <card-saved <card-created <generate     <- turno 2: tarjeta 1, y luego la pila queda vacía
 >generate >card-created >card-saved >total-updated
-<total-updated <card-saved <card-created <generate     <- turn 3: card 2
+<total-updated <card-saved <card-created <generate     <- turno 3: tarjeta 2
 >generate >card-created >card-saved >total-updated >finished >done
-<done <finished <total-updated <card-saved <card-created <generate   <- turn 4: card 3 (57 hours)
+<done <finished <total-updated <card-saved <card-created <generate   <- turno 4: tarjeta 3 (57 horas)
 ```
 
-El anidamiento muestra la pila de llamadas. Dentro de un turno, los eventos son *llamadas*: `card-created` se ejecuta dentro de `generate` y `generate` no puede retornar hasta que termine esa llamada. Entre turnos, la pila queda vacía y el bucle de eventos retoma el control. El diagrama:
+El anidamiento muestra la pila de llamadas. Dentro de un turno, los eventos son *llamadas*: `card-created` se ejecuta dentro de `generate` y `generate` no puede retornar hasta que termine esa llamada. Entre turnos, la pila queda vacía y el bucle de eventos retoma el control. El diagrama es una vista simplificada: no incluye la llamada a `total-updated`.
 
 ```mermaid
 sequenceDiagram
@@ -66,12 +72,12 @@ sequenceDiagram
 
 ## Qué reglas de Node importan aquí
 
-Las fuentes son la [documentación de `events`](https://nodejs.org/api/events.html) de Node.js y su guía sobre el [bucle de eventos, los temporizadores y `process.nextTick()`](https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick).
+Las fuentes son la [documentación de `events`](https://nodejs.org/api/events.html) de Node.js (en inglés) y su guía sobre el [bucle de eventos, los temporizadores y `process.nextTick()`](https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick) (en inglés).
 
 - **`emit()` es síncrono.** Los escuchadores de eventos se ejecutan en el orden en que se registraron, antes de que `emit` retorne. La documentación lo promete. No ocurre por accidente.
 - **El nombre `error` es especial.** Si no hay un escuchador de eventos, `emit('error', e)` *lanza* `e`. Si no hay un escuchador para cualquier otro nombre, no pasa nada.
 - **Cada `emit` usa una copia de la lista de escuchadores de eventos.** Si un escuchador quita o agrega escuchadores, cambia lo que hará el *siguiente* emit. La emisión en curso no cambia.
-- **Los temporizadores, los trabajos inmediatos y las microtareas tienen un orden** que quizá no esperas. Cuando termina el código actual, Node ejecuta las funciones de devolución de llamada de `process.nextTick` y luego las de las promesas (microtareas). Después recorre el bucle de eventos: primero los temporizadores vencidos, luego las funciones de devolución de llamada de entrada y salida, después las de `setImmediate` y así sucesivamente. Si el módulo principal llama a `setTimeout(fn, 0)` y `setImmediate(fn)`, *no hay garantía* de cuál se ejecuta primero: depende de cuánto tardó en arrancar el proceso. Dentro de una función de devolución de llamada de entrada y salida, `setImmediate` siempre se ejecuta primero. Este comportamiento depende de la implementación. Es del tipo que describe [[hyrums-law]]. Por eso [[entry:javascript-events]] usa solo `setImmediate` y nunca depende del orden entre los dos.
+- **Los temporizadores, los trabajos inmediatos y las microtareas tienen un orden** que quizá no esperas. Cuando termina el código actual, Node ejecuta las retrollamadas de `process.nextTick` y luego las de las promesas (microtareas). Ese es el orden en un módulo de CommonJS. En un módulo ES, las retrollamadas de las promesas se ejecutan primero. Después, Node recorre el bucle de eventos: primero los temporizadores vencidos, luego las retrollamadas de entrada y salida, después las de `setImmediate` y así sucesivamente. Si el módulo principal llama a `setTimeout(fn, 0)` y `setImmediate(fn)`, *no hay garantía* de cuál se ejecuta primero: depende de cuánto tardó en arrancar el proceso. Dentro de una retrollamada de entrada y salida, `setImmediate` siempre se ejecuta primero. Este comportamiento depende de la implementación. Es del tipo que describe [[hyrums-law]]. Por eso [[entry:javascript-events]] usa solo `setImmediate` y nunca depende del orden entre los dos.
 - **Un `try` alrededor de `emit` no captura el fallo de un escuchador de eventos `async`.** El escuchador devuelve una promesa y `emit` ya retornó. La opción `captureRejections` convierte ese rechazo en un evento `error`.
 - **Alguien debe hacerse cargo de los escuchadores de eventos.** Un escuchador que nadie retira puede mantener vivo un objeto entero. Node avisa cuando un evento tiene más de diez escuchadores, porque eso suele indicar una fuga. Un temporizador o un trabajo inmediato pendiente puede impedir que el proceso termine. Al terminar, [[entry:javascript-events]] retira todos los escuchadores. Su laboratorio comprueba que no quede ningún temporizador ni trabajo inmediato.
 
@@ -83,7 +89,7 @@ Un programa de escuchadores de eventos es un [[transition-system]]: tiene un est
 
 **¿Termina?** Una cadena de eventos que nunca se detiene es un bucle que nadie ve. El programa debe tener un escuchador de eventos que *no* anuncie el siguiente paso. También debe revertir lo que no se confirmó, cerrar la base de datos, retirar los escuchadores y detener los temporizadores. En [[entry:javascript-events]] esa función corresponde a `finished` (o a `failed`). Luego `done` retira todo.
 
-Un escuchador de eventos no puede pausarse a mitad de camino y reanudarse después. Por eso una cadena de escuchadores no es una [[coroutine]]. Cada escuchador se ejecuta hasta el final y retorna. El siguiente empieza de cero. El estado debe quedar fuera de los escuchadores. Lo mismo ocurre con un [[closure]] que se usa como función de devolución de llamada: conserva variables, pero no conserva un *punto* para reanudar la ejecución.
+Un escuchador de eventos no puede pausarse a mitad de camino y reanudarse después. Por eso una cadena de escuchadores no es una [[coroutine]]. Cada escuchador se ejecuta hasta el final y retorna. El siguiente empieza de cero. El estado debe quedar fuera de los escuchadores. Lo mismo ocurre con un [[closure]] que se usa como retrollamada: conserva variables, pero no conserva un *punto* para reanudar la ejecución.
 
 ## Contrapresión y cuándo conviene evitar los eventos
 
@@ -113,16 +119,16 @@ Los eventos tampoco convienen cuando:
 
 ## Eventos en este repositorio y casos que solo se les parecen
 
-No toda función de devolución de llamada es un evento ni toda ventana se rige por eventos. La tabla muestra qué tiene realmente cada entrada.
+No toda retrollamada es un evento ni toda ventana se rige por eventos. La tabla muestra qué tiene realmente cada entrada.
 
 | Entrada | Qué tiene | ¿El programa se rige por eventos? |
 |---|---|---|
 | [[entry:javascript-events]] | Diez escuchadores de eventos en un emisor, `setImmediate` entre tarjetas y un temporizador para el pulso | **Sí.** Los escuchadores de eventos son el programa |
-| [[entry:javascript]] | Una sentencia `for` y luego una función de devolución de llamada de `setInterval` para el pulso | Solo el pulso. Un bucle procesa las tarjetas |
+| [[entry:javascript]] | Una sentencia `for` y luego una retrollamada de `setInterval` para el pulso | Solo el pulso. Un bucle procesa las tarjetas |
 | [[entry:javascript-weird]] | Una canalización por demanda y luego el mismo temporizador | Solo el pulso. Las tarjetas se obtienen bajo demanda |
-| [[entry:tar-gnu-weird]] | tar ejecuta un comando en cada punto de control | **Sí.** Una función de devolución de llamada externa hace que una máquina de estados avance un paso. No hay bucle en el programa |
-| [[entry:regex-pcre2]] | El motor llama a una función en cada callout | Una **función de devolución de llamada** síncrona. El motor la llama directamente, sin poner un evento en una cola |
-| [[entry:tcl-weird]] | Un disparador llama a una función de SQL que a su vez llama a Tcl | Una **cadena de funciones de devolución de llamada** en una sola pila de llamadas. La base de datos despacha las llamadas y nada espera en una cola |
+| [[entry:tar-gnu-weird]] | tar ejecuta un comando en cada punto de control | **Sí.** Una retrollamada externa hace que una máquina de estados avance un paso. No hay bucle en el programa |
+| [[entry:regex-pcre2]] | El motor llama a una función en cada *callout* (llamada de salida) | Una **retrollamada** síncrona. El motor la llama directamente, sin poner un evento en una cola |
+| [[entry:tcl-weird]] | Un disparador llama a una función de SQL que a su vez llama a Tcl | Una **cadena de retrollamadas** en una sola pila de llamadas. La base de datos despacha las llamadas y nada espera en una cola |
 | [[entry:ModernChallenge1]], [[entry:LinqChallenge1]], [[entry:xaml]] | Una ventana de WPF con su bucle de mensajes (`Application.Run`) y una animación iniciada por un disparador `Loaded` | **No.** La infraestructura de la interfaz de usuario tiene un bucle de eventos. El programa declara una animación, sin suscribirse a ella. Las tarjetas salen de una sentencia `for`, una canalización de LINQ y un analizador sintáctico |
 | [[entry:PythonChallenge1]], [[entry:RustChallenge1]] | Un `mainloop` de Tk y un `MainLoop` de GLib, con un temporizador que cambia un color | **No.** Igual que antes: la ventana ejecuta su propio bucle y las tarjetas se crean antes de abrirla |
 | [[entry:JavaChallenge1]], [[entry:KotlinChallenge1]], [[entry:GoChallenge1]] | Un cuadro de diálogo modal de Swing con un temporizador que atenúa los colores (Java, Kotlin) y una página que se sirve al navegador (Go) | **No.** La ventana se abre al final y las tarjetas salen de una sentencia `for` o de una secuencia |

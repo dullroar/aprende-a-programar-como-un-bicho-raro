@@ -62,7 +62,7 @@ msgstr "**Modelo de seguridad.** Cada entrada escribe datos ficticios marcados c
 #: lessons/study-guides/languages/m4.md:26
 msgctxt "s-54222348a2c9-0008"
 msgid "Edit only copies ([Running things safely](⟦DEST_0001⟧)). You can pin the run with ⟦CODE_0002⟧. A pinned seed must be 1 to 2147483646."
-msgstr "Edita solo copias ([Ejecutar cosas de forma segura](⟦DEST_0001⟧)). Puedes fijar la ejecución con ⟦CODE_0002⟧. Una semilla fija debe ir de 1 a 2147483646."
+msgstr "Edita solo copias ([Ejecutar con seguridad](⟦DEST_0001⟧)). Puedes fijar la ejecución con ⟦CODE_0002⟧. Una semilla fija debe ir de 1 a 2147483646."
 
 #: lessons/study-guides/languages/m4.md:28
 msgctxt "s-f8e0a1cadc90-0009"
@@ -172,12 +172,12 @@ msgstr "Reemplaza la palabra por el cuerpo de la macro y vuelve a escanear ese t
 #: lessons/study-guides/languages/m4.md:65
 msgctxt "s-4f9e62d83eaf-0030"
 msgid "Rescan redefines state macros: tc_seed, tc_n, tc_total"
-msgstr "Rescan redefine las macros de estado: tc_seed, tc_n, tc_total"
+msgstr "El reescaneo redefine las macros de estado: tc_seed, tc_n, tc_total"
 
 #: lessons/study-guides/languages/m4.md:66
 msgctxt "s-67d7e3044f5b-0031"
 msgid "Rescan prints the row and appends the INSERT to tc_sql"
-msgstr "Rescan imprime la fila y añade el INSERT a tc_sql"
+msgstr "El reescaneo imprime la fila y añade el INSERT a tc_sql"
 
 #: lessons/study-guides/languages/m4.md:67
 msgctxt "s-4e849497d6b9-0032"
@@ -427,7 +427,7 @@ msgstr "**El SQL no se escapa.** Cada valor es un número o una de cuatro palabr
 #: lessons/study-guides/languages/m4.md:140
 msgctxt "s-777a67f72091-0081"
 msgid "**The shell does the plumbing.** m4 computes; ⟦CODE_0001⟧ saves."
-msgstr "**El intérprete de comandos se encarga de cómo viaja el dato.** m4 calcula; ⟦CODE_0001⟧ guarda."
+msgstr "**El intérprete de comandos se encarga de la plomería.** m4 calcula; ⟦CODE_0001⟧ guarda."
 
 #: lessons/study-guides/languages/m4.md:141
 msgctxt "s-c06accbb932b-0082"
@@ -505,7 +505,7 @@ msgstr "[Macro (informática)](⟦DEST_0001⟧)) (Wikipedia): macros de texto fr
 #: lessons/study-guides/languages/m4.md:164
 msgctxt "s-ed5616cd03aa-0095"
 msgid "[GNU M4 manual](⟦DEST_0001⟧) (GNU Project): the authority for ⟦CODE_0002⟧, ⟦CODE_0003⟧, ⟦CODE_0004⟧, ⟦CODE_0005⟧ and the trace options. Read the sections on quoting and on the order of expansion before you change any bracket."
-msgstr "[Manual de GNU M4](⟦DEST_0001⟧) (Proyecto GNU): la autoridad en ⟦CODE_0002⟧, ⟦CODE_0003⟧, ⟦CODE_0004⟧, ⟦CODE_0005⟧ y las opciones de traza. Lee las secciones sobre las comillas y sobre el orden de expansión antes de cambiar cualquier corchete."
+msgstr "[Manual de GNU M4](⟦DEST_0001⟧) (Proyecto GNU, en inglés): la autoridad en ⟦CODE_0002⟧, ⟦CODE_0003⟧, ⟦CODE_0004⟧, ⟦CODE_0005⟧ y las opciones de traza. Lee las secciones sobre las comillas y sobre el orden de expansión antes de cambiar cualquier corchete."
 
 #: lessons/study-guides/languages/m4.md:165
 msgctxt "s-062a86e9a542-0096"

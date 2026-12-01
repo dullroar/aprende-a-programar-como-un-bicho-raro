@@ -4,7 +4,13 @@ Entradas: [`src/cobol`](../../src/cobol/README.md) (la idiomática) y [`src/cobo
 
 Para una ruta de lectura avanzada con trazas y experimentos, consulta la [guía de estudio de COBOL](../guias-de-estudio/lenguajes/cobol.md).
 
-COBOL (1959) se creó para registros, totales e informes y se nota. Lo que lo hace especial es que mueve las reglas y las formas *fuera del procedimiento y hacia la descripción de los datos*. Lo que lo vuelve un campo rico en rarezas es su edad: es lo bastante viejo como para tener una característica, `ALTER`, que el estándar ya eliminó.
+COBOL (1959) se creó para registros, totales e informes y se nota. Lo que lo hace especial es que mueve las reglas y las formas *fuera del procedimiento y hacia la descripción de los datos*. Lo que lo vuelve un campo rico en peculiaridades es su edad: es lo bastante viejo como para tener una característica, `ALTER`, que el estándar ya eliminó.
+
+**Al terminar esta lección, podrás:**
+
+- Trazar adónde va un `GO TO` en tiempo de ejecución después de que `ALTER` ha cambiado su destino.
+- Explicar el control guardado en el texto del programa como una continuación disfrazada.
+- Explicar por qué se eliminó `ALTER`: no puedes entender un párrafo leyéndolo; los depuradores muestran variables, no destinos de salto.
 
 ## Qué hace especial a COBOL
 
@@ -19,7 +25,7 @@ COBOL (1959) se creó para registros, totales e informes y se nota. Lo que lo ha
 
 `ALTER` es el ejemplo perfecto de "una rareza del lenguaje que alguna vez fue una característica". Se declaró obsoleto en 1985 y se eliminó del estándar en 2002. GnuCOBOL todavía lo ejecuta y emite cinco advertencias.
 
-### Contempla la monstruosidad
+### Contempla el engendro
 
 ```bash
 sandbox/container/run-image.sh src/cobol-weird
@@ -55,9 +61,9 @@ END-ADD
 - **El desbordamiento es una decisión.** `ON SIZE ERROR` es un condicional que se dispara porque la aritmética se queda sin dígitos, no por una comparación que alguien escribió.
 - **La programación estructurada ganó por una razón** y este programa es esa razón. Mira el paso siguiente.
 
-Etiquetas: `ALTER` es comportamiento **permitido por la implementación** (se eliminó del estándar, pero GnuCOBOL lo conserva). El comportamiento ante un error de tamaño (campo sin cambios) es **garantizado** por el estándar.
+Etiquetas: `ALTER` es comportamiento **permitido por la implementación** (se eliminó del estándar, pero GnuCOBOL lo conserva). El comportamiento ante un error de tamaño (campo sin cambios) está **garantizado** por el estándar.
 
-### Haz esto en producción y estás despedido
+### Haz esto en producción y te despiden
 
 - **No puedes entender un párrafo leyéndolo.** `NEXT-CARD` dice `GO TO MEETINGS-CARD` y, en tiempo de ejecución, casi nunca lo hace. Esa queja es lo que hizo que se eliminara `ALTER`.
 - **Los depuradores muestran variables, no destinos de salto.** Nada en los campos de `WS-*` te dice cuál es la categoría siguiente.
@@ -71,7 +77,7 @@ Usos legítimos: ninguno en código nuevo. Históricamente, sin embargo, en sist
 
 Consulta los [ejercicios](../exercises.md#b1-cobol-predice-y-luego-rompe-alter-verificado): predice qué pasa si agregas un `DISPLAY` a `NEXT-CARD` o cambias el `59`.
 
-## Rarezas
+## Peculiaridades
 
 - **Formato fijo.** Las columnas 1-6 eran un número de secuencia. `*` en la columna 7 es un comentario. Los nombres de divisiones y párrafos empiezan en la columna 8 ("área A") y las sentencias en la columna 12 ("área B"). **No se lee nada más allá de la columna 72**. Una línea larga se trunca en silencio, no se rechaza. `check.sh` rechaza las líneas de más de 72 ([`cobol-weird/check.sh`](../../src/cobol-weird/check.sh)).
 - **`STRING` no limpia su destino.** Escribe desde la izquierda y deja los bytes viejos a la derecha, así que los búferes reutilizados necesitan `MOVE SPACES` antes.
@@ -92,7 +98,7 @@ Consulta los [ejercicios](../exercises.md#b1-cobol-predice-y-luego-rompe-alter-v
 Rara vez en la forma que se muestra. Sin embargo, la regla de parada de nivel `88` es un buen diseño dondequiera que las reglas de negocio cambien más a menudo que el código. La forma con `ALTER` era razonable cuando la memoria y los ciclos eran la restricción y los ingenieros que mantenían el sistema entendían cada salto. Dejó de serlo cuando crecieron los equipos, las herramientas y los horizontes de mantenimiento.
 
 <!-- BEGIN GENERATED program-flow:languages/cobol.md -->
-## Cómo corre cada programa
+## Cómo se ejecuta cada programa
 
 Cada imagen de abajo es la sección `## Flujo del programa` del README de una entrada, copiada aquí por la compilación. Muestra cómo ese programa hace el trabajo: lo que el lenguaje, el entorno de ejecución o la herramienta hacen en realidad. [La introducción](../introduccion.md#qué-hace-el-reto) muestra qué pide el reto y en qué se distinguen las entradas.
 
@@ -109,7 +115,7 @@ flowchart TD
     C --> D["Muestra la fila con DISPLAY y escribe la línea INSERT con WRITE"]
     D --> B
     B -->|Sí| E["COMMIT-SCRIPT: ejecuta sqlite3"]
-    E --> F["DISPLAY summary, STOP RUN"]
+    E --> F["DISPLAY del resumen, STOP RUN"]
 ```
 
 **Qué muestra:** un bucle estructurado convencional. `PERFORM DRAW-CARD UNTIL OVER-FORTY` evalúa la condición antes de cada pasada, así que la prueba es un nodo real y el ciclo es una arista real.
@@ -123,11 +129,11 @@ Desde [`cobol-weird`](../../src/cobol-weird/README.md) ([sección original](../.
 ```mermaid
 stateDiagram-v2
     accTitle: cobol-weird: el destino de un solo GO TO es el bucle
-    accDescr: Un diagrama de estados. El estado es el destino actual del único GO TO del párrafo NEXT-CARD. Empieza como Meetings. Cada párrafo de categoría lo reescribe con ALTER para apuntar a la categoría siguiente, así que el ciclo es Meetings, Coding, Debugging, Learning y de nuevo Meetings. Cuando el campo de margen de dos dígitos se desborda, ON SIZE ERROR reescribe el destino a FINISH-RUN, que hace la confirmación de la transacción del script y se detiene.
-    state "Meetings" as M
-    state "Coding" as C
-    state "Debugging" as D
-    state "Learning" as L
+    accDescr: Un diagrama de estados. El estado es el destino actual del único GO TO del párrafo NEXT-CARD. Empieza como Reuniones. Cada párrafo de categoría lo reescribe con ALTER para apuntar a la categoría siguiente, así que el ciclo es Reuniones, Programación, Depuración, Aprendizaje y de nuevo Reuniones. Cuando el campo de margen de dos dígitos se desborda, ON SIZE ERROR reescribe el destino a FINISH-RUN, que hace la confirmación de la transacción del script y se detiene.
+    state "Reuniones" as M
+    state "Programación" as C
+    state "Depuración" as D
+    state "Aprendizaje" as L
     state "FINISH-RUN" as F
     state "El GO TO de NEXT-CARD salta a" as T {
         [*] --> M
@@ -145,8 +151,8 @@ stateDiagram-v2
 **Por qué importa este mecanismo:** no hay ninguna condición de bucle que dibujar. La salida es otra reescritura: cuando `WS-HEADROOM` se desborda, `ON SIZE ERROR` apunta el mismo `GO TO` a `FINISH-RUN`. Compara la entrada simple [`cobol`](../../src/cobol/README.md), donde `PERFORM ... UNTIL` prueba una condición.
 <!-- END GENERATED program-flow:languages/cobol.md -->
 
-## Las ciencias de la computación detrás de esta página
+## La informática detrás de esta página
 
 <!-- BEGIN GENERATED concepts:languages/cobol.md -->
-Las ideas de ciencias de la computación detrás de esta página: [Cómo representar el estado](../informatica/02-que-cuenta-como-maquina.md#cómo-representar-el-estado), [Flujo de control](../informatica/03-flujo-de-control-y-continuaciones.md#flujo-de-control), [Goto y programación estructurada](../informatica/03-flujo-de-control-y-continuaciones.md#goto-y-programación-estructurada), [El contador de programa](../informatica/03-flujo-de-control-y-continuaciones.md#el-contador-de-programa), [Código automodificable](../informatica/03-flujo-de-control-y-continuaciones.md#código-automodificable), [Programación declarativa](../informatica/05-lenguajes-formales-como-sustratos-de-computacion.md#programación-declarativa), [Estado](../informatica/06-estado-mas-alla-de-las-variables.md#estado), [Manejo de excepciones](../informatica/07-efectos-errores-y-confirmacion.md#manejo-de-excepciones), [Restricciones de integridad](../informatica/07-efectos-errores-y-confirmacion.md#restricciones-de-integridad), [Comportamiento indefinido, no especificado y definido por la implementación](../informatica/08-fugas-de-abstraccion-y-dependencia-de-la-implementacion.md#comportamiento-indefinido-no-especificado-y-definido-por-la-implementación).
+Las ideas de la informática detrás de esta página: [Cómo representar el estado](../informatica/02-que-cuenta-como-maquina.md#cómo-representar-el-estado), [Flujo de control](../informatica/03-flujo-de-control-y-continuaciones.md#flujo-de-control), [Goto y programación estructurada](../informatica/03-flujo-de-control-y-continuaciones.md#goto-y-programación-estructurada), [El contador de programa](../informatica/03-flujo-de-control-y-continuaciones.md#el-contador-de-programa), [Código automodificable](../informatica/03-flujo-de-control-y-continuaciones.md#código-automodificable), [Programación declarativa](../informatica/05-lenguajes-formales-como-sustratos-de-computacion.md#programación-declarativa), [Estado](../informatica/06-estado-mas-alla-de-las-variables.md#estado), [Manejo de excepciones](../informatica/07-efectos-errores-y-confirmacion.md#manejo-de-excepciones), [Restricciones de integridad](../informatica/07-efectos-errores-y-confirmacion.md#restricciones-de-integridad), [Comportamiento indefinido, no especificado y definido por la implementación](../informatica/08-fugas-de-abstraccion-y-dependencia-de-la-implementacion.md#comportamiento-indefinido-no-especificado-y-definido-por-la-implementación).
 <!-- END GENERATED concepts:languages/cobol.md -->

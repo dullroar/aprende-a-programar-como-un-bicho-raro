@@ -1,0 +1,51 @@
+# translation/edition-terms.yaml: machine-readable list of the banned forms of plan v4-es-2.
+# Run me when: step r02 builds the edition checks, or you need the approved form for a banned one.
+#
+# Source: plans/v4-es-2/records/d01-decisions.md (approved 2026-11-30) and translation/glossary.es.yaml.
+# Each entry has four keys:
+#   banned   the form that must not appear
+#   use      the approved form
+#   scope    prose, heading or lead-in (where the check looks for the banned form)
+#   finding  the review finding in plans/v4-es-2/review-2026-11-30.md
+# Decision-dependent rows follow the approved value of the decision (d03, d08, d09, d10).
+
+schema: 1
+decisions_file: plans/v4-es-2/records/d01-decisions.md
+
+entries:
+  # Terms (F09)
+  - {banned: "tarjeta de tiempo",              use: "tarjeta de horas",                   scope: prose,    finding: F09}
+  - {banned: "tarjetas de tiempo",             use: "tarjetas de horas",                  scope: prose,    finding: F09}
+  - {banned: "registro de predicciones",       use: "bitácora de predicciones",           scope: prose,    finding: F09}
+  - {banned: "archivo de registro",            use: "bitácora de predicciones",           scope: prose,    finding: F09}
+  - {banned: "clave de respuestas",            use: "solucionario",                       scope: prose,    finding: F09}
+  - {banned: "Clave de respuestas",            use: "Solucionario",                       scope: heading,  finding: F09}
+  - {banned: "sistema real de control horario", use: "sistema real de registro de horas", scope: prose,    finding: F09}
+  # Callback (decision d03-callback: retrollamada)
+  - {banned: "función de devolución de llamada",  use: "retrollamada",                   scope: prose,    finding: F09}
+  - {banned: "funciones de devolución de llamada", use: "retrollamadas",                  scope: prose,    finding: F09}
+  - {banned: "Función de devolución de llamada",   use: "Retrollamada",                   scope: heading,  finding: F09}
+  - {banned: "Funciones de devolución de llamada",  use: "Retrollamadas",                 scope: heading,  finding: F09}
+  # Discipline (decision d09-discipline: informática)
+  - {banned: "ciencias de la computación",     use: "informática",                        scope: prose,    finding: F09}
+  - {banned: "Ciencias de la computación",     use: "Informática",                        scope: heading,  finding: F09}
+  # Chapter and headings (F08)
+  - {banned: "metas",                          use: "objetivos",                          scope: heading,  finding: F08}
+  - {banned: "Metas",                          use: "Objetivos",                          scope: heading,  finding: F08}
+  - {banned: "Rarezas",                        use: "Peculiaridades",                     scope: heading,  finding: F08}
+  - {banned: "Particularidades",               use: "Peculiaridades",                     scope: heading,  finding: F08}
+  - {banned: "Las ciencias de la computación detrás de esta página", use: "La informática detrás de esta página", scope: heading, finding: F08}
+  - {banned: "La ciencia de la computación detrás de esta página",   use: "La informática detrás de esta página", scope: heading, finding: F08}
+  - {banned: "Cómo corre cada programa",       use: "Cómo se ejecuta cada programa",      scope: heading,  finding: F08}
+  - {banned: "Más información:",               use: "Lee más:",                           scope: lead-in,  finding: F08}
+  # Calque (F16)
+  - {banned: "en local",                       use: "localmente",                         scope: prose,    finding: F16}
+  # Acronym and phase names (decision d01-acronym)
+  - {banned: "Bicho raro, Interpreta, Camino indirecto, Hallazgos y Octetos", use: "Bicho raro, Impulso, Camino indirecto, Huellas y Octetos", scope: prose, finding: F11}
+  - {banned: "Claro que no.",                  use: "Mentira, claro.",                    scope: prose,    finding: F11}
+  # Humor (decision d10-humor: yes)
+  - {banned: "Contempla la monstruosidad",     use: "Contempla el engendro",              scope: heading,  finding: F17}
+  - {banned: "Haz esto en producción y estás despedido", use: "Haz esto en producción y te despiden", scope: heading, finding: F17}
+  - {banned: "SQLite se encarga de cómo viaja el dato.", use: "SQLite es pura plomería.", scope: prose,    finding: F17}
+  - {banned: "Letra pequeña, pero honesta",    use: "Letra chica, pero honesta",          scope: heading,  finding: F17}
+  - {banned: "Psst, oye, chico",               use: "Pst, oye, tú",                       scope: prose,    finding: F17}

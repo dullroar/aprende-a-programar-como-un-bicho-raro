@@ -47,7 +47,7 @@ msgstr ""
 #: lessons/study-guides/concepts/evaluation-demand-and-laziness.md:16
 msgctxt "s-f714d1b588e7-0005"
 msgid "**Scope limits.** The guide compares entries using facts verified in the language guides. It does not teach monads, category theory or the type systems involved. Its source chapter is [Evaluation and demand](⟦DEST_0001⟧). For events, a push-style cousin, see [Events, callbacks and reactive control](⟦DEST_0002⟧)."
-msgstr "**Límites del alcance.** La guía compara las entradas con hechos comprobados en las guías de lenguaje. No enseña mónadas, teoría de categorías ni los sistemas de tipos que intervienen. Su capítulo de origen es [Evaluación y demanda](⟦DEST_0001⟧). Para los eventos, un pariente de estilo *push*, consulta [Eventos, funciones de devolución de llamada y control reactivo](⟦DEST_0002⟧)."
+msgstr "**Límites del alcance.** La guía compara las entradas con hechos comprobados en las guías de lenguaje. No enseña mónadas, teoría de categorías ni los sistemas de tipos que intervienen. Su capítulo de origen es [Evaluación y demanda](⟦DEST_0001⟧). Para los eventos, un pariente de estilo *push*, consulta [Eventos, retrollamadas y control reactivo](⟦DEST_0002⟧)."
 
 #: lessons/study-guides/concepts/evaluation-demand-and-laziness.md:18
 msgctxt "s-d5bfdd7d989d-0006"
@@ -57,7 +57,7 @@ msgstr "Antes de empezar"
 #: lessons/study-guides/concepts/evaluation-demand-and-laziness.md:20
 msgctxt "s-f531aaf92a71-0007"
 msgid "**Safety model.** The cards are fictional **⟦DNT_0001⟧** data. Programs can write to local scratch files or databases and can start processes. Read the source first and run it in the sandbox first (⟦CODE_0002⟧). Work on copies ([Running things safely](⟦DEST_0003⟧))."
-msgstr "**Modelo de seguridad.** Las tarjetas son datos ficticios marcados con **⟦DNT_0001⟧**. Los programas pueden escribir en archivos o bases de datos locales de prueba y pueden iniciar procesos. Lee primero el código fuente y ejecútalo antes en un entorno aislado (*sandbox*) que limita el acceso al sistema anfitrión (⟦CODE_0002⟧). Trabaja con copias ([Ejecutar cosas con seguridad](⟦DEST_0003⟧))."
+msgstr "**Modelo de seguridad.** Las tarjetas son datos ficticios marcados con **⟦DNT_0001⟧**. Los programas pueden escribir en archivos o bases de datos locales de prueba y pueden iniciar procesos. Lee primero el código fuente y ejecútalo antes en un entorno aislado (*sandbox*) que limita el acceso al sistema anfitrión (⟦CODE_0002⟧). Trabaja con copias ([Ejecutar con seguridad](⟦DEST_0003⟧))."
 
 #: lessons/study-guides/concepts/evaluation-demand-and-laziness.md:22
 msgctxt "s-20d28644e80f-0008"
@@ -152,7 +152,7 @@ msgstr "Pedir el mismo prefijo puede implicar distinto trabajo"
 #: lessons/study-guides/concepts/evaluation-demand-and-laziness.md:57
 msgctxt "s-64adb74aef64-0026"
 msgid "Three lanes show a consumer that asks for only the first two elements of a sequence of five. In the eager lane, all five values 1 to 5 are computed first, the consumer takes 1 and 2, and 3 to 5 were computed but unused. In the lazy by-need lane, thunks are built, 1 is demanded, evaluated and cached, 2 is demanded, evaluated and cached, and 3 to 5 are never evaluated. In the deferred pipeline lane, the pipeline is defined and no work happens, then enumerating computes and yields 1 and 2, and enumerating again may repeat the work because deferred is not automatically memoized."
-msgstr "Tres filas muestran a un consumidor que pide solo los dos primeros elementos de una secuencia de cinco. En la fila de evaluación inmediata, primero se calculan los cinco valores, del 1 al 5. El consumidor toma 1 y 2. Los valores del 3 al 5 se calcularon y quedaron sin usar. En la fila de evaluación perezosa por necesidad se crean thunks, cálculos suspendidos que se evalúan cuando se fuerzan. El consumidor pide el valor 1, que se evalúa y se guarda. Luego pide el 2, que también se evalúa y se guarda. Los valores del 3 al 5 nunca se evalúan. En la fila de la canalización diferida, al definirla no se hace ningún cálculo. Al enumerarla, se calculan y se entregan los valores 1 y 2. Enumerarla de nuevo puede repetir el trabajo porque la ejecución diferida no memoiza resultados automáticamente."
+msgstr "Tres filas muestran a un consumidor que pide solo los dos primeros elementos de una secuencia de cinco. En la fila de evaluación inmediata, primero se calculan los cinco valores, del 1 al 5. El consumidor toma 1 y 2. Los valores del 3 al 5 se calcularon y quedaron sin usar. En la fila de evaluación perezosa por necesidad se crean *thunks* (cómputos diferidos), cálculos suspendidos que se evalúan cuando se fuerzan. El consumidor pide el valor 1, que se evalúa y se guarda. Luego pide el 2, que también se evalúa y se guarda. Los valores del 3 al 5 nunca se evalúan. En la fila de la canalización diferida, al definirla no se hace ningún cálculo. Al enumerarla, se calculan y se entregan los valores 1 y 2. Enumerarla de nuevo puede repetir el trabajo porque la ejecución diferida no memoiza resultados automáticamente."
 
 #: lessons/study-guides/concepts/evaluation-demand-and-laziness.md:58
 msgctxt "s-16e1ca99c424-0027"
@@ -182,7 +182,7 @@ msgstr "Perezosa, por necesidad"
 #: lessons/study-guides/concepts/evaluation-demand-and-laziness.md:62
 msgctxt "s-78a7eb2da4ae-0032"
 msgid "build thunks"
-msgstr "Crear thunks"
+msgstr "Crear thunks (diferidos)"
 
 #: lessons/study-guides/concepts/evaluation-demand-and-laziness.md:62
 msgctxt "s-815702da00ff-0033"
@@ -405,9 +405,9 @@ msgid "⟦SEP_0003⟧ ⟦CODE_0001⟧ and ⟦CODE_0002⟧ read only as much of a
 msgstr "⟦SEP_0003⟧ ⟦CODE_0001⟧ y ⟦CODE_0002⟧ leen de una lista solo lo que deben ⟦SEP_0004⟧ **garantizado** ⟦SEP_0005⟧ La semántica no estricta de Haskell. ⟦SEP_0006⟧"
 
 #: lessons/study-guides/concepts/evaluation-demand-and-laziness.md:125
-msgctxt "s-567a19c5279c-0077"
-msgid "⟦SEP_0001⟧ A lazy value is forced at most once ⟦SEP_0002⟧ **guaranteed** (sharing) ⟦SEP_0003⟧ The usual call-by-need semantics; GHC implements it, and the language report leaves some freedom. ⟦SEP_0004⟧"
-msgstr "⟦SEP_0001⟧ Un valor perezoso se fuerza como máximo una vez ⟦SEP_0002⟧ **garantizado** (compartición) ⟦SEP_0003⟧ La semántica habitual de llamada por necesidad; GHC la implementa, y el informe del lenguaje deja cierta libertad. ⟦SEP_0004⟧"
+msgctxt "s-1c5fa277020a-0077"
+msgid "⟦SEP_0001⟧ A lazy value is forced at most once ⟦SEP_0002⟧ **implementation-permitted** (sharing) ⟦SEP_0003⟧ The usual call-by-need semantics; GHC implements it, and the language report leaves some freedom. ⟦SEP_0004⟧"
+msgstr "⟦SEP_0001⟧ Un valor perezoso se fuerza como máximo una vez ⟦SEP_0002⟧ **permitido por la implementación** (compartición) ⟦SEP_0003⟧ La semántica habitual de llamada por necesidad; GHC la implementa, y el informe del lenguaje deja cierta libertad. ⟦SEP_0004⟧"
 
 #: lessons/study-guides/concepts/evaluation-demand-and-laziness.md:126
 msgctxt "s-0434a193113b-0078"
@@ -425,9 +425,9 @@ msgid "⟦SEP_0003⟧ The LINQ-to-Objects ⟦CODE_0001⟧ in B7 defers its proje
 msgstr "⟦SEP_0003⟧ El ⟦CODE_0001⟧ de LINQ to Objects en B7 difiere su proyección y otra enumeración repite el trabajo ⟦SEP_0004⟧ **garantizado** para la canalización mostrada ⟦SEP_0005⟧ B7 ejecuta el efecto cero veces al construir y tres veces por enumeración completa. El ⟦CODE_0002⟧ terminal enumera de inmediato en la condición de C#. ⟦SEP_0006⟧"
 
 #: lessons/study-guides/concepts/evaluation-demand-and-laziness.md:129
-msgctxt "s-3cc6da51f180-0081"
-msgid "⟦SEP_0002⟧ ⟦CODE_0001⟧ cannot stop early ⟦SEP_0003⟧ **guaranteed** ⟦SEP_0004⟧ It visits every element. ⟦SEP_0005⟧"
-msgstr "⟦SEP_0002⟧ ⟦CODE_0001⟧ no puede detenerse antes ⟦SEP_0003⟧ **garantizado** ⟦SEP_0004⟧ Visita todos los elementos. ⟦SEP_0005⟧"
+msgctxt "s-3178b90a68fc-0081"
+msgid "⟦SEP_0003⟧ ⟦CODE_0001⟧ visits every element unless an exception ends it ⟦SEP_0004⟧ **guaranteed** ⟦SEP_0005⟧ It has no ⟦CODE_0002⟧. ⟦SEP_0006⟧"
+msgstr "⟦SEP_0003⟧ ⟦CODE_0001⟧ visita todos los elementos a menos que una excepción lo detenga ⟦SEP_0004⟧ **garantizado** ⟦SEP_0005⟧ No tiene ⟦CODE_0002⟧. ⟦SEP_0006⟧"
 
 #: lessons/study-guides/concepts/evaluation-demand-and-laziness.md:130
 msgctxt "s-cbf6df8e7043-0082"
@@ -445,9 +445,9 @@ msgid "⟦SEP_0002⟧ CMake's ⟦CODE_0001⟧ evaluates both operands ⟦SEP_000
 msgstr "⟦SEP_0002⟧ El ⟦CODE_0001⟧ de CMake evalúa los dos operandos ⟦SEP_0003⟧ **aprovechado por accidente** ⟦SEP_0004⟧ Observado; hasta donde la guía pudo encontrar, la documentación no lo promete y el programa lo necesita. ⟦SEP_0005⟧"
 
 #: lessons/study-guides/concepts/evaluation-demand-and-laziness.md:133
-msgctxt "s-57b22f078d67-0085"
-msgid "⟦SEP_0001⟧ m4 expands arguments before the call ⟦SEP_0002⟧ **guaranteed** ⟦SEP_0003⟧ Documented. It is the stop rule. ⟦SEP_0004⟧"
-msgstr "⟦SEP_0001⟧ m4 expande los argumentos antes de la llamada ⟦SEP_0002⟧ **garantizado** ⟦SEP_0003⟧ Está documentado. Es la regla de parada. ⟦SEP_0004⟧"
+msgctxt "s-2966e8078c11-0085"
+msgid "⟦SEP_0001⟧ m4 expands unquoted arguments before the call ⟦SEP_0002⟧ **guaranteed** ⟦SEP_0003⟧ Documented. It is the stop rule. ⟦SEP_0004⟧"
+msgstr "⟦SEP_0001⟧ m4 expande los argumentos sin comillas antes de la llamada ⟦SEP_0002⟧ **garantizado** ⟦SEP_0003⟧ Está documentado. Es la regla de parada. ⟦SEP_0004⟧"
 
 #: lessons/study-guides/concepts/evaluation-demand-and-laziness.md:135
 msgctxt "s-87d9e31bff8d-0086"
@@ -502,7 +502,7 @@ msgstr "**Confirmación.** [Efectos, errores y confirmación](⟦DEST_0001⟧) p
 #: lessons/study-guides/concepts/evaluation-demand-and-laziness.md:148
 msgctxt "s-54e076e8db25-0096"
 msgid "**Events.** [Events, callbacks and reactive control](⟦DEST_0001⟧) is the push version of this question."
-msgstr "**Eventos.** [Eventos, funciones de devolución de llamada y control reactivo](⟦DEST_0001⟧) es la versión *push* de esta pregunta."
+msgstr "**Eventos.** [Eventos, retrollamadas y control reactivo](⟦DEST_0001⟧) es la versión *push* de esta pregunta."
 
 #: lessons/study-guides/concepts/evaluation-demand-and-laziness.md:149
 msgctxt "s-807f49d207b1-0097"
@@ -527,7 +527,7 @@ msgid ""
 "3. **Transfer.** In a language you use, which operation forces a lazy collection into a list, and where would you put it to keep effects inside a transaction? *(For example ⟦CODE_0012⟧, ⟦CODE_0013⟧, ⟦CODE_0014⟧ or ⟦CODE_0015⟧. Put it inside the transaction, before the commit.)*\n"
 "4. **Evidence.** A reviewer says, \"⟦CODE_0016⟧ never forces a fourth card.\" Design a test that could fail. *(Replace the hours with a fixed list whose tail is an error, as the scratch run did. The negative control is a variant that matches one cell past the crossing card, where the error must fire.)*"
 msgstr ""
-"**Traza.** Las horas son 10, 10, 10, 10, 14. ¿Cuántos valores extraen ⟦CODE_0001⟧, ⟦CODE_0002⟧ y un generador LINQ ⟦CODE_0003⟧? *(Haskell: 5. Los totales van 10, 20, 30, 40, 54 y ⟦CODE_0004⟧ fuerza cinco tarjetas. APL: 5, todas extracciones por adelantado. El generador: 6. ⟦CODE_0005⟧ conserva la quinta tarjeta, la que cruza, y debe extraer una sexta para ver fallar su prueba.)*\n"
+"**Traza.** Las horas son 10, 10, 10, 10, 14. ¿Cuántos valores extraen ⟦CODE_0001⟧, ⟦CODE_0002⟧ y un generador LINQ ⟦CODE_0003⟧? *(Haskell: 5. Los totales van 10, 20, 30, 40, 54 y ⟦CODE_0004⟧ fuerza cinco tarjetas. APL: 5, todas las extracciones por adelantado. El generador: 6. ⟦CODE_0005⟧ conserva la quinta tarjeta, la que cruza, y debe extraer una sexta para ver fallar su prueba.)*\n"
 "2. **Explica.** ¿Por qué un ⟦CODE_0006⟧ perezoso hace fallar a ⟦CODE_0007⟧, cuando ⟦CODE_0008⟧ no? *(El enlace perezoso no se fuerza hasta la línea de resumen, que se ejecuta después de cerrar la tubería. ⟦CODE_0009⟧ lo fuerza antes de ⟦CODE_0010⟧ y ⟦CODE_0011⟧.)*\n"
 "3. **Transfiere.** En un lenguaje que uses, ¿qué operación fuerza una colección perezosa a convertirse en lista, y dónde la pondrías para mantener los efectos dentro de una transacción? *(Por ejemplo ⟦CODE_0012⟧, ⟦CODE_0013⟧, ⟦CODE_0014⟧ o ⟦CODE_0015⟧. Ponla dentro de la transacción, antes de la confirmación de la transacción.)*\n"
 "4. **Evidencia.** Un revisor dice: \"⟦CODE_0016⟧ nunca fuerza una cuarta tarjeta.\" Diseña una prueba que pueda fallar. *(Reemplaza las horas por una lista fija cuya cola sea un error, como hizo la ejecución de prueba. El control negativo es una variante con coincidencia en una celda más allá de la tarjeta que cruza, donde el error debe dispararse.)*"
@@ -540,12 +540,12 @@ msgstr "Lecturas adicionales"
 #: lessons/study-guides/concepts/evaluation-demand-and-laziness.md:162
 msgctxt "s-d617b7a252ea-0102"
 msgid "[Evaluation strategy](⟦DEST_0001⟧) (Wikipedia): call-by-value, call-by-name and call-by-need."
-msgstr "[Estrategia de evaluación](⟦DEST_0001⟧) (Wikipedia): llamada por valor, llamada por nombre y llamada por necesidad."
+msgstr "[Estrategia de evaluación](⟦DEST_0001⟧) (Wikipedia, en inglés): llamada por valor, llamada por nombre y llamada por necesidad."
 
 #: lessons/study-guides/concepts/evaluation-demand-and-laziness.md:163
 msgctxt "s-b82c6554cbbf-0103"
 msgid "[Lazy evaluation](⟦DEST_0001⟧) (Wikipedia): thunks, sharing and infinite structures."
-msgstr "[Evaluación perezosa](⟦DEST_0001⟧) (Wikipedia): thunks, compartición y estructuras infinitas."
+msgstr "[Evaluación perezosa](⟦DEST_0001⟧) (Wikipedia): *thunks*, compartición y estructuras infinitas."
 
 #: lessons/study-guides/concepts/evaluation-demand-and-laziness.md:164
 msgctxt "s-1c7adeccef00-0104"

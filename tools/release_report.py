@@ -344,7 +344,9 @@ def collect(root=ROOT, record=None, ledgers=None, findings=None, versions=True, 
                          if not p.endswith(".notes.jsonl"))
     ledger_rows = [r for p in ledgers for r in read_jsonl(p)]
     findings_rows = [r for p in (findings or []) for r in read_jsonl(p)]
-    authored = segment.authored_files(root)
+    import edition_authored
+    # a file that the edition writes itself (k03) has no PO coverage to report
+    authored = [p for p in segment.authored_files(root) if not edition_authored.is_authored(p, root)]
     return {
         "edition": cfg.get("edition_label", "?"), "language": cfg.get("language_tag", "?"),
         "english_sha": cfg.get("english_commit", "?"), "date": time.strftime("%Y-%m-%d", time.gmtime()),

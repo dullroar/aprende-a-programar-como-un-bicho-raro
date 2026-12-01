@@ -15,7 +15,7 @@ msgstr "PCRE2"
 #: src/regex-pcre2/README.md:3
 msgctxt "s-be2185a199e5-0001"
 msgid "that regex callouts can serve as a tiny instruction set."
-msgstr "que los callouts de regex pueden servir como un conjunto diminuto de instrucciones."
+msgstr "que los *callouts* (llamadas de salida) de regex pueden servir como un conjunto diminuto de instrucciones."
 
 #: src/regex-pcre2/README.md:11
 msgctxt "s-e45dfa080ec9-0002"
@@ -30,12 +30,12 @@ msgstr "Una struct de C que nunca retrocede"
 #: src/regex-pcre2/README.md:15
 msgctxt "s-823540cbc2ab-0004"
 msgid "Regex challenge, Track 2: PCRE2 callouts as a tiny DSL"
-msgstr "Reto de regex, ruta 2: callouts de PCRE2 como un DSL minúsculo"
+msgstr "Reto de regex, ruta 2: *callouts* de PCRE2 como un DSL minúsculo"
 
 #: src/regex-pcre2/README.md:17
 msgctxt "s-5bca9bf7e117-0005"
 msgid "**Teaches you:** that regex callouts can serve as a tiny instruction set."
-msgstr "**Te enseña:** que los callouts de regex pueden servir como un conjunto diminuto de instrucciones."
+msgstr "**Te enseña:** que los *callouts* (llamadas de salida) de regex pueden servir como un conjunto diminuto de instrucciones."
 
 #: src/regex-pcre2/README.md:19
 msgctxt "s-8fcdcdc1eae0-0006"
@@ -125,7 +125,7 @@ msgstr "busca la coincidencia del nombre de la siguiente categoría"
 #: src/regex-pcre2/README.md:66
 msgctxt "s-27858a1981c8-0023"
 msgid "book: draws hours, writes the record"
-msgstr "libro: obtiene las horas y escribe el registro"
+msgstr "book: obtiene las horas y escribe el registro"
 
 #: src/regex-pcre2/README.md:68
 msgctxt "s-eb22578ff761-0024"
@@ -155,12 +155,12 @@ msgstr "imprime el archivo"
 #: src/regex-pcre2/README.md:75
 msgctxt "s-8c528932ef2b-0029"
 msgid "**What this shows:** the C host has no loop. It calls ⟦CODE_0001⟧ once and the engine calls back into the host at every callout. The callout name is an opcode. The return value is the decision: ⟦CODE_0002⟧ means continue and ⟦CODE_0003⟧ means fail this branch."
-msgstr "**Qué muestra:** el anfitrión en C no tiene bucle. Llama a ⟦CODE_0001⟧ una sola vez y el motor vuelve a llamar al anfitrión en cada callout. El nombre del callout es un código de operación. El valor de retorno es la decisión: ⟦CODE_0002⟧ significa continuar y ⟦CODE_0003⟧ significa hacer fallar esta rama."
+msgstr "**Qué muestra:** el anfitrión en C no tiene bucle. Llama a ⟦CODE_0001⟧ una sola vez y el motor vuelve a llamar al anfitrión en cada *callout*. El nombre del *callout* es un código de operación. El valor de retorno es la decisión: ⟦CODE_0002⟧ significa continuar y ⟦CODE_0003⟧ significa hacer fallar esta rama."
 
 #: src/regex-pcre2/README.md:77
 msgctxt "s-e1ed3284ba7b-0030"
 msgid "**Why this mechanism matters:** the stop rule is a callout that returns ⟦CODE_0001⟧, so the ⟦CODE_0002⟧ quantifier ends by backtracking. ⟦CODE_0003⟧ makes ⟦CODE_0004⟧ run exactly once, and ⟦CODE_0005⟧ makes the whole match lose. The callouts are synchronous calls from the engine, not queued events."
-msgstr "**Por qué importa este mecanismo:** la regla de parada es un callout que devuelve ⟦CODE_0001⟧, así que el cuantificador ⟦CODE_0002⟧ termina por retroceso. ⟦CODE_0003⟧ hace que ⟦CODE_0004⟧ se ejecute exactamente una vez, y ⟦CODE_0005⟧ hace que toda la coincidencia falle. Los callouts son llamadas síncronas del motor, no eventos en cola."
+msgstr "**Por qué importa este mecanismo:** la regla de parada es un *callout* que devuelve ⟦CODE_0001⟧, así que el cuantificador ⟦CODE_0002⟧ termina por retroceso. ⟦CODE_0003⟧ hace que ⟦CODE_0004⟧ se ejecute exactamente una vez, y ⟦CODE_0005⟧ hace que toda la coincidencia falle. Los *callouts* son llamadas síncronas del motor, no eventos en cola."
 
 #: src/regex-pcre2/README.md:79
 msgctxt "s-7f97d965b4c0-0031"
@@ -175,7 +175,7 @@ msgstr "El patrón es todo el programa:"
 #: src/regex-pcre2/README.md:87
 msgctxt "s-3f38c058c2b3-0033"
 msgid "The C host (⟦CODE_0001⟧) compiles it, registers one callout dispatcher, calls ⟦CODE_0002⟧ once against ⟦CODE_0003⟧ (five names, so that four 10-hour cards, a total of exactly 40, can be followed by a fifth), and prints the file. It has no ⟦CODE_0004⟧, ⟦CODE_0005⟧, ⟦CODE_0006⟧, ⟦CODE_0007⟧, or recursion (⟦CODE_0008⟧ greps for them). The callout strings are opcodes:"
-msgstr "El anfitrión en C (⟦CODE_0001⟧) lo compila, registra un despachador de callouts, llama a ⟦CODE_0002⟧ una vez con ⟦CODE_0003⟧ (cinco nombres, para que a cuatro tarjetas de 10 horas, un total de exactamente 40, pueda seguirles una quinta) e imprime el archivo. No tiene ⟦CODE_0004⟧, ⟦CODE_0005⟧, ⟦CODE_0006⟧ ni ⟦CODE_0007⟧, ni recursión (⟦CODE_0008⟧ los busca con grep). Las cadenas de texto de los callouts son opcodes:"
+msgstr "El anfitrión en C (⟦CODE_0001⟧) lo compila, registra un despachador de *callouts*, llama a ⟦CODE_0002⟧ una vez con ⟦CODE_0003⟧ (cinco nombres, para que a cuatro tarjetas de 10 horas, un total de exactamente 40, pueda seguirles una quinta) e imprime el archivo. No tiene ⟦CODE_0004⟧, ⟦CODE_0005⟧, ⟦CODE_0006⟧ ni ⟦CODE_0007⟧, ni recursión (⟦CODE_0008⟧ los busca con grep). Las cadenas de texto de los *callouts* son opcodes:"
 
 #: src/regex-pcre2/README.md:89
 msgctxt "s-861705528cc1-0034"
@@ -223,9 +223,9 @@ msgid "The optimizer caveat, as the plan asks"
 msgstr "La advertencia sobre el optimizador, como pide el plan"
 
 #: src/regex-pcre2/README.md:104
-msgctxt "s-f84f62d70728-0043"
-msgid "Callouts only mean something if the engine actually visits them. This program compiles with ⟦CODE_0001⟧, so the optimizer cannot skip or reorder the callout points. It also does **not** use the PCRE2 JIT, which does not support callouts at all. ⟦CODE_0002⟧ verifies that every run's committed total and entry count agree with the rows actually written, which is the evidence that no callout was silently skipped. This was tested with the system PCRE2 (10.42 on Ubuntu 24.04); I did not test with those flags removed to see which callouts the optimizer would elide."
-msgstr "Los callouts solo tienen sentido si el motor realmente los visita. Este programa se compila con ⟦CODE_0001⟧, así que el optimizador no puede omitir ni reordenar los puntos de callout. Además, **no** usa el JIT de PCRE2, que no admite callouts en absoluto. ⟦CODE_0002⟧ verifica que el total confirmado y el número de entradas de cada ejecución coincidan con las filas realmente escritas, y esa es la evidencia de que ningún callout se omitió en silencio. Probé con el PCRE2 del sistema (10.42 en Ubuntu 24.04); no probé sin esas banderas para ver qué callouts eliminaría el optimizador."
+msgctxt "s-809d5746cdab-0043"
+msgid "Callouts only mean something if the engine actually visits them. This program compiles with ⟦CODE_0001⟧, so the optimizer cannot skip or reorder the callout points. It also does **not** use the PCRE2 JIT. It uses the interpreter, which runs every callout in order. ⟦CODE_0002⟧ verifies that every run's committed total and entry count agree with the rows actually written, which is the evidence that no callout was silently skipped. This was tested with the system PCRE2 (10.42 on Ubuntu 24.04); I did not test with those flags removed to see which callouts the optimizer would elide."
+msgstr "Los *callouts* solo tienen sentido si el motor realmente los visita. Este programa se compila con ⟦CODE_0001⟧, así que el optimizador no puede omitir ni reordenar los puntos de *callout*. Además, **no** usa el JIT de PCRE2. Usa el intérprete, que ejecuta cada *callout* en orden. ⟦CODE_0002⟧ verifica que el total confirmado y el número de entradas de cada ejecución coincidan con las filas realmente escritas, y esa es la evidencia de que ningún *callout* se omitió en silencio. Probé con el PCRE2 del sistema (10.42 en Ubuntu 24.04); no probé sin esas banderas para ver qué *callouts* eliminaría el optimizador."
 
 #: src/regex-pcre2/README.md:106
 msgctxt "s-339cc2c18f83-0044"
@@ -250,7 +250,7 @@ msgstr "El bucle ⟦CODE_0001⟧ termina porque ⟦CODE_0002⟧ falla en la sigu
 #: src/regex-pcre2/README.md:113
 msgctxt "s-cc23f0d53e32-0048"
 msgid "The state (⟦CODE_0001⟧, ⟦CODE_0002⟧, the file) lives in a C struct that the callouts share, so, unlike Perl's ⟦CODE_0003⟧, none of it rewinds on backtracking. That suits this program: nothing is ever undone."
-msgstr "El estado (⟦CODE_0001⟧, ⟦CODE_0002⟧, el archivo) vive en una struct de C que comparten los callouts, así que, a diferencia de ⟦CODE_0003⟧ en Perl, nada de eso se revierte con el retroceso. Eso conviene a este programa: nunca se deshace nada."
+msgstr "El estado (⟦CODE_0001⟧, ⟦CODE_0002⟧, el archivo) vive en una struct de C que comparten los *callouts*, así que, a diferencia de ⟦CODE_0003⟧ en Perl, nada de eso se revierte con el retroceso. Eso conviene a este programa: nunca se deshace nada."
 
 #: src/regex-pcre2/README.md:114
 msgctxt "s-1a6058790180-0049"

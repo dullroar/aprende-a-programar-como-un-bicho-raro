@@ -61,7 +61,9 @@ class Identity(unittest.TestCase):
         self.assertGreaterEqual(len(files), 200)
         bad = {}
         for p in files:
-            probs = ap.identity_check(segment.read_raw(enpath.load(ROOT).full(p)), p)      # `p` is the English key
+            # `p` is the English key. The identity PO is built on the pinned English text, the text that the segment ids hash
+            # (a working file is Spanish, so its ids differ from the anchors of the edition blocks).
+            probs = ap.identity_check(ap.source_text(p, enpath.load(ROOT).full(p)), p)
             if probs:
                 bad[p] = probs
         self.assertEqual(bad, {})
@@ -372,14 +374,41 @@ class CategoryWords(unittest.TestCase):
         text = "Ciclo: `Meetings`, `Coding` y Learning. | Debugging, 12 horas |\n"
         self.assertEqual(ap.localize_category_words(text), "Ciclo: `Reuniones`, `Programación` y Aprendizaje. | Depuración, 12 horas |\n")
 
-    def test_gloss_link_fence_and_partial_words_stay(self):
-        text = "**Depuración** (Debugging) [x](a/Coding.md)\n```\nMeetings\n```\nMeetingsX XCoding\n"
+    def test_link_fence_and_partial_words_stay(self):
+        text = "[x](a/Coding.md)\n```\nMeetings\n```\nMeetingsX XCoding\n"
         self.assertEqual(ap.localize_category_words(text), text)
 
-    def test_bold_only_concept_row_label_stays(self):
-        """Negative case: a '| **Debugging** |' concept-table label is not a card category."""
+    def test_gloss_of_the_same_word_goes_and_other_gloss_stays(self):
+        """c10: the program prints the Spanish word, so `**Depuración** (Debugging)` loses its gloss. A gloss of another word stays."""
+        text = "**Depuración** (Debugging) y Depuración (Debugging) y `(Debugging)`\n"
+        want = "**Depuración** y Depuración y `(Debugging)`\n"
+        self.assertEqual(ap.localize_category_words(text), want)
+
+    def test_row_label_pass_changes_only_a_bold_first_cell_outside_fences(self):
+        text = "| **Debugging** | Meetings |\n| Debugging | x |\n```\n| **Debugging** | y |\n```\n"
+        want = "| **Depuración** | Meetings |\n| Debugging | x |\n```\n| **Debugging** | y |\n```\n"
+        self.assertEqual(ap.localize_row_labels(text), want)
+
+    def test_otra_vez_word_closing_a_parenthesis_follows(self):
+        text = "(otra vez Meetings) y (vez Meetings)\n"
+        self.assertEqual(ap.localize_category_words(text), "(otra vez Reuniones) y (vez Meetings)\n")
+
+    def test_word_in_parentheses_follows_outside_code_spans(self):
+        text = "`book` (Meetings), (Coding, Depuración) y (Coding, Learning) y `(Meetings)`\n"
+        want = "`book` (Reuniones), (Programación, Depuración) y (Coding, Learning) y `(Meetings)`\n"
+        self.assertEqual(ap.localize_category_words(text), want)
+
+    def test_ledger_json_and_parenthesized_trace_rows_in_a_fence(self):
+        text = ("```\nMeetings 5      Meetings 15 xxx\nMeetings 15|(15 x)\n(Coding 19 34, same)\n...: Coding 19 34...\n"
+                "{\"category\":\"Debugging\",\"hours\":12}\nMeetings 15 and Coding 1 2 3\n```\n")
+        want = ("```\nReuniones 5      Reuniones 15 xxx\nReuniones 15|(15 x)\n(Programación 19 34, same)\n...: Programación 19 34...\n"
+                "{\"category\":\"Depuración\",\"hours\":12}\nMeetings 15 and Coding 1 2 3\n```\n")
+        self.assertEqual(ap.localize_category_rows(text), want)
+
+    def test_bold_only_concept_row_label_follows(self):
+        """c10: a '| **Debugging** |' concept-table label gets the Spanish word like the rest of the row."""
         text = "| **Debugging** | Un fallo. | Otra fila con Debugging y `Coding`. |\n"
-        want = "| **Debugging** | Un fallo. | Otra fila con Depuración y `Programación`. |\n"
+        want = "| **Depuración** | Un fallo. | Otra fila con Depuración y `Programación`. |\n"
         self.assertEqual(ap.localize_category_words(text), want)
 
     def test_glued_macro_example_follows_and_other_glue_stays(self):
@@ -415,6 +444,16 @@ class CategoryWords(unittest.TestCase):
         want = '```mermaid\nstateDiagram-v2\n    accDescr: Empieza como Reuniones y sigue con Programación.\n    state "Reuniones" as M\n```\n'
         self.assertEqual(ap.localize_category_words(text), want)
 
+    def test_indented_and_space_padded_rows_in_fence(self):
+        text = "```text\nMeetings   15   15\nCoding     19   34\n   Debugging\t12\n  Learning  7  7\nMeetings 15 and Coding 1\n```\n"
+        want = "```text\nReuniones   15   15\nProgramación     19   34\n   Depuración\t12\n  Aprendizaje  7  7\nMeetings 15 and Coding 1\n```\n"
+        self.assertEqual(ap.localize_category_rows(text), want)
+
+    def test_mermaid_node_label_in_quotes(self):
+        text = '```mermaid\nflowchart LR\n    C1["destino: Meetings"] -->|"ALTER"| C2["destino: Coding"]\n    Meetings --> Coding\n```\n'
+        want = '```mermaid\nflowchart LR\n    C1["destino: Reuniones"] -->|"ALTER"| C2["destino: Programación"]\n    Meetings --> Coding\n```\n'
+        self.assertEqual(ap.localize_category_words(text), want)
+
     def test_mermaid_other_lines_and_plain_fences_stay(self):
         """Negative case: only accDescr and state labels change; edges, comments and non-mermaid fences stay."""
         text = '```mermaid\nflowchart TD\n    Meetings --> Coding\n    %% Debugging\n```\n```text\naccDescr: Meetings\nstate "Coding"\n```\n'
@@ -433,6 +472,51 @@ class CategoryWords(unittest.TestCase):
         self.assertEqual(out, text)
         self.assertNotIn("src/python/README.md", ap.category_prose_files())
         self.assertIn("src/lisp/README.md", ap.category_prose_files())
+
+
+class KeptText(unittest.TestCase):
+    """Step v02 (CR-02, CR-03): a marked text keeps the English category words that a frozen family prints."""
+
+    def test_marked_text_is_not_localized_and_marks_go(self):
+        text = "En PCRE2 es %sMeetingsCodingDebuggingLearningMeetings%s. En pcre2grep es Meetings." % (ap.KEEP_OPEN, ap.KEEP_CLOSE)
+        hidden, kept = ap._protect_kept(text)
+        self.assertNotIn("Meetings", hidden.split(". ")[0])
+        out = ap._restore_kept(ap.localize_category_words(hidden), kept)
+        self.assertEqual(out, "En PCRE2 es MeetingsCodingDebuggingLearningMeetings. En pcre2grep es Reuniones.")
+
+
+    def test_marks_are_allowed_only_in_listed_files(self):
+        text = "Es %sMeetings%s." % (ap.KEEP_OPEN, ap.KEEP_CLOSE)
+        listed = next(iter(ap.KEEP_MARK_FILES))
+        self.assertEqual(ap.keep_mark_problems(listed, [text]), [])
+        problems = ap.keep_mark_problems("lessons/other.md", [text])
+        self.assertEqual(len(problems), 1)
+        self.assertIn("not allowed", problems[0])
+        self.assertEqual(ap.keep_mark_problems("lessons/other.md", ["Sin marcas."]), [])
+
+    def test_listed_file_needs_a_reason_and_balanced_marks(self):
+        old = dict(ap.KEEP_MARK_FILES)
+        try:
+            ap.KEEP_MARK_FILES["lessons/x.md"] = " "
+            self.assertTrue(ap.keep_mark_problems("lessons/x.md", ["a %sb%s" % (ap.KEEP_OPEN, ap.KEEP_CLOSE)]))
+            ap.KEEP_MARK_FILES["lessons/x.md"] = "frozen family"
+            self.assertTrue(ap.keep_mark_problems("lessons/x.md", ["a %sb" % ap.KEEP_OPEN]))
+        finally:
+            ap.KEEP_MARK_FILES.clear()
+            ap.KEEP_MARK_FILES.update(old)
+
+    def test_real_po_files_use_marks_only_where_listed(self):
+        po_root = os.path.join(ap.ROOT, "translation", "po")
+        problems = []
+        for dirpath, _, names in os.walk(po_root):
+            for name in names:
+                if not name.endswith(".po"):
+                    continue
+                path = os.path.join(dirpath, name)
+                rel = os.path.relpath(path, po_root)[:-3]
+                texts = [e.msgstr for e in polib.pofile(path)]
+                problems += ap.keep_mark_problems(rel, texts)
+        self.assertEqual(problems, [])
 
 
 if __name__ == "__main__":

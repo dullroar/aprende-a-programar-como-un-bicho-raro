@@ -8,6 +8,12 @@ Un lenguaje formal es una notación con reglas estrictas que una máquina puede 
 
 Este capítulo explica la teoría: la jerarquía de Chomsky (¿qué potencia necesita una máquina para procesar una notación?), el análisis sintáctico, la reescritura, las macros y los lenguajes declarativos. También explica los intérpretes y las máquinas virtuales (una representación más algo que le da comportamiento). Incluye la teoría de categorías, de la cual una pequeña parte sirve para decir con exactitud qué conserva una canalización. Termina con dos ideas de seguridad que explican por qué esto importa fuera del libro. Si un lenguaje de entrada de datos tiene más poder del que sus autores creían, leer los datos de entrada equivale a ejecutar un programa. Consulta [seguridad basada en teoría de lenguajes](#seguridad-basada-en-teoría-de-lenguajes) y [máquinas raras](#máquinas-raras).
 
+**Al terminar este capítulo, podrás:**
+
+- Ubicar una notación en la jerarquía de Chomsky según cuánta máquina necesita.
+- Explicar por qué un lenguaje de entrada más potente de lo que sus autores imaginaron convierte la lectura de la entrada en la ejecución de un programa.
+- Identificar la máquina rara de una entrada: nombrar la entrada de datos que la impulsa y el cómputo que nadie pretendió, como lo haría la revisión de seguridad de un analizador sintáctico.
+
 ## La jerarquía de Chomsky
 
 En 1956 Noam Chomsky ordenó los lenguajes formales en cuatro clases según su potencia: regulares, libres de contexto, sensibles al contexto y sin restricciones. Cada clase necesita una máquina más potente que la anterior. En orden, son un autómata finito, un autómata con pila (una máquina finita más una pila), una máquina de Turing acotada y una sin límites. La jerarquía responde una pregunta práctica: *¿cuánta máquina necesita esta notación?* Una expresión regular clásica no puede comprobar si los corchetes están balanceados, porque para eso necesita una pila. Los motores reales de expresiones regulares van más allá de la clase clásica. Los grupos de balanceo de .NET en [`regex-dotnet`](../../src/regex-dotnet/README.md) le dan al motor una pila de capturas. Esa es exactamente la potencia adicional.
@@ -17,29 +23,29 @@ En 1956 Noam Chomsky ordenó los lenguajes formales en cuatro clases según su p
 
 **Lee más:**
 
-- [Jerarquía de Chomsky](https://en.wikipedia.org/wiki/Chomsky_hierarchy) (Wikipedia)
-- [Lenguaje formal](https://en.wikipedia.org/wiki/Formal_language) (Wikipedia)
-- [Autómata con pila](https://en.wikipedia.org/wiki/Pushdown_automaton) (Wikipedia)
+- [Jerarquía de Chomsky](https://es.wikipedia.org/wiki/Jerarqu%C3%ADa_de_Chomsky) (Wikipedia)
+- [Lenguaje formal](https://es.wikipedia.org/wiki/Lenguaje_formal) (Wikipedia)
+- [Autómata con pila](https://es.wikipedia.org/wiki/Aut%C3%B3mata_con_pila) (Wikipedia)
 
 **En este repositorio:**
 
 | Entrada | Lenguaje | Cómo se relaciona | Qué enseña |
 | --- | --- | --- | --- |
-| [`regex-dotnet`](../../src/regex-dotnet/README.md) | C#, Regular expressions | demuestra | Que una expresión regular puede usar una pila para contar. |
+| [`regex-dotnet`](../../src/regex-dotnet/README.md) | C#, Expresiones regulares | demuestra | Que una expresión regular puede usar una pila para contar. |
 
 ## Expresiones regulares
 
-Una expresión regular es un patrón compacto para un conjunto de cadenas de texto. Stephen Kleene describió la idea en la década de 1950. Ken Thompson la incorporó a los editores de texto. De allí llegó a `grep`, `sed`, `awk` y a todos los lenguajes modernos. Existe porque buscar texto es una de las tareas más comunes. Los motores modernos de expresiones regulares añaden funciones como las referencias hacia atrás, las comprobaciones de contexto y las llamadas a código (*callouts*). La mayoría funciona por *retroceso*: prueba un camino y, si falla, retrocede y prueba otro. Ese diseño le da potencia al motor y hace que algunos patrones sean muy lentos. Este repositorio usa cinco motores como cinco computadoras distintas. Consulta [la lección sobre expresiones regulares](../lenguajes/regex.md).
+Una expresión regular es un patrón compacto para un conjunto de cadenas de texto. Stephen Kleene describió la idea en la década de 1950. Ken Thompson la incorporó a los editores de texto. De allí llegó a `grep`, `sed`, `awk` y a todos los lenguajes modernos. Existe porque buscar texto es una de las tareas más comunes. Los motores modernos de expresiones regulares añaden funciones como las referencias hacia atrás, las comprobaciones de contexto y los *callouts* de código (llamadas de salida). La mayoría funciona por *retroceso*: prueba un camino y, si falla, retrocede y prueba otro. Ese diseño le da potencia al motor y hace que algunos patrones sean muy lentos. Este repositorio usa cinco motores como cinco computadoras distintas. Consulta [la lección sobre expresiones regulares](../lenguajes/regex.md).
 
 - **Úsalas cuando:** separes texto en unidades, valides un formato simple o busques en registros.
 - **Evítalas cuando:** los datos estén anidados o un atacante elija la entrada de datos y el motor use retroceso (consulta [Denegación de servicio mediante expresiones regulares](08-fugas-de-abstraccion-y-dependencia-de-la-implementacion.md#denegación-de-servicio-mediante-expresiones-regulares)).
 
 **Lee más:**
 
-- [Expresión regular](https://en.wikipedia.org/wiki/Regular_expression) (Wikipedia)
-- [Construcción de Thompson](https://en.wikipedia.org/wiki/Thompson%27s_construction) (Wikipedia)
-- [Estrella de Kleene](https://en.wikipedia.org/wiki/Kleene_star) (Wikipedia)
-- [Expresiones regulares](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions) (MDN), una guía práctica de la notación
+- [Expresión regular](https://es.wikipedia.org/wiki/Expresi%C3%B3n_regular) (Wikipedia)
+- [Construcción de Thompson](https://es.wikipedia.org/wiki/Algoritmo_de_Thompson) (Wikipedia)
+- [Estrella de Kleene](https://es.wikipedia.org/wiki/Clausura_de_Kleene) (Wikipedia)
+- [Expresiones regulares](https://developer.mozilla.org/es/docs/Web/JavaScript/Guide/Regular_expressions) (MDN), una guía práctica de la notación
 
 **En este repositorio:**
 
@@ -50,11 +56,11 @@ Una expresión regular es un patrón compacto para un conjunto de cadenas de tex
 | [`cmake`](../../src/cmake/README.md) | CMake | demuestra | Que `while()` y una regex pueden formar una pequeña máquina de registros. |
 | [`ed-weird`](../../src/ed-weird/README.md) | ed, SQLite | demuestra | Que un editor de líneas es una máquina de reescritura: las líneas son los datos, las direcciones son el programa y una sustitución fallida dentro de un comando global es un "si". |
 | [`find-gnu`](../../src/find-gnu/README.md) | find, SQLite | demuestra | Que los extras de GNU para find (profundidad de ruta, marcas de tiempo de los archivos, expresiones regulares y un perfilador integrado) pueden reemplazar una tabla entera de ramas, y que el optimizador de find no tiene nada que reordenar cuando cada rama termina en un efecto secundario. |
-| [`regex-dotnet`](../../src/regex-dotnet/README.md) | C#, Regular expressions | demuestra | Que una expresión regular puede usar una pila para contar. |
-| [`regex-pcre2`](../../src/regex-pcre2/README.md) | C, PCRE2, Regular expressions | demuestra | Que los callouts de regex pueden servir como un conjunto diminuto de instrucciones. |
-| [`regex-pcre2grep`](../../src/regex-pcre2grep/README.md) | PCRE2, Regular expressions | demuestra | Que los códigos de salida de un programa pueden dirigir el flujo de control. |
-| [`regex-perl`](../../src/regex-perl/README.md) | Perl, Regular expressions | demuestra | Que Perl puede ejecutar código durante una coincidencia de una expresión regular. |
-| [`regex-sed`](../../src/regex-sed/README.md) | GNU sed, Regular expressions | demuestra | Que un programa puede ser una línea de texto que las sustituciones reescriben hasta que ninguna se aplique: un algoritmo de Markov, con una expresión regular de retroceso catastrófico como reloj. |
+| [`regex-dotnet`](../../src/regex-dotnet/README.md) | C#, Expresiones regulares | demuestra | Que una expresión regular puede usar una pila para contar. |
+| [`regex-pcre2`](../../src/regex-pcre2/README.md) | C, PCRE2, Expresiones regulares | demuestra | Que los *callouts* (llamadas de salida) de regex pueden servir como un conjunto diminuto de instrucciones. |
+| [`regex-pcre2grep`](../../src/regex-pcre2grep/README.md) | PCRE2, Expresiones regulares | demuestra | Que los códigos de salida de un programa pueden dirigir el flujo de control. |
+| [`regex-perl`](../../src/regex-perl/README.md) | Perl, Expresiones regulares | demuestra | Que Perl puede ejecutar código durante una coincidencia de una expresión regular. |
+| [`regex-sed`](../../src/regex-sed/README.md) | GNU sed, Expresiones regulares | demuestra | Que un programa puede ser una línea de texto que las sustituciones reescriben hasta que ninguna se aplique: un algoritmo de Markov, con una expresión regular de retroceso catastrófico como reloj. |
 
 ## Análisis sintáctico
 
@@ -65,16 +71,16 @@ El análisis sintáctico convierte texto en una estructura según una gramática
 
 **Lee más:**
 
-- [Análisis sintáctico](https://en.wikipedia.org/wiki/Parsing) (Wikipedia)
-- [Analizador sintáctico de descenso recursivo](https://en.wikipedia.org/wiki/Recursive_descent_parser) (Wikipedia)
-- [RFC 8259: el formato JSON](https://www.rfc-editor.org/rfc/rfc8259), una gramática breve y precisa
+- [Análisis sintáctico](https://en.wikipedia.org/wiki/Parsing) (Wikipedia, en inglés)
+- [Analizador sintáctico de descenso recursivo](https://en.wikipedia.org/wiki/Recursive_descent_parser) (Wikipedia, en inglés)
+- [RFC 8259: el formato JSON](https://www.rfc-editor.org/rfc/rfc8259) (en inglés), una gramática breve y precisa
 
 **En este repositorio:**
 
 | Entrada | Lenguaje | Cómo se relaciona | Qué enseña |
 | --- | --- | --- | --- |
 | [`forth-weird`](../../src/forth-weird/README.md) | Forth | demuestra | Que la posición de análisis del intérprete de texto es un contador de programa si lo permites, y que la pila de datos puede ser la única memoria de un programa. |
-| [`regex-dotnet`](../../src/regex-dotnet/README.md) | C#, Regular expressions | demuestra | Que una expresión regular puede usar una pila para contar. |
+| [`regex-dotnet`](../../src/regex-dotnet/README.md) | C#, Expresiones regulares | demuestra | Que una expresión regular puede usar una pila para contar. |
 | [`tar-gnu`](../../src/tar-gnu/README.md) | GNU tar, SQLite | demuestra | Que un archivo tar puede ser un programa serializado: tar lee los miembros en orden y solo el comando que indica el operador les da un efecto. |
 | [`xaml`](../../src/xaml/README.md) | XAML, C# | demuestra | Que un analizador sintáctico de marcado puede ejecutar un programa mientras describe una interfaz de usuario. |
 
@@ -85,11 +91,11 @@ Reescribir significa reemplazar partes de una estructura según unas reglas, una
 - **Úsalo cuando:** simplifiques, normalices o traduzcas estructuras con reglas claras.
 - **Evítalo cuando:** el orden de las reglas importe pero no esté escrito, o cuando la terminación no sea evidente.
 
-**Más información:**
+**Lee más:**
 
-- [Reescritura](https://en.wikipedia.org/wiki/Rewriting) (Wikipedia)
-- [Confluencia (reescritura abstracta)](https://en.wikipedia.org/wiki/Confluence_(abstract_rewriting)) (Wikipedia)
-- [Algoritmos de Markov](02-que-cuenta-como-maquina.md#algoritmos-de-markov) en "¿Qué cuenta como una máquina?"
+- [Reescritura](https://es.wikipedia.org/wiki/Reescritura) (Wikipedia)
+- [Confluencia (reescritura abstracta)](https://en.wikipedia.org/wiki/Confluence_(abstract_rewriting)) (Wikipedia, en inglés)
+- [Algoritmos de Markov](02-que-cuenta-como-maquina.md#algoritmos-de-markov) en "¿Qué cuenta como máquina?"
 
 **En este repositorio:**
 
@@ -97,7 +103,7 @@ Reescribir significa reemplazar partes de una estructura según unas reglas, una
 | --- | --- | --- | --- |
 | [`ed-weird`](../../src/ed-weird/README.md) | ed, SQLite | demuestra | Que un editor de líneas es una máquina de reescritura: las líneas son los datos, las direcciones son el programa y una sustitución fallida dentro de un comando global es un "si". |
 | [`m4`](../../src/m4/README.md) | m4 | demuestra | Que un procesador de macros es un lenguaje de programación: no tiene sentencia de bucle ni variable, solo texto que se analiza de nuevo. |
-| [`regex-sed`](../../src/regex-sed/README.md) | GNU sed, Regular expressions | demuestra | Que un programa puede ser una línea de texto que las sustituciones reescriben hasta que ninguna se aplique: un algoritmo de Markov, con una expresión regular de retroceso catastrófico como reloj. |
+| [`regex-sed`](../../src/regex-sed/README.md) | GNU sed, Expresiones regulares | demuestra | Que un programa puede ser una línea de texto que las sustituciones reescriben hasta que ninguna se aplique: un algoritmo de Markov, con una expresión regular de retroceso catastrófico como reloj. |
 
 ## Macros y expansión de texto
 
@@ -110,7 +116,7 @@ flowchart TB
     IN(["Texto de entrada de datos: LOOP(3)"]) --> SC["El analizador lee el texto"]
     SC --> Q{{"¿Llamada a una macro?"}}
     Q -->|"no: copiar"| OUT(["Salida de texto simple"])
-    Q -->|"sí"| EX["Expansor: cuerpo, luego LOOP(2)"]
+    Q -->|"Sí"| EX["Expansor: cuerpo, luego LOOP(2)"]
     EX -->|"se vuelve a leer el texto expandido"| SC
 ```
 
@@ -121,9 +127,9 @@ La flecha importante es la que vuelve atrás. El expansor no se limita a imprimi
 
 **Lee más:**
 
-- [Macro (informática)](https://en.wikipedia.org/wiki/Macro_(computer_science)) (Wikipedia)
-- [M4 (lenguaje de programación)](https://en.wikipedia.org/wiki/M4_(computer_language)) (Wikipedia)
-- [Macro higiénica](https://en.wikipedia.org/wiki/Hygienic_macro) (Wikipedia)
+- [Macro (informática)](https://es.wikipedia.org/wiki/Macro) (Wikipedia)
+- [M4 (lenguaje de programación)](https://es.wikipedia.org/wiki/M4_(lenguaje_de_programaci%C3%B3n)) (Wikipedia)
+- [Macro higiénica](https://en.wikipedia.org/wiki/Hygienic_macro) (Wikipedia, en inglés)
 
 **En este repositorio:**
 
@@ -142,8 +148,8 @@ La programación declarativa dice *qué* quieres, no *cómo* obtenerlo. SQL, HTM
 
 **Lee más:**
 
-- [Programación declarativa](https://en.wikipedia.org/wiki/Declarative_programming) (Wikipedia)
-- [Regla de la menor potencia](https://en.wikipedia.org/wiki/Rule_of_least_power) (Wikipedia)
+- [Programación declarativa](https://es.wikipedia.org/wiki/Programaci%C3%B3n_declarativa) (Wikipedia)
+- [Regla de la menor potencia](https://en.wikipedia.org/wiki/Rule_of_least_power) (Wikipedia, en inglés)
 
 **En este repositorio:**
 
@@ -151,7 +157,7 @@ La programación declarativa dice *qué* quieres, no *cómo* obtenerlo. SQL, HTM
 | --- | --- | --- | --- |
 | [`awk`](../../src/awk/README.md) | AWK | demuestra | Que AWK portable puede construir registros a partir de campos y enviar su salida por una tubería, con arreglos y variables locales de parámetro para el estado. |
 | [`awk-weird`](../../src/awk-weird/README.md) | AWK | demuestra | Que una expresión regular como separador de registros convierte un flujo de bytes aleatorios en dados, y que el bucle principal implícito de awk más un patrón es un programa completo. |
-| [`cobol`](../../src/cobol/README.md) | COBOL | demuestra | Que una regla de parada se puede declarar como datos, y que la imagen de un número puede encargarse de tu redondeo. |
+| [`cobol`](../../src/cobol/README.md) | COBOL | demuestra | Que una regla de parada se puede declarar como datos, y que la cláusula PICTURE de un número puede encargarse de tu redondeo. |
 | [`LinqChallenge2`](../../src/LinqChallenge2/README.md) | C#, LINQ | demuestra | Que la sintaxis de consulta de C# puede expresar el cálculo y ordenar sus efectos. |
 | [`make-gnu`](../../src/make-gnu/README.md) | GNU Make | demuestra | Que GNU Make puede hacer aritmética y bucles con su propia sintaxis, sin un intérprete de comandos para ninguno de los dos. Un intérprete de comandos es el programa que recibe y ejecuta los comandos que escribes. |
 | [`xaml`](../../src/xaml/README.md) | XAML, C# | demuestra | Que un analizador sintáctico de marcado puede ejecutar un programa mientras describe una interfaz de usuario. |
@@ -165,8 +171,8 @@ Un lenguaje específico de dominio (DSL) es un lenguaje pequeño para una clase 
 
 **Lee más:**
 
-- [Lenguaje específico de dominio](https://en.wikipedia.org/wiki/Domain-specific_language) (Wikipedia)
-- [Efecto de plataforma interna](https://en.wikipedia.org/wiki/Inner-platform_effect) (Wikipedia)
+- [Lenguaje específico de dominio](https://es.wikipedia.org/wiki/Lenguaje_espec%C3%ADfico_de_dominio) (Wikipedia)
+- [Efecto de plataforma interna](https://es.wikipedia.org/wiki/Efecto_inner-platform) (Wikipedia)
 
 **En este repositorio:**
 
@@ -178,7 +184,7 @@ Un lenguaje específico de dominio (DSL) es un lenguaje pequeño para una clase 
 | [`find-posix`](../../src/find-posix/README.md) | find, SQLite | demuestra | Que un recorrido de directorios puede ser un bucle y un programa: find cava el árbol que está recorriendo, y la ruta al directorio actual es toda la máquina. |
 | [`LinqChallenge2`](../../src/LinqChallenge2/README.md) | C#, LINQ | demuestra | Que la sintaxis de consulta de C# puede expresar el cálculo y ordenar sus efectos. |
 | [`lisp`](../../src/lisp/README.md) | Common Lisp | demuestra | Que `LOOP` de Common Lisp puede expresar un algoritmo completo como cláusulas para contar, tomar valores, sumar, recolectar y parar. |
-| [`regex-pcre2`](../../src/regex-pcre2/README.md) | C, PCRE2, Regular expressions | demuestra | Que los callouts de regex pueden servir como un conjunto diminuto de instrucciones. |
+| [`regex-pcre2`](../../src/regex-pcre2/README.md) | C, PCRE2, Expresiones regulares | demuestra | Que los *callouts* (llamadas de salida) de regex pueden servir como un conjunto diminuto de instrucciones. |
 | [`tar-gnu`](../../src/tar-gnu/README.md) | GNU tar, SQLite | demuestra | Que un archivo tar puede ser un programa serializado: tar lee los miembros en orden y solo el comando que indica el operador les da un efecto. |
 
 ## Lenguajes de marcado
@@ -190,10 +196,10 @@ Un lenguaje de marcado es texto con anotaciones que describen su estructura: HTM
 
 **Lee más:**
 
-- [Lenguaje de marcado](https://en.wikipedia.org/wiki/Markup_language) (Wikipedia)
-- [XAML](https://en.wikipedia.org/wiki/XAML) (Wikipedia)
-- [Ataque de entidad externa XML](https://en.wikipedia.org/wiki/XML_external_entity_attack) (Wikipedia)
-- [Guía rápida de deserialización](https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html) (OWASP), sobre cómo cargar datos con seguridad
+- [Lenguaje de marcado](https://es.wikipedia.org/wiki/Lenguaje_de_marcado) (Wikipedia)
+- [XAML](https://es.wikipedia.org/wiki/XAML) (Wikipedia)
+- [Ataque de entidad externa XML](https://en.wikipedia.org/wiki/XML_external_entity_attack) (Wikipedia, en inglés)
+- [Guía rápida de deserialización](https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html) (OWASP, en inglés), sobre cómo cargar datos con seguridad
 
 **En este repositorio:**
 
@@ -225,9 +231,9 @@ La herramienta compara las fechas de los archivos siguiendo las flechas. `source
 
 **Lee más:**
 
-- [Automatización de la compilación](https://en.wikipedia.org/wiki/Build_automation) (Wikipedia)
-- [Make (programa)](https://en.wikipedia.org/wiki/Make_(software)) (Wikipedia)
-- [Compilaciones reproducibles](https://en.wikipedia.org/wiki/Reproducible_builds) (Wikipedia), la idea detrás de la compilación determinista de este libro
+- [Automatización de la compilación](https://en.wikipedia.org/wiki/Build_automation) (Wikipedia, en inglés)
+- [Make (programa)](https://es.wikipedia.org/wiki/Make) (Wikipedia)
+- [Compilaciones reproducibles](https://en.wikipedia.org/wiki/Reproducible_builds) (Wikipedia, en inglés), la idea detrás de la compilación determinista de este libro
 
 **En este repositorio:**
 
@@ -245,9 +251,9 @@ La seguridad basada en teoría de lenguajes (LangSec) es una forma de pensar en 
 
 **Lee más:**
 
-- [Seguridad basada en teoría de lenguajes](https://en.wikipedia.org/wiki/Language-theoretic_security) (Wikipedia)
-- [Principio de robustez](https://en.wikipedia.org/wiki/Robustness_principle) (Wikipedia)
-- [RFC 9413: Cómo mantener protocolos robustos](https://www.rfc-editor.org/rfc/rfc9413), la visión moderna del principio según el IETF
+- [Seguridad basada en teoría de lenguajes](https://en.wikipedia.org/wiki/Language-theoretic_security) (Wikipedia, en inglés)
+- [Principio de robustez](https://es.wikipedia.org/wiki/Principio_de_robustez) (Wikipedia)
+- [RFC 9413: Cómo mantener protocolos robustos](https://www.rfc-editor.org/rfc/rfc9413) (en inglés), la visión moderna del principio según el IETF
 
 **En este repositorio:**
 
@@ -263,10 +269,10 @@ La seguridad basada en teoría de lenguajes (LangSec) es una forma de pensar en 
 - **Úsalo cuando:** revises una superficie de ataque, y cuando quieras entender cómo calcula una función "inofensiva".
 - **Evita construirlas en producción.** Si debes hacerlo, describe la máquina en el README, como hacen las entradas de aquí.
 
-**Más información:**
+**Lee más:**
 
-- [Máquina rara](https://en.wikipedia.org/wiki/Weird_machine) (Wikipedia)
-- [Programación orientada al retorno](https://en.wikipedia.org/wiki/Return-oriented_programming) (Wikipedia)
+- [Máquina rara](https://en.wikipedia.org/wiki/Weird_machine) (Wikipedia, en inglés)
+- [Programación orientada al retorno](https://es.wikipedia.org/wiki/Programaci%C3%B3n_orientada_al_retorno) (Wikipedia)
 - [Seguridad basada en teoría de lenguajes](05-lenguajes-formales-como-sustratos-de-computacion.md#seguridad-basada-en-teoría-de-lenguajes)
 
 **En este repositorio:**
@@ -289,13 +295,13 @@ La teoría de categorías estudia la matemática de las **cosas y las flechas en
 En programación, la categoría habitual tiene *tipos* como objetos y *funciones* como flechas. Las reglas dicen algo que ya usas. Puedes encadenar funciones y agrupar la cadena con paréntesis donde quieras. Una función que devuelve su entrada de datos no cambia nada.
 
 ```haskell
--- Haskell: composition is a function, and the laws are things you can test.
+-- Haskell: la composición es una función, y las leyes se pueden probar.
 (show . (+ 1)) 41          -- "42"
 (id . show) 42 == show 42   -- True: identity
 ```
 
 ```python
-# Python: the same idea. compose(g, f)(x) is g(f(x)).
+# Python: la misma idea. compose(g, f)(x) es g(f(x)).
 compose = lambda g, f: lambda x: g(f(x))
 assert compose(str, lambda n: n + 1)(41) == "42"
 ```
@@ -313,10 +319,10 @@ Este libro usa las ideas donde una entrada les da algo concreto a lo que aferrar
 
 **Lee más:**
 
-- [Teoría de categorías](https://en.wikipedia.org/wiki/Category_theory) (Wikipedia)
-- [Categoría (matemáticas)](https://en.wikipedia.org/wiki/Category_(mathematics)) (Wikipedia)
-- [Composición de funciones](https://en.wikipedia.org/wiki/Function_composition) (Wikipedia)
-- [Isomorfismo](https://en.wikipedia.org/wiki/Isomorphism) (Wikipedia)
+- [Teoría de categorías](https://es.wikipedia.org/wiki/Teor%C3%ADa_de_categor%C3%ADas) (Wikipedia)
+- [Categoría (matemáticas)](https://es.wikipedia.org/wiki/Categor%C3%ADa_(matem%C3%A1ticas)) (Wikipedia)
+- [Composición de funciones](https://es.wikipedia.org/wiki/Funci%C3%B3n_compuesta) (Wikipedia)
+- [Isomorfismo](https://es.wikipedia.org/wiki/Isomorfismo) (Wikipedia)
 
 **En este repositorio:**
 
@@ -330,22 +336,22 @@ Este libro usa las ideas donde una entrada les da algo concreto a lo que aferrar
 
 Un **intérprete** lee un programa como datos y hace lo que este indica, paso a paso. Una **máquina virtual** es un intérprete para un conjunto pequeño y fijo de instrucciones. Ambos se valen del mismo truco: una *representación* (texto, registros o bytes) junto con un *programa que le da comportamiento*. Quita el intérprete y solo quedan los datos.
 
-Varias entradas son intérpretes a pequeña escala. En [`tar-gnu`](../../src/tar-gnu/README.md), el programa está formado por los miembros de un archivo tar. Un despachador de unas 80 líneas da sentido a cuatro tipos de registro. Comprueba cada registro contra una gramática estricta y rechaza los que no reconoce. En [`tcl-weird`](../../src/tcl-weird/README.md), el código fuente Tcl se guarda en filas de SQLite. Una versión redefinida del comando `unknown` lo recupera y lo ejecuta. En [`xaml`](../../src/xaml/README.md), el analizador sintáctico que carga el documento es el intérprete que lo ejecuta. En [`regex-pcre2`](../../src/regex-pcre2/README.md), las cadenas de texto de los callouts son códigos de operación y una función de C sin cuerpo actúa como despachador. En [`ex-weird`](../../src/ex-weird/README.md), Ex es el intérprete y un registro de texto es el programa. El propio programa lo reescribe y lo vuelve a ejecutar. En cada caso, hazte la misma pregunta. ¿Cuál es la representación, cuál es el intérprete y quién decidió ejecutar la primera con el segundo?
+Varias entradas son intérpretes a pequeña escala. En [`tar-gnu`](../../src/tar-gnu/README.md), el programa está formado por los miembros de un archivo tar. Un despachador de unas 80 líneas da sentido a cuatro tipos de registro. Comprueba cada registro contra una gramática estricta y rechaza los que no reconoce. En [`tcl-weird`](../../src/tcl-weird/README.md), el código fuente Tcl se guarda en filas de SQLite. Una versión redefinida del comando `unknown` lo recupera y lo ejecuta. En [`xaml`](../../src/xaml/README.md), el analizador sintáctico que carga el documento es el intérprete que lo ejecuta. En [`regex-pcre2`](../../src/regex-pcre2/README.md), las cadenas de texto de los *callouts* (llamadas de salida) son códigos de operación y una función de C sin cuerpo actúa como despachador. En [`ex-weird`](../../src/ex-weird/README.md), Ex es el intérprete y un registro de texto es el programa. El propio programa lo reescribe y lo vuelve a ejecutar. En cada caso, hazte la misma pregunta. ¿Cuál es la representación, cuál es el intérprete y quién decidió ejecutar la primera con el segundo?
 
 - **Úsalos cuando:** sea más fácil modificar un programa como datos que como código o quieras que otros escriban en un lenguaje pequeño y seguro.
 - **Evítalos cuando:** los datos vengan de alguien en quien no confías y el intérprete sea de propósito general. Una gramática estricta y un conjunto fijo de instrucciones impiden que un formato de datos se convierta en una vía de entrada.
 
 **Lee más:**
 
-- [Intérprete (informática)](https://en.wikipedia.org/wiki/Interpreter_(computing)) (Wikipedia)
-- [Máquina virtual](https://en.wikipedia.org/wiki/Virtual_machine) (Wikipedia)
+- [Intérprete (informática)](https://es.wikipedia.org/wiki/Int%C3%A9rprete_(inform%C3%A1tica)) (Wikipedia)
+- [Máquina virtual](https://es.wikipedia.org/wiki/M%C3%A1quina_virtual) (Wikipedia)
 
 **En este repositorio:**
 
 | Entrada | Lenguaje | Cómo se relaciona | Qué enseña |
 | --- | --- | --- | --- |
 | [`ex-weird`](../../src/ex-weird/README.md) | Ex, SQLite | demuestra | Que los registros de un editor pueden contener un programa: una línea de texto se copia en un registro y se ejecuta con @, y las marcas y las direcciones de línea del propio editor hacen la aritmética. |
-| [`regex-pcre2`](../../src/regex-pcre2/README.md) | C, PCRE2, Regular expressions | demuestra | Que los callouts de regex pueden servir como un conjunto diminuto de instrucciones. |
+| [`regex-pcre2`](../../src/regex-pcre2/README.md) | C, PCRE2, Expresiones regulares | demuestra | Que los *callouts* (llamadas de salida) de regex pueden servir como un conjunto diminuto de instrucciones. |
 | [`tar-gnu`](../../src/tar-gnu/README.md) | GNU tar, SQLite | demuestra | Que un archivo tar puede ser un programa serializado: tar lee los miembros en orden y solo el comando que indica el operador les da un efecto. |
 | [`tcl-weird`](../../src/tcl-weird/README.md) | Tcl, SQLite | demuestra | Que el código Tcl se compone solo de cadenas de texto. Por eso puede residir en una base de datos, recuperarse, definirse y ejecutarse bajo demanda. Los disparadores de SQLite determinan el flujo de control. |
 | [`xaml`](../../src/xaml/README.md) | XAML, C# | demuestra | Que un analizador sintáctico de marcado puede ejecutar un programa mientras describe una interfaz de usuario. |

@@ -18,7 +18,7 @@ analogies: [serialization-deserialization-pickling, turing-machine]
 
 > **DEMO ONLY.** Tarjetas de horas ficticias en un archivo SQLite temporal. Sin conexión con ningún sistema real de registro de horas.
 
-Hay una sola entrada de m4 y no hay `m4-weird`, porque un programa completo escrito en un procesador de macros ya es la versión rara. El reto ("añade tarjetas de 10 a 19 horas hasta que el total pase de 40") lo resuelve `m4` por sí solo: genera los números aleatorios, mantiene el total acumulado, decide cuándo parar, da formato a las filas y escribe el SQL. [`timecards.m4`](timecards.m4) es el único archivo fuente. Un intérprete de comandos (*shell*) es el programa que recibe y ejecuta comandos escritos. Aquí el intérprete de comandos aparece dos veces, solo en la parte de cómo viaja el dato: para leer el reloj y la reserva de datos aleatorios del sistema operativo, y, al final de todo, para entregar un script SQL terminado a `sqlite3`.
+Hay una sola entrada de m4 y no hay `m4-weird`, porque un programa completo escrito en un procesador de macros ya es la versión rara. El reto ("añade tarjetas de 10 a 19 horas hasta que el total pase de 40") lo resuelve `m4` por sí solo: genera los números aleatorios, mantiene el total acumulado, decide cuándo parar, da formato a las filas y escribe el SQL. [`timecards.m4`](timecards.m4) es el único archivo fuente. Un intérprete de comandos (*shell*) es el programa que recibe y ejecuta comandos escritos. Aquí el intérprete de comandos aparece dos veces, solo en la plomería: para leer el reloj y la reserva de datos aleatorios del sistema operativo, y, al final de todo, para entregar un script SQL terminado a `sqlite3`.
 
 ## Ejecútalo
 
@@ -53,8 +53,8 @@ flowchart TD
     accTitle: m4: una macro cuya expansión se contiene a sí misma
     accDescr: Un diagrama de flujo del reescaneo de m4. m4 encuentra la palabra tc_card y la reemplaza por el cuerpo de la macro. Luego reescanea ese texto. El reescaneo redefine las macros de estado, imprime la fila y añade el INSERT. El cuerpo termina en un ifelse. Si el total no pasa de 40, el ifelse se expande a la palabra tc_card y el flujo vuelve al inicio. Si el total pasa de 40, el ifelse se expande a nada, no queda texto para reescanear y syscmd entrega el script a sqlite3.
     A["m4 encuentra la palabra tc_card: primero en el archivo, después en su propia salida"] --> B["Reemplaza la palabra por el cuerpo de la macro y vuelve a escanear ese texto"]
-    B --> C["Rescan redefine las macros de estado: tc_seed, tc_n, tc_total"]
-    C --> D["Rescan imprime la fila y añade el INSERT a tc_sql"]
+    B --> C["El reescaneo redefine las macros de estado: tc_seed, tc_n, tc_total"]
+    C --> D["El reescaneo imprime la fila y añade el INSERT a tc_sql"]
     D --> E{{"ifelse: ¿tc_total pasa de 40?"}}
     E -->|No| F["ifelse se expande a la palabra tc_card"]
     F --> A
@@ -154,7 +154,7 @@ Porque funciona. m4 se diseñó en la década de 1970 para preprocesar texto, co
 - **Profundidad de recursión.** El bucle no se anida. `tc_card` termina con el texto `tc_card()`. m4 vuelve a leer ese texto de su entrada de datos después de que la llamada termina. Por eso cada tarjeta se expande a la misma profundidad (`m4 -t tc_card` muestra profundidad 1 cada vez y `check.sh` muestra que el `-L` mínimo que funciona es el mismo en una ejecución de 3 tarjetas y en una de 5). Solo la llamada *sin corchetes* de [B11](../../lessons/exercises.md#b11-m4-cita-la-recursión-verificado) se anida, porque se hace mientras `ifelse` aún recopila sus argumentos. Lo que sí crece con el número de tarjetas es el script SQL: `tc_append` redefine `tc_sql` con un cuerpo más largo en cada tarjeta, así que una regla que necesitara miles de tarjetas necesitaría otra forma.
 - **El SQL no está escapado.** Cada valor es un número o una de cuatro palabras fijas. No pases texto del usuario a `tc_insert`.
 - **La semilla.** Tres bytes aleatorios de `/dev/urandom`, escalados: unos 24 bits de entropía, de sobra para una demostración. Una semilla fijada debe valer de 1 a 2147483646.
-- **El intérprete de comandos se ocupa de cómo viaja el dato.** Si objetas que `syscmd` es una llamada al intérprete de comandos: sí, para guardar el archivo, igual que la entrada de Forth envía su salida por una tubería a `sqlite3`. El cálculo es de m4.
+- **El intérprete de comandos se ocupa de la plomería.** Si objetas que `syscmd` es una llamada al intérprete de comandos: sí, para guardar el archivo, igual que la entrada de Forth envía su salida por una tubería a `sqlite3`. El cálculo es de m4.
 - **Formato.** No hay un formateador para m4. El diseño es este: una macro por párrafo, un bloque de comentarios sobre cada sección y cuerpos con sangría de dos espacios.
 
 ## Qué impone `check.sh`

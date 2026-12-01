@@ -40,7 +40,7 @@ msgstr "**Te enseña:** que una expresión regular puede usar una pila para cont
 #: src/regex-dotnet/README.md:19
 msgctxt "s-2b18cca01dbd-0006"
 msgid "One ⟦CODE_0001⟧ call, no callouts, no inline code, no ⟦CODE_0002⟧. It follows the regex challenge plan (since removed; it lives in git history as ⟦CODE_0003⟧), which expected this track to hit a wall. It did hit some, and they are listed below, but the core got further than the plan predicted. **⟦DNT_0004⟧**: the records are fictional and go to a scratch file, with no connection to any real time-reporting system."
-msgstr "Una sola llamada a ⟦CODE_0001⟧, sin callouts, sin código en línea y sin ⟦CODE_0002⟧. Sigue el plan del reto de regex (ya eliminado; sigue en el historial de git como ⟦CODE_0003⟧), que preveía que esta pista chocaría con un muro. Sí chocó con algunos y se listan abajo, pero el núcleo llegó más lejos de lo que el plan predecía. **⟦DNT_0004⟧**: los registros son ficticios y van a un archivo temporal, sin conexión con ningún sistema real de registro de horas."
+msgstr "Una sola llamada a ⟦CODE_0001⟧, sin *callouts* (llamadas de salida), sin código en línea y sin ⟦CODE_0002⟧. Sigue el plan del reto de regex (ya eliminado; sigue en el historial de git como ⟦CODE_0003⟧), que preveía que esta pista chocaría con un muro. Sí chocó con algunos y se listan abajo, pero el núcleo llegó más lejos de lo que el plan predecía. **⟦DNT_0004⟧**: los registros son ficticios y van a un archivo temporal, sin conexión con ningún sistema real de registro de horas."
 
 #: src/regex-dotnet/README.md:21
 msgctxt "s-958ca26c6a61-0007"
@@ -110,7 +110,7 @@ msgstr "¿La pila del presupuesto no está vacía?"
 #: src/regex-dotnet/README.md:62
 msgctxt "s-8a798890fe93-0020"
 msgid "yes"
-msgstr "sí"
+msgstr "Sí"
 
 #: src/regex-dotnet/README.md:62
 msgctxt "s-47c80c5e4327-0021"
@@ -120,7 +120,7 @@ msgstr "Selector de categoría: la primera bandera que aún no está activada in
 #: src/regex-dotnet/README.md:63
 msgctxt "s-145611937a30-0022"
 msgid "Match 10 to 19 a's: each pops a budget token if any is left, and pushes one onto the total stack s"
-msgstr "Busca de 10 a 19 horas (letras *a*): cada una extrae un token de presupuesto si queda alguno y apila uno en la pila total s"
+msgstr "Busca de 10 a 19 horas (la letra 'a'): cada una extrae un token de presupuesto si queda alguno y apila uno en la pila total s"
 
 #: src/regex-dotnet/README.md:65
 msgctxt "s-2c266a00c512-0023"
@@ -230,7 +230,7 @@ msgstr ""
 #: src/regex-dotnet/README.md:101
 msgctxt "s-7ec4d0950704-0042"
 msgid "Honest fine print"
-msgstr "Letra pequeña, pero honesta"
+msgstr "Letra chica, pero honesta"
 
 #: src/regex-dotnet/README.md:103
 msgctxt "s-6986ec6985e5-0043"

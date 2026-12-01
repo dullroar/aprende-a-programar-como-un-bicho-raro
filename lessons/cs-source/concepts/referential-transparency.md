@@ -3,7 +3,7 @@ title: "Transparencia referencial"
 chapter: 4
 order: 70
 ---
-Una expresión es referencialmente transparente si puedes reemplazarla por su valor y el programa no cambia. `2 + 3` lo es. `readLine()` no lo es, porque da una respuesta distinta cada vez. Esta es la regla de las funciones *puras*: son fáciles de probar, guardar en caché, ejecutar en paralelo y reordenar. Los efectos rompen esta propiedad. De eso se trata [[entry:haskell-weird]]: oculta la entrada de datos y la salida dentro de una lista que parece contener solo datos. Cuando se permita romper la regla, el código debe decirlo bien claro.
+Una expresión es referencialmente transparente si puedes reemplazarla por su valor y el programa no cambia. `2 + 3` lo es. `readLine()` no lo es, porque su resultado depende de una entrada externa, y reemplazar la llamada por un valor omitiría la lectura. Esta es la regla de las funciones *puras*: son fáciles de probar, guardar en caché, ejecutar en paralelo y reordenar. Los efectos rompen esta propiedad. De eso se trata [[entry:haskell-weird]]: oculta la entrada de datos y la salida dentro de una lista que parece contener solo datos. Cuando se permita romper la regla, el código debe decirlo bien claro.
 
 ```mermaid
 flowchart LR
@@ -32,6 +32,6 @@ Puedes sustituir el lado izquierdo por `5` en cualquier parte. No puedes hacer l
 
 **Lee más:**
 
-- [Transparencia referencial](https://en.wikipedia.org/wiki/Referential_transparency) (Wikipedia)
-- [Función pura](https://en.wikipedia.org/wiki/Pure_function) (Wikipedia)
-- [Programación funcional](https://en.wikipedia.org/wiki/Functional_programming) (Wikipedia)
+- [Transparencia referencial](https://es.wikipedia.org/wiki/Transparencia_referencial) (Wikipedia)
+- [Función pura](https://en.wikipedia.org/wiki/Pure_function) (Wikipedia, en inglés)
+- [Programación funcional](https://es.wikipedia.org/wiki/Programaci%C3%B3n_funcional) (Wikipedia)

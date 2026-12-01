@@ -736,7 +736,10 @@ def leaks(out_dir):
 
 def collect_units(root, files, cfg, cat, english_text):
     units, skipped = [], 0
+    import edition_authored
     for rel in files:
+        if edition_authored.is_authored(rel, root):
+            continue                      # the edition writes this file itself (k03); its PO is only a record
         po_path = ap.po_path_for(rel, os.path.join(root, "translation", "po"))
         if not os.path.isfile(po_path):
             continue
@@ -781,7 +784,7 @@ def main(argv):
         return 1
     manifest = build(units, cat, gl, args.out, args.rate, args.seed, cfg, idmap=idmap)
     if args.bundle:
-        make_bundle(args.out, os.path.join(ROOT, "ralph-kit-es", "ADVERSARIAL-REVIEW-PROMPT.md"))
+        make_bundle(args.out, os.path.join(ROOT, "translation", "ralph-kit-es","ADVERSARIAL-REVIEW-PROMPT.md"))
     bad = leaks(args.out)
     print("packets: %d, units: %d (%d segments without a translation skipped)" % (
         len(manifest["packets"]), manifest["units"], skipped))

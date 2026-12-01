@@ -16,7 +16,7 @@ tags: [backtracking, chomsky-hierarchy, parsing, register-machine, regular-expre
 
 **Te enseña:** que una expresión regular puede usar una pila para contar.
 
-Una sola llamada a `Regex.Match`, sin callouts, sin código en línea y sin `MatchEvaluator`. Sigue el plan del reto de regex (ya eliminado; sigue en el historial de git como `plans/regex.md`), que preveía que esta pista chocaría con un muro. Sí chocó con algunos y se listan abajo, pero el núcleo llegó más lejos de lo que el plan predecía. **DEMO ONLY**: los registros son ficticios y van a un archivo temporal, sin conexión con ningún sistema real de registro de horas.
+Una sola llamada a `Regex.Match`, sin *callouts* (llamadas de salida), sin código en línea y sin `MatchEvaluator`. Sigue el plan del reto de regex (ya eliminado; sigue en el historial de git como `plans/regex.md`), que preveía que esta pista chocaría con un muro. Sí chocó con algunos y se listan abajo, pero el núcleo llegó más lejos de lo que el plan predecía. **DEMO ONLY**: los registros son ficticios y van a un archivo temporal, sin conexión con ningún sistema real de registro de horas.
 
 ## Ejecútalo
 
@@ -59,8 +59,8 @@ flowchart TD
     A["Anfitrión: sortea cinco conteos de horas y los escribe como una cinta de letras a"] --> B["Una sola coincidencia de Regex se ejecuta sobre la cinta"]
     B --> C["Empuja 41 capturas vacías al grupo b: el presupuesto"]
     C --> D{{"¿La pila del presupuesto no está vacía?"}}
-    D -->|sí| E["Selector de categoría: la primera bandera que aún no está activada indica la categoría"]
-    E --> F["Busca de 10 a 19 horas (letras *a*): cada una extrae un token de presupuesto si queda alguno y apila uno en la pila total s"]
+    D -->|Sí| E["Selector de categoría: la primera bandera que aún no está activada indica la categoría"]
+    E --> F["Busca de 10 a 19 horas (la letra 'a'): cada una extrae un token de presupuesto si queda alguno y apila uno en la pila total s"]
     F --> D
     D -->|"no: un lookahead que falla hace fallar la pasada"| G["El bucle de la estrella termina y la coincidencia tiene éxito"]
     G --> H["El anfitrión lee las capturas: las categorías, las horas y el tamaño de s"]
@@ -98,7 +98,7 @@ Comprobé los casos límite con un prototipo desechable (no está en el reposito
 4. **Sin pulso.** El pulso de la terminal necesita efectos secundarios durante la coincidencia. Esta pista no tiene ninguno, y un bucle del anfitrión para animarlo rompería las reglas.
 5. **Aleatoriedad desenrollada, no un bucle aleatorio.** La cinta siempre contiene cinco sorteos aunque solo se necesiten tres (se ignora cualquier sorteo sobrante cuando se agota el presupuesto). El bucle `*` es real, pero los sorteos se fijan de antemano.
 
-### Letra pequeña, pero honesta
+### Letra chica, pero honesta
 
 - El anfitrión hace una cosa con forma de iteración: informar. `string.Concat(...Zip(...))` recorre las listas `cat` y `hrs` capturadas para dar formato a las filas. Solo lee el estado final capturado, lo que el plan permite ("imprimir/informar el estado final"). Además, `check.sh` rechaza `MatchEvaluator`, `Replace`, `NextMatch`, `Matches` y cualquier palabra clave de bucle en el anfitrión, y exige exactamente un `Regex.Match`. Aun así, es una pasada de LINQ y prefiero decirlo a ocultarlo.
 - El total impreso es el número de capturas de la pila `s`. La expresión regular construyó esa pila. Las horas de cada fila son las longitudes de las capturas `hrs`.

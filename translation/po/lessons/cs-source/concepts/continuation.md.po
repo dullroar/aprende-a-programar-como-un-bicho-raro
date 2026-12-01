@@ -85,17 +85,17 @@ msgstr "Quien llama: haz C"
 #: lessons/cs-source/concepts/continuation.md:20
 msgctxt "s-54e992f4c2a6-0015"
 msgid "On the left the return point is hidden in the caller's stack, and the callee cannot name it. On the right it is a value, ⟦CODE_0001⟧, that can be stored, handed on and used later (or not at all). COBOL's mutable ⟦CODE_0002⟧ target, Forth's ⟦CODE_0003⟧ and Make's restart state are *analogies* for control that is held outside the call stack. None of them captures a first-class continuation, and an ordinary callback or closure is not one either."
-msgstr "A la izquierda, el punto de retorno queda oculto en la pila de quien llama. La función llamada no puede nombrarlo. A la derecha es un valor, ⟦CODE_0001⟧, que se puede guardar, pasar y usar después (o nunca). El destino mutable de ⟦CODE_0002⟧ en COBOL, ⟦CODE_0003⟧ en Forth y el estado de reinicio de Make son *analogías* del control guardado fuera de la pila de llamadas. Ninguno captura una continuación de primera clase. Una función de devolución de llamada (*callback*) común o una clausura (*closure*) tampoco lo son."
+msgstr "A la izquierda, el punto de retorno queda oculto en la pila de quien llama. La función llamada no puede nombrarlo. A la derecha es un valor, ⟦CODE_0001⟧, que se puede guardar, pasar y usar después (o nunca). El destino mutable de ⟦CODE_0002⟧ en COBOL, ⟦CODE_0003⟧ en Forth y el estado de reinicio de Make son *analogías* del control guardado fuera de la pila de llamadas. Ninguno captura una continuación de primera clase. Una retrollamada (*callback*) común o una clausura (*closure*) tampoco lo son."
 
 #: lessons/cs-source/concepts/continuation.md:22
 msgctxt "s-3b9add4f6796-0016"
 msgid "**Use it when:** you write a compiler, an async library or a web framework with callbacks."
-msgstr "**Úsala cuando:** escribas un compilador, una biblioteca asíncrona o un marco de trabajo web con funciones de devolución de llamada."
+msgstr "**Úsala cuando:** escribas un compilador, una biblioteca asíncrona o un marco de trabajo web con retrollamadas."
 
 #: lessons/cs-source/concepts/continuation.md:23
 msgctxt "s-dbbb383f8ca6-0017"
 msgid "**Avoid it when:** you write by hand in a language without tail calls. The code becomes callbacks inside callbacks, and the stack grows."
-msgstr "**Evítala cuando:** programes a mano en un lenguaje sin llamadas de cola. El código se vuelve una serie de funciones de devolución de llamada anidadas. La pila crece."
+msgstr "**Evítala cuando:** programes a mano en un lenguaje sin llamadas de cola. El código se vuelve una serie de retrollamadas anidadas. La pila crece."
 
 #: lessons/cs-source/concepts/continuation.md:25
 msgctxt "s-250de292f56f-0018"
@@ -105,7 +105,7 @@ msgstr "**Lee más:**"
 #: lessons/cs-source/concepts/continuation.md:27
 msgctxt "s-7ded42f1c1c4-0019"
 msgid "[Continuation](⟦DEST_0001⟧) (Wikipedia)"
-msgstr "[Continuación](⟦DEST_0001⟧) (Wikipedia)"
+msgstr "[Continuación](⟦DEST_0001⟧) (Wikipedia, en inglés)"
 
 #: lessons/cs-source/concepts/continuation.md:28
 msgctxt "s-f7f7115c3515-0020"
@@ -115,4 +115,4 @@ msgstr "[Estilo de paso de continuaciones](⟦DEST_0001⟧) (Wikipedia)"
 #: lessons/cs-source/concepts/continuation.md:29
 msgctxt "s-8c7db7ba0e7d-0021"
 msgid "[Call-with-current-continuation](⟦DEST_0001⟧) (Wikipedia)"
-msgstr "[Llamada con la continuación actual](⟦DEST_0001⟧) (Wikipedia)"
+msgstr "[Llamada con la continuación actual](⟦DEST_0001⟧) (Wikipedia, en inglés)"

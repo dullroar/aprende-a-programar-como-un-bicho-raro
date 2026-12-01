@@ -10,6 +10,6 @@ El análisis sintáctico convierte texto en una estructura según una gramática
 
 **Lee más:**
 
-- [Análisis sintáctico](https://en.wikipedia.org/wiki/Parsing) (Wikipedia)
-- [Analizador sintáctico de descenso recursivo](https://en.wikipedia.org/wiki/Recursive_descent_parser) (Wikipedia)
-- [RFC 8259: el formato JSON](https://www.rfc-editor.org/rfc/rfc8259), una gramática breve y precisa
+- [Análisis sintáctico](https://en.wikipedia.org/wiki/Parsing) (Wikipedia, en inglés)
+- [Analizador sintáctico de descenso recursivo](https://en.wikipedia.org/wiki/Recursive_descent_parser) (Wikipedia, en inglés)
+- [RFC 8259: el formato JSON](https://www.rfc-editor.org/rfc/rfc8259) (en inglés), una gramática breve y precisa

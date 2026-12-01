@@ -90,7 +90,7 @@ msgstr "**Lee más:**"
 #: lessons/cs-source/concepts/build-automation.md:27
 msgctxt "s-64ffb0ba9e8a-0016"
 msgid "[Build automation](⟦DEST_0001⟧) (Wikipedia)"
-msgstr "[Automatización de la compilación](⟦DEST_0001⟧) (Wikipedia)"
+msgstr "[Automatización de la compilación](⟦DEST_0001⟧) (Wikipedia, en inglés)"
 
 #: lessons/cs-source/concepts/build-automation.md:28
 msgctxt "s-5858b3da84b6-0017"
@@ -100,4 +100,4 @@ msgstr "[Make (programa)](⟦DEST_0001⟧)) (Wikipedia)"
 #: lessons/cs-source/concepts/build-automation.md:29
 msgctxt "s-c870fb36df4a-0018"
 msgid "[Reproducible builds](⟦DEST_0001⟧) (Wikipedia), the idea behind this book's deterministic build"
-msgstr "[Compilaciones reproducibles](⟦DEST_0001⟧) (Wikipedia), la idea detrás de la compilación determinista de este libro"
+msgstr "[Compilaciones reproducibles](⟦DEST_0001⟧) (Wikipedia, en inglés), la idea detrás de la compilación determinista de este libro"

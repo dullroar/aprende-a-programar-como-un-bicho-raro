@@ -28,14 +28,14 @@ La comparación no es "quién es mejor". Es "¿qué partes de esa lista no puede
 | LINQ 1 / 2 | **no** (cinco días fijos de 8 horas por semana) | sí | sí | no | una sentencia |
 | XAML | **no** (`Random(42)`, igual en cada ejecución) | sí (`strict`: solo XML) | sí | sí | sin bucle (desenrollado x4) |
 | `regex-perl` | sí | sí | pulso en la terminal | no | una coincidencia, devuelve false |
-| `regex-pcre2` | sí | archivo TSV | terminal pulse | no | una coincidencia, devuelve false |
-| `regex-pcre2grep` | sí | sí (sin transacción) | terminal pulse | no | devuelve false; el anfitrión no es nothing |
+| `regex-pcre2` | sí | archivo TSV | pulso en la terminal | no | una coincidencia, devuelve false |
+| `regex-pcre2grep` | sí | sí (sin transacción) | pulso en la terminal | no | devuelve false; el anfitrión no hace nada con ello |
 | `regex-dotnet` | **no** (el anfitrión da la semilla) | **no** | **no** | no | **debe devolver true** |
-| `regex-sed` | LFSR de juguete | sí | pulso de la terminal | no | sale con 1 a propósito |
+| `regex-sed` | LFSR de juguete | sí | pulso en la terminal | no | sale con 1 a propósito |
 | `make-gnu` | sí | anfitrión (`sqlite3`) | brillo de la terminal | no | el reinicio es el bucle |
 | `cmake` | anfitrión (cinta de dígitos) | anfitrión | brillo de la terminal | no | el anfitrión informa |
-| Java / Kotlin / Python / Go / Rust | sí | sí | sí (ventana o página) | sí | uno `for`/iterador; Go necesita funciones auxiliares |
-| `lisp`, `lisp-weird` | sí | mediante la tubería `sqlite3` | solo terminal | no | `or` detiene la cadena de métodos; una sola sentencia no es la regla |
+| Java / Kotlin / Python / Go / Rust | sí | sí | sí (ventana o página) | sí | un solo bucle `for` o iterador; Go necesita funciones auxiliares |
+| `lisp`, `lisp-weird` | sí | mediante la tubería `sqlite3` | solo terminal | no | el operador `or` detiene la cadena de métodos; una sola sentencia no es la regla |
 | `m4` | sí (Park-Miller propio; el anfitrión aporta la semilla) | anfitrión (`syscmd` + `sqlite3`) | solo terminal | no | la autoexpansión termina cuando `ifelse` lo indica |
 | `tcl`, `tcl-weird` | sí | sí (paquete `sqlite3` dentro del proceso) | ventana Tk opcional (`--gui`) | no | el disparador recursivo se detiene con un `INSERT ... SELECT` vacío |
 | `awk` | sí (`rand`, con semilla tomada del anfitrión) | mediante tubería `sqlite3` | solo terminal | no | un `while`; no es una entrada de una sola sentencia |
@@ -76,9 +76,9 @@ Las entradas de script de Linux comparten una forma de reporte (filas, un total 
 
 ### `regex-pcre2grep`
 
-- El estado no puede vivir en el patrón; el total vive en SQLite y los callouts lo vuelven a leer.
+- El estado no puede vivir en el patrón; el total vive en SQLite y los *callouts* (llamadas de salida) lo vuelven a leer.
 - Sin transacción: cada función auxiliar confirma de inmediato, así que no se puede deshacer nada.
-- Los callouts necesitan rutas absolutas de programas.
+- Los *callouts* necesitan rutas absolutas de programas.
 - Requiere una compilación de `pcre2grep` con soporte de *callout* (la de Ubuntu no lo incluye).
 - No es seguro con concurrencia: una ejecución se identifica por `max(id)`.
 - Solo se probó con PCRE2 10.49.
@@ -101,7 +101,7 @@ Las entradas de script de Linux comparten una forma de reporte (filas, un total 
 
 - Se necesita un intérprete de comandos (*shell*) para `mkdir -p`, `sqlite3`, `rm` y el no-op `@:`; en Make puro no hay forma de crear un directorio ni un archivo SQLite.
 - Solo UTC; el calendario es válido hasta 2134.
-- Una ejecución que falla deja `.tc-*.mk` y la siguiente `make` se niega a continuar hasta que `make clean`.
+- Una ejecución que falla deja `.tc-*.mk` y el siguiente `make` se niega a continuar hasta que se ejecute `make clean`.
 - Solo Linux: la detección del reloj, de la entropía y de la terminal lee `/proc`.
 - El cuadro emergente de Windows Terminal necesita `wt.exe`.
 

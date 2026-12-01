@@ -24,7 +24,7 @@ El anfitrión define exactamente una función, `Card0`. Cada una de las demás t
 
 ## Ejecútalo
 
-Necesitas GNU APL (`apl`, de [gnu.org/software/apl](https://www.gnu.org/software/apl/)) y `sqlite3`.
+Necesitas GNU APL (`apl`, de [gnu.org/software/apl](https://www.gnu.org/software/apl/), en inglés) y `sqlite3`.
 
 ```bash
 cd src/apl-weird

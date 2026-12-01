@@ -19,7 +19,13 @@ flowchart TB
 
 La imagen muestra las cuatro partes sin nombrar ningún componente físico: el estado y su representación, un paso permitido y el invariante que se cumple antes y después del paso. La pila de capturas de un motor de expresiones regulares, un grafo de dependencias de Make y un búfer de editor encajan en esta plantilla. La plantilla no exige un número finito de estados, una entrada de datos y una salida explícitas ni instrucciones de máquina.
 
-El primer objetivo de este libro es precisamente que adquieras ese hábito: *identifica la máquina que se esconde en el lenguaje*. Una máquina de pila, una máquina de registros y un sistema de reescritura pueden computar lo mismo, pero guardan su memoria en lugares distintos. Los conceptos de este capítulo te dan el vocabulario: sistemas de transición, semántica operacional (estado, un paso a la vez), máquinas de Turing, algoritmos de Márkov y completitud de Turing. Hay otra pregunta: ¿qué parte de un diseño *computa* y qué parte solo decide qué se ejecuta después ([Cálculo frente a orquestación](02-que-cuenta-como-maquina.md#cálculo-frente-a-orquestación))? El capítulo "Estado más allá de las variables" retoma la pregunta que más importa en este repositorio: ¿dónde vive el estado?
+El primer objetivo de este libro es precisamente que adquieras ese hábito: *identifica la máquina que se esconde en el lenguaje*. Una máquina de pila, una máquina de registros y un sistema de reescritura pueden computar lo mismo, pero guardan su memoria en lugares distintos. Los conceptos de este capítulo te dan el vocabulario: sistemas de transición, semántica operacional (estado, un paso a la vez), máquinas de Turing, algoritmos de Markov y completitud de Turing. Hay otra pregunta: ¿qué parte de un diseño *computa* y qué parte solo decide qué se ejecuta después ([Cálculo frente a orquestación](02-que-cuenta-como-maquina.md#cálculo-frente-a-orquestación))? El capítulo "Estado más allá de las variables" retoma la pregunta que más importa en este repositorio: ¿dónde vive el estado?
+
+**Al terminar este capítulo, podrás:**
+
+- Nombrar el estado, el paso permitido, la representación y el invariante de la máquina que se esconde en una notación, como un motor de expresiones regulares, un grafo de dependencias de Make o un búfer de editor.
+- Explicar por qué la completitud de Turing no necesita un procesador, instrucciones de máquina ni entrada y salida explícitas.
+- Clasificar una parte de un diseño como cálculo o como orquestación ([Cálculo frente a orquestación](02-que-cuenta-como-maquina.md#cálculo-frente-a-orquestación)).
 
 ## Modelos de cómputo
 
@@ -30,9 +36,9 @@ Un modelo de cómputo describe con precisión qué significa "computar": en qué
 
 **Lee más:**
 
-- [Modelo de cómputo](https://en.wikipedia.org/wiki/Model_of_computation) (Wikipedia)
-- [Máquina abstracta](https://en.wikipedia.org/wiki/Abstract_machine) (Wikipedia)
-- [Tesis de Church–Turing](https://en.wikipedia.org/wiki/Church%E2%80%93Turing_thesis) (Wikipedia)
+- [Modelo de cómputo](https://es.wikipedia.org/wiki/Modelo_de_computaci%C3%B3n) (Wikipedia)
+- [Máquina abstracta](https://es.wikipedia.org/wiki/M%C3%A1quina_abstracta) (Wikipedia)
+- [Tesis de Church–Turing](https://es.wikipedia.org/wiki/Tesis_de_Church-Turing) (Wikipedia)
 
 **En este repositorio:**
 
@@ -45,10 +51,10 @@ Un sistema de transición es la máquina más simple: un conjunto de *estados* y
 - **Úsalo cuando:** el comportamiento dependa del historial de forma acotada, como en "¿qué vi antes?"
 - **Evítalo cuando:** el estado no tenga límite. Una máquina finita no puede contar paréntesis que coinciden a cualquier profundidad. Para eso necesitas una pila (mira [Máquinas de pila](02-que-cuenta-como-maquina.md#máquinas-de-pila)). Ten cuidado también con la *explosión de estados*: el número de estados puede crecer más rápido de lo que puedes dibujarlos.
 
-**Más información:**
+**Lee más:**
 
-- [Sistema de transición](https://en.wikipedia.org/wiki/Transition_system) (Wikipedia)
-- [Máquina de estados finitos](https://en.wikipedia.org/wiki/Finite-state_machine) (Wikipedia)
+- [Sistema de transición](https://en.wikipedia.org/wiki/Transition_system) (Wikipedia, en inglés)
+- [Máquina de estados finitos](https://es.wikipedia.org/wiki/Aut%C3%B3mata_finito) (Wikipedia)
 
 **En este repositorio:**
 
@@ -70,33 +76,33 @@ Todo estado debe quedar escrito en algún medio. Un número puede ser marcas de 
 
 **Lee más:**
 
-- [Sistema de numeración unario](https://en.wikipedia.org/wiki/Unary_numeral_system) (Wikipedia)
-- [Numeración de Gödel](https://en.wikipedia.org/wiki/G%C3%B6del_numbering) (Wikipedia)
+- [Sistema de numeración unario](https://es.wikipedia.org/wiki/Sistema_de_numeraci%C3%B3n_unario) (Wikipedia)
+- [Numeración de Gödel](https://es.wikipedia.org/wiki/Numeraci%C3%B3n_de_G%C3%B6del) (Wikipedia)
 
 **En este repositorio:**
 
 | Entrada | Lenguaje | Cómo se relaciona | Qué enseña |
 | --- | --- | --- | --- |
-| [`cobol`](../../src/cobol/README.md) | COBOL | demuestra | Que una regla de parada se puede declarar como datos, y que la imagen de un número puede encargarse de tu redondeo. |
+| [`cobol`](../../src/cobol/README.md) | COBOL | demuestra | Que una regla de parada se puede declarar como datos, y que la cláusula PICTURE de un número puede encargarse de tu redondeo. |
 | [`ed-weird`](../../src/ed-weird/README.md) | ed, SQLite | demuestra | Que un editor de líneas es una máquina de reescritura: las líneas son los datos, las direcciones son el programa y una sustitución fallida dentro de un comando global es un "si". |
 | [`ex-weird`](../../src/ex-weird/README.md) | Ex, SQLite | demuestra | Que los registros de un editor pueden contener un programa: una línea de texto se copia en un registro y se ejecuta con @, y las marcas y las direcciones de línea del propio editor hacen la aritmética. |
 | [`find-gnu`](../../src/find-gnu/README.md) | find, SQLite | demuestra | Que los extras de GNU para find (profundidad de ruta, marcas de tiempo de los archivos, expresiones regulares y un perfilador integrado) pueden reemplazar una tabla entera de ramas, y que el optimizador de find no tiene nada que reordenar cuando cada rama termina en un efecto secundario. |
 | [`find-posix`](../../src/find-posix/README.md) | find, SQLite | demuestra | Que un recorrido de directorios puede ser un bucle y un programa: find cava el árbol que está recorriendo, y la ruta al directorio actual es toda la máquina. |
-| [`regex-sed`](../../src/regex-sed/README.md) | GNU sed, Regular expressions | demuestra | Que un programa puede ser una línea de texto que las sustituciones reescriben hasta que ninguna se aplique: un algoritmo de Markov, con una expresión regular de retroceso catastrófico como reloj. |
+| [`regex-sed`](../../src/regex-sed/README.md) | GNU sed, Expresiones regulares | demuestra | Que un programa puede ser una línea de texto que las sustituciones reescriben hasta que ninguna se aplique: un algoritmo de Markov, con una expresión regular de retroceso catastrófico como reloj. |
 | [`tar-gnu`](../../src/tar-gnu/README.md) | GNU tar, SQLite | demuestra | Que un archivo tar puede ser un programa serializado: tar lee los miembros en orden y solo el comando que indica el operador les da un efecto. |
 | [`tar-gnu-weird`](../../src/tar-gnu-weird/README.md) | GNU tar, SQLite | demuestra | Que la disposición física de un archivo puede marcar el ritmo de un programa: los puntos de control de tar son un reloj y cada pulso hace avanzar un paso a una máquina de estados. |
 
 ## Invariantes
 
-Una invariante es un hecho que sigue siendo cierto en cada paso. No puedes probar todos los estados posibles de un programa. Pero *sí* puedes demostrar dos cosas: el hecho es cierto al inicio y cada paso lo mantiene cierto. Entonces lo es para siempre. En este repositorio, una regla de la base de datos como `CHECK(demo_only=1)` es una invariante de los datos. No puede existir una fila ajena a la demostración. Cada `check.sh` intenta romper la invariante para demostrar que la regla se cumple. Las invariantes de bucle funcionan igual: "el total hasta ahora equivale a la suma de las tarjetas que ya sacaste".
+Un invariante es un hecho que sigue siendo cierto en cada paso. No puedes probar todos los estados posibles de un programa. Pero *sí* puedes demostrar dos cosas: el hecho es cierto al inicio y cada paso lo mantiene cierto. Entonces lo es para siempre. En este repositorio, una regla de la base de datos como `CHECK(demo_only=1)` es una invariante de los datos. No puede existir una fila ajena a la demostración. Cada `check.sh` intenta romper la invariante para demostrar que la regla se cumple. Las invariantes de bucle funcionan igual: "el total hasta ahora equivale a la suma de las tarjetas que ya sacaste".
 
 - **Úsala cuando:** diseñes un bucle, un esquema de datos, un algoritmo concurrente o una aserción.
 - **Evítala cuando:** no puedas comprobar la afirmación o sea demasiado débil para servir.
 
 **Lee más:**
 
-- [Invariante (informática)](https://en.wikipedia.org/wiki/Invariant_(computer_science)) (Wikipedia)
-- [Invariante de bucle](https://en.wikipedia.org/wiki/Loop_invariant) (Wikipedia)
+- [Invariante (informática)](https://es.wikipedia.org/wiki/Invariante) (Wikipedia)
+- [Invariante de bucle](https://es.wikipedia.org/wiki/Ciclo_invariante) (Wikipedia)
 
 **En este repositorio:**
 
@@ -116,8 +122,8 @@ La observabilidad mide cuánto puedes saber del interior de un sistema desde fue
 
 **Lee más:**
 
-- [Observabilidad (software)](https://en.wikipedia.org/wiki/Observability_(software)) (Wikipedia)
-- [Heisenbug](https://en.wikipedia.org/wiki/Heisenbug) (Wikipedia)
+- [Observabilidad (software)](https://en.wikipedia.org/wiki/Observability_(software)) (Wikipedia, en inglés)
+- [Heisenbug](https://es.wikipedia.org/wiki/Heisenbug) (Wikipedia)
 
 **En este repositorio:**
 
@@ -159,15 +165,15 @@ Lee el dibujo de arriba abajo. `ADD` no dice dónde están sus entradas: desapil
 
 **Lee más:**
 
-- [Máquina de pila](https://en.wikipedia.org/wiki/Stack_machine) (Wikipedia)
-- [Notación polaca inversa](https://en.wikipedia.org/wiki/Reverse_Polish_notation) (Wikipedia)
-- [Forth (lenguaje de programación)](https://en.wikipedia.org/wiki/Forth_(programming_language)) (Wikipedia)
+- [Máquina de pila](https://es.wikipedia.org/wiki/M%C3%A1quina_de_pila) (Wikipedia)
+- [Notación polaca inversa](https://es.wikipedia.org/wiki/Notaci%C3%B3n_polaca_inversa) (Wikipedia)
+- [Forth (lenguaje de programación)](https://es.wikipedia.org/wiki/Forth) (Wikipedia)
 
 **En este repositorio:**
 
 | Entrada | Lenguaje | Cómo se relaciona | Qué enseña |
 | --- | --- | --- | --- |
-| [`forth`](../../src/forth/README.md) | Forth | demuestra | Que un lenguaje de pila necesita un `begin ... until` y una tubería para ser un programa completo. |
+| [`forth`](../../src/forth/README.md) | Forth | demuestra | Que este programa en Forth necesita un `begin ... until` y una tubería para ser un programa completo. |
 | [`forth-weird`](../../src/forth-weird/README.md) | Forth | demuestra | Que la posición de análisis del intérprete de texto es un contador de programa si lo permites, y que la pila de datos puede ser la única memoria de un programa. |
 
 ## Máquinas de registros y máquinas de contadores
@@ -183,7 +189,7 @@ flowchart TB
         c1["C1 = 2, C2 = 0"] --> c2["DEC C1, INC C2"]
         c2 --> c3{{"¿C1 vale cero?"}}
         c3 -->|"no: repite el bucle"| c2
-        c3 -->|"sí"| c4["C1 = 0, C2 = 2"]
+        c3 -->|"Sí"| c4["C1 = 0, C2 = 2"]
     end
     subgraph REG["Máquina de registros"]
         direction TB
@@ -198,8 +204,8 @@ A la izquierda, la instrucción nombra sus celdas (`R1` y `R2`). A la derecha, l
 
 **Lee más:**
 
-- [Máquina de registros](https://en.wikipedia.org/wiki/Register_machine) (Wikipedia)
-- [Máquina de contadores](https://en.wikipedia.org/wiki/Counter_machine) (Wikipedia)
+- [Máquina de registros](https://es.wikipedia.org/wiki/M%C3%A1quina_de_registro) (Wikipedia)
+- [Máquina de contadores](https://en.wikipedia.org/wiki/Counter_machine) (Wikipedia, en inglés)
 
 **En este repositorio:**
 
@@ -208,27 +214,27 @@ A la izquierda, la instrucción nombra sus celdas (`R1` y `R2`). A la derecha, l
 | [`cmake`](../../src/cmake/README.md) | CMake | demuestra | Que `while()` y una regex pueden formar una pequeña máquina de registros. |
 | [`ex-weird`](../../src/ex-weird/README.md) | Ex, SQLite | demuestra | Que los registros de un editor pueden contener un programa: una línea de texto se copia en un registro y se ejecuta con @, y las marcas y las direcciones de línea del propio editor hacen la aritmética. |
 | [`forth-weird`](../../src/forth-weird/README.md) | Forth | demuestra | Que la posición de análisis del intérprete de texto es un contador de programa si lo permites, y que la pila de datos puede ser la única memoria de un programa. |
-| [`regex-dotnet`](../../src/regex-dotnet/README.md) | C#, Regular expressions | demuestra | Que una expresión regular puede usar una pila para contar. |
+| [`regex-dotnet`](../../src/regex-dotnet/README.md) | C#, Expresiones regulares | demuestra | Que una expresión regular puede usar una pila para contar. |
 
 ## Máquinas de Turing
 
 Una máquina de Turing tiene una cinta sin fin de celdas, un cabezal que lee y escribe una celda a la vez y una tabla corta de reglas. Alan Turing la describió en 1936 para definir con exactitud qué es un "algoritmo". Con ella demostró que algunas preguntas no tienen ningún algoritmo, como el problema de la parada: "¿este programa se detiene alguna vez?" Nadie escribe software para una máquina de Turing. Importa por un argumento: si un sistema puede *simular* una, puede calcular todo lo que se puede calcular.
 
-- **Úsala cuando:** quieras argumentar que una notación es un computador completo, o entender por qué algunos problemas no se pueden resolver.
+- **Úsala cuando:** quieras argumentar que una notación es una computadora completa, o entender por qué algunos problemas no se pueden resolver.
 - **Evítala cuando:** necesites predecir la velocidad de un equipo real. Las máquinas reales no recorren una cinta.
 
-**Más información:**
+**Lee más:**
 
-- [Máquina de Turing](https://en.wikipedia.org/wiki/Turing_machine) (Wikipedia)
-- [Problema de la parada](https://en.wikipedia.org/wiki/Halting_problem) (Wikipedia)
-- [Tesis de Church-Turing](https://en.wikipedia.org/wiki/Church%E2%80%93Turing_thesis) (Wikipedia)
+- [Máquina de Turing](https://es.wikipedia.org/wiki/M%C3%A1quina_de_Turing) (Wikipedia)
+- [Problema de la parada](https://es.wikipedia.org/wiki/Problema_de_la_parada) (Wikipedia)
+- [Tesis de Church-Turing](https://es.wikipedia.org/wiki/Tesis_de_Church-Turing) (Wikipedia)
 
 **En este repositorio:**
 
 | Entrada | Lenguaje | Cómo se relaciona | Qué enseña |
 | --- | --- | --- | --- |
 | [`m4`](../../src/m4/README.md) | m4 | analogía | Que un procesador de macros es un lenguaje de programación: no tiene sentencia de bucle ni variable, solo texto que se analiza de nuevo. |
-| [`regex-sed`](../../src/regex-sed/README.md) | GNU sed, Regular expressions | analogía | Que un programa puede ser una línea de texto que las sustituciones reescriben hasta que ninguna se aplique: un algoritmo de Markov, con una expresión regular de retroceso catastrófico como reloj. |
+| [`regex-sed`](../../src/regex-sed/README.md) | GNU sed, Expresiones regulares | analogía | Que un programa puede ser una línea de texto que las sustituciones reescriben hasta que ninguna se aplique: un algoritmo de Markov, con una expresión regular de retroceso catastrófico como reloj. |
 
 ## Algoritmos de Markov
 
@@ -255,7 +261,7 @@ Lo que decide es el orden de las reglas, no la posición en el texto. `BAA` tien
 
 **Lee más:**
 
-- [Algoritmo de Markov](https://en.wikipedia.org/wiki/Markov_algorithm) (Wikipedia)
+- [Algoritmo de Markov](https://en.wikipedia.org/wiki/Markov_algorithm) (Wikipedia, en inglés)
 - [Reescritura de términos y de cadenas de texto](05-lenguajes-formales-como-sustratos-de-computacion.md#reescritura-de-términos-y-de-cadenas-de-texto) en "Los lenguajes formales como sustratos de cómputo"
 
 **En este repositorio:**
@@ -263,20 +269,20 @@ Lo que decide es el orden de las reglas, no la posición en el texto. `BAA` tien
 | Entrada | Lenguaje | Cómo se relaciona | Qué enseña |
 | --- | --- | --- | --- |
 | [`ed-weird`](../../src/ed-weird/README.md) | ed, SQLite | demuestra | Que un editor de líneas es una máquina de reescritura: las líneas son los datos, las direcciones son el programa y una sustitución fallida dentro de un comando global es un "si". |
-| [`regex-sed`](../../src/regex-sed/README.md) | GNU sed, Regular expressions | demuestra | Que un programa puede ser una línea de texto que las sustituciones reescriben hasta que ninguna se aplique: un algoritmo de Markov, con una expresión regular de retroceso catastrófico como reloj. |
+| [`regex-sed`](../../src/regex-sed/README.md) | GNU sed, Expresiones regulares | demuestra | Que un programa puede ser una línea de texto que las sustituciones reescriben hasta que ninguna se aplique: un algoritmo de Markov, con una expresión regular de retroceso catastrófico como reloj. |
 
 ## Completitud de Turing
 
-Un sistema es Turing completo si puede simular cualquier máquina de Turing (con memoria ilimitada). En palabras sencillas: puede calcular lo que calcula un computador de propósito general. A la gente le gusta encontrar esta propiedad en lugares sorprendentes: Make, sed, m4, hojas de cálculo, incluso software de diapositivas. Ese es el espíritu de este repositorio. Pero la propiedad tiene un precio. Si una notación es Turing completa, no puedes decidir en general qué harán sus programas (teorema de Rice). Por eso la gente de seguridad prefiere entradas de datos que *no* sean potentes. Mira [Seguridad basada en teoría de lenguajes](05-lenguajes-formales-como-sustratos-de-computacion.md#seguridad-basada-en-teoría-de-lenguajes). La comunidad web llama a esto la *regla del menor poder*: elige el lenguaje menos potente que resuelva el problema.
+Un sistema es Turing completo si puede simular cualquier máquina de Turing (con memoria ilimitada). En palabras sencillas: puede calcular lo que calcula una computadora de propósito general. A la gente le gusta encontrar esta propiedad en lugares sorprendentes: Make, sed, m4, hojas de cálculo, incluso software de diapositivas. Ese es el espíritu de este repositorio. Pero la propiedad tiene un precio. Si una notación es Turing completa, no puedes decidir en general qué harán sus programas (teorema de Rice). Por eso la gente de seguridad prefiere entradas de datos que *no* sean potentes. Mira [Seguridad basada en teoría de lenguajes](05-lenguajes-formales-como-sustratos-de-computacion.md#seguridad-basada-en-teoría-de-lenguajes). La comunidad web llama a esto la *regla del menor poder*: elige el lenguaje menos potente que resuelva el problema.
 
 - **Úsala cuando:** quieras conocer el techo de una notación, o explicar por qué un "lenguaje de configuración" puede ejecutarse para siempre.
 - **Evita usarla como elogio:** "es Turing completo" es tantas veces una advertencia como un cumplido.
 
-**Más información:**
+**Lee más:**
 
-- [Completitud de Turing](https://en.wikipedia.org/wiki/Turing_completeness) (Wikipedia)
-- [Teorema de Rice](https://en.wikipedia.org/wiki/Rice%27s_theorem) (Wikipedia)
-- [Regla del menor poder](https://en.wikipedia.org/wiki/Rule_of_least_power) (Wikipedia)
+- [Completitud de Turing](https://es.wikipedia.org/wiki/Turing_completo) (Wikipedia)
+- [Teorema de Rice](https://es.wikipedia.org/wiki/Teorema_de_Rice) (Wikipedia)
+- [Regla del menor poder](https://en.wikipedia.org/wiki/Rule_of_least_power) (Wikipedia, en inglés)
 
 **En este repositorio:**
 
@@ -284,7 +290,7 @@ Un sistema es Turing completo si puede simular cualquier máquina de Turing (con
 | --- | --- | --- | --- |
 | [`m4`](../../src/m4/README.md) | m4 | demuestra | Que un procesador de macros es un lenguaje de programación: no tiene sentencia de bucle ni variable, solo texto que se analiza de nuevo. |
 | [`make-gnu`](../../src/make-gnu/README.md) | GNU Make | demuestra | Que GNU Make puede hacer aritmética y bucles con su propia sintaxis, sin un intérprete de comandos para ninguno de los dos. Un intérprete de comandos es el programa que recibe y ejecuta los comandos que escribes. |
-| [`regex-sed`](../../src/regex-sed/README.md) | GNU sed, Regular expressions | demuestra | Que un programa puede ser una línea de texto que las sustituciones reescriben hasta que ninguna se aplique: un algoritmo de Markov, con una expresión regular de retroceso catastrófico como reloj. |
+| [`regex-sed`](../../src/regex-sed/README.md) | GNU sed, Expresiones regulares | demuestra | Que un programa puede ser una línea de texto que las sustituciones reescriben hasta que ninguna se aplique: un algoritmo de Markov, con una expresión regular de retroceso catastrófico como reloj. |
 
 ## Semántica operacional
 
@@ -297,8 +303,8 @@ Puedes describir así cada entrada que nombra su máquina. Tres lo hacen en su p
 
 **Lee más:**
 
-- [Semántica operacional](https://en.wikipedia.org/wiki/Operational_semantics) (Wikipedia)
-- [Sistema de transiciones](https://en.wikipedia.org/wiki/Transition_system) (Wikipedia)
+- [Semántica operacional](https://es.wikipedia.org/wiki/Sem%C3%A1ntica_operacional) (Wikipedia)
+- [Sistema de transiciones](https://en.wikipedia.org/wiki/Transition_system) (Wikipedia, en inglés)
 
 **En este repositorio:**
 
@@ -310,14 +316,14 @@ Puedes describir así cada entrada que nombra su máquina. Tres lo hacen en su p
 
 ## Cálculo frente a orquestación
 
-En cada programa se esconden dos tareas. El **cálculo** produce valores nuevos: la suma, la decisión de detenerse o la siguiente tarjeta. La **orquestación** decide qué se ejecuta después y en qué orden: el bucle, las funciones de devolución de llamada (*callbacks*) o el despacho. Cuando una entrada dice "el motor de expresiones regulares hace el trabajo" o "tar es el bucle", pregunta a cuál de las dos tareas se refiere.
+En cada programa se esconden dos tareas. El **cálculo** produce valores nuevos: la suma, la decisión de detenerse o la siguiente tarjeta. La **orquestación** decide qué se ejecuta después y en qué orden: el bucle, las retrollamadas (*callbacks*) o el despacho. Cuando una entrada dice "el motor de expresiones regulares hace el trabajo" o "tar es el bucle", pregunta a cuál de las dos tareas se refiere.
 
 Las entradas responden de distintas maneras:
 
 - En [`tar-gnu`](../../src/tar-gnu/README.md), tar *orquesta*: recorre los miembros en orden. Un despachador pequeño *calcula*: le da sentido a cada uno de los cinco tipos de registro. Los datos del programa (los dados, el orden y el límite) están en el archivo.
 - En [`tar-gnu-weird`](../../src/tar-gnu-weird/README.md), tar solo aporta el *tiempo*: un pulso por registro. Una sola transacción SQL calcula todo lo demás.
 - En [`ed-weird`](../../src/ed-weird/README.md) y [`ex-weird`](../../src/ex-weird/README.md), un lanzador se ocupa de los *extremos* (cinco dígitos al azar y una escritura en la base de datos). El editor hace los cálculos y ordena los pasos.
-- En [`regex-pcre2`](../../src/regex-pcre2/README.md), el motor de expresiones regulares orquesta mediante coincidencias y retrocesos. Un despachador de C sin cuerpo calcula qué significa cada callout. [`xaml`](../../src/xaml/README.md) deja que el analizador sintáctico orqueste: el orden del documento determina el orden de ejecución.
+- En [`regex-pcre2`](../../src/regex-pcre2/README.md), el motor de expresiones regulares orquesta mediante coincidencias y retrocesos. Un despachador de C sin cuerpo calcula qué significa cada *callout* (llamada de salida). [`xaml`](../../src/xaml/README.md) deja que el analizador sintáctico orqueste: el orden del documento determina el orden de ejecución.
 - En [`javascript-weird`](../../src/javascript-weird/README.md), el consumidor orquesta (pide la siguiente tarjeta) y tres clausuras calculan. Las partes impuras, como la base de datos, el reloj y la pantalla, quedan en el borde.
 
 Nombrar esa división te dice dónde puede estar un bicho, qué probar y de qué tomaría control un atacante. También aclara el truco. Si la parte "rara" solo orquesta mientras un programa común calcula, lo único que cambia es el disfraz.
@@ -346,8 +352,8 @@ El anfitrión decide *cuándo* y el trabajador decide *cuál es el siguiente val
 
 **Lee más:**
 
-- [Separación de responsabilidades](https://en.wikipedia.org/wiki/Separation_of_concerns) (Wikipedia)
-- [Orquestación (informática)](https://en.wikipedia.org/wiki/Orchestration_(computing)) (Wikipedia)
+- [Separación de responsabilidades](https://es.wikipedia.org/wiki/Separaci%C3%B3n_de_intereses) (Wikipedia)
+- [Orquestación (informática)](https://en.wikipedia.org/wiki/Orchestration_(computing)) (Wikipedia, en inglés)
 
 **En este repositorio:**
 
@@ -356,7 +362,7 @@ El anfitrión decide *cuándo* y el trabajador decide *cuál es el siguiente val
 | [`ed-weird`](../../src/ed-weird/README.md) | ed, SQLite | demuestra | Que un editor de líneas es una máquina de reescritura: las líneas son los datos, las direcciones son el programa y una sustitución fallida dentro de un comando global es un "si". |
 | [`ex-weird`](../../src/ex-weird/README.md) | Ex, SQLite | demuestra | Que los registros de un editor pueden contener un programa: una línea de texto se copia en un registro y se ejecuta con @, y las marcas y las direcciones de línea del propio editor hacen la aritmética. |
 | [`javascript-weird`](../../src/javascript-weird/README.md) | JavaScript, SQLite | demuestra | Que una clausura es una máquina de estados: una función más las variables junto a las que se creó, que un iterador hace avanzar un paso a la vez, con reduce como el único pliegue que no puede detenerse. |
-| [`regex-pcre2`](../../src/regex-pcre2/README.md) | C, PCRE2, Regular expressions | demuestra | Que los callouts de regex pueden servir como un conjunto diminuto de instrucciones. |
+| [`regex-pcre2`](../../src/regex-pcre2/README.md) | C, PCRE2, Expresiones regulares | demuestra | Que los *callouts* (llamadas de salida) de regex pueden servir como un conjunto diminuto de instrucciones. |
 | [`tar-gnu`](../../src/tar-gnu/README.md) | GNU tar, SQLite | demuestra | Que un archivo tar puede ser un programa serializado: tar lee los miembros en orden y solo el comando que indica el operador les da un efecto. |
 | [`tar-gnu-weird`](../../src/tar-gnu-weird/README.md) | GNU tar, SQLite | demuestra | Que la disposición física de un archivo puede marcar el ritmo de un programa: los puntos de control de tar son un reloj y cada pulso hace avanzar un paso a una máquina de estados. |
 | [`xaml`](../../src/xaml/README.md) | XAML, C# | demuestra | Que un analizador sintáctico de marcado puede ejecutar un programa mientras describe una interfaz de usuario. |

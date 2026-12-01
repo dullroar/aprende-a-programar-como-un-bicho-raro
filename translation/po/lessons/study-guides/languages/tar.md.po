@@ -20,7 +20,7 @@ msgstr "Para qué sirve esta guía"
 #: lessons/study-guides/languages/tar.md:5
 msgctxt "s-f15c10e284e5-0002"
 msgid "This guide examines two programs that use GNU ⟦CODE_0001⟧ as the machine. In [⟦CODE_0002⟧](⟦DEST_0003⟧), an archive is a serialized program. The ⟦CODE_0004⟧ option processes its members in order. In [⟦CODE_0005⟧](⟦DEST_0006⟧), the archive size sets the clock. Each checkpoint advances a state machine by one hour. **What gives the archive an effect and what makes it safe to read?**"
-msgstr "Esta guía examina dos programas que usan ⟦CODE_0001⟧ de GNU como máquina. En [⟦CODE_0002⟧](⟦DEST_0003⟧), un archivo es un programa serializado. La opción ⟦CODE_0004⟧ procesa sus miembros en orden. En [⟦CODE_0005⟧](⟦DEST_0006⟧), el tamaño del archivo marca el reloj. Cada punto de control avanza una hora una máquina de estados. **¿Qué da efecto al archivo y qué lo hace seguro de leer?**"
+msgstr "Esta guía examina dos programas que usan ⟦CODE_0001⟧ de GNU como máquina. En [⟦CODE_0002⟧](⟦DEST_0003⟧), un archivo es un programa serializado. La opción ⟦CODE_0004⟧ procesa sus miembros en orden. En [⟦CODE_0005⟧](⟦DEST_0006⟧), el tamaño del archivo marca el reloj. Cada punto de control hace avanzar una hora a una máquina de estados. **¿Qué da efecto al archivo y qué lo hace seguro de leer?**"
 
 #: lessons/study-guides/languages/tar.md:7
 msgctxt "s-d84bcb27c154-0003"
@@ -41,13 +41,13 @@ msgstr ""
 "2. Explicar por qué el despachador no pasa ninguna parte de un miembro a un intérprete de comandos (*shell*). Explicar también qué añade el inspector.\n"
 "3. Hacer la traza de ambos programas con las mismas tres tarjetas: los miembros en orden en uno, los pulsos de los puntos de control en el otro.\n"
 "4. Explicar por qué el número de pulsos del programa raro lo fija la disposición del archivo y no su contenido.\n"
-"5. Explicar por qué una función de devolución de llamada (*callback*) que falla, o un archivo corto, detiene el reloj en vez de fallar con ruido.\n"
+"5. Explicar por qué una retrollamada (*callback*) que falla, o un archivo corto, detiene el reloj en vez de fallar con ruido.\n"
 "6. Etiquetar cada comportamiento como garantizado, permitido por la implementación o aprovechado por accidente."
 
 #: lessons/study-guides/languages/tar.md:16
 msgctxt "s-6e36c2b391b5-0005"
 msgid "**Scope limits.** You need to know that tar writes a stream of 512-byte blocks and that GNU tar has options for callbacks. The guide does not teach the ustar header format, the SQL or the awk simulator that tests the weird entry. It uses GNU tar 1.34 or 1.35. BSD and macOS tar have no ⟦CODE_0001⟧. The book's page is [tar](⟦DEST_0002⟧). For ideas, see [Serialization, deserialization and object pickling](⟦DEST_0003⟧), [Capability and authority](⟦DEST_0004⟧) and [Logical clocks and event ordering](⟦DEST_0005⟧)."
-msgstr "**Límites del alcance.** Necesitas saber que tar escribe un flujo de bloques de 512 bytes y que GNU tar tiene opciones para funciones de devolución de llamada. La guía no enseña el formato de cabecera ustar, el SQL ni el simulador en awk que prueba la entrada rara. Usa GNU tar 1.34 o 1.35. BSD tar y macOS tar no tienen ⟦CODE_0001⟧. La página del libro es [tar](⟦DEST_0002⟧). Para ver las ideas, consulta [Serialización, deserialización y pickling de objetos](⟦DEST_0003⟧), [Capacidad y autoridad](⟦DEST_0004⟧) y [Relojes lógicos y orden de los eventos](⟦DEST_0005⟧)."
+msgstr "**Límites del alcance.** Necesitas saber que tar escribe un flujo de bloques de 512 bytes y que GNU tar tiene opciones para retrollamadas. La guía no enseña el formato de cabecera ustar, el SQL ni el simulador en awk que prueba la entrada rara. Usa GNU tar 1.34 o 1.35. BSD tar y macOS tar no tienen ⟦CODE_0001⟧. La página del libro es [tar](⟦DEST_0002⟧). Para ver las ideas, consulta [Serialización, deserialización y pickling de objetos](⟦DEST_0003⟧), [Capacidad y autoridad](⟦DEST_0004⟧) y [Relojes lógicos y orden de los eventos](⟦DEST_0005⟧)."
 
 #: lessons/study-guides/languages/tar.md:18
 msgctxt "s-d5bfdd7d989d-0006"
@@ -62,7 +62,7 @@ msgstr "**Modelo de seguridad.** Cada entrada escribe datos ficticios de **⟦DN
 #: lessons/study-guides/languages/tar.md:27
 msgctxt "s-749aec91d11b-0008"
 msgid "Edit only copies ([Running things safely](⟦DEST_0001⟧)). You can write an archive with chosen hours: ⟦CODE_0002⟧. The weird entry takes ⟦CODE_0003⟧; seed 1105 gives hours 15, 19, 12."
-msgstr "Edita solo copias ([Ejecutar cosas de forma segura](⟦DEST_0001⟧)). Puedes escribir un archivo con las horas que elijas: ⟦CODE_0002⟧. La entrada rara acepta ⟦CODE_0003⟧; la semilla 1105 da las horas 15, 19, 12."
+msgstr "Edita solo copias ([Ejecutar con seguridad](⟦DEST_0001⟧)). Puedes escribir un archivo con las horas que elijas: ⟦CODE_0002⟧. La entrada rara acepta ⟦CODE_0003⟧; la semilla 1105 da las horas 15, 19, 12."
 
 #: lessons/study-guides/languages/tar.md:29
 msgctxt "s-56eabadd6f67-0009"
@@ -97,7 +97,7 @@ msgstr "⟦SEP_0002⟧ Registro ⟦SEP_0003⟧ La unidad que tar escribe cada ve
 #: lessons/study-guides/languages/tar.md:38
 msgctxt "s-91b6025059a1-0015"
 msgid "⟦SEP_0001⟧ Checkpoint ⟦SEP_0002⟧ A callback tar can run every N records, meant to show progress. ⟦SEP_0003⟧"
-msgstr "⟦SEP_0001⟧ Punto de control ⟦SEP_0002⟧ Una función de devolución de llamada que tar puede ejecutar cada N registros, pensada para mostrar el progreso. ⟦SEP_0003⟧"
+msgstr "⟦SEP_0001⟧ Punto de control ⟦SEP_0002⟧ Una retrollamada que tar puede ejecutar cada N registros, pensada para mostrar el progreso. ⟦SEP_0003⟧"
 
 #: lessons/study-guides/languages/tar.md:39
 msgctxt "s-12f1511264bb-0016"
@@ -127,7 +127,7 @@ msgstr "La máquina que hay que identificar"
 #: lessons/study-guides/languages/tar.md:49
 msgctxt "s-edaa51db7d67-0021"
 msgid "**What repeats.** In ⟦CODE_0001⟧, tar: it walks the members in archive order and calls the dispatcher once per member (⟦CODE_0002⟧, [interpret.sh](⟦DEST_0003⟧)). In ⟦CODE_0004⟧, tar again, but through its *checkpoints*: one callback per 512-byte record written, using one ⟦CODE_0005⟧ command ([README](⟦DEST_0006⟧))."
-msgstr "**Qué se repite.** En ⟦CODE_0001⟧, tar recorre los miembros en el orden del archivo y llama al despachador una vez por miembro (⟦CODE_0002⟧, [interpret.sh](⟦DEST_0003⟧)). En ⟦CODE_0004⟧, es tar otra vez. Actúa mediante sus *puntos de control*: una función de devolución de llamada por cada registro de 512 bytes escrito, con un solo comando ⟦CODE_0005⟧ ([README](⟦DEST_0006⟧))."
+msgstr "**Qué se repite.** En ⟦CODE_0001⟧, tar recorre los miembros en el orden del archivo y llama al despachador una vez por miembro (⟦CODE_0002⟧, [interpret.sh](⟦DEST_0003⟧)). En ⟦CODE_0004⟧, es tar otra vez. Actúa mediante sus *puntos de control*: una retrollamada por cada registro de 512 bytes escrito, con un solo comando ⟦CODE_0005⟧ ([README](⟦DEST_0006⟧))."
 
 #: lessons/study-guides/languages/tar.md:51
 msgctxt "s-bc6b79b420e1-0022"
@@ -307,7 +307,7 @@ msgstr "Lee e imprime las tarjetas"
 #: lessons/study-guides/languages/tar.md:105
 msgctxt "s-744972200140-0057"
 msgid "The second shows a callback made by tar for each record. The program does not call tar's loop. tar calls the program."
-msgstr "El segundo muestra una función de devolución de llamada que tar invoca por cada registro. El programa no llama al bucle de tar. tar llama al programa."
+msgstr "El segundo muestra una retrollamada que tar invoca por cada registro. El programa no llama al bucle de tar. tar llama al programa."
 
 #: lessons/study-guides/languages/tar.md:107
 msgctxt "s-67a72cdadc6f-0058"
@@ -482,7 +482,7 @@ msgstr "⟦SEP_0002⟧ **Costo** ⟦SEP_0003⟧ Un proceso del intérprete de co
 #: lessons/study-guides/languages/tar.md:173
 msgctxt "s-166ad90041eb-0092"
 msgid "The first is about what a layout **means**. The second is about **when** things happen. In the first, tar is a parser that happens to call your code. In the second, tar is an event source: a program written as a callback, with no loop of its own."
-msgstr "La primera trata de lo que **significa** una disposición. La segunda trata de **cuándo** ocurren las cosas. En la primera, tar es un analizador sintáctico que además llama a tu código. En la segunda, tar es una fuente de eventos: un programa escrito como función de devolución de llamada, sin bucle propio."
+msgstr "La primera trata de lo que **significa** una disposición. La segunda trata de **cuándo** ocurren las cosas. En la primera, tar es un analizador sintáctico que además llama a tu código. En la segunda, tar es una fuente de eventos: un programa escrito como retrollamada, sin bucle propio."
 
 #: lessons/study-guides/languages/tar.md:175
 msgctxt "s-716cae37520b-0093"
@@ -567,7 +567,7 @@ msgstr "⟦SEP_0001⟧ Crear un archivo de 21 bloques da 21 pulsos, pero *listar
 #: lessons/study-guides/languages/tar.md:197
 msgctxt "s-1082d71f6dac-0109"
 msgid "⟦SEP_0001⟧ The callback's exit status is ignored ⟦SEP_0002⟧ **accidentally exploited** ⟦SEP_0003⟧ A command that exits 7 leaves tar's own status at 0 on every release tried. The entry does not rely on it: it makes extra ticks harmless and a failed tick merely idle. ⟦SEP_0004⟧"
-msgstr "⟦SEP_0001⟧ El estado de salida de la función de devolución de llamada se ignora ⟦SEP_0002⟧ **aprovechado por accidente** ⟦SEP_0003⟧ Un comando que termina con 7 deja el estado de tar en 0 en todas las versiones probadas. La entrada no depende de eso: hace inofensivos los pulsos extra y hace que un pulso fallido sea solo inactivo. ⟦SEP_0004⟧"
+msgstr "⟦SEP_0001⟧ El estado de salida de la retrollamada se ignora ⟦SEP_0002⟧ **aprovechado por accidente** ⟦SEP_0003⟧ Un comando que termina con 7 deja el estado de tar en 0 en todas las versiones probadas. La entrada no depende de eso: hace inofensivos los pulsos extra y hace que un pulso fallido sea solo inactivo. ⟦SEP_0004⟧"
 
 #: lessons/study-guides/languages/tar.md:198
 msgctxt "s-670e8832d0a6-0110"
@@ -622,7 +622,7 @@ msgstr "**El orden del documento como programa.** ⟦CODE_0001⟧ es el ejemplo 
 #: lessons/study-guides/languages/tar.md:212
 msgctxt "s-c8c7eaf9fd04-0120"
 msgid "**A callback inverted.** ⟦CODE_0001⟧ is a program called by its environment, as the PCRE2 callouts in [Regex engines and sed](⟦DEST_0002⟧) and the listeners in [JavaScript](⟦DEST_0003⟧) are. The concept guide [Events, callbacks and reactive control](⟦DEST_0004⟧) compares who owns the next turn."
-msgstr "**Una función de devolución de llamada invertida.** ⟦CODE_0001⟧ es un programa al que llama su entorno, como los callouts de PCRE2 en [Motores de regex y sed](⟦DEST_0002⟧) y los escuchadores de eventos de [JavaScript](⟦DEST_0003⟧). La guía de concepto [Eventos, funciones de devolución de llamada y control reactivo](⟦DEST_0004⟧) compara quién es dueño del turno siguiente."
+msgstr "**Una retrollamada invertida.** ⟦CODE_0001⟧ es un programa llamado por su entorno, como los *callouts* (llamadas de salida) de PCRE2 en [Motores de regex y sed](⟦DEST_0002⟧) y los escuchadores de eventos de [JavaScript](⟦DEST_0003⟧). La guía de concepto [Eventos, retrollamadas y control reactivo](⟦DEST_0004⟧) compara quién es dueño del turno siguiente."
 
 #: lessons/study-guides/languages/tar.md:213
 msgctxt "s-29aac730e574-0121"
@@ -658,9 +658,9 @@ msgid ""
 "4. **Evidence.** The README says, \"Exit status 7 from the callback leaves tar's status at 0.\" Design a test that could fail. Which label applies to the claim? *(Run a copy whose ⟦CODE_0010⟧ action is ⟦CODE_0011⟧ and check tar's exit status. The negative control is a run where tar itself fails, for example on an unreadable file, which must give non-zero. The claim describes tested releases only, so it is accidentally exploited.)*"
 msgstr ""
 "**Traza.** ⟦CODE_0001⟧ se construye con las horas 11, 11, 11, 11, 10 (totales 11, 22, 33, 44). ¿Qué miembros se ejecutan y cuáles se ignoran? *(Las primeras cuatro tarjetas se ejecutan. Tras la tarjeta 4, ⟦CODE_0002⟧ ve 44 y detiene la ejecución. ⟦CODE_0003⟧ y ⟦CODE_0004⟧ se leen y se anotan como ⟦CODE_0005⟧. ⟦CODE_0006⟧ imprime cuatro filas.)*\n"
-"2. **Explica.** ¿Por qué ⟦CODE_0007⟧ sigue dando pulsos cuando la ejecución ya terminó? *(tar escribe todos sus registros y ejecuta la función de devolución de llamada por cada uno. No se puede ordenar a tar que se detenga, así que la bandera ⟦CODE_0008⟧ de la máquina hace que los pulsos posteriores solo cuenten como inactivos.)*\n"
+"2. **Explica.** ¿Por qué ⟦CODE_0007⟧ sigue dando pulsos cuando la ejecución ya terminó? *(tar escribe todos sus registros y ejecuta la retrollamada por cada uno. No se puede ordenar a tar que se detenga, así que la bandera ⟦CODE_0008⟧ de la máquina hace que los pulsos posteriores solo cuenten como inactivos.)*\n"
 "3. **Transfiere.** En ⟦CODE_0009⟧, el límite vive en el archivo. En otra entrada vive en una regex, en una línea de cinta o en una declaración de datos. ¿Cuál es más fácil de cambiar para quien puede editar datos pero no código, y qué implica eso para la revisión? *(El archivo y la cinta de Ex: ambos son datos. Revisar los *datos* es entonces tan importante como revisar el código, así que un cambio en el límite debe ser visible para el revisor.)*\n"
-"4. **Evidencia.** El README dice: \"El estado de salida 7 de la función de devolución de llamada deja el estado de tar en 0\". Diseña una prueba que pueda fallar. ¿Qué etiqueta se aplica a la afirmación? *(Ejecuta una copia cuya acción ⟦CODE_0010⟧ sea ⟦CODE_0011⟧ y comprueba el estado de salida de tar. El control negativo es una ejecución en la que falla el propio tar, por ejemplo con un archivo ilegible, que debe dar un estado distinto de cero. La afirmación describe solo las versiones probadas, así que es aprovechada por accidente.)*"
+"4. **Evidencia.** El README dice: \"El estado de salida 7 de la retrollamada deja el estado de tar en 0\". Diseña una prueba que pueda fallar. ¿Qué etiqueta se aplica a la afirmación? *(Ejecuta una copia cuya acción ⟦CODE_0010⟧ sea ⟦CODE_0011⟧ y comprueba el estado de salida de tar. El control negativo es una ejecución en la que falla el propio tar, por ejemplo con un archivo ilegible, que debe dar un estado distinto de cero. La afirmación describe solo las versiones probadas, así que es aprovechada por accidente.)*"
 
 #: lessons/study-guides/languages/tar.md:226
 msgctxt "s-4082f515b2f4-0127"
@@ -675,7 +675,7 @@ msgstr "[Tar (informática)](⟦DEST_0001⟧)) (Wikipedia): el formato, sus bloq
 #: lessons/study-guides/languages/tar.md:229
 msgctxt "s-d486dcc94073-0129"
 msgid "[GNU tar: Checkpoints](⟦DEST_0001⟧) (GNU Project): the official description of ⟦CODE_0002⟧, ⟦CODE_0003⟧ and ⟦CODE_0004⟧. The checkpoint behavior this guide leans on is documented here, but how many records a command writes is measured, not promised."
-msgstr "[GNU tar: Puntos de control](⟦DEST_0001⟧) (Proyecto GNU): la descripción oficial de ⟦CODE_0002⟧, ⟦CODE_0003⟧ y ⟦CODE_0004⟧. El comportamiento de los puntos de control en el que se apoya esta guía está documentado aquí, pero cuántos registros escribe un comando se midió y no se promete."
+msgstr "[GNU tar: Puntos de control](⟦DEST_0001⟧) (Proyecto GNU, en inglés): la descripción oficial de ⟦CODE_0002⟧, ⟦CODE_0003⟧ y ⟦CODE_0004⟧. El comportamiento de los puntos de control en el que se apoya esta guía está documentado aquí, pero cuántos registros escribe un comando se midió y no se promete."
 
 #: lessons/study-guides/languages/tar.md:230
 msgctxt "s-dc2ca6e56b00-0130"

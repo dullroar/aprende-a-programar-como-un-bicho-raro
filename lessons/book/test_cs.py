@@ -278,6 +278,11 @@ class TestSpanishWords(Base):
         self.assertEqual(sorted(self.en), sorted(self.es))
         for rel in self.en:
             a, b = self.en[rel].split("\n"), self.es[rel].split("\n")
+            if rel == "index.md":
+                # Declared difference (CR-21): the Spanish index files an entry under its noun, not its article ("El bucle" under B),
+                # so the letter groups differ. Count every line except the group headings (**B**) and the blank lines around them.
+                a, b = ([l for l in x if l.strip() and not re.fullmatch(r"\*\*\w\*\*", l.strip())] for x in (a, b))
+                a, b = list(a), list(b)
             self.assertEqual(len(a), len(b), rel)
             self.assertEqual([l.count(" | ") for l in a if l.startswith("|")], [l.count(" | ") for l in b if l.startswith("|")], rel)
 
@@ -319,9 +324,12 @@ class TestSpanishWords(Base):
                     "**Familias de lenguajes**", "<!-- GENERADO por", "Qué hace de bucle"):
             self.assertIn(lit, text, lit)
 
-    def test_enum_values_in_tables_are_data_and_stay_as_they_are(self):
+    def test_enum_values_in_tables_show_the_spanish_term(self):
+        # Step c23, finding F4: the frontmatter value stays in English, the table shows the term of the glossary.
         text = "\n".join(self.es.values())
-        for value in ("| eager |", "| weird |"):
+        for value in ("| eager |", "| lazy |", "| deferred |", "| weird |", "| idiomatic |", "| port |"):
+            self.assertNotIn(value, text)
+        for value in ("| inmediata |", "| perezosa |", "| diferida |", "| raro |", "| idiomático |", "| adaptación |"):
             self.assertIn(value, text)
         self.assertIn("| Evaluación |", text)
 

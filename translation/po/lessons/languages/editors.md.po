@@ -15,7 +15,7 @@ msgstr "ed y Ex"
 #: lessons/languages/editors.md:3
 msgctxt "s-07b9a7b70492-0001"
 msgid "Entries: [⟦CODE_0001⟧](⟦DEST_0002⟧) (the buffer is the machine) and [⟦CODE_0003⟧](⟦DEST_0004⟧) (a program you can edit). ⟦CODE_0005⟧ is the original Unix line editor, from 1969 to 1971. You tell it which lines (an *address*) and what to do to them (a *command*). It has no screen. Everything it does to a file, it does to a **buffer** of lines in memory, one command at a time. The commands are so general that the program in this book is made of nothing else. ⟦CODE_0006⟧ is its bigger descendant: the command language of ⟦CODE_0007⟧. It adds registers, marks, ⟦CODE_0008⟧ and the bar."
-msgstr "Entradas: [⟦CODE_0001⟧](⟦DEST_0002⟧) (el búfer es la máquina) y [⟦CODE_0003⟧](⟦DEST_0004⟧) (un programa que puedes editar). ⟦CODE_0005⟧ es el editor de líneas original de Unix, de 1969 a 1971. Le indicas qué líneas (una *dirección*) y qué hacer con ellas (un *comando*). No tiene pantalla. Todo lo que hace a un archivo, lo hace a un **búfer** de líneas en memoria, un comando a la vez. Los comandos son tan generales que el programa de este libro no contiene nada más. ⟦CODE_0006⟧ es su descendiente más grande: el lenguaje de comandos de ⟦CODE_0007⟧. Añade registros, marcas, ⟦CODE_0008⟧ y la barra."
+msgstr "Entradas: [⟦CODE_0001⟧](⟦DEST_0002⟧) (el búfer es la máquina) y [⟦CODE_0003⟧](⟦DEST_0004⟧) (un programa que puedes editar). ⟦CODE_0005⟧ es el editor de líneas original de Unix, de 1969 a 1971. Le indicas qué líneas (una *dirección*) y qué hacer con ellas (un *comando*). No tiene pantalla. Todo lo que hace con un archivo lo hace sobre un **búfer** de líneas en memoria, un comando a la vez. Los comandos son tan generales que el programa de este libro no contiene nada más. ⟦CODE_0006⟧ es su descendiente más grande: el lenguaje de comandos de ⟦CODE_0007⟧. Añade registros, marcas, ⟦CODE_0008⟧ y la barra."
 
 #: lessons/languages/editors.md:5
 msgctxt "s-d54f537d20c2-0002"
@@ -23,291 +23,311 @@ msgid "For an advanced reading path with traces and experiments, see the [ed and
 msgstr "Para un recorrido avanzado de lectura con trazas y experimentos, consulta la [guía de estudio de ed y Ex](⟦DEST_0001⟧)."
 
 #: lessons/languages/editors.md:7
-msgctxt "s-8b85703e5e4a-0003"
+msgctxt "s-607cb983b9bc-0003"
+msgid "**After this lesson you can:**"
+msgstr "**Al terminar esta lección, podrás:**"
+
+#: lessons/languages/editors.md:9
+msgctxt "s-ff78b7d6a0be-0004"
+msgid "Trace an ed or Ex script as a series of rewrites of the buffer."
+msgstr "Trazar un script de ed o de Ex como una serie de reescrituras del búfer."
+
+#: lessons/languages/editors.md:10
+msgctxt "s-fc963a4fc040-0005"
+msgid "Explain how lines of text and marks serve as state, such as a unary counter."
+msgstr "Explicar cómo las líneas de texto y las marcas sirven de estado, por ejemplo en un contador unario."
+
+#: lessons/languages/editors.md:11
+msgctxt "s-690642c7bda1-0006"
+msgid "Explain why a register that runs data is ⟦CODE_0001⟧, and why the script depends on the exact positions of lines."
+msgstr "Explicar por qué un registro que ejecuta datos es ⟦CODE_0001⟧, y por qué el script depende de las posiciones exactas de las líneas."
+
+#: lessons/languages/editors.md:13
+msgctxt "s-8b85703e5e4a-0007"
 msgid "What makes ed special"
 msgstr "Qué hace especial a ed"
 
-#: lessons/languages/editors.md:9
-msgctxt "s-b2ff52136de5-0004"
+#: lessons/languages/editors.md:15
+msgctxt "s-b2ff52136de5-0008"
 msgid "⟦SEP_0001⟧ Feature ⟦SEP_0002⟧ What it teaches ⟦SEP_0003⟧"
 msgstr "⟦SEP_0001⟧ Característica ⟦SEP_0002⟧ Qué enseña ⟦SEP_0003⟧"
 
-#: lessons/languages/editors.md:11
-msgctxt "s-3bbae9c3bda9-0005"
+#: lessons/languages/editors.md:17
+msgctxt "s-3bbae9c3bda9-0009"
 msgid "⟦SEP_0006⟧ Addresses: ⟦CODE_0001⟧, ⟦CODE_0002⟧, ⟦CODE_0003⟧, ⟦CODE_0004⟧, ⟦CODE_0005⟧ ⟦SEP_0007⟧ A line is reached by number, by position or by pattern. An address is a reference into the data, as a pointer or an index is. ⟦SEP_0008⟧"
 msgstr "⟦SEP_0006⟧ Direcciones: ⟦CODE_0001⟧, ⟦CODE_0002⟧, ⟦CODE_0003⟧, ⟦CODE_0004⟧, ⟦CODE_0005⟧ ⟦SEP_0007⟧ Se llega a una línea por número, posición o patrón. Una dirección es una referencia a los datos, como un puntero o un índice. ⟦SEP_0008⟧"
 
-#: lessons/languages/editors.md:12
-msgctxt "s-87ccb911baec-0006"
-msgid "⟦SEP_0002⟧ ⟦CODE_0001⟧ ⟦SEP_0003⟧ Substitution is a conditional rewrite. If the pattern matches, the text changes. If not, nothing happens. ⟦SEP_0004⟧"
-msgstr "⟦SEP_0002⟧ ⟦CODE_0001⟧ ⟦SEP_0003⟧ La sustitución es una reescritura condicional. Si el patrón coincide, el texto cambia. Si no, no pasa nada. ⟦SEP_0004⟧"
+#: lessons/languages/editors.md:18
+msgctxt "s-cb6f961ff85c-0010"
+msgid "⟦SEP_0004⟧ ⟦CODE_0001⟧ ⟦SEP_0005⟧ Substitution is a conditional rewrite. If the pattern matches, the text changes. If not, ⟦CODE_0002⟧ reports an error (⟦CODE_0003⟧), which stops a script. ⟦SEP_0006⟧"
+msgstr "⟦SEP_0004⟧ ⟦CODE_0001⟧ ⟦SEP_0005⟧ La sustitución es una reescritura condicional. Si el patrón coincide, el texto cambia. Si no, ⟦CODE_0002⟧ informa de un error (⟦CODE_0003⟧), que detiene un script. ⟦SEP_0006⟧"
 
-#: lessons/languages/editors.md:13
-msgctxt "s-9095b1722841-0007"
+#: lessons/languages/editors.md:19
+msgctxt "s-9095b1722841-0011"
 msgid "⟦SEP_0002⟧ ⟦CODE_0001⟧ ⟦SEP_0003⟧ The global command marks every line that matches, then runs the commands for each one, in order. It is the only loop ed has. ⟦SEP_0004⟧"
 msgstr "⟦SEP_0002⟧ ⟦CODE_0001⟧ ⟦SEP_0003⟧ El comando global marca cada línea que coincide y luego ejecuta los comandos para cada una, en orden. Es el único bucle de ed. ⟦SEP_0004⟧"
 
-#: lessons/languages/editors.md:14
-msgctxt "s-0d7e13605312-0008"
+#: lessons/languages/editors.md:20
+msgctxt "s-0d7e13605312-0012"
 msgid "⟦SEP_0005⟧ ⟦CODE_0001⟧, ⟦CODE_0002⟧, ⟦CODE_0003⟧, ⟦CODE_0004⟧ ⟦SEP_0006⟧ Copy, move, join and delete whole lines: ed's way to build and tear down data. ⟦SEP_0007⟧"
 msgstr "⟦SEP_0005⟧ ⟦CODE_0001⟧, ⟦CODE_0002⟧, ⟦CODE_0003⟧, ⟦CODE_0004⟧ ⟦SEP_0006⟧ Copiar, mover, unir y borrar líneas completas: la forma en que ed construye y deshace datos. ⟦SEP_0007⟧"
 
-#: lessons/languages/editors.md:15
-msgctxt "s-e605bdc9e728-0009"
+#: lessons/languages/editors.md:21
+msgctxt "s-e605bdc9e728-0013"
 msgid "⟦SEP_0001⟧ No arithmetic and no variables ⟦SEP_0002⟧ Numbers must be written as text. In the entry they are rows of marks. ⟦SEP_0003⟧"
 msgstr "⟦SEP_0001⟧ Sin aritmética ni variables ⟦SEP_0002⟧ Los números deben escribirse como texto. En la entrada son filas de marcas. ⟦SEP_0003⟧"
 
-#: lessons/languages/editors.md:17
-msgctxt "s-34eada1921b1-0010"
+#: lessons/languages/editors.md:23
+msgctxt "s-34eada1921b1-0014"
 msgid "The buffer is the machine"
 msgstr "El búfer es la máquina"
 
-#: lessons/languages/editors.md:19
-msgctxt "s-cc9cfaabc50d-0011"
-msgid "Behold the monstrosity"
-msgstr "Contempla la monstruosidad"
-
 #: lessons/languages/editors.md:25
-msgctxt "s-52dc4bbecc26-0012"
+msgctxt "s-cc9cfaabc50d-0015"
+msgid "Behold the monstrosity"
+msgstr "Contempla el engendro"
+
+#: lessons/languages/editors.md:31
+msgctxt "s-52dc4bbecc26-0016"
 msgid "Seventy lines of ed commands. A launcher that supplies five random digits and stores the answer. All the computing is the editor changing text."
 msgstr "Setenta líneas de comandos de ed. Un lanzador que proporciona cinco dígitos aleatorios y guarda la respuesta. Todo el cómputo consiste en que el editor cambia texto."
 
-#: lessons/languages/editors.md:27
-msgctxt "s-415f5fa29cf9-0013"
+#: lessons/languages/editors.md:33
+msgctxt "s-415f5fa29cf9-0017"
 msgid "How the hell does that work?"
 msgstr "¿Cómo demonios funciona eso?"
 
-#: lessons/languages/editors.md:29
-msgctxt "s-7837f7660777-0014"
+#: lessons/languages/editors.md:35
+msgctxt "s-7837f7660777-0018"
 msgid "**The category order is addressing.** ⟦CODE_0001⟧ puts a name on line 1, ⟦CODE_0002⟧ on line 2."
 msgstr "**El orden de las categorías es el direccionamiento.** ⟦CODE_0001⟧ coloca un nombre en la línea 1 y ⟦CODE_0002⟧ en la línea 2."
 
-#: lessons/languages/editors.md:30
-msgctxt "s-074170cd05a4-0015"
+#: lessons/languages/editors.md:36
+msgctxt "s-074170cd05a4-0019"
 msgid "**A rewrite table does the lookup.** There are ten rules, ⟦CODE_0001⟧ and nine more. A digit becomes that many marks."
 msgstr "**Una tabla de reescritura hace la búsqueda.** Hay diez reglas: ⟦CODE_0001⟧ y nueve más. Un dígito se convierte en esa cantidad de marcas."
 
-#: lessons/languages/editors.md:31
-msgctxt "s-150ec52bebf6-0016"
+#: lessons/languages/editors.md:37
+msgctxt "s-150ec52bebf6-0020"
 msgid "**A marker seeds the ledger.** ⟦CODE_0001⟧ supplies the zero total above the first card. After the pass, ⟦CODE_0002⟧ removes that marker from the output."
-msgstr "**Un marcador inicia el registro.** ⟦CODE_0001⟧ aporta el total cero encima de la primera tarjeta. Después de la pasada, ⟦CODE_0002⟧ elimina ese marcador de la salida."
+msgstr "**Un marcador inicia el libro mayor.** ⟦CODE_0001⟧ aporta el total cero encima de la primera tarjeta. Después de la pasada, ⟦CODE_0002⟧ elimina ese marcador de la salida."
 
-#: lessons/languages/editors.md:32
-msgctxt "s-1ceec3e945a7-0017"
+#: lessons/languages/editors.md:38
+msgctxt "s-1ceec3e945a7-0021"
 msgid "**Adding is writing marks side by side.** ⟦CODE_0001⟧ copies the line above (the total so far), ⟦CODE_0002⟧ joins it to the card and one ⟦CODE_0003⟧ puts the two sets of marks together."
 msgstr "**Sumar es escribir marcas una al lado de otra.** ⟦CODE_0001⟧ copia la línea anterior (el total acumulado), ⟦CODE_0002⟧ la une a la tarjeta y un ⟦CODE_0003⟧ junta ambos grupos de marcas."
 
-#: lessons/languages/editors.md:33
-msgctxt "s-fd3a4dd35d2b-0018"
+#: lessons/languages/editors.md:39
+msgctxt "s-fd3a4dd35d2b-0022"
 msgid "**A failed ⟦CODE_0001⟧ is an ⟦CODE_0002⟧.** Inside a global command it does nothing, and does not stop the list. So each substitution means \"if the line looks like this, rewrite it\"."
 msgstr "**Un ⟦CODE_0001⟧ fallido es un ⟦CODE_0002⟧.** Dentro de un comando global no hace nada ni detiene la lista. Así, cada sustitución significa \"si la línea tiene esta forma, reescríbela\"."
 
-#: lessons/languages/editors.md:34
-msgctxt "s-b17632e0fbba-0019"
+#: lessons/languages/editors.md:40
+msgctxt "s-b17632e0fbba-0023"
 msgid "**The stop rule is a regular expression.** ⟦CODE_0001⟧ is \"41 or more marks\". The bar before the marks becomes a bang, and the next card sees the bang and turns into a ⟦CODE_0002⟧ line."
 msgstr "**La regla de parada es una expresión regular.** ⟦CODE_0001⟧ significa \"41 o más marcas\". La barra antes de las marcas se convierte en un signo de exclamación. La siguiente tarjeta ve el signo y se convierte en una línea ⟦CODE_0002⟧."
 
-#: lessons/languages/editors.md:36
-msgctxt "s-4fe4a632eb43-0020"
+#: lessons/languages/editors.md:42
+msgctxt "s-4fe4a632eb43-0024"
 msgid "The [README](⟦DEST_0001⟧) has the full table."
 msgstr "El [README](⟦DEST_0001⟧) contiene la tabla completa."
 
-#: lessons/languages/editors.md:38
-msgctxt "s-4558ac37c649-0021"
+#: lessons/languages/editors.md:44
+msgctxt "s-4558ac37c649-0025"
 msgid "**A rewrite system with a different control.** [⟦CODE_0001⟧](⟦DEST_0002⟧) also rewrites text, but sed has a branch command and can loop until no rule applies. ed cannot. Its only repeat is ⟦CODE_0003⟧, and its only choice is a substitution that may not match."
 msgstr "**Un sistema de reescritura con otro control.** [⟦CODE_0001⟧](⟦DEST_0002⟧) también reescribe texto, pero sed tiene un comando de rama. Puede ejecutar un bucle hasta que ninguna regla se aplique. ed no puede. Su única repetición es ⟦CODE_0003⟧ y su única elección es una sustitución que puede no encontrar coincidencia."
 
-#: lessons/languages/editors.md:40
-msgctxt "s-d2bbf037de84-0022"
+#: lessons/languages/editors.md:46
+msgctxt "s-d2bbf037de84-0026"
 msgid "What did we just learn?"
 msgstr "¿Qué acabamos de aprender?"
 
-#: lessons/languages/editors.md:42
-msgctxt "s-a0ef28188691-0023"
+#: lessons/languages/editors.md:48
+msgctxt "s-a0ef28188691-0027"
 msgid "**Numbers can be text.** Unary marks make addition a matter of concatenation. The price is the length of the string."
 msgstr "**Los números pueden ser texto.** Las marcas unarias hacen que la suma sea una concatenación. El precio es la longitud de la cadena de texto."
 
-#: lessons/languages/editors.md:43
-msgctxt "s-492a7228c672-0024"
+#: lessons/languages/editors.md:49
+msgctxt "s-492a7228c672-0028"
 msgid "**A guard is a conditional.** \"Rewrite only if it matches\" is ⟦CODE_0001⟧ in a language that has none."
 msgstr "**Una guarda es una condición.** \"Reescribe solo si hay coincidencia\" es ⟦CODE_0001⟧ en un lenguaje que carece de ella."
 
-#: lessons/languages/editors.md:44
-msgctxt "s-c2f6e406c25a-0025"
+#: lessons/languages/editors.md:50
+msgctxt "s-c2f6e406c25a-0029"
 msgid "**Data can carry control.** A bar or a bang in a line says whether the machine is still running. The state travels with the data."
 msgstr "**Los datos pueden llevar el control.** Una barra o un signo de exclamación en una línea indica si la máquina sigue en ejecución. El estado viaja con los datos."
 
-#: lessons/languages/editors.md:45
-msgctxt "s-17e56ecc2219-0026"
+#: lessons/languages/editors.md:51
+msgctxt "s-17e56ecc2219-0030"
 msgid "**Standards and implementations differ.** busybox ed is an ⟦CODE_0001⟧, and it cannot run this program: no ⟦CODE_0002⟧, no ⟦CODE_0003⟧, no ⟦CODE_0004⟧, no ⟦CODE_0005⟧ and no empty match."
 msgstr "**Las normas y las implementaciones difieren.** busybox ed es un ⟦CODE_0001⟧ y no puede ejecutar este programa: no tiene ⟦CODE_0002⟧, ⟦CODE_0003⟧, ⟦CODE_0004⟧, ⟦CODE_0005⟧ ni coincidencia vacía."
 
-#: lessons/languages/editors.md:46
-msgctxt "s-93353dceb115-0027"
+#: lessons/languages/editors.md:52
+msgctxt "s-93353dceb115-0031"
 msgid "**A wall is a result.** Nested ⟦CODE_0001⟧ is refused. A blank line is a command. We kept a test for each."
 msgstr "**Un obstáculo es un resultado.** Se rechaza ⟦CODE_0001⟧ anidado. Una línea vacía es un comando. Conservamos una prueba para cada caso."
 
-#: lessons/languages/editors.md:48
-msgctxt "s-8fb289b86805-0028"
+#: lessons/languages/editors.md:54
+msgctxt "s-8fb289b86805-0032"
 msgid "Tags: the commands ⟦CODE_0001⟧, ⟦CODE_0002⟧, ⟦CODE_0003⟧, ⟦CODE_0004⟧, ⟦CODE_0005⟧ and ⟦CODE_0006⟧ are in POSIX. That a failed ⟦CODE_0007⟧ inside ⟦CODE_0008⟧ is silent is **accidentally exploited** knowledge: GNU ed 1.20.1 does it, and its manual does not say so. ⟦CODE_0009⟧ comments are a GNU extension."
 msgstr "Etiquetas: los comandos ⟦CODE_0001⟧, ⟦CODE_0002⟧, ⟦CODE_0003⟧, ⟦CODE_0004⟧, ⟦CODE_0005⟧ y ⟦CODE_0006⟧ están en POSIX. Que un ⟦CODE_0007⟧ fallido dentro de ⟦CODE_0008⟧ sea silencioso es conocimiento **aprovechado por accidente**: GNU ed 1.20.1 lo hace y su manual no lo dice. Los comentarios ⟦CODE_0009⟧ son una extensión de GNU."
 
-#: lessons/languages/editors.md:50
-msgctxt "s-299b7a6f9cbe-0029"
+#: lessons/languages/editors.md:56
+msgctxt "s-299b7a6f9cbe-0033"
 msgid "Do this in production and you're fired"
-msgstr "Haz esto en producción y estás despedido"
+msgstr "Haz esto en producción y te despiden"
 
-#: lessons/languages/editors.md:52
-msgctxt "s-c44765905045-0030"
+#: lessons/languages/editors.md:58
+msgctxt "s-c44765905045-0034"
 msgid "**Unary does not scale.** One million is a million characters."
 msgstr "**El sistema unario no escala.** Un millón es un millón de caracteres."
 
-#: lessons/languages/editors.md:53
-msgctxt "s-38cb53c4fcfb-0031"
+#: lessons/languages/editors.md:59
+msgctxt "s-38cb53c4fcfb-0035"
 msgid "**The program depends on positions.** One extra line between a card and its ledger breaks every total."
-msgstr "**El programa depende de las posiciones.** Una línea de más entre una tarjeta y su libro de cuentas arruina todos los totales."
+msgstr "**El programa depende de las posiciones.** Una línea de más entre una tarjeta y su libro mayor arruina todos los totales."
 
-#: lessons/languages/editors.md:54
-msgctxt "s-d3ae7a851aeb-0032"
+#: lessons/languages/editors.md:60
+msgctxt "s-d3ae7a851aeb-0036"
 msgid "**Nobody can debug ten rewrite rules by eye.** The entry has a test that compares it with a short model."
 msgstr "**Nadie puede depurar diez reglas de reescritura a simple vista.** La entrada tiene una prueba que la compara con un modelo breve."
 
-#: lessons/languages/editors.md:56
-msgctxt "s-4c934f8259c1-0033"
+#: lessons/languages/editors.md:62
+msgctxt "s-4c934f8259c1-0037"
 msgid "Legitimate uses: ⟦CODE_0001⟧ and ⟦CODE_0002⟧ in scripts for exact, scriptable edits (⟦CODE_0003⟧), such as a build step that must change one line of a config file."
 msgstr "Usos legítimos: ⟦CODE_0001⟧ y ⟦CODE_0002⟧ en scripts para hacer ediciones exactas y automatizables (⟦CODE_0003⟧). Por ejemplo, un paso de compilación que debe cambiar una línea de un archivo de configuración."
 
-#: lessons/languages/editors.md:58
-msgctxt "s-5e3bcdfbf845-0034"
+#: lessons/languages/editors.md:64
+msgctxt "s-5e3bcdfbf845-0038"
 msgid "Now break it yourself"
 msgstr "Ahora rómpelo tú"
 
-#: lessons/languages/editors.md:60
-msgctxt "s-685ffb89e6ee-0035"
+#: lessons/languages/editors.md:66
+msgctxt "s-685ffb89e6ee-0039"
 msgid "See [exercise B18](⟦DEST_0001⟧)."
 msgstr "Consulta el [ejercicio B18](⟦DEST_0001⟧)."
 
-#: lessons/languages/editors.md:62
-msgctxt "s-d76e82c036b5-0036"
+#: lessons/languages/editors.md:68
+msgctxt "s-d76e82c036b5-0040"
 msgid "A program you can edit"
 msgstr "Un programa que puedes editar"
 
-#: lessons/languages/editors.md:64
-msgctxt "s-cc9cfaabc50d-0037"
-msgid "Behold the monstrosity"
-msgstr "Contempla la monstruosidad"
-
 #: lessons/languages/editors.md:70
-msgctxt "s-6ce41c867572-0038"
+msgctxt "s-cc9cfaabc50d-0041"
+msgid "Behold the monstrosity"
+msgstr "Contempla el engendro"
+
+#: lessons/languages/editors.md:76
+msgctxt "s-6ce41c867572-0042"
 msgid "A script of about 100 lines, most of it a table of sixty numbered lines. The program itself is **one line of text**."
 msgstr "Un script de unas 100 líneas, en su mayoría una tabla de sesenta líneas numeradas. El programa en sí es **una línea de texto**."
 
-#: lessons/languages/editors.md:72
-msgctxt "s-415f5fa29cf9-0039"
+#: lessons/languages/editors.md:78
+msgctxt "s-415f5fa29cf9-0043"
 msgid "How the hell does that work?"
 msgstr "¿Cómo demonios funciona eso?"
 
-#: lessons/languages/editors.md:74
-msgctxt "s-5e14769957a1-0040"
+#: lessons/languages/editors.md:80
+msgctxt "s-5e14769957a1-0044"
 msgid "**A mark is a register.** ⟦CODE_0001⟧ puts a mark on a line. ⟦CODE_0002⟧ moves it seventeen lines down. That is ⟦CODE_0003⟧."
 msgstr "**Una marca es un registro.** ⟦CODE_0001⟧ pone una marca en una línea. ⟦CODE_0002⟧ la mueve diecisiete líneas hacia abajo. Eso es ⟦CODE_0003⟧."
 
-#: lessons/languages/editors.md:75
-msgctxt "s-f5d9a5aacfcb-0041"
+#: lessons/languages/editors.md:81
+msgctxt "s-f5d9a5aacfcb-0045"
 msgid "**The tape is the number line.** Sixty lines, each ⟦CODE_0001⟧. Where the mark stands *is* the running total, and the text of the line is that total as digits."
-msgstr "**La cinta es la recta numérica.** Sesenta líneas, cada una ⟦CODE_0001⟧. La posición de la marca *es* el total acumulado; el texto de la línea expresa ese total en cifras."
+msgstr "**La cinta es la recta numérica.** Sesenta líneas, cada una de la forma ⟦CODE_0001⟧. La posición de la marca *es* el total acumulado; el texto de la línea expresa ese total en cifras."
 
-#: lessons/languages/editors.md:76
-msgctxt "s-b179bb728aca-0042"
+#: lessons/languages/editors.md:82
+msgctxt "s-b179bb728aca-0046"
 msgid "**The program writes its own command.** A substitution turns the card ⟦CODE_0001⟧ into the text ⟦CODE_0002⟧. The program copies that text into a register and runs it with ⟦CODE_0003⟧."
 msgstr "**El programa escribe su propio comando.** Una sustitución convierte la tarjeta ⟦CODE_0001⟧ en el texto ⟦CODE_0002⟧. El programa copia ese texto en un registro y lo ejecuta con ⟦CODE_0003⟧."
 
-#: lessons/languages/editors.md:77
-msgctxt "s-570073fe400c-0043"
+#: lessons/languages/editors.md:83
+msgctxt "s-570073fe400c-0047"
 msgid "**The loop is a register that runs itself.** The program copies the numbered tape line to the end of the buffer, strips the digits and following space with ⟦CODE_0001⟧ and yanks just the instruction into register ⟦CODE_0002⟧. Up to 40 it is ⟦CODE_0003⟧, which is the program again. Above 40 it is a quote mark, which is a comment, so nothing runs."
 msgstr "**El bucle es un registro que se ejecuta a sí mismo.** El programa copia la línea numerada de la cinta al final del búfer. Elimina las cifras y el espacio siguiente con ⟦CODE_0001⟧ y copia solo la instrucción al registro ⟦CODE_0002⟧. Con un total de exactamente 40 o menos es ⟦CODE_0003⟧, que es el programa otra vez. Con más de 40 es una comilla, que indica un comentario, así que no se ejecuta nada."
 
-#: lessons/languages/editors.md:78
-msgctxt "s-8fe41c100843-0044"
+#: lessons/languages/editors.md:84
+msgctxt "s-8fe41c100843-0048"
 msgid "**Nothing in the program says 40.** The limit is where ⟦CODE_0001⟧ stops on the tape."
 msgstr "**Nada en el programa dice 40.** El límite es donde ⟦CODE_0001⟧ se detiene en la cinta."
 
-#: lessons/languages/editors.md:80
-msgctxt "s-e6ffd666adf4-0045"
+#: lessons/languages/editors.md:86
+msgctxt "s-e6ffd666adf4-0049"
 msgid "The [README](⟦DEST_0001⟧) has the step table, the comparison with the ed entry and the five places where nvi and Vim disagree."
 msgstr "El [README](⟦DEST_0001⟧) tiene la tabla de pasos, la comparación con la entrada de ed y los cinco puntos en los que nvi y Vim discrepan."
 
-#: lessons/languages/editors.md:82
-msgctxt "s-d2bbf037de84-0046"
+#: lessons/languages/editors.md:88
+msgctxt "s-d2bbf037de84-0050"
 msgid "What did we just learn?"
 msgstr "¿Qué acabamos de aprender?"
 
-#: lessons/languages/editors.md:84
-msgctxt "s-817e6d355299-0047"
+#: lessons/languages/editors.md:90
+msgctxt "s-817e6d355299-0051"
 msgid "**Code is text, so it can be built.** A program can write a command as a string and run it. That is ⟦CODE_0001⟧."
 msgstr "**El código es texto, así que se puede construir.** Un programa puede escribir un comando como cadena de texto y ejecutarlo. Eso es ⟦CODE_0001⟧."
 
-#: lessons/languages/editors.md:85
-msgctxt "s-788415d04452-0048"
+#: lessons/languages/editors.md:91
+msgctxt "s-788415d04452-0052"
 msgid "**Editor state is state.** The current line, the marks and the registers are memory, outside the text of the buffer."
 msgstr "**El estado del editor es estado.** La línea actual, las marcas y los registros son memoria fuera del texto del búfer."
 
-#: lessons/languages/editors.md:86
-msgctxt "s-8b073f4cb4c8-0049"
+#: lessons/languages/editors.md:92
+msgctxt "s-8b073f4cb4c8-0053"
 msgid "**A jump table is data.** The next step is looked up by address, in a table, and the table holds the stop rule."
 msgstr "**Una tabla de saltos es dato.** El siguiente paso se busca por dirección en una tabla; la tabla contiene la regla de parada."
 
-#: lessons/languages/editors.md:87
-msgctxt "s-5bc98e5c2069-0050"
+#: lessons/languages/editors.md:93
+msgctxt "s-5bc98e5c2069-0054"
 msgid "**There is no one Ex.** nvi and Vim disagree on register order, nested global commands, printing, errors and backward ranges. The program was written around all five."
 msgstr "**No hay un solo Ex.** nvi y Vim discrepan en el orden de los registros, los comandos globales anidados, la impresión, los errores y los rangos inversos. El programa se escribió teniendo en cuenta los cinco."
 
-#: lessons/languages/editors.md:88
-msgctxt "s-657d52a19381-0051"
+#: lessons/languages/editors.md:94
+msgctxt "s-657d52a19381-0055"
 msgid "**Batch is not interactive.** The same commands, with no one watching, must be right the first time."
 msgstr "**El procesamiento por lotes no es interactivo.** Los mismos comandos deben ser correctos al primer intento, sin nadie que los observe."
 
-#: lessons/languages/editors.md:90
-msgctxt "s-67a057aabe44-0052"
+#: lessons/languages/editors.md:96
+msgctxt "s-67a057aabe44-0056"
 msgid "Tags: the commands ⟦CODE_0001⟧, ⟦CODE_0002⟧, ⟦CODE_0003⟧, ⟦CODE_0004⟧, ⟦CODE_0005⟧, ⟦CODE_0006⟧, the bar and the ⟦CODE_0007⟧ comment are **guaranteed** by POSIX for Ex. The evidence is the specification. That the program runs the same on nvi 1.81.6 and Vim 9.1 is **implementation-permitted**: the check covered those two implementations."
 msgstr "Etiquetas: POSIX para Ex establece como **garantizado** el comportamiento de los comandos ⟦CODE_0001⟧, ⟦CODE_0002⟧, ⟦CODE_0003⟧, ⟦CODE_0004⟧, ⟦CODE_0005⟧, ⟦CODE_0006⟧, la barra y el comentario ⟦CODE_0007⟧. La evidencia es la especificación. Que el programa se ejecute igual en nvi 1.81.6 y Vim 9.1 es **permitido por la implementación**: la comprobación cubrió esas dos implementaciones."
 
-#: lessons/languages/editors.md:92
-msgctxt "s-299b7a6f9cbe-0053"
+#: lessons/languages/editors.md:98
+msgctxt "s-299b7a6f9cbe-0057"
 msgid "Do this in production and you're fired"
-msgstr "Haz esto en producción y estás despedido"
+msgstr "Haz esto en producción y te despiden"
 
-#: lessons/languages/editors.md:94
-msgctxt "s-2b7ce5c2f6cc-0054"
+#: lessons/languages/editors.md:100
+msgctxt "s-2b7ce5c2f6cc-0058"
 msgid "**A register that runs data is ⟦CODE_0001⟧.** If the tape came from a stranger, the stranger would write your program. Here the tape is fixed, and the digits are checked before they get anywhere near a command."
 msgstr "**Un registro que ejecuta datos es ⟦CODE_0001⟧.** Si la cinta viniera de un desconocido, ese desconocido escribiría tu programa. Aquí la cinta es fija y se comprueban los dígitos antes de que se acerquen a un comando."
 
-#: lessons/languages/editors.md:95
-msgctxt "s-78b12ea0393f-0055"
+#: lessons/languages/editors.md:101
+msgctxt "s-78b12ea0393f-0059"
 msgid "**Marks are fragile.** A mark on a deleted line is gone, and so is your counter."
 msgstr "**Las marcas son frágiles.** Una marca en una línea eliminada desaparece, al igual que tu contador."
 
-#: lessons/languages/editors.md:96
-msgctxt "s-7ac6b6e0d80a-0056"
+#: lessons/languages/editors.md:102
+msgctxt "s-7ac6b6e0d80a-0060"
 msgid "**The script depends on the Ex you have.** A script that works in one may not work in the other. Test with both."
 msgstr "**El script depende de la versión de Ex que tengas.** Un script que funciona en una puede no funcionar en la otra. Prueba con ambas."
 
-#: lessons/languages/editors.md:98
-msgctxt "s-c8d56438423f-0057"
+#: lessons/languages/editors.md:104
+msgctxt "s-c8d56438423f-0061"
 msgid "Legitimate uses: ⟦CODE_0001⟧ in scripts for exact edits, and registers as a small macro system for repeated edits in ⟦CODE_0002⟧."
 msgstr "Usos legítimos: ⟦CODE_0001⟧ en scripts para hacer ediciones exactas y registros como un pequeño sistema de macros para ediciones repetidas en ⟦CODE_0002⟧."
 
-#: lessons/languages/editors.md:100
-msgctxt "s-5e3bcdfbf845-0058"
+#: lessons/languages/editors.md:106
+msgctxt "s-5e3bcdfbf845-0062"
 msgid "Now break it yourself"
 msgstr "Ahora rómpelo tú"
 
-#: lessons/languages/editors.md:102
-msgctxt "s-8dbc9fe7935d-0059"
+#: lessons/languages/editors.md:108
+msgctxt "s-8dbc9fe7935d-0063"
 msgid "See [exercise B19](⟦DEST_0001⟧)."
 msgstr "Mira el [ejercicio B19](⟦DEST_0001⟧)."
 
-#: lessons/languages/editors.md:153
-msgctxt "s-ac0e260e97bf-0060"
+#: lessons/languages/editors.md:159
+msgctxt "s-ac0e260e97bf-0064"
 msgid "Computer science behind this page"
 msgstr "La informática detrás de esta página"
