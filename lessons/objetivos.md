@@ -42,7 +42,7 @@ Cada entrada rara te obliga a nombrar la máquina que se esconde dentro de un le
 | LINQ | Una consulta perezosa cuyo `Single()` final demanda su evaluación | Una suma acumulada hasta el día actual recalculada en cada `where`, y la base de datos; sin variable acumuladora | [csharp-linq-xaml](lenguajes/csharp-linq-xaml.md#la-ejecución-diferida-y-el-truco-de-convertir-void-en-valor) |
 | m4 | Una máquina que reescanea texto | El flujo de entrada de datos: todo el texto de macros sin leer | [m4](lenguajes/m4.md#un-bucle-hecho-de-reescaneo) |
 | PCRE2 | Una búsqueda con retroceso y ganchos | Una struct de C que nunca retrocede | [regex](lenguajes/regex.md#pcre2-los-callouts-como-conjunto-de-instrucciones) |
-| pcre2grep | Una búsqueda con retroceso que ejecuta un programa por cada callout | Filas de SQLite y el código de salida de cada callout | [regex](lenguajes/regex.md#pcre2grep-códigos-de-salida-como-flujo-de-control) |
+| pcre2grep | Una búsqueda con retroceso que ejecuta un programa por cada callout | Filas de SQLite y el código de salida de cada callout | [regex](lenguajes/regex.md#pcre2grep-estados-de-salida-como-flujo-de-control) |
 | Perl | Una búsqueda con retroceso y ganchos | Variables `local` que se deshacen (los efectos no) | [regex](lenguajes/regex.md#perl-código-dentro-de-la-coincidencia) |
 | POSIX find | Un recorrido de árbol que hace crecer el árbol que recorre | La ruta desde el directorio de inicio hasta el directorio que se visita | [find](lenguajes/find.md) |
 | Python | Una función que `iter` llama hasta que devuelve el valor centinela `False` | Atributos de un objeto de estado que se pasa a la lambda | [csharp-linq-xaml](lenguajes/csharp-linq-xaml.md#las-adaptaciones-de-una-sola-sentencia-mismo-truco-distinta-maquinaria) |

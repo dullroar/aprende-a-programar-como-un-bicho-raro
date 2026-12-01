@@ -140,7 +140,7 @@ emit generate
 | --- | --- | --- |
 | `emit()` llama a los escuchadores de eventos de forma síncrona, en orden de registro, antes de regresar | **garantizado** | Comportamiento documentado de Node.js. |
 | `emit('error', e)` sin un escuchador de eventos de `error` lanza `e` | **garantizado** | Está documentado. El programa lo convierte en `failed`. |
-| `setImmediate` ejecuta su retrollamada en un turno posterior | **garantizado** | Programación documentada. |
+| `setImmediate` ejecuta su retrollamada en un turno posterior | **garantizado** | Planificación documentada. |
 | `node:sqlite` es síncrono | **permitido por la implementación** | Una propiedad del módulo integrado. La garantía de `card-saved` depende de ella. |
 | tar ejecuta una retrollamada por registro escrito e ignora su estado de salida | **permitido por la implementación** (la retrollamada) y **aprovechado por accidente** (el estado de salida) | Opción documentada de GNU; el comportamiento del estado de salida se observó. |
 | SQLite limita la recursión de los disparadores (1000 por defecto) | **garantizado** | El reto necesita de 3 a 5. |

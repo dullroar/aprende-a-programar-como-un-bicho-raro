@@ -12,7 +12,7 @@ Las guías están escritas a mano. Empezaron con una guía de estudio de COBOL d
 
 Cada guía tiene las mismas once secciones, así que encuentras cada cosa siempre en el mismo lugar:
 
-1. **Para qué sirve esta guía**: de tres a seis resultados de aprendizaje, y lo que queda fuera del ámbito de la guía.
+1. **Para qué sirve esta guía**: de tres a seis resultados de aprendizaje, y lo que queda fuera del alcance de la guía.
 2. **Antes de empezar**: el modelo de seguridad (datos ficticios marcados con **DEMO ONLY**, revisión del código y ejecución previa en el entorno aislado), la regla de predicción y el vocabulario.
 3. **El reto compartido**: la [especificación de la tarjeta de horas](../introduccion.md#qué-hace-el-reto) y cómo se comportan las entradas de esta guía. Una ejecución conforme conserva la **primera tarjeta que lleva el total a más de 40**, así que un total de exactamente 40 continúa. Comprueba por separado la parada, el almacenamiento y la salida.
 4. **La máquina que hay que identificar**: lo que se repite, dónde vive el estado, lo que hace avanzar el paso siguiente, qué lo detiene y qué efectos se confirman.

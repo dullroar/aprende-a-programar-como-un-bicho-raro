@@ -380,7 +380,7 @@ msgstr "⟦SEP_0005⟧ ⟦CODE_0001⟧ sin un escuchador de eventos de ⟦CODE_0
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:143
 msgctxt "s-af5c54dc0e75-0070"
 msgid "⟦SEP_0002⟧ ⟦CODE_0001⟧ runs its callback on a later turn ⟦SEP_0003⟧ **guaranteed** ⟦SEP_0004⟧ Documented scheduling. ⟦SEP_0005⟧"
-msgstr "⟦SEP_0002⟧ ⟦CODE_0001⟧ ejecuta su retrollamada en un turno posterior ⟦SEP_0003⟧ **garantizado** ⟦SEP_0004⟧ Programación documentada. ⟦SEP_0005⟧"
+msgstr "⟦SEP_0002⟧ ⟦CODE_0001⟧ ejecuta su retrollamada en un turno posterior ⟦SEP_0003⟧ **garantizado** ⟦SEP_0004⟧ Planificación documentada. ⟦SEP_0005⟧"
 
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:144
 msgctxt "s-a3a5f57c9988-0071"

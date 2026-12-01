@@ -180,7 +180,7 @@ msgstr "Haz esto en producción y te despiden"
 #: lessons/languages/find.md:59
 msgctxt "s-e7877eb380cf-0034"
 msgid "**A finished run leaves a path more than a hundred names deep.** The entry makes it in a scratch folder and removes the folder on exit, even on Ctrl-C."
-msgstr "**Una ejecución terminada deja una ruta con más de cien nombres de profundidad.** La entrada la crea en una carpeta temporal y elimina la carpeta al salir, incluso con Ctrl-C."
+msgstr "**Una ejecución terminada deja una ruta con más de cien nombres de profundidad.** La entrada la crea en un directorio temporal y elimina el directorio al salir, incluso con Ctrl-C."
 
 #: lessons/languages/find.md:60
 msgctxt "s-ce8d9697e284-0035"
