@@ -1,4 +1,4 @@
-# Guía de estudio de diseño comparado de máquinas
+# Guía de estudio de diseño comparativo de máquinas
 
 ## Para qué sirve esta guía
 
@@ -13,7 +13,7 @@ Cuando termines, deberías poder:
 5. Elegir, para una necesidad dada (facilidad de prueba, observabilidad, portabilidad), el diseño que mejor la satisface y decir cuál es su costo.
 6. Etiquetar cada afirmación con una de estas tres etiquetas: garantizado, permitido por la implementación o aprovechado por accidente.
 
-**Límites del alcance.** La guía compara, pero no vuelve a enseñar cada entrada. Usa hechos comprobados en las guías de lenguaje y en las guías de concepto. Sus fuentes son [Casos de estudio comparados](../../informatica/09-casos-de-estudio-comparativos.md) y [Patrones de solución](../../patrones.md).
+**Límites del alcance.** La guía compara, pero no vuelve a enseñar cada entrada. Usa hechos comprobados en las guías de lenguaje y en las guías de concepto. Sus fuentes son [Casos de estudio comparativos](../../informatica/09-casos-de-estudio-comparativos.md) y [Por patrón de solución](../../patrones.md).
 
 ## Antes de empezar
 
@@ -211,7 +211,7 @@ La clave `assurance` del README resume la dependencia más débil que necesita e
 - **Quién demanda el trabajo.** [Evaluación, demanda y pereza](evaluacion-demanda-y-pereza.md) desarrolla la columna "qué hace avanzar el paso siguiente".
 - **Qué confirma.** [Efectos, errores y confirmación](efectos-errores-y-confirmacion.md) desarrolla las últimas columnas.
 - **Qué se promete.** [Portabilidad, abstracción y costo](portabilidad-abstraccion-y-costo.md) desarrolla las etiquetas.
-- **En el libro.** [Casos de estudio comparados](../../informatica/09-casos-de-estudio-comparativos.md), con la tabla de todas las entradas de un vistazo, y [Patrones de solución](../../patrones.md), en particular [Estado de control fuera de las variables](../../patrones.md#el-estado-de-control-fuera-de-las-variables) y [Programas guardados como datos](../../patrones.md#programas-guardados-como-datos).
+- **En el libro.** [Casos de estudio comparativos](../../informatica/09-casos-de-estudio-comparativos.md), con la tabla de todas las entradas de un vistazo, y [Por patrón de solución](../../patrones.md), en particular [Estado de control fuera de las variables](../../patrones.md#el-estado-de-control-fuera-de-las-variables) y [Programas guardados como datos](../../patrones.md#programas-guardados-como-datos).
 
 ## Autoevaluación
 
@@ -224,7 +224,7 @@ Responde cada pregunta con tus propias palabras antes de leer el texto en cursiv
 
 ## Lecturas adicionales
 
-- [Casos de estudio comparados](../../informatica/09-casos-de-estudio-comparativos.md) (este libro): las tablas de papeles y la tabla de todas las entradas de un vistazo.
-- [Patrones de solución](../../patrones.md) (este libro): mecanismos agrupados entre lenguajes.
+- [Casos de estudio comparativos](../../informatica/09-casos-de-estudio-comparativos.md) (este libro): las tablas de papeles y la tabla de todas las entradas de un vistazo.
+- [Por patrón de solución](../../patrones.md) (este libro): mecanismos agrupados entre lenguajes.
 - [Completitud de Turing](https://es.wikipedia.org/wiki/Turing_completo) (Wikipedia): qué significa "puede expresar cualquier cómputo" y por qué muchos sistemas insólitos califican.
 - [Sistema de transiciones](https://en.wikipedia.org/wiki/Transition_system) (Wikipedia, en inglés): la lectura formal de "estado más paso permitido".

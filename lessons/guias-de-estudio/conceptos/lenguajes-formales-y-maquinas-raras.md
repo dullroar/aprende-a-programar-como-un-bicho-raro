@@ -13,7 +13,7 @@ Cuando termines, deberías poder:
 5. Decir qué no puede hacer cada máquina, con evidencia: el antiguo techo de cuatro nombres, la repetición contada que falta, el `Match` fallido de .NET que no expone nada.
 6. Etiquetar afirmaciones como garantizado, permitido por la implementación o aprovechado por accidente.
 
-**Límites del alcance.** La guía trata de la *relación entre una notación y la máquina que puede expresar*. No es un curso de teoría de autómatas: nombra los niveles y los usa. Su capítulo de origen es [Lenguajes formales como sustratos computacionales](../../informatica/05-lenguajes-formales-como-sustratos-de-computacion.md).
+**Límites del alcance.** La guía trata de la *relación entre una notación y la máquina que puede expresar*. No es un curso de teoría de autómatas: nombra los niveles y los usa. Su capítulo de origen es [Los lenguajes formales como sustratos de cómputo](../../informatica/05-lenguajes-formales-como-sustratos-de-computacion.md).
 
 ## Antes de empezar
 

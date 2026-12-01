@@ -145,7 +145,7 @@ La semilla 42 da `16 11 11 15 11`. Un `System.Random` con una semilla fija es un
 ```bash
 lessons/tools/run-in-sandbox.sh -e TRACE=1 src/regex-sed ./timecards.sh 2> trace.txt
 grep -c 'tot:' trace.txt                  # por ejemplo, 48 en una ejecución de tres tarjetas
-grep -E 'tot:#{41}' trace.txt | tail -1   # the final state: 41+ tally marks
+grep -E 'tot:#{41}' trace.txt | tail -1   # el estado final: 41+ marcas de conteo
 ```
 
 - El estado ocupa una línea, por ejemplo `run:... k:### rng:0110101000001111 cats:Programación,... tot: n: c:Reuniones`; `tot:` crece con marcas de conteo (`#`). En la ejecución de verificación hay unas 16 líneas por tarjeta, pero **varía** debido al rechazo.
@@ -327,7 +327,7 @@ Medido con el script de verificación (líneas que no son comentarios):
 
 Ejemplo de comparación para Haskell: `timecards` idiomático es una **función pura** (`span`). Por eso, una prueba unitaria no necesita una base de datos y un depurador muestra listas simples. La versión rara no se puede probar sin ejecutar sus efectos y el orden de los efectos depende del consumidor. Pero puede hacer algo que la idiomática no puede: *escribir cada fila justo cuando se solicita esa tarjeta por primera vez*, sin un bucle ni un acumulador en el programa. Es la elección adecuada para una biblioteca de flujo de datos con evaluación diferida o una demostración didáctica, no para código de aplicación.
 
-Forth es la excepción instructiva: la versión rara es *más corta* porque elimina las `variable` y la palabra que las actualiza, a cambio de disciplina de pila.
+Forth es la excepción instructiva: la versión rara es *más corta* porque elimina las declaraciones `variable` y la palabra que las actualiza, a cambio de disciplina de pila.
 
 Lisp, Tcl y AWK también resultan más cortos en la versión rara, pero sobre todo porque las versiones raras *hacen menos*, no porque la pirueta sea más compacta. `lisp` calcula la semana ISO por sí mismo (aritmética de calendario, más un argumento de fecha opcional y una estructura `card`), mientras `lisp-weird` solo consulta a `date`. `tcl` tiene un espacio de nombres con procedimientos separados para `draw`, `save`, `row` y ventanas, mientras `tcl-weird` tiene dos procedimientos y algo de SQL. `awk` tiene seis funciones auxiliares, mientras `awk-weird` no tiene ninguna. El recuento de líneas mide lo que lleva cada programa, no lo difícil que es entenderlo (las entradas raras ponen la dificultad en comentarios y README). Los recuentos incluyen líneas vacías y excluyen líneas que solo contienen comentarios.
 

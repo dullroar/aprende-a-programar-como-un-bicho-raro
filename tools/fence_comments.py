@@ -12,6 +12,10 @@ comment from its marker to the end of the line (`-- Haskell: ...`, `# a scratch 
 """
 import json
 import os
+import re
+
+# A listed text that starts with a comment marker is a comment: it runs to the end of the line.
+COMMENT_START = re.compile(r"^(?:#|//|--|;|⍝|<-|%|\(\*|\{-|/\*|REM )")
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -47,6 +51,10 @@ def to_english(line, root=ROOT):
     code part (even a copy of the Spanish text inside it) is not masked (step k05, item 7).
     """
     for en, es in load(root).items():
+        if not COMMENT_START.match(en):
+            # A placeholder of a command (`<your copy>`) or a whole line of text: it may stand anywhere (step c24).
+            line = line.replace(es, en)
+            continue
         body = line.rstrip()
         if body.endswith(es):
             head = body[: len(body) - len(es)]

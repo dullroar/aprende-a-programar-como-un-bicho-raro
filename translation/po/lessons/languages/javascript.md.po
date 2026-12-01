@@ -165,7 +165,7 @@ msgstr "**La coma tiene dos significados.** En una declaración separa declarado
 #: lessons/languages/javascript.md:52
 msgctxt "s-0a5bc85bc419-0031"
 msgid "Tags: the ⟦CODE_0001⟧ semantics, ⟦CODE_0002⟧, ⟦CODE_0003⟧, the comma operator and closures are **guaranteed** by the ECMAScript specification. ⟦CODE_0004⟧ is a Node.js API, outside the language standard (**implementation-permitted**)."
-msgstr "Etiquetas: el comportamiento de la semántica de ⟦CODE_0001⟧, ⟦CODE_0002⟧, ⟦CODE_0003⟧, el operador coma y las clausuras es **garantizado** por la especificación ECMAScript. ⟦CODE_0004⟧ es una API de Node.js, fuera del estándar del lenguaje (**permitido por la implementación**)."
+msgstr "Etiquetas: el comportamiento de la semántica de ⟦CODE_0001⟧, ⟦CODE_0002⟧, ⟦CODE_0003⟧, el operador coma y las clausuras está **garantizado** por la especificación ECMAScript. ⟦CODE_0004⟧ es una API de Node.js, fuera del estándar del lenguaje (**permitido por la implementación**)."
 
 #: lessons/languages/javascript.md:54
 msgctxt "s-299b7a6f9cbe-0032"

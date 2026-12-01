@@ -50,7 +50,7 @@ msgstr "**Límites del alcance.** Necesitas saber leer un Makefile y saber que �
 #: lessons/study-guides/languages/make-and-cmake.md:17
 msgctxt "s-59d5eb46824c-0006"
 msgid "The book's page is [Make and CMake](⟦DEST_0001⟧). For the ideas, see [Build automation](⟦DEST_0002⟧), [Dependency graphs](⟦DEST_0003⟧) and [Fixed-point iteration](⟦DEST_0004⟧)."
-msgstr "La página del libro es [Make y CMake](⟦DEST_0001⟧). Para las ideas, consulta [Automatización de la compilación](⟦DEST_0002⟧), [Grafos de dependencias](⟦DEST_0003⟧) e [Iteración de punto fijo](⟦DEST_0004⟧)."
+msgstr "La página del libro es [GNU Make y CMake](⟦DEST_0001⟧). Para las ideas, consulta [Automatización de la compilación](⟦DEST_0002⟧), [Grafos de dependencias](⟦DEST_0003⟧) e [Iteración de punto fijo](⟦DEST_0004⟧)."
 
 #: lessons/study-guides/languages/make-and-cmake.md:19
 msgctxt "s-d5bfdd7d989d-0007"
@@ -610,7 +610,7 @@ msgstr "**Reproducibilidad.** [Portabilidad, abstracción y costo](⟦DEST_0001�
 #: lessons/study-guides/languages/make-and-cmake.md:211
 msgctxt "s-754d76318fcd-0118"
 msgid "**In the book.** [Make and CMake](⟦DEST_0001⟧), [Build automation](⟦DEST_0002⟧) and [Dependency graphs](⟦DEST_0003⟧)."
-msgstr "**En el libro.** [Make y CMake](⟦DEST_0001⟧), [Automatización de la compilación](⟦DEST_0002⟧) y [Grafos de dependencias](⟦DEST_0003⟧)."
+msgstr "**En el libro.** [GNU Make y CMake](⟦DEST_0001⟧), [Automatización de la compilación](⟦DEST_0002⟧) y [Grafos de dependencias](⟦DEST_0003⟧)."
 
 #: lessons/study-guides/languages/make-and-cmake.md:213
 msgctxt "s-50944288ce61-0119"

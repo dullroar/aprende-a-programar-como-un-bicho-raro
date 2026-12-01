@@ -410,7 +410,7 @@ msgstr "capturar o cambiar el estado de la búsqueda"
 #: lessons/patterns.md:154
 msgctxt "s-bb359551a115-0080"
 msgid "callout writes a SQLite row, or prints"
-msgstr "el *callout* escribe una fila de SQLite o imprime"
+msgstr "el callout escribe una fila de SQLite o imprime"
 
 #: lessons/patterns.md:155
 msgctxt "s-ce3a733603af-0081"

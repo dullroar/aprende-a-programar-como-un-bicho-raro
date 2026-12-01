@@ -23,7 +23,7 @@ Esto es raro, incluso para los aficionados a Forth.
 
 El programa es una máquina de dos registros:
 
-- la **memoria** es la pila de datos: no hay ni un solo `variable` en el archivo;
+- la **memoria** es la pila de datos: no hay ni una sola palabra `variable` en el archivo;
 - el **contador de programa** es `>in`, la posición de análisis del intérprete de texto dentro de la línea actual.
 
 No hay `begin`, `until`, `while`, `if`, `do`, `case` ni recursión en ninguna parte. El "bucle" es una línea de código fuente que el intérprete lee y luego lee *otra vez* porque una palabra movió `>in` hacia atrás.

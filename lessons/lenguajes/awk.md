@@ -58,7 +58,7 @@ RT == "" { next }                                   # no es una tirada de dado (
 { $0 = C[n++ % 4 + 1] "," h "," t "," week }        # la tarjeta, como campos
 { print "INSERT INTO ..." | sql }                   # un INSERT para sqlite3
 { OFS = "\t"; $1 = $1; print $0, "DEMO ONLY" }      # la misma fila, para personas
-t > 40 { exit }                                     # the stop rule
+t > 40 { exit }                                     # la regla de parada
 ```
 
 La regla 3 asigna `$0`, lo que hace que awk **vuelva a dividir** el registro en campos con `FS` (fijado en una coma en `BEGIN`). Así, `$1` es la categoría, `$2` las horas y `$3` el total. La regla 5 fija `OFS` y asigna `$1 = $1`, lo que reconstruye `$0` unido con tabuladores. La regla de parada es un *patrón*: **`t > 40 { exit }`** coincide cuando el total pasa de 40. Entonces `exit` termina el bucle principal (`END` todavía se ejecuta y confirma).

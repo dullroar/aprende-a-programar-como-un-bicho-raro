@@ -75,7 +75,7 @@ msgstr "Flujo del programa"
 #: src/regex-pcre2/README.md:56
 msgctxt "s-7c09072003ae-0013"
 msgid "regex-pcre2: the engine calls back into C at each callout"
-msgstr "regex-pcre2: el motor llama de vuelta a C en cada *callout*"
+msgstr "regex-pcre2: el motor llama de vuelta a C en cada callout"
 
 #: src/regex-pcre2/README.md:57
 msgctxt "s-591140a37cda-0014"
@@ -95,7 +95,7 @@ msgstr "Motor PCRE2"
 #: src/regex-pcre2/README.md:60
 msgctxt "s-dd12b9c54eb3-0017"
 msgid "Callout function"
-msgstr "Función de *callout*"
+msgstr "Función de callout"
 
 #: src/regex-pcre2/README.md:61
 msgctxt "s-19d5bf68fed0-0018"
@@ -125,7 +125,7 @@ msgstr "busca la coincidencia del nombre de la siguiente categoría"
 #: src/regex-pcre2/README.md:66
 msgctxt "s-27858a1981c8-0023"
 msgid "book: draws hours, writes the record"
-msgstr "libro: obtiene las horas y escribe el registro"
+msgstr "book: obtiene las horas y escribe el registro"
 
 #: src/regex-pcre2/README.md:68
 msgctxt "s-eb22578ff761-0024"

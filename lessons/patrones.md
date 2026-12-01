@@ -151,7 +151,7 @@ sequenceDiagram
     participant W as Mundo externo
     E->>E: probar una opción
     E->>E: capturar o cambiar el estado de la búsqueda
-    E->>W: el *callout* escribe una fila de SQLite o imprime
+    E->>W: el callout escribe una fila de SQLite o imprime
     Note over W: la fila y la impresión ya están confirmadas
     E->>E: fallo
     Note over E: el estado de la búsqueda se rebobina o la coincidencia falla

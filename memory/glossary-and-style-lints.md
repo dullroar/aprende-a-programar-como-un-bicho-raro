@@ -1,5 +1,5 @@
 ---
-gist: "Read me when: verify --fast reports I3, I7, I11, I12, I24 or I25, or you add a glossary term, an identifier rule or a style rule, or an edition check (E01 to E14) fails."
+gist: "Read me when: verify --fast reports I3, I7, I11, I12, I24 or I25, or you add a glossary term, an identifier rule or a style rule, or an edition check (E01 to E17) fails."
 ---
 
 # Glossary and style lints
@@ -53,5 +53,9 @@ gist: "Read me when: verify --fast reports I3, I7, I11, I12, I24 or I25, or you 
   - E12 English thousands comma in prose.
   - E13 English comment line in example code. An exception needs a row with a reason in `E13_ALLOW` of the tool.
   - E14 Local Markdown link with no target file.
+  - E15 A quote of regex-pcre2 agrees with its source. E16 No English question in a text block.
+  - E17 A link text that starts with a capital letter, has three words or more and is close to the title of its target (similarity 0.85) must equal that title. "Guía de estudio de", "Por" and a leading article do not count. A lower-case description is free. Change the link text, the PO msgstr and the title together.
+- A text of `translation/fence-comments.json` that starts with a comment marker is a comment (E13 reads it; I13 maps back only the tail of a line). Other texts (`<your copy>`) are placeholders and may stand anywhere in a line.
+- A segment that prints the name of a callout (`book`) needs an I7 row in `translation/exception-register.jsonl` for each copy (README and guide).
 - Use `--only` with the ids of your step before each commit. The baseline of 2026-11-30 is in `plans/v4-es-2/records/r02-baseline.md`.
 - The tool is not in `scripts/verify_fast.sh` yet. Step c21 adds it when all 14 checks pass.

@@ -310,7 +310,7 @@ Criterios de aceptación:
 
 ### B18. ed: mueve la regla de parada y rompe la limpieza (verificado)
 
-**Lección:** [ed and Ex](lenguajes/editores.md#el-búfer-es-la-máquina). **Entrada:** una copia de `src/ed-weird`.
+**Lección:** [ed y Ex](lenguajes/editores.md#el-búfer-es-la-máquina). **Entrada:** una copia de `src/ed-weird`.
 
 El lanzador recibe `DICE="a b c d e"`: cinco dígitos. Cada tarjeta tiene 10 horas más el valor de su dígito.
 
@@ -327,7 +327,7 @@ Criterios de aceptación:
 
 ### B19. Ex: mueve el límite en la cinta y corta el bucle (verificado)
 
-**Lección:** [ed and Ex](lenguajes/editores.md#un-programa-que-puedes-editar). **Entrada:** una copia de `src/ex-weird`.
+**Lección:** [ed y Ex](lenguajes/editores.md#un-programa-que-puedes-editar). **Entrada:** una copia de `src/ex-weird`.
 
 El lanzador recibe `DICE="a b c d e"`: cinco dígitos. Cada tarjeta dura 10 horas más las horas de su dígito.
 
@@ -532,7 +532,7 @@ Criterios de aceptación:
 
 - La prueba se ejecuta en el entorno aislado y **pasa** con el comportamiento actual.
 - También demuestras que **falla** ante un cambio deliberado (un control negativo).
-- Indica si la afirmación es **garantizado**, **permitido por la implementación** o **aprovechado por accidente**, y cita la evidencia.
+- Indica si la afirmación tiene la etiqueta **garantizado**, **permitido por la implementación** o **aprovechado por accidente**, y cita la evidencia.
 
 ### F2. Trojan Source: oculta un carácter y luego encuéntralo (verificado)
 
@@ -555,7 +555,7 @@ Criterios de aceptación:
 - Paso 2: el escaneo imprime la línea 1 de `greet.js` y `od` muestra los tres bytes `342 200 213` después de `admin`.
 - Paso 3: el escaneo no encuentra nada en `clean.js` y el programa imprime `true`. Este es el control negativo: el escaneo se activa con el carácter oculto y con nada más.
 - Paso 4: el escaneo no encuentra **ningún archivo** en `src/apl-weird`. El Unicode visible (`⍴`, `⍳`, `⎕`) no está en la clase, así que un revisor puede leerlo y la compuerta lo deja pasar. Explica en una oración por qué prohibir todo el texto que no sea ASCII sería la defensa equivocada.
-- Indica si la afirmación es **garantizado**, **permitido por la implementación** o **aprovechado por accidente**, y cita la evidencia. (Pista: la regla de la puerta está escrita en `sandbox/scope-check.sh`, y `grep -P` con una clase de caracteres es su mecanismo. La clase solo tiene en su lista los caracteres que conocemos.)
+- Indica si la afirmación tiene la etiqueta **garantizado**, **permitido por la implementación** o **aprovechado por accidente**, y cita la evidencia. (Pista: la regla de la puerta está escrita en `sandbox/scope-check.sh`, y `grep -P` con una clase de caracteres es su mecanismo. La clase solo tiene en su lista los caracteres que conocemos.)
 
 ## G. Retos abiertos (sin verificar; pueden ser imposibles)
 

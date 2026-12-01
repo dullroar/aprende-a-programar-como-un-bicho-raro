@@ -145,7 +145,7 @@ msgstr "**La programación estructurada ganó por una razón** y este programa e
 #: lessons/languages/cobol.md:64
 msgctxt "s-9f02cc58985a-0027"
 msgid "Tags: ⟦CODE_0001⟧ is **implementation-permitted** (deleted from the standard, kept by GnuCOBOL). Size-error behavior (field unchanged) is **guaranteed** by the standard."
-msgstr "Etiquetas: ⟦CODE_0001⟧ es comportamiento **permitido por la implementación** (se eliminó del estándar, pero GnuCOBOL lo conserva). El comportamiento ante un error de tamaño (campo sin cambios) es **garantizado** por el estándar."
+msgstr "Etiquetas: ⟦CODE_0001⟧ es comportamiento **permitido por la implementación** (se eliminó del estándar, pero GnuCOBOL lo conserva). El comportamiento ante un error de tamaño (campo sin cambios) está **garantizado** por el estándar."
 
 #: lessons/languages/cobol.md:66
 msgctxt "s-299b7a6f9cbe-0028"

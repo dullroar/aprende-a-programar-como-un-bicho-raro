@@ -140,12 +140,12 @@ msgstr "⟦SEP_0002⟧ ⟦CODE_0001⟧ ⟦SEP_0003⟧ anfitrión (cinta de dígi
 #: lessons/blocking-problems.md:37
 msgctxt "s-f272405ea914-0026"
 msgid "⟦SEP_0002⟧ Java / Kotlin / Python / Go / Rust ⟦SEP_0003⟧ yes ⟦SEP_0004⟧ yes ⟦SEP_0005⟧ yes (window or page) ⟦SEP_0006⟧ yes ⟦SEP_0007⟧ one ⟦CODE_0001⟧/iterator; Go needs helpers ⟦SEP_0008⟧"
-msgstr "⟦SEP_0002⟧ Java / Kotlin / Python / Go / Rust ⟦SEP_0003⟧ sí ⟦SEP_0004⟧ sí ⟦SEP_0005⟧ sí (ventana o página) ⟦SEP_0006⟧ sí ⟦SEP_0007⟧ uno ⟦CODE_0001⟧/iterador; Go necesita funciones auxiliares ⟦SEP_0008⟧"
+msgstr "⟦SEP_0002⟧ Java / Kotlin / Python / Go / Rust ⟦SEP_0003⟧ sí ⟦SEP_0004⟧ sí ⟦SEP_0005⟧ sí (ventana o página) ⟦SEP_0006⟧ sí ⟦SEP_0007⟧ un solo bucle ⟦CODE_0001⟧ o iterador; Go necesita funciones auxiliares ⟦SEP_0008⟧"
 
 #: lessons/blocking-problems.md:38
 msgctxt "s-5d0ca165b81b-0027"
 msgid "⟦SEP_0005⟧ ⟦CODE_0001⟧, ⟦CODE_0002⟧ ⟦SEP_0006⟧ yes ⟦SEP_0007⟧ via ⟦CODE_0003⟧ pipe ⟦SEP_0008⟧ terminal only ⟦SEP_0009⟧ no ⟦SEP_0010⟧ ⟦CODE_0004⟧ stops the method chain; one-statement not the rule ⟦SEP_0011⟧"
-msgstr "⟦SEP_0005⟧ ⟦CODE_0001⟧, ⟦CODE_0002⟧ ⟦SEP_0006⟧ sí ⟦SEP_0007⟧ mediante la tubería ⟦CODE_0003⟧ ⟦SEP_0008⟧ solo terminal ⟦SEP_0009⟧ no ⟦SEP_0010⟧ ⟦CODE_0004⟧ detiene la cadena de métodos; una sola sentencia no es la regla ⟦SEP_0011⟧"
+msgstr "⟦SEP_0005⟧ ⟦CODE_0001⟧, ⟦CODE_0002⟧ ⟦SEP_0006⟧ sí ⟦SEP_0007⟧ mediante la tubería ⟦CODE_0003⟧ ⟦SEP_0008⟧ solo terminal ⟦SEP_0009⟧ no ⟦SEP_0010⟧ el operador ⟦CODE_0004⟧ detiene la cadena de métodos; una sola sentencia no es la regla ⟦SEP_0011⟧"
 
 #: lessons/blocking-problems.md:39
 msgctxt "s-42d4a058a707-0028"

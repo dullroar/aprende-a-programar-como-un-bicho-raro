@@ -90,7 +90,7 @@ msgstr "Flujo del programa"
 #: src/regex-pcre2grep/README.md:74
 msgctxt "s-2b516fb73862-0016"
 msgid "regex-pcre2grep: each callout runs sqlite3, and its exit code is the decision"
-msgstr "regex-pcre2grep: cada *callout* ejecuta sqlite3 y su código de salida es la decisión"
+msgstr "regex-pcre2grep: cada callout ejecuta sqlite3 y su código de salida es la decisión"
 
 #: src/regex-pcre2grep/README.md:75
 msgctxt "s-6a6bf052e7c1-0017"
@@ -105,7 +105,7 @@ msgstr "pcre2grep compara un patrón con una cinta de una línea"
 #: src/regex-pcre2grep/README.md:76
 msgctxt "s-627793530d64-0019"
 msgid "Initializer callout: sqlite3 creates the tables, starts the run, prints the header"
-msgstr "*Callout* de inicialización: sqlite3 crea las tablas, inicia la ejecución e imprime el encabezado"
+msgstr "Callout de inicialización: sqlite3 crea las tablas, inicia la ejecución e imprime el encabezado"
 
 #: src/regex-pcre2grep/README.md:77
 msgctxt "s-d42e0fc9e59d-0020"
@@ -115,7 +115,7 @@ msgstr "El cuantificador voraz inicia una pasada"
 #: src/regex-pcre2grep/README.md:78
 msgctxt "s-415fcf27c5b6-0021"
 msgid "Gate callout: sqlite3 inserts total <= 40 into a column with CHECK ok = 1"
-msgstr "*Callout* de compuerta: sqlite3 inserta un total <= 40 en una columna con CHECK ok = 1"
+msgstr "Callout de compuerta: sqlite3 inserta un total <= 40 en una columna con CHECK ok = 1"
 
 #: src/regex-pcre2grep/README.md:79
 msgctxt "s-39e6ea8b6256-0022"
@@ -135,7 +135,7 @@ msgstr "La alternancia coincide con el siguiente nombre de categoría en la cint
 #: src/regex-pcre2grep/README.md:81
 msgctxt "s-72bbbd43c34a-0025"
 msgid "Book callout: sqlite3 draws hours, inserts the row, prints it"
-msgstr "Llamada del libro: sqlite3 sortea las horas, inserta la fila y la imprime"
+msgstr "Llamada de book: sqlite3 sortea las horas, inserta la fila y la imprime"
 
 #: src/regex-pcre2grep/README.md:83
 msgctxt "s-4daab5db623b-0026"
@@ -150,7 +150,7 @@ msgstr "El cuantificador se detiene, COMMIT prohíbe reintentar"
 #: src/regex-pcre2grep/README.md:84
 msgctxt "s-1a3b4986e698-0028"
 msgid "Summary callout, then the pulse if test -t 1 succeeds"
-msgstr "*Callout* de resumen y después el pulso si test -t 1 tiene éxito"
+msgstr "Callout de resumen y después el pulso si test -t 1 tiene éxito"
 
 #: src/regex-pcre2grep/README.md:85
 msgctxt "s-2d12b2dcb6ac-0029"

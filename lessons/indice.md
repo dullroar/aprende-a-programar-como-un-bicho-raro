@@ -382,4 +382,4 @@ Guías escritas a mano para lectores avanzados: trazas de una ejecución fija, p
 - [Guía de estudio de efectos, errores y confirmación](guias-de-estudio/conceptos/efectos-errores-y-confirmacion.md)
 - [Guía de estudio de portabilidad, abstracción y costo](guias-de-estudio/conceptos/portabilidad-abstraccion-y-costo.md)
 - [Guía de estudio de eventos, retrollamadas y control reactivo](guias-de-estudio/conceptos/eventos-retrollamadas-y-control-reactivo.md)
-- [Guía de estudio de diseño comparado de máquinas](guias-de-estudio/conceptos/diseno-comparativo-de-maquinas.md)
+- [Guía de estudio de diseño comparativo de máquinas](guias-de-estudio/conceptos/diseno-comparativo-de-maquinas.md)

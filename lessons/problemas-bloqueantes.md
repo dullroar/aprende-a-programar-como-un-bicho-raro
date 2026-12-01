@@ -34,8 +34,8 @@ La comparación no es "quién es mejor". Es "¿qué partes de esa lista no puede
 | `regex-sed` | LFSR de juguete | sí | pulso en la terminal | no | sale con 1 a propósito |
 | `make-gnu` | sí | anfitrión (`sqlite3`) | brillo de la terminal | no | el reinicio es el bucle |
 | `cmake` | anfitrión (cinta de dígitos) | anfitrión | brillo de la terminal | no | el anfitrión informa |
-| Java / Kotlin / Python / Go / Rust | sí | sí | sí (ventana o página) | sí | uno `for`/iterador; Go necesita funciones auxiliares |
-| `lisp`, `lisp-weird` | sí | mediante la tubería `sqlite3` | solo terminal | no | `or` detiene la cadena de métodos; una sola sentencia no es la regla |
+| Java / Kotlin / Python / Go / Rust | sí | sí | sí (ventana o página) | sí | un solo bucle `for` o iterador; Go necesita funciones auxiliares |
+| `lisp`, `lisp-weird` | sí | mediante la tubería `sqlite3` | solo terminal | no | el operador `or` detiene la cadena de métodos; una sola sentencia no es la regla |
 | `m4` | sí (Park-Miller propio; el anfitrión aporta la semilla) | anfitrión (`syscmd` + `sqlite3`) | solo terminal | no | la autoexpansión termina cuando `ifelse` lo indica |
 | `tcl`, `tcl-weird` | sí | sí (paquete `sqlite3` dentro del proceso) | ventana Tk opcional (`--gui`) | no | el disparador recursivo se detiene con un `INSERT ... SELECT` vacío |
 | `awk` | sí (`rand`, con semilla tomada del anfitrión) | mediante tubería `sqlite3` | solo terminal | no | un `while`; no es una entrada de una sola sentencia |
