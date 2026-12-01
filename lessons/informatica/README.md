@@ -126,18 +126,19 @@ Las dos partes siguientes examinan el mismo material desde otras perspectivas. [
 | --- | --- | --- |
 | [Abstracciones con fugas](08-fugas-de-abstraccion-y-dependencia-de-la-implementacion.md#abstracciones-con-fugas) | Fugas de abstracción y dependencia de la implementación | `tar-gnu-weird` |
 | [Algoritmos de Markov](02-que-cuenta-como-maquina.md#algoritmos-de-markov) | ¿Qué cuenta como máquina? | `ed-weird`, `regex-sed` |
+| [Ámbito y enlace de nombres](06-estado-mas-alla-de-las-variables.md#ámbito-y-enlace-de-nombres) | Estado más allá de las variables | `apl-weird`, `javascript`, `javascript-weird`, `lisp-weird`, `m4`, `tcl`, `tcl-weird` |
 | [Análisis sintáctico](05-lenguajes-formales-como-sustratos-de-computacion.md#análisis-sintáctico) | Los lenguajes formales como sustratos de cómputo | `forth-weird`, `regex-dotnet`, `tar-gnu`, `xaml` |
 | [Automatización de la compilación](05-lenguajes-formales-como-sustratos-de-computacion.md#automatización-de-la-compilación) | Los lenguajes formales como sustratos de cómputo | `cmake`, `make-gnu` |
+| [Cálculo frente a orquestación](02-que-cuenta-como-maquina.md#cálculo-frente-a-orquestación) | ¿Qué cuenta como máquina? | `ed-weird`, `ex-weird`, `javascript-weird`, `regex-pcre2`, `tar-gnu`, `tar-gnu-weird`, `xaml` |
 | [Capacidad y autoridad](01-lectura-de-un-programa-adversarial.md#capacidad-y-autoridad) | Cómo leer un programa adversarial | `ed-weird`, `ex-weird`, `tar-gnu` |
 | [Clausuras y entornos léxicos](06-estado-mas-alla-de-las-variables.md#clausuras-y-entornos-léxicos) | Estado más allá de las variables | `JavaChallenge1` (analogía), `javascript`, `javascript-weird`, `ModernChallenge1`, `RustChallenge1` |
+| [Código automodificable](03-flujo-de-control-y-continuaciones.md#código-automodificable) | Flujo de control y continuaciones | `apl-weird`, `cobol-weird`, `ex-weird` |
+| [Cómo representar el estado](02-que-cuenta-como-maquina.md#cómo-representar-el-estado) | ¿Qué cuenta como máquina? | `cobol`, `ed-weird`, `ex-weird`, `find-gnu`, `find-posix`, `regex-sed`, `tar-gnu`, `tar-gnu-weird` |
 | [Completitud de Turing](02-que-cuenta-como-maquina.md#completitud-de-turing) | ¿Qué cuenta como máquina? | `m4`, `make-gnu`, `regex-sed` |
 | [Comportamiento indefinido, no especificado y definido por la implementación](08-fugas-de-abstraccion-y-dependencia-de-la-implementacion.md#comportamiento-indefinido-no-especificado-y-definido-por-la-implementación) | Fugas de abstracción y dependencia de la implementación | `cobol-weird`, `find-gnu`, `find-posix` |
 | [Continuaciones](03-flujo-de-control-y-continuaciones.md#continuaciones) | Flujo de control y continuaciones | `cobol-weird` (analogía), `forth-weird` (analogía), `javascript-weird` (contraejemplo), `make-gnu` (analogía), `tar-gnu` (contraejemplo) |
 | [Contrapresión](10-eventos-retrollamadas-y-flujo-de-control-reactivo.md#contrapresión) | Eventos, retrollamadas y flujo de control reactivo | `javascript-events` (contraejemplo), `javascript-weird` (analogía), `tar-gnu-weird` (analogía) |
 | [Corrutinas](03-flujo-de-control-y-continuaciones.md#corrutinas) | Flujo de control y continuaciones | `javascript-events` (contraejemplo), `javascript-weird` (analogía), `KotlinChallenge1` (analogía), `PythonChallenge1` (analogía), `RustChallenge1` (analogía) |
-| [Cálculo frente a orquestación](02-que-cuenta-como-maquina.md#cálculo-frente-a-orquestación) | ¿Qué cuenta como máquina? | `ed-weird`, `ex-weird`, `javascript-weird`, `regex-pcre2`, `tar-gnu`, `tar-gnu-weird`, `xaml` |
-| [Código automodificable](03-flujo-de-control-y-continuaciones.md#código-automodificable) | Flujo de control y continuaciones | `apl-weird`, `cobol-weird`, `ex-weird` |
-| [Cómo representar el estado](02-que-cuenta-como-maquina.md#cómo-representar-el-estado) | ¿Qué cuenta como máquina? | `cobol`, `ed-weird`, `ex-weird`, `find-gnu`, `find-posix`, `regex-sed`, `tar-gnu`, `tar-gnu-weird` |
 | [Denegación de servicio mediante expresiones regulares](08-fugas-de-abstraccion-y-dependencia-de-la-implementacion.md#denegación-de-servicio-mediante-expresiones-regulares) | Fugas de abstracción y dependencia de la implementación | `regex-sed` |
 | [Disparadores de base de datos](06-estado-mas-alla-de-las-variables.md#disparadores-de-base-de-datos) | Estado más allá de las variables | `tcl-weird` |
 | [Efectos secundarios](07-efectos-errores-y-confirmacion.md#efectos-secundarios) | Efectos, errores y confirmación | `find-gnu`, `find-posix`, `GoChallenge1`, `haskell-weird`, `JavaChallenge1`, `javascript`, `javascript-events`, `javascript-weird`, `KotlinChallenge1`, `LinqChallenge1`, `LinqChallenge2`, `ModernChallenge1`, `PythonChallenge1`, `regex-pcre2`, `regex-pcre2grep`, `regex-perl`, `RustChallenge1`, `tar-gnu-weird`, `xaml` |
@@ -174,14 +175,14 @@ Las dos partes siguientes examinan el mismo material desde otras perspectivas. [
 | [Ley de Hyrum](08-fugas-de-abstraccion-y-dependencia-de-la-implementacion.md#ley-de-hyrum) | Fugas de abstracción y dependencia de la implementación | `cmake`, `ed-weird`, `find-gnu`, `find-posix`, `make-gnu`, `tar-gnu-weird` |
 | [Macros y expansión de texto](05-lenguajes-formales-como-sustratos-de-computacion.md#macros-y-expansión-de-texto) | Los lenguajes formales como sustratos de cómputo | `lisp`, `lisp-weird`, `m4` |
 | [Manejo de excepciones](07-efectos-errores-y-confirmacion.md#manejo-de-excepciones) | Efectos, errores y confirmación | `cobol-weird`, `javascript-events` |
-| [Modelo de amenazas](01-lectura-de-un-programa-adversarial.md#modelo-de-amenazas) | Cómo leer un programa adversarial | `regex-perl`, `tar-gnu`, `xaml` |
-| [Modelos de cómputo](02-que-cuenta-como-maquina.md#modelos-de-cómputo) | ¿Qué cuenta como máquina? | toda entrada que nombra su máquina |
-| [Monoides y plegados](04-evaluacion-y-demanda.md#monoides-y-plegados) | Evaluación y demanda | `haskell`, `javascript`, `javascript-weird`, `LinqChallenge1`, `lisp` (analogía) |
 | [Máquinas de pila](02-que-cuenta-como-maquina.md#máquinas-de-pila) | ¿Qué cuenta como máquina? | `forth`, `forth-weird` |
 | [Máquinas de registros y máquinas de contadores](02-que-cuenta-como-maquina.md#máquinas-de-registros-y-máquinas-de-contadores) | ¿Qué cuenta como máquina? | `cmake`, `ex-weird`, `forth-weird`, `regex-dotnet` |
 | [Máquinas de Turing](02-que-cuenta-como-maquina.md#máquinas-de-turing) | ¿Qué cuenta como máquina? | `m4` (analogía), `regex-sed` (analogía) |
 | [Máquinas raras](05-lenguajes-formales-como-sustratos-de-computacion.md#máquinas-raras) | Los lenguajes formales como sustratos de cómputo | `ed-weird`, `ex-weird`, `find-gnu`, `find-posix`, `xaml` |
+| [Modelo de amenazas](01-lectura-de-un-programa-adversarial.md#modelo-de-amenazas) | Cómo leer un programa adversarial | `regex-perl`, `tar-gnu`, `xaml` |
+| [Modelos de cómputo](02-que-cuenta-como-maquina.md#modelos-de-cómputo) | ¿Qué cuenta como máquina? | toda entrada que nombra su máquina |
 | [Mónadas y sistemas de efectos](07-efectos-errores-y-confirmacion.md#mónadas-y-sistemas-de-efectos) | Efectos, errores y confirmación | `haskell-weird` |
+| [Monoides y plegados](04-evaluacion-y-demanda.md#monoides-y-plegados) | Evaluación y demanda | `haskell`, `javascript`, `javascript-weird`, `LinqChallenge1`, `lisp` (analogía) |
 | [Observabilidad](02-que-cuenta-como-maquina.md#observabilidad) | ¿Qué cuenta como máquina? | `find-gnu`, `javascript-events`, `tar-gnu`, `tar-gnu-weird` |
 | [Optimizadores](08-fugas-de-abstraccion-y-dependencia-de-la-implementacion.md#optimizadores) | Fugas de abstracción y dependencia de la implementación | `find-gnu`, `regex-pcre2` |
 | [Portabilidad](08-fugas-de-abstraccion-y-dependencia-de-la-implementacion.md#portabilidad) | Fugas de abstracción y dependencia de la implementación | `awk-weird`, `ed-weird`, `ex-weird`, `find-posix`, `regex-pcre2grep`, `tar-gnu-weird` |
@@ -210,4 +211,3 @@ Las dos partes siguientes examinan el mismo material desde otras perspectivas. [
 | [Transacciones](07-efectos-errores-y-confirmacion.md#transacciones) | Efectos, errores y confirmación | `forth`, `regex-perl`, `tcl` |
 | [Transparencia referencial](04-evaluacion-y-demanda.md#transparencia-referencial) | Evaluación y demanda | `apl`, `haskell`, `haskell-weird`, `javascript-weird` |
 | [Trojan Source: caracteres que no puedes ver](01-lectura-de-un-programa-adversarial.md#trojan-source-caracteres-que-no-puedes-ver) | Cómo leer un programa adversarial | un ejercicio |
-| [Ámbito y enlace de nombres](06-estado-mas-alla-de-las-variables.md#ámbito-y-enlace-de-nombres) | Estado más allá de las variables | `apl-weird`, `javascript`, `javascript-weird`, `lisp-weird`, `m4`, `tcl`, `tcl-weird` |
