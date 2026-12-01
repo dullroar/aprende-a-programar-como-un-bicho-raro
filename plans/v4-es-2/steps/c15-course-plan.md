@@ -1,6 +1,6 @@
 ---
 id: c15-course-plan
-status: in_progress
+status: done
 depends_on: [c14-wikipedia-links]
 touches:
   - docs/**
@@ -33,9 +33,9 @@ touches:
 lane: none
 gate: ! grep -q 'L es el registro\|Uno de \[D\]\|Ejecutar cosas con seguridad' docs/*.md && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: claude sonnet
+claimed_at: "2026-12-01T14:35:32Z"
+evidence: gate passed 2026-12-01 (driver-verified)
 ---
 # The course plan: its name, the rubric letters, the table glosses and small calques
 
