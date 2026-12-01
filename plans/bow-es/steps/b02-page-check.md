@@ -1,7 +1,7 @@
 ---
 id: b02-page-check
 status: pending
-depends_on: [b01-rebuild]
+depends_on: [c02-polish-2]
 touches:
   - plans/bow-es/records/b02-page-check.md
   - plans/bow-es/steps/b02-page-check.md

@@ -36,6 +36,7 @@ The rules of the earlier plan stay in force. Read "How to change Spanish text" i
 | [a01-outline-es](./steps/a01-outline-es.md) | agent | The outline in Spanish: part titles, chapter numbers, every chapter reference, the test. | u01 |
 | [c01-polish](./steps/c01-polish.md) | agent | The last findings of the fourth page check. | a01 |
 | [b01-rebuild](./steps/b01-rebuild.md) | agent | Build twice, run every check and every workflow command that can run here. | c01 |
+| [c02-polish-2](./steps/c02-polish-2.md) | agent | Correct what the first page check found: diagrams with a line through a label, "oyente", small defects. Build again. | b01 |
 | [b02-page-check](./steps/b02-page-check.md) | operator | A reader with the PDF tools looks at the pages. | b01 |
 | [z00-reader-package](./steps/z00-reader-package.md) | agent | Bring the package for the native reader up to date. | b02 |
 
