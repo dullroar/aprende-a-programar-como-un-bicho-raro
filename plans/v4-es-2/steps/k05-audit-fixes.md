@@ -1,6 +1,6 @@
 ---
 id: k05-audit-fixes
-status: pending
+status: done
 depends_on: [v02-cold-read-fixes]
 touches:
   - tools/**
@@ -17,9 +17,9 @@ touches:
 lane: none
 gate: python3 -I tools/test_humor_register.py && python3 -I tools/humor_register.py --check && python3 -I tools/test_glossary_check.py && python3 -I tools/glossary_check.py && python3 -I tools/test_edition_checks.py && python3 -I tools/test_apply.py && python3 -I tools/test_invariants.py && python3 -I tools/test_verify.py && python3 -I tools/edition_checks.py && test -s plans/v4-es-2/records/k05-audit-fixes.md && grep -Eq '^pdfs-rebuilt: (yes|no)$' plans/v4-es-2/records/k05-audit-fixes.md && python3 scripts/build_indexes.py --check && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: claude sonnet
+claimed_at: "2026-12-01T16:53:10Z"
+evidence: gate passed 2026-12-01 (driver-verified)
 ---
 # Close what the audit of the tool changes found
 

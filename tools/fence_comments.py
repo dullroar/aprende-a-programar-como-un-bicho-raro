@@ -40,8 +40,16 @@ def to_spanish(line, root=ROOT):
 
 
 def to_english(line, root=ROOT):
-    """`line` with each listed Spanish comment mapped back to its English text (for the fence comparison)."""
+    """`line` with each listed Spanish comment mapped back to its English text (for the fence comparison).
+
+    A listed comment runs from its marker to the end of the line. Only that tail is mapped, and only when the marker
+    stands at the start of the line or after a space. The code part of the line stays as it is, so a change of the
+    code part (even a copy of the Spanish text inside it) is not masked (step k05, item 7).
+    """
     for en, es in load(root).items():
-        if es in line:
-            line = line.replace(es, en)
+        body = line.rstrip()
+        if body.endswith(es):
+            head = body[: len(body) - len(es)]
+            if head == "" or head[-1] in " \t":
+                line = head + en + line[len(body):]
     return line

@@ -1,0 +1,4 @@
+# Allowed: the exact line with one English category word, and two lines in their blanked form.
+lessons/respuestas.md:Sale Meetings aquí.
+lessons/respuestas.md:Sale Meetings con          aquí.
+lessons/respuestas.md:Sale Meetings con            aquí.

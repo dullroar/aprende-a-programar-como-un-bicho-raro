@@ -134,6 +134,26 @@ def targets_from_po(po, seg, cat=None, strict=True):
 # KEEP_OPEN ... KEEP_CLOSE. The category passes below never change a marked text. The marks are removed from the output.
 KEEP_OPEN, KEEP_CLOSE = "⁅", "⁆"
 _KEEP_RE = re.compile("%s(.*?)%s" % (KEEP_OPEN, KEEP_CLOSE), re.S)
+# The marks are allowed only in the PO files of this list (step k05, item 6). Key: the English source path of the file.
+# Value: the frozen-family reason (the family prints the marked text in English). Add a row only with a reason.
+KEEP_MARK_FILES = {
+    "lessons/study-guides/languages/regex-engines-and-sed.md":
+        "regex-pcre2 is a frozen family: the pattern and the subject that it prints keep the English category words",
+}
+
+
+def keep_mark_problems(rel_path, texts):
+    """Problems for the keep marks in `texts` (msgstr values) of the file `rel_path`: empty when the file may use them."""
+    if not any(KEEP_OPEN in t or KEEP_CLOSE in t for t in texts):
+        return []
+    if not str(KEEP_MARK_FILES.get(rel_path, "")).strip():
+        return ["%s: keep marks %s %s are not allowed here (list the file with a frozen-family reason in KEEP_MARK_FILES)"
+                % (rel_path, KEEP_OPEN, KEEP_CLOSE)]
+    opens = sum(t.count(KEEP_OPEN) for t in texts)
+    closes = sum(t.count(KEEP_CLOSE) for t in texts)
+    if opens != closes:
+        return ["%s: %d keep mark(s) open and %d close" % (rel_path, opens, closes)]
+    return []
 
 
 def _protect_kept(text):
@@ -157,6 +177,9 @@ def apply_text(text, po, rel_path="", cat=None, strict=True, blocks=None):
     except segment.SegmentError as e:
         raise ApplyError("segmenter refused %s: %s" % (rel_path, e)) from None
     targets, stats = targets_from_po(po, seg, cat, strict)
+    marks = keep_mark_problems(rel_path, targets.values())
+    if marks:
+        raise ApplyError("; ".join(marks))
     extra, fills = edition_blocks.plan(rel_path, edition_blocks.load(ROOT) if blocks is None else blocks)
     try:
         out = seg.reassemble(targets, extra)

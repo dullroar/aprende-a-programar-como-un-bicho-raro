@@ -16,6 +16,7 @@ The tool needs only the standard library and PyYAML. The option --root is for th
 """
 import argparse
 import fnmatch
+import json
 import os
 import re
 import subprocess
@@ -43,8 +44,18 @@ E10_LITERAL_ALLOW = {
     for suffix in ("src/forth/README.md", "lessons/lenguajes/forth.md", "lessons/guias-de-estudio/lenguajes/forth.md")
     for label in ("true", "false")
 }
-# E13: a comment line that may keep English. Key: "path:line-text". Value: the reason. The list starts empty.
-E13_ALLOW = {}
+# E13: a comment line that may keep English. Key: "path:line-text". Value: the reason. It is the list of program output
+# (step k05, item 4): a locked program writes the line, so the book cannot translate it.
+_LISP_NOTE = "# PUNCH had 5 OR methods and 3 ran: the class precedence list is the loop, and OR is the stop rule"
+_TCL_NOTE = "# every proc that ran was fetched from SQLite by unknown: born category hours init runid week"
+E13_ALLOW = {
+    "lessons/lenguajes/lisp.md:" + _LISP_NOTE: "program output of src/lisp-weird (locked program)",
+    "lessons/guias-de-estudio/lenguajes/common-lisp.md:" + _LISP_NOTE: "program output of src/lisp-weird (locked program)",
+    "lessons/lenguajes/tcl.md:" + _TCL_NOTE: "program output of src/tcl-weird (locked program)",
+    "lessons/guias-de-estudio/lenguajes/tcl.md:" + _TCL_NOTE: "program output of src/tcl-weird (locked program)",
+    "lessons/respuestas.md:# PUNCH had 0 OR methods and 5 ran: the class precedence list is the loop, and OR is the stop rule":
+        "program output of src/lisp-weird after the mutation of answer B10 (locked program)",
+}
 # Step c23 (finding F8): the list holds English words that are not Spanish words. A comment needs two of them.
 E13_WORDS = frozenset("the and of to is are that with from this for it its be by not when then until after before "
                       "into each all was which than on at as returns kept going passes passed".split())
@@ -285,15 +296,24 @@ def _locale_needles(ctx):
 
 def check_e01(ctx, out):
     needles = _locale_needles(ctx)
+    path = "translation/fence-comments.json"
+    listed_fence_comments = sorted(json.loads(ctx.read(path))) if ctx.exists(path) else []
     for rel in ctx.corpus():
         # Prose only. A code span or a fenced block quotes literal text (a template of a README, a worksheet),
         # and the translation lints (I13) require that text to equal the English source.
-        prose, _blocks = scan(ctx.read(rel))
+        prose, blocks = scan(ctx.read(rel))
         for n, line in prose:
             for text in sorted(needles):
                 if text in line:
                     fail(out, "E01", rel, n, "English locale string: %r (key %s)" % (text, ".".join(needles[text])))
                     break
+        # Step k05, item 5: the comments that translation/fence-comments.json lists must be Spanish in a fenced block.
+        for _info, body in blocks:
+            for n, line in body:
+                for text in listed_fence_comments:
+                    if text in line:
+                        fail(out, "E01", rel, n, "English fence comment: %r" % text)
+                        break
 
 
 def _md_links(prose):
@@ -483,12 +503,14 @@ def check_e09(ctx, out):
             lines += [(n, LINK_TARGET.sub("](...)", raw[n - 1])) for n, _ in prose if "`" in raw[n - 1]]
         blanked = dict(lines[:len(prose)])
         for n, line in sorted(set(lines)):
-            m = pat.search(line)
-            if not m or "%s:%s" % (rel, line.strip()) in allowed:
+            words = pat.findall(line)                  # every English category word of the line, not only the first
+            if not words or "%s:%s" % (rel, line.strip()) in allowed:
                 continue
-            if "%s:%s" % (rel, blanked.get(n, line).strip()) in allowed:
+            # Step k05, item 8: the blanked form frees the line only when the code spans add no category word.
+            blank = blanked.get(n, line)
+            if "%s:%s" % (rel, blank.strip()) in allowed and sorted(pat.findall(blank)) == sorted(words):
                 continue
-            fail(out, "E09", rel, n, "English card category %r" % m.group(1))
+            fail(out, "E09", rel, n, "English card category %s" % ", ".join(repr(w) for w in words))
 
 
 def _mermaid_labels(line):
@@ -540,6 +562,15 @@ def check_e12(ctx, out):
                 fail(out, "E12", rel, n, "English thousands comma: %s" % m.group(0))
 
 
+def _listed_output(ctx, s):
+    """True when the comment-marker line `s` of a text block is a listed comment of fence-comments.json."""
+    path = "translation/fence-comments.json"
+    if not ctx.exists(path):
+        return False
+    listed = json.loads(ctx.read(path))
+    return any(text in s for pair in listed.items() for text in pair)
+
+
 def check_e13(ctx, out):
     files = ctx.md_files("lessons") + ctx.md_files(ctx.es_dir("lessons/languages")) \
         + ctx.md_files(ctx.es_dir("lessons/cs-source"), recursive=True) \
@@ -551,14 +582,18 @@ def check_e13(ctx, out):
             kind = info.split()[:1]
             if kind == ["mermaid"]:
                 continue
-            # A `text` block (or a block without a language) holds program output. The program wrote the `#` lines in it.
-            # The book wrote only the `<- ...` notes at the end of a line, so only those are checked (step c23, F8).
+            # A `text` block (or a block without a language) holds program output and the `<- ...` notes of the book.
+            # A `<- ...` note at the end of a line is always checked (step c23, F8). A line that starts with a comment
+            # marker is checked too (step k05, item 4), unless it is listed as program output: E13_ALLOW or the
+            # comments of translation/fence-comments.json.
             output = kind in ([], ["text"])
             for n, line in body:
                 s = line.strip()
                 if output:
                     m = E13_NOTE.search(s)
                     comment = m.group(1) if m else ""
+                    if not comment and s.startswith(COMMENT_PREFIXES) and not _listed_output(ctx, s):
+                        comment = s
                 elif s.startswith(COMMENT_PREFIXES):
                     comment = s
                 else:

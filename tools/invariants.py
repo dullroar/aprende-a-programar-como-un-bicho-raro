@@ -113,6 +113,7 @@ class Context:
                  sentence_limit=28, tier_of=None, phase_names=None, lang_cat=None, exercise_prefixes=(), prose=None):
         self.dnt = list(dnt)
         self.terms = []                       # [(en regex, es text, banned list, id)]
+        self.short_forms = {}                 # term id -> short forms that also satisfy "must be rendered"
         self.banned_phrases = []              # [(phrase, label)] extra banned phrases (frozen wording)
         self.load_glossary(glossary or {})
         self.cat = cat                        # target-language catalog (phases, acronym), or None
@@ -136,6 +137,10 @@ class Context:
             if plain.match(en) and not t.get("literal"):
                 rx = re.compile(r"(?<!\w)%s(?:s|es)?(?!\w)" % re.escape(en), re.I)
             self.terms.append((rx, es, list(t.get("banned") or []), t.get("id")))
+            # A short form (step k05, item 9) is another approved rendering that a decision allows in running prose
+            # ('este programa' for 'programa del curso'). It counts only for I7 "must be rendered".
+            if t.get("short_forms"):
+                self.short_forms[t.get("id")] = [str(s).lower() for s in t["short_forms"]]
         frozen = data.get("frozen", {}) or {}
         for p in (frozen.get("timecard_rule", {}) or {}).get("banned", []) or []:
             self.banned_phrases.append((p, "timecard rule"))
@@ -347,7 +352,8 @@ def i7(src, target, ctx, rel=""):
         src_words = LEAD_IN_RE.sub(" ", src_words, count=1)
         low = LEAD_IN_RE.sub(" ", low, count=1)
     for rx, es, banned, tid in ctx.terms:
-        if rx is not None and rx.search(src_words) and not any(v in low for v in form_variants(es)):
+        if rx is not None and rx.search(src_words) and not any(v in low for v in form_variants(es)) \
+                and not any(re.search(r"(?<!\w)%s(?!\w)" % re.escape(s), low) for s in ctx.short_forms.get(tid, [])):
             out.append(Finding("I7", "", "glossary term %s must be rendered '%s'" % (tid, es)))
         # A banned rendering is banned FOR its term: it counts only where the English uses that term
         # ('carpeta' for 'folder' and 'mecanismo' for 'mechanism' are not renderings of 'directory' or 'machine').
