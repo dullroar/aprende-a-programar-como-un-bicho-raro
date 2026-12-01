@@ -26,7 +26,7 @@ cp -r src/cobol-weird "$WORK/"     # then edit $WORK/cobol-weird/... and run the
 
 Reglas básicas:
 
-1. **Datos DEMO ONLY.** Nada se conecta a un sistema real de control horario, y tu ejercicio tampoco debe hacerlo.
+1. **Datos DEMO ONLY.** Nada se conecta a un sistema real de registro de horas, y tu ejercicio tampoco debe hacerlo.
 2. **Se espera que los ejercicios de ruptura fallen en el propio `check.sh` de una entrada.** Ese es el objetivo: la comprobación demostró que la restricción era real.
 3. **Los tiempos de espera agotados son resultados.** Algunas rupturas se ejecutan para siempre. Define `SANDBOX_TIMEOUT=30`; la ejecución imprime entonces `TIMEOUT after 30s` y termina con `124`.
 4. **La salida es aleatoria.** El número de filas y los totales cambian en cada ejecución. Los criterios siguientes están escritos para cumplirse en *todas* las ejecuciones, así que no compares tus números con la clave de respuestas; compara las propiedades.
