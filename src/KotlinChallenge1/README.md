@@ -85,7 +85,7 @@ flowchart TD
 
 El trabajo se divide en tres partes: un **inicializador** que construye el estado del bucle, una **condición** que decide si el bucle sigue (y, en la última comprobación, muestra la ventana) y una **actualización** que hace una pasada de trabajo. Los comentarios destacados del código fuente marcan los límites entre cláusulas.
 
-Kotlin no tiene un `for` de tres partes ni puntos y comas, así que el bucle recorre una secuencia: `for (pass in generateSequence(seed) { ... }) { }`.
+Kotlin no tiene un encabezado `for` de tres cláusulas, así que el bucle recorre una secuencia: `for (pass in generateSequence(seed) { ... }) { }`.
 
 - **Inicializador.** Una expresión `object { ... }` es la semilla de la secuencia.
 - **Condición.** `takeIf { if ... else ... }`. Un resultado null termina la secuencia. Cuando el bucle tiene que terminar, la rama else muestra la ventana y acaba con `.let { false }`, así que `takeIf` devuelve null.
