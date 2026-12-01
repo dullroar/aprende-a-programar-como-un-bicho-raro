@@ -97,6 +97,7 @@ The Spanish Markdown is not edited directly. The source of each translated file 
 | [c23-pdf-findings](./steps/c23-pdf-findings.md) | agent | Correct what the first page check of the PDFs found (17 findings), and build again. | c22 |
 | [v01-cold-read](./steps/v01-cold-read.md) | agent | A model that did not work on the text reads the three PDFs. | b02 |
 | [v02-cold-read-fixes](./steps/v02-cold-read-fixes.md) | agent | Fix the accepted findings of the cold read. Rebuild. | v01 |
+| [k05-audit-fixes](./steps/k05-audit-fixes.md) | agent | Close what the audit of the tool changes found: red checks, lost coverage, weak waivers. | v02 |
 | [z01-native-reader](./steps/z01-native-reader.md) | operator | The owner sends the package to a native reader. | v02 |
 
 ## Operator touchpoints
