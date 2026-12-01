@@ -28,10 +28,10 @@ La comparación no es "quién es mejor". Es "¿qué partes de esa lista no puede
 | LINQ 1 / 2 | **no** (cinco días fijos de 8 horas por semana) | sí | sí | no | una sentencia |
 | XAML | **no** (`Random(42)`, igual en cada ejecución) | sí (`strict`: solo XML) | sí | sí | sin bucle (desenrollado x4) |
 | `regex-perl` | sí | sí | pulso en la terminal | no | una coincidencia, devuelve false |
-| `regex-pcre2` | sí | archivo TSV | terminal pulse | no | una coincidencia, devuelve false |
-| `regex-pcre2grep` | sí | sí (sin transacción) | terminal pulse | no | devuelve false; el anfitrión no es nothing |
+| `regex-pcre2` | sí | archivo TSV | pulso en la terminal | no | una coincidencia, devuelve false |
+| `regex-pcre2grep` | sí | sí (sin transacción) | pulso en la terminal | no | devuelve false; el anfitrión no hace nada con ello |
 | `regex-dotnet` | **no** (el anfitrión da la semilla) | **no** | **no** | no | **debe devolver true** |
-| `regex-sed` | LFSR de juguete | sí | pulso de la terminal | no | sale con 1 a propósito |
+| `regex-sed` | LFSR de juguete | sí | pulso en la terminal | no | sale con 1 a propósito |
 | `make-gnu` | sí | anfitrión (`sqlite3`) | brillo de la terminal | no | el reinicio es el bucle |
 | `cmake` | anfitrión (cinta de dígitos) | anfitrión | brillo de la terminal | no | el anfitrión informa |
 | Java / Kotlin / Python / Go / Rust | sí | sí | sí (ventana o página) | sí | uno `for`/iterador; Go necesita funciones auxiliares |

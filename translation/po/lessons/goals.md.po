@@ -140,7 +140,7 @@ msgstr "⟦SEP_0001⟧ Haskell ⟦SEP_0002⟧ La evaluación perezosa convierte 
 #: lessons/goals.md:87
 msgctxt "s-7efa4aaf6bdd-0026"
 msgid "⟦SEP_0001⟧ m4 ⟦SEP_0002⟧ Quoting gives lazy evaluation in a language with nothing else; ideal for generating text ⟦SEP_0003⟧ Everything is global text: no scope, no types and one missing bracket is infinite recursion ⟦SEP_0004⟧"
-msgstr "⟦SEP_0001⟧ m4 ⟦SEP_0002⟧ Las comillas dan evaluación perezosa en un lenguaje que no tiene nada más; son ideales para generar texto ⟦SEP_0003⟧ Todo es texto global: no hay ámbito ni tipos, y un solo paréntesis que falte causa recursión infinita ⟦SEP_0004⟧"
+msgstr "⟦SEP_0001⟧ m4 ⟦SEP_0002⟧ Las comillas dan evaluación perezosa en un lenguaje que no tiene nada más; son ideales para generar texto ⟦SEP_0003⟧ Todo es texto global: no hay ámbito ni tipos, y un solo corchete de cita que falte causa recursión infinita ⟦SEP_0004⟧"
 
 #: lessons/goals.md:88
 msgctxt "s-5fe04a8e9019-0027"

@@ -155,7 +155,7 @@ msgstr "**Qué confirma.** En ⟦CODE_0001⟧, las filas se escriben en una tube
 #: lessons/study-guides/languages/apl.md:64
 msgctxt "s-a83c6392727a-0027"
 msgid "apl: draw everything first, then let arrays decide where to stop"
-msgstr "apl: dibuja todo primero y luego deja que los arreglos decidan dónde parar"
+msgstr "apl: saca todo primero y luego deja que los arreglos decidan dónde parar"
 
 #: lessons/study-guides/languages/apl.md:65
 msgctxt "s-b1873a15d380-0028"

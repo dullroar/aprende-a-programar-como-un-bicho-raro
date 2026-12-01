@@ -110,12 +110,12 @@ msgstr "⟦SEP_0002⟧ ⟦CODE_0001⟧ ⟦SEP_0003⟧ sí ⟦SEP_0004⟧ sí ⟦
 #: lessons/blocking-problems.md:31
 msgctxt "s-bd7c594cc71c-0020"
 msgid "⟦SEP_0002⟧ ⟦CODE_0001⟧ ⟦SEP_0003⟧ yes ⟦SEP_0004⟧ TSV file ⟦SEP_0005⟧ terminal pulse ⟦SEP_0006⟧ no ⟦SEP_0007⟧ one match, returns false ⟦SEP_0008⟧"
-msgstr "⟦SEP_0002⟧ ⟦CODE_0001⟧ ⟦SEP_0003⟧ sí ⟦SEP_0004⟧ archivo TSV ⟦SEP_0005⟧ terminal pulse ⟦SEP_0006⟧ no ⟦SEP_0007⟧ una coincidencia, devuelve false ⟦SEP_0008⟧"
+msgstr "⟦SEP_0002⟧ ⟦CODE_0001⟧ ⟦SEP_0003⟧ sí ⟦SEP_0004⟧ archivo TSV ⟦SEP_0005⟧ pulso en la terminal ⟦SEP_0006⟧ no ⟦SEP_0007⟧ una coincidencia, devuelve false ⟦SEP_0008⟧"
 
 #: lessons/blocking-problems.md:32
 msgctxt "s-37ae5ee77ee0-0021"
 msgid "⟦SEP_0002⟧ ⟦CODE_0001⟧ ⟦SEP_0003⟧ yes ⟦SEP_0004⟧ yes (no transaction) ⟦SEP_0005⟧ terminal pulse ⟦SEP_0006⟧ no ⟦SEP_0007⟧ returns false; host not nothing ⟦SEP_0008⟧"
-msgstr "⟦SEP_0002⟧ ⟦CODE_0001⟧ ⟦SEP_0003⟧ sí ⟦SEP_0004⟧ sí (sin transacción) ⟦SEP_0005⟧ terminal pulse ⟦SEP_0006⟧ no ⟦SEP_0007⟧ devuelve false; el anfitrión no es nothing ⟦SEP_0008⟧"
+msgstr "⟦SEP_0002⟧ ⟦CODE_0001⟧ ⟦SEP_0003⟧ sí ⟦SEP_0004⟧ sí (sin transacción) ⟦SEP_0005⟧ pulso en la terminal ⟦SEP_0006⟧ no ⟦SEP_0007⟧ devuelve false; el anfitrión no hace nada con ello ⟦SEP_0008⟧"
 
 #: lessons/blocking-problems.md:33
 msgctxt "s-b59a1fcb26f2-0022"
@@ -125,7 +125,7 @@ msgstr "⟦SEP_0002⟧ ⟦CODE_0001⟧ ⟦SEP_0003⟧ **no** (el anfitrión da l
 #: lessons/blocking-problems.md:34
 msgctxt "s-2759f0141078-0023"
 msgid "⟦SEP_0002⟧ ⟦CODE_0001⟧ ⟦SEP_0003⟧ toy LFSR ⟦SEP_0004⟧ yes ⟦SEP_0005⟧ terminal pulse ⟦SEP_0006⟧ no ⟦SEP_0007⟧ exit 1 on purpose ⟦SEP_0008⟧"
-msgstr "⟦SEP_0002⟧ ⟦CODE_0001⟧ ⟦SEP_0003⟧ LFSR de juguete ⟦SEP_0004⟧ sí ⟦SEP_0005⟧ pulso de la terminal ⟦SEP_0006⟧ no ⟦SEP_0007⟧ sale con 1 a propósito ⟦SEP_0008⟧"
+msgstr "⟦SEP_0002⟧ ⟦CODE_0001⟧ ⟦SEP_0003⟧ LFSR de juguete ⟦SEP_0004⟧ sí ⟦SEP_0005⟧ pulso en la terminal ⟦SEP_0006⟧ no ⟦SEP_0007⟧ sale con 1 a propósito ⟦SEP_0008⟧"
 
 #: lessons/blocking-problems.md:35
 msgctxt "s-0cc9ecc97414-0024"

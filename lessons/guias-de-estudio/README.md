@@ -42,7 +42,7 @@ Cada guía tiene las mismas once secciones, así que encuentras cada cosa siempr
 | [m4](lenguajes/m4.md) | `m4` | ¿Qué deciden las comillas, el orden de expansión y el reescaneo? |
 | [Tcl](lenguajes/tcl.md) | `tcl`, `tcl-weird` | Si el código es solo una cadena de texto, ¿quién puede escribirlo y qué motor se ejecuta después? |
 | [ed y Ex](lenguajes/ed-y-ex.md) | `ed-weird`, `ex-weird` | Cuando el programa es un búfer que se edita, ¿cuáles son las direcciones, los registros y el contador de programa? |
-| [tar](lenguajes/tar.md) | `tar-gnu`, `tar-gnu-weird` | Un archivo comprimido es un dato. ¿Qué le da un efecto y qué hace seguro leerlo? |
+| [tar](lenguajes/tar.md) | `tar-gnu`, `tar-gnu-weird` | Un archivo tar es un dato. ¿Qué le da un efecto y qué hace seguro leerlo? |
 
 ## Guías de conceptos
 

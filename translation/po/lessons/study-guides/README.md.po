@@ -147,7 +147,7 @@ msgstr "⟦SEP_0004⟧ [ed y Ex](⟦DEST_0001⟧) ⟦SEP_0005⟧ ⟦CODE_0002⟧
 #: lessons/study-guides/README.md:45
 msgctxt "s-a62994a0ac47-0023"
 msgid "⟦SEP_0004⟧ [tar](⟦DEST_0001⟧) ⟦SEP_0005⟧ ⟦CODE_0002⟧, ⟦CODE_0003⟧ ⟦SEP_0006⟧ An archive is data. What gives it an effect, and what makes it safe to read? ⟦SEP_0007⟧"
-msgstr "⟦SEP_0004⟧ [tar](⟦DEST_0001⟧) ⟦SEP_0005⟧ ⟦CODE_0002⟧, ⟦CODE_0003⟧ ⟦SEP_0006⟧ Un archivo comprimido es un dato. ¿Qué le da un efecto y qué hace seguro leerlo? ⟦SEP_0007⟧"
+msgstr "⟦SEP_0004⟧ [tar](⟦DEST_0001⟧) ⟦SEP_0005⟧ ⟦CODE_0002⟧, ⟦CODE_0003⟧ ⟦SEP_0006⟧ Un archivo tar es un dato. ¿Qué le da un efecto y qué hace seguro leerlo? ⟦SEP_0007⟧"
 
 #: lessons/study-guides/README.md:47
 msgctxt "s-8a2d2c60727a-0024"
