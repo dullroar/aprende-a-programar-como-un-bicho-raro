@@ -1,6 +1,6 @@
 ---
 id: c23-pdf-findings
-status: pending
+status: done
 depends_on: [c22-course-file-rename]
 touches:
   - "*.pdf"
@@ -19,9 +19,9 @@ touches:
 lane: none
 gate: test -s plans/v4-es-2/records/c23-pdf-findings.md && grep -q '^hashes-equal: yes$' plans/v4-es-2/records/c23-pdf-findings.md && grep -q '^open-high: 0$' plans/v4-es-2/records/c23-pdf-findings.md && grep -rq 'solo demostración' lessons/introduccion.md && test "$(pdftotext -layout aprende-a-programar-como-un-bicho-raro.pdf - | grep -c 'la tarjeta Meetings\|category=Meetings\|total=Meetings')" -eq 0 && test "$(pdftotext -layout aprende-a-programar-como-un-bicho-raro.pdf - | grep -c '`LICENSE`')" -eq 0 && python3 -I tools/edition_checks.py && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: claude sonnet
+claimed_at: "2026-12-01T15:44:39Z"
+evidence: gate passed 2026-12-01 (driver-verified)
 ---
 # Correct what the page check of the PDFs found
 
