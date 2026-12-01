@@ -120,7 +120,7 @@ msgstr "¿Hasta que total ≥ 41?"
 #: src/lisp/README.md:61
 msgctxt "s-9390298f3fb0-0022"
 msgid "no"
-msgstr "no"
+msgstr "No"
 
 #: src/lisp/README.md:62
 msgctxt "s-8a798890fe93-0023"

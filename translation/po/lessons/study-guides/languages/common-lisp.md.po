@@ -192,7 +192,7 @@ msgstr "¿Hasta que total ≥ 41?"
 #: lessons/study-guides/languages/common-lisp.md:70
 msgctxt "s-9390298f3fb0-0034"
 msgid "no"
-msgstr "no"
+msgstr "No"
 
 #: lessons/study-guides/languages/common-lisp.md:71
 msgctxt "s-8a798890fe93-0035"

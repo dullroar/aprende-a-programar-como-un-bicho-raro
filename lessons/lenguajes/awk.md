@@ -120,10 +120,10 @@ flowchart TD
     accTitle: awk: un generador en BEGIN, con un bucle while y una tubería hacia sqlite3
     accDescr: Un diagrama de flujo. awk no tiene entrada de datos, así que todo se ejecuta en la regla BEGIN. BEGIN pide la semana ISO al intérprete de comandos. BEGIN inicializa el generador aleatorio, divide los nombres de las categorías en un arreglo y abre una tubería hacia sqlite3. Un bucle while comprueba si el total es menor o igual que el límite. Si es así, sortea las horas, las suma al total, elige la siguiente categoría, imprime la fila e imprime un INSERT en la tubería. Cuando el total pasa del límite, awk cierra la tubería (lo que confirma la transacción) e imprime el resumen.
     A["BEGIN: semana desde date, srand desde /dev/urandom, dividir categorías, abrir la tubería a sqlite3"] --> B{{"while: ¿total <= LIMIT?"}}
-    B -->|sí| C["random_hours, total += hours, elige la siguiente categoría"]
+    B -->|Sí| C["random_hours, total += hours, elige la siguiente categoría"]
     C --> D["imprime la fila asignando los campos; imprime el INSERT en la tubería"]
     D --> B
-    B -->|no| E["cierra la tubería: sqlite3 confirma la transacción"]
+    B -->|No| E["cierra la tubería: sqlite3 confirma la transacción"]
     E --> F["Imprime el resumen"]
 ```
 
@@ -143,8 +143,8 @@ flowchart TD
     B --> C["Reglas de 1 a 3: omite RT vacío; hours = 10 + RT, suma al total; construye la tarjeta en los campos"]
     C --> D["Reglas 4 y 5: imprime el INSERT en la tubería; imprime la fila"]
     D --> E{{"Última regla: ¿t ≥ 41?"}}
-    E -->|no| B
-    E -->|sí| F["exit: END confirma la transacción, cierra la tubería e imprime el resumen"]
+    E -->|No| B
+    E -->|Sí| F["exit: END confirma la transacción, cierra la tubería e imprime el resumen"]
 ```
 
 **Qué muestra:** el bucle es el que tiene todo programa AWK: lee un registro, ejecuta todas las reglas en orden y lee el siguiente. El programa no tiene `while` ni `if`. Un separador de registros que es una expresión regular convierte los bytes aleatorios en dados, y el dígito que terminó el registro (`RT`) es el dado.

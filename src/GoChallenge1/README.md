@@ -70,11 +70,11 @@ flowchart TD
     accTitle: GoChallenge1: una sola sentencia for, una goroutine y un diálogo servido por HTTP
     accDescr: Un diagrama de flujo. El inicializador crea una estructura de estado y abre el repositorio. La condición es verdadera mientras el total no pase de 40 y queden categorías. Entonces se ejecuta el cuerpo vacío, y la cláusula de actualización llama a Seq, cuyos argumentos, evaluados en orden, bloquean con Lock, suman horas con Append, preparan una tarjeta con Append, desbloquean con Unlock e inician con Spawn una goroutine que guarda las tarjetas preparadas. Cuando la condición es falsa, After ejecuta ShowDialog, que sirve una página y espera a que el navegador envíe por POST el aviso de que se cerró. Después WaitForSaves espera a las goroutines, y la condición devuelve falso para que el for termine.
     A["Inicializador: construye la estructura de estado y abre SQLite"] --> B{{"Condición: total <= 40 y ¿quedan categorías?"}}
-    B -->|true| C["Cuerpo vacío"]
+    B -->|Sí| C["Cuerpo vacío"]
     C --> D["Post (cláusula de actualización): los argumentos de Seq se evalúan en orden: Lock, Append de horas, Append de tarjeta, Unlock, Spawn"]
     D --> B
     D -.->|go| G["Goroutine: Lock, SaveAll por reflexión, Unlock"]
-    B -->|false| E["After: ShowDialog sirve una página en la interfaz local y espera /closed"]
+    B -->|No| E["After: ShowDialog sirve una página en la interfaz local y espera /closed"]
     E --> W["WaitForSaves espera a las goroutines"]
     G -.-> W
     W --> X["After devuelve false: el for termina"]

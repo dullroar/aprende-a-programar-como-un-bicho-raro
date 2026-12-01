@@ -114,7 +114,7 @@ flowchart TD
     C --> D["suma las horas en el total"]
     D --> E["recoge una tarjeta: número, categoría, horas, total"]
     E --> F{{"¿Hasta que total ≥ 41?"}}
-    F -->|no| B
+    F -->|No| B
     F -->|Sí| G["Construye el script SQL como una cadena de texto, ejecuta sqlite3 con run-program e imprime las filas"]
 ```
 

@@ -37,9 +37,9 @@ flowchart TD
         W["B: Bicho raro, semanas 1 a 2<br/>¿Qué puede causar el programa?"] --> E["I: Impulso, semanas 3 a 6<br/>¿Qué lo hace avanzar?"] --> I["C: Camino indirecto, semanas 7 a 10<br/>¿Quién demanda el trabajo?"] --> R["H: Huellas, semanas 11 a 13<br/>¿Qué sobrevive al fallo?"] --> D["O: Octetos, semanas 14 a 15<br/>¿Cuándo es el código solo datos?"]
     end
     D --> C{{"Revisión de la semana 16: ¿puede un desconocido<br/>reproducir tu afirmación?"}}
-    C -- "sí" --> X(["Confirma y detente"])
-    C -- "no, primera pasada:<br/>lee tu propio trabajo<br/>como lo haría un adversario" --> W
-    C -- "no, segunda pasada" --> G(["Detente e indica qué falta"])
+    C -- "Sí" --> X(["Confirma y detente"])
+    C -- "No, primera pasada:<br/>lee tu propio trabajo<br/>como lo haría un adversario" --> W
+    C -- "No, segunda pasada" --> G(["Detente e indica qué falta"])
 ```
 
 La B es recursiva. En la primera pasada lees programas de otras personas. En la segunda pasada lees tus propios programas.

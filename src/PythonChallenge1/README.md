@@ -64,10 +64,10 @@ flowchart TD
     accDescr: Un diagrama de flujo. Una lambda construye la función step a partir del objeto de estado. La sentencia for recorre el iterador creado por iter(step, False), así que llama a step una y otra vez. Cada llamada comprueba si el total no pasa de 40 y si queda una categoría. Si es así, se ejecuta una tupla de llamadas de izquierda a derecha: bloquear, sumar horas, preparar una tarjeta, desbloquear, iniciar un hilo que guarda. El último elemento de la tupla es True, que no es el valor centinela, así que se ejecuta el cuerpo vacío y el bucle llama a step otra vez. Si no, la rama else construye una ventana de Tk a partir de una cadena de texto XML y llama a mainloop, que bloquea hasta que se cierra la ventana, y step devuelve False. Ese valor es igual al valor centinela, así que iter se detiene y el for termina.
     A["Inicializador: una lambda recibe el estado y devuelve step"] --> B["for _ in iter(step, False) llama a step()"]
     B --> C{{"step: total <= 40 y ¿quedan categorías?"}}
-    C -->|sí| D["Tupla, de izquierda a derecha: lock, horas, tarjeta, unlock, hilo; valor True"]
+    C -->|Sí| D["Tupla, de izquierda a derecha: lock, horas, tarjeta, unlock, hilo; valor True"]
     D -->|"True: el cuerpo es ..., llama a step otra vez"| B
     D -.-> T["Hilo: save_all"]
-    C -->|no| F["Si no: construye una ventana Tk a partir de XML, mainloop bloquea"]
+    C -->|No| F["Si no: construye una ventana Tk a partir de XML, mainloop bloquea"]
     F --> G["step devuelve False, el valor centinela: iter se detiene"]
 ```
 

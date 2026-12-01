@@ -164,10 +164,10 @@ flowchart TD
     accTitle: javascript: una sentencia for en Node cuya condición imprime el resultado y el bucle de eventos mantiene vivo el pulso
     accDescr: Un diagrama de flujo. El inicializador construye un literal de objeto con el generador de semilla, la base de datos SQLite y las categorías. La condición suma las horas con reduce y es verdadera mientras el total no pase de 40. Luego se ejecuta el cuerpo vacío y el iterador agrega horas aleatorias e inserta una tarjeta con el operador coma. Cuando la condición es falsa, una expresión con coma imprime el resultado, inicia un temporizador setInterval si la salida es una terminal y produce false. Así termina el for. Node todavía no termina, porque el temporizador sigue registrado. El bucle de eventos ejecuta la retrollamada del temporizador, que hace pulsar la línea DEMO ONLY y después borra el temporizador, así que Node termina.
     A["Inicializador: un literal de objeto contiene la semilla, SQLite, las categorías y el estado"] --> B{{"Condición: ¿reduce sum <= 40?"}}
-    B -->|true| C["Cuerpo vacío"]
+    B -->|Sí| C["Cuerpo vacío"]
     C --> D["Iterador, operador coma: agrega las horas, inserta la tarjeta"]
     D --> B
-    B -->|false| E["Expresión con coma: console.log muestra el resultado, setInterval se llama si hay una terminal, valor false"]
+    B -->|No| E["Expresión con coma: console.log muestra el resultado, setInterval se llama si hay una terminal, valor false"]
     E --> F["El for termina; la pila de llamadas se vacía"]
     F --> G["El bucle de eventos ejecuta la retrollamada del temporizador: pulsa la línea DEMO ONLY"]
     G --> H["clearInterval: no queda nada y Node termina"]

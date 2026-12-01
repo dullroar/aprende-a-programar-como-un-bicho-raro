@@ -124,7 +124,7 @@ msgstr "g: ¿hay otra línea de tarjeta que visitar?"
 #: src/ed-weird/README.md:66
 msgctxt "s-8a798890fe93-0022"
 msgid "yes"
-msgstr "sí"
+msgstr "Sí"
 
 #: src/ed-weird/README.md:66
 msgctxt "s-c6b220102685-0023"
@@ -139,7 +139,7 @@ msgstr "Sustituciones con guarda: 41 o más marcas convierten la barra en !, una
 #: src/ed-weird/README.md:69
 msgctxt "s-9390298f3fb0-0025"
 msgid "no"
-msgstr "no"
+msgstr "No"
 
 #: src/ed-weird/README.md:69
 msgctxt "s-e58053964608-0026"

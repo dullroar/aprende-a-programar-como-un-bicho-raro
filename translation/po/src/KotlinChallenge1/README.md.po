@@ -160,7 +160,7 @@ msgstr "takeIf: ¿total <= 40 y quedan categorías?"
 #: src/KotlinChallenge1/README.md:74
 msgctxt "s-8a798890fe93-0030"
 msgid "yes"
-msgstr "sí"
+msgstr "Sí"
 
 #: src/KotlinChallenge1/README.md:74
 msgctxt "s-414b83232351-0031"
@@ -170,7 +170,7 @@ msgstr "Cadena de llamadas a also: bloquea, agrega horas, prepara una tarjeta, d
 #: src/KotlinChallenge1/README.md:76
 msgctxt "s-9390298f3fb0-0032"
 msgid "no"
-msgstr "no"
+msgstr "No"
 
 #: src/KotlinChallenge1/README.md:76
 msgctxt "s-e188209d722e-0033"

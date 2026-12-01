@@ -91,7 +91,7 @@ msgstr "Salida de texto simple"
 #: lessons/cs-source/concepts/macro-processing.md:15
 msgctxt "s-8a798890fe93-0009"
 msgid "yes"
-msgstr "sí"
+msgstr "Sí"
 
 #: lessons/cs-source/concepts/macro-processing.md:15
 msgctxt "s-dd956f3b26ad-0010"

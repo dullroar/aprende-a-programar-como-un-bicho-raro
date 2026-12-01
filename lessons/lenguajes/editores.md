@@ -123,10 +123,10 @@ flowchart TD
     A["Lanzador: cinco dígitos aleatorios se convierten en el búfer de ed, una línea por tarjeta"] --> B["Tablas de reescritura: las direcciones de línea añaden categorías; un dígito se convierte en horas como marcas"]
     B --> C["Añade una línea de libro mayor encima de la primera tarjeta"]
     C --> D{{"g: ¿hay otra línea de tarjeta que visitar?"}}
-    D -->|sí| E["Copia el registro de arriba, une, fusiona las marcas: sumar es escribir marcas una al lado de otra"]
+    D -->|Sí| E["Copia el registro de arriba, une, fusiona las marcas: sumar es escribir marcas una al lado de otra"]
     E --> F["Sustituciones con guarda: 41 o más marcas convierten la barra en !, una tarjeta después de ! pasa a ser Dead"]
     F --> D
-    D -->|no| G["Elimina las líneas Dead y Start, pasa las marcas a decimal, imprime las filas"]
+    D -->|No| G["Elimina las líneas Dead y Start, pasa las marcas a decimal, imprime las filas"]
     G --> H["El lanzador carga las filas en SQLite"]
 ```
 

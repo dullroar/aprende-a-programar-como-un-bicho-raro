@@ -155,11 +155,11 @@ flowchart TD
     accTitle: ModernChallenge1: una sentencia for cuya rama falsa ejecuta el bucle de mensajes de WPF
     accDescr: Un diagrama de flujo. El inicializador construye un objeto anónimo con el contexto de EF Core, un enumerador de categorías, una Application de WPF, un Mutex y un XElement. La condición es verdadera mientras la suma de LINQ no pasa de 40 y MoveNext tiene éxito. Entonces se ejecuta el cuerpo vacío y el iterador sortea horas, agrega una fila al contexto e inicia un hilo que espera en el Mutex y guarda mediante MethodInfo.Invoke. Cuando la condición es falsa, XamlReader.Load construye la ventana a partir de una cadena de texto y el XElement se convierte en su DoubleAnimation. Después Application.Run ejecuta el bucle de mensajes de WPF hasta que se cierra la ventana. IsNaN de su resultado es false, así que el for termina.
     A["Inicializador: un objeto anónimo contiene el contexto de EF, el enumerador, la Application de WPF, el Mutex y el XElement"] --> B{{"Condición: ¿LINQ Sum <= 40 y MoveNext()?"}}
-    B -->|true| C["Cuerpo vacío"]
+    B -->|Sí| C["Cuerpo vacío"]
     C --> D["Iterador: sortea horas, agrega una fila e inicia un hilo"]
     D --> B
     D -.-> T["Hilo: Mutex.WaitOne, SaveChanges mediante MethodInfo.Invoke, ReleaseMutex"]
-    B -->|false| E["XamlReader.Load construye la ventana a partir de una cadena de texto; el XElement es su DoubleAnimation"]
+    B -->|No| E["XamlReader.Load construye la ventana a partir de una cadena de texto; el XElement es su DoubleAnimation"]
     E --> F["Application.Run: el bucle de mensajes de WPF se ejecuta hasta que la ventana se cierra"]
     F --> G["Double.IsNaN del resultado es false: el for termina"]
 ```
@@ -177,11 +177,11 @@ flowchart TD
     accTitle: GoChallenge1: una sola sentencia for, una goroutine y un diálogo servido por HTTP
     accDescr: Un diagrama de flujo. El inicializador crea una estructura de estado y abre el repositorio. La condición es verdadera mientras el total no pase de 40 y queden categorías. Entonces se ejecuta el cuerpo vacío, y la cláusula de actualización llama a Seq, cuyos argumentos, evaluados en orden, bloquean con Lock, suman horas con Append, preparan una tarjeta con Append, desbloquean con Unlock e inician con Spawn una goroutine que guarda las tarjetas preparadas. Cuando la condición es falsa, After ejecuta ShowDialog, que sirve una página y espera a que el navegador envíe por POST el aviso de que se cerró. Después WaitForSaves espera a las goroutines, y la condición devuelve falso para que el for termine.
     A["Inicializador: construye la estructura de estado y abre SQLite"] --> B{{"Condición: total <= 40 y ¿quedan categorías?"}}
-    B -->|true| C["Cuerpo vacío"]
+    B -->|Sí| C["Cuerpo vacío"]
     C --> D["Post (cláusula de actualización): los argumentos de Seq se evalúan en orden: Lock, Append de horas, Append de tarjeta, Unlock, Spawn"]
     D --> B
     D -.->|go| G["Goroutine: Lock, SaveAll por reflexión, Unlock"]
-    B -->|false| E["After: ShowDialog sirve una página en la interfaz local y espera /closed"]
+    B -->|No| E["After: ShowDialog sirve una página en la interfaz local y espera /closed"]
     E --> W["WaitForSaves espera a las goroutines"]
     G -.-> W
     W --> X["After devuelve false: el for termina"]
@@ -200,11 +200,11 @@ flowchart TD
     accTitle: JavaChallenge1: una sentencia for cuya rama falsa abre un cuadro de diálogo modal
     accDescr: Un diagrama de flujo. El inicializador construye un objeto anónimo con el contexto de Spring, el repositorio, las horas, un iterador de categorías y un cerrojo. La condición es verdadera mientras el total no pasa de 40 y queda una categoría. Entonces se ejecuta el cuerpo vacío y la actualización adquiere el bloqueo, suma horas, prepara una tarjeta, libera el bloqueo e inicia un hilo que guarda mediante reflexión. Cuando la condición es falsa, la rama else construye un diálogo de Swing a partir de XML de Spring en tiempo de ejecución y lo muestra. El diálogo modal bloquea mientras un bean Timer desvanece gradualmente los colores de la etiqueta. Cuando se cierra, Double.isNaN convierte el resultado en false y el for termina.
     A["Inicializador: la clase anónima contiene el contexto de Spring, el repositorio, las horas, las categorías y el cerrojo"] --> B{{"Condición: ¿total <= 40 y categories.hasNext()?"}}
-    B -->|true| C["Cuerpo vacío"]
+    B -->|Sí| C["Cuerpo vacío"]
     C --> D["Actualización: bloquea, suma horas, deja una tarjeta en preparación, desbloquea e inicia un hilo"]
     D --> B
     D -.-> T["Hilo: saveAll mediante ReflectionUtils"]
-    B -->|false| E["Rama else: construye un diálogo Swing a partir de XML de Spring en tiempo de ejecución"]
+    B -->|No| E["Rama else: construye un diálogo Swing a partir de XML de Spring en tiempo de ejecución"]
     E --> F["setVisible bloquea mientras un bean Timer desvanece los colores"]
     F --> G["El diálogo se cierra: Double.isNaN convierte el resultado en false"]
 ```
@@ -224,9 +224,9 @@ flowchart TD
     A["Semilla: una expresión de objeto guarda el estado"] --> B["Cuerpo vacío del for"]
     B --> C["generateSequence pide el siguiente valor"]
     C --> D{{"takeIf: ¿total <= 40 y quedan categorías?"}}
-    D -->|sí| E["Cadena de llamadas a also: bloquea, agrega horas, prepara una tarjeta, desbloquea, inicia un hilo"]
+    D -->|Sí| E["Cadena de llamadas a also: bloquea, agrega horas, prepara una tarjeta, desbloquea, inicia un hilo"]
     E --> B
-    D -->|no| F["Rama else: muestra el diálogo de Swing y luego la llamada a let { false }"]
+    D -->|No| F["Rama else: muestra el diálogo de Swing y luego la llamada a let { false }"]
     F --> G["takeIf devuelve null: la secuencia terminó"]
 ```
 
@@ -289,10 +289,10 @@ flowchart TD
     accDescr: Un diagrama de flujo. Una lambda construye la función step a partir del objeto de estado. La sentencia for recorre el iterador creado por iter(step, False), así que llama a step una y otra vez. Cada llamada comprueba si el total no pasa de 40 y si queda una categoría. Si es así, se ejecuta una tupla de llamadas de izquierda a derecha: bloquear, sumar horas, preparar una tarjeta, desbloquear, iniciar un hilo que guarda. El último elemento de la tupla es True, que no es el valor centinela, así que se ejecuta el cuerpo vacío y el bucle llama a step otra vez. Si no, la rama else construye una ventana de Tk a partir de una cadena de texto XML y llama a mainloop, que bloquea hasta que se cierra la ventana, y step devuelve False. Ese valor es igual al valor centinela, así que iter se detiene y el for termina.
     A["Inicializador: una lambda recibe el estado y devuelve step"] --> B["for _ in iter(step, False) llama a step()"]
     B --> C{{"step: total <= 40 y ¿quedan categorías?"}}
-    C -->|sí| D["Tupla, de izquierda a derecha: lock, horas, tarjeta, unlock, hilo; valor True"]
+    C -->|Sí| D["Tupla, de izquierda a derecha: lock, horas, tarjeta, unlock, hilo; valor True"]
     D -->|"True: el cuerpo es ..., llama a step otra vez"| B
     D -.-> T["Hilo: save_all"]
-    C -->|no| F["Si no: construye una ventana Tk a partir de XML, mainloop bloquea"]
+    C -->|No| F["Si no: construye una ventana Tk a partir de XML, mainloop bloquea"]
     F --> G["step devuelve False, el valor centinela: iter se detiene"]
 ```
 
@@ -311,9 +311,9 @@ flowchart TD
     A["first: Some(DemoBatch) es el primer valor"] --> B["Vacío para el cuerpo"]
     B --> C["successors llama a next(batch)"]
     C --> D{{"¿total <= 40 y quedan categorías?"}}
-    D -->|sí| E["Some(batch.extended(hours)): un nuevo lote inmutable con una tarjeta más"]
+    D -->|Sí| E["Some(batch.extended(hours)): un nuevo lote inmutable con una tarjeta más"]
     E --> B
-    D -->|no| F["thread::scope: un hilo de trabajo guarda el lote en una transacción; join espera"]
+    D -->|No| F["thread::scope: un hilo de trabajo guarda el lote en una transacción; join espera"]
     F --> G["El XML de GTK Builder crea la ventana; `MainLoop.run` de glib bloquea el hilo y un temporizador redibuja"]
     G --> H["Cierras la ventana: next devuelve None y el for termina"]
 ```

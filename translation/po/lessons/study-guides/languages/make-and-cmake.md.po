@@ -205,7 +205,7 @@ msgstr "¿El total, una lista de x palabras, es de 40 o menos?"
 #: lessons/study-guides/languages/make-and-cmake.md:75
 msgctxt "s-8a798890fe93-0037"
 msgid "yes"
-msgstr "sí"
+msgstr "Sí"
 
 #: lessons/study-guides/languages/make-and-cmake.md:75
 msgctxt "s-8579aa1da0b3-0038"
@@ -280,7 +280,7 @@ msgstr "Fin del bucle: el anfitrión lee el log, elige la semana, escribe en SQL
 #: lessons/study-guides/languages/make-and-cmake.md:94
 msgctxt "s-9390298f3fb0-0052"
 msgid "no"
-msgstr "no"
+msgstr "No"
 
 #: lessons/study-guides/languages/make-and-cmake.md:94
 msgctxt "s-ae5b5a8af0b5-0053"

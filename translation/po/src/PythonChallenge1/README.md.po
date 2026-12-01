@@ -135,7 +135,7 @@ msgstr "step: total <= 40 y ¿quedan categorías?"
 #: src/PythonChallenge1/README.md:67
 msgctxt "s-8a798890fe93-0025"
 msgid "yes"
-msgstr "sí"
+msgstr "Sí"
 
 #: src/PythonChallenge1/README.md:67
 msgctxt "s-66e37c759d72-0026"
@@ -155,7 +155,7 @@ msgstr "Hilo: save_all"
 #: src/PythonChallenge1/README.md:70
 msgctxt "s-9390298f3fb0-0029"
 msgid "no"
-msgstr "no"
+msgstr "No"
 
 #: src/PythonChallenge1/README.md:70
 msgctxt "s-ae3206593459-0030"

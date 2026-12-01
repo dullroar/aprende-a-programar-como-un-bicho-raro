@@ -36,8 +36,13 @@ ENGLISH_TITLE = "Learn Programming the Weird Way!"
 BAD_SUBTITLE = re.compile(r"Funciones (del lenguaje|de los lenguajes)")
 DECISION_LABELS = {"yes", "Yes", "sí", "no", "true", "false"}
 # E10: a decision label that is a literal value of the code. Key: (path suffix, label). Value: the reason.
-# Add a row only with a reason. The list starts empty.
-E10_LITERAL_ALLOW = {}
+# Add a row only with a reason. The reason is the same for the entry, the lesson and the guide copy.
+_FORTH_FLAG = "the node shows the Forth flag that until consumes (a literal value of the code)"
+E10_LITERAL_ALLOW = {
+    (suffix, label): _FORTH_FLAG
+    for suffix in ("src/forth/README.md", "lessons/lenguajes/forth.md", "lessons/guias-de-estudio/lenguajes/forth.md")
+    for label in ("true", "false")
+}
 # E13: a comment line that may keep English. Key: "path:line-text". Value: the reason. The list starts empty.
 E13_ALLOW = {}
 E13_WORDS = frozenset("the and of to is are that with from this".split())

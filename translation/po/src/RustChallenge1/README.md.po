@@ -115,7 +115,7 @@ msgstr "¿total <= 40 y quedan categorías?"
 #: src/RustChallenge1/README.md:58
 msgctxt "s-8a798890fe93-0021"
 msgid "yes"
-msgstr "sí"
+msgstr "Sí"
 
 #: src/RustChallenge1/README.md:58
 msgctxt "s-9b7c58f9b23b-0022"
@@ -125,7 +125,7 @@ msgstr "Some(batch.extended(hours)): un nuevo lote inmutable con una tarjeta má
 #: src/RustChallenge1/README.md:60
 msgctxt "s-9390298f3fb0-0023"
 msgid "no"
-msgstr "no"
+msgstr "No"
 
 #: src/RustChallenge1/README.md:60
 msgctxt "s-33708156a9dd-0024"

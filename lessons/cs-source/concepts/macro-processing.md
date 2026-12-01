@@ -12,7 +12,7 @@ flowchart TB
     IN(["Texto de entrada de datos: LOOP(3)"]) --> SC["El analizador lee el texto"]
     SC --> Q{{"¿Llamada a una macro?"}}
     Q -->|"no: copiar"| OUT(["Salida de texto simple"])
-    Q -->|"sí"| EX["Expansor: cuerpo, luego LOOP(2)"]
+    Q -->|"Sí"| EX["Expansor: cuerpo, luego LOOP(2)"]
     EX -->|"se vuelve a leer el texto expandido"| SC
 ```
 

@@ -183,7 +183,7 @@ msgstr "Condición: ¿LINQ Sum <= 40 y MoveNext()?"
 #: lessons/study-guides/languages/csharp-linq-xaml-and-ports.md:71
 msgctxt "s-b5bea41b6c62-0031"
 msgid "true"
-msgstr "true"
+msgstr "Sí"
 
 #: lessons/study-guides/languages/csharp-linq-xaml-and-ports.md:71
 msgctxt "s-f4bc948d685c-0032"
@@ -203,7 +203,7 @@ msgstr "Hilo: Mutex.WaitOne, SaveChanges mediante MethodInfo.Invoke, ReleaseMute
 #: lessons/study-guides/languages/csharp-linq-xaml-and-ports.md:75
 msgctxt "s-fcbcf165908d-0035"
 msgid "false"
-msgstr "false"
+msgstr "No"
 
 #: lessons/study-guides/languages/csharp-linq-xaml-and-ports.md:75
 msgctxt "s-6fd9115565f9-0036"

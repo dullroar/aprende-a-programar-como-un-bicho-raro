@@ -180,7 +180,7 @@ msgstr "Condición: ¿total <= 40 y categories.hasNext()?"
 #: src/JavaChallenge1/README.md:84
 msgctxt "s-b5bea41b6c62-0032"
 msgid "true"
-msgstr "true"
+msgstr "Sí"
 
 #: src/JavaChallenge1/README.md:84
 msgctxt "s-f4bc948d685c-0033"
@@ -200,7 +200,7 @@ msgstr "Hilo: saveAll mediante ReflectionUtils"
 #: src/JavaChallenge1/README.md:88
 msgctxt "s-fcbcf165908d-0036"
 msgid "false"
-msgstr "false"
+msgstr "No"
 
 #: src/JavaChallenge1/README.md:88
 msgctxt "s-b107a9dcf86e-0037"

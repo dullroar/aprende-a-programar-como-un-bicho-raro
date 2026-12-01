@@ -80,7 +80,7 @@ msgstr "entrada: ¿41 o más marcas # en el total o no quedan categorías?"
 #: src/regex-sed/README.md:48
 msgctxt "s-9390298f3fb0-0014"
 msgid "no"
-msgstr "no"
+msgstr "No"
 
 #: src/regex-sed/README.md:48
 msgctxt "s-913eba0e8d44-0015"
@@ -105,7 +105,7 @@ msgstr "dec y row: convierte a decimal, imprime la fila y escribe INSERT en el d
 #: src/regex-sed/README.md:53
 msgctxt "s-8a798890fe93-0019"
 msgid "yes"
-msgstr "sí"
+msgstr "Sí"
 
 #: src/regex-sed/README.md:53
 msgctxt "s-beaf167a0297-0020"

@@ -100,7 +100,7 @@ msgstr "while: ¿total <= LIMIT?"
 #: src/awk/README.md:55
 msgctxt "s-8a798890fe93-0018"
 msgid "yes"
-msgstr "sí"
+msgstr "Sí"
 
 #: src/awk/README.md:55
 msgctxt "s-7fa3f897fc4e-0019"
@@ -115,7 +115,7 @@ msgstr "imprime la fila asignando los campos; imprime el INSERT en la tubería"
 #: src/awk/README.md:58
 msgctxt "s-9390298f3fb0-0021"
 msgid "no"
-msgstr "no"
+msgstr "No"
 
 #: src/awk/README.md:58
 msgctxt "s-7c661316bd46-0022"
