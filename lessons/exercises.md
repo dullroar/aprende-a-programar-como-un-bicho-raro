@@ -208,7 +208,7 @@ Criterios de aceptación:
 
 Criterios de aceptación:
 
-- Paso 1: las filas de tarjetas son idénticas en ambas ejecuciones (`Meetings 19`, `Coding 13`, `Debugging 16`, con totales 19, 32 y 48); solo el id de ejecución (contiene el reloj) puede diferir. Explica por qué una semilla fija produce las mismas tarjetas: el generador es una fórmula y el programa no tiene ninguna otra fuente de aleatoriedad.
+- Paso 1: las filas de tarjetas son idénticas en ambas ejecuciones (`Reuniones 19`, `Programación 13`, `Depuración 16`, con totales 19, 32 y 48); solo el id de ejecución (contiene el reloj) puede diferir. Explica por qué una semilla fija produce las mismas tarjetas: el generador es una fórmula y el programa no tiene ninguna otra fuente de aleatoriedad.
 - Paso 2: sin `-L` la ejecución termina en `TIMEOUT after 20s` (exit 124) y no imprime nada; con `-L 50` m4 se detiene con `recursion limit of 50 exceeded`, termina con un código distinto de cero y no hay ninguna línea `# committed`. Explica, en términos de *cuándo expande m4 los argumentos*, por qué los corchetes son la regla de parada.
 - Paso 3: `check-demo.sh out.txt 60` pasa.
 
@@ -237,8 +237,8 @@ Criterios de aceptación:
 
 Criterios de aceptación:
 
-- Paso 1: dos tarjetas, `Meetings 11 11`, `Coding 12 23` y `# committed total=23 entries=2`. El salto de línea final del archivo deja un último registro vacío que la regla 1 omite.
-- Paso 2: **tres** tarjetas; la tercera es `Debugging 10 33` y el resumen dice `entries=3`. Explica por qué un `RT` vacío contó como una tarjeta de 10 horas (`10 + ""`).
+- Paso 1: dos tarjetas, `Reuniones 11 11`, `Programación 12 23` y `# committed total=23 entries=2`. El salto de línea final del archivo deja un último registro vacío que la regla 1 omite.
+- Paso 2: **tres** tarjetas; la tercera es `Depuración 10 33` y el resumen dice `entries=3`. Explica por qué un `RT` vacío contó como una tarjeta de 10 horas (`10 + ""`).
 - Paso 3: aparecen el encabezado y `# committed total=0 entries=0`, sin error, con código de salida 0. Explica por qué: mawk no tiene `RT`, así que `RT == ""` es verdadero para todos los registros y la regla 1 los omite todos. Di qué enseña esto sobre el código que "parece portable" y de qué [nivel de conocimiento](introduccion.md#tres-tipos-de-conocimiento) es `RT`.
 - Paso 4: `check-demo.sh out.txt 80` pasa.
 
@@ -259,9 +259,9 @@ Criterios de aceptación:
 
 Criterios de aceptación:
 
-- Paso 1: tres tarjetas, `Meetings 19 19`, `Coding 19 38`, `Debugging 19 57` y `# committed total=57 entries=3`. Cada dado muestra el mismo grupo, así que cada tarjeta tiene 19 horas.
+- Paso 1: tres tarjetas, `Reuniones 19 19`, `Programación 19 38`, `Depuración 19 57` y `# committed total=57 entries=3`. Cada dado muestra el mismo grupo, así que cada tarjeta tiene 19 horas.
 - Paso 2: el recorrido lee el carácter anterior a `Y`. Ese carácter es `x`, del grupo `stuvwx`, el cuarto grupo, así que cada tarjeta tiene 13 horas: `13 13`, `26`, `39`, `52`. Son cuatro tarjetas, y el 39 *continúa*, porque 39 no pasa de 40. Explica por qué la regla de parada necesita aquí una cuarta tarjeta.
-- Paso 3: se descartan los dos caracteres, así que las horas son 10. Cinco tarjetas: totales de 10, 20, 30, 40 y 50. El 40 continúa (un total de exactamente 40 no pasa de 40), y la quinta tarjeta vuelve a ser `Meetings`, porque solo hay cuatro categorías.
+- Paso 3: se descartan los dos caracteres, así que las horas son 10. Cinco tarjetas: totales de 10, 20, 30, 40 y 50. El 40 continúa (un total de exactamente 40 no pasa de 40), y la quinta tarjeta vuelve a ser `Reuniones`, porque solo hay cuatro categorías.
 
 ### B15. GNU find: mueve la regla de parada, lee el perfil (verificado)
 
@@ -285,8 +285,8 @@ Criterios de aceptación:
 
 Criterios de aceptación:
 
-- Paso 1: cuatro tarjetas (`Meetings 12 12`, `Coding 12 24`, `Debugging 12 36`, `Learning 12 48`); el programa lee la quinta posición y la ignora. `check-demo.sh` pasa.
-- Paso 2: dos tarjetas (`Meetings 12 12`, `Coding 12 24`). El límite está en el archivo, así que cambiar un miembro cambió la regla de parada, y `dispatch.sh` no cambió. La traza muestra `ok` para las dos primeras tarjetas y `ignored: halted` para el resto. `check-demo.sh out.txt 20` pasa.
+- Paso 1: cuatro tarjetas (`Reuniones 12 12`, `Programación 12 24`, `Depuración 12 36`, `Aprendizaje 12 48`); el programa lee la quinta posición y la ignora. `check-demo.sh` pasa.
+- Paso 2: dos tarjetas (`Reuniones 12 12`, `Programación 12 24`). El límite está en el archivo, así que cambiar un miembro cambió la regla de parada, y `dispatch.sh` no cambió. La traza muestra `ok` para las dos primeras tarjetas y `ignored: halted` para el resto. `check-demo.sh out.txt 20` pasa.
 - Paso 3: el inspector imprime la línea `REFUSE (unknown record type)` y termina con código 4. `interpret.sh` termina con código 4 y dice que no se ejecutó nada. No existe ningún archivo `pwned`. Explica por qué `tar -xf` simple del mismo archivo comprimido tampoco lo crearía.
 - En una frase para cada uno: ¿qué paso *analizó* el programa, qué paso lo *ejecutó* y dónde estaba la frontera de confianza?
 
@@ -294,7 +294,7 @@ Criterios de aceptación:
 
 **Lección:** [tar](lenguajes/tar.md#el-archivo-es-el-reloj). **Entrada:** una copia de `src/tar-gnu-weird`.
 
-Con la semilla 42 las tarjetas son `Meetings 12`, `Coding 17` y `Debugging 17`, así que el total sube a 12, 29 y 46 horas. La ejecución necesita 46 ticks.
+Con la semilla 42 las tarjetas son `Reuniones 12`, `Programación 17` y `Depuración 17`, así que el total sube a 12, 29 y 46 horas. La ejecución necesita 46 ticks.
 
 1. **Predice** y luego ejecuta: `sh run-clock.sh --seed 42 --ticks 45` y después `--ticks 46`. Mira el estado de salida de cada una (`echo $?`).
 2. **Predice** cuántos *ticks* obtienes con `sh run-clock.sh --seed 42 --ticks 92 --interval 2` y con `--ticks 91 --interval 2`. Luego ejecuta ambos.
@@ -314,13 +314,13 @@ Criterios de aceptación:
 
 El lanzador recibe `DICE="a b c d e"`: cinco dígitos. Cada tarjeta tiene 10 horas más el valor de su dígito.
 
-1. **Predice** y luego ejecuta: `DICE="0 0 0 0 0" sh timecards.sh` y `DICE="9 9 9 9 9" sh timecards.sh`. ¿Cuántas tarjetas imprimirá cada uno y por qué la quinta tarjeta del primero vuelve a ser `Meetings`?
+1. **Predice** y luego ejecuta: `DICE="0 0 0 0 0" sh timecards.sh` y `DICE="9 9 9 9 9" sh timecards.sh`. ¿Cuántas tarjetas imprimirá cada uno y por qué la quinta tarjeta del primero vuelve a ser `Reuniones`?
 2. En la copia, cambia `x\{41,\}` en `timecards.ed` por `x\{31,\}`. **Predice** las filas de `DICE="3 3 3 3 3"` antes y después del cambio. Luego ejecuta ambos.
 3. Borra la línea `g/^Dead /d` de `timecards.ed`. Ejecuta el programa de ed por separado: `printf '3\n3\n3\n3\n3\n' > d.txt; ed -s d.txt < timecards.ed`. **Predice** la línea extra.
 
 Criterios de aceptación:
 
-- Paso 1: todas las tarjetas de diez horas dan cinco tarjetas con totales de 10, 20, 30, 40 y 50 (un total de exactamente 40 no detiene la ejecución, y solo hay cuatro categorías, así que la quinta es `Meetings` otra vez). Todas las tarjetas de 19 horas dan tres tarjetas: 19, 38 y 57.
+- Paso 1: todas las tarjetas de diez horas dan cinco tarjetas con totales de 10, 20, 30, 40 y 50 (un total de exactamente 40 no detiene la ejecución, y solo hay cuatro categorías, así que la quinta es `Reuniones` otra vez). Todas las tarjetas de 19 horas dan tres tarjetas: 19, 38 y 57.
 - Paso 2: antes del cambio, `13 13 13 13 13` dan cuatro tarjetas (13, 26, 39, 52). Después, tres tarjetas (13, 26, 39): la ejecución ahora se detiene después del primer total que pasa de 30. `check-demo.sh out.txt 30` pasa. Un número en una expresión regular movió la regla de parada.
 - Paso 3: la salida termina con una línea extra `Dead 0 52`. Es la quinta tarjeta, que se convirtió en una tarjeta muerta porque el total pasó de 40 en la tarjeta 4. La regla `Dead` es la que impide que las tarjetas cuenten; la limpieza solo las oculta.
 - En una frase: ¿qué función de ed hizo posible cada uno de los tres cambios?
@@ -340,7 +340,7 @@ Criterios de aceptación:
 
 - Paso 1: cuatro tarjetas, 11, 22, 33 y 44. El total pasa de 40 en la cuarta tarjeta, así que la fila de la cinta `44` es la primera instrucción "stop" que lee el programa, y la ejecución termina ahí. `check-demo.sh` pasa.
 - Paso 2: cinco tarjetas, 11, 22, 33, 44 y 55. La fila 44 ahora dice `@a`, así que la ejecución continúa; la fila 55 sigue diciendo `"`. `check-demo.sh out.txt 45` pasa. El programa no cambió: solo cambió una línea de datos.
-- Paso 3: una tarjeta. El programa se ejecuta una vez y no vuelve a iniciarse solo, porque ya nada ejecuta el registro `n`. Con `DICE="5 5 5 5 5"` la fila es `Meetings 15 15`.
+- Paso 3: una tarjeta. El programa se ejecuta una vez y no vuelve a iniciarse solo, porque ya nada ejecuta el registro `n`. Con `DICE="5 5 5 5 5"` la fila es `Reuniones 15 15`.
 - Paso 4: `@n` es el bucle, y el registro `n` guarda la instrucción de la línea de la cinta. La línea que lo detiene es la primera cuya instrucción es `"`, que es la del total de 41.
 
 ### B20. JavaScript: lee las cláusulas, mueve el límite y haz fallar la comprobación de estructura (verificado)
@@ -354,7 +354,7 @@ Criterios de aceptación:
 
 Criterios de aceptación:
 
-- Paso 1: tres tarjetas, `Meetings 12 12`, `Coding 17 29`, `Debugging 17 46`, y la tercera tarjeta hace que el total pase de 40. `check-demo.sh` pasa.
+- Paso 1: tres tarjetas, `Reuniones 12 12`, `Programación 17 29`, `Depuración 17 46`, y la tercera tarjeta hace que el total pase de 40. `check-demo.sh` pasa.
 - Paso 2: dos tarjetas, 12 y 29. La condición se evalúa después de que el iterador añade una tarjeta, así que se guarda la tarjeta que lleva el total de 12 a 29 y luego la prueba (29 es más de 20) termina el bucle. `check-demo.sh out.txt 20` pasa.
 - Paso 3: el programa sigue ejecutándose e imprime las mismas tarjetas (la sentencia adicional cambia un contador que nadie lee), y la comprobación de estructura **falla** con un mensaje sobre el cuerpo. La restricción era una regla que rompiste, y la comprobación es la prueba de que era real.
 - Paso 4: `2026-W53` y `2025-W01`. La semana es la semana ISO, y el año impreso es el año ISO, que puede diferir del año calendario en Año Nuevo.
@@ -380,7 +380,7 @@ Criterios de aceptación:
 Criterios de aceptación:
 
 - Paso 1: pasan las 12 pruebas.
-- Paso 2: dos tarjetas (`Meetings 12 12`, `Coding 17 29`): la máquina dice `over` en cuanto el total pasa de 20. El laboratorio **no** pasa: fallan 7 de las 12 pruebas, y son las que fijan la regla de parada (la tarjeta que cruza el límite, exactamente 40, el número de sorteos, la repetición de la semilla 42). Las 5 que pasan tratan de las clausuras (*closure*: una función que recuerda las variables del lugar donde se creó) y no dependen del límite. En una frase: ¿por qué las pruebas de clausuras no dependen del límite?
+- Paso 2: dos tarjetas (`Reuniones 12 12`, `Programación 17 29`): la máquina dice `over` en cuanto el total pasa de 20. El laboratorio **no** pasa: fallan 7 de las 12 pruebas, y son las que fijan la regla de parada (la tarjeta que cruza el límite, exactamente 40, el número de sorteos, la repetición de la semilla 42). Las 5 que pasan tratan de las clausuras (*closure*: una función que recuerda las variables del lugar donde se creó) y no dependen del límite. En una frase: ¿por qué las pruebas de clausuras no dependen del límite?
 - Paso 3: `built`, luego `drawn` y luego `[ 15 ]`. Construir la canalización no sortea nada. `take(1)` pide una tarjeta, así que se sortea un valor de horas.
 - Paso 4: dos líneas `drawn` (y `[ 15, 30 ]`). El consumidor decide cuántas tarjetas existen.
 

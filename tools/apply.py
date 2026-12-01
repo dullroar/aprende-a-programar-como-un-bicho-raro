@@ -210,8 +210,9 @@ def localize_row_labels(text):
     return "\n".join(out)
 
 
-# the word that closes a parenthesis after "otra vez": `(otra vez Meetings)` (tar guide, the fifth slot)
-_AGAIN_RE = re.compile(r"(?<=otra vez )(%s)(?=\))" % "|".join(categories.EN))
+# the word that closes a parenthesis after "otra vez" or "vuelve a ser": `(otra vez Meetings)` (tar guide, the fifth slot),
+# `(la quinta tarjeta vuelve a ser Meetings)` (find-posix README)
+_AGAIN_RE = re.compile(r"(?:(?<=otra vez )|(?<=vuelve a ser ))(%s)(?=\))" % "|".join(categories.EN))
 
 
 def localize_category_words(text):

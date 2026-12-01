@@ -7,6 +7,8 @@ lessons/study-guides/languages/apl.md
 src/awk/README.md
 src/awk-weird/README.md
 src/cmake/README.md
+src/find-posix/README.md
+lessons/exercises.md
 src/cobol-weird/README.md
 src/haskell/README.md
 src/haskell-weird/README.md

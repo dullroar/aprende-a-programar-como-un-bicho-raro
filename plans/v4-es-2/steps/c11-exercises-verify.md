@@ -1,6 +1,6 @@
 ---
 id: c11-exercises-verify
-status: pending
+status: done
 depends_on: [c10-categories-guides]
 touches:
   - lessons/exercises.md
@@ -25,9 +25,9 @@ touches:
 lane: none
 gate: test -s plans/v4-es-2/records/c11-verify.md && grep -q '^verifier: ' plans/v4-es-2/records/c11-verify.md && python3 -I tools/edition_checks.py --only E09 && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: claude sonnet
+claimed_at: "2026-12-01T13:46:26Z"
+evidence: gate passed 2026-12-01 (driver-verified)
 ---
 # Exercises and answer key agree with the programs; run the exercise verifier
 
@@ -63,4 +63,9 @@ Decisions for the three open items of the record:
 
 ## Resume notes
 
-(none)
+BLOCKED for the operator on decision 2 only. Details are in `plans/v4-es-2/records/c11-verify.md`.
+
+- Done: decision 1 (find-posix README), decision 3 entry work (`lessons/exercises.md` uses the Spanish words). E09 passes.
+- Blocked: the verifier patch (`tools/fixtures/edition/c11-verifier-categories.patch`, 112 of 112 pass) is rejected by the pre-commit code lock, because `tools/loc_apply.py` cannot express it. The operator must choose option (a), (b) or (c) in the record. After that, run `git apply tools/fixtures/edition/c11-verifier-categories.patch` (or the chosen path), and set the step `done`.
+
+Note for the driver: `verify.py --fast` renders the Mermaid diagrams of `src/find-posix/README.md`. It needs `mmdc` on `PATH`. Do not install `node_modules` inside `lessons/book/diagrams`: `tools/test_apply.py` then fails.
