@@ -30,9 +30,9 @@ lane: none
 gate: python3 -I tools/edition_checks.py --only E13 && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
 tier: light
-claimed_by: ""
-claimed_at: ""
-evidence: "gate passed 2026-12-01: E13 ok, verify --fast OK, secret_guard 0 findings, diff --check clean. E13 found 1 line (2 comments in 2 files translated). New translation/fence-comments.json + tools/fence_comments.py let apply.py and check I13 accept them. 13 failures in the full tools test run exist at the base commit too."
+claimed_by: claude sonnet
+claimed_at: "2026-12-01T14:43:59Z"
+evidence: gate passed 2026-12-01 (driver-verified)
 ---
 # Spanish comments in example code that the book itself wrote
 
