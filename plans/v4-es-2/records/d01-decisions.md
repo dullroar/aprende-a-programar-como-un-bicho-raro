@@ -111,4 +111,4 @@ d12-renames: yes
 
 ## Approval
 
-approved-on:
+approved-on: 2026-11-30
