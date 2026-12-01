@@ -28,9 +28,9 @@ touches:
 lane: none
 gate: test -s plans/v4-es-2/records/u01-repin.md && grep -Eq '^(new-pin: [0-9a-f]{40}|skipped: upstream-first is no)$' plans/v4-es-2/records/u01-repin.md && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
-claimed_by: ""
-claimed_at: ""
-evidence: "Gate passed 2026-11-30: record has new-pin b5fd037486b2045c829d3a2bbe414d3c3b352223; verify --fast OK; secret_guard --tracked 0 findings; git diff --check clean."
+claimed_by: claude sonnet
+claimed_at: "2026-12-01T03:19:44Z"
+evidence: gate passed 2026-12-01 (driver-verified)
 ---
 # Move the pin to the fixed English text and translate the difference
 
