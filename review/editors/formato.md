@@ -18,10 +18,10 @@ Para las preguntas de `pendientes.md`, escribe el número de la pregunta (por ej
 ## Ejemplo
 
 ```text
-Cita: "Un programa Node construido con escuchadores de eventos es una conversación."
-Documento y página: libro, página 189
-Problema: 1 (suena traducido)
-Propuesta: "Un programa Node construido con oyentes de eventos es una conversación."
+Cita: "diez oyentes de eventos sobre un mismo EventEmitter"
+Documento y página: libro, página 173
+Problema: 2 (términos distintos: "oyente" aquí y "listener" en la tabla de la página 177)
+Propuesta: "diez oyentes de eventos (*listeners*) sobre un mismo EventEmitter"
 ```
 
 ## Formato del archivo

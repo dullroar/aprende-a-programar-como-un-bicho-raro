@@ -19,11 +19,22 @@ Lee como lo haría esa persona: con paciencia, pero sin ganas de que le explique
 
 | Archivo | Qué es | Páginas |
 | --- | --- | --- |
-| `aprende-a-programar-como-un-bicho-raro.pdf` | El libro. | 416 |
+| `aprende-a-programar-como-un-bicho-raro.pdf` | El libro. | 420 |
 | `aprende-a-programar-como-un-bicho-raro-guias-de-estudio.pdf` | Las guías de estudio: trazas, predicciones y evidencia. | 245 |
 | `programa-del-curso.pdf` | El programa del curso: un curso de 16 semanas. | 12 |
 
 Los números de página de este paquete son los de estos tres PDF. Si recibes una versión posterior, la página puede haberse movido unas hojas. Busca la cita.
+
+## Cómo está ordenado el libro
+
+El libro tiene cuatro partes. Cada parte abre con un mapa que no lleva número.
+
+- **Parte I: Conceptos.** Los capítulos 1 a 10.
+- **Parte II: Lenguajes.** Los capítulos 11 a 25, uno por lenguaje: APL, AWK, C#, LINQ y XAML, COBOL, ed y Ex, Common Lisp, find, Forth, Haskell, JavaScript, m4, GNU Make y CMake, expresiones regulares, tar y Tcl.
+- **Parte III: Patrones y problemas.** Los capítulos 26 (problemas superados) y 27 (problemas de bloqueo).
+- **Parte IV: Práctica.** Los capítulos 28 (ejercicios) y 29 (solucionario).
+
+La introducción, la tabla por objetivo y el índice no llevan número.
 
 ## Qué leer primero
 
@@ -31,10 +42,14 @@ Esta es la ruta corta. Cubre lo más visible del texto.
 
 1. El "Programa del curso", completo (12 páginas). Es corto y muestra el tono general.
 2. El libro: la portada, la página de derechos, el índice y la introducción.
-3. Dos lecciones del libro. Elige una de un lenguaje que conozcas bien y otra de un lenguaje que no conozcas. Así juzgas tanto la técnica como la claridad.
+3. Dos lecciones de la Parte II (capítulos 11 a 25). Elige una de un lenguaje que conozcas bien y otra de un lenguaje que no conozcas. Así juzgas tanto la técnica como la claridad.
 4. Dos guías de estudio, una por cada lección que elegiste, si existe. Mira si las trazas se pueden seguir.
 
-Después, si tienes tiempo, lee los capítulos de conceptos y lo que quieras del resto. El archivo `pendientes.md` es tu lista de preguntas abiertas. Léelo cuando termines la ruta corta, para que no condicione tu primera impresión.
+Después, si tienes tiempo, lee los capítulos de conceptos (Parte I, capítulos 1 a 10) y lo que quieras del resto. El archivo `pendientes.md` es tu lista de preguntas abiertas. Léelo cuando termines la ruta corta, para que no condicione tu primera impresión.
+
+## El original en inglés
+
+El original en inglés está a un clic. Cerca del inicio de cada documento hay un párrafo corto en inglés, "Prefer to read in English?", con el enlace al mismo documento del original (libro, página 3; guías, página 3; programa, página 2). Ese párrafo está en inglés a propósito. No lo marques.
 
 ## Qué marcar
 
@@ -52,7 +67,7 @@ Lee como hablante nativo de español de América Latina. No propongas reescritur
 ## Cuánto tiempo toma
 
 - La ruta corta: unas 4 horas, repartidas como quieras.
-- Una pasada por todo el libro, las guías y el programa (unas 670 páginas): entre 20 y 25 horas. No tienes que hacerla completa. Cada hora de lectura útil vale más que una pasada apresurada.
+- Una pasada por todo el libro, las guías y el programa (unas 680 páginas): entre 20 y 25 horas. No tienes que hacerla completa. Cada hora de lectura útil vale más que una pasada apresurada.
 
 Si solo tienes tiempo para la ruta corta y para las preguntas de `pendientes.md`, es una ayuda real.
 
