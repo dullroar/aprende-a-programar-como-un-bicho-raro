@@ -868,6 +868,39 @@ def check_files(en_text, es_text, rel="", ctx=None, blocks=None):
     return out
 
 
+def check_authored(es_text, rel="", ctx=None):
+    """The checks that still run on a file that the edition writes itself (k03; tools/edition_authored.py). Nothing here
+    compares the file with the English text or with a PO file. What runs: the card categories (I13), banned glossary
+    renderings and banned phrases on the plain Spanish prose (I7), and the lints that need one text only: diagram edge
+    labels (I23), one gloss per file (I24), closed fences and table shape (I26)."""
+    ctx = ctx or Context()
+    es_text = segment.strip_generated(es_text)
+    out = list(category_findings(es_text, rel))
+    low = prose("\n".join(prose_lint.outside_fences(es_text))).lower()
+    # The glossary bans a rendering only where the English uses the term, so a file with no English text cannot use them.
+    # The edition terms are banned everywhere (translation/edition-terms.yaml); this check uses them.
+    try:
+        with open(os.path.join(ROOT, "translation", "edition-terms.yaml"), encoding="utf-8") as fh:
+            terms = (yaml.safe_load(fh) or {}).get("entries", [])
+    except OSError:
+        terms = []
+    lines = prose("\n".join(prose_lint.outside_fences(es_text))).lower().split("\n")
+    for ent in terms:
+        want = ent.get("scope", "prose")          # `prose` looks at body lines, `heading` at heading lines
+        if want not in ("prose", "heading"):
+            continue
+        pat = r"(?<!\w)%s(?!\w)" % re.escape(ent["banned"].lower())
+        if any(re.search(pat, ln) for ln in lines if bool(re.match(r"\s*#{1,6}\s", ln)) == (want == "heading")):
+            out.append(Finding("I7", rel, "banned form '%s' (use '%s')" % (ent["banned"], ent["use"])))
+    for entry in ctx.banned_phrases:
+        if len(entry) <= 2 and entry[0].lower() in low:
+            out.append(Finding("I7", rel, "banned phrase '%s' (%s)" % (entry[0], entry[1])))
+    out += [Finding(h.inv, rel, h.msg) for h in prose_lint.diagram_hits("", es_text, ctx.prose)]
+    out += [Finding(h.inv, rel, h.msg) for h in prose_lint.gloss_hits(es_text, ctx.prose)]
+    out += [Finding(h.inv, rel, h.msg) for h in prose_lint.layout_hits(es_text, es_text)]
+    return out
+
+
 def protected_files(root=ROOT):
     """I13 for the whole tree: every frozen file equals the English bytes (wraps lock_code)."""
     import lock_code

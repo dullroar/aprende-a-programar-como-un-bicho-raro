@@ -44,6 +44,7 @@ sys.path.insert(0, os.path.join(ROOT, "lessons", "book", "locale"))
 import anchors  # noqa: E402
 import categories  # noqa: E402
 import catalog  # noqa: E402
+import edition_authored  # noqa: E402
 import edition_blocks  # noqa: E402
 import enpath  # noqa: E402
 import segment  # noqa: E402
@@ -367,6 +368,8 @@ def identity_files(files, root=ROOT, layer=None):
     bad = []
     for arg in files:
         p, full = enpath.locate(arg, root, layer)
+        if edition_authored.is_authored(p, root):
+            continue                                   # the edition writes this file itself (k03): no PO layer
         probs = identity_check(segment.read_raw(full), p)
         if probs:
             bad.append("FAIL %s: %s" % (p, "; ".join(probs)))
@@ -392,6 +395,9 @@ def relink(files, write=False, root=ROOT):
     for arg in files or segment.authored_files(root):
         rel_key, full = enpath.locate(arg, root, layer)
         if not rel_key.endswith(".md") or not os.path.isfile(full):
+            continue
+        if edition_authored.is_authored(rel_key, root):
+            print("skipped %s: the edition writes this file itself (translation/edition-authored.yaml)" % rel_key)
             continue
         want = expected_text(rel_key, full, cat, root)
         if segment.read_raw(full) != want:
@@ -448,6 +454,9 @@ def main(argv):
         print("expected exactly one FILE.md; see usage")
         return 2
     rp, src = enpath.locate(args[0], ROOT)
+    if flag_write and edition_authored.is_authored(rp, ROOT):
+        print("skipped %s: the edition writes this file itself (translation/edition-authored.yaml); apply never writes it" % rp)
+        return 0
     text = source_text(rp, src)
     if flag_init:
         target = po_arg or po_path_for(rp)
