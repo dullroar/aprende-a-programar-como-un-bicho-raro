@@ -49,7 +49,11 @@ This step is large. Commit after each group of files (the pin and the import fir
 
 ## Notes from the plan manager
 
-(The plan manager writes the new commit here before the step starts.)
+- The English plan `bow` is merged. The new `master` commit is `17b5785d1d43c4e10f8ec55412597ecb57667e19`. The old pin is `b5fd037486b2045c829d3a2bbe414d3c3b352223`. The English book is version 6.
+- The English clone is already checked out (detached) at the new commit. The tools read it themselves.
+- Inputs in the ignored folder `translation/work/upstream/` of this worktree: `changed-files.txt` (name and status of each changed English file), `english.diff` (the text diff, without plans, PDF and EPUB files), `tree-old/` and `tree-new/` (the complete English trees at the old and the new pin), `outline-en.txt` (the output of `python3 lessons/book/build.py --outline` in the new English tree).
+- Read `tree-new/TRANSLATING.md` (sections "The paragraph that points to the other edition" and "The outline") and `tree-new/plans/archive/bow/records/` (what the English steps changed: `a01-outline.md` has the mechanism of the chapter numbers).
+- The English changed one comment in `src/regex-pcre2/timecards.c`. That family is frozen here: the file is imported as it is, and the lock lists take its new hash.
 
 ## Do not change
 
