@@ -1,6 +1,6 @@
 ---
 id: c01-awk-block
-status: pending
+status: in_progress
 depends_on: [u01-repin]
 touches:
   - lessons/lenguajes/awk.md
@@ -39,4 +39,11 @@ If you cannot finish, write "Resume notes" below. Keep the status `in_progress`.
 
 ## Resume notes
 
-(none)
+2026-11-30: F01 is already fixed in `lessons/lenguajes/awk.md`. Commit `d76dc72` (u01-repin) regenerated the block in Spanish. The grep part of the gate passes. No file change was needed.
+
+The gate still fails at `edition_checks.py --only E01`. It reports 9 failures, all outside `touches`:
+- `CONTRIBUTING.md` lines 83, 94, 99, 110, 112 (English headings and lead-ins).
+- `README.md` line 4 ("Index of languages").
+- `lessons/guias-de-estudio/conceptos/diseno-comparativo-de-maquinas.md` lines 29, 30, 32 (lead-ins).
+
+`r02-baseline.md` assigns these to step c21. Fix them there, then run the gate here again. Status stays `in_progress`.
