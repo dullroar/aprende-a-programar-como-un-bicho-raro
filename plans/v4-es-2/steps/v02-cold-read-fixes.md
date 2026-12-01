@@ -65,6 +65,21 @@ Extend the edition checks where one rule can catch a class of these defects (for
 
 A third page check (step `b02`) runs after this step.
 
+### The cold read (added 2026-12-01)
+
+The cold read is `review/cold-read-2026-12-01.md` (66 findings: 3 high, 21 medium, 42 low) with the record `plans/v4-es-2/records/v01-cold-read.md`. Rules for this step:
+
+- **A finding where the Spanish is at fault** (the reader says so, or the English does not have the defect): correct it. All high and medium findings of this kind must be closed. Correct each low finding that is a clear improvement.
+- **A finding that the English source also has** (the reader marked 7; for example CR-01 the rubric arithmetic, CR-05 the chapter numbers in the guides, CR-11, CR-12 and CR-13 the assurance labels): do not change a fact, a number or a label in the Spanish. Add a row to `translation/source-issues.md` for each one that is not there yet (CR-01 may be SI-040), with the quote and the page. Such a finding is then closed for this edition, and it does not count in `open-high`. Exception: a cross-reference or a chapter number that is wrong only because the Spanish book numbers its chapters differently is a fault of the edition, and you correct it.
+- **CR-02 and CR-03 (high)**: `regex-pcre2` is a frozen family. Its pattern and its subject string are English (`Meetings|Coding|Debugging|Learning`). The guides must show the real text of `src/regex-pcre2/timecards.c`, with the note of decision D11. `pcre2grep` is a different family: open its source to see what it reads. Then find every other place where an earlier step put Spanish card names into the code or the output of a frozen family (the 10 families are in "Shared facts" of the plan), and correct each one. Extend check E09 or add a check, with a test: a line that quotes a frozen family must agree with the source of that family.
+- **CR-07, CR-06, CR-09, CR-08, CR-10** (meaning changed in translation): compare with the English sentence and correct the Spanish.
+- **CR-14 and CR-15** (possible technical errors): you have no network. Compare with the English text and with the program in `src/`. If the Spanish says what the English says, log a source issue with the doubt. Do not guess.
+- **CR-16, CR-17** (English left in a table and in the entry index), **CR-21** (the concept index sorts accented words last: use a Spanish collation key in the generator), **CR-23, CR-24** (titles of exercises and cross-references differ between the book, the answer key and the guides: make one form).
+- **CR-20**, the frame "Úsalo cuando / Evítalo cuando": read each use. Where the Spanish says the opposite of the English intent, correct it.
+- The record `plans/v4-es-2/records/v02-fixes.md` has one row for each finding of the cold read and of the second page check: `fixed`, `source-issue SI-NNN`, or `left` with a reason.
+
+This step is large. Work in this order: the high findings, the medium findings of the cold read, the second page check (N1 to N11), then the low findings. Commit after each group. If you cannot finish in one session, write exact "Resume notes" and commit; the next session continues.
+
 ## Resume notes
 
 (none)
