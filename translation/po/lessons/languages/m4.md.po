@@ -178,7 +178,7 @@ msgstr "Un bucle hecho de reescaneo"
 #: lessons/languages/m4.md:28
 msgctxt "s-cc9cfaabc50d-0017"
 msgid "Behold the monstrosity"
-msgstr "Contempla la monstruosidad"
+msgstr "Contempla el engendro"
 
 #: lessons/languages/m4.md:34
 msgctxt "s-b2131ba514a7-0018"

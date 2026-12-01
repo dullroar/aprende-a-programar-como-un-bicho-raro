@@ -19,7 +19,7 @@ analogies: [category-theory]
 
 > **DEMO ONLY.** Tarjetas de horas ficticias en un archivo SQLite temporal. Sin conexión con ningún sistema real de registro de horas.
 
-Este es Haskell sencillo: el reto es una sola función pura, `timecards`, y `main` se ocupa de cómo viaja el dato a su alrededor.
+Este es Haskell sencillo: el reto es una sola función pura, `timecards`, y `main` se ocupa de la plomería a su alrededor.
 
 ## Ejecútalo
 

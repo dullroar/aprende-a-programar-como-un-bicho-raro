@@ -190,7 +190,7 @@ msgstr "⟦SEP_0001⟧ Paso ⟦SEP_0002⟧ Qué ocurre ⟦SEP_0003⟧"
 #: lessons/intro.md:63
 msgctxt "s-30c63b69de12-0036"
 msgid "⟦SEP_0002⟧ 1. **Behold the monstrosity** ⟦SEP_0003⟧ The working program, and the command to run it ([in a container](⟦DEST_0001⟧)). Try to understand it *before* reading on. ⟦SEP_0004⟧"
-msgstr "⟦SEP_0002⟧ 1. **Contempla la monstruosidad** ⟦SEP_0003⟧ El programa que funciona y el comando para ejecutarlo ([en un contenedor](⟦DEST_0001⟧)). Intenta entenderlo *antes* de seguir leyendo. ⟦SEP_0004⟧"
+msgstr "⟦SEP_0002⟧ 1. **Contempla el engendro** ⟦SEP_0003⟧ El programa que funciona y el comando para ejecutarlo ([en un contenedor](⟦DEST_0001⟧)). Intenta entenderlo *antes* de seguir leyendo. ⟦SEP_0004⟧"
 
 #: lessons/intro.md:64
 msgctxt "s-fcb8c690a2c7-0037"

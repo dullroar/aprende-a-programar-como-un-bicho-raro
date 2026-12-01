@@ -95,7 +95,7 @@ msgstr "El for sin cuerpo en Node"
 #: lessons/languages/javascript.md:27
 msgctxt "s-cc9cfaabc50d-0017"
 msgid "Behold the monstrosity"
-msgstr "Contempla la monstruosidad"
+msgstr "Contempla el engendro"
 
 #: lessons/languages/javascript.md:33
 msgctxt "s-fddf528980a2-0018"
@@ -210,7 +210,7 @@ msgstr "Clausuras hasta el fondo"
 #: lessons/languages/javascript.md:68
 msgctxt "s-cc9cfaabc50d-0040"
 msgid "Behold the monstrosity"
-msgstr "Contempla la monstruosidad"
+msgstr "Contempla el engendro"
 
 #: lessons/languages/javascript.md:74
 msgctxt "s-eeaab87be2f2-0041"
@@ -335,7 +335,7 @@ msgstr "Escuchadores de eventos hasta el fondo"
 #: lessons/languages/javascript.md:111
 msgctxt "s-cc9cfaabc50d-0065"
 msgid "Behold the monstrosity"
-msgstr "Contempla la monstruosidad"
+msgstr "Contempla el engendro"
 
 #: lessons/languages/javascript.md:117
 msgctxt "s-99f0c1da50c6-0066"

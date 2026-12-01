@@ -89,6 +89,33 @@ class NegativeCheckTests(unittest.TestCase):
             rows["H003"]["status"] = "deliberately-flattened"
         self.assertTrue(any("without a reason" in p for p in self.run_with(m)))
 
+    def test_pending_row_is_reported(self):
+        def m(rows):
+            rows["H003"]["status"] = "pending"
+        self.assertTrue(any("not reviewed" in p for p in self.run_with(m)))
+
+    def test_transcreated_without_note_is_reported(self):
+        def m(rows):
+            rows["H003"]["status"] = "transcreated"
+            rows["H003"]["reviewer_note"] = None
+        self.assertTrue(any("needs a reviewer_note" in p for p in self.run_with(m)))
+
+    def test_needs_native_without_note_is_reported(self):
+        def m(rows):
+            rows["H003"]["status"] = "needs-native"
+            rows["H003"]["reviewer_note"] = ""
+        self.assertTrue(any("needs a reviewer_note" in p for p in self.run_with(m)))
+
+    def test_literal_ok_needs_no_note(self):
+        def m(rows):
+            rows["H003"]["status"] = "literal-ok"
+            rows["H003"]["reviewer_note"] = None
+        self.assertEqual(self.run_with(m), [])
+
+    def test_every_row_has_a_review_status(self):
+        for row in self.rows.values():
+            self.assertIn(row["status"], ("literal-ok", "transcreated", "needs-native"), row["id"])
+
     def test_missing_description_is_reported(self):
         def m(rows):
             rows["H004"]["english_does"] = ""

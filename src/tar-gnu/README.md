@@ -197,7 +197,7 @@ La repetición tampoco es **idempotente**: ejecutar el mismo archivo dos veces e
 - **La variable es `TAR_FILETYPE`.** No `TAR_TYPE`. En 1.35 el despachador lee `TAR_FILENAME` y `TAR_SIZE`. Un archivo pax también agrega `TAR_ATIME` y `TAR_CTIME`, así que esta entrada escribe archivos `ustar`. Así los bytes son reproducibles.
 - **Los dados se tiran durante la compilación.** El archivo contiene las cinco tarjetas y también se tiraron los dados para las que quedan sin usar. Si quieres tirar los dados durante la ejecución del programa, el intérprete necesitaría una fuente de azar. La particularidad de esta entrada es que carece de ella.
 - **Una ejecución corta desperdicia posiciones.** La ejecución válida más corta tiene tres tarjetas (19 + 19 + 19). El programa lee e ignora las últimas dos posiciones.
-- **SQLite se encarga de cómo viaja el dato.** La sentencia `card` hace una suma en SQL. Eso es lo que significa `card` y es el único lugar donde hay operaciones aritméticas. La comprobación de parada está en `stop-over` y su límite viene del archivo.
+- **SQLite es pura plomería.** La sentencia `card` hace una suma en SQL. Eso es lo que significa `card` y es el único lugar donde hay operaciones aritméticas. La comprobación de parada está en `stop-over` y su límite viene del archivo.
 
 ---
 

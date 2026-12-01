@@ -1,6 +1,6 @@
 ---
 id: c18-humor
-status: pending
+status: done
 depends_on: [c17-example-comments]
 touches:
   - lessons/**
@@ -31,9 +31,9 @@ touches:
 lane: none
 gate: test -s plans/v4-es-2/records/c18-humor.md && python3 -I tools/humor_register.py --check && python3 -I tools/edition_checks.py --only E04,E05,E06 && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: claude sonnet
+claimed_at: "2026-12-01T14:49:35Z"
+evidence: gate passed 2026-12-01 (driver-verified)
 ---
 # Apply the approved humor wordings and review the humor register
 

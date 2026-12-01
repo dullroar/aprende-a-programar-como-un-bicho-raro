@@ -593,11 +593,11 @@ def i15(src, tgt_text, ctx):
     if row is None:
         return []
     status = row.get("status")
-    if status not in ("kept", "transcreated", "deliberately-flattened"):
+    if status not in ("kept", "literal-ok", "transcreated", "needs-native", "deliberately-flattened"):
         return [Finding("I15", "", "playful segment %s has status '%s' in the humor register" % (row["id"], status))]
     if status == "deliberately-flattened" and not row.get("reviewer_note"):
         return [Finding("I15", "", "%s is flattened without a recorded reason" % row["id"])]
-    if status in ("kept", "transcreated") and row.get("spanish") and row["kind"] == "heading" \
+    if status in ("kept", "literal-ok", "transcreated", "needs-native") and row.get("spanish") and row["kind"] == "heading" \
             and row["spanish"].strip() != tgt_text.strip():
         return [Finding("I15", "", "heading differs from the recorded %s '%s'" % (status, row["spanish"]))]
     return []

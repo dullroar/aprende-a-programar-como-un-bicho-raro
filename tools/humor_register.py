@@ -188,7 +188,12 @@ def check():
     if not rows:
         return ["register is empty or missing"]
     files = markdown_files()
-    valid = {"pending", "kept", "transcreated", "deliberately-flattened"}
+    # Review statuses (plan v4-es-2, step c18): literal-ok = the plain rendering works in Spanish;
+    # transcreated = the Spanish differs on purpose (reviewer_note says why); needs-native = a native reader
+    # decides (reviewer_note holds one proposal with an English back-translation). "kept" and
+    # "deliberately-flattened" are older statuses that stay valid. "pending" means not reviewed yet.
+    valid = {"pending", "kept", "literal-ok", "transcreated", "needs-native", "deliberately-flattened"}
+    spanish_statuses = ("kept", "literal-ok", "transcreated", "needs-native")
     seen = set()
     for r in rows:
         if r["english"] in seen:
@@ -200,10 +205,14 @@ def check():
             problems.append(r["id"] + ": bad status " + repr(r["status"]))
         if r["status"] == "deliberately-flattened" and not r.get("reviewer_note"):
             problems.append(r["id"] + ": flattened without a reason")
-        if r["status"] in ("kept", "transcreated") and not r.get("spanish"):
+        if r["status"] == "pending":
+            problems.append(r["id"] + ": not reviewed (status pending)")
+        if r["status"] in ("transcreated", "needs-native") and not r.get("reviewer_note"):
+            problems.append(r["id"] + ": status " + r["status"] + " needs a reviewer_note")
+        if r["status"] in spanish_statuses and not r.get("spanish"):
             problems.append(r["id"] + ": status needs a Spanish text")
         hits = locate(r["kind"], r["english"], r["files"] or files, files)
-        if r["status"] in ("kept", "transcreated") and r.get("spanish"):
+        if r["status"] in spanish_statuses and r.get("spanish"):
             # A translated file no longer holds the English line: count the recorded Spanish too, so the
             # total stays the number of places the line occurs, translated or not.
             hits = hits + locate(r["kind"], r["spanish"], r["files"] or files, files)

@@ -95,7 +95,7 @@ msgstr "Un programa que es un archivo"
 #: lessons/languages/tar.md:27
 msgctxt "s-cc9cfaabc50d-0017"
 msgid "Behold the monstrosity"
-msgstr "Contempla la monstruosidad"
+msgstr "Contempla el engendro"
 
 #: lessons/languages/tar.md:33
 msgctxt "s-03c3e021008f-0018"
@@ -215,7 +215,7 @@ msgstr "El archivo es el reloj"
 #: lessons/languages/tar.md:69
 msgctxt "s-cc9cfaabc50d-0041"
 msgid "Behold the monstrosity"
-msgstr "Contempla la monstruosidad"
+msgstr "Contempla el engendro"
 
 #: lessons/languages/tar.md:75
 msgctxt "s-5310fc444a90-0042"

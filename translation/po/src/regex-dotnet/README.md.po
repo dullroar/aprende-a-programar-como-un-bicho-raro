@@ -230,7 +230,7 @@ msgstr ""
 #: src/regex-dotnet/README.md:101
 msgctxt "s-7ec4d0950704-0042"
 msgid "Honest fine print"
-msgstr "Letra pequeña, pero honesta"
+msgstr "Letra chica, pero honesta"
 
 #: src/regex-dotnet/README.md:103
 msgctxt "s-6986ec6985e5-0043"

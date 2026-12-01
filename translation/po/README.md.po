@@ -124,7 +124,7 @@ msgstr ""
 #: README.md:20
 msgctxt "s-f16588b246be-0009"
 msgid "Psst, hey kid"
-msgstr "Psst, oye, chico"
+msgstr "Pst, oye, tú"
 
 #: README.md:22
 msgctxt "s-6b6eed6a45aa-0010"

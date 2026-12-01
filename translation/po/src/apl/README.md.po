@@ -45,7 +45,7 @@ msgstr "**⟦DNT_0001⟧.** Tarjetas de horas ficticias en un archivo SQLite tem
 #: src/apl/README.md:21
 msgctxt "s-3f0c939a1710-0007"
 msgid "The challenge's card selection takes four named array assignments. ⟦CODE_0001⟧ holds the five rolls, and ⟦CODE_0002⟧, ⟦CODE_0003⟧ and ⟦CODE_0004⟧ derive the kept rows from them. There is no loop and no ⟦CODE_0005⟧. The rest of [⟦CODE_0006⟧](⟦DEST_0007⟧) is plumbing: seeding, a pipe to ⟦CODE_0008⟧, and printing."
-msgstr "La selección de tarjetas del reto usa cuatro asignaciones de arreglos con nombre. ⟦CODE_0001⟧ contiene las cinco tiradas, y ⟦CODE_0002⟧, ⟦CODE_0003⟧ y ⟦CODE_0004⟧ derivan de ellas las filas conservadas. No hay ningún bucle ni ⟦CODE_0005⟧. El resto de [⟦CODE_0006⟧](⟦DEST_0007⟧) trata de cómo viaja el dato: la semilla, una tubería hacia ⟦CODE_0008⟧ y la impresión."
+msgstr "La selección de tarjetas del reto usa cuatro asignaciones de arreglos con nombre. ⟦CODE_0001⟧ contiene las cinco tiradas, y ⟦CODE_0002⟧, ⟦CODE_0003⟧ y ⟦CODE_0004⟧ derivan de ellas las filas conservadas. No hay ningún bucle ni ⟦CODE_0005⟧. El resto de [⟦CODE_0006⟧](⟦DEST_0007⟧) trata de la plomería: la semilla, una tubería hacia ⟦CODE_0008⟧ y la impresión."
 
 #: src/apl/README.md:23
 msgctxt "s-958ca26c6a61-0008"
@@ -173,7 +173,7 @@ msgstr "Después, ⟦CODE_0001⟧ y ⟦CODE_0002⟧ aplican una función pequeñ
 #: src/apl/README.md:75
 msgctxt "s-ae7e2978b8df-0031"
 msgid "The plumbing, in the order it appears"
-msgstr "Cómo viaja el dato, en el orden en que aparece"
+msgstr "La plomería, en el orden en que aparece"
 
 #: src/apl/README.md:77
 msgctxt "s-7c9ffe5bbfbb-0032"

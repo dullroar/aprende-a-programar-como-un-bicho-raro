@@ -170,7 +170,7 @@ msgstr "Perl: código dentro de la coincidencia"
 #: lessons/languages/regex.md:29
 msgctxt "s-cc9cfaabc50d-0017"
 msgid "Behold the monstrosity"
-msgstr "Contempla la monstruosidad"
+msgstr "Contempla el engendro"
 
 #: lessons/languages/regex.md:35
 msgctxt "s-3abd03e4c63a-0018"

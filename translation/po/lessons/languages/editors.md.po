@@ -85,7 +85,7 @@ msgstr "El búfer es la máquina"
 #: lessons/languages/editors.md:25
 msgctxt "s-cc9cfaabc50d-0015"
 msgid "Behold the monstrosity"
-msgstr "Contempla la monstruosidad"
+msgstr "Contempla el engendro"
 
 #: lessons/languages/editors.md:31
 msgctxt "s-52dc4bbecc26-0016"
@@ -215,7 +215,7 @@ msgstr "Un programa que puedes editar"
 #: lessons/languages/editors.md:70
 msgctxt "s-cc9cfaabc50d-0041"
 msgid "Behold the monstrosity"
-msgstr "Contempla la monstruosidad"
+msgstr "Contempla el engendro"
 
 #: lessons/languages/editors.md:76
 msgctxt "s-6ce41c867572-0042"

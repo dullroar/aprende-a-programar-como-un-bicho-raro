@@ -85,7 +85,7 @@ msgstr "La E/S perezosa como flujo de control"
 #: lessons/languages/haskell.md:26
 msgctxt "s-cc9cfaabc50d-0015"
 msgid "Behold the monstrosity"
-msgstr "Contempla la monstruosidad"
+msgstr "Contempla el engendro"
 
 #: lessons/languages/haskell.md:32
 msgctxt "s-5a976daf2e56-0016"
@@ -231,7 +231,7 @@ msgstr "Lo raro junto a lo aburrido"
 #: lessons/languages/haskell.md:77
 msgctxt "s-339d0c45ec05-0043"
 msgid "[⟦CODE_0001⟧](⟦DEST_0002⟧) is a pure function plus plumbing: easy to test, easy to reason about. [⟦CODE_0003⟧](⟦DEST_0004⟧) puts the effects inside the data structure. The weird version reveals something the idiomatic one hides: a lazy list is a *program waiting to be read*."
-msgstr "[⟦CODE_0001⟧](⟦DEST_0002⟧) es una función pura más cómo viaja el dato: es fácil de probar y razonar. [⟦CODE_0003⟧](⟦DEST_0004⟧) pone los efectos dentro de la estructura de datos. La versión rara revela algo que la idiomática oculta: una lista perezosa es un *programa que espera ser leído*."
+msgstr "[⟦CODE_0001⟧](⟦DEST_0002⟧) es una función pura más plomería: es fácil de probar y razonar. [⟦CODE_0003⟧](⟦DEST_0004⟧) pone los efectos dentro de la estructura de datos. La versión rara revela algo que la idiomática oculta: una lista perezosa es un *programa que espera ser leído*."
 
 #: lessons/languages/haskell.md:79
 msgctxt "s-c08a852d0dbe-0044"

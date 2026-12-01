@@ -90,7 +90,7 @@ msgstr "⟦CODE_0001⟧ es el ejemplo perfecto de \"una rareza del lenguaje que 
 #: lessons/languages/cobol.md:28
 msgctxt "s-cc9cfaabc50d-0016"
 msgid "Behold the monstrosity"
-msgstr "Contempla la monstruosidad"
+msgstr "Contempla el engendro"
 
 #: lessons/languages/cobol.md:34
 msgctxt "s-0d421e68b71a-0017"

@@ -98,7 +98,7 @@ Comprobé los casos límite con un prototipo desechable (no está en el reposito
 4. **Sin pulso.** El pulso de la terminal necesita efectos secundarios durante la coincidencia. Esta pista no tiene ninguno, y un bucle del anfitrión para animarlo rompería las reglas.
 5. **Aleatoriedad desenrollada, no un bucle aleatorio.** La cinta siempre contiene cinco sorteos aunque solo se necesiten tres (se ignora cualquier sorteo sobrante cuando se agota el presupuesto). El bucle `*` es real, pero los sorteos se fijan de antemano.
 
-### Letra pequeña, pero honesta
+### Letra chica, pero honesta
 
 - El anfitrión hace una cosa con forma de iteración: informar. `string.Concat(...Zip(...))` recorre las listas `cat` y `hrs` capturadas para dar formato a las filas. Solo lee el estado final capturado, lo que el plan permite ("imprimir/informar el estado final"). Además, `check.sh` rechaza `MatchEvaluator`, `Replace`, `NextMatch`, `Matches` y cualquier palabra clave de bucle en el anfitrión, y exige exactamente un `Regex.Match`. Aun así, es una pasada de LINQ y prefiero decirlo a ocultarlo.
 - El total impreso es el número de capturas de la pila `s`. La expresión regular construyó esa pila. Las horas de cada fila son las longitudes de las capturas `hrs`.
