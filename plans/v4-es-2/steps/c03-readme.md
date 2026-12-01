@@ -1,6 +1,6 @@
 ---
 id: c03-readme
-status: blocked
+status: pending
 depends_on: [c02-identity, k03-authored-files]
 touches:
   - README.md
