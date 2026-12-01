@@ -4,7 +4,7 @@ Cada entrada de aquí es código que hace cosas raras a propósito, así que no 
 
 | Quieres ejecutar... | Usa | Necesita |
 | --- | --- | --- |
-| Una entrada de Linux (APL, Forth, Haskell, regex, Make, CMake, Go, Rust/GTK, Python/Tk, Java/Kotlin Swing, regex de .NET...) | **Docker**: `sandbox/container/run-image.sh src/<entry>` | [Docker](#docker) |
+| Una entrada de Linux (APL, Forth, Haskell, regex, Make, CMake, Go, Rust/GTK, Python/Tk, Java/Kotlin Swing, regex de .NET...) | **Docker**: `sandbox/container/run-image.sh src/<entrada>` | [Docker](#docker) |
 | Una entrada de Windows o de GUI (WPF, XAML, LINQ, Python/Tk, Java/Kotlin Swing, Go en un navegador) | **Windows Sandbox**: `sandbox\windows\run.ps1 src\<entry>` | [Windows Sandbox](#windows-sandbox), más la [cadena de herramientas](#toolchains-de-windows) de la entrada |
 | Para juzgar una demanda (pull) de alguien que no conoces | Los mismos dos, ejecutados por la [puerta de verificación](sandbox/README.md#cómo-revisar-una-demanda-pull-de-alguien-a-quien-no-conocemos) | Ambos, o solo GitHub Actions |
 

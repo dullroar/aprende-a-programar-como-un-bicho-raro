@@ -362,6 +362,10 @@ def localize_fence_comments(text):
             fence = None
         elif fence is not None:
             line = fence_comments.to_spanish(line)
+        elif "`" in line:
+            # step v02: a listed text inside an inline code span (a placeholder of a command, `<tu-carpeta>`); prose stays
+            line = re.sub(r"(?<!`)(`+)(?!`)(.+?)(?<!`)\1(?!`)",
+                          lambda m: m.group(1) + fence_comments.to_spanish(m.group(2)) + m.group(1), line)
         out.append(line)
     return "\n".join(out)
 

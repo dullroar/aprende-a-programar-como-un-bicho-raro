@@ -482,7 +482,7 @@ Criterios de aceptación:
 
 ```bash
 for i in $(seq 25); do
-  sandbox/container/run-image.sh <your-folder> > out.txt 2>&1 || { echo "run $i failed"; break; }
+  sandbox/container/run-image.sh <tu-carpeta> > out.txt 2>&1 || { echo "run $i failed"; break; }
   bash lessons/tools/check-demo.sh out.txt || { echo "run $i bad"; break; }
 done
 ```
@@ -511,7 +511,7 @@ Criterios de aceptación:
 
 Trabaja sobre una copia de `src\xaml`. En `strict.xaml`, la variable es el `Random` creado en [L13](../src/xaml/strict.xaml#L13): `<x:Arguments><sys:Int32>42</sys:Int32></x:Arguments>`.
 
-1. Cambia `42` por `7` y ejecuta `sandbox\windows\run.ps1 <your copy> -RunArgs strict.xaml`.
+1. Cambia `42` por `7` y ejecuta `sandbox\windows\run.ps1 <tu-copia> -RunArgs strict.xaml`.
 2. **Predice:** ¿cambian las horas? Con el proyecto de consola de B7, calcula las primeras cinco horas para las semillas 42 y 7.
 
 Criterios de aceptación:
