@@ -15,9 +15,9 @@ touches:
 lane: none
 gate: grep -q 'Principio de la edición' translation/house-style.es.md && test -s translation/edition-terms.yaml && python3 -I tools/glossary_check.py && python3 scripts/build_indexes.py --check && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
-claimed_by: ""
-claimed_at: ""
-evidence: "2026-11-30: full gate passes, including secret_guard.py --tracked (0 findings) and verify --fast OK. Known deviation: humor-register.jsonl keeps old spanish text and status; new text is in reviewer_note (see Resume notes, item 1)."
+claimed_by: claude sonnet
+claimed_at: "2026-12-01T01:48:36Z"
+evidence: gate passed 2026-12-01 (driver-verified)
 ---
 # Write the edition principle and the approved decisions into the style guide and the glossary
 
