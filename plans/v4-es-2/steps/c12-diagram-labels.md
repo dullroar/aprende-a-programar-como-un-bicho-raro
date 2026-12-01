@@ -21,9 +21,9 @@ lane: none
 gate: python3 -I tools/edition_checks.py --only E10 && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
 tier: light
-claimed_by: ""
-claimed_at: ""
-evidence: "2026-12-01: E10 ok; verify --fast ok (38 checks, all diagrams render after npm ci in lessons/book/diagrams); decision edges now Sí/No in 15 entry READMEs, 6 guides, 8 lessons, 2 cs-source files, 2 generated informatica files and docs/plan-de-estudios.md (PO and Markdown changed together). Kept true/false only on the Forth flag edges (src/forth, its lesson and guide); each is in E10_LITERAL_ALLOW with a reason. Forth: posición de análisis became posición de lectura in the forth-weird diagram and accDescr; card label uses one verb form; 'ancla Y bandera' became 'ancla combinada con la bandera'. One waiver (I7, 'Saved locally' is a literal Java UI string) in JavaChallenge1."
+claimed_by: claude sonnet
+claimed_at: "2026-12-01T13:51:34Z"
+evidence: gate passed 2026-12-01 (driver-verified)
 ---
 # One form for decision labels and terms in diagrams
 
