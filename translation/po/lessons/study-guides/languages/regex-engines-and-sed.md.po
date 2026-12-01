@@ -800,14 +800,14 @@ msgstr "[ReDoS](⟦DEST_0001⟧) (Wikipedia): cómo el retroceso catastrófico s
 #: lessons/study-guides/languages/regex-engines-and-sed.md:273
 msgctxt "s-1331c7f66204-0154"
 msgid "[Regular Expression Denial of Service](⟦DEST_0001⟧) (OWASP): examples and defenses."
-msgstr "[Denegación de servicio mediante expresiones regulares](⟦DEST_0001⟧) (OWASP): ejemplos y defensas."
+msgstr "[Denegación de servicio mediante expresiones regulares](⟦DEST_0001⟧) (OWASP, en inglés): ejemplos y defensas."
 
 #: lessons/study-guides/languages/regex-engines-and-sed.md:274
 msgctxt "s-54c10b98eaa5-0155"
 msgid "[Markov algorithm](⟦DEST_0001⟧) (Wikipedia): the formal model behind sed's find-and-replace machine."
-msgstr "[Algoritmo de Markov](⟦DEST_0001⟧) (Wikipedia): el modelo formal que hay detrás de la máquina de buscar y reemplazar de sed."
+msgstr "[Algoritmo de Markov](⟦DEST_0001⟧) (Wikipedia, en inglés): el modelo formal que hay detrás de la máquina de buscar y reemplazar de sed."
 
 #: lessons/study-guides/languages/regex-engines-and-sed.md:275
 msgctxt "s-ef1205632a1a-0156"
 msgid "[sed, a stream editor](⟦DEST_0001⟧) (GNU Project): the manual for the GNU extensions the sed entry uses."
-msgstr "[sed, un editor de flujo](⟦DEST_0001⟧) (Proyecto GNU): el manual de las extensiones de GNU que usa la entrada de sed."
+msgstr "[sed, un editor de flujo](⟦DEST_0001⟧) (Proyecto GNU, en inglés): el manual de las extensiones de GNU que usa la entrada de sed."

@@ -780,4 +780,4 @@ msgstr "[Completitud de Turing](⟦DEST_0001⟧) (Wikipedia): qué significa \"p
 #: lessons/study-guides/concepts/comparative-machine-design.md:230
 msgctxt "s-d3594eb9a42b-0150"
 msgid "[Transition system](⟦DEST_0001⟧) (Wikipedia): the formal reading of \"state plus allowed step\"."
-msgstr "[Sistema de transiciones](⟦DEST_0001⟧) (Wikipedia): la lectura formal de \"estado más paso permitido\"."
+msgstr "[Sistema de transiciones](⟦DEST_0001⟧) (Wikipedia, en inglés): la lectura formal de \"estado más paso permitido\"."

@@ -505,17 +505,17 @@ msgstr "Lecturas adicionales"
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:178
 msgctxt "s-253f500d0d41-0093"
 msgid "[Event loop](⟦DEST_0001⟧) (Wikipedia): the idea behind turns."
-msgstr "[Bucle de eventos](⟦DEST_0001⟧) (Wikipedia): la idea detrás de los turnos."
+msgstr "[Bucle de eventos](⟦DEST_0001⟧) (Wikipedia, en inglés): la idea detrás de los turnos."
 
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:179
 msgctxt "s-b6f4b19520db-0094"
 msgid "[The Node.js event loop](⟦DEST_0001⟧) (Node.js): the runtime's own account of ⟦CODE_0002⟧ and turns."
-msgstr "[El bucle de eventos de Node.js](⟦DEST_0001⟧) (Node.js): la explicación del propio entorno de ejecución sobre ⟦CODE_0002⟧ y los turnos."
+msgstr "[El bucle de eventos de Node.js](⟦DEST_0001⟧) (Node.js, en inglés): la explicación del propio entorno de ejecución sobre ⟦CODE_0002⟧ y los turnos."
 
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:180
 msgctxt "s-20a843e0bb9f-0095"
 msgid "[Events](⟦DEST_0001⟧) (Node.js): the ⟦CODE_0002⟧ documentation, including synchronous ⟦CODE_0003⟧ and the special ⟦CODE_0004⟧ event."
-msgstr "[Eventos](⟦DEST_0001⟧) (Node.js): la documentación de ⟦CODE_0002⟧, que incluye ⟦CODE_0003⟧ síncrono y el evento especial ⟦CODE_0004⟧."
+msgstr "[Eventos](⟦DEST_0001⟧) (Node.js, en inglés): la documentación de ⟦CODE_0002⟧, que incluye ⟦CODE_0003⟧ síncrono y el evento especial ⟦CODE_0004⟧."
 
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:181
 msgctxt "s-61ba48ded4ec-0096"
@@ -525,4 +525,4 @@ msgstr "[Retrollamada (programación)](⟦DEST_0001⟧)) (Wikipedia): la idea ge
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:182
 msgctxt "s-a394f881f82f-0097"
 msgid "[Back pressure](⟦DEST_0001⟧) (Wikipedia): why a push needs a brake."
-msgstr "[Contrapresión](⟦DEST_0001⟧) (Wikipedia): por qué un push necesita un freno."
+msgstr "[Contrapresión](⟦DEST_0001⟧) (Wikipedia, en inglés): por qué un push necesita un freno."

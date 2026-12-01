@@ -133,8 +133,8 @@ Responde cada pregunta con tus propias palabras antes de leer el texto en cursiv
 
 ## Lecturas adicionales
 
-- [Jerarquía de Chomsky](https://en.wikipedia.org/wiki/Chomsky_hierarchy) (Wikipedia): la escalera de clases de lenguajes.
-- [Autómata de pila](https://en.wikipedia.org/wiki/Pushdown_automaton) (Wikipedia): la máquina que una pila añade a un lenguaje regular.
-- [Máquina rara](https://en.wikipedia.org/wiki/Weird_machine) (Wikipedia): computación no prevista en el manejo de entrada de datos.
-- [Regla del menor poder](https://en.wikipedia.org/wiki/Rule_of_least_power) (Wikipedia): por qué un lenguaje de entrada de datos más débil es más seguro.
-- [Algoritmo de Markov](https://en.wikipedia.org/wiki/Markov_algorithm) (Wikipedia): el modelo formal detrás de la máquina de buscar y reemplazar de sed.
+- [Jerarquía de Chomsky](https://es.wikipedia.org/wiki/Jerarqu%C3%ADa_de_Chomsky) (Wikipedia): la escalera de clases de lenguajes.
+- [Autómata de pila](https://es.wikipedia.org/wiki/Aut%C3%B3mata_con_pila) (Wikipedia): la máquina que una pila añade a un lenguaje regular.
+- [Máquina rara](https://en.wikipedia.org/wiki/Weird_machine) (Wikipedia, en inglés): computación no prevista en el manejo de entrada de datos.
+- [Regla del menor poder](https://en.wikipedia.org/wiki/Rule_of_least_power) (Wikipedia, en inglés): por qué un lenguaje de entrada de datos más débil es más seguro.
+- [Algoritmo de Markov](https://en.wikipedia.org/wiki/Markov_algorithm) (Wikipedia, en inglés): el modelo formal detrás de la máquina de buscar y reemplazar de sed.

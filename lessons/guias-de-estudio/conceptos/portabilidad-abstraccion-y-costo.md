@@ -150,8 +150,8 @@ Responde cada pregunta con tus propias palabras antes de leer el texto en cursiv
 
 ## Lecturas adicionales
 
-- [Portabilidad del software](https://en.wikipedia.org/wiki/Software_portability) (Wikipedia): qué hace que el software se mueva entre plataformas.
-- [Comportamiento indefinido](https://en.wikipedia.org/wiki/Undefined_behavior) (Wikipedia): el caso más fuerte de "nadie lo prometió".
-- [Ley de Hyrum](https://en.wikipedia.org/wiki/Hyrum%27s_law) (Wikipedia): por qué el comportamiento observable se vuelve un contrato.
-- [Compilaciones reproducibles](https://en.wikipedia.org/wiki/Reproducible_builds) (Wikipedia): qué puede demostrar una entrada fija.
-- [Denegación de servicio mediante expresiones regulares](https://owasp.org/www-community/attacks/Regular_expression_Denial_of_Service_-_ReDoS) (OWASP): cómo un precipicio se vuelve un ataque.
+- [Portabilidad del software](https://es.wikipedia.org/wiki/Portabilidad) (Wikipedia): qué hace que el software se mueva entre plataformas.
+- [Comportamiento indefinido](https://es.wikipedia.org/wiki/Comportamiento_indefinido) (Wikipedia): el caso más fuerte de "nadie lo prometió".
+- [Ley de Hyrum](https://en.wikipedia.org/wiki/Hyrum%27s_law) (Wikipedia, en inglés): por qué el comportamiento observable se vuelve un contrato.
+- [Compilaciones reproducibles](https://en.wikipedia.org/wiki/Reproducible_builds) (Wikipedia, en inglés): qué puede demostrar una entrada fija.
+- [Denegación de servicio mediante expresiones regulares](https://owasp.org/www-community/attacks/Regular_expression_Denial_of_Service_-_ReDoS) (OWASP, en inglés): cómo un precipicio se vuelve un ataque.

@@ -168,8 +168,8 @@ Responde cada pregunta con tus propias palabras antes de leer el texto en cursiv
 
 ## Lecturas adicionales
 
-- [Transacción de base de datos](https://en.wikipedia.org/wiki/Database_transaction) (Wikipedia): atomicidad y confirmación.
-- [ACID](https://en.wikipedia.org/wiki/ACID) (Wikipedia): las cuatro promesas que hace una transacción.
-- [Estado de salida](https://en.wikipedia.org/wiki/Exit_status) (Wikipedia): la forma en que un proceso dice cómo terminó.
-- [Restricción de integridad](https://en.wikipedia.org/wiki/Integrity_constraint) (Wikipedia): reglas que aplica la base de datos.
-- [Idempotencia](https://en.wikipedia.org/wiki/Idempotence) (Wikipedia): por qué un reintento puede ser seguro o no.
+- [Transacción de base de datos](https://es.wikipedia.org/wiki/Transacci%C3%B3n_(inform%C3%A1tica)) (Wikipedia): atomicidad y confirmación.
+- [ACID](https://es.wikipedia.org/wiki/ACID) (Wikipedia): las cuatro promesas que hace una transacción.
+- [Estado de salida](https://es.wikipedia.org/wiki/Estado_de_salida) (Wikipedia): la forma en que un proceso dice cómo terminó.
+- [Restricción de integridad](https://en.wikipedia.org/wiki/Integrity_constraint) (Wikipedia, en inglés): reglas que aplica la base de datos.
+- [Idempotencia](https://es.wikipedia.org/wiki/Idempotencia) (Wikipedia): por qué un reintento puede ser seguro o no.

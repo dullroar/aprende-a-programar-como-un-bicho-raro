@@ -22,7 +22,7 @@ La selección de tarjetas del reto usa cuatro asignaciones de arreglos con nombr
 
 ## Ejecútalo
 
-Necesitas GNU APL (`apl`, compilado desde [gnu.org/software/apl](https://www.gnu.org/software/apl/)) y `sqlite3`.
+Necesitas GNU APL (`apl`, compilado desde [gnu.org/software/apl](https://www.gnu.org/software/apl/), en inglés) y `sqlite3`.
 
 ```bash
 cd src/apl

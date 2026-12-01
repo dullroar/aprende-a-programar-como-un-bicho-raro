@@ -270,8 +270,8 @@ Responde cada pregunta con tus propias palabras antes de leer el texto en cursiv
 
 ## Lecturas adicionales
 
-- [Expresión regular](https://en.wikipedia.org/wiki/Regular_expression) (Wikipedia): los sentidos formal y práctico del término, y por qué los motores prácticos van más allá de la definición formal.
-- [ReDoS](https://en.wikipedia.org/wiki/ReDoS) (Wikipedia): cómo el retroceso catastrófico se convierte en un ataque.
-- [Denegación de servicio mediante expresiones regulares](https://owasp.org/www-community/attacks/Regular_expression_Denial_of_Service_-_ReDoS) (OWASP): ejemplos y defensas.
-- [Algoritmo de Markov](https://en.wikipedia.org/wiki/Markov_algorithm) (Wikipedia): el modelo formal que hay detrás de la máquina de buscar y reemplazar de sed.
-- [sed, un editor de flujo](https://www.gnu.org/software/sed/manual/sed.html) (Proyecto GNU): el manual de las extensiones de GNU que usa la entrada de sed.
+- [Expresión regular](https://es.wikipedia.org/wiki/Expresi%C3%B3n_regular) (Wikipedia): los sentidos formal y práctico del término, y por qué los motores prácticos van más allá de la definición formal.
+- [ReDoS](https://es.wikipedia.org/wiki/ReDoS) (Wikipedia): cómo el retroceso catastrófico se convierte en un ataque.
+- [Denegación de servicio mediante expresiones regulares](https://owasp.org/www-community/attacks/Regular_expression_Denial_of_Service_-_ReDoS) (OWASP, en inglés): ejemplos y defensas.
+- [Algoritmo de Markov](https://en.wikipedia.org/wiki/Markov_algorithm) (Wikipedia, en inglés): el modelo formal que hay detrás de la máquina de buscar y reemplazar de sed.
+- [sed, un editor de flujo](https://www.gnu.org/software/sed/manual/sed.html) (Proyecto GNU, en inglés): el manual de las extensiones de GNU que usa la entrada de sed.

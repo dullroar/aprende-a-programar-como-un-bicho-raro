@@ -470,14 +470,14 @@ msgstr "[Ejecución arbitraria de código](⟦DEST_0001⟧) (Wikipedia): el prob
 #: lessons/study-guides/concepts/reading-adversarial-programs.md:153
 msgctxt "s-8b60b1401823-0088"
 msgid "[Code injection](⟦DEST_0001⟧) (OWASP): how text becomes code, with defenses."
-msgstr "[Inyección de código](⟦DEST_0001⟧) (OWASP): cómo el texto se convierte en código, con defensas."
+msgstr "[Inyección de código](⟦DEST_0001⟧) (OWASP, en inglés): cómo el texto se convierte en código, con defensas."
 
 #: lessons/study-guides/concepts/reading-adversarial-programs.md:154
 msgctxt "s-a938011973ed-0089"
 msgid "[Threat model](⟦DEST_0001⟧) (Wikipedia): what to write down before you decide what to trust."
-msgstr "[Modelo de amenazas](⟦DEST_0001⟧) (Wikipedia): qué escribir antes de decidir en qué confiar."
+msgstr "[Modelo de amenazas](⟦DEST_0001⟧) (Wikipedia, en inglés): qué escribir antes de decidir en qué confiar."
 
 #: lessons/study-guides/concepts/reading-adversarial-programs.md:155
 msgctxt "s-ec85ebfd94e5-0090"
 msgid "[RFC 3552, section 3: the Internet threat model](⟦DEST_0001⟧) (IETF): a short, practical example from the standards world."
-msgstr "[RFC 3552, sección 3: el modelo de amenazas de Internet](⟦DEST_0001⟧) (IETF): un ejemplo breve y práctico del mundo de los estándares."
+msgstr "[RFC 3552, sección 3: el modelo de amenazas de Internet](⟦DEST_0001⟧) (IETF, en inglés): un ejemplo breve y práctico del mundo de los estándares."

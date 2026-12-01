@@ -225,7 +225,7 @@ El paso 4 de B22 es el fallo más instructivo de esta familia. El programa es *c
 | --- | --- | --- |
 | Una clausura mantiene vivas y privadas las variables que captura | **garantizado** | Semántica del lenguaje. |
 | En el arreglo denso de horas, el reductor visita cada tarjeta en cada llamada | **garantizado** | `Array.prototype.reduce` ejecuta la retrollamada (*callback*) para cada elemento presente, salvo que la evaluación lance una excepción. La entrada simple la llama en cada comprobación de la condición. La entrada rara pliega una sola vez después de reunir las tarjetas. |
-| `emit()` llama a los escuchadores de eventos de forma síncrona, en el orden de registro, antes de regresar | **garantizado** | Comportamiento documentado de Node.js (consulta [`emitter.emit`](https://nodejs.org/api/events.html)). |
+| `emit()` llama a los escuchadores de eventos de forma síncrona, en el orden de registro, antes de regresar | **garantizado** | Comportamiento documentado de Node.js (consulta [`emitter.emit`](https://nodejs.org/api/events.html) (en inglés)). |
 | `emit('error', e)` sin un escuchador de eventos de `error` lanza `e` | **garantizado** | Documentado. El programa registra un escuchador de eventos de `error` para convertir un error perdido en `failed`. |
 | `setImmediate` ejecuta su retrollamada cuando termina el código actual y antes de los temporizadores de una fase posterior | **garantizado** | Planificación documentada de Node.js. |
 | La clausura de Park-Miller reproduce una ejecución para un `SEED` dado | **garantizado** | Es aritmética simple. `Math.random` no admite semilla. Por eso no se usa. |
@@ -261,8 +261,8 @@ Responde cada pregunta con tus propias palabras antes de leer el texto en cursiv
 
 ## Lecturas adicionales
 
-- [Clausura (informática)](https://en.wikipedia.org/wiki/Closure_(computer_programming)) (Wikipedia): qué captura una clausura y por qué puede servir como estado privado.
-- [Iteradores y generadores](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Iterators_and_generators) (MDN): el protocolo de iteradores que el programa raro implementa a mano.
-- [Uso de los métodos auxiliares de iteradores](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Iterator) (MDN): `Iterator.from`, `map` y `toArray` con su semántica perezosa.
-- [El bucle de eventos de Node.js](https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick) (Node.js): por qué `setImmediate` se ejecuta en un turno posterior, según la propia documentación del entorno de ejecución.
-- [Bucle de eventos](https://en.wikipedia.org/wiki/Event_loop) (Wikipedia): la idea general, fuera de Node.
+- [Clausura (informática)](https://es.wikipedia.org/wiki/Clausura_(inform%C3%A1tica)) (Wikipedia): qué captura una clausura y por qué puede servir como estado privado.
+- [Iteradores y generadores](https://developer.mozilla.org/es/docs/Web/JavaScript/Guide/Iterators_and_generators) (MDN): el protocolo de iteradores que el programa raro implementa a mano.
+- [Uso de los métodos auxiliares de iteradores](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Iterator) (MDN, en inglés): `Iterator.from`, `map` y `toArray` con su semántica perezosa.
+- [El bucle de eventos de Node.js](https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick) (Node.js, en inglés): por qué `setImmediate` se ejecuta en un turno posterior, según la propia documentación del entorno de ejecución.
+- [Bucle de eventos](https://en.wikipedia.org/wiki/Event_loop) (Wikipedia, en inglés): la idea general, fuera de Node.

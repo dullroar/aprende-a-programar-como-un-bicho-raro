@@ -149,7 +149,7 @@ Responde cada pregunta con tus propias palabras antes de leer el texto en cursiv
 
 ## Lecturas adicionales
 
-- [Ejecución arbitraria de código](https://en.wikipedia.org/wiki/Arbitrary_code_execution) (Wikipedia): el problema general del que se defiende este hábito de lectura.
-- [Inyección de código](https://owasp.org/www-community/attacks/Code_Injection) (OWASP): cómo el texto se convierte en código, con defensas.
-- [Modelo de amenazas](https://en.wikipedia.org/wiki/Threat_model) (Wikipedia): qué escribir antes de decidir en qué confiar.
-- [RFC 3552, sección 3: el modelo de amenazas de Internet](https://www.rfc-editor.org/rfc/rfc3552) (IETF): un ejemplo breve y práctico del mundo de los estándares.
+- [Ejecución arbitraria de código](https://es.wikipedia.org/wiki/Ejecuci%C3%B3n_arbitraria_de_c%C3%B3digo) (Wikipedia): el problema general del que se defiende este hábito de lectura.
+- [Inyección de código](https://owasp.org/www-community/attacks/Code_Injection) (OWASP, en inglés): cómo el texto se convierte en código, con defensas.
+- [Modelo de amenazas](https://en.wikipedia.org/wiki/Threat_model) (Wikipedia, en inglés): qué escribir antes de decidir en qué confiar.
+- [RFC 3552, sección 3: el modelo de amenazas de Internet](https://www.rfc-editor.org/rfc/rfc3552) (IETF, en inglés): un ejemplo breve y práctico del mundo de los estándares.

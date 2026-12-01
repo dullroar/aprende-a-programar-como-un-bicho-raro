@@ -630,7 +630,7 @@ msgstr "Lecturas adicionales"
 #: lessons/study-guides/languages/tcl.md:215
 msgctxt "s-e93d65543ce4-0120"
 msgid "[Tcl](⟦DEST_0001⟧) (Wikipedia): the language, and why \"everything is a string\" shapes it."
-msgstr "[Tcl](⟦DEST_0001⟧) (Wikipedia): el lenguaje y por qué \"todo es una cadena de texto\" lo define."
+msgstr "[Tcl](⟦DEST_0001⟧) (Wikipedia, en inglés): el lenguaje y por qué \"todo es una cadena de texto\" lo define."
 
 #: lessons/study-guides/languages/tcl.md:216
 msgctxt "s-0a89b96dbace-0121"
@@ -640,7 +640,7 @@ msgstr "[Disparador de base de datos](⟦DEST_0001⟧) (Wikipedia): para qué si
 #: lessons/study-guides/languages/tcl.md:217
 msgctxt "s-179e7e8965ac-0122"
 msgid "[Code injection](⟦DEST_0001⟧) (OWASP): the general risk when text becomes code, which ⟦CODE_0002⟧ makes concrete."
-msgstr "[Inyección de código](⟦DEST_0001⟧) (OWASP): el riesgo general cuando el texto se convierte en código, que ⟦CODE_0002⟧ vuelve concreto."
+msgstr "[Inyección de código](⟦DEST_0001⟧) (OWASP, en inglés): el riesgo general cuando el texto se convierte en código, que ⟦CODE_0002⟧ vuelve concreto."
 
 #: lessons/study-guides/languages/tcl.md:218
 msgctxt "s-a5e0cbf6f6dc-0123"

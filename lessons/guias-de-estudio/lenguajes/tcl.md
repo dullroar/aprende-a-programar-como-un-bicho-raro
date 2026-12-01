@@ -212,7 +212,7 @@ Responde cada pregunta con tus propias palabras antes de leer el texto en cursiv
 
 ## Lecturas adicionales
 
-- [Tcl](https://en.wikipedia.org/wiki/Tcl) (Wikipedia): el lenguaje y por qué "todo es una cadena de texto" lo define.
-- [Disparador de base de datos](https://en.wikipedia.org/wiki/Database_trigger) (Wikipedia): para qué sirven los disparadores y dónde causan sorpresas.
-- [Inyección de código](https://owasp.org/www-community/attacks/Code_Injection) (OWASP): el riesgo general cuando el texto se convierte en código, que `unknown` vuelve concreto.
+- [Tcl](https://en.wikipedia.org/wiki/Tcl) (Wikipedia, en inglés): el lenguaje y por qué "todo es una cadena de texto" lo define.
+- [Disparador de base de datos](https://es.wikipedia.org/wiki/Trigger_(base_de_datos)) (Wikipedia): para qué sirven los disparadores y dónde causan sorpresas.
+- [Inyección de código](https://owasp.org/www-community/attacks/Code_Injection) (OWASP, en inglés): el riesgo general cuando el texto se convierte en código, que `unknown` vuelve concreto.
 - [Disparadores de base de datos](../../informatica/06-estado-mas-alla-de-las-variables.md#disparadores-de-base-de-datos) y [Ejecución de código arbitrario](../../informatica/01-lectura-de-un-programa-adversarial.md#ejecución-de-código-arbitrario) (este libro): los conceptos detrás de esta entrada.

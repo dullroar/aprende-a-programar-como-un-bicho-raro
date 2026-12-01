@@ -55,7 +55,7 @@ msgstr "Ejecútalo"
 #: src/apl/README.md:25
 msgctxt "s-30512e74fb24-0009"
 msgid "You need GNU APL (⟦CODE_0001⟧, built from [gnu.org/software/apl](⟦DEST_0002⟧)) and ⟦CODE_0003⟧."
-msgstr "Necesitas GNU APL (⟦CODE_0001⟧, compilado desde [gnu.org/software/apl](⟦DEST_0002⟧)) y ⟦CODE_0003⟧."
+msgstr "Necesitas GNU APL (⟦CODE_0001⟧, compilado desde [gnu.org/software/apl](⟦DEST_0002⟧), en inglés) y ⟦CODE_0003⟧."
 
 #: src/apl/README.md:33
 msgctxt "s-e28cc77456a7-0010"

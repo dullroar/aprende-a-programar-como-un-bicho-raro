@@ -177,6 +177,6 @@ Responde cada pregunta con tus propias palabras antes de leer el texto en cursiv
 
 ## Lecturas adicionales
 
-- [Forth (lenguaje de programación)](https://en.wikipedia.org/wiki/Forth_(programming_language)) (Wikipedia): la historia del lenguaje, las dos pilas y el diccionario.
-- [Máquina de pila](https://en.wikipedia.org/wiki/Stack_machine) (Wikipedia): por qué una pila puede ser toda la memoria de un programa.
+- [Forth (lenguaje de programación)](https://es.wikipedia.org/wiki/Forth) (Wikipedia): la historia del lenguaje, las dos pilas y el diccionario.
+- [Máquina de pila](https://es.wikipedia.org/wiki/M%C3%A1quina_de_pila) (Wikipedia): por qué una pila puede ser toda la memoria de un programa.
 - [Máquinas de pila](../../informatica/02-que-cuenta-como-maquina.md#máquinas-de-pila) y [El contador de programa](../../informatica/03-flujo-de-control-y-continuaciones.md#el-contador-de-programa) (este libro): las dos ideas que este programa une.

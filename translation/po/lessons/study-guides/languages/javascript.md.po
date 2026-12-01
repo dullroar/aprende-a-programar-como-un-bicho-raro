@@ -598,7 +598,7 @@ msgstr "⟦SEP_0002⟧ En el arreglo denso de horas, el reductor visita cada tar
 #: lessons/study-guides/languages/javascript.md:228
 msgctxt "s-6e5a8b0eeb7f-0114"
 msgid "⟦SEP_0004⟧ ⟦CODE_0001⟧ calls listeners synchronously, in registration order, before it returns ⟦SEP_0005⟧ **guaranteed** ⟦SEP_0006⟧ Documented Node.js behavior (see [⟦CODE_0002⟧](⟦DEST_0003⟧)). ⟦SEP_0007⟧"
-msgstr "⟦SEP_0004⟧ ⟦CODE_0001⟧ llama a los escuchadores de eventos de forma síncrona, en el orden de registro, antes de regresar ⟦SEP_0005⟧ **garantizado** ⟦SEP_0006⟧ Comportamiento documentado de Node.js (consulta [⟦CODE_0002⟧](⟦DEST_0003⟧)). ⟦SEP_0007⟧"
+msgstr "⟦SEP_0004⟧ ⟦CODE_0001⟧ llama a los escuchadores de eventos de forma síncrona, en el orden de registro, antes de regresar ⟦SEP_0005⟧ **garantizado** ⟦SEP_0006⟧ Comportamiento documentado de Node.js (consulta [⟦CODE_0002⟧](⟦DEST_0003⟧) (en inglés)). ⟦SEP_0007⟧"
 
 #: lessons/study-guides/languages/javascript.md:229
 msgctxt "s-83497db1c1f3-0115"
@@ -731,14 +731,14 @@ msgstr "[Iteradores y generadores](⟦DEST_0001⟧) (MDN): el protocolo de itera
 #: lessons/study-guides/languages/javascript.md:266
 msgctxt "s-fb3916807599-0139"
 msgid "[Using iterator helpers](⟦DEST_0001⟧) (MDN): ⟦CODE_0002⟧, ⟦CODE_0003⟧ and ⟦CODE_0004⟧, and their lazy semantics."
-msgstr "[Uso de los métodos auxiliares de iteradores](⟦DEST_0001⟧) (MDN): ⟦CODE_0002⟧, ⟦CODE_0003⟧ y ⟦CODE_0004⟧ con su semántica perezosa."
+msgstr "[Uso de los métodos auxiliares de iteradores](⟦DEST_0001⟧) (MDN, en inglés): ⟦CODE_0002⟧, ⟦CODE_0003⟧ y ⟦CODE_0004⟧ con su semántica perezosa."
 
 #: lessons/study-guides/languages/javascript.md:267
 msgctxt "s-a9c8e9e759dc-0140"
 msgid "[The Node.js event loop](⟦DEST_0001⟧) (Node.js): why ⟦CODE_0002⟧ runs on a later turn, from the runtime's own documentation."
-msgstr "[El bucle de eventos de Node.js](⟦DEST_0001⟧) (Node.js): por qué ⟦CODE_0002⟧ se ejecuta en un turno posterior, según la propia documentación del entorno de ejecución."
+msgstr "[El bucle de eventos de Node.js](⟦DEST_0001⟧) (Node.js, en inglés): por qué ⟦CODE_0002⟧ se ejecuta en un turno posterior, según la propia documentación del entorno de ejecución."
 
 #: lessons/study-guides/languages/javascript.md:268
 msgctxt "s-ae0c480fa879-0141"
 msgid "[Event loop](⟦DEST_0001⟧) (Wikipedia): the general idea, outside Node."
-msgstr "[Bucle de eventos](⟦DEST_0001⟧) (Wikipedia): la idea general, fuera de Node."
+msgstr "[Bucle de eventos](⟦DEST_0001⟧) (Wikipedia, en inglés): la idea general, fuera de Node."

@@ -440,14 +440,14 @@ msgstr "[Autómata de pila](⟦DEST_0001⟧) (Wikipedia): la máquina que una pi
 #: lessons/study-guides/concepts/formal-languages-and-weird-machines.md:138
 msgctxt "s-62c6390606d3-0082"
 msgid "[Weird machine](⟦DEST_0001⟧) (Wikipedia): unintended computation in input handling."
-msgstr "[Máquina rara](⟦DEST_0001⟧) (Wikipedia): computación no prevista en el manejo de entrada de datos."
+msgstr "[Máquina rara](⟦DEST_0001⟧) (Wikipedia, en inglés): computación no prevista en el manejo de entrada de datos."
 
 #: lessons/study-guides/concepts/formal-languages-and-weird-machines.md:139
 msgctxt "s-896b9b715caf-0083"
 msgid "[Rule of least power](⟦DEST_0001⟧) (Wikipedia): why a weaker input language is safer."
-msgstr "[Regla del menor poder](⟦DEST_0001⟧) (Wikipedia): por qué un lenguaje de entrada de datos más débil es más seguro."
+msgstr "[Regla del menor poder](⟦DEST_0001⟧) (Wikipedia, en inglés): por qué un lenguaje de entrada de datos más débil es más seguro."
 
 #: lessons/study-guides/concepts/formal-languages-and-weird-machines.md:140
 msgctxt "s-54c10b98eaa5-0084"
 msgid "[Markov algorithm](⟦DEST_0001⟧) (Wikipedia): the formal model behind sed's find-and-replace machine."
-msgstr "[Algoritmo de Markov](⟦DEST_0001⟧) (Wikipedia): el modelo formal detrás de la máquina de buscar y reemplazar de sed."
+msgstr "[Algoritmo de Markov](⟦DEST_0001⟧) (Wikipedia, en inglés): el modelo formal detrás de la máquina de buscar y reemplazar de sed."

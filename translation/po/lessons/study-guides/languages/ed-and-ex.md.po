@@ -650,7 +650,7 @@ msgstr "[Ex (editor de texto)](⟦DEST_0001⟧)) (Wikipedia): el editor de líne
 #: lessons/study-guides/languages/ed-and-ex.md:235
 msgctxt "s-b1bf616e522e-0124"
 msgid "[Markov algorithm](⟦DEST_0001⟧) (Wikipedia): the model behind rewriting marks to add."
-msgstr "[Algoritmo de Markov](⟦DEST_0001⟧) (Wikipedia): el modelo que hay detrás de reescribir marcas para sumar."
+msgstr "[Algoritmo de Markov](⟦DEST_0001⟧) (Wikipedia, en inglés): el modelo que hay detrás de reescribir marcas para sumar."
 
 #: lessons/study-guides/languages/ed-and-ex.md:236
 msgctxt "s-3f0e7c450718-0125"

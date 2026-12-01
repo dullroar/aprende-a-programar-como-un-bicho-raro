@@ -580,7 +580,7 @@ msgstr "[Estado de salida](⟦DEST_0001⟧) (Wikipedia): la forma en que un proc
 #: lessons/study-guides/concepts/effects-errors-and-commitment.md:174
 msgctxt "s-12bb243a5e1c-0110"
 msgid "[Integrity constraint](⟦DEST_0001⟧) (Wikipedia): rules the database enforces."
-msgstr "[Restricción de integridad](⟦DEST_0001⟧) (Wikipedia): reglas que aplica la base de datos."
+msgstr "[Restricción de integridad](⟦DEST_0001⟧) (Wikipedia, en inglés): reglas que aplica la base de datos."
 
 #: lessons/study-guides/concepts/effects-errors-and-commitment.md:175
 msgctxt "s-b65c7fb57a3d-0111"
