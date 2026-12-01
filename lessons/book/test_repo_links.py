@@ -165,7 +165,7 @@ class Identity(unittest.TestCase):
         good = {k: p.read_text(encoding="utf-8") for k, p in METADATA.items()}
         self.assertEqual(identity_problems(good, "es"), [])
         self.assertTrue(identity_problems(good, "en"), "the Spanish files must not pass as the English edition")
-        title_es, title_en = '"¡Aprende a programar como un bicho raro! v4"', '"Learn Programming the Weird Way! v4"'
+        title_es, title_en = '"¡Aprende a programar como un bicho raro! v5"', '"Learn Programming the Weird Way! v5"'
         for kind, old, new, expect in [
                 ("book", "lang: es-419", "lang: en-US", "lang is 'en-US'"),
                 ("curriculum", "lang: es-419", "lang: es-ES", "lang is 'es-ES'"),
