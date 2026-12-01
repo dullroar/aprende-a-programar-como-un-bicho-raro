@@ -1,6 +1,6 @@
 ---
 id: c11-exercises-verify
-status: pending
+status: blocked
 depends_on: [c10-categories-guides]
 touches:
   - lessons/exercises.md
