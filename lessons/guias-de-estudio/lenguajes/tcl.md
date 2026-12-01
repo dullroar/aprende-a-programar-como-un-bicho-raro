@@ -82,14 +82,14 @@ sequenceDiagram
     participant U as Manejador unknown
     participant T as Tabla tcl_code
     H->>D: INSERT de la primera tarjeta
-    loop Cada INSERT activa el disparador mientras el total es de 40 o menos
+    loop cada INSERT activa el disparador
         D->>H: La función SQL tcl llama al comando Tcl born
         H->>U: born aún no existe: Tcl llama a unknown
         U->>T: Busca los parámetros y el cuerpo
         T-->>U: Texto del procedimiento
         U->>H: Define el procedimiento y repite la llamada
         H-->>D: Se imprime la fila
-        D->>D: INSERT de la siguiente tarjeta: se repite el disparo
+        D->>D: extrae y haz INSERT de la siguiente tarjeta, solo mientras el total es de 40 o menos
     end
     D-->>H: El total pasa de 40: cesan las inserciones y los disparos
     H->>H: Imprime el resumen

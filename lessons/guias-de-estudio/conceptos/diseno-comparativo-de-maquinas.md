@@ -193,7 +193,7 @@ La clave `assurance` del README resume la dependencia más débil que necesita e
 | Afirmación | Etiqueta | Por qué |
 | --- | --- | --- |
 | En `tcl-weird`, un total de 40 admite una inserción siguiente | **garantizado** por la comparación de enteros en el disparador | El disparador evalúa `NEW.running_total <= 40`. La cadena de disparadores y su transacción tienen sus propios requisitos previos. |
-| Tres entradas comparten la etiqueta de regla de parada "aprovechado por accidente" por un comportamiento observado concreto (la reconstrucción de Make, `AND` de CMake, el `s` silencioso de ed) | **aprovechado por accidente** | Cada uno se observa, no se promete. |
+| Tres entradas comparten la etiqueta de regla de parada "aprovechado por accidente". Se basan en un comportamiento observado concreto (el uso de la reconstrucción de Make como bucle, `AND` de CMake, el `s` silencioso de ed) | **aprovechado por accidente** | Cada uno se observa, no se promete. El manual de GNU Make documenta la reconstrucción en sí. Usarla como bucle es el accidente. |
 | El número de nombres o ranuras limita el número de tarjetas | **garantizado** por construcción y probado | Un límite de cinco es exactamente el peor caso. Con cuatro nombres (antes de la corrección y todavía en `xaml`) contradecía el reto compartido en exactamente 40. |
 | Los grupos de equilibrio de .NET restan capturas de un grupo con nombre | **garantizado** dentro del motor de expresiones regulares documentado de .NET | La coincidencia exitosa es el canal de retorno. Un motor sin grupos de equilibrio no puede ejecutar este patrón. |
 

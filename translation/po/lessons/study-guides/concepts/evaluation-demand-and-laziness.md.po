@@ -405,9 +405,9 @@ msgid "⟦SEP_0003⟧ ⟦CODE_0001⟧ and ⟦CODE_0002⟧ read only as much of a
 msgstr "⟦SEP_0003⟧ ⟦CODE_0001⟧ y ⟦CODE_0002⟧ leen de una lista solo lo que deben ⟦SEP_0004⟧ **garantizado** ⟦SEP_0005⟧ La semántica no estricta de Haskell. ⟦SEP_0006⟧"
 
 #: lessons/study-guides/concepts/evaluation-demand-and-laziness.md:125
-msgctxt "s-567a19c5279c-0077"
-msgid "⟦SEP_0001⟧ A lazy value is forced at most once ⟦SEP_0002⟧ **guaranteed** (sharing) ⟦SEP_0003⟧ The usual call-by-need semantics; GHC implements it, and the language report leaves some freedom. ⟦SEP_0004⟧"
-msgstr "⟦SEP_0001⟧ Un valor perezoso se fuerza como máximo una vez ⟦SEP_0002⟧ **garantizado** (compartición) ⟦SEP_0003⟧ La semántica habitual de llamada por necesidad; GHC la implementa, y el informe del lenguaje deja cierta libertad. ⟦SEP_0004⟧"
+msgctxt "s-1c5fa277020a-0077"
+msgid "⟦SEP_0001⟧ A lazy value is forced at most once ⟦SEP_0002⟧ **implementation-permitted** (sharing) ⟦SEP_0003⟧ The usual call-by-need semantics; GHC implements it, and the language report leaves some freedom. ⟦SEP_0004⟧"
+msgstr "⟦SEP_0001⟧ Un valor perezoso se fuerza como máximo una vez ⟦SEP_0002⟧ **permitido por la implementación** (compartición) ⟦SEP_0003⟧ La semántica habitual de llamada por necesidad; GHC la implementa, y el informe del lenguaje deja cierta libertad. ⟦SEP_0004⟧"
 
 #: lessons/study-guides/concepts/evaluation-demand-and-laziness.md:126
 msgctxt "s-0434a193113b-0078"
@@ -425,9 +425,9 @@ msgid "⟦SEP_0003⟧ The LINQ-to-Objects ⟦CODE_0001⟧ in B7 defers its proje
 msgstr "⟦SEP_0003⟧ El ⟦CODE_0001⟧ de LINQ to Objects en B7 difiere su proyección y otra enumeración repite el trabajo ⟦SEP_0004⟧ **garantizado** para la canalización mostrada ⟦SEP_0005⟧ B7 ejecuta el efecto cero veces al construir y tres veces por enumeración completa. El ⟦CODE_0002⟧ terminal enumera de inmediato en la condición de C#. ⟦SEP_0006⟧"
 
 #: lessons/study-guides/concepts/evaluation-demand-and-laziness.md:129
-msgctxt "s-3cc6da51f180-0081"
-msgid "⟦SEP_0002⟧ ⟦CODE_0001⟧ cannot stop early ⟦SEP_0003⟧ **guaranteed** ⟦SEP_0004⟧ It visits every element. ⟦SEP_0005⟧"
-msgstr "⟦SEP_0002⟧ ⟦CODE_0001⟧ no puede detenerse antes ⟦SEP_0003⟧ **garantizado** ⟦SEP_0004⟧ Visita todos los elementos. ⟦SEP_0005⟧"
+msgctxt "s-3178b90a68fc-0081"
+msgid "⟦SEP_0003⟧ ⟦CODE_0001⟧ visits every element unless an exception ends it ⟦SEP_0004⟧ **guaranteed** ⟦SEP_0005⟧ It has no ⟦CODE_0002⟧. ⟦SEP_0006⟧"
+msgstr "⟦SEP_0003⟧ ⟦CODE_0001⟧ visita todos los elementos a menos que una excepción lo detenga ⟦SEP_0004⟧ **garantizado** ⟦SEP_0005⟧ No tiene ⟦CODE_0002⟧. ⟦SEP_0006⟧"
 
 #: lessons/study-guides/concepts/evaluation-demand-and-laziness.md:130
 msgctxt "s-cbf6df8e7043-0082"
@@ -445,9 +445,9 @@ msgid "⟦SEP_0002⟧ CMake's ⟦CODE_0001⟧ evaluates both operands ⟦SEP_000
 msgstr "⟦SEP_0002⟧ El ⟦CODE_0001⟧ de CMake evalúa los dos operandos ⟦SEP_0003⟧ **aprovechado por accidente** ⟦SEP_0004⟧ Observado; hasta donde la guía pudo encontrar, la documentación no lo promete y el programa lo necesita. ⟦SEP_0005⟧"
 
 #: lessons/study-guides/concepts/evaluation-demand-and-laziness.md:133
-msgctxt "s-57b22f078d67-0085"
-msgid "⟦SEP_0001⟧ m4 expands arguments before the call ⟦SEP_0002⟧ **guaranteed** ⟦SEP_0003⟧ Documented. It is the stop rule. ⟦SEP_0004⟧"
-msgstr "⟦SEP_0001⟧ m4 expande los argumentos antes de la llamada ⟦SEP_0002⟧ **garantizado** ⟦SEP_0003⟧ Está documentado. Es la regla de parada. ⟦SEP_0004⟧"
+msgctxt "s-2966e8078c11-0085"
+msgid "⟦SEP_0001⟧ m4 expands unquoted arguments before the call ⟦SEP_0002⟧ **guaranteed** ⟦SEP_0003⟧ Documented. It is the stop rule. ⟦SEP_0004⟧"
+msgstr "⟦SEP_0001⟧ m4 expande los argumentos sin comillas antes de la llamada ⟦SEP_0002⟧ **garantizado** ⟦SEP_0003⟧ Está documentado. Es la regla de parada. ⟦SEP_0004⟧"
 
 #: lessons/study-guides/concepts/evaluation-demand-and-laziness.md:135
 msgctxt "s-87d9e31bff8d-0086"

@@ -137,9 +137,11 @@ msgctxt "s-a3b232129922-0023"
 msgid "**Where state lives.** In ⟦CODE_0001⟧, in arrays: ⟦CODE_0002⟧, ⟦CODE_0003⟧, ⟦CODE_0004⟧, ⟦CODE_0005⟧. All five values are drawn at once, so the state is *the whole vector*. In ⟦CODE_0006⟧, in the **source text** of each function. Lines 1 to 4 of every card are four \"gene\" lines: ⟦CODE_0007⟧ (card number), ⟦CODE_0008⟧ (category), ⟦CODE_0009⟧ (hours) and ⟦CODE_0010⟧ (running total). Each child gets new gene lines."
 msgstr "**Dónde vive el estado.** En ⟦CODE_0001⟧, en arreglos: ⟦CODE_0002⟧, ⟦CODE_0003⟧, ⟦CODE_0004⟧, ⟦CODE_0005⟧. Los cinco valores se extraen a la vez, así que el estado es *el vector completo*. En ⟦CODE_0006⟧, en el **texto fuente** de cada función. Las líneas 1 a 4 de cada tarjeta son cuatro líneas de \"genes\": ⟦CODE_0007⟧ (número de tarjeta), ⟦CODE_0008⟧ (categoría), ⟦CODE_0009⟧ (horas) y ⟦CODE_0010⟧ (total acumulado). Cada hijo recibe líneas de genes nuevas."
 
+#. I7: glossary term build must be rendered 'compilación'
 #: lessons/study-guides/languages/apl.md:54
-msgctxt "s-d7f2c1f9007c-0024"
-msgid "**What advances the next step.** In ⟦CODE_0001⟧, nothing advances: each primitive runs once over its argument. In ⟦CODE_0002⟧, a card builds the next card's text with ⟦CODE_0003⟧ and runs it with ⟦CODE_0004⟧."
+#, fuzzy
+msgctxt "s-4b7e14a7478a-0024"
+msgid "**What advances the next step.** In ⟦CODE_0001⟧, nothing advances: each primitive runs once over its argument. In ⟦CODE_0002⟧, a card builds the next card's text, defines it with ⟦CODE_0003⟧ and runs it with ⟦CODE_0004⟧."
 msgstr "**Qué hace avanzar el paso siguiente.** En ⟦CODE_0001⟧, nada hace avanzar: cada primitiva se ejecuta una vez sobre su argumento. En ⟦CODE_0002⟧, una tarjeta construye el texto de la tarjeta siguiente, lo define con ⟦CODE_0003⟧ y lo ejecuta con ⟦CODE_0004⟧."
 
 #: lessons/study-guides/languages/apl.md:56
@@ -528,9 +530,9 @@ msgid "**Code as data in other languages.** [Tcl](⟦DEST_0001⟧) stores progra
 msgstr "**Código como datos en otros lenguajes.** [Tcl](⟦DEST_0001⟧) guarda el texto de un programa en una fila de la base de datos y lo define cuando hace falta. [Common Lisp](⟦DEST_0002⟧) puede construir y ejecutar formas. [COBOL](⟦DEST_0003⟧) parchea un salto en lugar de texto."
 
 #: lessons/study-guides/languages/apl.md:194
-msgctxt "s-a487a673c65d-0102"
-msgid "**Eager versus lazy.** ⟦CODE_0001⟧ computes five values and discards two. [Haskell](⟦DEST_0002⟧) reads only as much of an infinite list as it needs. The deferred LINQ pipelines in [C#, LINQ, XAML and ports](⟦DEST_0003⟧) wait for enumeration. The separate C# ⟦CODE_0004⟧ header enumerates eagerly with ⟦CODE_0005⟧ each time it tests the condition. The concept guide [Evaluation, demand and laziness](⟦DEST_0006⟧) sets these three side by side."
-msgstr "**Evaluación inmediata frente a perezosa.** ⟦CODE_0001⟧ calcula cinco valores y descarta dos. [Haskell](⟦DEST_0002⟧) lee de una lista infinita solo lo que necesita. Las canalizaciones diferidas de LINQ en [C#, LINQ, XAML y adaptaciones](⟦DEST_0003⟧) esperan a la enumeración. En la versión de C# con ⟦CODE_0004⟧, el encabezado enumera con evaluación inmediata mediante ⟦CODE_0005⟧ cada vez que evalúa la condición. La guía de concepto [Evaluación, demanda y pereza](⟦DEST_0006⟧) pone estos tres casos uno junto a otro."
+msgctxt "s-4dfdd08d3d13-0102"
+msgid "**Eager versus lazy.** ⟦CODE_0001⟧ computes up to five values in each run; the run shown discards two. [Haskell](⟦DEST_0002⟧) reads only as much of an infinite list as it needs. The deferred LINQ pipelines in [C#, LINQ, XAML and ports](⟦DEST_0003⟧) wait for enumeration. The separate C# ⟦CODE_0004⟧ header enumerates eagerly with ⟦CODE_0005⟧ each time it tests the condition. The concept guide [Evaluation, demand and laziness](⟦DEST_0006⟧) sets these three side by side."
+msgstr "**Evaluación inmediata frente a perezosa.** ⟦CODE_0001⟧ calcula hasta cinco valores en cada ejecución; la ejecución mostrada descarta dos. [Haskell](⟦DEST_0002⟧) lee de una lista infinita solo lo que necesita. Las canalizaciones diferidas de LINQ en [C#, LINQ, XAML y adaptaciones](⟦DEST_0003⟧) esperan a la enumeración. En la versión de C# con ⟦CODE_0004⟧, el encabezado enumera con evaluación inmediata mediante ⟦CODE_0005⟧ cada vez que evalúa la condición. La guía de concepto [Evaluación, demanda y pereza](⟦DEST_0006⟧) pone estos tres casos uno junto a otro."
 
 #: lessons/study-guides/languages/apl.md:195
 msgctxt "s-1f384911cef5-0103"
