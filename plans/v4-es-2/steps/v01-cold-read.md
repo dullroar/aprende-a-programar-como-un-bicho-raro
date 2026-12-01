@@ -1,7 +1,7 @@
 ---
 id: v01-cold-read
 status: pending
-depends_on: [b02-pdf-check]
+depends_on: [b02-pdf-check, c22-course-file-rename]
 touches:
   - review/cold-read-*.md
   - plans/v4-es-2/records/v01-cold-read.md
