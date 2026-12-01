@@ -1,0 +1,5 @@
+schema: 1
+paths:
+  "lessons/front-matter.md": "lessons/preliminares.md"
+  "lessons/study-guides/front-matter.md": "lessons/guias-de-estudio/preliminares.md"
+  "lessons/curriculum/front-matter.md": "lessons/plan-de-estudios/preliminares.md"

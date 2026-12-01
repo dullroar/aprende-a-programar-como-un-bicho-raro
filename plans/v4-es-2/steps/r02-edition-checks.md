@@ -1,6 +1,6 @@
 ---
 id: r02-edition-checks
-status: pending
+status: done
 depends_on: [r01-rules]
 touches:
   - tools/edition_checks.py
@@ -17,7 +17,7 @@ gate: python3 -I tools/test_edition_checks.py && python3 -I tools/edition_checks
 agent: claude
 claimed_by: ""
 claimed_at: ""
-evidence: ""
+evidence: "2026-11-30: gate passes (tools/test_edition_checks.py OK; --list gives 14 checks; baseline in plans/v4-es-2/records/r02-baseline.md; build_indexes --check, verify --fast, secret_guard --tracked and git diff --check pass)."
 ---
 # Add tools/edition_checks.py: deterministic checks for the systemic findings
 

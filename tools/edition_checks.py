@@ -1,0 +1,571 @@
+#!/usr/bin/env python3
+"""Edition checks of plan v4-es-2: deterministic checks for the systemic findings of the review of 2026-11-30.
+
+Run me when: you change Spanish text, a heading, a link or a locale string, and you must know if the edition
+still reads as a Spanish book. Also run me before a commit of a content step (use --only with the check ids).
+
+Usage:
+  python3 -I tools/edition_checks.py                 run all 14 checks
+  python3 -I tools/edition_checks.py --only E01,E05  run only those checks
+  python3 -I tools/edition_checks.py --list          print one line for each check: id and title
+  python3 -I tools/edition_checks.py --summary       print only the count of failures of each check
+
+Each failure prints `ID path:line message`. The exit code is 0 only when every selected check passes.
+The tool needs only the standard library and PyYAML. The option --root is for the tests (fixtures).
+"""
+import argparse
+import os
+import re
+import subprocess
+import sys
+from collections import Counter
+from urllib.parse import unquote
+
+import yaml
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(HERE)
+
+CATEGORY_WORDS = ("Meetings", "Coding", "Debugging", "Learning")
+CATEGORY_ALLOW_FILE = "translation/category-english-allow.txt"
+DECISIONS_FILE = "plans/v4-es-2/records/d01-decisions.md"
+ENGLISH_ARTIFACT = re.compile(r"(^|/)(curriculum\.(pdf|epub)|learn-programming-the-weird-way[^/]*)$")
+ENGLISH_TITLE = "Learn Programming the Weird Way!"
+BAD_SUBTITLE = re.compile(r"Funciones (del lenguaje|de los lenguajes)")
+DECISION_LABELS = {"yes", "Yes", "sí", "no", "true", "false"}
+# E10: a decision label that is a literal value of the code. Key: (path suffix, label). Value: the reason.
+# Add a row only with a reason. The list starts empty.
+E10_LITERAL_ALLOW = {}
+# E13: a comment line that may keep English. Key: "path:line-text". Value: the reason. The list starts empty.
+E13_ALLOW = {}
+E13_WORDS = frozenset("the and of to is are that with from this".split())
+# E04: a step name must be the `###` heading of at least this many lesson files. The tests lower it.
+MIN_LESSONS = 10
+COMMENT_PREFIXES =("#", "//", "--", ";", "%", "/*", "*", "<!--", "(*", "{-", "REM ")
+
+CHECKS = [
+    ("E01", "No string of the English locale in a Spanish file"),
+    ("E02", "README links have a target and are not English artifacts"),
+    ("E03", "No English PDF or EPUB tracked in the root"),
+    ("E04", "Introduction step names match the lesson headings"),
+    ("E05", "One form for each recurring heading of the lessons"),
+    ("E06", "No banned form of edition-terms.yaml"),
+    ("E07", "The subtitle of decision D7 everywhere"),
+    ("E08", "The English title in the three preliminary pages and the title page marks"),
+    ("E09", "No English card category outside the allowed output lines"),
+    ("E10", "No English or lower-case decision label in a Mermaid edge"),
+    ("E11", "English Wikipedia and MDN links say 'en inglés'"),
+    ("E12", "No English thousands comma in prose"),
+    ("E13", "No English comment line in example code"),
+    ("E14", "Every local Markdown link has a target"),
+]
+
+
+# ---------------------------------------------------------------------------------------------- helpers
+
+class Ctx:
+    """The repository (or a fixture tree) and its derived facts."""
+
+    def __init__(self, root):
+        self.root = os.path.abspath(root)
+        self._cache = {}
+        self.pathmap = {}
+        pm = self.path("translation/path-map.yaml")
+        if os.path.isfile(pm):
+            with open(pm, encoding="utf-8") as fh:
+                self.pathmap = (yaml.safe_load(fh) or {}).get("paths", {})
+
+    def path(self, rel):
+        return os.path.join(self.root, rel)
+
+    def exists(self, rel):
+        return os.path.exists(self.path(rel))
+
+    def read(self, rel):
+        if rel not in self._cache:
+            with open(self.path(rel), encoding="utf-8", errors="replace") as fh:
+                self._cache[rel] = fh.read()
+        return self._cache[rel]
+
+    def yaml(self, rel):
+        with open(self.path(rel), encoding="utf-8") as fh:
+            return yaml.safe_load(fh) or {}
+
+    def es(self, en_path):
+        """The Spanish path of an English path (through translation/path-map.yaml)."""
+        return self.pathmap.get(en_path, en_path)
+
+    def es_dir(self, en_dir):
+        """The Spanish directory of an English directory (found through the mapped files under it)."""
+        prefix = en_dir + "/"
+        for en, es in sorted(self.pathmap.items()):
+            if en.startswith(prefix):
+                rel = en[len(prefix):]
+                if es.endswith("/" + rel):
+                    return es[: -len(rel) - 1]
+        return en_dir
+
+    def md_files(self, rel_dir, recursive=False):
+        base = self.path(rel_dir)
+        out = []
+        if not os.path.isdir(base):
+            return out
+        if recursive:
+            for dirpath, dirnames, filenames in os.walk(base):
+                dirnames.sort()
+                for name in sorted(filenames):
+                    if name.endswith(".md"):
+                        out.append(os.path.relpath(os.path.join(dirpath, name), self.root))
+        else:
+            for name in sorted(os.listdir(base)):
+                if name.endswith(".md") and os.path.isfile(os.path.join(base, name)):
+                    out.append(os.path.join(rel_dir, name) if rel_dir != "." else name)
+        return out
+
+    def corpus(self):
+        """The Spanish corpus of the checks (sorted, no duplicates)."""
+        files = []
+        for en in ("README.md", "CHALLENGE.md", "CONTRIBUTING.md", "SANDBOX-SETUP.md"):
+            rel = self.es(en)
+            if os.path.isfile(self.path(rel)):
+                files.append(rel)
+        files += [f for f in self.md_files("docs") if f != "docs/prit.md"]
+        src = self.path("src")
+        if os.path.isdir(src):
+            for name in sorted(os.listdir(src)):
+                rel = os.path.join("src", name, "README.md")
+                if os.path.isfile(self.path(rel)):
+                    files.append(rel)
+        files += self.md_files("lessons")
+        for en_dir in ("lessons/cs", "lessons/languages", "lessons/study-guides", "lessons/cs-source",
+                       "lessons/curriculum"):
+            files += self.md_files(self.es_dir(en_dir), recursive=True)
+        seen, out = set(), []
+        for f in files:
+            if f not in seen:
+                seen.add(f)
+                out.append(f)
+        return sorted(out)
+
+    def tracked(self):
+        listing = self.path("tracked-files.txt")
+        if os.path.isfile(listing):
+            with open(listing, encoding="utf-8") as fh:
+                return [ln.strip() for ln in fh if ln.strip()]
+        res = subprocess.run(["git", "-C", self.root, "ls-files"], capture_output=True, text=True, check=False)
+        return [ln for ln in res.stdout.splitlines() if ln]
+
+
+FENCE = re.compile(r"^\s*(`{3,}|~{3,})\s*(.*)$")
+CODE_SPAN = re.compile(r"(`+)(.+?)\1")
+LINK_TARGET = re.compile(r"\]\([^)]*\)")
+
+
+def scan(text):
+    """Split a Markdown text. Return (prose, blocks).
+
+    prose  = list of (lineno, line) outside fences. Inline code spans are blanked.
+    blocks = list of (info, [(lineno, line), ...]) for each fenced block.
+    """
+    prose, blocks = [], []
+    fence, info, cur = None, "", []
+    for n, line in enumerate(text.splitlines(), 1):
+        m = FENCE.match(line)
+        if fence is None:
+            if m:
+                fence, info, cur = m.group(1), m.group(2).strip(), []
+                continue
+            prose.append((n, CODE_SPAN.sub(lambda mm: " " * len(mm.group(0)), line)))
+        else:
+            if m and m.group(1)[0] == fence[0] and len(m.group(1)) >= len(fence) and not m.group(2).strip():
+                blocks.append((info, cur))
+                fence = None
+                continue
+            cur.append((n, line))
+    if fence is not None:
+        blocks.append((info, cur))
+    return prose, blocks
+
+
+def needle(text):
+    """A regex for a literal text. A word edge gets a lookaround, so 'metas' does not match 'programetas'."""
+    pat = re.escape(text)
+    if re.match(r"\w", text[0]):
+        pat = r"(?<!\w)" + pat
+    if re.match(r"\w", text[-1]):
+        pat += r"(?!\w)"
+    return re.compile(pat)
+
+
+def fail(out, cid, path, line, msg):
+    out.append((cid, path, line, msg))
+
+
+# ---------------------------------------------------------------------------------------------- checks
+
+def _locale_needles(ctx):
+    """Strings of en.yaml that generate headings and lead-ins, found in no Spanish file."""
+    en = ctx.yaml("lessons/book/locale/en.yaml")
+    es = ctx.yaml("lessons/book/locale/es.yaml")
+    sources = []
+    cs = en.get("cs", {})
+    for key, val in cs.items():
+        if key in ("banner", "stale_phrases", "relation", "assurance", "teaches_prefix"):
+            continue
+        sources.append((("cs", key), val))
+    for key, val in en.get("diagrams", {}).items():
+        sources.append((("diagrams", key), val))
+    sg = en.get("study_guides", {})
+    for key in ("sections", "lead_in_five", "lead_in_four", "challenge_heading"):
+        if key in sg:
+            sources.append((("study_guides", key), sg[key]))
+
+    def values(val):
+        if isinstance(val, str):
+            yield val
+        elif isinstance(val, list):
+            for v in val:
+                yield from values(v)
+        elif isinstance(val, dict):
+            for v in val.values():
+                yield from values(v)
+
+    def lookup(tree, key):
+        node = tree
+        for part in key:
+            node = node.get(part, {}) if isinstance(node, dict) else {}
+        return node
+
+    found = {}
+    for key, val in sources:
+        es_values = set(values(lookup(es, key)))
+        for text in values(val):
+            if text in es_values:
+                continue
+            for piece in re.split(r"\{[^}]*\}", text):
+                piece = piece.strip(" []()*`#.:;,\"'")
+                words = piece.split()
+                if len(words) < 2 or len(piece) < 12:
+                    continue
+                found[piece] = key
+                if len(words) >= 5:
+                    found[" ".join(words[:3])] = key
+    return found
+
+
+def check_e01(ctx, out):
+    needles = _locale_needles(ctx)
+    for rel in ctx.corpus():
+        for n, line in enumerate(ctx.read(rel).splitlines(), 1):
+            for text in sorted(needles):
+                if text in line:
+                    fail(out, "E01", rel, n, "English locale string: %r (key %s)" % (text, ".".join(needles[text])))
+                    break
+
+
+def _md_links(prose):
+    for n, line in prose:
+        for m in re.finditer(r"\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)", line):
+            yield n, m.group(1)
+
+
+def _local_target(target):
+    if not target or target.startswith("#") or "{" in target or "<" in target:
+        return None
+    if re.match(r"^[A-Za-z][A-Za-z0-9+.-]*:", target) or target.startswith("//"):
+        return None
+    return unquote(re.split(r"[#?]", target, maxsplit=1)[0])
+
+
+def _link_exists(ctx, rel, target):
+    local = _local_target(target)
+    if not local:
+        return True
+    if local.startswith("/"):
+        full = ctx.path(local.lstrip("/"))
+    else:
+        full = os.path.normpath(os.path.join(ctx.path(os.path.dirname(rel)), local))
+    return os.path.exists(full)
+
+
+def check_e02(ctx, out):
+    for rel in ("README.md", "lessons/README.md"):
+        if not ctx.exists(rel):
+            continue
+        prose, _ = scan(ctx.read(rel))
+        for n, target in _md_links(prose):
+            local = _local_target(target)
+            if not local:
+                continue
+            if ENGLISH_ARTIFACT.search(local):
+                fail(out, "E02", rel, n, "link to an English artifact: %s" % target)
+            elif not _link_exists(ctx, rel, target):
+                fail(out, "E02", rel, n, "link has no target file: %s" % target)
+
+
+def check_e03(ctx, out):
+    pat = re.compile(r"^(learn-programming-the-weird-way[^/]*\.(pdf|epub)|curriculum\.(pdf|epub))$")
+    for f in ctx.tracked():
+        if "/" not in f and pat.match(f):
+            fail(out, "E03", f, 0, "English artifact tracked in the root")
+
+
+def check_e04(ctx, out):
+    intro = ctx.es("lessons/intro.md")
+    if not ctx.exists(intro):
+        fail(out, "E04", intro, 0, "introduction not found")
+        return
+    lang_dir = ctx.es_dir("lessons/languages")
+    heads = Counter()
+    for rel in ctx.md_files(lang_dir):
+        seen = set()
+        prose, _ = scan(ctx.read(rel))
+        for _, line in prose:
+            m = re.match(r"^###\s+(.+?)\s*#*\s*$", line)
+            if m:
+                seen.add(m.group(1))
+        heads.update(seen)
+    text = ctx.read(intro)
+    prose, _ = scan(text)
+    for n, line in prose:
+        m = re.match(r"^\|\s*\d+\.\s*\*\*(.+?)\*\*", line)
+        if m and heads[m.group(1)] < MIN_LESSONS:
+            fail(out, "E04", intro, n, "step name %r is the heading of %d lesson files (need %d)"
+                 % (m.group(1), heads[m.group(1)], MIN_LESSONS))
+    want = ctx.yaml("lessons/book/locale/es.yaml").get("cs", {}).get("program_flow_heading", "")
+    for n, line in enumerate(text.splitlines(), 1):
+        for m in re.finditer(r"\*\*(Cómo [^*]*? cada programa)\*\*", line):
+            if m.group(1) != want:
+                fail(out, "E04", intro, n, "heading %r differs from program_flow_heading %r" % (m.group(1), want))
+
+
+FAMILIES = [
+    ("quirks", re.compile(r"^(Rarezas|Peculiaridades|Particularidades|Quirks)$")),
+    ("behind this page", re.compile(r"(detrás de esta página|behind this page)$")),
+    ("each program", re.compile(r"(cada programa$|^How each program runs$)")),
+]
+
+
+def check_e05(ctx, out):
+    found = {name: [] for name, _ in FAMILIES}
+    for rel in ctx.md_files(ctx.es_dir("lessons/languages")):
+        prose, _ = scan(ctx.read(rel))
+        for n, line in prose:
+            m = re.match(r"^##\s+(.+?)\s*#*\s*$", line)
+            if not m:
+                continue
+            for name, pat in FAMILIES:
+                if pat.search(m.group(1)):
+                    found[name].append((m.group(1), rel, n))
+    for name, items in found.items():
+        forms = Counter(h for h, _, _ in items)
+        if len(forms) < 2:
+            continue
+        main = sorted(forms.items(), key=lambda kv: (-kv[1], kv[0]))[0][0]
+        for h, rel, n in items:
+            if h != main:
+                fail(out, "E05", rel, n, "family %r: heading %r (the common form is %r)" % (name, h, main))
+
+
+def check_e06(ctx, out):
+    terms = ctx.yaml("translation/edition-terms.yaml").get("entries", [])
+    for rel in ctx.corpus():
+        prose, _ = scan(ctx.read(rel))
+        for n, line in prose:
+            is_heading = bool(re.match(r"^#{1,6}\s", line))
+            for ent in terms:
+                scope = ent.get("scope", "prose")
+                if scope == "heading" and not is_heading:
+                    continue
+                if needle(ent["banned"]).search(line):
+                    fail(out, "E06", rel, n, "banned form %r (use %r; %s)" % (ent["banned"], ent["use"], ent.get("finding", "")))
+
+
+def _normal(text):
+    text = re.sub(r"<br\s*/?>", " ", text)
+    return re.sub(r"\s+", " ", text)
+
+
+def check_e07(ctx, out):
+    dec = ctx.read(DECISIONS_FILE)
+    m = re.search(r"^d07-subtitle:\s*(.+?)\s*$", dec, re.M)
+    if not m:
+        fail(out, "E07", DECISIONS_FILE, 0, "line d07-subtitle not found")
+        return
+    subtitle = m.group(1)
+    for rel in ("lessons/preliminares.md", "lessons/book/metadata.yaml", "README.md", "lessons/README.md"):
+        if not ctx.exists(rel):
+            fail(out, "E07", rel, 0, "file not found")
+            continue
+        text = ctx.read(rel)
+        if subtitle not in _normal(text):
+            fail(out, "E07", rel, 0, "the subtitle of decision D7 is missing")
+        for n, line in enumerate(text.splitlines(), 1):
+            if BAD_SUBTITLE.search(line):
+                fail(out, "E07", rel, n, "wrong subtitle form: %s" % BAD_SUBTITLE.search(line).group(0))
+
+
+def check_e08(ctx, out):
+    pages = [ctx.es(p) for p in ("lessons/front-matter.md", "lessons/study-guides/front-matter.md",
+                                 "lessons/curriculum/front-matter.md")]
+    for rel in pages:
+        if not ctx.exists(rel):
+            fail(out, "E08", rel, 0, "file not found")
+        elif ENGLISH_TITLE not in ctx.read(rel):
+            fail(out, "E08", rel, 0, "the English title %r is missing" % ENGLISH_TITLE)
+    book = pages[0]
+    if ctx.exists(book):
+        m = re.search(r'<h1 class="book-title">(.*?)</h1>', ctx.read(book), re.S)
+        if not m:
+            fail(out, "E08", book, 0, "book title not found")
+        else:
+            title = re.sub(r"<[^>]+>", "", m.group(1))
+            if "¡" not in title or "!" not in title:
+                fail(out, "E08", book, 0, "the book title lacks the marks ¡ and !: %r" % title.strip())
+
+
+def _category_allow(ctx):
+    allowed = set()
+    if ctx.exists(CATEGORY_ALLOW_FILE):
+        for ln in ctx.read(CATEGORY_ALLOW_FILE).splitlines():
+            if ln.strip() and not ln.startswith("#"):
+                allowed.add(ln.rstrip("\n"))
+    return allowed
+
+
+def check_e09(ctx, out):
+    allowed = _category_allow(ctx)
+    pat = re.compile(r"(?<!\w)(%s)(?!\w)" % "|".join(CATEGORY_WORDS))
+    for rel in ctx.corpus():
+        prose, blocks = scan(ctx.read(rel))
+        lines = [(n, LINK_TARGET.sub("](...)", ln)) for n, ln in prose]
+        if rel.startswith("lessons/"):
+            for _, body in blocks:
+                lines += body
+        for n, line in sorted(lines):
+            m = pat.search(line)
+            if m and "%s:%s" % (rel, line.strip()) not in allowed:
+                fail(out, "E09", rel, n, "English card category %r" % m.group(1))
+
+
+def _mermaid_labels(line):
+    if not re.search(r"-->|---|==>|-\.->", line):
+        return
+    for m in re.finditer(r"\|\s*\"?([^|\"]*?)\"?\s*\|", line):
+        yield m.group(1)
+    for m in re.finditer(r"--\s+\"?([^\">|]+?)\"?\s+-->", line):
+        yield m.group(1)
+
+
+def check_e10(ctx, out):
+    for rel in ctx.corpus():
+        _, blocks = scan(ctx.read(rel))
+        for info, body in blocks:
+            if info.split()[:1] != ["mermaid"]:
+                continue
+            for n, line in body:
+                for label in _mermaid_labels(line):
+                    if label.strip() in DECISION_LABELS:
+                        if any(rel.endswith(suffix) and label.strip() == lab for (suffix, lab) in E10_LITERAL_ALLOW):
+                            continue
+                        fail(out, "E10", rel, n, "decision label %r (use Sí or No)" % label.strip())
+
+
+HOSTS = re.compile(r"https?://(?:en\.wikipedia\.org|developer\.mozilla\.org/en-US)[^\s)>\]]*")
+
+
+def check_e11(ctx, out):
+    for rel in ctx.corpus():
+        prose, _ = scan(ctx.read(rel))
+        for n, line in prose:
+            for m in HOSTS.finditer(line):
+                rest = line[m.end():]
+                nxt = re.search(r"\[", rest)
+                if nxt:
+                    rest = rest[: nxt.start()]
+                if "en inglés" not in rest:
+                    fail(out, "E11", rel, n, "link to an English page without 'en inglés': %s" % m.group(0))
+
+
+def check_e12(ctx, out):
+    pat = re.compile(r"(?<![\d,.])\d{1,3},\d{3}(?!\d)")
+    for rel in ctx.corpus():
+        prose, _ = scan(ctx.read(rel))
+        for n, line in prose:
+            m = pat.search(LINK_TARGET.sub("](...)", line))
+            if m:
+                fail(out, "E12", rel, n, "English thousands comma: %s" % m.group(0))
+
+
+def check_e13(ctx, out):
+    files = ctx.md_files("lessons") + ctx.md_files(ctx.es_dir("lessons/languages")) \
+        + ctx.md_files(ctx.es_dir("lessons/cs-source"), recursive=True)
+    for rel in sorted(set(files)):
+        _, blocks = scan(ctx.read(rel))
+        for info, body in blocks:
+            if info.split()[:1] in ([], ["text"]):
+                continue
+            for n, line in body:
+                s = line.strip()
+                if not s.startswith(COMMENT_PREFIXES):
+                    continue
+                words = [w for w in re.findall(r"[A-Za-z']+", s.lower()) if w in E13_WORDS]
+                if len(words) >= 3 and "%s:%s" % (rel, s) not in E13_ALLOW:
+                    fail(out, "E13", rel, n, "English comment line: %s" % s[:70])
+
+
+def check_e14(ctx, out):
+    for rel in ctx.corpus():
+        prose, _ = scan(ctx.read(rel))
+        for n, target in _md_links(prose):
+            if not _link_exists(ctx, rel, target):
+                fail(out, "E14", rel, n, "link has no target file: %s" % target)
+
+
+FUNCS = {cid: globals()["check_" + cid.lower()] for cid, _ in CHECKS}
+
+
+def run_checks(root, only=None):
+    """Run the checks on a tree. Return the failures: a list of (id, path, line, message)."""
+    ctx = Ctx(root)
+    out = []
+    for cid, _ in CHECKS:
+        if only is None or cid in only:
+            FUNCS[cid](ctx, out)
+    return out
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="Edition checks of plan v4-es-2.")
+    ap.add_argument("--list", action="store_true", help="print the id and title of each check")
+    ap.add_argument("--only", help="comma-separated check ids, for example E01,E05")
+    ap.add_argument("--summary", action="store_true", help="print only the count of failures of each check")
+    ap.add_argument("--root",default=REPO, help="the tree to check (default: this repository)")
+    args = ap.parse_args(argv)
+    if args.list:
+        for cid, title in CHECKS:
+            print("%s %s" % (cid, title))
+        return 0
+    only = None
+    if args.only:
+        only = {c.strip().upper() for c in args.only.split(",") if c.strip()}
+        unknown = only - {cid for cid, _ in CHECKS}
+        if unknown:
+            print("unknown check id: %s" % ", ".join(sorted(unknown)), file=sys.stderr)
+            return 2
+    failures = run_checks(args.root, only)
+    counts = Counter(cid for cid, _, _, _ in failures)
+    ran = [cid for cid, _ in CHECKS if only is None or cid in only]
+    if args.summary:
+        for cid in ran:
+            print("%s %d" % (cid, counts[cid]))
+        return 1 if failures else 0
+    for cid, path, line, msg in failures:
+        print("%s %s:%d %s" % (cid, path, line, msg))
+    for cid in ran:
+        print("%s %s" % (cid, "FAIL (%d)" % counts[cid] if counts[cid] else "ok"), file=sys.stderr)
+    return 1 if failures else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

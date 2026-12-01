@@ -1,0 +1,4 @@
+schema: 1
+paths:
+  "lessons/languages/awk.md": "lessons/lenguajes/awk.md"
+  "lessons/languages/tar.md": "lessons/lenguajes/tar.md"

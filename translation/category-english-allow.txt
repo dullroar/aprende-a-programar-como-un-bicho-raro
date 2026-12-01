@@ -1,0 +1,3 @@
+# translation/category-english-allow.txt: lines that may keep the English card categories (check E09).
+# Format: one entry on each line: <path>:<the line text, stripped>
+# Only the literal output of the 10 frozen families may be listed. Start empty. Add a line only with a reason in the commit.
