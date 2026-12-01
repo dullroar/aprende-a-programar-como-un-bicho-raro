@@ -485,5 +485,39 @@ class KeptText(unittest.TestCase):
         self.assertEqual(out, "En PCRE2 es MeetingsCodingDebuggingLearningMeetings. En pcre2grep es Reuniones.")
 
 
+    def test_marks_are_allowed_only_in_listed_files(self):
+        text = "Es %sMeetings%s." % (ap.KEEP_OPEN, ap.KEEP_CLOSE)
+        listed = next(iter(ap.KEEP_MARK_FILES))
+        self.assertEqual(ap.keep_mark_problems(listed, [text]), [])
+        problems = ap.keep_mark_problems("lessons/other.md", [text])
+        self.assertEqual(len(problems), 1)
+        self.assertIn("not allowed", problems[0])
+        self.assertEqual(ap.keep_mark_problems("lessons/other.md", ["Sin marcas."]), [])
+
+    def test_listed_file_needs_a_reason_and_balanced_marks(self):
+        old = dict(ap.KEEP_MARK_FILES)
+        try:
+            ap.KEEP_MARK_FILES["lessons/x.md"] = " "
+            self.assertTrue(ap.keep_mark_problems("lessons/x.md", ["a %sb%s" % (ap.KEEP_OPEN, ap.KEEP_CLOSE)]))
+            ap.KEEP_MARK_FILES["lessons/x.md"] = "frozen family"
+            self.assertTrue(ap.keep_mark_problems("lessons/x.md", ["a %sb" % ap.KEEP_OPEN]))
+        finally:
+            ap.KEEP_MARK_FILES.clear()
+            ap.KEEP_MARK_FILES.update(old)
+
+    def test_real_po_files_use_marks_only_where_listed(self):
+        po_root = os.path.join(ap.ROOT, "translation", "po")
+        problems = []
+        for dirpath, _, names in os.walk(po_root):
+            for name in names:
+                if not name.endswith(".po"):
+                    continue
+                path = os.path.join(dirpath, name)
+                rel = os.path.relpath(path, po_root)[:-3]
+                texts = [e.msgstr for e in polib.pofile(path)]
+                problems += ap.keep_mark_problems(rel, texts)
+        self.assertEqual(problems, [])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -869,6 +869,8 @@ terms:
     en: curriculum
     es: programa del curso
     banned: [currículo, "currículum"]
+    short_forms: [este programa]
+    note: "Decision D4 writes 'este programa' in running prose for the course, so the short form also passes rule I7."
   - id: semester
     en: semester
     es: semestre
@@ -1047,7 +1049,6 @@ terms:
 # Paths are ASCII (no accents, no n-tilde); `es` below is the correctly accented prose form of the path word.
 # ---------------------------------------------------------------------------
 path_words:
-  - {en: "computer science (folder lessons/cs)", es: informática}
   - {en: "callbacks (legacy path name, see decisions-provisional)", es: retrollamadas}
   - {en: beyond,                                  es: más allá}
   - {en: stacked,                                 es: apiladas}
@@ -1068,7 +1069,6 @@ path_words:
   - {en: introduction,                            es: introducción}
   - {en: reading,                                 es: lectura}
   - {en: engines,                                 es: motores}
-  - {en: goals,                                   es: objetivos}
   - {en: laziness,                                es: pereza}
   - {en: front matter,                            es: preliminares}
   - {en: problems,                                es: problemas}

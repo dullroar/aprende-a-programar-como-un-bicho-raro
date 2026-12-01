@@ -6,5 +6,5 @@ total = 0
 ```
 
 ```text
-# the sum of the hours is that
+# suma de las horas: 40
 ```

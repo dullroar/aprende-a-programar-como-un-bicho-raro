@@ -161,5 +161,15 @@ class RealRepo(unittest.TestCase):
             self.assertEqual(sum(1 for _ in f), n)
 
 
+    def test_inventory_lists_no_bytecode_file(self):
+        # Step k05, item 10: a bytecode file is made by a run of the book scripts. It is not locked and not inventoried.
+        for p in ci.load_manifest(REAL_ROOT):
+            self.assertNotIn("__pycache__", p)
+            self.assertFalse(p.endswith(".pyc"), p)
+        with open(os.path.join(REAL_ROOT, ci.OUT_JSONL), encoding="utf-8") as f:
+            for ln in f:
+                self.assertNotIn("__pycache__", json.loads(ln)["path"])
+
+
 if __name__ == "__main__":
     unittest.main()

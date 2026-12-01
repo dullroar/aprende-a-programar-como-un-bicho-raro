@@ -73,6 +73,14 @@ class EditionChecksTest(unittest.TestCase):
         failures = run("E09", "span")
         self.assertEqual([(f[1], f[2]) for f in failures], [("lessons/respuestas.md", 3)])
 
+    def test_e09_allow_is_exact_and_counts_every_word(self):
+        # Step k05, item 8. Line 3 is on the list. Line 5 has one more category word: another line, so it fails.
+        # Line 7 is on the list in its blanked form, but the code span adds a word: it fails. Line 9 has a span with no
+        # category word, so the blanked form frees it. The message names every word of the line.
+        failures = run("E09", "extra")
+        self.assertEqual([f[2] for f in failures], [5, 7])
+        self.assertIn("'Meetings', 'Coding'", failures[0][3])
+
     def test_e10_keeps_other_labels(self):
         labels = sorted(f[3].split("'")[1] for f in run("E10", "fail"))
         self.assertEqual(labels, ["true", "yes"])
@@ -82,9 +90,32 @@ class EditionChecksTest(unittest.TestCase):
 
     def test_e13_sees_trailing_comments_and_notes(self):
         # Step c23, finding F8: a comment after code, an APL comment and a `<-` note in a text block are checked.
-        # The `#` line of program output in the text block is not.
+        # Step k05, item 4: the English `#` line in the text block (line 15) is checked too, because it is not listed.
         failures = run("E13", "trailing")
-        self.assertEqual(sorted(f[2] for f in failures), [4, 9, 13])
+        self.assertEqual(sorted(f[2] for f in failures), [4, 9, 13, 15])
+
+    def test_e01_scans_listed_fence_comments(self):
+        # Step k05, item 5: an English comment of fence-comments.json in a fenced block fails (line 4 only).
+        failures = run("E01", "fencecomment")
+        self.assertEqual([(f[1], f[2]) for f in failures], [("README.md", 4)])
+
+    def test_e13_scans_comment_lines_of_text_blocks(self):
+        # Step k05, item 4: an English line that starts with a comment marker in a `text` or unlabeled block is checked.
+        failures = run("E13", "textblock")
+        self.assertEqual(sorted(f[2] for f in failures), [4, 8])
+
+    def test_e13_listed_output_is_not_checked(self):
+        # The line is a listed comment of translation/fence-comments.json.
+        self.assertEqual(run("E13", "listed"), [])
+
+    def test_e13_allow_list_frees_a_line(self):
+        old = dict(edition_checks.E13_ALLOW)
+        edition_checks.E13_ALLOW["lessons/ejemplo.md:# the sum of the hours is that"] = "test"
+        try:
+            self.assertEqual(sorted(f[2] for f in run("E13", "textblock")), [8])
+        finally:
+            edition_checks.E13_ALLOW.clear()
+            edition_checks.E13_ALLOW.update(old)
 
     def test_e14_ignores_code_spans(self):
         self.assertEqual(run("E14", "pass"), [])

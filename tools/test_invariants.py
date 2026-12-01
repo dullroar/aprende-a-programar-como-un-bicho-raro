@@ -276,6 +276,16 @@ class TestI7(Base):
     def test_regular_plural_of_the_approved_form_is_accepted(self):
         self.assertClean(self.run_seg("Two loops run.", "Dos bucles corren."))
 
+    def test_short_form_of_a_term_is_accepted_only_when_listed(self):
+        # Step k05, item 9: 'este programa' stands for 'programa del curso' when the glossary lists it as a short form.
+        plain = {"terms": [{"id": "curriculum", "en": "curriculum", "es": "programa del curso"}]}
+        short = {"terms": [{"id": "curriculum", "en": "curriculum", "es": "programa del curso",
+                            "short_forms": ["este programa"]}]}
+        text, target = "This curriculum has 16 weeks.", "Este programa tiene 16 semanas."
+        self.assertFires(self.run_seg(text, target, glossary=plain), "I7")
+        self.assertClean(self.run_seg(text, target, glossary=short))
+        self.assertFires(self.run_seg(text, "Ese programa tiene 16 semanas.", glossary=short), "I7")
+
     def test_plural_variants_of_multiword_forms(self):
         self.assertIn("tarjetas de horas", inv.form_variants("tarjeta de horas"))
         self.assertIn("totales acumulados", inv.form_variants("total acumulado"))
