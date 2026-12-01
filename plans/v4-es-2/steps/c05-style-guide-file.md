@@ -1,6 +1,6 @@
 ---
 id: c05-style-guide-file
-status: pending
+status: done
 depends_on: [r01-rules]
 touches:
   - guia-de-estilo.md
@@ -15,7 +15,7 @@ agent: claude
 tier: light
 claimed_by: ""
 claimed_at: ""
-evidence: ""
+evidence: "2026-11-30: gate passes (grep checks, verify.py --fast OK, secret_guard --tracked, git diff --check). Guide is 39 lines. No file links to a guia-de-estilo.md anchor. The link in house-style.es.md (../guia-de-estilo.md) still works."
 ---
 # Make guia-de-estilo.md the real style guide of the Spanish edition
 
