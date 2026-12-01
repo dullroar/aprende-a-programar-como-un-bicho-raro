@@ -965,9 +965,9 @@ terms:
     banned: [cola perezosa]
   - id: plumbing
     en: plumbing
-    es: cómo viaja el dato
-    banned: [plomería]
-    note: "Decision C: figurative use. Also acceptable: 'la mecánica de la salida'. Never 'plomería'."
+    es: plomería
+    banned: [cómo viaja el dato]
+    note: "Decision D10-c (2026-11-30): figurative use. 'SQLite es pura plomería.' keeps the short metaphor of the English."
   - id: in-place
     en: in place (modify directly)
     es: in situ

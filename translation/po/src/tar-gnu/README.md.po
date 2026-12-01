@@ -491,7 +491,7 @@ msgstr "**Una ejecución corta desperdicia posiciones.** La ejecución válida m
 #: src/tar-gnu/README.md:200
 msgctxt "s-57c0fe3891ab-0091"
 msgid "**SQLite is plumbing.** The ⟦CODE_0001⟧ statement does one addition in SQL. That is the meaning of ⟦CODE_0002⟧, and it is the one place arithmetic lives. The stop test lives in ⟦CODE_0003⟧, and its limit comes from the archive."
-msgstr "**SQLite se encarga de cómo viaja el dato.** La sentencia ⟦CODE_0001⟧ hace una suma en SQL. Eso es lo que significa ⟦CODE_0002⟧ y es el único lugar donde hay operaciones aritméticas. La comprobación de parada está en ⟦CODE_0003⟧ y su límite viene del archivo."
+msgstr "**SQLite es pura plomería.** La sentencia ⟦CODE_0001⟧ hace una suma en SQL. Eso es lo que significa ⟦CODE_0002⟧ y es el único lugar donde hay operaciones aritméticas. La comprobación de parada está en ⟦CODE_0003⟧ y su límite viene del archivo."
 
 #: src/tar-gnu/README.md:204
 msgctxt "s-40ddb79ac33a-0092"

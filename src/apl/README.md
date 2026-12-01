@@ -18,7 +18,7 @@ tags: [array-programming, eager-evaluation, referential-transparency]
 
 > **DEMO ONLY.** Tarjetas de horas ficticias en un archivo SQLite temporal. Sin conexión con ningún sistema real de reporte de horas.
 
-La selección de tarjetas del reto usa cuatro asignaciones de arreglos con nombre. `Drawn` contiene las cinco tiradas, y `Hours`, `Totals` y `Kinds` derivan de ellas las filas conservadas. No hay ningún bucle ni `if`. El resto de [`timecards.apl`](timecards.apl) trata de cómo viaja el dato: la semilla, una tubería hacia `sqlite3` y la impresión.
+La selección de tarjetas del reto usa cuatro asignaciones de arreglos con nombre. `Drawn` contiene las cinco tiradas, y `Hours`, `Totals` y `Kinds` derivan de ellas las filas conservadas. No hay ningún bucle ni `if`. El resto de [`timecards.apl`](timecards.apl) trata de la plomería: la semilla, una tubería hacia `sqlite3` y la impresión.
 
 ## Ejecútalo
 
@@ -72,7 +72,7 @@ Lee las cuatro asignaciones bajo "The challenge" en el código fuente con este r
 
 Después, `SaveRow¨⍳≢Hours` y `ShowRow¨⍳≢Hours` aplican una función pequeña (una *dfn*, `{ … }`) a cada número de fila (`¨` significa "cada uno"). Eso es `for` de APL y no es la regla de parada: solo visita las filas que ya están decididas.
 
-### Cómo viaja el dato, en el orden en que aparece
+### La plomería, en el orden en que aparece
 
 | Pieza | Qué hace |
 | --- | --- |

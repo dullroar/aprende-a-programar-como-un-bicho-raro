@@ -45,7 +45,7 @@ msgstr "**⟦DNT_0001⟧.** Tarjetas de horas ficticias en un archivo SQLite tem
 #: src/m4/README.md:21
 msgctxt "s-7a6fe4673971-0007"
 msgid "There is one m4 entry and no ⟦CODE_0001⟧, because a whole program written in a macro processor is already the weird version. The challenge (\"add 10 to 19 hour cards until the total passes 40\") is done by ⟦CODE_0002⟧ itself: it generates the random numbers, keeps the running total, decides when to stop, formats the rows, and writes the SQL. [⟦CODE_0003⟧](⟦DEST_0004⟧) is the only source file. The shell appears twice, as plumbing: to read the clock and the OS random pool, and, at the very end, to hand a finished SQL script to ⟦CODE_0005⟧."
-msgstr "Hay una sola entrada de m4 y no hay ⟦CODE_0001⟧, porque un programa completo escrito en un procesador de macros ya es la versión rara. El reto (\"añade tarjetas de 10 a 19 horas hasta que el total pase de 40\") lo resuelve ⟦CODE_0002⟧ por sí solo: genera los números aleatorios, mantiene el total acumulado, decide cuándo parar, da formato a las filas y escribe el SQL. [⟦CODE_0003⟧](⟦DEST_0004⟧) es el único archivo fuente. Un intérprete de comandos (*shell*) es el programa que recibe y ejecuta comandos escritos. Aquí el intérprete de comandos aparece dos veces, solo en la parte de cómo viaja el dato: para leer el reloj y la reserva de datos aleatorios del sistema operativo, y, al final de todo, para entregar un script SQL terminado a ⟦CODE_0005⟧."
+msgstr "Hay una sola entrada de m4 y no hay ⟦CODE_0001⟧, porque un programa completo escrito en un procesador de macros ya es la versión rara. El reto (\"añade tarjetas de 10 a 19 horas hasta que el total pase de 40\") lo resuelve ⟦CODE_0002⟧ por sí solo: genera los números aleatorios, mantiene el total acumulado, decide cuándo parar, da formato a las filas y escribe el SQL. [⟦CODE_0003⟧](⟦DEST_0004⟧) es el único archivo fuente. Un intérprete de comandos (*shell*) es el programa que recibe y ejecuta comandos escritos. Aquí el intérprete de comandos aparece dos veces, solo en la plomería: para leer el reloj y la reserva de datos aleatorios del sistema operativo, y, al final de todo, para entregar un script SQL terminado a ⟦CODE_0005⟧."
 
 #: src/m4/README.md:23
 msgctxt "s-958ca26c6a61-0008"
@@ -325,7 +325,7 @@ msgstr "**La semilla.** Tres bytes aleatorios de ⟦CODE_0001⟧, escalados: uno
 #: src/m4/README.md:157
 msgctxt "s-da9154e0918a-0063"
 msgid "**The shell does the plumbing.** If you object that ⟦CODE_0001⟧ is a shell call: yes, to save the file, exactly as the Forth entry pipes to ⟦CODE_0002⟧. The computation is m4's."
-msgstr "**El intérprete de comandos se ocupa de cómo viaja el dato.** Si objetas que ⟦CODE_0001⟧ es una llamada al intérprete de comandos: sí, para guardar el archivo, igual que la entrada de Forth envía su salida por una tubería a ⟦CODE_0002⟧. El cálculo es de m4."
+msgstr "**El intérprete de comandos se ocupa de la plomería.** Si objetas que ⟦CODE_0001⟧ es una llamada al intérprete de comandos: sí, para guardar el archivo, igual que la entrada de Forth envía su salida por una tubería a ⟦CODE_0002⟧. El cálculo es de m4."
 
 #: src/m4/README.md:158
 msgctxt "s-9dc90cc9b5bb-0064"

@@ -85,7 +85,7 @@ msgstr "Combinación de métodos como flujo de control"
 #: lessons/languages/lisp.md:26
 msgctxt "s-cc9cfaabc50d-0015"
 msgid "Behold the monstrosity"
-msgstr "Contempla la monstruosidad"
+msgstr "Contempla el engendro"
 
 #: lessons/languages/lisp.md:32
 msgctxt "s-e23934c2e7f0-0016"

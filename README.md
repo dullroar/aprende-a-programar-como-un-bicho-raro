@@ -19,7 +19,7 @@ La idea de fondo, la que vale la pena conservar cuando se acaben las bromas: **N
 
 Se ha convertido en un pequeño contagio amistoso. **Ken también se contagió.** Lo que empezó como un programa en C# ha crecido hasta ser una colección escrita por más de una persona, y sigue creciendo.
 
-## Psst, oye, chico
+## Pst, oye, tú
 
 **¡Pruébalo en casa!** **¡No se lo digas al jefe!**
 

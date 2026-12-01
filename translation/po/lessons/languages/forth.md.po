@@ -80,7 +80,7 @@ msgstr "La posición de análisis sintáctico como contador de programa"
 #: lessons/languages/forth.md:25
 msgctxt "s-cc9cfaabc50d-0014"
 msgid "Behold the monstrosity"
-msgstr "Contempla la monstruosidad"
+msgstr "Contempla el engendro"
 
 #: lessons/languages/forth.md:31
 msgctxt "s-758786f59b56-0015"

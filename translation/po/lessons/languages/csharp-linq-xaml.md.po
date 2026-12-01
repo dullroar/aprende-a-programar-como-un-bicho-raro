@@ -60,7 +60,7 @@ msgstr "El original: ModernChallenge1"
 #: lessons/languages/csharp-linq-xaml.md:19
 msgctxt "s-cc9cfaabc50d-0010"
 msgid "Behold the monstrosity"
-msgstr "Contempla la monstruosidad"
+msgstr "Contempla el engendro"
 
 #: lessons/languages/csharp-linq-xaml.md:26
 msgctxt "s-1f8560806e4d-0011"
@@ -330,7 +330,7 @@ msgstr "⟦SEP_0003⟧ ⟦CODE_0001⟧ en marcado ⟦SEP_0004⟧ un ⟦CODE_0002
 #: lessons/languages/csharp-linq-xaml.md:112
 msgctxt "s-7ec4d0950704-0064"
 msgid "Honest fine print"
-msgstr "Letra pequeña, pero honesta"
+msgstr "Letra chica, pero honesta"
 
 #: lessons/languages/csharp-linq-xaml.md:114
 msgctxt "s-6791ddd02d41-0065"

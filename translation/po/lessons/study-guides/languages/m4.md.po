@@ -427,7 +427,7 @@ msgstr "**El SQL no se escapa.** Cada valor es un número o una de cuatro palabr
 #: lessons/study-guides/languages/m4.md:140
 msgctxt "s-777a67f72091-0081"
 msgid "**The shell does the plumbing.** m4 computes; ⟦CODE_0001⟧ saves."
-msgstr "**El intérprete de comandos se encarga de cómo viaja el dato.** m4 calcula; ⟦CODE_0001⟧ guarda."
+msgstr "**El intérprete de comandos se encarga de la plomería.** m4 calcula; ⟦CODE_0001⟧ guarda."
 
 #: lessons/study-guides/languages/m4.md:141
 msgctxt "s-c06accbb932b-0082"

@@ -73,7 +73,7 @@ msgstr "GNU Make"
 #: lessons/languages/make-cmake.md:15
 msgctxt "s-cc9cfaabc50d-0008"
 msgid "Behold the monstrosity"
-msgstr "Contempla la monstruosidad"
+msgstr "Contempla el engendro"
 
 #: lessons/languages/make-cmake.md:21
 msgctxt "s-a7ade940230e-0009"
@@ -286,7 +286,7 @@ msgstr "CMake"
 #: lessons/languages/make-cmake.md:63
 msgctxt "s-cc9cfaabc50d-0031"
 msgid "Behold the monstrosity"
-msgstr "Contempla la monstruosidad"
+msgstr "Contempla el engendro"
 
 #: lessons/languages/make-cmake.md:69
 msgctxt "s-9c7ae477e9fa-0032"

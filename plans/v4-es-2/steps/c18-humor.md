@@ -1,6 +1,6 @@
 ---
 id: c18-humor
-status: pending
+status: done
 depends_on: [c17-example-comments]
 touches:
   - lessons/**
@@ -33,7 +33,7 @@ gate: test -s plans/v4-es-2/records/c18-humor.md && python3 -I tools/humor_regis
 agent: claude
 claimed_by: ""
 claimed_at: ""
-evidence: ""
+evidence: "2026-12-01: humor_register --check ok; edition_checks E04,E05,E06 ok; secret_guard --tracked 0 findings; git diff --check clean; test_humor_register and test_invariants pass. verify --fast: only I23 (Mermaid CLI not installed in this sandbox) fails, on files with unchanged diagrams. See records/c18-humor.md."
 ---
 # Apply the approved humor wordings and review the humor register
 

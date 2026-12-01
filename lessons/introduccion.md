@@ -62,7 +62,7 @@ La mayoría de las lecciones usan estos cinco pasos para enseñar un ejemplo rar
 
 | Paso | Qué ocurre |
 | --- | --- |
-| 1. **Contempla la monstruosidad** | El programa que funciona y el comando para ejecutarlo ([en un contenedor](exercises.md#ejecutar-con-seguridad)). Intenta entenderlo *antes* de seguir leyendo. |
+| 1. **Contempla el engendro** | El programa que funciona y el comando para ejecutarlo ([en un contenedor](exercises.md#ejecutar-con-seguridad)). Intenta entenderlo *antes* de seguir leyendo. |
 | 2. **¿Cómo demonios funciona eso?** | La semántica real: lo que hace en realidad el compilador, el intérprete, el entorno de ejecución o el sistema operativo. El mecanismo, no solo el truco. |
 | 3. **¿Qué acabamos de aprender?** | La idea generalizable. Make es un motor de dependencias que puede reiniciarse a sí mismo. El `ALTER` de COBOL significa que un destino de salto es un estado mutable. LINQ es una canalización de ejecución, no solo un lenguaje de consultas. |
 | 4. **Haz esto en producción y te despiden** | Los modos de fallo concretos: depuración, optimizadores, concurrencia, portabilidad, seguridad, pruebas y mantenimiento. Además, los casos honestos en los que la técnica es legítima. |

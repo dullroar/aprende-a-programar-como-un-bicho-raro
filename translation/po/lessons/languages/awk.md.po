@@ -115,7 +115,7 @@ msgstr "Registros a partir de un flujo de bytes aleatorios (⟦CODE_0001⟧)"
 #: lessons/languages/awk.md:34
 msgctxt "s-cc9cfaabc50d-0021"
 msgid "Behold the monstrosity"
-msgstr "Contempla la monstruosidad"
+msgstr "Contempla el engendro"
 
 #: lessons/languages/awk.md:40
 msgctxt "s-655b1aada33c-0022"

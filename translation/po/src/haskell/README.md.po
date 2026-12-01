@@ -45,7 +45,7 @@ msgstr "**⟦DNT_0001⟧.** Tarjetas de horas ficticias en un archivo SQLite tem
 #: src/haskell/README.md:22
 msgctxt "s-12c23a6ac68e-0007"
 msgid "This is straightforward Haskell: the challenge is one pure function, ⟦CODE_0001⟧, and ⟦CODE_0002⟧ is plumbing around it."
-msgstr "Este es Haskell sencillo: el reto es una sola función pura, ⟦CODE_0001⟧, y ⟦CODE_0002⟧ se ocupa de cómo viaja el dato a su alrededor."
+msgstr "Este es Haskell sencillo: el reto es una sola función pura, ⟦CODE_0001⟧, y ⟦CODE_0002⟧ se ocupa de la plomería a su alrededor."
 
 #: src/haskell/README.md:24
 msgctxt "s-958ca26c6a61-0008"

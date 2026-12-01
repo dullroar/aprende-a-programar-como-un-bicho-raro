@@ -80,7 +80,7 @@ msgstr "Un recorrido de árbol que cava su propio árbol"
 #: lessons/languages/find.md:24
 msgctxt "s-cc9cfaabc50d-0014"
 msgid "Behold the monstrosity"
-msgstr "Contempla la monstruosidad"
+msgstr "Contempla el engendro"
 
 #: lessons/languages/find.md:30
 msgctxt "s-05db73fd4d19-0015"

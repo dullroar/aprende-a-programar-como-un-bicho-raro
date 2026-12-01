@@ -105,7 +105,7 @@ msgstr "El pensamiento en arreglos reemplaza al flujo de control (⟦CODE_0001�
 #: lessons/languages/apl.md:33
 msgctxt "s-cc9cfaabc50d-0019"
 msgid "Behold the monstrosity"
-msgstr "Contempla la monstruosidad"
+msgstr "Contempla el engendro"
 
 #: lessons/languages/apl.md:39
 msgctxt "s-4a051feb86ec-0020"
@@ -166,7 +166,7 @@ msgstr "Funciones que se modifican a sí mismas (⟦CODE_0001⟧)"
 #: lessons/languages/apl.md:67
 msgctxt "s-cc9cfaabc50d-0030"
 msgid "Behold the monstrosity"
-msgstr "Contempla la monstruosidad"
+msgstr "Contempla el engendro"
 
 #: lessons/languages/apl.md:73
 msgctxt "s-1a6edf151dc8-0031"

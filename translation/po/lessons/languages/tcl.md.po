@@ -100,7 +100,7 @@ msgstr "SQLite como programa"
 #: lessons/languages/tcl.md:29
 msgctxt "s-cc9cfaabc50d-0018"
 msgid "Behold the monstrosity"
-msgstr "Contempla la monstruosidad"
+msgstr "Contempla el engendro"
 
 #: lessons/languages/tcl.md:35
 msgctxt "s-f0c2f829e8fa-0019"
