@@ -1,6 +1,6 @@
 ---
 id: c06-intro
-status: in_progress
+status: done
 depends_on: [c02-identity, c05-style-guide-file]
 touches:
   - lessons/introduccion.md
@@ -21,9 +21,9 @@ touches:
 lane: none
 gate: ! grep -q 'Observa el monstruo\|Cómo diablos\|\[cs/\]\|\[languages/\]\|tarjetas de tiempo\|en local\|las \[metas\]' lessons/introduccion.md && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: claude sonnet
+claimed_at: "2026-12-01T03:50:41Z"
+evidence: gate passed 2026-12-01 (driver-verified)
 ---
 # The introduction: step names, cross-references, link texts, the acronym and the house word
 
