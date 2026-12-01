@@ -18,6 +18,14 @@ touches:
   - tools/test_edition_checks.py
   - tools/fixtures/edition/**
   - tools/**
+  - lessons/**
+  - docs/**
+  - src/*/README.md
+  - README.md
+  - RETO.md
+  - CONTRIBUTING.md
+  - plans/v4-es-2/records/**
+  - memory/**
 lane: none
 gate: python3 -I tools/edition_checks.py --only E13 && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude

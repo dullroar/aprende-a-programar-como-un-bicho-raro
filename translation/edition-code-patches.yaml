@@ -1,0 +1,21 @@
+# Declared patches of locked files (read by tools/lock_code.py).
+#
+# Format: a list. Each entry has four keys, all required, all on one line:
+#   file:     the locked file (English path, as in translation/locked-code.sha256)
+#   patch:    a unified diff under translation/edition-code-patches/ (git style, "+++ b/<file>")
+#   decision: where the owner or the plan manager decided the patch
+#   reason:   one English sentence
+#
+# Rule: a listed file passes the lock if and only if the pinned English file with the patch
+# applied equals the file byte for byte. The patch is applied in memory, hunk by hunk, with no fuzz.
+# If the patch does not apply (for example after a new pin), the lock fails: refresh the patch.
+# A file that is not listed behaves as before. Use this only for tooling scripts of the edition,
+# never for an entry program under src/. See memory/edition-code-patches.md.
+- file: lessons/tools/check-demo.sh
+  patch: translation/edition-code-patches/verifier-categories.patch
+  decision: "plans/v4-es-2/steps/k04-edition-code-patches.md"
+  reason: "The demo checker must accept the Spanish category names that the localized families print."
+- file: lessons/tools/verify-exercises.sh
+  patch: translation/edition-code-patches/verifier-categories.patch
+  decision: "plans/v4-es-2/steps/k04-edition-code-patches.md"
+  reason: "The exercise verifier must accept the Spanish category names that the localized families print."

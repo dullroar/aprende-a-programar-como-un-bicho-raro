@@ -1,6 +1,6 @@
 ---
 id: c14-wikipedia-links
-status: blocked
+status: pending
 depends_on: [c13-labels-and-vocabulary]
 touches:
   - lessons/cs-source/**
@@ -23,6 +23,13 @@ touches:
   - tools/test_edition_checks.py
   - tools/fixtures/edition/**
   - tools/**
+  - lessons/**
+  - src/*/README.md
+  - README.md
+  - RETO.md
+  - CONTRIBUTING.md
+  - plans/v4-es-2/records/**
+  - memory/**
 lane: none
 gate: test -s translation/wikipedia-es-map.yaml && python3 -I tools/test_wikipedia_map.py && python3 -I tools/edition_checks.py --only E11 && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
@@ -61,6 +68,14 @@ If you cannot finish, write "Resume notes" below. Keep the status `in_progress`.
 
 - The gate of this step was changed. A check of `tools/edition_checks.py` that covers the whole repository can pass only after the last step that owns it. The gate now names only the checks that can pass when this step ends.
 - Still run `python3 -I tools/edition_checks.py --only <the checks in the step text>` while you work, and clear every failure that is in the files of this step. Failures in files of later steps stay.
+
+## Notes from the plan manager (2026-12-01)
+
+- A session with network access built the map (`translation/wikipedia-es-map.yaml`), wrote `tools/wikipedia_map.py` and applied it to every file that was in `touches` then. No network is needed any more. Do not build the map again.
+- `touches` now has `lessons/**`, `src/*/README.md` and the records folder. Finish the step: follow "To finish" in the Resume notes (the two commands with their flags). Regenerate the 17 study-guide files. Reword segment `s-f942b38a6bcd-0111` of `translation/po/lessons/study-guides/languages/apl.md.po`: "qué efecto tiene eso en el" becomes "cómo afecta eso al" (check I12). Add "en inglés" to the links of `src/apl/README.md`, `src/apl-weird/README.md`, `src/javascript-events/README.md` and `lessons/book/editorial-audit.md` through their PO files, if they have one.
+- Move the record from the Resume notes to `plans/v4-es-2/records/c14-wikipedia-links.md`.
+- Run `python3 -I tools/verify.py --fast --files` on some study-guide files after the regeneration, for example `lessons/guias-de-estudio/lenguajes/tar.md`.
+- If `verify.py --fast` needs the Mermaid CLI and it is missing in this worktree, write that in the notes and continue with the other checks.
 
 ## Resume notes
 

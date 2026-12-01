@@ -23,6 +23,8 @@ Read the list. Open only the files whose "Read me when" line matches your task.
   Read me when: you localize code comments or categories in Part II (src/ families), run the oracle, or edit a code PO or line-anchors.jsonl.
 * [edition-authored-files.md](./edition-authored-files.md)
   Read me when: a repository file (the root README.md) must differ in structure from its English file, so the edition writes it by hand and does not build it from a PO file; or the English file of such a file changed.
+* [edition-code-patches.md](./edition-code-patches.md)
+  Read me when: a locked tooling script must behave differently from the English one, or the lock says PATCH-FAILS, PATCH-MISSING or CHANGED for a file in translation/edition-code-patches.yaml.
 * [edition-only-blocks.md](./edition-only-blocks.md)
   Read me when: the Spanish edition needs a paragraph, a list or a table row that has no English segment (the credit to the English source, the license note, the house-word sentence, a note that an entry prints English words).
 * [edition-wording-rules.md](./edition-wording-rules.md)
