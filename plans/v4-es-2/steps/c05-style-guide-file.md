@@ -13,9 +13,9 @@ lane: none
 gate: ! grep -q 'ortografía estadounidense\|"cannot"\|"forever"' guia-de-estilo.md && grep -q 'tarjeta de horas\|Principio de la edición' guia-de-estilo.md && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
 tier: light
-claimed_by: ""
-claimed_at: ""
-evidence: "2026-11-30: gate passes (grep checks, verify.py --fast OK, secret_guard --tracked, git diff --check). Guide is 39 lines. No file links to a guia-de-estilo.md anchor. The link in house-style.es.md (../guia-de-estilo.md) still works."
+claimed_by: claude sonnet
+claimed_at: "2026-12-01T01:50:42Z"
+evidence: gate passed 2026-12-01 (driver-verified)
 ---
 # Make guia-de-estilo.md the real style guide of the Spanish edition
 
