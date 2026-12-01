@@ -7,6 +7,9 @@ h1, h2, h3, h4 { font-family: "DejaVu Sans", "DejaVu Sans Mono", sans-serif; }
    of the book and the study guides, or inside the title page of the course document. */
 .edition-note { font-size: 8.5pt; line-height: 1.4; color: #444; margin: 0 0 .8em; }
 .titlepage .edition-note { margin: .8em 0 0; }
+/* Step b01: the page that points to the English edition shares the page of the contents. On a page of its own it pushes
+   the Spanish course document over its limit of 12 pages. The fixture of test_pdf_lint has no contents, so it keeps the page. */
+.otheredition:has(+ #title-block-header) { break-after: auto; margin-bottom: 1.5em; padding-top: 1cm; }
 @media print {
   /* The seven-column entry summary otherwise exceeds the page at its minimum auto width; Spanish heading id. */
   #todas-las-entradas-de-un-vistazo + table { table-layout: fixed; }
