@@ -99,3 +99,19 @@ Keep model choices and supported reasoning settings in `loop/CONFIG.yaml`. Ralph
 The driver logs the task, tier and requested model at startup and records the model the CLI reports after the iteration. Investigate a mismatch or missing evidence before attributing results to a model. `tools/model_report.py` exits with status 1 when any reported model differs from the requested one. A run can also list helper models, such as a light model used inside a standard-tier iteration, so compare the reported model rather than every model seen. Keep the raw iteration log and join the usage ledger to the task, commit and translation provenance. The ledger records timing, outcome, available token and cache counts, cost evidence and work units such as words or segments.
 
 `python3 tools/model_report.py` groups the available data by agent, model, tier, reasoning effort and task kind. Compare completion rate, time, tokens and cost per finished task or per 1,000 source words, and use segment counts where recorded. Join the retries, partial work and review-driven fixes back to the original tasks to see the full cost of accepted work. Compare similarly sized and difficult batches, and read the review findings beside the spend. A provider-reported dollar figure, a credit-based estimate and an unreported subscription cost carry different evidence. Treat a missing cost as unknown, even when a report displays zero. Keep any cost ranking provisional.
+
+## The paragraph that points to the other edition
+
+The English source has one paragraph in Spanish near the front of the README and of each document (book, study guides and curriculum). It starts with the words "¿Prefieres leer en español?", so a translator can find it with a search.
+
+- A translator does not translate this paragraph.
+- An edition replaces it with a paragraph in English that points to the same English document: README to README, book to book, guides to guides, curriculum to curriculum.
+- Each new edition adds its own pointer paragraph, in its own language, to the English source. It does this by a pull request.
+
+## The outline
+
+The book has four parts: Part I Concepts, Part II Languages, Part III Patterns and problems, and Part IV Practice. A part title is a heading with no number.
+
+These sections have no number: the introduction, the four index pages (the goals page and the maps of the concepts, the languages and the patterns), and the index at the back. The 10 concept chapters print as chapters 1 to 10, and the other chapters follow in order.
+
+An edition keeps the same chapter numbers as the English book. A reference such as "chapter 8" then means the same chapter in every edition.
