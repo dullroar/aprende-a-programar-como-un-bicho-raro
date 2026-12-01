@@ -13,7 +13,7 @@ touches:
   - scripts/verify_fast.sh
   - plans/v4-es-2/steps/r02-edition-checks.md
 lane: none
-gate: python3 -I tools/test_edition_checks.py && python3 -I tools/edition_checks.py --list | grep -c '^E' | grep -qx 14 && test -s plans/v4-es-2/records/r02-baseline.md && python3 scripts/build_indexes.py --check && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py && git diff --check
+gate: python3 -I tools/test_edition_checks.py && python3 -I tools/edition_checks.py --list | grep -c '^E' | grep -qx 14 && test -s plans/v4-es-2/records/r02-baseline.md && python3 scripts/build_indexes.py --check && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
 claimed_by: ""
 claimed_at: ""

@@ -21,7 +21,7 @@ touches:
   - plans/v4-es-2/records/c18-humor.md
   - plans/v4-es-2/steps/c18-humor.md
 lane: none
-gate: test -s plans/v4-es-2/records/c18-humor.md && python3 -I tools/humor_register.py --check && python3 -I tools/edition_checks.py --only E04,E05,E14 && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py && git diff --check
+gate: test -s plans/v4-es-2/records/c18-humor.md && python3 -I tools/humor_register.py --check && python3 -I tools/edition_checks.py --only E04,E05,E14 && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
 claimed_by: ""
 claimed_at: ""

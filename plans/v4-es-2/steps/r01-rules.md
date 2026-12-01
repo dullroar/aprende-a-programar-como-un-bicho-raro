@@ -13,7 +13,7 @@ touches:
   - memory/AGENTS.md
   - plans/v4-es-2/steps/r01-rules.md
 lane: none
-gate: grep -q 'Principio de la edición' translation/house-style.es.md && test -s translation/edition-terms.yaml && python3 -I tools/glossary_check.py && python3 scripts/build_indexes.py --check && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py && git diff --check
+gate: grep -q 'Principio de la edición' translation/house-style.es.md && test -s translation/edition-terms.yaml && python3 -I tools/glossary_check.py && python3 scripts/build_indexes.py --check && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
 claimed_by: ""
 claimed_at: ""

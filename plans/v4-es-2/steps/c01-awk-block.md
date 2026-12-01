@@ -7,7 +7,7 @@ touches:
   - translation/po/**
   - plans/v4-es-2/steps/c01-awk-block.md
 lane: none
-gate: ! grep -q 'How each program runs\|Each picture below\|Program flow of' lessons/lenguajes/awk.md && python3 -I tools/edition_checks.py --only E01 && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py && git diff --check
+gate: ! grep -q 'How each program runs\|Each picture below\|Program flow of' lessons/lenguajes/awk.md && python3 -I tools/edition_checks.py --only E01 && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
 tier: light
 claimed_by: ""

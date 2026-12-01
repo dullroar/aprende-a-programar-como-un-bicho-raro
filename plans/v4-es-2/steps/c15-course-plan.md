@@ -20,7 +20,7 @@ touches:
   - translation/decisions.md
   - plans/v4-es-2/steps/c15-course-plan.md
 lane: none
-gate: ! grep -q 'L es el registro\|Uno de \[D\]\|Ejecutar cosas con seguridad' docs/*.md && python3 -I tools/edition_checks.py --only E06,E14 && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py && git diff --check
+gate: ! grep -q 'L es el registro\|Uno de \[D\]\|Ejecutar cosas con seguridad' docs/*.md && python3 -I tools/edition_checks.py --only E06,E14 && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
 claimed_by: ""
 claimed_at: ""

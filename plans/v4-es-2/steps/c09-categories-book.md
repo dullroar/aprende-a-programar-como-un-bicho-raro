@@ -19,7 +19,7 @@ touches:
   - translation/category-english-allow.txt
   - plans/v4-es-2/steps/c09-categories-book.md
 lane: none
-gate: python3 -I tools/edition_checks.py --only E09 --paths 'lessons/*.md' 'lessons/lenguajes' 'lessons/informatica' 'lessons/cs-source' 'docs' README.md RETO.md && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py && git diff --check
+gate: python3 -I tools/edition_checks.py --only E09 --paths 'lessons/*.md' 'lessons/lenguajes' 'lessons/informatica' 'lessons/cs-source' 'docs' README.md RETO.md && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
 claimed_by: ""
 claimed_at: ""
