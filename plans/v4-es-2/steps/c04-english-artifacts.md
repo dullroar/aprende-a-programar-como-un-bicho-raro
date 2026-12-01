@@ -1,6 +1,6 @@
 ---
 id: c04-english-artifacts
-status: pending
+status: done
 depends_on: [c03-readme]
 touches:
   - learn-programming-the-weird-way.pdf
@@ -28,7 +28,7 @@ agent: claude
 tier: light
 claimed_by: ""
 claimed_at: ""
-evidence: ""
+evidence: "2026-12-01: the gate command passes (E03 ok, pathmap --check ok, inventory --check OK, verify --fast OK). Six English artifacts git rm'd. inventory.py: three files owned, OMITTED_ENGLISH added, .git file in a worktree handled."
 ---
 # Remove the English PDFs and EPUBs from the root
 

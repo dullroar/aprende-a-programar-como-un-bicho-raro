@@ -98,3 +98,7 @@ The workflow now installs `requirements-es.txt` (PyYAML), sets `BOOK_LANG=es` an
 ## 2026-11-30 guia-de-estilo.md is a Spanish guide, not a copy of house-style.md (step c05-style-guide-file)
 
 `guia-de-estilo.md` no longer matches its English segments. It is a short Spanish guide for contributors, written from `translation/house-style.es.md`. It has no rule about English spelling or English words. The PO file keeps the segment layout. The one finding (I3, word limit 29, not 25) has an exception row in `translation/exception-register.jsonl`.
+
+## 2026-12-01 The English PDFs and EPUBs are removed from the root (step c04-english-artifacts)
+
+The six English artifacts (`learn-programming-the-weird-way*`, `curriculum.*`) are no longer tracked. A reader of the Spanish edition does not need them. They are in `OMITTED_ENGLISH` in `tools/inventory.py`, so the inventory does not expect them. The path map no longer has their rows.
