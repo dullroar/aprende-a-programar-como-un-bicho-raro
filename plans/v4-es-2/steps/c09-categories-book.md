@@ -96,3 +96,5 @@ Needed to finish (plan manager): add `tools/apply.py` and its tests (`tools/test
 - Fourth run (2026-11-30): E09 still reports 23 failures (same files). `touches` still has no `tools/apply.py`, `tools/test_apply*.py`, `tools/glossary_check.py` or `tools/test_glossary_check.py`. No edit made. Status stays `in_progress`. The owner must add those files to `touches` (see "Needed to finish" above).
 - Fifth run (2026-11-30): E09 still reports 23 failures (same files). `touches` still lacks `tools/apply.py`, `tools/test_apply*.py`, `tools/glossary_check.py` and `tools/test_glossary_check.py`. No edit made. Status stays `in_progress`. Blocked on the same owner action.
 - Plan manager (2026-11-30): option 1 is chosen. `tools/edition_checks.py`, `tools/test_edition_checks.py` and `tools/fixtures/edition/**` are now in `touches`. Add the `--paths` option with a test, then do the edits of this step.
+
+- Plan manager (2026-11-30): `tools/**` is now in `touches`. Read rule 13 of "How to change Spanish text" in the plan. Make the three tool changes with tests, then finish the edits. `lessons/respuestas.md` stays in this step.
