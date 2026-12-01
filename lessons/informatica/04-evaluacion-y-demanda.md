@@ -35,46 +35,46 @@ Los valores del 1 al 5 son solo una muestra. La llamada por necesidad de Haskell
 
 | Entrada | Nombre | Evaluación |
 | --- | --- | --- |
-| [`apl`](../../src/apl/README.md) | APL | eager |
-| [`apl-weird`](../../src/apl-weird/README.md) | APL | eager |
-| [`awk`](../../src/awk/README.md) | AWK | eager |
-| [`awk-weird`](../../src/awk-weird/README.md) | AWK | eager |
-| [`ModernChallenge1`](../../src/ModernChallenge1/README.md) | C# `for` | eager |
-| [`cmake`](../../src/cmake/README.md) | CMake | eager |
-| [`cobol`](../../src/cobol/README.md) | COBOL | eager |
-| [`cobol-weird`](../../src/cobol-weird/README.md) | COBOL | eager |
-| [`lisp`](../../src/lisp/README.md) | Common Lisp | eager |
-| [`lisp-weird`](../../src/lisp-weird/README.md) | Common Lisp | eager |
-| [`ex-weird`](../../src/ex-weird/README.md) | Ex | eager |
-| [`forth`](../../src/forth/README.md) | Forth | eager |
-| [`forth-weird`](../../src/forth-weird/README.md) | Forth | eager |
-| [`tar-gnu`](../../src/tar-gnu/README.md) | GNU tar | eager |
-| [`tar-gnu-weird`](../../src/tar-gnu-weird/README.md) | GNU tar | eager |
-| [`GoChallenge1`](../../src/GoChallenge1/README.md) | Go | eager |
-| [`JavaChallenge1`](../../src/JavaChallenge1/README.md) | Java | eager |
-| [`javascript`](../../src/javascript/README.md) | JavaScript | eager |
-| [`javascript-events`](../../src/javascript-events/README.md) | JavaScript | eager |
-| [`tcl`](../../src/tcl/README.md) | Tcl | eager |
-| [`tcl-weird`](../../src/tcl-weird/README.md) | Tcl | eager |
-| [`haskell`](../../src/haskell/README.md) | Haskell | lazy |
-| [`haskell-weird`](../../src/haskell-weird/README.md) | Haskell | lazy |
-| [`javascript-weird`](../../src/javascript-weird/README.md) | JavaScript | lazy |
-| [`KotlinChallenge1`](../../src/KotlinChallenge1/README.md) | Kotlin | lazy |
-| [`PythonChallenge1`](../../src/PythonChallenge1/README.md) | Python | lazy |
-| [`RustChallenge1`](../../src/RustChallenge1/README.md) | Rust | lazy |
-| [`LinqChallenge1`](../../src/LinqChallenge1/README.md) | LINQ | deferred |
-| [`LinqChallenge2`](../../src/LinqChallenge2/README.md) | LINQ | deferred |
-| [`ed-weird`](../../src/ed-weird/README.md) | ed | rewriting |
-| [`regex-sed`](../../src/regex-sed/README.md) | GNU sed | rewriting |
-| [`m4`](../../src/m4/README.md) | m4 | rewriting |
-| [`regex-pcre2`](../../src/regex-pcre2/README.md) | PCRE2 | search |
-| [`regex-pcre2grep`](../../src/regex-pcre2grep/README.md) | pcre2grep | search |
-| [`regex-perl`](../../src/regex-perl/README.md) | Perl | search |
-| [`regex-dotnet`](../../src/regex-dotnet/README.md) | Regex de .NET | search |
-| [`find-gnu`](../../src/find-gnu/README.md) | GNU find | declarative |
-| [`make-gnu`](../../src/make-gnu/README.md) | GNU Make | declarative |
-| [`find-posix`](../../src/find-posix/README.md) | POSIX find | declarative |
-| [`xaml`](../../src/xaml/README.md) | XAML | declarative |
+| [`apl`](../../src/apl/README.md) | APL | inmediata |
+| [`apl-weird`](../../src/apl-weird/README.md) | APL | inmediata |
+| [`awk`](../../src/awk/README.md) | AWK | inmediata |
+| [`awk-weird`](../../src/awk-weird/README.md) | AWK | inmediata |
+| [`ModernChallenge1`](../../src/ModernChallenge1/README.md) | C# `for` | inmediata |
+| [`cmake`](../../src/cmake/README.md) | CMake | inmediata |
+| [`cobol`](../../src/cobol/README.md) | COBOL | inmediata |
+| [`cobol-weird`](../../src/cobol-weird/README.md) | COBOL | inmediata |
+| [`lisp`](../../src/lisp/README.md) | Common Lisp | inmediata |
+| [`lisp-weird`](../../src/lisp-weird/README.md) | Common Lisp | inmediata |
+| [`ex-weird`](../../src/ex-weird/README.md) | Ex | inmediata |
+| [`forth`](../../src/forth/README.md) | Forth | inmediata |
+| [`forth-weird`](../../src/forth-weird/README.md) | Forth | inmediata |
+| [`tar-gnu`](../../src/tar-gnu/README.md) | GNU tar | inmediata |
+| [`tar-gnu-weird`](../../src/tar-gnu-weird/README.md) | GNU tar | inmediata |
+| [`GoChallenge1`](../../src/GoChallenge1/README.md) | Go | inmediata |
+| [`JavaChallenge1`](../../src/JavaChallenge1/README.md) | Java | inmediata |
+| [`javascript`](../../src/javascript/README.md) | JavaScript | inmediata |
+| [`javascript-events`](../../src/javascript-events/README.md) | JavaScript | inmediata |
+| [`tcl`](../../src/tcl/README.md) | Tcl | inmediata |
+| [`tcl-weird`](../../src/tcl-weird/README.md) | Tcl | inmediata |
+| [`haskell`](../../src/haskell/README.md) | Haskell | perezosa |
+| [`haskell-weird`](../../src/haskell-weird/README.md) | Haskell | perezosa |
+| [`javascript-weird`](../../src/javascript-weird/README.md) | JavaScript | perezosa |
+| [`KotlinChallenge1`](../../src/KotlinChallenge1/README.md) | Kotlin | perezosa |
+| [`PythonChallenge1`](../../src/PythonChallenge1/README.md) | Python | perezosa |
+| [`RustChallenge1`](../../src/RustChallenge1/README.md) | Rust | perezosa |
+| [`LinqChallenge1`](../../src/LinqChallenge1/README.md) | LINQ | diferida |
+| [`LinqChallenge2`](../../src/LinqChallenge2/README.md) | LINQ | diferida |
+| [`ed-weird`](../../src/ed-weird/README.md) | ed | reescritura |
+| [`regex-sed`](../../src/regex-sed/README.md) | GNU sed | reescritura |
+| [`m4`](../../src/m4/README.md) | m4 | reescritura |
+| [`regex-pcre2`](../../src/regex-pcre2/README.md) | PCRE2 | búsqueda |
+| [`regex-pcre2grep`](../../src/regex-pcre2grep/README.md) | pcre2grep | búsqueda |
+| [`regex-perl`](../../src/regex-perl/README.md) | Perl | búsqueda |
+| [`regex-dotnet`](../../src/regex-dotnet/README.md) | Regex de .NET | búsqueda |
+| [`find-gnu`](../../src/find-gnu/README.md) | GNU find | declarativa |
+| [`make-gnu`](../../src/make-gnu/README.md) | GNU Make | declarativa |
+| [`find-posix`](../../src/find-posix/README.md) | POSIX find | declarativa |
+| [`xaml`](../../src/xaml/README.md) | XAML | declarativa |
 
 ## Estrategias de evaluación
 
