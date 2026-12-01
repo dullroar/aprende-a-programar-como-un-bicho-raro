@@ -49,6 +49,7 @@ sys.path.insert(0, os.path.join(ROOT, "lessons", "book", "locale"))
 import apply as apply_mod  # noqa: E402
 import catalog  # noqa: E402
 import categories  # noqa: E402
+import edition_blocks  # noqa: E402
 import enpath  # noqa: E402
 import mask  # noqa: E402
 import mermaid  # noqa: E402
@@ -814,11 +815,12 @@ def values(seg_blocks, dnt=()):
     return c
 
 
-def check_files(en_text, es_text, rel="", ctx=None):
+def check_files(en_text, es_text, rel="", ctx=None, blocks=None):
     """File-level invariants for a finished Spanish file against its English source."""
     ctx = ctx or Context()
     out = [Finding("I1", rel, p) for p in segment.check_roundtrip(en_text, rel)]
     en_text, es_text = segment.strip_generated(en_text), segment.strip_generated(es_text)   # the generator owns those lines
+    es_text = edition_blocks.strip_blocks(es_text, rel, blocks)       # a declared edition block (k02) is not a difference from the English
     out += [f._replace(where=f.where or rel) for f in i6(en_text, es_text)]
     out += i5(en_text, es_text, rel)
     out += i13_text(en_text, es_text, rel, ctx.dnt)

@@ -43,6 +43,7 @@ FM_TRANSLATE_KEYS = ("title", "name", "teaches", "machine", "state", "applies-be
 
 SEGMENT_KINDS = ("frontmatter", "heading", "paragraph", "list_item", "table_row")
 SINGLE_LINE_KINDS = ("frontmatter", "heading", "table_row")
+EXTRA_START, EXTRA_END = "start", "end"       # places for reassemble(extra=...) besides a segment id
 ENTITY_RE = re.compile(r"#(?:[A-Za-z]+|\d+);")  # Mermaid entities such as the gt, lt and quot ones
 
 QUOTE_RE = re.compile(r"^(?P<q>(?: {0,3}>[ ]?)+)")
@@ -381,30 +382,52 @@ class Segmentation:
     def original_lines(self):
         return [ln for b in self.blocks for ln in b.lines]
 
-    def reassemble(self, targets=None):
+    def reassemble(self, targets=None, extra=None):
         """Rebuild the file. `targets` maps segment id -> translated MASKED text (default: identity).
 
         Each target is checked with invariant I2 before it is unmasked; a failing target raises ValueError.
+
+        `extra` (edition blocks, tools/edition_blocks.py) maps a place to a list of lines to add: a segment id (the lines
+        follow that segment; the next block must be blank or absent), `START` (before the first body block that is not
+        blank) or `END` (after the last block that is not blank). Nothing else in the output changes.
         """
         targets = targets or {}
+        extra = extra or {}
         unknown = set(targets) - {b.id for b in self.segments()}
         if unknown:
             raise ValueError("targets for unknown segment ids: %s" % ", ".join(sorted(unknown)))
+        unknown = set(extra) - {b.id for b in self.blocks if b.translate} - {EXTRA_START, EXTRA_END}
+        if unknown:
+            raise ValueError("edition block anchors that are not segments of the file: %s" % ", ".join(sorted(unknown)))
         mk = mask.Masker([])
         out = []
-        for b in self.blocks:
+        body = [i for i, b in enumerate(self.blocks) if b.kind != "blank" and not b.kind.startswith("frontmatter")]
+        first_body = body[0] if body else len(self.blocks)
+        last_body = max([i for i, b in enumerate(self.blocks) if b.kind != "blank"], default=-1)
+        if self.generated_file and extra:
+            raise ValueError("a generated file cannot carry edition blocks")
+        for i, b in enumerate(self.blocks):
+            if i == first_body and EXTRA_START in extra:
+                out.extend(extra[EXTRA_START])
             if b.kind == "mermaid":
                 out.extend(self._render_mermaid(b, targets, mk))
-                continue
-            if not b.translate:
+            elif not b.translate:
                 out.extend(b.lines)
-                continue
-            tgt = targets.get(b.id, b.masked)
-            problems = mask.check_placeholders(b.masked, tgt)
-            if problems:
-                raise ValueError("I2 failed for %s: %s" % (b.id, "; ".join(problems)))
-            mk.mapping = b.mapping
-            out.extend(render_block(b, mk.unmask(tgt)))
+            else:
+                tgt = targets.get(b.id, b.masked)
+                problems = mask.check_placeholders(b.masked, tgt)
+                if problems:
+                    raise ValueError("I2 failed for %s: %s" % (b.id, "; ".join(problems)))
+                mk.mapping = b.mapping
+                out.extend(render_block(b, mk.unmask(tgt)))
+            if b.translate and b.id in extra:
+                if i + 1 < len(self.blocks) and self.blocks[i + 1].kind != "blank":
+                    raise ValueError("edition block after %s: the next line is not blank" % b.id)
+                out.extend(extra[b.id])
+            if i == last_body and EXTRA_END in extra:
+                out.extend(extra[EXTRA_END])
+        if not self.blocks and EXTRA_START in extra:
+            out.extend(extra[EXTRA_START])
         return self.eol.join(out)
 
     @staticmethod
