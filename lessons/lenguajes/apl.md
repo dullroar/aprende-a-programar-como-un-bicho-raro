@@ -53,7 +53,7 @@ Lee cada una de derecha a izquierda.
 
 1. **Sortea todo desde el principio.** `5⍴10` son cinco dieces, `?` tira cada uno y `10-⎕IO` los desplaza al rango de 10 a 19 horas. ¿Por qué cinco? Cada tarjeta vale al menos 10, así que cinco suman siempre al menos 50. Cinco es una *cota que nunca puede quedarse corta*, no un número de repeticiones del bucle.
 2. **Aplica la regla de parada como datos.** `+\Drawn` es el total acumulado; `40≥` lo convierte en `1 1 0 0 ...`; `+/` cuenta los 1; `1+` suma la tarjeta que cruza; `↑⍨` toma esa cantidad.
-3. **Deriva el resto.** `⍴` *recicla* cuando el argumento derecho es más corto que el destino, así que cuatro nombres de categoría llenan un espacio por cada tarjeta conservada, hasta cinco. El quinto espacio, si lo hay, vuelve a recibir `Meetings`.
+3. **Deriva el resto.** `⍴` *recicla* cuando el argumento derecho es más corto que el destino, así que cuatro nombres de categoría llenan un espacio por cada tarjeta conservada, hasta cinco. El quinto espacio, si lo hay, vuelve a recibir `Reuniones`.
 
 ### ¿Qué acabamos de aprender?
 
@@ -102,7 +102,7 @@ El estado del programa no está en variables. **Está en el texto del programa.*
 - **Ámbito dinámico.** Los locales de APL son visibles para todo lo que se *llama* desde la función. Cada tarjeta generada debe declarar `N;C;H;T;...` ([L36](../../src/apl-weird/timecards.apl#L36) `Locals`) o los genes de un hijo sobrescribirían los de su padre.
 - **Fallo estructural silencioso.** La propia anécdota de guerra del README: el primer borrador descartó cuatro líneas en lugar de cinco al copiar el cuerpo. Por eso cada hijo conservaba la línea `T←H` de su padre y reiniciaba el total acumulado. La regla de parada nunca se activó y el programa recursionó hasta que lo mataron. Por esa razón [`check.sh`](../../src/apl-weird/check.sh) se ejecuta bajo `timeout`.
 - **Sin independencia de `⎕IO`**: la versión rara depende de `⎕IO←0`.
-- **Debugging y seguridad.** El comportamiento que depende de código fuente generado deja sin efecto a las herramientas estáticas; `⍎` sobre texto ensamblado es la forma clásica de inyección. (Aquí, todo valor es un número que calculó el programa.)
+- **Depuración y seguridad.** El comportamiento que depende de código fuente generado deja sin efecto a las herramientas estáticas; `⍎` sobre texto ensamblado es la forma clásica de inyección. (Aquí, todo valor es un número que calculó el programa.)
 
 Usos legítimos: metaprogramación, exploración interactiva y generación de código, donde el modelo de espacio de trabajo de APL (funciones como datos editables) es una fortaleza real.
 

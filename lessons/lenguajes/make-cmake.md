@@ -50,7 +50,7 @@ Etiquetas: el manual de GNU Make declara **garantizado** que se reconstruyan los
 - **Una ejecución que falla deja `.tc-*.mk` atrás**; el siguiente `make` se niega a iniciar (los trataría como tarjetas reales) hasta que se ejecute `make clean`.
 - **Granularidad de las marcas de tiempo.** El primer diseño reescribió un `.state.mk` y se reinició una vez; luego se detuvo. Las marcas de tiempo de los archivos en WSL eran tan poco precisas que la reescritura parecía no cambiar nada. "De ausente a presente" no es ambiguo; "modificado" sí lo es.
 - **Solo UTC**, porque `/etc/localtime` es binario y Make no puede leerlo.
-- **Debugging** significa razonar a la vez sobre las fases de expansión, los reinicios y el estado de los archivos.
+- **Depuración significa** razonar a la vez sobre las fases de expansión, los reinicios y el estado de los archivos.
 
 Usos legítimos: generar archivos incluidos (`-include $(DEPS)`) que causan un reinicio cuando se regeneran es la forma estándar *prevista* para las dependencias automáticas. La versión rara lleva esa forma hasta sus últimas consecuencias.
 

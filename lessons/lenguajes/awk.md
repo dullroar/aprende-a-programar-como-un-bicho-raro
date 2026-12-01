@@ -40,7 +40,7 @@ sandbox/container/run-image.sh src/awk-weird
 El comentario de encabezado de [`timecards.awk`](../../src/awk-weird/timecards.awk#L17-L18) contiene todo el reto, sin la base de datos, en un solo comando:
 
 ```bash
-gawk 'BEGIN{RS="[0-9]"; split("Meetings Coding Debugging Learning",C)}
+gawk 'BEGIN{RS="[0-9]"; split("Reuniones Programación Depuración Aprendizaje",C)}
       {printf "%s\t%d\t%d\n", C[(NR-1)%4+1], h=10+RT, t+=h} t>40{exit}' /dev/urandom
 ```
 
