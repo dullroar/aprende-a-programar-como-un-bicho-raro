@@ -287,7 +287,7 @@ msgstr "Selector de categoría: la primera bandera que aún no está activada in
 #: lessons/study-guides/languages/regex-engines-and-sed.md:98
 msgctxt "s-145611937a30-0053"
 msgid "Match 10 to 19 a's: each pops a budget token if any is left, and pushes one onto the total stack s"
-msgstr "Busca de 10 a 19 horas (letras *a*): cada una extrae un token de presupuesto si queda alguno y apila uno en la pila total s"
+msgstr "Busca de 10 a 19 horas (la letra 'a'): cada una extrae un token de presupuesto si queda alguno y apila uno en la pila total s"
 
 #: lessons/study-guides/languages/regex-engines-and-sed.md:100
 msgctxt "s-2c266a00c512-0054"

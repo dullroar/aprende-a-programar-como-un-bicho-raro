@@ -540,7 +540,7 @@ msgstr "Un diagrama bifurcado. Los miembros de un archivo tar, cuyos nombres son
 #: lessons/patterns.md:193
 msgctxt "s-e311bb26ae5f-0106"
 msgid "tar archive members: names are instructions, bodies are operands"
-msgstr "miembros de un archivo tar: los nombres son instrucciones, los cuerpos son operandos"
+msgstr "Miembros de un archivo tar: los nombres son instrucciones, los cuerpos son operandos"
 
 #: lessons/patterns.md:194
 msgctxt "s-863abbbe85ba-0107"

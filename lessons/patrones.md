@@ -190,7 +190,7 @@ Cuatro entradas guardan su programa en un lugar que no es un archivo fuente. Cad
 flowchart TB
     accTitle: El archivo guarda un programa; el consumidor determina si se ejecuta
     accDescr: Un diagrama bifurcado. Los miembros de un archivo tar, cuyos nombres son instrucciones y cuyos cuerpos son operandos, van a uno de dos lectores. Un inspector pasivo muestra las instrucciones decodificadas y no ejecuta nada. Si el operador conecta de forma explícita un despachador de comandos de destino, el despachador interpreta los miembros y produce operaciones y efectos.
-    ARC["miembros de un archivo tar: los nombres son instrucciones, los cuerpos son operandos"]
+    ARC["Miembros de un archivo tar: los nombres son instrucciones, los cuerpos son operandos"]
     ARC --> I1["Inspector pasivo"] --> I2["se muestran las instrucciones decodificadas"] --> I3["sin ejecución"]
     ARC --> O1["El operador conecta de forma explícita un despachador de comandos (--to-command)"] --> O2["el despachador interpreta los miembros"] --> O3["operaciones y efectos"]
 ```

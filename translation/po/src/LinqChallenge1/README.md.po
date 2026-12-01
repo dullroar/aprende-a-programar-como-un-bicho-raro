@@ -85,7 +85,7 @@ msgstr "Flujo del programa"
 #: src/LinqChallenge1/README.md:55
 msgctxt "s-2adfc2a9086c-0015"
 msgid "LinqChallenge1: an eager fold first, then a lazy tail that the last Aggregate forces"
-msgstr "LinqChallenge1: una reducción (*fold*) de evaluación inmediata primero y después etapas diferidas que el último Aggregate fuerza"
+msgstr "LinqChallenge1: una reducción (fold) de evaluación inmediata primero y después etapas diferidas que el último Aggregate fuerza"
 
 #: src/LinqChallenge1/README.md:56
 msgctxt "s-989c13754935-0016"

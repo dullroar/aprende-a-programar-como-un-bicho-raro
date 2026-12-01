@@ -247,7 +247,7 @@ msgstr "punch en una instancia de card-1"
 #: lessons/study-guides/languages/common-lisp.md:87
 msgctxt "s-953eec0f3a1b-0045"
 msgid "the around method runs first"
-msgstr "el método `around` se ejecuta primero"
+msgstr "el método around se ejecuta primero"
 
 #: lessons/study-guides/languages/common-lisp.md:88
 msgctxt "s-62449a429ae0-0046"
@@ -277,7 +277,7 @@ msgstr "¿el total pasa de 40?"
 #: lessons/study-guides/languages/common-lisp.md:94
 msgctxt "s-a3657466b65a-0051"
 msgid "the first true result ends the or: later methods never run"
-msgstr "el primer resultado verdadero termina el `or`: los métodos posteriores nunca se ejecutan"
+msgstr "el primer resultado verdadero termina el or: los métodos posteriores nunca se ejecutan"
 
 #: lessons/study-guides/languages/common-lisp.md:95
 msgctxt "s-57c7f4faa94f-0052"

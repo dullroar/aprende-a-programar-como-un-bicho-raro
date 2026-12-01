@@ -84,14 +84,14 @@ sequenceDiagram
     participant P as punch con combinación or
     participant K as métodos card-N
     M->>P: punch en una instancia de card-1
-    P->>A: el método `around` se ejecuta primero
+    P->>A: el método around se ejecuta primero
     A->>A: vincula *sql* a un nuevo flujo de cadena de texto
     A->>P: call-next-method: la cadena de or
     loop cada método aplicable, del más específico al menos específico
         P->>K: card-N reparte una tarjeta: horas, total, impresión, INSERT en *sql*
         K-->>P: ¿el total pasa de 40?
     end
-    Note over P,K: el primer resultado verdadero termina el `or`: los métodos posteriores nunca se ejecutan
+    Note over P,K: el primer resultado verdadero termina el or: los métodos posteriores nunca se ejecutan
     P-->>A: la cadena devuelve
     A->>A: añade COMMIT, canaliza el script a sqlite3
 ```

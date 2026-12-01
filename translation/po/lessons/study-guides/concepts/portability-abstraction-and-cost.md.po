@@ -377,7 +377,7 @@ msgstr "⟦SEP_0001⟧ Las retrollamadas (*callbacks*) de los puntos de control 
 #: lessons/study-guides/concepts/portability-abstraction-and-cost.md:119
 msgctxt "s-2f1bc143dbd8-0071"
 msgid "⟦SEP_0001⟧ Listing a tar archive gives a different tick count from creating it ⟦SEP_0002⟧ **accidentally exploited** knowledge ⟦SEP_0003⟧ Tar skips data it need not read. Nobody promises it. ⟦SEP_0004⟧"
-msgstr "⟦SEP_0001⟧ Listar un archivo tar da una cuenta de tics distinta de la de crearlo ⟦SEP_0002⟧ conocimiento **aprovechado por accidente** ⟦SEP_0003⟧ Tar omite los datos que no necesita leer. Nadie lo promete. ⟦SEP_0004⟧"
+msgstr "⟦SEP_0001⟧ Listar un archivo tar da una cuenta de tics distinta de la de crearlo ⟦SEP_0002⟧ **aprovechado por accidente** ⟦SEP_0003⟧ Tar omite los datos que no necesita leer. Nadie lo promete. ⟦SEP_0004⟧"
 
 #: lessons/study-guides/concepts/portability-abstraction-and-cost.md:120
 msgctxt "s-3696dbbcdec7-0072"
