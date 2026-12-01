@@ -9,7 +9,7 @@ Cuando termines, deberías poder:
 1. Ubicar una notación en la jerarquía de Chomsky. Decir qué poder extra convierte un buscador en una computadora: una pila, un contador, bloques de código, callouts, un bucle de reescritura o un reinicio.
 2. Explicar por qué una coincidencia de una expresión regular siempre termina y un bucle de sustituciones puede no terminar. Explicar por qué eso importa para lo que pueden afirmar las entradas.
 3. Describir el *sustrato* de cada entrada: cuál es su alfabeto, cuáles son sus reglas y qué hace de memoria.
-4. Explicar "máquina rara" (*weird machine*): la computación que un procesador de entradas realiza más allá de lo que sus autores previeron. Explicar "seguridad basada en teoría de lenguajes" con un ejemplo de las entradas. Decir qué debería hacer quien defiende.
+4. Explicar "máquina rara" (*weird machine*) y "seguridad basada en teoría de lenguajes" con un ejemplo de las entradas. Decir qué debería hacer quien defiende.
 5. Decir qué no puede hacer cada máquina, con evidencia: el antiguo techo de cuatro nombres, la repetición contada que falta, el `Match` fallido de .NET que no expone nada.
 6. Etiquetar afirmaciones como garantizado, permitido por la implementación o aprovechado por accidente.
 

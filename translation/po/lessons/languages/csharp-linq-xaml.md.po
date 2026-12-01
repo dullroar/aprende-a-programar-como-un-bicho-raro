@@ -170,7 +170,7 @@ msgstr "⟦SEP_0005⟧ 1 ⟦SEP_0006⟧ ⟦CODE_0001⟧ sobre una semana laboral
 #: lessons/languages/csharp-linq-xaml.md:62
 msgctxt "s-31647e0aaf4e-0032"
 msgid "⟦SEP_0003⟧ tuple ⟦SEP_0004⟧ ⟦CODE_0001⟧ ([L66-68](⟦DEST_0002⟧)) ⟦SEP_0005⟧ Tuple elements evaluate **left to right**, which sequences the save after every entity is tracked. ⟦SEP_0006⟧"
-msgstr "⟦SEP_0003⟧ tupla ⟦SEP_0004⟧ ⟦CODE_0001⟧ ([L66-68](⟦DEST_0002⟧)) ⟦SEP_0005⟧ Los elementos de la tupla se evalúan **de izquierda a derecha**. Esto sitúa el guardado después de que se rastrea cada entidad. ⟦SEP_0006⟧"
+msgstr "⟦SEP_0003⟧ tupla ⟦SEP_0004⟧ ⟦CODE_0001⟧ ([L66-68](⟦DEST_0002⟧)) ⟦SEP_0005⟧ Los elementos de la tupla se evalúan **de izquierda a derecha**. Esto sitúa el guardado después de que todas las entidades estén rastreadas. ⟦SEP_0006⟧"
 
 #: lessons/languages/csharp-linq-xaml.md:63
 msgctxt "s-dd6d6037b099-0033"
