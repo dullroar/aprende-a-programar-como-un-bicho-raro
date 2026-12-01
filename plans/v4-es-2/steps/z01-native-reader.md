@@ -1,7 +1,7 @@
 ---
 id: z01-native-reader
 status: pending
-depends_on: [v02-cold-read-fixes]
+depends_on: [b02-pdf-check]
 touches:
   - review/editors/**
   - plans/v4-es-2/records/z01-sent.md
