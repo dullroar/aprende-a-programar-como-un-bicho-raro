@@ -9,13 +9,15 @@
 # total passed LIMIT, and the "# committed total=N entries=M" line agrees with the rows.
 # Exit 0 = PASS, 1 = FAIL (with the reason).
 f=${1:?usage: check-demo.sh OUTPUT_FILE [LIMIT]}; limit=${2:-40}
+# Frozen families print English category names; localized families print Spanish ones.
+cats='(Meetings|Reuniones|Coding|Programación|Debugging|Depuración|Learning|Aprendizaje)'
 fail() { echo "FAIL: $*"; exit 1; }
 tr -d '\r' < "$f" > "${TMPDIR:-/tmp}/check-demo.$$" || exit 2; f2=${TMPDIR:-/tmp}/check-demo.$$; trap 'rm -f "$f2"' EXIT
 grep -q 'DEMO ONLY' "$f2" || fail "no DEMO ONLY marker"
 # Only the first run's block: rows between the "# DEMO ONLY" line and the "# committed"/"# captured" line.
 # Rows are  Category<TAB>hours<TAB>total<TAB>week...  (regex-dotnet and regex-pcre2 omit the total column).
 mapfile -t rows < <(awk '/^# DEMO ONLY/{go=1} go && /^# (committed|captured)/{exit} go' "$f2" \
-                    | grep -E $'^(Meetings|Coding|Debugging|Learning)\t[0-9]+(\t|$)')
+                    | grep -E "^$cats"$'\t[0-9]+(\t|$)')
 (( ${#rows[@]} >= 1 )) || fail "no timecard rows found"
 prev=0; before_last=0
 for r in "${rows[@]}"; do

@@ -9,6 +9,10 @@
 # on a COPY of the entry in a temp folder, so your checkout is never touched. Windows Sandbox
 # exercises are checked by lessons/tools/verify-windows.ps1.
 set -uo pipefail
+# Category names. The 10 frozen families print English; the localized families print Spanish.
+# Every pattern below accepts both. The names live in these variables only.
+C_MEET='(Meetings|Reuniones)'; C_CODE='(Coding|Programación)'; C_DEBUG='(Debugging|Depuración)'; C_LEARN='(Learning|Aprendizaje)'
+CATS='(Meetings|Reuniones|Coding|Programación|Debugging|Depuración|Learning|Aprendizaje)'
 here=$(cd "$(dirname "$0")" && pwd); repo=$(cd "$here/../.." && pwd); cd "$repo"
 W=$(mktemp -d); trap 'rm -rf "$W"' EXIT
 sol=$here/../solutions
@@ -72,7 +76,7 @@ if selected B3; then echo "B3 Forth anchor"
   img "$d" "$W/b3a.txt"; expect "B3 '0 0' on the previous line is harmless" "$chk" "$W/b3a.txt"
   d=$(copy src/forth-weird b3b); mutate "$d/timecards.fs" '0 0 >in @ step rewind?' '>in @ 0 0 step rewind?'
   SANDBOX_TIMEOUT=30 img "$d" "$W/b3b.txt"; expectnot "B3 '>in @ 0 0 ...' runs away (no PASS)" "$chk" "$W/b3b.txt"
-  rows=$(grep -cE $'^(Meetings|Coding|Debugging|Learning)\t' "$W/b3b.txt")
+  rows=$(grep -cE "^$CATS"$'\t' "$W/b3b.txt")
   if ! contains "$W/b3b.txt" "# committed" && (( rows > 20 )); then ok "B3 ...hundreds of rows, never commits ($rows rows)"; else bad B3b "did not run away"; fi
   d=$(copy src/forth-weird b3c); mutate "$d/timecards.fs" 'over 41 <' 'over 51 <'
   img "$d" "$W/b3c.txt"; expect "B3 '51 <' stops above 50" "$chk" "$W/b3c.txt" 50
@@ -99,7 +103,7 @@ fi
 
 if selected B6; then echo "B6 APL"
   d=$(copy src/apl-weird b6); mutate "$d/timecards.apl" ',5↓⊂[1]' ',4↓⊂[1]'
-  SANDBOX_TIMEOUT=40 img "$d" "$W/b6a.txt"; if ! contains "$W/b6a.txt" "# committed" && (contains "$W/b6a.txt" "TIMEOUT" || contains "$W/b6a.txt" "Killed") && (( $(grep -cE $'^(Meetings|Coding|Debugging|Learning)\t([0-9]+)\t\\2\t' "$W/b6a.txt") > 20 )); then ok "B6 4-down: never commits, total == hours on every row (TIMEOUT, or killed for memory)"; else bad B6a "did not run away as described"; fi
+  SANDBOX_TIMEOUT=40 img "$d" "$W/b6a.txt"; if ! contains "$W/b6a.txt" "# committed" && (contains "$W/b6a.txt" "TIMEOUT" || contains "$W/b6a.txt" "Killed") && (( $(grep -cE "^$CATS"$'\t([0-9]+)\t\\2\t' "$W/b6a.txt") > 20 )); then ok "B6 4-down: never commits, total == hours on every row (TIMEOUT, or killed for memory)"; else bad B6a "did not run away as described"; fi
   d=$(copy src/apl-weird b6b); mutate "$d/timecards.apl" $'\n⎕IO←0\n' $'\n⎕IO←1\n'
   img "$d" "$W/b6b.txt"; if contains "$W/b6b.txt" "INDEX ERROR"; then ok "B6 IO=1: INDEX ERROR"; else bad B6b "no INDEX ERROR"; fi
 fi
@@ -141,7 +145,7 @@ if selected B9; then echo "B9 sed trace"
 fi
 
 # rows_of FILE : count card rows in the first run's block (between "# DEMO ONLY" and "# committed")
-rows_of() { awk '/^# DEMO ONLY/{go=1} go && /^# (committed|captured)/{exit} go' "$1" | grep -cE $'^(Meetings|Coding|Debugging|Learning)\t'; }
+rows_of() { awk '/^# DEMO ONLY/{go=1} go && /^# (committed|captured)/{exit} go' "$1" | grep -cE "^$CATS"$'\t'; }
 
 if selected B10; then echo "B10 Lisp method combination"
   d=$(copy src/lisp-weird b10); mutate "$d/timecards.lisp" '(:method-combination or)' '(:method-combination progn)'; mutate "$d/timecards.lisp" '(defmethod punch or ' '(defmethod punch progn '
@@ -157,7 +161,7 @@ fi
 
 if selected B11; then echo "B11 m4 quoting"
   "$sbx" src/m4 m4 -Dtc_seed=12345 timecards.m4 > "$W/b11a.txt" 2>&1; "$sbx" src/m4 m4 -Dtc_seed=12345 timecards.m4 > "$W/b11b.txt" 2>&1
-  ra=$(grep -E $'^(Meetings|Coding|Debugging|Learning)\t' "$W/b11a.txt"); rb=$(grep -E $'^(Meetings|Coding|Debugging|Learning)\t' "$W/b11b.txt")
+  ra=$(grep -E "^$CATS"$'\t' "$W/b11a.txt"); rb=$(grep -E "^$CATS"$'\t' "$W/b11b.txt")
   if [[ -n $ra && $ra == "$rb" ]] && [[ $(cut -f2,3 <<<"$ra" | tr '\n\t' ' ') == "19 19 13 32 16 48 " ]]; then ok "B11 seed 12345: identical rows 19/19 13/32 16/48"; else bad B11a "rows differ: $(tr '\n' ' ' <<<"$ra")"; fi
   d=$(copy src/m4 b11); mutate "$d/timecards.m4" '1, [], [tc_card()])' '1, [], tc_card())'
   SANDBOX_TIMEOUT=20 "$sbx" "$d" m4 timecards.m4 > "$W/b11c.txt" 2>&1; rc=$?
@@ -180,12 +184,12 @@ fi
 if selected B13; then echo "B13 AWK RT"
   d=$(copy src/awk-weird b13); printf '1 2\n' > "$d/d.txt"
   "$sbx" "$d" gawk -f timecards.awk d.txt > "$W/b13a.txt" 2>&1
-  if grep -qE $'^Meetings\t11\t11\t' "$W/b13a.txt" && grep -qE $'^Coding\t12\t23\t' "$W/b13a.txt" && contains "$W/b13a.txt" "total=23 entries=2"; then ok "B13 file '1 2': cards 11 and 12, total 23"; else bad B13a "$(tr '\n' ' ' < "$W/b13a.txt")"; fi
+  if grep -qE "^$C_MEET"$'\t11\t11\t' "$W/b13a.txt" && grep -qE "^$C_CODE"$'\t12\t23\t' "$W/b13a.txt" && contains "$W/b13a.txt" "total=23 entries=2"; then ok "B13 file '1 2': cards 11 and 12, total 23"; else bad B13a "$(tr '\n' ' ' < "$W/b13a.txt")"; fi
   "$sbx" "$d" mawk -f timecards.awk d.txt > "$W/b13c.txt" 2>&1
-  if contains "$W/b13c.txt" "total=0 entries=0" && ! grep -qE $'^(Meetings|Coding)\t' "$W/b13c.txt"; then ok "B13 mawk on the file: no RT, so zero cards and no error"; else bad B13c "$(tr '\n' ' ' < "$W/b13c.txt")"; fi
+  if contains "$W/b13c.txt" "total=0 entries=0" && ! grep -qE "^$CATS"$'\t' "$W/b13c.txt"; then ok "B13 mawk on the file: no RT, so zero cards and no error"; else bad B13c "$(tr '\n' ' ' < "$W/b13c.txt")"; fi
   d=$(copy src/awk-weird b13b); printf '1 2\n' > "$d/d.txt"; mutate "$d/timecards.awk" 'RT == "" { next }' ''
   "$sbx" "$d" gawk -f timecards.awk d.txt > "$W/b13b.txt" 2>&1
-  if grep -qE $'^Debugging\t10\t33\t' "$W/b13b.txt" && contains "$W/b13b.txt" "total=33 entries=3"; then ok "B13 no guard: a phantom 10-hour third card"; else bad B13b "$(tr '\n' ' ' < "$W/b13b.txt")"; fi
+  if grep -qE "^$C_DEBUG"$'\t10\t33\t' "$W/b13b.txt" && contains "$W/b13b.txt" "total=33 entries=3"; then ok "B13 no guard: a phantom 10-hour third card"; else bad B13b "$(tr '\n' ' ' < "$W/b13b.txt")"; fi
   d=$(copy src/awk-weird b13d); mutate "$d/timecards.awk" 't > 40 { exit }' 't > 80 { exit }'
   img "$d" "$W/b13d.txt"; expect "B13 't > 80' stops above 80" "$chk" "$W/b13d.txt" 80
 fi
@@ -196,9 +200,9 @@ if selected B14; then echo "B14 find dice"
     printf '#!/bin/sh\nif [ "$#" -eq 2 ] && [ "$1" = -d ]; then d=${2%%XXXXXX}%s; mkdir "$d" && printf "%%s\\n" "$d"; else exec /usr/bin/mktemp "$@"; fi\n' "$n" > "$d/bin/mktemp"; chmod +x "$d/bin/mktemp"
     "$sbx" "$d" sh -c 'PATH=$PWD/bin:$PATH sh ./timecards.sh' > "$W/b14-$n.txt" 2>&1
   done
-  if grep -qE $'^Meetings\t19\t19\t' "$W/b14-xxxxxS.txt" && grep -qE $'^Coding\t19\t38\t' "$W/b14-xxxxxS.txt" && grep -qE $'^Debugging\t19\t57\t' "$W/b14-xxxxxS.txt" && contains "$W/b14-xxxxxS.txt" "total=57 entries=3"; then ok "B14 xxxxxS: three cards of 19 hours"; else bad B14a "$(tr '\n' ' ' < "$W/b14-xxxxxS.txt")"; fi
-  if grep -qE $'^Debugging\t13\t39\t' "$W/b14-xxxxxY.txt" && grep -qE $'^Learning\t13\t52\t' "$W/b14-xxxxxY.txt" && contains "$W/b14-xxxxxY.txt" "total=52 entries=4"; then ok "B14 xxxxxY: re-roll reads x, 13 hours, 39 continues to 52"; else bad B14b "$(tr '\n' ' ' < "$W/b14-xxxxxY.txt")"; fi
-  if grep -qE $'^Learning\t10\t40\t' "$W/b14-xxxxYZ.txt" && grep -qE $'^Meetings\t10\t50\t' "$W/b14-xxxxYZ.txt" && contains "$W/b14-xxxxYZ.txt" "total=50 entries=5"; then ok "B14 xxxxYZ: ten hours, 40 continues, fifth card is Meetings"; else bad B14c "$(tr '\n' ' ' < "$W/b14-xxxxYZ.txt")"; fi
+  if grep -qE "^$C_MEET"$'\t19\t19\t' "$W/b14-xxxxxS.txt" && grep -qE "^$C_CODE"$'\t19\t38\t' "$W/b14-xxxxxS.txt" && grep -qE "^$C_DEBUG"$'\t19\t57\t' "$W/b14-xxxxxS.txt" && contains "$W/b14-xxxxxS.txt" "total=57 entries=3"; then ok "B14 xxxxxS: three cards of 19 hours"; else bad B14a "$(tr '\n' ' ' < "$W/b14-xxxxxS.txt")"; fi
+  if grep -qE "^$C_DEBUG"$'\t13\t39\t' "$W/b14-xxxxxY.txt" && grep -qE "^$C_LEARN"$'\t13\t52\t' "$W/b14-xxxxxY.txt" && contains "$W/b14-xxxxxY.txt" "total=52 entries=4"; then ok "B14 xxxxxY: re-roll reads x, 13 hours, 39 continues to 52"; else bad B14b "$(tr '\n' ' ' < "$W/b14-xxxxxY.txt")"; fi
+  if grep -qE "^$C_LEARN"$'\t10\t40\t' "$W/b14-xxxxYZ.txt" && grep -qE "^$C_MEET"$'\t10\t50\t' "$W/b14-xxxxYZ.txt" && contains "$W/b14-xxxxYZ.txt" "total=50 entries=5"; then ok "B14 xxxxYZ: ten hours, 40 continues, fifth card is Meetings"; else bad B14c "$(tr '\n' ' ' < "$W/b14-xxxxYZ.txt")"; fi
 fi
 
 if selected B15; then echo "B15 GNU find stop rule and profile"
@@ -230,7 +234,7 @@ if selected B16; then echo "B16 tar: read the program, then run it"
   s1=${W}/b16-1.txt; sed -n '1,/^---STEP2/p' "$W/b16.txt" | grep -v '^---' > "$s1"
   sed -n '/^---STEP2/,/^---IGN/p' "$W/b16.txt" | grep -v '^---' > "$W/b16-2.txt"
   expect "B16 step 1: four cards pass check-demo" "$chk" "$s1"
-  if grep -qE $'^Learning\t12\t48\t' "$s1" && contains "$s1" "total=48 entries=4"; then ok "B16 step 1: 12, 24, 36, 48"; else bad B16a "$(tr '\n' ' ' < "$s1")"; fi
+  if grep -qE "^$C_LEARN"$'\t12\t48\t' "$s1" && contains "$s1" "total=48 entries=4"; then ok "B16 step 1: 12, 24, 36, 48"; else bad B16a "$(tr '\n' ' ' < "$s1")"; fi
   expect "B16 step 2: limit 20 in the archive stops after two cards" "$chk" "$W/b16-2.txt" 20
   if contains "$W/b16-2.txt" "total=24 entries=2" && tail -1 "$W/b16.txt" | grep -qx 3; then ok "B16 step 2: two cards, three slots ignored"; else bad B16b "$(tr '\n' ' ' < "$W/b16-2.txt") / $(tail -1 "$W/b16.txt")"; fi
   if grep -q '^---IGN' "$W/b16.txt"; then ok "B16 step 3: inspector and interpreter exit 4, no pwned, plain tar -xf inert"; else bad B16c "$(tail -3 "$W/b16.txt" | tr '\n' ' ')"; fi
@@ -252,7 +256,7 @@ if selected B17; then echo "B17 tar weirder: predict the clock"
     sh run-clock.sh --seed 42 --ticks 260 --blocking 4 > b4.txt 2>/dev/null; echo $? > b4.rc
     echo "tape=$(wc -c < "$XDG_DATA_HOME/TarGnuWeird/tape.tar") idle=$(sqlite3 "$XDG_DATA_HOME/TarGnuWeird/demo-timecards.db" "select idle from fsm") nonzero=$(tr -d "\\000" < "$XDG_DATA_HOME/TarGnuWeird/tape.tar" | wc -c)" > b4.info
     for f in s45.rc s45.err s46.rc i92.rc i92.tick i91.rc b4.rc b4.info; do echo "== $f"; cat $f; done
-    echo "== s45rows"; grep -c "^[A-Z][a-z]*	" s45.txt; echo "== s46rows"; grep -c "^[A-Z][a-z]*	" s46.txt' > "$W/b17.txt" 2>&1
+    echo "== s45rows"; grep -c "^[^#	][^	]*	[0-9]" s45.txt; echo "== s46rows"; grep -c "^[^#	][^	]*	[0-9]" s46.txt' > "$W/b17.txt" 2>&1
   b=$(tr '\n' '|' < "$W/b17.txt")
   if [[ $b == *"== s45.rc|3|"* && $b == *"clock ran out"* && $b == *"== s45rows|2|"* ]]; then ok "B17 45 ticks: two cards, the clock ran out, exit 3"; else bad B17a "$b"; fi
   if [[ $b == *"== s46.rc|0|"* && $b == *"== s46rows|3|"* ]]; then ok "B17 46 ticks: three cards, exit 0"; else bad B17b "$b"; fi
@@ -265,8 +269,8 @@ if selected B18; then echo "B18 ed: move the stop rule and break the cleanup"
   d=$(copy src/ed-weird b18)
   "$sbx" -e DICE="0 0 0 0 0" "$d" sh ./timecards.sh > "$W/b18a.txt" 2>&1
   "$sbx" -e DICE="9 9 9 9 9" "$d" sh ./timecards.sh > "$W/b18b.txt" 2>&1
-  if grep -qE $'^Meetings\t10\t50\t' "$W/b18a.txt" && contains "$W/b18a.txt" "total=50 entries=5"; then ok "B18 ten-hour cards: five cards, 40 continues, 50 stops"; else bad B18a "$(tr '\n' ' ' < "$W/b18a.txt")"; fi
-  if grep -qE $'^Debugging\t19\t57\t' "$W/b18b.txt" && contains "$W/b18b.txt" "total=57 entries=3"; then ok "B18 nineteen-hour cards: three cards, total 57"; else bad B18b "$(tr '\n' ' ' < "$W/b18b.txt")"; fi
+  if grep -qE "^$C_MEET"$'\t10\t50\t' "$W/b18a.txt" && contains "$W/b18a.txt" "total=50 entries=5"; then ok "B18 ten-hour cards: five cards, 40 continues, 50 stops"; else bad B18a "$(tr '\n' ' ' < "$W/b18a.txt")"; fi
+  if grep -qE "^$C_DEBUG"$'\t19\t57\t' "$W/b18b.txt" && contains "$W/b18b.txt" "total=57 entries=3"; then ok "B18 nineteen-hour cards: three cards, total 57"; else bad B18b "$(tr '\n' ' ' < "$W/b18b.txt")"; fi
   "$sbx" -e DICE="3 3 3 3 3" "$d" sh ./timecards.sh > "$W/b18c.txt" 2>&1
   contains "$W/b18c.txt" "total=52 entries=4" && ok "B18 before: 13 13 13 13 gives four cards" || bad B18c "$(tr '\n' ' ' < "$W/b18c.txt")"
   d=$(copy src/ed-weird b18d); mutate "$d/timecards.ed" 'x\{41,\}' 'x\{31,\}'
@@ -291,13 +295,13 @@ if selected B19; then echo "B19 Ex: move the limit on the tape and cut the loop"
   d=$(copy src/ex-weird b19c)
   python -I -c 'import sys; p=sys.argv[1]; s=open(p).read(); assert "|@n\n" in s; open(p,"w").write(s.replace("|@n\n","\n",1))' "$d/timecards.ex"
   "$sbx" -e DICE="5 5 5 5 5" "$d" sh ./timecards.sh > "$W/b19c.txt" 2>&1
-  if grep -qE $'^Meetings\t15\t15\t' "$W/b19c.txt" && contains "$W/b19c.txt" "entries=1"; then ok "B19 no @n: one card"; else bad B19c "$(tr '\n' ' ' < "$W/b19c.txt")"; fi
+  if grep -qE "^$C_MEET"$'\t15\t15\t' "$W/b19c.txt" && contains "$W/b19c.txt" "entries=1"; then ok "B19 no @n: one card"; else bad B19c "$(tr '\n' ' ' < "$W/b19c.txt")"; fi
 fi
 
 if selected B20; then echo "B20 JavaScript: read the clauses, move the limit, fail the structure check"
   d=$(copy src/javascript b20)
   "$sbx" -e SEED=42 "$d" node timecards.mjs > "$W/b20a.txt" 2>&1
-  if grep -qE $'^Meetings\t12\t12\t' "$W/b20a.txt" && grep -qE $'^Coding\t17\t29\t' "$W/b20a.txt" && grep -qE $'^Debugging\t17\t46\t' "$W/b20a.txt"; then ok "B20 SEED=42: 12, 29, 46"; else bad B20a "$(tr '\n' ' ' < "$W/b20a.txt")"; fi
+  if grep -qE "^$C_MEET"$'\t12\t12\t' "$W/b20a.txt" && grep -qE "^$C_CODE"$'\t17\t29\t' "$W/b20a.txt" && grep -qE "^$C_DEBUG"$'\t17\t46\t' "$W/b20a.txt"; then ok "B20 SEED=42: 12, 29, 46"; else bad B20a "$(tr '\n' ' ' < "$W/b20a.txt")"; fi
   expect "B20 step 1 passes check-demo" "$chk" "$W/b20a.txt"
   d=$(copy src/javascript b20b); mutate "$d/timecards.mjs" '<= 40' '<= 20'
   "$sbx" -e SEED=42 "$d" node timecards.mjs > "$W/b20b.txt" 2>&1

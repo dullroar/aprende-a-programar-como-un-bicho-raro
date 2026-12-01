@@ -2,7 +2,7 @@
 
 verifier: `bash lessons/tools/verify-exercises.sh` (Docker available, full run, 2026-12-01) with the patched scripts: 110 passed, 2 failed (B17a, B17b). After a second fix, `bash lessons/tools/verify-exercises.sh B17` gives 4 passed, 0 failed. Result with the patch: 112 passed, 0 failed.
 
-The patch is NOT committed. See "Blocked: the code lock" below. Without the patch, the scripts in the repository fail for the localized families (A1: 3 of 4 fail).
+The patch is committed by step `k04-edition-code-patches` as a declared edition patch (see `plans/v4-es-2/records/k04-edition-code-patches.md`). The section "Blocked: the code lock" below is the history that led to it.
 
 ## Verifier defects and the patch
 
@@ -11,7 +11,7 @@ The verifier matches English category names. 30 families print Spanish names, so
 - `lessons/tools/check-demo.sh`: one variable, `cats`, accepts the English and the Spanish names.
 - `lessons/tools/verify-exercises.sh`: the variables `C_MEET`, `C_CODE`, `C_DEBUG`, `C_LEARN` and `CATS` hold the names in one place. Each pattern uses them.
 - `lessons/tools/verify-exercises.sh`, B17: the row counter `^[A-Z][a-z]*<TAB>` does not match `Programación` or `Depuración`. The patch uses `^[^#<TAB>][^<TAB>]*<TAB>[0-9]`. This is the cause of B17a and B17b.
-- The patch is saved as `tools/fixtures/edition/c11-verifier-categories.patch`. Apply it with `git apply`.
+- The patch now lives at `translation/edition-code-patches/verifier-categories.patch` (step `k04`).
 
 ## Blocked: the code lock
 
