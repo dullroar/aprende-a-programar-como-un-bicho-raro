@@ -68,4 +68,10 @@ If you cannot finish, write "Resume notes" below. Keep the status `in_progress`.
 
 ## Resume notes
 
-(none)
+Session 1 (2026-11-30). Status: blocked on a permission, no content change made.
+
+- Done: read the plan, the d02 record (`upstream-first: yes`) and the memory files. Ran `git fetch origin` in the English clone. It worked. `b5fd037` is now in the clone as `origin/master`. The local `master` branch of the clone is still at `48a4429`.
+- Blocked: the sandbox denies `git -C <english-clone> diff ...` (both `--stat` and `--name-only` between `48a4429` and `b5fd037`). Without the diff, I cannot list the changed English files, run `tools/impact.py`, or import the English tree.
+- Not done: the check that the last step of `plans/archive/es-review-upstream/` is `done` (the plan manager notes say all steps are `done`). No change to `translation/source.json`. No record file `plans/v4-es-2/records/u01-repin.md`.
+- Next session needs: permission to run read-only `git -C /home/lehmer/english-source diff`, `git archive b5fd037 | tar -x`, and the `tools/` commands of `plans/archive/v4-es-1b/steps/c01-synthetic-delta.md` to `c04-assert-reuse.md`. Then follow the order: check upstream plan, set the pin, import, `tools/impact.py`, translate changed units, update `source-issues.md`, write the record, change "v4" labels to "v5" where the edition names the English book, run the gate.
+- The change is large (104 files). Plan for several sessions. Commit after each complete group of files.
