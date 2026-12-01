@@ -18,7 +18,7 @@ touches:
   - translation/decisions.md
   - plans/v4-es-2/steps/c13-labels-and-vocabulary.md
 lane: none
-gate: ! grep -rq 'Más información:' lessons/cs-source lessons/informatica && ! grep -rq '| [^|]*Regular expressions' lessons/informatica lessons/indice.md lessons/objetivos.md && python3 -I tools/edition_checks.py --only E06,E14 && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
+gate: ! grep -rq 'Más información:' lessons/cs-source lessons/informatica && ! grep -rq '| [^|]*Regular expressions' lessons/informatica lessons/indice.md lessons/objetivos.md && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
 tier: light
 claimed_by: ""
@@ -48,6 +48,11 @@ Findings F09 (h), F13 (a, e), F16 (index).
 
 Set `status: done`. Fill `evidence` with the gate command, the result and the date.
 If you cannot finish, write "Resume notes" below. Keep the status `in_progress`.
+
+## Notes from the plan manager (2026-11-30)
+
+- The gate of this step was changed. A check of `tools/edition_checks.py` that covers the whole repository can pass only after the last step that owns it. The gate now names only the checks that can pass when this step ends.
+- Still run `python3 -I tools/edition_checks.py --only <the checks in the step text>` while you work, and clear every failure that is in the files of this step. Failures in files of later steps stay.
 
 ## Resume notes
 
