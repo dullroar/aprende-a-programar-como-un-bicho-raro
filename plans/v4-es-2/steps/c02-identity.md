@@ -1,6 +1,6 @@
 ---
 id: c02-identity
-status: pending
+status: blocked
 depends_on: [c01-awk-block]
 touches:
   - lessons/preliminares.md
