@@ -10,9 +10,9 @@ lane: none
 gate: ! grep -q 'How each program runs\|Each picture below\|Program flow of' lessons/lenguajes/awk.md && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
 tier: light
-claimed_by: ""
-claimed_at: ""
-evidence: "2026-11-30: gate with new scope passes (grep finds 0 English strings in awk.md; verify.py --fast OK; secret_guard 0 findings; git diff --check clean). awk.md was already Spanish from commit d76dc72."
+claimed_by: claude sonnet
+claimed_at: "2026-12-01T03:21:43Z"
+evidence: gate passed 2026-12-01 (driver-verified)
 ---
 # Regenerate the English generated block of the AWK lesson in Spanish
 
