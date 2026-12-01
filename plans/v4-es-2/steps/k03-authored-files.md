@@ -1,6 +1,6 @@
 ---
 id: k03-authored-files
-status: pending
+status: done
 depends_on: [c02-identity]
 touches:
   - tools/**
@@ -15,9 +15,9 @@ touches:
 lane: none
 gate: python3 -I tools/test_edition_authored.py && python3 -I tools/edition_authored.py --check && python3 -I tools/test_apply.py && python3 -I tools/test_invariants.py && python3 -I tools/test_verify.py && python3 -I tools/test_edition_blocks.py && python3 -I tools/verify.py --fast --files README.md && test -s memory/edition-authored-files.md && test -s plans/v4-es-2/records/k03-authored-files.md && python3 scripts/build_indexes.py --check && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: claude sonnet
+claimed_at: "2026-12-01T06:50:31Z"
+evidence: gate passed 2026-12-01 (driver-verified)
 ---
 # Let the edition own a file that it writes in Spanish (first file: the root README.md)
 
