@@ -74,3 +74,5 @@ Options for the owner or plan manager:
 2. Add `--paths` in a small extra step before c09.
 
 Work that remains after that: edit the 160 places through the PO workflow (see plan.md), change `timecard_rule.es` in the glossary, change the DNT rule for category words, and add frozen-family lines to the allow list with the D11 sentence.
+
+- Plan manager (2026-11-30): option 1 is chosen. `tools/edition_checks.py`, `tools/test_edition_checks.py` and `tools/fixtures/edition/**` are now in `touches`. Add the `--paths` option with a test, then do the edits of this step.
