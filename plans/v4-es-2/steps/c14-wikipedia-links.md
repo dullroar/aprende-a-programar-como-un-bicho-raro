@@ -33,9 +33,9 @@ touches:
 lane: none
 gate: test -s translation/wikipedia-es-map.yaml && python3 -I tools/test_wikipedia_map.py && python3 -I tools/edition_checks.py --only E11 && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
-claimed_by: ""
-claimed_at: ""
-evidence: "Gate (map non-empty, test_wikipedia_map 27 tests, edition_checks --only E11, verify --fast 26 checks, secret_guard --tracked, git diff --check) passed 2026-12-01."
+claimed_by: claude sonnet
+claimed_at: "2026-12-01T14:30:58Z"
+evidence: gate passed 2026-12-01 (driver-verified)
 ---
 # Spanish link targets where a Spanish page exists; a mark where none exists
 
