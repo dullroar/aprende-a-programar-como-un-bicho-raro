@@ -6,6 +6,7 @@ touches:
   - lessons/lenguajes/awk.md
   - translation/po/**
   - plans/v4-es-2/steps/c01-awk-block.md
+  - translation/edition-blocks.yaml
 lane: none
 gate: ! grep -q 'How each program runs\|Each picture below\|Program flow of' lessons/lenguajes/awk.md && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude

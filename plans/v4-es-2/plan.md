@@ -49,6 +49,8 @@ The Spanish Markdown is not edited directly. The source of each translated file 
 6. **A lint that now forbids the right Spanish** (for example I3 on a number format, or a do-not-translate token on a category word) is changed in step `r01` or `r02`, or it gets a waiver with `tools/waive_po.py`. Never edit around a lint in silence. Record each waiver.
 7. **Before each commit**: `python3 -I tools/verify.py --fast`, `python3 -I tools/edition_checks.py --only <the check ids of your step>`, `python3 scripts/secret_guard.py`, `git diff --check`.
 8. **If a tool refuses the edit** and the memory files do not explain why, stop. Set `status: blocked` and write the command and the message. Do not hand-edit the Markdown to pass.
+9. **Text that only the Spanish edition has** (the credit to the English source, the house-word sentence, a note that an entry prints English words) has no English segment. Do not put it inside a `msgstr`. Declare it in `translation/edition-blocks.yaml`. Follow `memory/edition-only-blocks.md` (step `k02`).
+10. **An old finding in a file that you change.** `verify.py --fast` checks every file that you touch. If it reports a finding in a segment that you did not change, and the finding is a term that step `r01` changed (check I7, for example `callback` or `computer-science`), correct that term in that file now with `translation/edition-terms.yaml`. This is inside your scope, because the file is. Write it in your record. For any other old finding, use a recorded waiver or stop.
 
 ## Steps
 
@@ -61,6 +63,7 @@ The Spanish Markdown is not edited directly. The source of each translated file 
 | [r02-edition-checks](./steps/r02-edition-checks.md) | agent | `tools/edition_checks.py`: deterministic checks for the systemic findings, with tests. | r01 |
 | [u01-repin](./steps/u01-repin.md) | agent | After the English fixes merge upstream: move the pin and translate the difference. | d02, r02 |
 | [c01-awk-block](./steps/c01-awk-block.md) | agent, light | Regenerate the English block of the AWK lesson in Spanish. | u01 |
+| [k02-edition-blocks](./steps/k02-edition-blocks.md) | agent | Tools: a declared, checked list of blocks that only the Spanish edition has. | c01 |
 | [c02-identity](./steps/c02-identity.md) | agent | Title pages, one subtitle, the credit to the English source, the license note. | r02 |
 | [c03-readme](./steps/c03-readme.md) | agent, light | README: links to the Spanish files, the table, the repository map. | c02 |
 | [c04-english-artifacts](./steps/c04-english-artifacts.md) | agent, light | Remove the English PDFs and EPUBs from the root. | c03 |

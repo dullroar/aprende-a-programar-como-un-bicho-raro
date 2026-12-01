@@ -14,6 +14,7 @@ touches:
   - translation/exception-register.jsonl
   - translation/decisions.md
   - plans/v4-es-2/steps/c10-categories-guides.md
+  - translation/edition-blocks.yaml
 lane: none
 gate: test -s plans/v4-es-2/records/c10-traces.md && python3 -I tools/edition_checks.py --only E09 --paths lessons/guias-de-estudio && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude

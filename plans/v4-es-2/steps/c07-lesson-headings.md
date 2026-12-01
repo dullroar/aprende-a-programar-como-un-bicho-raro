@@ -17,6 +17,7 @@ touches:
   - translation/exception-register.jsonl
   - translation/decisions.md
   - plans/v4-es-2/steps/c07-lesson-headings.md
+  - translation/edition-blocks.yaml
 lane: none
 gate: python3 -I tools/edition_checks.py --only E04,E05 && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
