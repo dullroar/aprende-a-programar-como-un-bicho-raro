@@ -1,7 +1,7 @@
 ---
 id: c22-course-file-rename
 status: pending
-depends_on: [b02-pdf-check]
+depends_on: [b01-rebuild]
 touches:
   - .github/workflows/pdf-release-gate.yml
   - "*.pdf"

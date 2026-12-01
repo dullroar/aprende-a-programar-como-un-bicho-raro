@@ -1,14 +1,13 @@
 ---
 id: b02-pdf-check
 status: pending
-depends_on: [b01-rebuild]
+depends_on: [b01-rebuild, c23-pdf-findings]
 touches:
   - plans/v4-es-2/records/b02-pdf-check.md
   - plans/v4-es-2/steps/b02-pdf-check.md
 lane: none
 gate: test -s plans/v4-es-2/records/b02-pdf-check.md && grep -q '^result: pass$' plans/v4-es-2/records/b02-pdf-check.md
-agent: claude
-tier: light
+agent: operator
 claimed_by: ""
 claimed_at: ""
 evidence: ""
@@ -24,6 +23,11 @@ A build that passes can still print a wrong page. This step looks at the pages.
 - Convert each PDF to text (`pdftotext -layout`) and search it: `grep -c "Meetings"` (only the allowed frozen-family places), `grep -n "How each program\|Regular expressions\|Each picture"` (none), `grep -c "Learn Programming the Weird Way"` (at least 1 in each).
 - Do not fix anything in this step. If a check fails, write `result: fail` and the list, and set the step `blocked` with the name of the step that owns the defect.
 - `plans/v4-es-2/records/b02-pdf-check.md`: the pages you looked at, each check and its result, and `result: pass|fail`.
+
+## Notes from the plan manager (2026-12-01)
+
+- The loop agents cannot run the PDF tools, so this is now an operator step: the plan manager starts a reader with those tools and puts the record on the plan branch. The driver runs the gate.
+- The first check is `plans/v4-es-2/records/b02-pdf-check-first.md` (result: fail). Step `c23-pdf-findings` corrects it. This step then checks the new PDFs, and checks each finding of the first record again.
 
 ## Do not change
 

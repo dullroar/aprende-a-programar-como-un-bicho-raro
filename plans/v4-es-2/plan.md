@@ -94,6 +94,7 @@ The Spanish Markdown is not edited directly. The source of each translated file 
 | [b01-rebuild](./steps/b01-rebuild.md) | script | Build the three PDFs and EPUBs twice. Compare the hashes. Commit. | c21, h01, k01 |
 | [b02-pdf-check](./steps/b02-pdf-check.md) | agent, light | Look at the title pages, the contents and 12 sample pages of each PDF. | b01 |
 | [c22-course-file-rename](./steps/c22-course-file-rename.md) | agent | Rename the files of the course document to `programa-del-curso` (decision D4), with the workflow paths. | b02 |
+| [c23-pdf-findings](./steps/c23-pdf-findings.md) | agent | Correct what the first page check of the PDFs found (17 findings), and build again. | c22 |
 | [v01-cold-read](./steps/v01-cold-read.md) | agent | A model that did not work on the text reads the three PDFs. | b02 |
 | [v02-cold-read-fixes](./steps/v02-cold-read-fixes.md) | agent | Fix the accepted findings of the cold read. Rebuild. | v01 |
 | [z01-native-reader](./steps/z01-native-reader.md) | operator | The owner sends the package to a native reader. | v02 |
