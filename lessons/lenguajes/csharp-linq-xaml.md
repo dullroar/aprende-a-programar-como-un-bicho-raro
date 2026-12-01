@@ -8,6 +8,12 @@ C# es el lenguaje *canónico* del repositorio: el reto comenzó como un ejercici
 
 Este recorrido cubre la entrada original de C#, las variantes de LINQ y XAML y las adaptaciones de una sola sentencia. Los ejemplos usan los pasos de las lecciones que corresponden a cada mecanismo.
 
+**Al terminar esta lección, podrás:**
+
+- Predecir cuándo se ejecuta una consulta LINQ diferida, y qué pasa con sus efectos secundarios cuando la enumeras dos veces.
+- Explicar cómo un archivo de marcado y su analizador sintáctico pueden ejecutar métodos, de modo que el orden de los elementos sea el orden de los pasos.
+- Nombrar el costo: un `DbContext` que no es seguro para hilos, un único hilo de interfaz de usuario y mutación oculta dentro de `Aggregate`.
+
 ## El original: ModernChallenge1
 
 ### Contempla la monstruosidad
@@ -25,7 +31,7 @@ Lee el encabezado `for` como un pequeño lenguaje de tres espacios.
 
 | Cláusula | Dónde | Qué contiene |
 | --- | --- | --- |
-| **Inicializador** | [L37-58](../../src/ModernChallenge1/Program.cs#L37-L58) | Un objeto anónimo `var i = new { ... }` contiene todo el estado: contexto de EF Core, `Random`, enumerador de categorías, `Application` de WPF, un `Mutex` y un `XElement` que se convierte en `DoubleAnimation`. Un inicializador `for` permite una declaración, así que el objeto anónimo es el único contenedor permitido. |
+| **Inicializador** | [L37-58](../../src/ModernChallenge1/Program.cs#L37-L58) | Un objeto anónimo `var i = new { ... }` contiene todo el estado: contexto de EF Core, `Random`, enumerador de categorías, `Application` de WPF, un `Mutex` y un `XElement` que se convierte en `DoubleAnimation`. El objeto anónimo es el contenedor que usa este programa para agrupar estado de distintos tipos en una sola declaración. |
 | **Condición** | [L66-98](../../src/ModernChallenge1/Program.cs#L66-L98) | `(from hours in i.totalHours select hours).Sum() <= 40d && i.categories!.MoveNext() ? true : new Func<bool>(() => Double.IsNaN(i.app.Run(...))).Invoke()`. Mientras el total sea 40 o menos, el bucle continúa. Cuando deja de serlo, la condición construye y muestra la ventana en línea y devuelve false. |
 | **Iterador** | [L106-130](../../src/ModernChallenge1/Program.cs#L106-L130) | Extrae horas, agrega una fila a EF Core e inicia en segundo plano un `Thread` que llama a `Mutex.WaitOne`, `SaveChanges` y `ReleaseMutex` *mediante `MethodInfo.Invoke`*. |
 
@@ -68,7 +74,7 @@ Una sentencia de expresión terminada en `;` se construye con llamadas LINQ. Emp
 
 ### LinqChallenge2: sintaxis de consulta hasta el fondo
 
-Desde [`LinqChallenge2/Program.cs` L53](../../src/LinqChallenge2/Program.cs#L53) aparece la misma demostración que en casi todos los `from`/`where`/`let`/`select`. Cuando un `let` debe colar una llamada a `void` ([L71-72](../../src/LinqChallenge2/Program.cs#L71-L72)), la envuelve en una consulta desechable de una fila: `from _track in Enumerable.Repeat(0, 1) ...`. Tortugas hasta el fondo, a propósito. El [README](../../src/LinqChallenge2/README.md) enumera lo que no puede usar sintaxis de consulta (`Aggregate`, `Repeat`, `ToList`, `Sum`, `Single`, `AsEnumerable`).
+Desde [`LinqChallenge2/Program.cs` L53](../../src/LinqChallenge2/Program.cs#L53) aparece la misma demostración, escrita casi por completo con `from`/`where`/`let`/`select`. Cuando un `let` debe colar una llamada a `void` ([L71-72](../../src/LinqChallenge2/Program.cs#L71-L72)), la envuelve en una consulta desechable de una fila: `from _track in Enumerable.Repeat(0, 1) ...`. Tortugas hasta el fondo, a propósito. El [README](../../src/LinqChallenge2/README.md) enumera lo que no puede usar sintaxis de consulta (`Aggregate`, `Repeat`, `ToList`, `Sum`, `Single`, `AsEnumerable`).
 
 ### ¿Qué acabamos de aprender?
 
@@ -158,7 +164,7 @@ flowchart TD
     F --> G["Double.IsNaN del resultado es false: el for termina"]
 ```
 
-**Qué muestra:** el truco original. Una sentencia `for` con el cuerpo vacío, en la que la condición y el iterador hacen todo el trabajo. Mientras el total no pasa de 40 y queda una categoría por repartir, la condición es verdadera. Cuando no es así, la condición crea y muestra la ventana, y la llamada bloqueante de la ventana devuelve el `false` que termina el bucle.
+**Qué muestra:** el truco original. Una sentencia `for` con el cuerpo vacío, en la que la condición y el iterador hacen todo el trabajo. Mientras el total no pasa de 40 y queda una categoría por repartir, la condición es verdadera. Cuando no es así, la condición crea y muestra la ventana, y la llamada bloqueante de la ventana retorna. Entonces `Double.IsNaN(i.app.Run(...))` es `false`, lo que termina el bucle.
 
 **Por qué importa este mecanismo:** `Application.Run` es el propio bucle de un marco de interfaz de usuario, iniciado desde dentro de la condición de un bucle. La animación desvanece la ventana por sí sola: nada en `Program.cs` se suscribe a un evento para hacerlo. Consulta [`xaml`](../../src/xaml/README.md) para ver con más rigor qué hace ese análisis sintáctico en tiempo de ejecución.
 
@@ -269,9 +275,9 @@ flowchart TD
     G --> H["Single: fuerza la canalización perezosa y devuelve su único valor"]
 ```
 
-**Qué muestra:** la misma ruta de datos que [`LinqChallenge1`](../../src/LinqChallenge1/README.md), escrita con sintaxis de consulta. La cláusula `where` es la regla de parada: recalcula para cada día la suma acumulada hasta ese día (*prefix sum*) en lugar de mantener un total acumulado en una variable. Nada se ejecuta hasta el `Single()` final.
+**Qué muestra:** la misma ruta de datos que [`LinqChallenge1`](../../src/LinqChallenge1/README.md), escrita con sintaxis de consulta. La cláusula `where` aplica el tope: recalcula para cada día la suma acumulada hasta ese día (*prefix sum*) en lugar de mantener un total acumulado en una variable. Nada se ejecuta hasta el `Single()` final.
 
-**Por qué importa este mecanismo:** la sintaxis de consultas es solo una forma de escribir llamadas a métodos. El compilador convierte `where`, `let` y `select` en las mismas llamadas a `Where`, `Select` y `SelectMany`, así que el motor de ejecución no cambia. La consulta de una sola fila que rodea cada llamada a un método que devuelve `void` es una broma que demuestra hasta dónde llega la sintaxis.
+**Por qué importa este mecanismo:** la sintaxis de consultas es solo una forma de escribir llamadas a métodos. El compilador convierte `where` en `Where`, `let` en una proyección `Select` y un `from` adicional en `SelectMany`. Un `select` de identidad puede descartarse. Por eso el motor de ejecución no cambia. La consulta de una sola fila que rodea cada llamada a un método que devuelve `void` es una broma que demuestra hasta dónde llega la sintaxis.
 
 ### Flujo del programa de `PythonChallenge1`
 

@@ -23,67 +23,87 @@ msgid "For an advanced reading path with traces and experiments, see the [Haskel
 msgstr "Para una ruta de lectura avanzada con trazas y experimentos, consulta la [guía de estudio de Haskell](⟦DEST_0001⟧)."
 
 #: lessons/languages/haskell.md:7
-msgctxt "s-575bea894294-0003"
+msgctxt "s-607cb983b9bc-0003"
+msgid "**After this lesson you can:**"
+msgstr "**Al terminar esta lección, podrás:**"
+
+#: lessons/languages/haskell.md:9
+msgctxt "s-2fad4c791d50-0004"
+msgid "Predict when the effects of a lazy list fire: reading the list does the work."
+msgstr "Predecir cuándo se disparan los efectos de una lista perezosa: leer la lista hace el trabajo."
+
+#: lessons/languages/haskell.md:10
+msgctxt "s-14293ff143e4-0005"
+msgid "Explain why ⟦CODE_0001⟧ fires one more effect than you might expect."
+msgstr "Explicar por qué ⟦CODE_0001⟧ dispara un efecto más de lo que podrías esperar."
+
+#: lessons/languages/haskell.md:11
+msgctxt "s-6bdbf05cdb71-0006"
+msgid "Explain why effects whose timing depends on the consumer are hard to test and unsafe to share."
+msgstr "Explicar por qué los efectos cuyo momento depende del consumidor son difíciles de probar y poco seguros de compartir."
+
+#: lessons/languages/haskell.md:13
+msgctxt "s-575bea894294-0007"
 msgid "What makes Haskell special"
 msgstr "Qué hace especial a Haskell"
 
-#: lessons/languages/haskell.md:9
-msgctxt "s-8cec37215553-0004"
+#: lessons/languages/haskell.md:15
+msgctxt "s-8cec37215553-0008"
 msgid "Haskell is **lazy**: a value is computed only when something demands it. The straight entry uses that for a stop rule that is not a loop condition at all, but *how much of a list you choose to read*."
 msgstr "Haskell es **perezoso**: un valor se calcula solo cuando algo lo demanda. La entrada ordinaria usa eso para una regla de parada que no es una condición de bucle, sino *cuánto eliges leer de una lista*."
 
-#: lessons/languages/haskell.md:11
-msgctxt "s-4edb797a890b-0005"
+#: lessons/languages/haskell.md:17
+msgctxt "s-4edb797a890b-0009"
 msgid "⟦SEP_0001⟧ Feature ⟦SEP_0002⟧ Where ⟦SEP_0003⟧ What it teaches ⟦SEP_0004⟧"
 msgstr "⟦SEP_0001⟧ Característica ⟦SEP_0002⟧ Dónde ⟦SEP_0003⟧ Qué enseña ⟦SEP_0004⟧"
 
-#: lessons/languages/haskell.md:13
-msgctxt "s-f4c53dd5f521-0006"
+#: lessons/languages/haskell.md:19
+msgctxt "s-f4c53dd5f521-0010"
 msgid "⟦SEP_0005⟧ Infinite lists as descriptions ⟦SEP_0006⟧ [⟦CODE_0001⟧ L41](⟦DEST_0002⟧): ⟦CODE_0003⟧ ⟦SEP_0007⟧ ⟦CODE_0004⟧ produces an endless stream. It is a recipe, not data. ⟦SEP_0008⟧"
 msgstr "⟦SEP_0005⟧ Listas infinitas como descripciones ⟦SEP_0006⟧ [⟦CODE_0001⟧ L41](⟦DEST_0002⟧): ⟦CODE_0003⟧ ⟦SEP_0007⟧ ⟦CODE_0004⟧ produce un flujo sin fin. Es una receta, no datos. ⟦SEP_0008⟧"
 
-#: lessons/languages/haskell.md:14
-msgctxt "s-5ab5ac2219bd-0007"
+#: lessons/languages/haskell.md:20
+msgctxt "s-5ab5ac2219bd-0011"
 msgid "⟦SEP_0007⟧ Running sums over a stream ⟦SEP_0008⟧ [L49](⟦DEST_0001⟧): ⟦CODE_0002⟧ ⟦SEP_0009⟧ ⟦CODE_0003⟧ is a running total; ⟦CODE_0004⟧ repeats the categories because the type derives ⟦CODE_0005⟧ and ⟦CODE_0006⟧. ⟦SEP_0010⟧"
 msgstr "⟦SEP_0007⟧ Sumas acumuladas sobre un flujo ⟦SEP_0008⟧ [L49](⟦DEST_0001⟧): ⟦CODE_0002⟧ ⟦SEP_0009⟧ ⟦CODE_0003⟧ es un total acumulado; ⟦CODE_0004⟧ repite las categorías porque el tipo deriva ⟦CODE_0005⟧ y ⟦CODE_0006⟧. ⟦SEP_0010⟧"
 
-#: lessons/languages/haskell.md:15
-msgctxt "s-afcb746a5ac6-0008"
+#: lessons/languages/haskell.md:21
+msgctxt "s-afcb746a5ac6-0012"
 msgid "⟦SEP_0006⟧ The stop rule is a split ⟦SEP_0007⟧ [L56-59](⟦DEST_0001⟧): ⟦CODE_0002⟧ ⟦SEP_0008⟧ ⟦CODE_0003⟧ reads one card at a time and stops at the first that fails. ⟦CODE_0004⟧ would drop the crossing card; ⟦CODE_0005⟧ hands back both halves. ⟦SEP_0009⟧"
 msgstr "⟦SEP_0006⟧ La regla de parada es una división ⟦SEP_0007⟧ [L56-59](⟦DEST_0001⟧): ⟦CODE_0002⟧ ⟦SEP_0008⟧ ⟦CODE_0003⟧ lee una tarjeta a la vez y se detiene en la primera que no cumple. ⟦CODE_0004⟧ descartaría la tarjeta que cruza el tope; ⟦CODE_0005⟧ devuelve ambas mitades. ⟦SEP_0009⟧"
 
-#: lessons/languages/haskell.md:16
-msgctxt "s-0565632ff70a-0009"
+#: lessons/languages/haskell.md:22
+msgctxt "s-0565632ff70a-0013"
 msgid "⟦SEP_0004⟧ Wrapping arithmetic is a feature ⟦SEP_0005⟧ ⟦CODE_0001⟧ uses a 64-bit LCG on ⟦CODE_0002⟧ ⟦SEP_0006⟧ \"mod 2^64\" is free, because ⟦CODE_0003⟧ wraps. ⟦SEP_0007⟧"
 msgstr "⟦SEP_0004⟧ La aritmética con desbordamiento circular es una característica ⟦SEP_0005⟧ ⟦CODE_0001⟧ usa un LCG de 64 bits sobre ⟦CODE_0002⟧ ⟦SEP_0006⟧ \"mod 2^64\" sale gratis porque ⟦CODE_0003⟧ se desborda de forma circular. ⟦SEP_0007⟧"
 
-#: lessons/languages/haskell.md:18
-msgctxt "s-f13cf4ffaf3d-0010"
+#: lessons/languages/haskell.md:24
+msgctxt "s-f13cf4ffaf3d-0014"
 msgid "Lazy IO as control flow"
 msgstr "La E/S perezosa como flujo de control"
 
-#: lessons/languages/haskell.md:20
-msgctxt "s-cc9cfaabc50d-0011"
+#: lessons/languages/haskell.md:26
+msgctxt "s-cc9cfaabc50d-0015"
 msgid "Behold the monstrosity"
 msgstr "Contempla la monstruosidad"
 
-#: lessons/languages/haskell.md:26
-msgctxt "s-5a976daf2e56-0012"
+#: lessons/languages/haskell.md:32
+msgctxt "s-5a976daf2e56-0016"
 msgid "An infinite list of cards. *Forcing the n-th cell prints card n and sends its ⟦CODE_0001⟧ to ⟦CODE_0002⟧.* Nothing else writes a row. No loop, accumulator, counter or explicit recursion."
 msgstr "Una lista infinita de tarjetas. *Forzar la n-ésima celda imprime la tarjeta n y envía su ⟦CODE_0001⟧ a ⟦CODE_0002⟧.* Nada más escribe una fila. No hay bucle, acumulador, contador ni recursión explícita."
 
-#: lessons/languages/haskell.md:28
-msgctxt "s-415f5fa29cf9-0013"
+#: lessons/languages/haskell.md:34
+msgctxt "s-415f5fa29cf9-0017"
 msgid "How the hell does that work?"
 msgstr "¿Cómo demonios funciona eso?"
 
-#: lessons/languages/haskell.md:30
-msgctxt "s-a6a321d949e7-0014"
+#: lessons/languages/haskell.md:36
+msgctxt "s-a6a321d949e7-0018"
 msgid "Three tricks stacked."
 msgstr "Tres trucos apilados."
 
-#: lessons/languages/haskell.md:32
-msgctxt "s-340d6694431c-0015"
+#: lessons/languages/haskell.md:38
+msgctxt "s-340d6694431c-0019"
 msgid ""
 "**A list defined in terms of itself.** [L53](⟦DEST_0001⟧): ⟦CODE_0002⟧. ⟦CODE_0003⟧ hands a function its own result, so ⟦CODE_0004⟧. It works because ⟦CODE_0005⟧ needs only one element at a time.\n"
 "2. **A knot through the cards.** [L75-78](⟦DEST_0006⟧): ⟦CODE_0007⟧. Card n's total is its hours plus the total *read off card n-1, an element of the list under construction*. ⟦CODE_0008⟧ is ⟦CODE_0009⟧ for IO.\n"
@@ -93,137 +113,137 @@ msgstr ""
 "2. **Un nudo a través de las tarjetas.** [L75-78](⟦DEST_0006⟧): ⟦CODE_0007⟧. El total de la tarjeta n es sus horas más el total *leído de la tarjeta n-1, un elemento de la lista en construcción*. ⟦CODE_0008⟧ es ⟦CODE_0009⟧ para IO.\n"
 "3. **Efectos que esperan a que los pidan.** [L62-64](⟦DEST_0010⟧): ⟦CODE_0011⟧. El ⟦CODE_0012⟧ ordinario ejecuta primero todas las acciones, y eso nunca termina con una lista infinita. ⟦CODE_0013⟧ significa \"ejecuta esto solo cuando alguien demande su resultado\". Cuando ⟦CODE_0014⟧ regresa, nada se ha ejecutado; cada celda es una promesa."
 
-#: lessons/languages/haskell.md:36
-msgctxt "s-fbb8a073ab98-0016"
+#: lessons/languages/haskell.md:42
+msgctxt "s-fbb8a073ab98-0020"
 msgid "The stop rule is [⟦CODE_0001⟧ (L82-83)](⟦DEST_0002⟧): ⟦CODE_0003⟧. Reading card n runs ⟦CODE_0004⟧ for card n, so total reads equal total ⟦CODE_0005⟧s by construction."
 msgstr "La regla de parada es [⟦CODE_0001⟧ (L82-83)](⟦DEST_0002⟧): ⟦CODE_0003⟧. Leer la tarjeta n ejecuta ⟦CODE_0004⟧ para la tarjeta n, así que el total de lecturas es igual al total de ⟦CODE_0005⟧ por construcción."
 
-#: lessons/languages/haskell.md:38
-msgctxt "s-d2bbf037de84-0017"
+#: lessons/languages/haskell.md:44
+msgctxt "s-d2bbf037de84-0021"
 msgid "What did we just learn?"
 msgstr "¿Qué acabamos de aprender?"
 
-#: lessons/languages/haskell.md:40
-msgctxt "s-3affe40a368a-0018"
+#: lessons/languages/haskell.md:46
+msgctxt "s-3affe40a368a-0022"
 msgid "**Evaluation order is part of a program's meaning once effects are involved.** In a pure program it does not matter. Put IO behind a lazy cell and it decides *which rows exist*."
 msgstr "**El orden de evaluación forma parte del significado de un programa cuando intervienen efectos.** En un programa puro no importa. Pon IO detrás de una celda perezosa y ese orden decide *qué filas existen*."
 
-#: lessons/languages/haskell.md:41
-msgctxt "s-b840fadf1c99-0019"
+#: lessons/languages/haskell.md:47
+msgctxt "s-b840fadf1c99-0023"
 msgid "**Referential transparency is a contract, and ⟦CODE_0001⟧ is where you stop honoring it.**"
 msgstr "**La transparencia referencial es un contrato, y ⟦CODE_0001⟧ es el punto donde dejas de respetarlo.**"
 
-#: lessons/languages/haskell.md:42
-msgctxt "s-166fe45ca0ff-0020"
+#: lessons/languages/haskell.md:48
+msgctxt "s-166fe45ca0ff-0024"
 msgid "**\"When does this run?\" is the same question** as LINQ's deferred execution (see [C#](⟦DEST_0001⟧)). Both are cases where a description is separated from its execution."
 msgstr "**\"¿Cuándo se ejecuta esto?\" es la misma pregunta** que la ejecución diferida de LINQ (consulta [C#](⟦DEST_0001⟧)). En ambos casos, una descripción se separa de su ejecución."
 
-#: lessons/languages/haskell.md:44
-msgctxt "s-d3a34cabf25a-0021"
+#: lessons/languages/haskell.md:50
+msgctxt "s-d3a34cabf25a-0025"
 msgid "Tags: ⟦CODE_0001⟧ laziness is **guaranteed** by the language semantics. ⟦CODE_0002⟧ ordering is **implementation-permitted**: the program is correct because card n cannot be forced before card n-1, not because the evaluator promises an order."
 msgstr "Etiquetas: la pereza de ⟦CODE_0001⟧ es comportamiento **garantizado** por la semántica del lenguaje. El orden de ⟦CODE_0002⟧ es comportamiento **permitido por la implementación**: el programa es correcto porque la tarjeta n no puede forzarse antes que la tarjeta n-1, no porque el evaluador prometa un orden."
 
-#: lessons/languages/haskell.md:46
-msgctxt "s-299b7a6f9cbe-0022"
+#: lessons/languages/haskell.md:52
+msgctxt "s-299b7a6f9cbe-0026"
 msgid "Do this in production and you're fired"
 msgstr "Haz esto en producción y estás despedido"
 
-#: lessons/languages/haskell.md:48
-msgctxt "s-632bccd0652f-0023"
+#: lessons/languages/haskell.md:54
+msgctxt "s-632bccd0652f-0027"
 msgid "**The README's own war story.** The first draft counted with ⟦CODE_0001⟧, and the program printed ⟦CODE_0002⟧ then crashed with \"handle is closed\". A lazy ⟦CODE_0003⟧ meant nothing forced the cards until the summary was printed, after the pipe was closed. The cards' effects fired *during the output of ⟦CODE_0004⟧*. The fix: [L144](⟦DEST_0005⟧) ⟦CODE_0006⟧."
 msgstr "**La historia de guerra del propio README.** El primer borrador contaba con ⟦CODE_0001⟧, y el programa imprimió ⟦CODE_0002⟧ y luego falló con \"handle is closed\". Como ⟦CODE_0003⟧ era perezoso, nada forzó las tarjetas hasta que se imprimió el resumen, cuando la tubería ya estaba cerrada. Los efectos de las tarjetas se dispararon *durante la salida de ⟦CODE_0004⟧*. La solución: [L144](⟦DEST_0005⟧) ⟦CODE_0006⟧."
 
-#: lessons/languages/haskell.md:49
-msgctxt "s-2b121dac4d57-0024"
+#: lessons/languages/haskell.md:55
+msgctxt "s-2b121dac4d57-0028"
 msgid "**⟦CODE_0001⟧ must defer its own pattern match.** If the ⟦CODE_0002⟧ runs before ⟦CODE_0003⟧, forcing it needs ⟦CODE_0004⟧, which needs ⟦CODE_0005⟧, which does not exist yet: ⟦CODE_0006⟧."
 msgstr "**⟦CODE_0001⟧ debe diferir su propia coincidencia de patrón.** Si el ⟦CODE_0002⟧ se ejecuta antes de ⟦CODE_0003⟧, forzarlo necesita ⟦CODE_0004⟧, que necesita ⟦CODE_0005⟧, que todavía no existe: ⟦CODE_0006⟧."
 
-#: lessons/languages/haskell.md:50
-msgctxt "s-4eefe9e01a62-0025"
+#: lessons/languages/haskell.md:56
+msgctxt "s-4eefe9e01a62-0029"
 msgid "**⟦CODE_0001⟧ fires one more effect.** The crossing card has to be read to see that it crosses, so its row is written. Laziness makes the off-by-one visible."
 msgstr "**⟦CODE_0001⟧ dispara un efecto más.** Hay que leer la tarjeta que cruza el tope para ver que lo cruza, así que se escribe su fila. La pereza hace visible el error por uno."
 
-#: lessons/languages/haskell.md:51
-msgctxt "s-64ecf2f196b6-0026"
+#: lessons/languages/haskell.md:57
+msgctxt "s-64ecf2f196b6-0030"
 msgid "**Testing and concurrency.** Effects whose timing depends on the consumer cannot be tested without the consumer, and cannot be shared safely."
 msgstr "**Pruebas y concurrencia.** Los efectos cuyo momento depende del consumidor no se pueden probar sin el consumidor, y no se pueden compartir de forma segura."
 
-#: lessons/languages/haskell.md:53
-msgctxt "s-8b3cd99bb76e-0027"
+#: lessons/languages/haskell.md:59
+msgctxt "s-8b3cd99bb76e-0031"
 msgid "Legitimate uses: lazy IO exists for streaming (⟦CODE_0001⟧ over a large input) and the same hazards are why people moved to streaming libraries. Knot-tying (⟦CODE_0002⟧) is a respectable technique for self-referential data, such as circular structures and memo tables."
 msgstr "Usos legítimos: la E/S perezosa existe para el flujo continuo (⟦CODE_0001⟧ sobre una entrada de datos grande), y los mismos peligros explican por qué la gente migró a bibliotecas de flujo continuo. Atar nudos (⟦CODE_0002⟧) es una técnica respetable para datos autorreferenciales, como estructuras circulares y tablas de memoización."
 
-#: lessons/languages/haskell.md:55
-msgctxt "s-5e3bcdfbf845-0028"
+#: lessons/languages/haskell.md:61
+msgctxt "s-5e3bcdfbf845-0032"
 msgid "Now break it yourself"
 msgstr "Ahora rómpelo tú"
 
-#: lessons/languages/haskell.md:57
-msgctxt "s-79e45855763b-0029"
+#: lessons/languages/haskell.md:63
+msgctxt "s-79e45855763b-0033"
 msgid "See [exercises](⟦DEST_0001⟧): replace ⟦CODE_0002⟧ with plain IO, or move the ⟦CODE_0003⟧, and predict the output."
 msgstr "Consulta los [ejercicios](⟦DEST_0001⟧): reemplaza ⟦CODE_0002⟧ por IO simple o mueve el ⟦CODE_0003⟧. Después predice la salida."
 
-#: lessons/languages/haskell.md:59
-msgctxt "s-12d0b77aba94-0030"
+#: lessons/languages/haskell.md:65
+msgctxt "s-12d0b77aba94-0034"
 msgid "Quirks"
 msgstr "Peculiaridades"
 
-#: lessons/languages/haskell.md:61
-msgctxt "s-1471dae9a8b3-0031"
+#: lessons/languages/haskell.md:67
+msgctxt "s-1471dae9a8b3-0035"
 msgid "**⟦CODE_0001⟧ is not enough**: it drops the crossing card. ⟦CODE_0002⟧ keeps both halves."
 msgstr "**⟦CODE_0001⟧ no basta**: descarta la tarjeta que cruza el tope. ⟦CODE_0002⟧ conserva ambas mitades."
 
-#: lessons/languages/haskell.md:62
-msgctxt "s-e271a99c512e-0032"
+#: lessons/languages/haskell.md:68
+msgctxt "s-e271a99c512e-0036"
 msgid "**Partial functions.** ⟦CODE_0001⟧, ⟦CODE_0002⟧ and ⟦CODE_0003⟧ crash on an empty list; neither program uses them."
 msgstr "**Funciones parciales.** ⟦CODE_0001⟧, ⟦CODE_0002⟧ y ⟦CODE_0003⟧ fallan con una lista vacía; ninguno de los dos programas las usa."
 
-#: lessons/languages/haskell.md:63
-msgctxt "s-4186515f58f9-0033"
+#: lessons/languages/haskell.md:69
+msgctxt "s-4186515f58f9-0037"
 msgid "**⟦CODE_0001⟧ vs ⟦CODE_0002⟧ vs ⟦CODE_0003⟧.** The generator wants exactly 64 unsigned bits, so ⟦CODE_0004⟧, whose wraparound is the feature."
 msgstr "**⟦CODE_0001⟧ frente a ⟦CODE_0002⟧ frente a ⟦CODE_0003⟧.** El generador necesita exactamente 64 bits sin signo, así que usa ⟦CODE_0004⟧, cuyo desbordamiento circular es la característica buscada."
 
-#: lessons/languages/haskell.md:64
-msgctxt "s-da61e83667dc-0034"
+#: lessons/languages/haskell.md:70
+msgctxt "s-da61e83667dc-0038"
 msgid "**No random package ships with GHC.** Both entries hand-roll a linear congruential generator (Knuth's MMIX constants), using the high bits."
 msgstr "**GHC no incluye un paquete de números aleatorios.** Ambas entradas construyen a mano un generador congruencial lineal (con las constantes MMIX de Knuth) y usan los bits altos."
 
-#: lessons/languages/haskell.md:65
-msgctxt "s-59eaa6a7ac25-0035"
+#: lessons/languages/haskell.md:71
+msgctxt "s-59eaa6a7ac25-0039"
 msgid "**⟦CODE_0001⟧-style surprises.** The weird entry turns Haskell's most notorious lazy-IO surprise into the algorithm."
 msgstr "**Sorpresas al estilo de ⟦CODE_0001⟧.** La entrada rara convierte en algoritmo la sorpresa más famosa de la entrada y salida perezosa de Haskell."
 
-#: lessons/languages/haskell.md:66
-msgctxt "s-accb92ce13f8-0036"
+#: lessons/languages/haskell.md:72
+msgctxt "s-accb92ce13f8-0040"
 msgid "**Style tools.** The source is laid out by hand in Ormolu style and compiles clean under ⟦CODE_0001⟧, but was *not* run through ⟦CODE_0002⟧ or ⟦CODE_0003⟧."
 msgstr "**Herramientas de estilo.** El código fuente está formateado a mano al estilo de Ormolu y compila sin problemas con ⟦CODE_0001⟧, pero *no* se ejecutó mediante ⟦CODE_0002⟧ ni ⟦CODE_0003⟧."
 
-#: lessons/languages/haskell.md:67
-msgctxt "s-c5fb6b0468be-0037"
+#: lessons/languages/haskell.md:73
+msgctxt "s-c5fb6b0468be-0041"
 msgid "**⟦CODE_0001⟧ as a constraint.** [⟦CODE_0002⟧](⟦DEST_0003⟧) bans ⟦CODE_0004⟧, requires ⟦CODE_0005⟧ and exactly one ⟦CODE_0006⟧."
 msgstr "**⟦CODE_0001⟧ como restricción.** [⟦CODE_0002⟧](⟦DEST_0003⟧) prohíbe ⟦CODE_0004⟧ y exige ⟦CODE_0005⟧ y exactamente un ⟦CODE_0006⟧."
 
-#: lessons/languages/haskell.md:69
-msgctxt "s-a6b58da9d4cd-0038"
+#: lessons/languages/haskell.md:75
+msgctxt "s-a6b58da9d4cd-0042"
 msgid "Weird next to boring"
 msgstr "Lo raro junto a lo aburrido"
 
-#: lessons/languages/haskell.md:71
-msgctxt "s-339d0c45ec05-0039"
+#: lessons/languages/haskell.md:77
+msgctxt "s-339d0c45ec05-0043"
 msgid "[⟦CODE_0001⟧](⟦DEST_0002⟧) is a pure function plus plumbing: easy to test, easy to reason about. [⟦CODE_0003⟧](⟦DEST_0004⟧) puts the effects inside the data structure. The weird version reveals something the idiomatic one hides: a lazy list is a *program waiting to be read*."
 msgstr "[⟦CODE_0001⟧](⟦DEST_0002⟧) es una función pura más cómo viaja el dato: es fácil de probar y razonar. [⟦CODE_0003⟧](⟦DEST_0004⟧) pone los efectos dentro de la estructura de datos. La versión rara revela algo que la idiomática oculta: una lista perezosa es un *programa que espera ser leído*."
 
-#: lessons/languages/haskell.md:73
-msgctxt "s-c08a852d0dbe-0040"
+#: lessons/languages/haskell.md:79
+msgctxt "s-c08a852d0dbe-0044"
 msgid "Under what circumstances would this terrible idea become reasonable?"
 msgstr "¿En qué circunstancias esta idea terrible se volvería razonable?"
 
-#: lessons/languages/haskell.md:75
-msgctxt "s-99de46342a4a-0041"
+#: lessons/languages/haskell.md:81
+msgctxt "s-99de46342a4a-0045"
 msgid "Inside a library that implements lazy streaming and has been carefully tested for ordering. Not in application code, where ⟦CODE_0001⟧, strict IO and streaming libraries give the same results without the surprises."
 msgstr "Dentro de una biblioteca que implementa el procesamiento perezoso de flujos y que se ha probado cuidadosamente para comprobar el orden. No en el código de aplicación, donde ⟦CODE_0001⟧, la entrada y salida estricta y las bibliotecas de procesamiento de flujos dan los mismos resultados sin sorpresas."
 
-#: lessons/languages/haskell.md:132
-msgctxt "s-ac0e260e97bf-0042"
+#: lessons/languages/haskell.md:138
+msgctxt "s-ac0e260e97bf-0046"
 msgid "Computer science behind this page"
 msgstr "Ciencias de la computación detrás de esta página"

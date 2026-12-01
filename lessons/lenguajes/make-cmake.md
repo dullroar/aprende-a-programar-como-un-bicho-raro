@@ -4,6 +4,12 @@ Entradas: [`src/make-gnu`](../../src/make-gnu/README.md) y [`src/cmake`](../../s
 
 Para una ruta de lectura avanzada con trazas y experimentos, consulta la [guía de estudio de Make y CMake](../guias-de-estudio/lenguajes/make-y-cmake.md).
 
+**Al terminar esta lección, podrás:**
+
+- Trazar cómo Make se reinicia cuando se rehace un makefile, y cómo los archivos que existen guardan el estado.
+- Explicar un grafo de compilación y una prueba de cadenas de texto de CMake como una computadora, y decir por qué "de ausente a presente" es una señal más segura que "modificado".
+- Nombrar el costo: archivos que deja atrás una ejecución abortada, la granularidad de las marcas de tiempo y los límites de las expresiones regulares de CMake.
+
 ## GNU Make
 
 ### Contempla la monstruosidad

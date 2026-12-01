@@ -6,6 +6,12 @@ Para una ruta de lectura avanzada con trazas y experimentos, consulta la [guía 
 
 APL tiene una página propia porque es la excepción de todo el repositorio. Todos los demás lenguajes de aquí se construyeron para *ejecutar* programas. APL nació como una forma de *describirlos*.
 
+**Al terminar esta lección, podrás:**
+
+- Leer la entrada ordinaria de APL como operaciones sobre arreglos completos y decir qué reemplaza a su bucle.
+- Explicar cómo una función que escribe a su sucesora guarda un programa como datos.
+- Nombrar los riesgos del código generado: el ámbito dinámico, un fallo estructural silencioso y `⍎` sobre texto ensamblado como forma de inyección.
+
 ## APL se pensó para la pizarra
 
 Kenneth Iverson ideó la notación a finales de la década de 1950. La publicó en *A Programming Language* (1962) para escribir algoritmos y, como es bien sabido, para especificar la arquitectura de las computadoras. Primero fue un **lenguaje de diseño**. Las implementaciones llegaron después, cuando la gente se dio cuenta de que la notación se podía ejecutar. Ese origen explica todo lo raro que tiene:

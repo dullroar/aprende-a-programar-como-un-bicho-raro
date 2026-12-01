@@ -4,12 +4,18 @@ Entradas: [`src/ed-weird`](../../src/ed-weird/README.md) (el búfer es la máqui
 
 Para un recorrido avanzado de lectura con trazas y experimentos, consulta la [guía de estudio de ed y Ex](../guias-de-estudio/lenguajes/ed-y-ex.md).
 
+**Al terminar esta lección, podrás:**
+
+- Trazar un script de ed o de Ex como una serie de reescrituras del búfer.
+- Explicar cómo las líneas de texto y las marcas sirven de estado, por ejemplo en un contador unario.
+- Explicar por qué un registro que ejecuta datos es `eval`, y por qué el script depende de las posiciones exactas de las líneas.
+
 ## Qué hace especial a ed
 
 | Característica | Qué enseña |
 | --- | --- |
 | Direcciones: `3`, `.`, `$`, `.-1`, `/re/` | Se llega a una línea por número, posición o patrón. Una dirección es una referencia a los datos, como un puntero o un índice. |
-| `s/re/text/` | La sustitución es una reescritura condicional. Si el patrón coincide, el texto cambia. Si no, no pasa nada. |
+| `s/re/text/` | La sustitución es una reescritura condicional. Si el patrón coincide, el texto cambia. Si no, `ed` informa de un error (`?`), que detiene un script. |
 | `g/re/command-list` | El comando global marca cada línea que coincide y luego ejecuta los comandos para cada una, en orden. Es el único bucle de ed. |
 | `t`, `m`, `j`, `d` | Copiar, mover, unir y borrar líneas completas: la forma en que ed construye y deshace datos. |
 | Sin aritmética ni variables | Los números deben escribirse como texto. En la entrada son filas de marcas. |

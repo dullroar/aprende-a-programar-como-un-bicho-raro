@@ -6,6 +6,12 @@ Para una ruta de lectura avanzada con trazas y experimentos, consulta la [guía 
 
 COBOL (1959) se creó para registros, totales e informes y se nota. Lo que lo hace especial es que mueve las reglas y las formas *fuera del procedimiento y hacia la descripción de los datos*. Lo que lo vuelve un campo rico en rarezas es su edad: es lo bastante viejo como para tener una característica, `ALTER`, que el estándar ya eliminó.
 
+**Al terminar esta lección, podrás:**
+
+- Trazar adónde va un `GO TO` en tiempo de ejecución después de que `ALTER` ha cambiado su destino.
+- Explicar el control guardado en el texto del programa como una continuación disfrazada.
+- Explicar por qué se eliminó `ALTER`: no puedes entender un párrafo leyéndolo; los depuradores muestran variables, no destinos de salto.
+
 ## Qué hace especial a COBOL
 
 | Característica | Dónde | Qué enseña |
@@ -123,11 +129,11 @@ Desde [`cobol-weird`](../../src/cobol-weird/README.md) ([sección original](../.
 ```mermaid
 stateDiagram-v2
     accTitle: cobol-weird: el destino de un solo GO TO es el bucle
-    accDescr: Un diagrama de estados. El estado es el destino actual del único GO TO del párrafo NEXT-CARD. Empieza como Meetings. Cada párrafo de categoría lo reescribe con ALTER para apuntar a la categoría siguiente, así que el ciclo es Meetings, Coding, Debugging, Learning y de nuevo Meetings. Cuando el campo de margen de dos dígitos se desborda, ON SIZE ERROR reescribe el destino a FINISH-RUN, que hace la confirmación de la transacción del script y se detiene.
-    state "Meetings" as M
-    state "Coding" as C
-    state "Debugging" as D
-    state "Learning" as L
+    accDescr: Un diagrama de estados. El estado es el destino actual del único GO TO del párrafo NEXT-CARD. Empieza como Reuniones. Cada párrafo de categoría lo reescribe con ALTER para apuntar a la categoría siguiente, así que el ciclo es Reuniones, Programación, Depuración, Aprendizaje y de nuevo Reuniones. Cuando el campo de margen de dos dígitos se desborda, ON SIZE ERROR reescribe el destino a FINISH-RUN, que hace la confirmación de la transacción del script y se detiene.
+    state "Reuniones" as M
+    state "Programación" as C
+    state "Depuración" as D
+    state "Aprendizaje" as L
     state "FINISH-RUN" as F
     state "El GO TO de NEXT-CARD salta a" as T {
         [*] --> M

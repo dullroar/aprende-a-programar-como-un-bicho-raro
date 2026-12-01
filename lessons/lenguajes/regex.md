@@ -8,6 +8,12 @@ Una expresión regular parece un patrón. Estas entradas la tratan como un **pro
 
 Este panorama compara cinco motores. El ejemplo de Perl examina el mecanismo en detalle y combina la explicación con el ejercicio.
 
+**Al terminar esta lección, podrás:**
+
+- Nombrar la característica que convierte cada uno de los cinco motores en una computadora (bloques de código, callouts, estados de salida, grupos de equilibrio, la reescritura de sed).
+- Explicar por qué la coincidencia "miente": el retroceso deshace el estado de `local`, pero no deshace la entrada ni la salida.
+- Explicar por qué un patrón que ejecuta código nunca debe venir de un desconocido, y por qué el retroceso catastrófico es el riesgo en producción (ReDoS).
+
 ## Qué hace especial a cada motor
 
 | Motor | El programa es... | Lo especial | Dónde |
