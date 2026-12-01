@@ -169,7 +169,7 @@ def parse_patch_registry(text: str) -> list[dict]:
         line = raw.rstrip()
         if not line.strip() or line.lstrip().startswith("#"):
             continue
-        m = re.match(r"^(- |  )([A-Za-z_]+):\s*(.*)$", line)
+        m = re.match(r"^(- |  )([A-Za-z_0-9]+):\s*(.*)$", line)
         if not m:
             raise LockError(f"{PATCHES} line {n} is malformed: {raw!r}")
         if m.group(1) == "- ":
@@ -181,9 +181,12 @@ def parse_patch_registry(text: str) -> list[dict]:
             val = val[1:-1]
         out[-1][m.group(2)] = val
     for e in out:
-        for k in ("file", "patch", "decision", "reason"):
+        for k in ("file", "patch", "decision", "reason", "english_sha256", "patched_sha256"):
             if not e.get(k):
                 raise LockError(f"{PATCHES}: an entry lacks `{k}` ({e.get('file', '?')})")
+        for k in ("english_sha256", "patched_sha256"):
+            if not re.fullmatch(r"[0-9a-f]{64}", e[k]):
+                raise LockError(f"{PATCHES}: `{k}` is not a sha256 hex digest ({e['file']})")
     return out
 
 
@@ -250,9 +253,14 @@ def apply_patch_strict(data: bytes, patch: str, path: str) -> bytes:
     return "".join(out).encode("utf-8")
 
 
+def clone_reachable(cfg: dict) -> bool:
+    clone, sha = cfg.get("english_clone_path"), cfg.get("english_commit")
+    return bool(clone and sha and os.path.isdir(clone))
+
+
 def english_blob(cfg: dict, path: str) -> bytes:
     clone, sha = cfg.get("english_clone_path"), cfg.get("english_commit")
-    if not clone or not sha or not os.path.isdir(clone):
+    if not clone_reachable(cfg):
         raise LockError(f"English clone not reachable (needed for the patch of {path})")
     # A pre-commit hook runs with GIT_DIR and GIT_INDEX_FILE set; they would point git at this repository.
     env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
@@ -274,6 +282,7 @@ def patched_expectations(root: str, entries: dict[str, str]) -> tuple[dict[str, 
     problems: list[str] = []
     cfg = inv.read_config(root)
     localizing = localizing_paths(root)
+    manifest = load_manifest(root)
     for e in parse_patch_registry(text):
         path = e["file"]
         ptext = _read(root, e["patch"])
@@ -283,9 +292,21 @@ def patched_expectations(root: str, entries: dict[str, str]) -> tuple[dict[str, 
             problems.append(f"PATCH-LOCALIZED  {path} (a family in localization cannot also be patched)")
         elif ptext is None:
             problems.append(f"PATCH-MISSING  {path} ({e['patch']} not found)")
+        elif manifest.get(path) != e["english_sha256"]:      # `entries` may already hold patched hashes
+            problems.append(f"PATCH-HASH  {path} (english_sha256 is not the manifest hash; refresh the entry)")
+        elif not clone_reachable(cfg):
+            # No English clone (for example a CI runner): trust the recorded hash of the patched file.
+            # The file must equal it byte for byte. A clone run proves that the hash is right.
+            exp[path] = e["patched_sha256"]
         else:
             try:
-                exp[path] = sha256_bytes(apply_patch_strict(english_blob(cfg, path), ptext, path))
+                english = english_blob(cfg, path)
+                if sha256_bytes(english) != e["english_sha256"]:
+                    raise LockError("english_sha256 is not the hash of the English file at the pin")
+                got = sha256_bytes(apply_patch_strict(english, ptext, path))
+                if got != e["patched_sha256"]:
+                    raise LockError("patched_sha256 is not the hash of the English file with the patch")
+                exp[path] = got
             except (LockError, UnicodeDecodeError) as err:
                 problems.append(f"PATCH-FAILS  {path} ({err}; refresh the patch)")
     return exp, problems

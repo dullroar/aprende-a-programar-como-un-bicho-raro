@@ -278,6 +278,11 @@ class TestSpanishWords(Base):
         self.assertEqual(sorted(self.en), sorted(self.es))
         for rel in self.en:
             a, b = self.en[rel].split("\n"), self.es[rel].split("\n")
+            if rel == "index.md":
+                # Declared difference (CR-21): the Spanish index files an entry under its noun, not its article ("El bucle" under B),
+                # so the letter groups differ. Count every line except the group headings (**B**) and the blank lines around them.
+                a, b = ([l for l in x if l.strip() and not re.fullmatch(r"\*\*\w\*\*", l.strip())] for x in (a, b))
+                a, b = list(a), list(b)
             self.assertEqual(len(a), len(b), rel)
             self.assertEqual([l.count(" | ") for l in a if l.startswith("|")], [l.count(" | ") for l in b if l.startswith("|")], rel)
 

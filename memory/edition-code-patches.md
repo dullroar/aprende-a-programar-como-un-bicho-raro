@@ -21,7 +21,9 @@ gist: "Read me when: a locked tooling script must behave differently from the En
 
 ## Format
 
-- Registry: `translation/edition-code-patches.yaml`. One entry has `file`, `patch`, `decision` and `reason`.
+- Registry: `translation/edition-code-patches.yaml`. One entry has `file`, `patch`, `decision`, `reason`, `english_sha256` and `patched_sha256`.
+- `english_sha256` is the hash of the English file at the pin. It must equal the manifest hash (else `PATCH-HASH`). `patched_sha256` is the hash of the file with the patch.
+- With an English clone, the lock applies the patch and checks both hashes. With no clone (a CI runner), the file must equal `patched_sha256`. Take both hashes from the file at the pin and from the patched file (`sha256sum`).
 - Patch: a git-style unified diff in `translation/edition-code-patches/`. One diff can hold hunks for more than one file. Each entry uses the hunks of its `file`.
 
 ## Commands

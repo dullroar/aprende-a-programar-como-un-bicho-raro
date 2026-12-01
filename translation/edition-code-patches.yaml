@@ -1,10 +1,15 @@
 # Declared patches of locked files (read by tools/lock_code.py).
 #
-# Format: a list. Each entry has four keys, all required, all on one line:
+# Format: a list. Each entry has six keys, all required, all on one line:
 #   file:     the locked file (English path, as in translation/locked-code.sha256)
 #   patch:    a unified diff under translation/edition-code-patches/ (git style, "+++ b/<file>")
 #   decision: where the owner or the plan manager decided the patch
 #   reason:   one English sentence
+#   english_sha256: sha256 of the English file at the pin (must equal the manifest hash)
+#   patched_sha256: sha256 of the English file with the patch applied
+#
+# With an English clone, the lock applies the patch and checks both hashes.
+# With no clone (a CI runner), the file must equal patched_sha256 byte for byte.
 #
 # Rule: a listed file passes the lock if and only if the pinned English file with the patch
 # applied equals the file byte for byte. The patch is applied in memory, hunk by hunk, with no fuzz.
@@ -15,7 +20,11 @@
   patch: translation/edition-code-patches/verifier-categories.patch
   decision: "plans/v4-es-2/steps/k04-edition-code-patches.md"
   reason: "The demo checker must accept the Spanish category names that the localized families print."
+  english_sha256: 3217f6c0cbabcf018665694704ee822ac83053f5d9644888149a810a0687333f
+  patched_sha256: e5de08a3fa5b059169b327d9b6fe567eb32009e6ccb052fe2873890820eceea7
 - file: lessons/tools/verify-exercises.sh
   patch: translation/edition-code-patches/verifier-categories.patch
   decision: "plans/v4-es-2/steps/k04-edition-code-patches.md"
   reason: "The exercise verifier must accept the Spanish category names that the localized families print."
+  english_sha256: 11bade076c3692c469159f22b3ffbc83a21f0b63878512d7f8d5dca3aa359819
+  patched_sha256: 24734b0468ef0d44590cf62d07dd33c796518e6b645f958db2f3c6ccb361c50e
