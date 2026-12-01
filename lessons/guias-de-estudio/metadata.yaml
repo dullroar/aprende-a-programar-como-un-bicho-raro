@@ -11,7 +11,7 @@ lang: es-419
 rights: "Copyright (c) 2026 Jim Lehmer y Ken Astl. Licencia MIT."
 toc: true
 toc-depth: 2
-date: 2026-11-30
+date: 2026-12-01
 # Un identificador fijo (un UUIDv5 de la dirección del repositorio en español más "/study-guides", calculado por repo_links.publication_uuid),
 # para que el EPUB no reciba uno al azar.
 identifier: "urn:uuid:09033379-b9bd-5efd-bc51-5ea66026f3b1"

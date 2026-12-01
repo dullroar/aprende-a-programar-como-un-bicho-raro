@@ -1,6 +1,6 @@
 ---
 id: b01-rebuild
-status: pending
+status: done
 depends_on: [c21-repo-front, h01-harvest, k01-ci-pdf-gate, k04-edition-code-patches]
 touches:
   - "*.pdf"
@@ -31,7 +31,7 @@ gate: test -s plans/v4-es-2/records/b01-rebuild.md && grep -q '^hashes-equal: ye
 agent: claude
 claimed_by: ""
 claimed_at: ""
-evidence: ""
+evidence: "2026-12-01: two Spanish builds gave the same six SHA-256 hashes; lint_pdf.py (BOOK_LANG=es) 0 errors; edition_checks, verify --fast pass. The pdf-release CI result is not known yet (no push). See records/b01-rebuild.md."
 ---
 # Build the three PDFs and the three EPUBs twice, compare the hashes and commit them
 

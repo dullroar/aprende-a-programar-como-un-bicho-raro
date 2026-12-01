@@ -112,6 +112,10 @@ NEW_DIAGRAM_KINDS = ("cross-language-state", "lazy-demand-trace", "transaction-b
 
 MIN_SECTION_WORDS = 15
 
+# Guides whose entries are all frozen: they print the English card categories (translation/localization-scope.yaml).
+FROZEN_CATEGORY_GUIDES = {"languages/csharp-linq-xaml-and-ports.md"}  # en-key
+SPANISH_TO_ENGLISH_CATEGORIES = {"Reuniones": "Meetings", "Programación": "Coding", "Depuración": "Debugging", "Aprendizaje": "Learning"}
+
 LANGUAGE_GUIDES = [
     "languages/csharp-linq-xaml-and-ports.md",
     "languages/cobol.md",
@@ -349,7 +353,12 @@ def check_guide(rel, text, repo=None):
     if "DEMO ONLY" not in text or SANDBOX_WORD not in low:
         add(f"must state the safety model: DEMO ONLY data and sandbox-first execution (the word '{SANDBOX_WORD}')")
     first_paragraph = re.split(r"\n\s*\n", shared.strip(), maxsplit=1)[0]
-    if " ".join(first_paragraph.split()) != SHARED_CHALLENGE.replace("#" + slug(CHALLENGE_HEADING) + ")", "#" + challenge_anchor(repo) + ")"):
+    expected = SHARED_CHALLENGE.replace("#" + slug(CHALLENGE_HEADING) + ")", "#" + challenge_anchor(repo) + ")")
+    if LANG == "es" and rel in FROZEN_CATEGORY_GUIDES:
+        # The entries of this guide print the English card categories (translation/localization-scope.yaml), so the guide names them too.
+        for spanish, english in SPANISH_TO_ENGLISH_CATEGORIES.items():
+            expected = expected.replace(f"`{spanish}`", f"`{english}`")
+    if " ".join(first_paragraph.split()) != expected:
         add(f'"{SECTIONS[S_CHALLENGE]}" must start with the standard paragraph, including the exactly 40 rule')
     if EXACT_FORTY not in shared:
         add(f"'{SECTIONS[S_CHALLENGE]}' must say that a total of exactly 40 continues")
