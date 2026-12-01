@@ -18,9 +18,9 @@ msgid "**40 challenges in 29 languages**"
 msgstr "**40 retos en 29 lenguajes**"
 
 #: README.md:6
-msgctxt "s-6cfd7025a1c2-0002"
-msgid "A series of responses to a code challenge that has morphed into a set of educational exercises about programming languages and how to think about programming languages. **New: [Learn Programming the Weird Way!](⟦DEST_0001⟧)**, a set of lessons built on these examples. The book is numbered from v3 on (v4 adds a picture of how every program runs, and a chapter on events): see [what each version added](⟦DEST_0002⟧)."
-msgstr "Una serie de respuestas a un reto de código que se transformó en un conjunto de ejercicios educativos sobre lenguajes de programación y sobre cómo pensar en ellos. **Nuevo: [*¡Aprende a programar como un bicho raro!*](⟦DEST_0001⟧)**, un conjunto de lecciones basadas en estos ejemplos. El libro se numera desde la v3 (la v4 añade una imagen de cómo se ejecuta cada programa y un capítulo sobre eventos): consulta [qué añadió cada versión](⟦DEST_0002⟧)."
+msgctxt "s-6979c9a0936b-0002"
+msgid "A series of responses to a code challenge that has morphed into a set of educational exercises about programming languages and how to think about programming languages. **New: [Learn Programming the Weird Way!](⟦DEST_0001⟧)**, a set of lessons built on these examples. The book is numbered from v3 on (v5 adds the aims, outcomes for every chapter and lesson, and a security strand; v4 added a picture of how every program runs, and a chapter on events): see [what each version added](⟦DEST_0002⟧). A Spanish edition is at [aprende-a-programar-como-un-bicho-raro](⟦DEST_0003⟧)."
+msgstr "Una serie de respuestas a un reto de código que se transformó en un conjunto de ejercicios educativos sobre lenguajes de programación y sobre cómo pensar en ellos. **Nuevo: [*¡Aprende a programar como un bicho raro!*](⟦DEST_0001⟧)**, un conjunto de lecciones basadas en estos ejemplos. El libro se numera desde la v3 (la v5 añade los objetivos, los resultados de cada capítulo y lección, y un eje de seguridad; la v4 añadió una imagen de cómo se ejecuta cada programa y un capítulo sobre eventos): consulta [qué añadió cada versión](⟦DEST_0002⟧). Hay una edición en español en [aprende-a-programar-como-un-bicho-raro](⟦DEST_0003⟧)."
 
 #: README.md:8
 msgctxt "s-5dbfb8e00b09-0003"
