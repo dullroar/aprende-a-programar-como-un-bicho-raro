@@ -159,7 +159,7 @@ msgstr "**Qué muestra:** ⟦CODE_0001⟧ tiene un solo bucle (el comando global
 #: src/ed-weird/README.md:75
 msgctxt "s-431262939da2-0029"
 msgid "**Why this mechanism matters:** the stop rule is a regex over the ledger (41 or more marks), and it runs *after* the card is written, so the crossing card is kept. The ⟦CODE_0001⟧ that it writes is a state that later cards read. It is the whole memory of \"we are over\"."
-msgstr "**Por qué importa este mecanismo:** la regla de parada es una expresión regular sobre el registro (41 marcas o más) y se ejecuta *después* de escribir la tarjeta, así que la tarjeta del cruce se conserva. ⟦CODE_0001⟧, que la regla escribe, es un estado que leen las tarjetas posteriores. Es toda la memoria de \"estamos por encima\"."
+msgstr "**Por qué importa este mecanismo:** la regla de parada es una expresión regular sobre el registro (41 marcas o más) y se ejecuta *después* de escribir la tarjeta, así que la tarjeta del cruce se conserva. ⟦CODE_0001⟧, que la regla escribe, es un estado que leen las tarjetas posteriores. Es toda la memoria de \"ya pasamos del tope\"."
 
 #: src/ed-weird/README.md:77
 msgctxt "s-7f97d965b4c0-0030"

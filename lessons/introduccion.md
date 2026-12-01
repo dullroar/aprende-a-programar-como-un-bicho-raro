@@ -96,9 +96,9 @@ Empareja cada programa raro con la versión pequeña e idiomática del mismo com
 
 ## Tres puertas de entrada
 
-- **Por concepto de informática**, si quieres ver primero la teoría: [informática](informatica/README.md). Cada idea incluye una explicación breve de por qué existe, por qué la usa la gente, cuándo encaja y cuándo no, con enlaces a Wikipedia y a otras fuentes duraderas de libre reutilización.
-- **Por lenguaje**, si quieres profundizar en el que usas: [lenguajes](lenguajes/README.md).
-- **Por mecanismo**, si quieres explorar una forma poco familiar de computar: [patrones](patrones.md). Un lector que llega por C# puede encontrarse con la evaluación perezosa de Haskell y darse cuenta de que ambos lenguajes plantean la misma pregunta: *¿cuándo se ejecuta realmente el cálculo?* Quien llega por `ALTER`, de COBOL, se encuentra con la maquinaria de reinicio de Make y los registros de expresiones regulares de CMake, que son otras formas de mantener el estado de control fuera de las variables ordinarias. Esa polinización cruzada es la idea central.
+- **Por concepto de informática**, si quieres ver primero la teoría: consulta [la sección de informática](informatica/README.md). Cada idea incluye una explicación breve de por qué existe, por qué la usa la gente, cuándo encaja y cuándo no, con enlaces a Wikipedia y a otras fuentes duraderas de libre reutilización.
+- **Por lenguaje**, si quieres profundizar en el que usas: consulta [la sección de lenguajes](lenguajes/README.md).
+- **Por mecanismo**, si quieres explorar una forma poco familiar de computar: consulta [la sección de patrones](patrones.md). Un lector que llega por C# puede encontrarse con la evaluación perezosa de Haskell y darse cuenta de que ambos lenguajes plantean la misma pregunta: *¿cuándo se ejecuta realmente el cálculo?* Quien llega por `ALTER`, de COBOL, se encuentra con la maquinaria de reinicio de Make y los registros de expresiones regulares de CMake, que son otras formas de mantener el estado de control fuera de las variables ordinarias. Esa polinización cruzada es la idea central.
 
 Luego consulta los [objetivos](objetivos.md), lo que se [superó](problemas-superados.md), lo que sigue [bloqueado](problemas-bloqueantes.md) y los [ejercicios](exercises.md).
 

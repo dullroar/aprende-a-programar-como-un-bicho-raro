@@ -380,7 +380,7 @@ msgstr "Solo UTC; el calendario es válido hasta 2134."
 #: lessons/blocking-problems.md:104
 msgctxt "s-0e2490c8d2a8-0074"
 msgid "A crashed run leaves ⟦CODE_0001⟧ behind and the next ⟦CODE_0002⟧ refuses until ⟦CODE_0003⟧."
-msgstr "Una ejecución que falla deja ⟦CODE_0001⟧ y la siguiente ⟦CODE_0002⟧ se niega a continuar hasta que ⟦CODE_0003⟧."
+msgstr "Una ejecución que falla deja ⟦CODE_0001⟧ y el siguiente ⟦CODE_0002⟧ se niega a continuar hasta que se ejecute ⟦CODE_0003⟧."
 
 #: lessons/blocking-problems.md:105
 msgctxt "s-4d6c3845a08a-0075"

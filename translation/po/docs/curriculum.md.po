@@ -642,7 +642,7 @@ msgstr "⟦SEP_0001⟧ Parte ⟦SEP_0002⟧ Cuándo ⟦SEP_0003⟧ Peso ⟦SEP_0
 #: docs/curriculum.md:179
 msgctxt "s-04c90b721e60-0122"
 msgid "⟦SEP_0001⟧ Prediction log: one prediction, one run and one evidence answer each week ⟦SEP_0002⟧ Weeks 1 to 15 ⟦SEP_0003⟧ 30% ⟦SEP_0004⟧"
-msgstr "⟦SEP_0001⟧ Bitácora de predicciones: una predicción, una ejecución y una respuesta con evidencia cada semana ⟦SEP_0002⟧ Semanas de 1 a 15 ⟦SEP_0003⟧ 30 % ⟦SEP_0004⟧"
+msgstr "⟦SEP_0001⟧ Bitácora de predicciones: una predicción, una ejecución y una respuesta con evidencia cada semana ⟦SEP_0002⟧ Semanas 1 a 15 ⟦SEP_0003⟧ 30 % ⟦SEP_0004⟧"
 
 #: docs/curriculum.md:180
 msgctxt "s-d91cc2e2d067-0123"

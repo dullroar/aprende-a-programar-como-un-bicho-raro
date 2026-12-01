@@ -8,7 +8,7 @@ Para una ruta de lectura avanzada con trazas y experimentos, consulta la [guía 
 
 - Trazar qué métodos se ejecutan en una llamada, con la lista de precedencia de clases como bucle y `OR` como regla de parada.
 - Explicar la combinación de métodos como un flujo de control que depende del orden de las definiciones de clases.
-- Nombrar el costo: un flujo de control que nada cerca de la llamada muestra, y un límite que forma parte del diseño de la clase.
+- Nombrar el costo: un flujo de control que no se ve cerca de la llamada, y un límite que forma parte del diseño de la clase.
 
 ## Qué hace especial a Common Lisp
 

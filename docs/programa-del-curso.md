@@ -178,7 +178,7 @@ La seguridad no es una unidad aparte. Recorre todo el curso. Cada fila de abajo 
 
 | Parte | Cuándo | Peso |
 | --- | --- | --- |
-| Bitácora de predicciones: una predicción, una ejecución y una respuesta con evidencia cada semana | Semanas de 1 a 15 | 30 % |
+| Bitácora de predicciones: una predicción, una ejecución y una respuesta con evidencia cada semana | Semanas 1 a 15 | 30 % |
 | Examen parcial: haz la traza y la predicción de una entrada que no has visto, y luego prueba la predicción | Semana 8 | 20 % |
 | Proyecto final: adapta el reto a un lenguaje nuevo o demuestra una afirmación del README con una prueba que pueda fallar | Semana 16 | 40 % |
 | Revisión por pares: lee el proyecto final de un compañero como un adversario e informa qué puede causar | Semana 16 | 10 % |

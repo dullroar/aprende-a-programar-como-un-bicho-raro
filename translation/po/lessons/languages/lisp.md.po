@@ -40,7 +40,7 @@ msgstr "Explicar la combinación de métodos como un flujo de control que depend
 #: lessons/languages/lisp.md:11
 msgctxt "s-25e7b7a5553c-0006"
 msgid "Name the cost: control flow that nothing near the call shows, and a limit that is part of the class design."
-msgstr "Nombrar el costo: un flujo de control que nada cerca de la llamada muestra, y un límite que forma parte del diseño de la clase."
+msgstr "Nombrar el costo: un flujo de control que no se ve cerca de la llamada, y un límite que forma parte del diseño de la clase."
 
 #: lessons/languages/lisp.md:13
 msgctxt "s-8fc9e744fe23-0007"

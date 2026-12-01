@@ -101,7 +101,7 @@ Las entradas de script de Linux comparten una forma de reporte (filas, un total 
 
 - Se necesita un intérprete de comandos (*shell*) para `mkdir -p`, `sqlite3`, `rm` y el no-op `@:`; en Make puro no hay forma de crear un directorio ni un archivo SQLite.
 - Solo UTC; el calendario es válido hasta 2134.
-- Una ejecución que falla deja `.tc-*.mk` y la siguiente `make` se niega a continuar hasta que `make clean`.
+- Una ejecución que falla deja `.tc-*.mk` y el siguiente `make` se niega a continuar hasta que se ejecute `make clean`.
 - Solo Linux: la detección del reloj, de la entropía y de la terminal lee `/proc`.
 - El cuadro emergente de Windows Terminal necesita `wt.exe`.
 

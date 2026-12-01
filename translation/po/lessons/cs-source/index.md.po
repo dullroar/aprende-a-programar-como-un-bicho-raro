@@ -10,7 +10,7 @@ msgstr ""
 #: lessons/cs-source/index.md:1
 msgctxt "s-039474a2967d-0000"
 msgid "Most computing books teach you *a language*. This part teaches you the *ideas* that the languages share. Each idea gets a short, plain explanation: why it exists, why people use it, when it is a good choice and when it is not. Then you see which entries in this repository use it, and you can go and read the code."
-msgstr "La mayoría de los libros de informática te enseñan *un lenguaje*. Esta parte te enseña las *ideas* que comparten los lenguajes. Para cada idea hay una explicación breve y sencilla. Verás por qué existe, por qué se usa y cuándo conviene usarla. También verás cuándo no conviene. Luego verás qué entradas de este repositorio usan esa idea y podrás leer el código."
+msgstr "La mayoría de los libros de informática te enseñan *un lenguaje*. Esta parte te enseña las *ideas* que comparten los lenguajes. Cada idea tiene una explicación breve: por qué existe, para qué se usa, cuándo conviene y cuándo no. Después ves qué entradas del repositorio la usan y puedes leer su código."
 
 #: lessons/cs-source/index.md:3
 msgctxt "s-499fe1efa6a6-0001"
