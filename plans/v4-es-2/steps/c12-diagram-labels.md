@@ -1,6 +1,6 @@
 ---
 id: c12-diagram-labels
-status: pending
+status: done
 depends_on: [c11-exercises-verify]
 touches:
   - src/*/README.md
@@ -21,9 +21,9 @@ lane: none
 gate: python3 -I tools/edition_checks.py --only E10 && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
 tier: light
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: claude sonnet
+claimed_at: "2026-12-01T13:51:34Z"
+evidence: gate passed 2026-12-01 (driver-verified)
 ---
 # One form for decision labels and terms in diagrams
 

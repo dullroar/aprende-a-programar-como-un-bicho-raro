@@ -95,7 +95,7 @@ flowchart TD
     accTitle: forth: un solo bucle begin until sobre una palabra llamada card
     accDescr: Un diagrama de flujo. La palabra main hace la preparación: abre una tubería a sqlite3 y escribe el esquema. La palabra run es un bucle begin until. Cada pasada ejecuta card, que extrae las horas, las suma a la variable total, incrementa el conteo de tarjetas, imprime la fila y envía el INSERT por la tubería. Después, over-40? deja una bandera en la pila y until la consume. Si la bandera es falsa, el bucle se repite. Si es verdadera, run termina, y main confirma la transacción, cierra la tubería e informa.
     A["main: abre la tubería a sqlite3, escribe el esquema"] --> B["run: begin"]
-    B --> C["card: extraer horas, sumar al total, incrementar tarjetas"]
+    B --> C["card: extrae las horas, las suma al total, incrementa las tarjetas"]
     C --> D["Imprime la fila; envía el INSERT por la tubería"]
     D --> E{{"over-40? deja una bandera; until la consume"}}
     E -->|false| B
@@ -113,13 +113,13 @@ Desde [`forth-weird`](../../src/forth-weird/README.md) ([sección original](../.
 ```mermaid
 flowchart TD
     accTitle: forth-weird: el intérprete de texto vuelve a leer las mismas palabras
-    accDescr: Un diagrama de flujo. El intérprete de texto de Forth lee una línea: cero cero, luego at-in fetch, luego step y luego rewind-question. Cero cero apila el número de tarjeta y el total. At-in fetch apila la posición de análisis, que es el ancla. La palabra step ejecuta una tarjeta con el ancla guardada en la pila de retorno. La palabra rewind-question crea una bandera: menos uno mientras el total no pasa de 40 y cero en cualquier otro caso. Combina la bandera con la distancia de regreso al ancla y suma el resultado a la posición de análisis. Si la bandera era verdadera, la posición de análisis vuelve al ancla y el intérprete lee step otra vez. Si era falsa, la posición de análisis no cambia y el intérprete sigue con drop, commit y report.
+    accDescr: Un diagrama de flujo. El intérprete de texto de Forth lee una línea: cero cero, luego at-in fetch, luego step y luego rewind-question. Cero cero apila el número de tarjeta y el total. At-in fetch apila la posición de lectura, que es el ancla. La palabra step ejecuta una tarjeta con el ancla guardada en la pila de retorno. La palabra rewind-question crea una bandera: menos uno mientras el total no pasa de 40 y cero en cualquier otro caso. Combina la bandera con la distancia de regreso al ancla y suma el resultado a la posición de lectura. Si la bandera era verdadera, la posición de lectura vuelve al ancla y el intérprete lee step otra vez. Si era falsa, la posición de lectura no cambia y el intérprete sigue con drop, commit y report.
     A["El intérprete lee: 0 0 #gt;in @ — la pila contiene n, el total y el ancla"] --> B["El intérprete lee la palabra step: ejecuta una tarjeta y mantiene el ancla en la pila de retorno"]
     B --> C["El intérprete lee rewind?: la bandera es -1 mientras el total no pasa de 40; en otro caso, es 0"]
-    C --> D["Distancia de vuelta al ancla Y bandera, sumada a la posición de análisis #gt;in"]
-    D --> E{{"¿Volvió la posición de análisis al ancla?"}}
-    E -->|"sí: la bandera valía -1"| B
-    E -->|"no: la bandera era 0"| F["El intérprete sigue leyendo: suelta el ancla, confirma la transacción e informa"]
+    C --> D["Distancia de vuelta al ancla combinada con la bandera, sumada a la posición de lectura #gt;in"]
+    D --> E{{"¿Volvió la posición de lectura al ancla?"}}
+    E -->|"Sí: la bandera valía -1"| B
+    E -->|"No: la bandera era 0"| F["El intérprete sigue leyendo: suelta el ancla, confirma la transacción e informa"]
 ```
 
 **Qué muestra:** el bucle es el intérprete de texto, el bucle que nunca ves y el salto es un cambio en `>in`, el número que indica hasta dónde ha leído. Asignar un valor anterior a `>in` hace que el intérprete lea otra vez las mismas palabras. No existe `if`: una bandera de Forth es `-1` o `0`, así que `AND` convierte la distancia en sí misma o en nada.

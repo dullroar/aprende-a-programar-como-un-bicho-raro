@@ -103,7 +103,7 @@ msgstr "¿El total, una lista de x palabras, es de 40 o menos?"
 #: src/make-gnu/README.md:55
 msgctxt "s-8a798890fe93-0017"
 msgid "yes"
-msgstr "sí"
+msgstr "Sí"
 
 #: src/make-gnu/README.md:55
 msgctxt "s-8579aa1da0b3-0018"

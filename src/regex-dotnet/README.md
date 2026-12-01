@@ -59,7 +59,7 @@ flowchart TD
     A["Anfitrión: sortea cinco conteos de horas y los escribe como una cinta de letras a"] --> B["Una sola coincidencia de Regex se ejecuta sobre la cinta"]
     B --> C["Empuja 41 capturas vacías al grupo b: el presupuesto"]
     C --> D{{"¿La pila del presupuesto no está vacía?"}}
-    D -->|sí| E["Selector de categoría: la primera bandera que aún no está activada indica la categoría"]
+    D -->|Sí| E["Selector de categoría: la primera bandera que aún no está activada indica la categoría"]
     E --> F["Busca de 10 a 19 horas (letras *a*): cada una extrae un token de presupuesto si queda alguno y apila uno en la pila total s"]
     F --> D
     D -->|"no: un lookahead que falla hace fallar la pasada"| G["El bucle de la estrella termina y la coincidencia tiene éxito"]

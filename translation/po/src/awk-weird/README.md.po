@@ -120,12 +120,12 @@ msgstr "Última regla: ¿t ≥ 41?"
 #: src/awk-weird/README.md:66
 msgctxt "s-9390298f3fb0-0022"
 msgid "no"
-msgstr "no"
+msgstr "No"
 
 #: src/awk-weird/README.md:67
 msgctxt "s-8a798890fe93-0023"
 msgid "yes"
-msgstr "sí"
+msgstr "Sí"
 
 #: src/awk-weird/README.md:67
 msgctxt "s-53eb0518e2ae-0024"

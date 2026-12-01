@@ -105,7 +105,7 @@ msgstr "Condición: ¿LINQ Sum <= 40 y MoveNext()?"
 #: src/ModernChallenge1/README.md:53
 msgctxt "s-b5bea41b6c62-0019"
 msgid "true"
-msgstr "true"
+msgstr "Sí"
 
 #: src/ModernChallenge1/README.md:53
 msgctxt "s-f4bc948d685c-0020"
@@ -125,7 +125,7 @@ msgstr "Hilo: Mutex.WaitOne, SaveChanges mediante MethodInfo.Invoke, ReleaseMute
 #: src/ModernChallenge1/README.md:57
 msgctxt "s-fcbcf165908d-0023"
 msgid "false"
-msgstr "false"
+msgstr "No"
 
 #: src/ModernChallenge1/README.md:57
 msgctxt "s-6fd9115565f9-0024"

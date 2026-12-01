@@ -277,7 +277,7 @@ msgstr "¿La pila del presupuesto no está vacía?"
 #: lessons/study-guides/languages/regex-engines-and-sed.md:97
 msgctxt "s-8a798890fe93-0051"
 msgid "yes"
-msgstr "sí"
+msgstr "Sí"
 
 #: lessons/study-guides/languages/regex-engines-and-sed.md:97
 msgctxt "s-47c80c5e4327-0052"
@@ -332,7 +332,7 @@ msgstr "entrada: ¿41 o más marcas # en el total o no quedan categorías?"
 #: lessons/study-guides/languages/regex-engines-and-sed.md:113
 msgctxt "s-9390298f3fb0-0062"
 msgid "no"
-msgstr "no"
+msgstr "No"
 
 #: lessons/study-guides/languages/regex-engines-and-sed.md:113
 msgctxt "s-913eba0e8d44-0063"
@@ -357,7 +357,7 @@ msgstr "dec y row: convierte a decimal, imprime la fila y escribe INSERT en el d
 #: lessons/study-guides/languages/regex-engines-and-sed.md:118
 msgctxt "s-8a798890fe93-0067"
 msgid "yes"
-msgstr "sí"
+msgstr "Sí"
 
 #: lessons/study-guides/languages/regex-engines-and-sed.md:118
 msgctxt "s-beaf167a0297-0068"

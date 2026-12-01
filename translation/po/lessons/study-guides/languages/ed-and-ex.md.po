@@ -187,7 +187,7 @@ msgstr "g: ¿hay otra línea de tarjeta que visitar?"
 #: lessons/study-guides/languages/ed-and-ex.md:70
 msgctxt "s-8a798890fe93-0033"
 msgid "yes"
-msgstr "sí"
+msgstr "Sí"
 
 #: lessons/study-guides/languages/ed-and-ex.md:70
 msgctxt "s-c6b220102685-0034"
@@ -202,7 +202,7 @@ msgstr "Sustituciones con guarda: 41 o más marcas convierten la barra en !, una
 #: lessons/study-guides/languages/ed-and-ex.md:73
 msgctxt "s-9390298f3fb0-0036"
 msgid "no"
-msgstr "no"
+msgstr "No"
 
 #: lessons/study-guides/languages/ed-and-ex.md:73
 msgctxt "s-e58053964608-0037"

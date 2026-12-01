@@ -94,7 +94,7 @@ flowchart TD
     A["Anfitrión: sortea cinco conteos de horas y los escribe como una cinta de letras a"] --> B["Una sola coincidencia de Regex se ejecuta sobre la cinta"]
     B --> C["Empuja 41 capturas vacías al grupo b: el presupuesto"]
     C --> D{{"¿La pila del presupuesto no está vacía?"}}
-    D -->|sí| E["Selector de categoría: la primera bandera que aún no está activada indica la categoría"]
+    D -->|Sí| E["Selector de categoría: la primera bandera que aún no está activada indica la categoría"]
     E --> F["Busca de 10 a 19 horas (letras *a*): cada una extrae un token de presupuesto si queda alguno y apila uno en la pila total s"]
     F --> D
     D -->|"no: un lookahead que falla hace fallar la pasada"| G["El bucle de la estrella termina y la coincidencia tiene éxito"]
@@ -110,12 +110,12 @@ flowchart TD
     accTitle: regex-sed: una línea de texto, reescrita por sustituciones con etiquetas y saltos
     accDescr: Un diagrama de flujo. sed lee una línea de cinta y la reescribe para formar el estado del programa. En la etiqueta de entrada entry, dos pruebas de dirección deciden si saltar a done: el total tiene cuarenta y una marcas de conteo o más, o no quedan categorías. Si ninguna se cumple, la siguiente categoría pasa a la posición actual. En draw, las sustituciones reescriben un registro de desplazamiento de 16 bits en la línea hasta que hay un dígito disponible. El dígito se convierte en marcas de conteo que se suman al total. La etiqueta dec reescribe las marcas en decimal. En la etiqueta row, sed imprime la fila y escribe un INSERT en el descriptor de archivo 3. El control vuelve a la etiqueta entry. En done, sed imprime el resumen y escribe COMMIT en el descriptor de archivo 3. En una terminal, una coincidencia con retroceso catastrófico hace de reloj para el pulso. Luego sed termina a propósito con estado de salida 1.
     A["Lee la línea de la cinta y reescríbela en el estado del programa"] --> B{{"entrada: ¿41 o más marcas # en el total o no quedan categorías?"}}
-    B -->|no| C["Mueve la siguiente categoría a la ranura actual"]
+    B -->|No| C["Mueve la siguiente categoría a la ranura actual"]
     C --> D["draw y step: reescribe el registro de desplazamiento de 16 bits hasta que salga un dígito"]
     D --> E["Convierte el dígito en marcas y añádelas al total"]
     E --> F["dec y row: convierte a decimal, imprime la fila y escribe INSERT en el descriptor 3"]
     F --> B
-    B -->|sí| G["done: imprime el resumen y escribe COMMIT en el descriptor 3"]
+    B -->|Sí| G["done: imprime el resumen y escribe COMMIT en el descriptor 3"]
     G --> H["En terminal: pulso al ritmo del retroceso de una expresión regular"]
     H --> I["Q1: sed termina a propósito con estado 1. sqlite3 lee el descriptor 3"]
 ```

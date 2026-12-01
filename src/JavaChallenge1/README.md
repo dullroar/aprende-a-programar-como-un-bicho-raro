@@ -81,11 +81,11 @@ flowchart TD
     accTitle: JavaChallenge1: una sentencia for cuya rama falsa abre un cuadro de diálogo modal
     accDescr: Un diagrama de flujo. El inicializador construye un objeto anónimo con el contexto de Spring, el repositorio, las horas, un iterador de categorías y un cerrojo. La condición es verdadera mientras el total no pasa de 40 y queda una categoría. Entonces se ejecuta el cuerpo vacío y la actualización adquiere el bloqueo, suma horas, prepara una tarjeta, libera el bloqueo e inicia un hilo que guarda mediante reflexión. Cuando la condición es falsa, la rama else construye un diálogo de Swing a partir de XML de Spring en tiempo de ejecución y lo muestra. El diálogo modal bloquea mientras un bean Timer desvanece gradualmente los colores de la etiqueta. Cuando se cierra, Double.isNaN convierte el resultado en false y el for termina.
     A["Inicializador: la clase anónima contiene el contexto de Spring, el repositorio, las horas, las categorías y el cerrojo"] --> B{{"Condición: ¿total <= 40 y categories.hasNext()?"}}
-    B -->|true| C["Cuerpo vacío"]
+    B -->|Sí| C["Cuerpo vacío"]
     C --> D["Actualización: bloquea, suma horas, deja una tarjeta en preparación, desbloquea e inicia un hilo"]
     D --> B
     D -.-> T["Hilo: saveAll mediante ReflectionUtils"]
-    B -->|false| E["Rama else: construye un diálogo Swing a partir de XML de Spring en tiempo de ejecución"]
+    B -->|No| E["Rama else: construye un diálogo Swing a partir de XML de Spring en tiempo de ejecución"]
     E --> F["setVisible bloquea mientras un bean Timer desvanece los colores"]
     F --> G["El diálogo se cierra: Double.isNaN convierte el resultado en false"]
 ```

@@ -155,7 +155,7 @@ msgstr "Condición: total <= 40 y ¿quedan categorías?"
 #: src/GoChallenge1/README.md:73
 msgctxt "s-b5bea41b6c62-0029"
 msgid "true"
-msgstr "true"
+msgstr "Sí"
 
 #: src/GoChallenge1/README.md:73
 msgctxt "s-f4bc948d685c-0030"
@@ -180,7 +180,7 @@ msgstr "Goroutine: Lock, SaveAll por reflexión, Unlock"
 #: src/GoChallenge1/README.md:77
 msgctxt "s-fcbcf165908d-0034"
 msgid "false"
-msgstr "false"
+msgstr "No"
 
 #: src/GoChallenge1/README.md:77
 msgctxt "s-0ae38482b3d1-0035"

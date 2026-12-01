@@ -177,7 +177,7 @@ msgstr "Condición: ¿reduce sum <= 40?"
 #: lessons/study-guides/languages/javascript.md:69
 msgctxt "s-b5bea41b6c62-0031"
 msgid "true"
-msgstr "true"
+msgstr "Sí"
 
 #: lessons/study-guides/languages/javascript.md:69
 msgctxt "s-f4bc948d685c-0032"
@@ -192,7 +192,7 @@ msgstr "Iterador, operador coma: agrega las horas, inserta la tarjeta"
 #: lessons/study-guides/languages/javascript.md:72
 msgctxt "s-fcbcf165908d-0034"
 msgid "false"
-msgstr "false"
+msgstr "No"
 
 #: lessons/study-guides/languages/javascript.md:72
 msgctxt "s-c7a60aae2cb0-0035"

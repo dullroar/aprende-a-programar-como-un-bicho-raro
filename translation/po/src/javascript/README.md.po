@@ -114,7 +114,7 @@ msgstr "Condición: ¿reduce sum <= 40?"
 #: src/javascript/README.md:71
 msgctxt "s-b5bea41b6c62-0020"
 msgid "true"
-msgstr "true"
+msgstr "Sí"
 
 #: src/javascript/README.md:71
 msgctxt "s-f4bc948d685c-0021"
@@ -129,7 +129,7 @@ msgstr "Iterador, operador coma: agrega las horas, inserta la tarjeta"
 #: src/javascript/README.md:74
 msgctxt "s-fcbcf165908d-0023"
 msgid "false"
-msgstr "false"
+msgstr "No"
 
 #: src/javascript/README.md:74
 msgctxt "s-c7a60aae2cb0-0024"

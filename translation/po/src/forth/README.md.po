@@ -90,7 +90,7 @@ msgstr "run: begin"
 #: src/forth/README.md:50
 msgctxt "s-ccd5a5faa5d1-0016"
 msgid "card: draw hours, add to total, bump cards"
-msgstr "card: extraer horas, sumar al total, incrementar tarjetas"
+msgstr "card: extrae las horas, las suma al total, incrementa las tarjetas"
 
 #: src/forth/README.md:51
 msgctxt "s-5f6983f484cf-0017"

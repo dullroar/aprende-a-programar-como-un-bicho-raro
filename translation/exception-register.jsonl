@@ -607,3 +607,4 @@
 {"id":"EXC-607","segment":"s-69e1769bdaaa-0027","invariant":"I7","reason":"'builds and shows the window' is a verb (crea, to create), not the noun 'build' (compilación).","task":"u01-repin"}
 {"id":"EXC-608","segment":"s-2294b559dc19-0033","invariant":"I7","reason":"'builds every piece of state' is a verb (construye, to create), not the noun 'build' (compilación).","task":"u01-repin"}
 {"id":"EXC-609","segment":"s-71f49b5cd391-0013","invariant":"I7","reason":"The word registro belongs to the approved phrase sistema real de registro de horas (decision D01 term list), not to the glossary term entry. The English text says time-reporting system, so the glossary check is wrong for this segment.","task":"c08-terms"}
+{"id":"EXC-610","segment":"s-3c9181f9ae34-0102","invariant":"I7","reason":"The quoted text is a literal string that the Java program prints in its window. It stays in English like program output.","task":"c12-diagram-labels"}

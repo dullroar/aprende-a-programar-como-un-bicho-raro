@@ -139,7 +139,7 @@ msgstr "Revisión de la semana 16: ¿puede un desconocido⟦HTML_0001⟧reproduc
 #: docs/curriculum.md:40
 msgctxt "s-8a798890fe93-0023"
 msgid "yes"
-msgstr "sí"
+msgstr "Sí"
 
 #: docs/curriculum.md:40
 msgctxt "s-f82af9d19e05-0024"
@@ -149,12 +149,12 @@ msgstr "Confirma y detente"
 #: docs/curriculum.md:41
 msgctxt "s-c842f080c371-0025"
 msgid "no, first pass:⟦HTML_0001⟧read your own work⟦HTML_0002⟧as the adversary"
-msgstr "no, primera pasada:⟦HTML_0001⟧lee tu propio trabajo⟦HTML_0002⟧como lo haría un adversario"
+msgstr "No, primera pasada:⟦HTML_0001⟧lee tu propio trabajo⟦HTML_0002⟧como lo haría un adversario"
 
 #: docs/curriculum.md:42
 msgctxt "s-23d02f397c8a-0026"
 msgid "no, second pass"
-msgstr "no, segunda pasada"
+msgstr "No, segunda pasada"
 
 #: docs/curriculum.md:42
 msgctxt "s-1b89dc0606be-0027"

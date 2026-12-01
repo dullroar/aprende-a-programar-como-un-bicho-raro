@@ -95,7 +95,7 @@ msgstr "forth-weird: el intérprete de texto vuelve a leer las mismas palabras"
 #: src/forth-weird/README.md:57
 msgctxt "s-0c4427c0641f-0017"
 msgid "A flowchart. The Forth text interpreter reads one line: zero zero, then at-in fetch, then step, then rewind-question. Zero zero pushes the card number and the total. At-in fetch pushes the parse position, which is the anchor. The word step runs one card with the anchor kept on the return stack. The word rewind-question makes a flag, minus one while the total is 40 or less, and zero otherwise. It combines the flag with the distance back to the anchor, and adds that to the parse position. If the flag was true, the parse position is back at the anchor, so the interpreter reads step again. If it was false, the parse position is unchanged, and the interpreter goes on to drop, commit and report."
-msgstr "Un diagrama de flujo. El intérprete de texto de Forth lee una línea: cero cero, luego at-in fetch, luego step y luego rewind-question. Cero cero apila el número de tarjeta y el total. At-in fetch apila la posición de análisis, que es el ancla. La palabra step ejecuta una tarjeta con el ancla guardada en la pila de retorno. La palabra rewind-question crea una bandera: menos uno mientras el total no pasa de 40 y cero en cualquier otro caso. Combina la bandera con la distancia de regreso al ancla y suma el resultado a la posición de análisis. Si la bandera era verdadera, la posición de análisis vuelve al ancla y el intérprete lee step otra vez. Si era falsa, la posición de análisis no cambia y el intérprete sigue con drop, commit y report."
+msgstr "Un diagrama de flujo. El intérprete de texto de Forth lee una línea: cero cero, luego at-in fetch, luego step y luego rewind-question. Cero cero apila el número de tarjeta y el total. At-in fetch apila la posición de lectura, que es el ancla. La palabra step ejecuta una tarjeta con el ancla guardada en la pila de retorno. La palabra rewind-question crea una bandera: menos uno mientras el total no pasa de 40 y cero en cualquier otro caso. Combina la bandera con la distancia de regreso al ancla y suma el resultado a la posición de lectura. Si la bandera era verdadera, la posición de lectura vuelve al ancla y el intérprete lee step otra vez. Si era falsa, la posición de lectura no cambia y el intérprete sigue con drop, commit y report."
 
 #: src/forth-weird/README.md:58
 msgctxt "s-cd09c7687d9b-0018"
@@ -115,22 +115,22 @@ msgstr "El intérprete lee rewind?: la bandera es -1 mientras el total no pasa d
 #: src/forth-weird/README.md:60
 msgctxt "s-6b8e80f26eb7-0021"
 msgid "Distance back to the anchor AND flag, added to the parse position ⟦ENT_0001⟧in"
-msgstr "Distancia de vuelta al ancla Y bandera, sumada a la posición de análisis ⟦ENT_0001⟧in"
+msgstr "Distancia de vuelta al ancla combinada con la bandera, sumada a la posición de lectura ⟦ENT_0001⟧in"
 
 #: src/forth-weird/README.md:61
 msgctxt "s-96aff09ba44c-0022"
 msgid "Is the parse position back at the anchor?"
-msgstr "¿Volvió la posición de análisis al ancla?"
+msgstr "¿Volvió la posición de lectura al ancla?"
 
 #: src/forth-weird/README.md:62
 msgctxt "s-b42d6b3be249-0023"
 msgid "yes: flag was -1"
-msgstr "sí: la bandera valía -1"
+msgstr "Sí: la bandera valía -1"
 
 #: src/forth-weird/README.md:63
 msgctxt "s-9c6bbaab1a01-0024"
 msgid "no: flag was 0"
-msgstr "no: la bandera era 0"
+msgstr "No: la bandera era 0"
 
 #: src/forth-weird/README.md:63
 msgctxt "s-aa1850cf3429-0025"

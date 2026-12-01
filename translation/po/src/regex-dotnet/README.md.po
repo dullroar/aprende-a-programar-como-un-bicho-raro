@@ -110,7 +110,7 @@ msgstr "¿La pila del presupuesto no está vacía?"
 #: src/regex-dotnet/README.md:62
 msgctxt "s-8a798890fe93-0020"
 msgid "yes"
-msgstr "sí"
+msgstr "Sí"
 
 #: src/regex-dotnet/README.md:62
 msgctxt "s-47c80c5e4327-0021"
