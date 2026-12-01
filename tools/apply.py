@@ -352,17 +352,23 @@ def identity_check(text, rel_path=""):
         seg = segment.Segmentation(text, rel_path)
     except segment.SegmentError as e:
         return ["segmenter refused: %s" % e]
+    # A finished working file already carries its declared edition blocks, and the anchors of a block are ids of the
+    # English segments. Such a file is not the English text: do not add the blocks a second time (step c22).
+    finished = edition_blocks.strip_blocks(text, rel_path) != text
     for identity in (True, False):
         label = "identity" if identity else "empty"
         po = new_po(seg, rel_path, identity)
         # round trip the PO through its serialized form, as a file on disk would be
         po = polib.pofile(po.__unicode__(), wrapwidth=0)
         try:
-            out, _ = apply_text(text, po, rel_path)
+            out, _ = apply_text(text, po, rel_path, **({"blocks": []} if finished else {}))
         except ApplyError as e:
             problems.append("%s PO: %s" % (label, e))
             continue
-        if edition_blocks.strip_blocks(out, rel_path) != text:    # a declared edition block (k02) is added text, not a change
+        if finished:
+            if out != text:
+                problems.append("%s PO changed the file" % label)
+        elif edition_blocks.strip_blocks(out, rel_path) != text:    # a declared edition block (k02) is added text, not a change
             problems.append("%s PO changed the file" % label)
     return problems
 

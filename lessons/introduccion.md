@@ -110,7 +110,7 @@ Este proyecto tiene tres documentos. Comparten las mismas entradas y las mismas 
 | --- | --- |
 | El libro (este documento) | Léelo: las ideas, las lecciones y los ejercicios. |
 | [Las guías de estudio](guias-de-estudio/README.md) | Trabájalas: una traza fija, predicciones y preguntas de evidencia para cada familia de lenguajes y cada concepto. |
-| [El programa del curso](../docs/plan-de-estudios.md) | Síguelo: 16 semanas que ponen en orden el libro y las guías de estudio. |
+| [El programa del curso](../docs/programa-del-curso.md) | Síguelo: 16 semanas que ponen en orden el libro y las guías de estudio. |
 
 ## Una advertencia
 

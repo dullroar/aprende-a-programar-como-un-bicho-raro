@@ -1049,7 +1049,6 @@ terms:
 path_words:
   - {en: "computer science (folder lessons/cs)", es: informática}
   - {en: "callbacks (legacy path name, see decisions-provisional)", es: retrollamadas}
-  - {en: "curriculum (legacy path name plan-de-estudios, see c15-course-plan)", es: plan de estudios}
   - {en: beyond,                                  es: más allá}
   - {en: stacked,                                 es: apiladas}
   - {en: "bars (bar chart)",                      es: barras}

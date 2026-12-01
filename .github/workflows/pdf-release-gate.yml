@@ -47,7 +47,7 @@ jobs:
         run: |
           python lessons/book/build.py --check
           python lessons/guias-de-estudio/build.py --check
-          python lessons/plan-de-estudios/build.py --check
+          python lessons/programa-del-curso/build.py --check
 
       - name: Run editorial regression checks
         run: |
@@ -70,7 +70,7 @@ jobs:
           status=0
           python lessons/book/build.py --release --artifacts-dir "$artifacts" || status=1
           python lessons/guias-de-estudio/build.py --release --artifacts-dir "$artifacts" || status=1
-          python lessons/plan-de-estudios/build.py --release --artifacts-dir "$artifacts" || status=1
+          python lessons/programa-del-curso/build.py --release --artifacts-dir "$artifacts" || status=1
           exit "$status"
 
       - name: Upload PDF lint findings

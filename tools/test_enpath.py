@@ -28,7 +28,7 @@ import verify  # noqa: E402
 
 WORK = os.path.join(ROOT, "translation", "work")
 MAP = {
-    "docs/curriculum.md": "docs/plan-de-estudios.md",
+    "docs/curriculum.md": "docs/programa-del-curso.md",
     "lessons/answers-key.md": "lessons/respuestas.md",
     "lessons/cs/01-x.md": "lessons/informatica/01-equis.md",
     "lessons/study-guides/languages/forth.md": "lessons/guias-de-estudio/lenguajes/forth.md",
@@ -86,17 +86,17 @@ class Layer(unittest.TestCase):
 
     def test_english_layout_is_identity_on_disk(self):
         self.assertEqual(self.en.work("docs/curriculum.md"), "docs/curriculum.md")
-        self.assertEqual(self.en.spanish("docs/curriculum.md"), "docs/plan-de-estudios.md")
+        self.assertEqual(self.en.spanish("docs/curriculum.md"), "docs/programa-del-curso.md")
 
     def test_spanish_layout_works_at_the_spanish_name(self):
-        self.assertEqual(self.es.work("docs/curriculum.md"), "docs/plan-de-estudios.md")
+        self.assertEqual(self.es.work("docs/curriculum.md"), "docs/programa-del-curso.md")
         self.assertEqual(self.es.work("lessons/cs/01-x.md"), "lessons/informatica/01-equis.md")
 
     def test_english_accepts_either_form(self):
         for layer in (self.en, self.es):
-            self.assertEqual(layer.english("docs/plan-de-estudios.md"), "docs/curriculum.md")
+            self.assertEqual(layer.english("docs/programa-del-curso.md"), "docs/curriculum.md")
             self.assertEqual(layer.english("docs/curriculum.md"), "docs/curriculum.md")
-            self.assertEqual(layer.english("./docs/plan-de-estudios.md"), "docs/curriculum.md")
+            self.assertEqual(layer.english("./docs/programa-del-curso.md"), "docs/curriculum.md")
 
     def test_unmapped_path_is_identity(self):
         self.assertEqual(self.es.work("src/forth/timecards.fs"), "src/forth/timecards.fs")
@@ -134,7 +134,7 @@ class Loading(unittest.TestCase):
         write_map(self.s.root, MAP, "spanish")
         layer = enpath.load(self.s.root)
         self.assertTrue(layer.moved)
-        self.assertEqual(layer.work("docs/curriculum.md"), "docs/plan-de-estudios.md")
+        self.assertEqual(layer.work("docs/curriculum.md"), "docs/programa-del-curso.md")
 
     def test_layout_override(self):
         write_map(self.s.root, MAP, "spanish")
@@ -148,11 +148,11 @@ class Loading(unittest.TestCase):
 
     def test_locate_forms(self):
         write_map(self.s.root, MAP, "spanish")
-        write(self.s.root, "docs/plan-de-estudios.md", "# x\n")
+        write(self.s.root, "docs/programa-del-curso.md", "# x\n")
         layer = enpath.load(self.s.root)
-        full = os.path.join(self.s.root, "docs", "plan-de-estudios.md")
+        full = os.path.join(self.s.root, "docs", "programa-del-curso.md")
         with in_dir(self.s.root):
-            for arg in ("docs/curriculum.md", "docs/plan-de-estudios.md", full):
+            for arg in ("docs/curriculum.md", "docs/programa-del-curso.md", full):
                 en, got = enpath.locate(arg, self.s.root, layer)
                 self.assertEqual((en, got), ("docs/curriculum.md", full), arg)
 
@@ -235,12 +235,12 @@ class Verify(unittest.TestCase):
         self.s.close()
 
     def test_touched_spanish_name_routes_by_the_english_key(self):
-        acts = verify.plan_fast(["docs/plan-de-estudios.md"], self.s.root)
+        acts = verify.plan_fast(["docs/programa-del-curso.md"], self.s.root)
         self.assertIn(("file", "docs/curriculum.md"), acts)
-        self.assertNotIn(("file", "docs/plan-de-estudios.md"), acts)
+        self.assertNotIn(("file", "docs/programa-del-curso.md"), acts)
 
     def test_old_and_new_name_of_one_file_run_one_check(self):
-        acts = verify.plan_fast(["docs/curriculum.md", "docs/plan-de-estudios.md"], self.s.root)
+        acts = verify.plan_fast(["docs/curriculum.md", "docs/programa-del-curso.md"], self.s.root)
         self.assertEqual([a for a in acts if a[0] == "file"], [("file", "docs/curriculum.md")])
 
     def test_generated_page_is_not_a_file_check(self):
@@ -249,7 +249,7 @@ class Verify(unittest.TestCase):
 
     def test_file_problems_reads_the_spanish_path(self):
         env = verify.Env(self.s.root)
-        write(self.s.root, "docs/plan-de-estudios.md", "# Hola\n")
+        write(self.s.root, "docs/programa-del-curso.md", "# Hola\n")
         self.assertTrue(os.path.isfile(env.layer.full("docs/curriculum.md")))
         env.cfg, env._ctx, env._cat = {}, object(), object()             # no English clone: the check says so by key
         probs = env.file_problems("docs/curriculum.md", False)
@@ -386,7 +386,7 @@ class Tools(unittest.TestCase):
     def test_cli_prints_the_layout(self):
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
-            self.assertEqual(enpath.main(["enpath.py", "docs/plan-de-estudios.md"]), 0)
+            self.assertEqual(enpath.main(["enpath.py", "docs/programa-del-curso.md"]), 0)
         self.assertIn("docs/curriculum.md ->", out.getvalue())
 
 
@@ -405,7 +405,7 @@ class RemapText(unittest.TestCase):
         self.assertEqual(got, "[g](../informatica/01-equis.md#a)")
 
     def test_a_link_from_a_kept_file_to_a_renamed_one(self):
-        self.assertEqual(self.remap("[c](docs/curriculum.md)", "README.md"), "[c](docs/plan-de-estudios.md)")
+        self.assertEqual(self.remap("[c](docs/curriculum.md)", "README.md"), "[c](docs/programa-del-curso.md)")
 
     def test_a_link_to_a_kept_file_is_not_touched(self):
         text = "[r](../../src/forth/README.md#program-flow) and [x](https://example.org/lessons/cs/) and [h](#top)"
@@ -426,7 +426,7 @@ class RemapText(unittest.TestCase):
 
     def test_full_repository_paths_in_prose_and_code_spans(self):
         got = self.remap("Run `python lessons/study-guides/build.py --check` and read CHALLENGE.md at docs/curriculum.md.", "CONTRIBUTING.md")
-        self.assertEqual(got, "Run `python lessons/guias-de-estudio/build.py --check` and read RETO.md at docs/plan-de-estudios.md.")
+        self.assertEqual(got, "Run `python lessons/guias-de-estudio/build.py --check` and read RETO.md at docs/programa-del-curso.md.")
 
     def test_a_longer_name_that_merely_starts_like_a_folder_is_not_touched(self):
         text = "see lessons/cs-source/chapters/ and lessons/cs.md"
@@ -466,7 +466,7 @@ class SourceText(unittest.TestCase):
 
 MAP_REMAP = {
     "CHALLENGE.md": "RETO.md",
-    "docs/curriculum.md": "docs/plan-de-estudios.md",
+    "docs/curriculum.md": "docs/programa-del-curso.md",
     "lessons/intro.md": "lessons/introduccion.md",
     "lessons/cs/01-x.md": "lessons/informatica/01-equis.md",
     "lessons/study-guides/concepts/a.md": "lessons/guias-de-estudio/conceptos/a.md",

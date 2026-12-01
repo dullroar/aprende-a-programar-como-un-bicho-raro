@@ -77,7 +77,7 @@
   },
   "docs/curriculum.md": {
    "class": "authored",
-   "es_path": "docs/plan-de-estudios.md",
+   "es_path": "docs/programa-del-curso.md",
    "sha256": "c583f78ff902b1c5ad5503965540c5df7bcda37451aa20ce9541a06d2d898d12"
   },
   "docs/images/modern-wpf-demo.png": {
@@ -942,17 +942,17 @@
   },
   "lessons/curriculum/build.py": {
    "class": "tooling",
-   "es_path": "lessons/plan-de-estudios/build.py",
+   "es_path": "lessons/programa-del-curso/build.py",
    "sha256": "e3b2b5126df86a2bfc1107aa73cca311aeb9ee5ba9a5e2b8f9bbea3a38919076"
   },
   "lessons/curriculum/front-matter.md": {
    "class": "authored",
-   "es_path": "lessons/plan-de-estudios/preliminares.md",
+   "es_path": "lessons/programa-del-curso/preliminares.md",
    "sha256": "a5a4918e676f139bcf838f87412e2d3c9be9823202e9a82cf3f441cc84ddcd00"
   },
   "lessons/curriculum/metadata.yaml": {
    "class": "tooling",
-   "es_path": "lessons/plan-de-estudios/metadata.yaml",
+   "es_path": "lessons/programa-del-curso/metadata.yaml",
    "sha256": "047ff86de8abd39245e81d535792185628bc35ef22f86a0bb7a423e8a546c85c"
   },
   "lessons/exercises.md": {
