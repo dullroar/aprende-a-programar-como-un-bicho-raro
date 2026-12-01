@@ -1,0 +1,688 @@
+# Spanish targets for the links to English Wikipedia and to MDN (step c14, decision D5).
+# Built by `python3 tools/wikipedia_map.py --build` from the language links of the MediaWiki API. The file is tracked,
+# so later runs need no network. Each entry: `es` is a Spanish URL or `none`; `checked` is the date; `reason` says why
+# an English page stays when a language link or a Spanish MDN page exists but is not the same topic. `keep_none: true`
+# marks a review decision: `--build` never rebuilds that entry.
+links:
+  https://developer.mozilla.org/en-US/docs/Glossary/Idempotent:
+    checked: '2026-12-01'
+    es: none
+    reason: no Spanish MDN page at the same path
+  https://developer.mozilla.org/en-US/docs/Glossary/Recursion:
+    checked: '2026-12-01'
+    es: https://developer.mozilla.org/es/docs/Glossary/Recursion
+  https://developer.mozilla.org/en-US/docs/Glossary/Scope:
+    checked: '2026-12-01'
+    es: https://developer.mozilla.org/es/docs/Glossary/Scope
+  https://developer.mozilla.org/en-US/docs/Web/JavaScript/Event_loop:
+    checked: '2026-12-01'
+    es: none
+    reason: no Spanish MDN page at the same path
+  https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures:
+    checked: '2026-12-01'
+    es: https://developer.mozilla.org/es/docs/Web/JavaScript/Guide/Closures
+  https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions:
+    checked: '2026-12-01'
+    es: https://developer.mozilla.org/es/docs/Web/JavaScript/Guide/Functions
+  https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Iterators_and_generators:
+    checked: '2026-12-01'
+    es: https://developer.mozilla.org/es/docs/Web/JavaScript/Guide/Iterators_and_generators
+  https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions:
+    checked: '2026-12-01'
+    es: https://developer.mozilla.org/es/docs/Web/JavaScript/Guide/Regular_expressions
+  https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map:
+    checked: '2026-12-01'
+    es: https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/Array/map
+  https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce:
+    checked: '2026-12-01'
+    es: https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce
+  https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Iterator:
+    checked: '2026-12-01'
+    es: none
+    reason: no Spanish MDN page at the same path
+  https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON:
+    checked: '2026-12-01'
+    es: https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/JSON
+  https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/eval:
+    checked: '2026-12-01'
+    es: https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/eval
+  https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Logical_AND:
+    checked: '2026-12-01'
+    es: https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Operators/Logical_AND
+  https://en.wikipedia.org/wiki/ACID:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/ACID
+  https://en.wikipedia.org/wiki/APL_(programming_language):
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/APL
+  https://en.wikipedia.org/wiki/AWK:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/AWK
+  https://en.wikipedia.org/wiki/Abstract_machine:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/M%C3%A1quina_abstracta
+  https://en.wikipedia.org/wiki/Abstraction_(computer_science):
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Abstracci%C3%B3n_(inform%C3%A1tica)
+  https://en.wikipedia.org/wiki/AddressSanitizer:
+    checked: '2026-12-01'
+    es: none
+    reason: no Spanish language link on the English article
+  https://en.wikipedia.org/wiki/Algorithmic_complexity_attack:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Ataque_de_complejidad_algor%C3%ADtmica
+  https://en.wikipedia.org/wiki/Arbitrary_code_execution:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Ejecuci%C3%B3n_arbitraria_de_c%C3%B3digo
+  https://en.wikipedia.org/wiki/Array_programming:
+    checked: '2026-12-01'
+    es: none
+    reason: no Spanish language link on the English article
+  https://en.wikipedia.org/wiki/As-if_rule:
+    checked: '2026-12-01'
+    es: none
+    reason: no Spanish language link on the English article
+  https://en.wikipedia.org/wiki/Back_pressure:
+    checked: '2026-12-01'
+    es: none
+    reason: no Spanish language link on the English article
+  https://en.wikipedia.org/wiki/Backtracking:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Vuelta_atr%C3%A1s
+  https://en.wikipedia.org/wiki/Backward_compatibility:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Retrocompatibilidad
+  https://en.wikipedia.org/wiki/Bidirectional_text:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Texto_bidireccional
+  https://en.wikipedia.org/wiki/Big_O_notation:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Cota_superior_asint%C3%B3tica
+  https://en.wikipedia.org/wiki/Build_automation:
+    checked: '2026-12-01'
+    es: none
+    reason: no Spanish language link on the English article
+  https://en.wikipedia.org/wiki/CMake:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/CMake
+  https://en.wikipedia.org/wiki/COBOL:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/COBOL
+  https://en.wikipedia.org/wiki/Call-by-name:
+    checked: '2026-12-01'
+    es: none
+    reason: no Spanish language link on the English article
+  https://en.wikipedia.org/wiki/Call-by-need:
+    checked: '2026-12-01'
+    es: none
+    reason: no Spanish language link on the English article
+  https://en.wikipedia.org/wiki/Call-with-current-continuation:
+    checked: '2026-12-01'
+    es: none
+    reason: no Spanish language link on the English article
+  https://en.wikipedia.org/wiki/Call_stack:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Pila_de_llamadas
+  https://en.wikipedia.org/wiki/Callback_(computer_programming):
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Retrollamada_(inform%C3%A1tica)
+  https://en.wikipedia.org/wiki/Capability-based_security:
+    checked: '2026-12-01'
+    es: none
+    reason: no Spanish language link on the English article
+  https://en.wikipedia.org/wiki/Category_(mathematics):
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Categor%C3%ADa_(matem%C3%A1ticas)
+  https://en.wikipedia.org/wiki/Category_theory:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Teor%C3%ADa_de_categor%C3%ADas
+  https://en.wikipedia.org/wiki/Check_constraint:
+    checked: '2026-12-01'
+    es: none
+    reason: no Spanish language link on the English article
+  https://en.wikipedia.org/wiki/Chomsky_hierarchy:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Jerarqu%C3%ADa_de_Chomsky
+  https://en.wikipedia.org/wiki/Church%E2%80%93Turing_thesis:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Tesis_de_Church-Turing
+  https://en.wikipedia.org/wiki/Closure_(computer_programming):
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Clausura_(inform%C3%A1tica)
+  https://en.wikipedia.org/wiki/Code_injection:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Inyecci%C3%B3n_de_c%C3%B3digo
+  https://en.wikipedia.org/wiki/Code_review:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Revisi%C3%B3n_de_c%C3%B3digo
+  https://en.wikipedia.org/wiki/Commit_(data_management):
+    checked: '2026-12-01'
+    es: none
+    reason: no Spanish language link on the English article
+  https://en.wikipedia.org/wiki/Common_Lisp:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Common_Lisp
+  https://en.wikipedia.org/wiki/Common_Lisp_Object_System:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Common_Lisp_Object_System
+  https://en.wikipedia.org/wiki/Computational_complexity_theory:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Teor%C3%ADa_de_la_complejidad_computacional
+  https://en.wikipedia.org/wiki/Confluence_(abstract_rewriting):
+    checked: '2026-12-01'
+    es: none
+    reason: no Spanish language link on the English article
+  https://en.wikipedia.org/wiki/Confused_deputy_problem:
+    checked: '2026-12-01'
+    es: none
+    reason: no Spanish language link on the English article
+  https://en.wikipedia.org/wiki/Considered_harmful:
+    checked: '2026-12-01'
+    es: none
+    reason: no Spanish language link on the English article
+  https://en.wikipedia.org/wiki/Continuation:
+    checked: '2026-12-01'
+    es: none
+    reason: no Spanish language link on the English article
+  https://en.wikipedia.org/wiki/Continuation-passing_style:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Continuation-passing_style
+  https://en.wikipedia.org/wiki/Control-flow_graph:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Grafo_de_control_de_flujo
+  https://en.wikipedia.org/wiki/Control_flow:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Estructuras_de_control
+  https://en.wikipedia.org/wiki/Coroutine:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Corrutina
+  https://en.wikipedia.org/wiki/Counter_machine:
+    checked: '2026-12-01'
+    es: none
+    reason: no Spanish language link on the English article
+  https://en.wikipedia.org/wiki/Cut_(logic_programming):
+    checked: '2026-12-01'
+    es: none
+    reason: no Spanish language link on the English article
+  https://en.wikipedia.org/wiki/Database_transaction:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Transacci%C3%B3n_(inform%C3%A1tica)
+  https://en.wikipedia.org/wiki/Database_trigger:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Trigger_(base_de_datos)
+  https://en.wikipedia.org/wiki/Dataflow_programming:
+    checked: '2026-12-01'
+    es: none
+    reason: no Spanish language link on the English article
+  https://en.wikipedia.org/wiki/Dead-code_elimination:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Eliminaci%C3%B3n_de_c%C3%B3digo_muerto
+  https://en.wikipedia.org/wiki/Declarative_programming:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Programaci%C3%B3n_declarativa
+  https://en.wikipedia.org/wiki/Dependency_graph:
+    checked: '2026-12-01'
+    es: none
+    reason: no Spanish language link on the English article
+  https://en.wikipedia.org/wiki/Deterministic_algorithm:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Algoritmo_determinista
+  https://en.wikipedia.org/wiki/Directed_acyclic_graph:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Grafo_ac%C3%ADclico_dirigido
+  https://en.wikipedia.org/wiki/Domain-specific_language:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Lenguaje_espec%C3%ADfico_de_dominio
+  https://en.wikipedia.org/wiki/Eager_evaluation:
+    checked: '2026-12-01'
+    es: none
+    reason: no Spanish language link on the English article
+  https://en.wikipedia.org/wiki/Ed_(software):
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Ed_(Unix)
+  https://en.wikipedia.org/wiki/Ed_(text_editor):
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Ed_(Unix)
+  https://en.wikipedia.org/wiki/Effect_system:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Sistema_de_efectos
+  https://en.wikipedia.org/wiki/Evaluation_strategy:
+    checked: '2026-12-01'
+    es: none
+    reason: no Spanish language link on the English article
+  https://en.wikipedia.org/wiki/Event-driven_programming:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Programaci%C3%B3n_dirigida_por_eventos
+  https://en.wikipedia.org/wiki/Event_loop:
+    checked: '2026-12-01'
+    es: none
+    reason: no Spanish language link on the English article
+  https://en.wikipedia.org/wiki/Ex_(text_editor):
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Ex_(editor_de_texto)
+  https://en.wikipedia.org/wiki/Exception_handling:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Manejo_de_excepciones
+  https://en.wikipedia.org/wiki/Exit_status:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Estado_de_salida
+  https://en.wikipedia.org/wiki/Extensible_Application_Markup_Language:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/XAML
+  https://en.wikipedia.org/wiki/Fail-fast_system:
+    checked: '2026-12-01'
+    es: none
+    reason: no Spanish language link on the English article
+  https://en.wikipedia.org/wiki/File_system:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Sistema_de_archivos
+  https://en.wikipedia.org/wiki/Finite-state_machine:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Aut%C3%B3mata_finito
+  https://en.wikipedia.org/wiki/First-class_function:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Funciones_de_primera_clase
+  https://en.wikipedia.org/wiki/Fixed-point_iteration:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/M%C3%A9todo_del_punto_fijo
+  https://en.wikipedia.org/wiki/Fixed_point_(mathematics):
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Punto_fijo
+  https://en.wikipedia.org/wiki/Fold_(higher-order_function):
+    checked: '2026-12-01'
+    es: none
+    reason: no Spanish language link on the English article
+  https://en.wikipedia.org/wiki/Formal_language:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Lenguaje_formal
+  https://en.wikipedia.org/wiki/Forth_(programming_language):
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Forth
+  https://en.wikipedia.org/wiki/Function_composition:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Funci%C3%B3n_compuesta
+  https://en.wikipedia.org/wiki/Functional_programming:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Programaci%C3%B3n_funcional
+  https://en.wikipedia.org/wiki/Functor:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Funtor
+  https://en.wikipedia.org/wiki/G%C3%B6del_numbering:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Numeraci%C3%B3n_de_G%C3%B6del
+  https://en.wikipedia.org/wiki/Generator_(computer_programming):
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Generador_(inform%C3%A1tica)
+  https://en.wikipedia.org/wiki/Global_variable:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Variable_global
+  https://en.wikipedia.org/wiki/Goto:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/GOTO
+  https://en.wikipedia.org/wiki/Graph_reduction:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Reducci%C3%B3n_de_grafos
+  https://en.wikipedia.org/wiki/Halting_problem:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Problema_de_la_parada
+  https://en.wikipedia.org/wiki/Haskell:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Haskell
+  https://en.wikipedia.org/wiki/Heisenbug:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Heisenbug
+  https://en.wikipedia.org/wiki/Higher-order_function:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Funci%C3%B3n_de_orden_superior
+  https://en.wikipedia.org/wiki/Homoiconicity:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Homoiconicidad
+  https://en.wikipedia.org/wiki/Hygienic_macro:
+    checked: '2026-12-01'
+    es: none
+    reason: no Spanish language link on the English article
+  https://en.wikipedia.org/wiki/Hyrum%27s_law:
+    checked: '2026-12-01'
+    es: none
+    keep_none: true
+    reason: the language link points to the article 'API' (a general topic), not to the law
+  https://en.wikipedia.org/wiki/Idempotence:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Idempotencia
+  https://en.wikipedia.org/wiki/Inner-platform_effect:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Efecto_inner-platform
+  https://en.wikipedia.org/wiki/Integrity_constraint:
+    checked: '2026-12-01'
+    es: none
+    keep_none: true
+    reason: the language link points to 'Integridad de datos' (the wider topic of data integrity), not to constraints
+  https://en.wikipedia.org/wiki/Interpreter_(computing):
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Int%C3%A9rprete_(inform%C3%A1tica)
+  https://en.wikipedia.org/wiki/Invariant_(computer_science):
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Invariante
+  https://en.wikipedia.org/wiki/Isomorphism:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Isomorfismo
+  https://en.wikipedia.org/wiki/Iterator:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Iterador
+  https://en.wikipedia.org/wiki/JavaScript:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/JavaScript
+  https://en.wikipedia.org/wiki/Jim_Gray_(computer_scientist):
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Jim_Gray
+  https://en.wikipedia.org/wiki/John_Hughes_(computer_scientist):
+    checked: '2026-12-01'
+    es: none
+    reason: no Spanish language link on the English article
+  https://en.wikipedia.org/wiki/Just-in-time_compilation:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Compilaci%C3%B3n_en_tiempo_de_ejecuci%C3%B3n
+  https://en.wikipedia.org/wiki/Kenneth_E._Iverson:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Kenneth_Iverson
+  https://en.wikipedia.org/wiki/Kleene_star:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Clausura_de_Kleene
+  https://en.wikipedia.org/wiki/Lamport_timestamp:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Tiempos_l%C3%B3gicos_de_Lamport
+  https://en.wikipedia.org/wiki/Language-theoretic_security:
+    checked: '2026-12-01'
+    es: none
+    reason: no Spanish language link on the English article
+  https://en.wikipedia.org/wiki/Language_Integrated_Query:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Language_Integrated_Query
+  https://en.wikipedia.org/wiki/Lazy_evaluation:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Evaluaci%C3%B3n_perezosa
+  https://en.wikipedia.org/wiki/Leaky_abstraction:
+    checked: '2026-12-01'
+    es: none
+    reason: no Spanish language link on the English article
+  https://en.wikipedia.org/wiki/Lisp_(programming_language):
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Lisp
+  https://en.wikipedia.org/wiki/Logical_clock:
+    checked: '2026-12-01'
+    es: none
+    reason: no Spanish language link on the English article
+  https://en.wikipedia.org/wiki/Loop_invariant:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Ciclo_invariante
+  https://en.wikipedia.org/wiki/M4_(computer_language):
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/M4_(lenguaje_de_programaci%C3%B3n)
+  https://en.wikipedia.org/wiki/Macro_(computer_science):
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Macro
+  https://en.wikipedia.org/wiki/Make_(software):
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Make
+  https://en.wikipedia.org/wiki/Markov_algorithm:
+    checked: '2026-12-01'
+    es: none
+    reason: no Spanish language link on the English article
+  https://en.wikipedia.org/wiki/Markup_language:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Lenguaje_de_marcado
+  https://en.wikipedia.org/wiki/Metaobject:
+    checked: '2026-12-01'
+    es: none
+    reason: no Spanish language link on the English article
+  https://en.wikipedia.org/wiki/Metaprogramming:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Metaprogramaci%C3%B3n
+  https://en.wikipedia.org/wiki/Model_of_computation:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Modelo_de_computaci%C3%B3n
+  https://en.wikipedia.org/wiki/Monad_(functional_programming):
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/M%C3%B3nada_(programaci%C3%B3n_funcional)
+  https://en.wikipedia.org/wiki/Monoid:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Monoide
+  https://en.wikipedia.org/wiki/Name_binding:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Vinculaci%C3%B3n_de_nombres
+  https://en.wikipedia.org/wiki/Observability_(software):
+    checked: '2026-12-01'
+    es: none
+    reason: no Spanish language link on the English article
+  https://en.wikipedia.org/wiki/Operating-system-level_virtualization:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Virtualizaci%C3%B3n_a_nivel_de_sistema_operativo
+  https://en.wikipedia.org/wiki/Operational_semantics:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Sem%C3%A1ntica_operacional
+  https://en.wikipedia.org/wiki/Optimizing_compiler:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Compilador_optimizador
+  https://en.wikipedia.org/wiki/Orchestration_(computing):
+    checked: '2026-12-01'
+    es: none
+    reason: no Spanish language link on the English article
+  https://en.wikipedia.org/wiki/POSIX:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/POSIX
+  https://en.wikipedia.org/wiki/Parsing:
+    checked: '2026-12-01'
+    es: none
+    reason: no Spanish language link on the English article
+  https://en.wikipedia.org/wiki/Pickle_(Python):
+    checked: '2026-12-01'
+    es: none
+    keep_none: true
+    reason: the language link points to 'Serialización' (the general topic); the English page is about the Python module
+  https://en.wikipedia.org/wiki/Pipeline_(software):
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Tuber%C3%ADa_(inform%C3%A1tica)
+  https://en.wikipedia.org/wiki/Prefix_sum:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Suma_prefija
+  https://en.wikipedia.org/wiki/Principle_of_least_privilege:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Principio_de_m%C3%ADnimo_privilegio
+  https://en.wikipedia.org/wiki/Program_counter:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Contador_de_programa
+  https://en.wikipedia.org/wiki/Programming_language_specification:
+    checked: '2026-12-01'
+    es: none
+    reason: no Spanish language link on the English article
+  https://en.wikipedia.org/wiki/Prolog:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Prolog
+  https://en.wikipedia.org/wiki/Publish%E2%80%93subscribe_pattern:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Publish%2Fsubscribe
+  https://en.wikipedia.org/wiki/Pure_function:
+    checked: '2026-12-01'
+    es: none
+    reason: no Spanish language link on the English article
+  https://en.wikipedia.org/wiki/Pushdown_automaton:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Aut%C3%B3mata_con_pila
+  https://en.wikipedia.org/wiki/Race_condition:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Condici%C3%B3n_de_carrera
+  https://en.wikipedia.org/wiki/ReDoS:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/ReDoS
+  https://en.wikipedia.org/wiki/Recursion_(computer_science):
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Recursi%C3%B3n_(ciencias_de_computaci%C3%B3n)
+  https://en.wikipedia.org/wiki/Recursive_descent_parser:
+    checked: '2026-12-01'
+    es: none
+    reason: no Spanish language link on the English article
+  https://en.wikipedia.org/wiki/Referential_transparency:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Transparencia_referencial
+  https://en.wikipedia.org/wiki/Reflective_programming:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Reflexi%C3%B3n_(inform%C3%A1tica)
+  https://en.wikipedia.org/wiki/Register_machine:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/M%C3%A1quina_de_registro
+  https://en.wikipedia.org/wiki/Regular_expression:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Expresi%C3%B3n_regular
+  https://en.wikipedia.org/wiki/Regular_expression_denial_of_service:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/ReDoS
+  https://en.wikipedia.org/wiki/Reproducible_builds:
+    checked: '2026-12-01'
+    es: none
+    reason: no Spanish language link on the English article
+  https://en.wikipedia.org/wiki/Return-oriented_programming:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Programaci%C3%B3n_orientada_al_retorno
+  https://en.wikipedia.org/wiki/Reverse_Polish_notation:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Notaci%C3%B3n_polaca_inversa
+  https://en.wikipedia.org/wiki/Rewriting:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Reescritura
+  https://en.wikipedia.org/wiki/Rice%27s_theorem:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Teorema_de_Rice
+  https://en.wikipedia.org/wiki/Robustness_principle:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Principio_de_robustez
+  https://en.wikipedia.org/wiki/Rule_of_least_power:
+    checked: '2026-12-01'
+    es: none
+    reason: no Spanish language link on the English article
+  https://en.wikipedia.org/wiki/SQLite:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/SQLite
+  https://en.wikipedia.org/wiki/Sandbox_(computer_security):
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Aislamiento_de_procesos
+  https://en.wikipedia.org/wiki/Scope_(computer_programming):
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/%C3%81mbito_(programaci%C3%B3n)
+  https://en.wikipedia.org/wiki/Scope_(computer_science):
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/%C3%81mbito_(programaci%C3%B3n)
+  https://en.wikipedia.org/wiki/Sed:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Sed_(inform%C3%A1tica)
+  https://en.wikipedia.org/wiki/Self-modifying_code:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/C%C3%B3digo_mutante
+  https://en.wikipedia.org/wiki/Separation_of_concerns:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Separaci%C3%B3n_de_intereses
+  https://en.wikipedia.org/wiki/Serialization:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Serializaci%C3%B3n
+  https://en.wikipedia.org/wiki/Short-circuit_evaluation:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Evaluaci%C3%B3n_de_cortocircuito
+  https://en.wikipedia.org/wiki/Side_effect_(computer_science):
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Efecto_secundario_(inform%C3%A1tica)
+  https://en.wikipedia.org/wiki/Single_instruction,_multiple_data:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/SIMD
+  https://en.wikipedia.org/wiki/Software_portability:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Portabilidad
+  https://en.wikipedia.org/wiki/Stack_(abstract_data_type):
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Pila_(inform%C3%A1tica)
+  https://en.wikipedia.org/wiki/Stack_buffer_overflow:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Desbordamiento_de_pila
+  https://en.wikipedia.org/wiki/Stack_machine:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/M%C3%A1quina_de_pila
+  https://en.wikipedia.org/wiki/State_(computer_science):
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Estado_(inform%C3%A1tica)
+  https://en.wikipedia.org/wiki/Stream_(computing):
+    checked: '2026-12-01'
+    es: none
+    reason: no Spanish language link on the English article
+  https://en.wikipedia.org/wiki/Structured_program_theorem:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Teorema_del_programa_estructurado
+  https://en.wikipedia.org/wiki/Tail_call:
+    checked: '2026-12-01'
+    es: none
+    keep_none: true
+    reason: the language link points to a section of 'Recursión (ciencias de computación)', not to an article
+  https://en.wikipedia.org/wiki/Tar_(computing):
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Tar
+  https://en.wikipedia.org/wiki/Tcl:
+    checked: '2026-12-01'
+    es: none
+    reason: the Spanish page 'TCL' is a disambiguation page
+  https://en.wikipedia.org/wiki/Thompson%27s_construction:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Algoritmo_de_Thompson
+  https://en.wikipedia.org/wiki/Thread_safety:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Seguridad_en_hilos
+  https://en.wikipedia.org/wiki/Threat_model:
+    checked: '2026-12-01'
+    es: none
+    reason: no Spanish language link on the English article
+  https://en.wikipedia.org/wiki/Thunk:
+    checked: '2026-12-01'
+    es: none
+    keep_none: true
+    reason: the Spanish article 'Thunk' describes a call into code of another platform, not the delayed computation of the
+      English article
+  https://en.wikipedia.org/wiki/Time_complexity:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Complejidad_temporal
+  https://en.wikipedia.org/wiki/Topological_sorting:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Ordenamiento_topol%C3%B3gico
+  https://en.wikipedia.org/wiki/Transition_system:
+    checked: '2026-12-01'
+    es: none
+    reason: no Spanish language link on the English article
+  https://en.wikipedia.org/wiki/Trojan_Source:
+    checked: '2026-12-01'
+    es: none
+    reason: no Spanish language link on the English article
+  https://en.wikipedia.org/wiki/Turing_completeness:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Turing_completo
+  https://en.wikipedia.org/wiki/Turing_machine:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/M%C3%A1quina_de_Turing
+  https://en.wikipedia.org/wiki/Unary_numeral_system:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Sistema_de_numeraci%C3%B3n_unario
+  https://en.wikipedia.org/wiki/Undefined_behavior:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/Comportamiento_indefinido
+  https://en.wikipedia.org/wiki/Unspecified_behavior:
+    checked: '2026-12-01'
+    es: none
+    reason: no Spanish language link on the English article
+  https://en.wikipedia.org/wiki/Virtual_machine:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/M%C3%A1quina_virtual
+  https://en.wikipedia.org/wiki/Weird_machine:
+    checked: '2026-12-01'
+    es: none
+    reason: no Spanish language link on the English article
+  https://en.wikipedia.org/wiki/XAML:
+    checked: '2026-12-01'
+    es: https://es.wikipedia.org/wiki/XAML
+  https://en.wikipedia.org/wiki/XML_external_entity_attack:
+    checked: '2026-12-01'
+    es: none
+    reason: no Spanish language link on the English article
