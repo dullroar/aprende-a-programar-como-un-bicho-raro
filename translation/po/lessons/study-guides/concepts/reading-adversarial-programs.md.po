@@ -317,7 +317,7 @@ msgstr "⟦SEP_0005⟧ [B13. AWK: la RT que falta](⟦DEST_0001⟧) ⟦SEP_0006�
 #: lessons/study-guides/concepts/reading-adversarial-programs.md:109
 msgctxt "s-799ecac89008-0059"
 msgid "⟦SEP_0006⟧ [B14. find: rig the dice](⟦DEST_0001⟧) ⟦SEP_0007⟧ Put a fake ⟦CODE_0002⟧ first on ⟦CODE_0003⟧. What changes? ⟦SEP_0008⟧ The dice are rigged: with name ⟦CODE_0004⟧, every card has 19 hours. A program that finds its tools through ⟦CODE_0005⟧ takes whatever is first on it. ⟦SEP_0009⟧"
-msgstr "⟦SEP_0006⟧ [B14. find: trucar los dados](⟦DEST_0001⟧) ⟦SEP_0007⟧ Pon un ⟦CODE_0002⟧ falso primero en ⟦CODE_0003⟧. ¿Qué cambia? ⟦SEP_0008⟧ Los dados están trucados: con el nombre ⟦CODE_0004⟧, cada tarjeta tiene 19 horas. Un programa que encuentra sus herramientas mediante ⟦CODE_0005⟧ toma lo primero que haya ahí. ⟦SEP_0009⟧"
+msgstr "⟦SEP_0006⟧ [B14. find: manipula los dados](⟦DEST_0001⟧) ⟦SEP_0007⟧ Pon un ⟦CODE_0002⟧ falso primero en ⟦CODE_0003⟧. ¿Qué cambia? ⟦SEP_0008⟧ Los dados están trucados: con el nombre ⟦CODE_0004⟧, cada tarjeta tiene 19 horas. Un programa que encuentra sus herramientas mediante ⟦CODE_0005⟧ toma lo primero que haya ahí. ⟦SEP_0009⟧"
 
 #: lessons/study-guides/concepts/reading-adversarial-programs.md:110
 msgctxt "s-472c702f7ea5-0060"

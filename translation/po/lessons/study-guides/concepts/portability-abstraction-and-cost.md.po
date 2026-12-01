@@ -312,7 +312,7 @@ msgstr "⟦SEP_0003⟧ [B13. AWK: el RT que falta](⟦DEST_0001⟧) ⟦SEP_0004�
 #: lessons/study-guides/concepts/portability-abstraction-and-cost.md:103
 msgctxt "s-c90578e45a9a-0058"
 msgid "⟦SEP_0005⟧ [B4. Make: remove the no-op, and override the clock](⟦DEST_0001⟧), step 2 ⟦SEP_0006⟧ ⟦CODE_0002⟧: which ISO week? ⟦SEP_0007⟧ ⟦CODE_0003⟧, which agrees with ⟦CODE_0004⟧. A clock that can be fixed can be tested. ⟦SEP_0008⟧"
-msgstr "⟦SEP_0005⟧ [B4. Make: quita la operación nula y anula el reloj](⟦DEST_0001⟧), paso 2 ⟦SEP_0006⟧ ⟦CODE_0002⟧: ¿qué semana ISO? ⟦SEP_0007⟧ ⟦CODE_0003⟧, que coincide con ⟦CODE_0004⟧. Un reloj que se puede fijar se puede probar. ⟦SEP_0008⟧"
+msgstr "⟦SEP_0005⟧ [B4. Make: quita la operación sin efecto y sobrescribe el reloj](⟦DEST_0001⟧), paso 2 ⟦SEP_0006⟧ ⟦CODE_0002⟧: ¿qué semana ISO? ⟦SEP_0007⟧ ⟦CODE_0003⟧, que coincide con ⟦CODE_0004⟧. Un reloj que se puede fijar se puede probar. ⟦SEP_0008⟧"
 
 #: lessons/study-guides/concepts/portability-abstraction-and-cost.md:104
 msgctxt "s-71cfa0a783a3-0059"

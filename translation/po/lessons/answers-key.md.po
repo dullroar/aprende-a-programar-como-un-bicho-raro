@@ -134,7 +134,7 @@ msgstr "**¿Por qué solo (b)?** La posición de análisis es un contador de pro
 #: lessons/answers-key.md:70
 msgctxt "s-f163fae749c3-0024"
 msgid "B4. Make: remove the no-op, and override the clock"
-msgstr "B4. Make: elimina la operación nula y reemplaza el reloj"
+msgstr "B4. Make: quita la operación sin efecto y sobrescribe el reloj"
 
 #: lessons/answers-key.md:72
 msgctxt "s-17d81dca9bed-0025"
@@ -397,7 +397,7 @@ msgstr ""
 #: lessons/answers-key.md:245
 msgctxt "s-c04578a1f4cb-0069"
 msgid "B14. find: rig the dice"
-msgstr "B14. find: carga los dados"
+msgstr "B14. find: manipula los dados"
 
 #: lessons/answers-key.md:247
 msgctxt "s-0e0af817f5ba-0070"

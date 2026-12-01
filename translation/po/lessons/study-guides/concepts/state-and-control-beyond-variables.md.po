@@ -377,7 +377,7 @@ msgstr "⟦SEP_0003⟧ [B3. Forth: mueve el ancla](⟦DEST_0001⟧) ⟦SEP_0004�
 #: lessons/study-guides/concepts/state-and-control-beyond-variables.md:120
 msgctxt "s-13c95c8eaf2a-0071"
 msgid "⟦SEP_0004⟧ [B4. Make: remove the no-op, and override the clock](⟦DEST_0001⟧) ⟦SEP_0005⟧ Delete ⟦CODE_0002⟧. ⟦SEP_0006⟧ ⟦CODE_0003⟧: no command ran, so no file was \"remade\" and Make never restarted. ⟦SEP_0007⟧"
-msgstr "⟦SEP_0004⟧ [B4. Make: quita la operación nula y anula el reloj](⟦DEST_0001⟧) ⟦SEP_0005⟧ Borra ⟦CODE_0002⟧. ⟦SEP_0006⟧ ⟦CODE_0003⟧: no se ejecutó ningún comando, así que ningún archivo se \"rehízo\" y Make nunca se reinició. ⟦SEP_0007⟧"
+msgstr "⟦SEP_0004⟧ [B4. Make: quita la operación sin efecto y sobrescribe el reloj](⟦DEST_0001⟧) ⟦SEP_0005⟧ Borra ⟦CODE_0002⟧. ⟦SEP_0006⟧ ⟦CODE_0003⟧: no se ejecutó ningún comando, así que ningún archivo se \"rehízo\" y Make nunca se reinició. ⟦SEP_0007⟧"
 
 #: lessons/study-guides/concepts/state-and-control-beyond-variables.md:121
 msgctxt "s-3c1655a695e4-0072"
