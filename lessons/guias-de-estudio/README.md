@@ -2,7 +2,7 @@
 
 *Trazas, predicciones y evidencia para lectores avanzados de* ¡Aprende a programar como un bicho raro!
 
-**BICHO** significa **Bicho raro, Interpreta, Camino indirecto, Hallazgos y Octetos**. La B es recursiva. El resto te da algo que trazar: qué se ejecuta, dónde aparece el resultado y qué trata el programa como datos sin que nadie lo note.
+**BICHO** significa **Bicho raro, Impulso, Camino indirecto, Huellas y Octetos**. La B es recursiva. El resto te da algo que trazar: qué se ejecuta, dónde aparece el resultado y qué trata el programa como datos sin que nadie lo note.
 
 Muchos capítulos de lenguajes emparejan un programa idiomático con uno raro. Estas guías dan el paso siguiente. Para cada familia de lenguajes y cada idea, una guía te pide **identificar la máquina, trazar una ejecución fija, predecir antes de ejecutar y probar la afirmación con evidencia**. Las escribimos para un lector avanzado de licenciatura o de posgrado. No enseñan qué es un bucle. Enseñan por qué *esta* máquina parecida a un bucle tiene consecuencias particulares.
 
@@ -54,7 +54,7 @@ Cada guía tiene las mismas once secciones, así que encuentras cada cosa siempr
 | [Lenguajes formales y máquinas raras](conceptos/lenguajes-formales-y-maquinas-raras.md) | [5](../informatica/05-lenguajes-formales-como-sustratos-de-computacion.md) | ¿Cuándo se convierte una notación en un sustrato ejecutable? |
 | [Efectos, errores y confirmación](conceptos/efectos-errores-y-confirmacion.md) | [7](../informatica/07-efectos-errores-y-confirmacion.md) | ¿Qué efectos sobreviven a un fallo y qué se confirma de verdad? |
 | [Portabilidad, abstracción y costo](conceptos/portabilidad-abstraccion-y-costo.md) | [8](../informatica/08-fugas-de-abstraccion-y-dependencia-de-la-implementacion.md) | ¿Qué está prometido, qué depende del anfitrión y qué es un precipicio de rendimiento? |
-| [Eventos, funciones de devolución de llamada y control reactivo](conceptos/eventos-retrollamadas-y-control-reactivo.md) | [10](../informatica/10-eventos-retrollamadas-y-flujo-de-control-reactivo.md) | ¿Quién es dueño del turno siguiente y qué cambia la reentrada? |
+| [Eventos, retrollamadas y control reactivo](conceptos/eventos-retrollamadas-y-control-reactivo.md) | [10](../informatica/10-eventos-retrollamadas-y-flujo-de-control-reactivo.md) | ¿Quién es dueño del turno siguiente y qué cambia la reentrada? |
 | [Diseño comparativo de máquinas](conceptos/diseno-comparativo-de-maquinas.md) | [9](../informatica/09-casos-de-estudio-comparativos.md), [patrones](../patrones.md) | ¿Qué hace de bucle, de estado, de reloj, de decisión y de confirmación? |
 
 `find` y AWK no tienen una guía propia. Aparecen en las guías sobre [lectura de programas adversariales](conceptos/lectura-de-programas-adversariales.md), [estado y control](conceptos/estado-y-control-mas-alla-de-las-variables.md) y [diseño comparativo de máquinas](conceptos/diseno-comparativo-de-maquinas.md).

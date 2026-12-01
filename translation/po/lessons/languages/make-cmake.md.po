@@ -120,7 +120,7 @@ msgstr "Etiquetas: el manual de GNU Make declara **garantizado** que se reconstr
 #: lessons/languages/make-cmake.md:48
 msgctxt "s-299b7a6f9cbe-0022"
 msgid "Do this in production and you're fired"
-msgstr "Haz esto en producción y estás despedido"
+msgstr "Haz esto en producción y te despiden"
 
 #: lessons/languages/make-cmake.md:50
 msgctxt "s-b929e538c0aa-0023"
@@ -235,7 +235,7 @@ msgstr "Etiquetas: la documentación establece como **garantizado** asignar ⟦C
 #: lessons/languages/make-cmake.md:96
 msgctxt "s-299b7a6f9cbe-0045"
 msgid "Do this in production and you're fired"
-msgstr "Haz esto en producción y estás despedido"
+msgstr "Haz esto en producción y te despiden"
 
 #: lessons/languages/make-cmake.md:98
 msgctxt "s-95780a6ef2eb-0046"

@@ -10,14 +10,14 @@
 acronym:
   word: BICHO
   # Exactly the text counted by the editorial test (one occurrence per publication).
-  expansion: "Bicho raro, Interpreta, Camino indirecto, Hallazgos y Octetos"
+  expansion: "Bicho raro, Impulso, Camino indirecto, Huellas y Octetos"
   # First letter of the word is also the first letter of phase 1: the acronym is recursive.
   recursive_letter: "{{phase.1.letter}}"
   recursive_note: "La {{phase.1.letter}} es recursiva."
   # One-sentence gloss used where the English reads "X stands for Y. The W is recursive."
-  gloss: "**{{acronym.word}}** significa **Bicho raro, Interpreta, Camino indirecto, Hallazgos y Octetos**. La {{phase.1.letter}} es recursiva."
+  gloss: "**{{acronym.word}}** significa **Bicho raro, Impulso, Camino indirecto, Huellas y Octetos**. La {{phase.1.letter}} es recursiva."
   # Self-deflating aside near the opening of the book (English: "It does not, of course.").
-  aside: "{{acronym.word}} significa **Bicho raro, Interpreta, Camino indirecto, Hallazgos y Octetos**. Claro que no."
+  aside: "{{acronym.word}} significa **Bicho raro, Impulso, Camino indirecto, Huellas y Octetos**. Mentira, claro."
   # What the letters give the reader to trace (study-guides opening).
   trace: "Las demás letras te dan algo que seguir: qué se ejecuta, dónde aparece el resultado y qué se trata como datos."
   # Curriculum sentence: the five letters are the five phases.
@@ -33,7 +33,7 @@ phases:
     mermaid_node_id: W
   - n: 2
     letter: I
-    name: Interpreta
+    name: Impulso
     weeks: "3 a 6"
     question: "¿Qué lo hace avanzar?"
     definition: "La ejecución: qué instrucción corre ahora y qué la empuja hacia la siguiente."
@@ -47,7 +47,7 @@ phases:
     mermaid_node_id: I
   - n: 4
     letter: H
-    name: Hallazgos
+    name: Huellas
     weeks: "11 a 13"
     question: "¿Qué sobrevive al fallo?"
     definition: "Los resultados: qué queda cuando algo falla y dónde aparece la evidencia."
@@ -181,7 +181,7 @@ cs:
   role_empty: "Ninguna entrada usa esto todavía."
   concepts_of: "Las ideas de ciencias de la computación detrás de esta página: {list}."
   # The "How each program runs" block of a lesson page. {link} points at the introduction's challenge section.
-  program_flow_heading: "Cómo corre cada programa"
+  program_flow_heading: "Cómo se ejecuta cada programa"
   program_flow_intro: "Cada imagen de abajo es la sección `## Flujo del programa` del README de una entrada, copiada aquí por la compilación. Muestra cómo ese programa hace el trabajo: lo que el lenguaje, el entorno de ejecución o la herramienta hacen en realidad. [La introducción]({link}) muestra qué pide el reto y en qué se distinguen las entradas."
   program_flow_of: "Flujo del programa de `{dir}`"
   program_flow_from: "Desde {entry} ([sección original]({link}))."

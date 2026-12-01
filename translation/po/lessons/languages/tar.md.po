@@ -175,7 +175,7 @@ msgstr "Etiquetas: ⟦CODE_0001⟧ y ⟦CODE_0002⟧ son extensiones de GNU (**p
 #: lessons/languages/tar.md:55
 msgctxt "s-299b7a6f9cbe-0033"
 msgid "Do this in production and you're fired"
-msgstr "Haz esto en producción y estás despedido"
+msgstr "Haz esto en producción y te despiden"
 
 #: lessons/languages/tar.md:57
 msgctxt "s-6f9ad2fc72eb-0034"
@@ -295,7 +295,7 @@ msgstr "Etiquetas: ⟦CODE_0001⟧, ⟦CODE_0002⟧ y ⟦CODE_0003⟧ son extens
 #: lessons/languages/tar.md:97
 msgctxt "s-299b7a6f9cbe-0057"
 msgid "Do this in production and you're fired"
-msgstr "Haz esto en producción y estás despedido"
+msgstr "Haz esto en producción y te despiden"
 
 #: lessons/languages/tar.md:99
 msgctxt "s-ef530fc2836f-0058"
@@ -310,7 +310,7 @@ msgstr "**Cada pulso inicia un proceso.** No uses un punto de control como progr
 #: lessons/languages/tar.md:101
 msgctxt "s-783ed4f01f7c-0060"
 msgid "**A failing callback is silent to tar.** Look for your own errors. The entry sends them to standard error and exits 3."
-msgstr "**Si falla una función de devolución de llamada, tar no lo anuncia.** Busca tus propios errores. La entrada los envía a la salida de error estándar y termina con 3."
+msgstr "**Si falla una retrollamada, tar no lo anuncia.** Busca tus propios errores. La entrada los envía a la salida de error estándar y termina con 3."
 
 #: lessons/languages/tar.md:103
 msgctxt "s-bb6bd1a820a4-0061"

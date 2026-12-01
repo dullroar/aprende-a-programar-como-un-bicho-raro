@@ -25,7 +25,7 @@ msgstr "Para una ruta de lectura avanzada con trazas y experimentos, consulta la
 #: lessons/languages/cobol.md:7
 msgctxt "s-f7c954c44ff5-0003"
 msgid "COBOL (1959) was built for records, totals and reports, and it shows. What makes it special is that it moves rules and shapes *out of the procedure and into the data description*. What makes it a rich field for quirks is that it is old enough to have a feature, ⟦CODE_0001⟧, that the standard has since deleted."
-msgstr "COBOL (1959) se creó para registros, totales e informes y se nota. Lo que lo hace especial es que mueve las reglas y las formas *fuera del procedimiento y hacia la descripción de los datos*. Lo que lo vuelve un campo rico en rarezas es su edad: es lo bastante viejo como para tener una característica, ⟦CODE_0001⟧, que el estándar ya eliminó."
+msgstr "COBOL (1959) se creó para registros, totales e informes y se nota. Lo que lo hace especial es que mueve las reglas y las formas *fuera del procedimiento y hacia la descripción de los datos*. Lo que lo vuelve un campo rico en peculiaridades es su edad: es lo bastante viejo como para tener una característica, ⟦CODE_0001⟧, que el estándar ya eliminó."
 
 #: lessons/languages/cobol.md:9
 msgctxt "s-607cb983b9bc-0004"
@@ -150,7 +150,7 @@ msgstr "Etiquetas: ⟦CODE_0001⟧ es comportamiento **permitido por la implemen
 #: lessons/languages/cobol.md:66
 msgctxt "s-299b7a6f9cbe-0028"
 msgid "Do this in production and you're fired"
-msgstr "Haz esto en producción y estás despedido"
+msgstr "Haz esto en producción y te despiden"
 
 #: lessons/languages/cobol.md:68
 msgctxt "s-1e07ee0438c4-0029"
@@ -195,7 +195,7 @@ msgstr "Consulta los [ejercicios](⟦DEST_0001⟧): predice qué pasa si agregas
 #: lessons/languages/cobol.md:80
 msgctxt "s-12d0b77aba94-0037"
 msgid "Quirks"
-msgstr "Rarezas"
+msgstr "Peculiaridades"
 
 #: lessons/languages/cobol.md:82
 msgctxt "s-dd0463e32ff8-0038"
@@ -265,4 +265,4 @@ msgstr "Rara vez en la forma que se muestra. Sin embargo, la regla de parada de 
 #: lessons/languages/cobol.md:154
 msgctxt "s-ac0e260e97bf-0051"
 msgid "Computer science behind this page"
-msgstr "Las ciencias de la computación detrás de esta página"
+msgstr "La informática detrás de esta página"

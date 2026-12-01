@@ -53,7 +53,7 @@ El [README](../../src/ed-weird/README.md#cómo-funciona-el-truco) contiene la ta
 
 Etiquetas: los comandos `s`, `g`, `t`, `j`, `d` y `0a` están en POSIX. Que un `s` fallido dentro de `g` sea silencioso es conocimiento **aprovechado por accidente**: GNU ed 1.20.1 lo hace y su manual no lo dice. Los comentarios `#` son una extensión de GNU.
 
-### Haz esto en producción y estás despedido
+### Haz esto en producción y te despiden
 
 - **El sistema unario no escala.** Un millón es un millón de caracteres.
 - **El programa depende de las posiciones.** Una línea de más entre una tarjeta y su libro de cuentas arruina todos los totales.
@@ -95,7 +95,7 @@ El [README](../../src/ex-weird/README.md#cómo-funciona-el-truco) tiene la tabla
 
 Etiquetas: POSIX para Ex establece como **garantizado** el comportamiento de los comandos `@`, `k`, `ya`, `t`, `j`, `s`, la barra y el comentario `"`. La evidencia es la especificación. Que el programa se ejecute igual en nvi 1.81.6 y Vim 9.1 es **permitido por la implementación**: la comprobación cubrió esas dos implementaciones.
 
-### Haz esto en producción y estás despedido
+### Haz esto en producción y te despiden
 
 - **Un registro que ejecuta datos es `eval`.** Si la cinta viniera de un desconocido, ese desconocido escribiría tu programa. Aquí la cinta es fija y se comprueban los dígitos antes de que se acerquen a un comando.
 - **Las marcas son frágiles.** Una marca en una línea eliminada desaparece, al igual que tu contador.
@@ -108,7 +108,7 @@ Usos legítimos: `ex -s` en scripts para hacer ediciones exactas y registros com
 Mira el [ejercicio B19](../exercises.md#b19-ex-mueve-el-límite-en-la-cinta-y-corta-el-bucle-verificado).
 
 <!-- BEGIN GENERATED program-flow:languages/editors.md -->
-## Cómo corre cada programa
+## Cómo se ejecuta cada programa
 
 Cada imagen de abajo es la sección `## Flujo del programa` del README de una entrada, copiada aquí por la compilación. Muestra cómo ese programa hace el trabajo: lo que el lenguaje, el entorno de ejecución o la herramienta hacen en realidad. [La introducción](../introduccion.md#qué-hace-el-reto) muestra qué pide el reto y en qué se distinguen las entradas.
 

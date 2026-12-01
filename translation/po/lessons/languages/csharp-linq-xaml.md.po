@@ -130,7 +130,7 @@ msgstr "Un efecto secundario de ⟦CODE_0001⟧ puede convertirse en un valor co
 #: lessons/languages/csharp-linq-xaml.md:48
 msgctxt "s-299b7a6f9cbe-0024"
 msgid "Do this in production and you're fired"
-msgstr "Haz esto en producción y estás despedido"
+msgstr "Haz esto en producción y te despiden"
 
 #: lessons/languages/csharp-linq-xaml.md:50
 msgctxt "s-09d904d88f80-0025"
@@ -250,7 +250,7 @@ msgstr "Etiquetas: el comportamiento de ejecución diferida o inmediata de cada 
 #: lessons/languages/csharp-linq-xaml.md:87
 msgctxt "s-299b7a6f9cbe-0048"
 msgid "Do this in production and you're fired"
-msgstr "Haz esto en producción y estás despedido"
+msgstr "Haz esto en producción y te despiden"
 
 #: lessons/languages/csharp-linq-xaml.md:89
 msgctxt "s-f5b992b2eb3a-0049"

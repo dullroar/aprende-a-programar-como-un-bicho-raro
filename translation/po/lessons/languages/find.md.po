@@ -175,7 +175,7 @@ msgstr "Etiquetas: ⟦CODE_0001⟧, ⟦CODE_0002⟧, ⟦CODE_0003⟧, ⟦CODE_00
 #: lessons/languages/find.md:57
 msgctxt "s-299b7a6f9cbe-0033"
 msgid "Do this in production and you're fired"
-msgstr "Haz esto en producción y estás despedido"
+msgstr "Haz esto en producción y te despiden"
 
 #: lessons/languages/find.md:59
 msgctxt "s-e7877eb380cf-0034"
