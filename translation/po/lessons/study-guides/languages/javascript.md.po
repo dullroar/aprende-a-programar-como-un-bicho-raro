@@ -392,7 +392,7 @@ msgstr "el total pasa de 40"
 #: lessons/study-guides/languages/javascript.md:126
 msgctxt "s-c4a25438da1b-0074"
 msgid "finished, nested: COMMIT, close"
-msgstr "finished, nested: COMMIT, close"
+msgstr "finished, anidado: COMMIT, cierre"
 
 #: lessons/study-guides/languages/javascript.md:131
 msgctxt "s-00a534687250-0075"

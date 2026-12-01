@@ -23,5 +23,6 @@
   "<- turn 2: card 1, then the stack is empty": "<- turno 2: tarjeta 1, y luego la pila queda vacía",
   "<- turn 3: card 2": "<- turno 3: tarjeta 2",
   "<- turn 4: card 3 (57 hours)": "<- turno 4: tarjeta 3 (57 horas)",
-  "// `n` lives on, inside the returned function": "// `n` sigue vivo dentro de la función devuelta"
+  "// `n` lives on, inside the returned function": "// n sigue vivo dentro de la función devuelta",
+  "<- kept": "<- se conserva"
 }

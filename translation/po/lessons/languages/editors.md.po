@@ -110,7 +110,7 @@ msgstr "**Una tabla de reescritura hace la búsqueda.** Hay diez reglas: ⟦CODE
 #: lessons/languages/editors.md:37
 msgctxt "s-150ec52bebf6-0020"
 msgid "**A marker seeds the ledger.** ⟦CODE_0001⟧ supplies the zero total above the first card. After the pass, ⟦CODE_0002⟧ removes that marker from the output."
-msgstr "**Un marcador inicia el registro.** ⟦CODE_0001⟧ aporta el total cero encima de la primera tarjeta. Después de la pasada, ⟦CODE_0002⟧ elimina ese marcador de la salida."
+msgstr "**Un marcador inicia el libro mayor.** ⟦CODE_0001⟧ aporta el total cero encima de la primera tarjeta. Después de la pasada, ⟦CODE_0002⟧ elimina ese marcador de la salida."
 
 #: lessons/languages/editors.md:38
 msgctxt "s-1ceec3e945a7-0021"
@@ -185,7 +185,7 @@ msgstr "**El sistema unario no escala.** Un millón es un millón de caracteres.
 #: lessons/languages/editors.md:59
 msgctxt "s-38cb53c4fcfb-0035"
 msgid "**The program depends on positions.** One extra line between a card and its ledger breaks every total."
-msgstr "**El programa depende de las posiciones.** Una línea de más entre una tarjeta y su libro de cuentas arruina todos los totales."
+msgstr "**El programa depende de las posiciones.** Una línea de más entre una tarjeta y su libro mayor arruina todos los totales."
 
 #: lessons/languages/editors.md:60
 msgctxt "s-d3ae7a851aeb-0036"

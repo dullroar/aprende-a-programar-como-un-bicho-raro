@@ -172,12 +172,12 @@ msgstr "Reemplaza la palabra por el cuerpo de la macro y vuelve a escanear ese t
 #: lessons/study-guides/languages/m4.md:65
 msgctxt "s-4f9e62d83eaf-0030"
 msgid "Rescan redefines state macros: tc_seed, tc_n, tc_total"
-msgstr "Rescan redefine las macros de estado: tc_seed, tc_n, tc_total"
+msgstr "El reescaneo redefine las macros de estado: tc_seed, tc_n, tc_total"
 
 #: lessons/study-guides/languages/m4.md:66
 msgctxt "s-67d7e3044f5b-0031"
 msgid "Rescan prints the row and appends the INSERT to tc_sql"
-msgstr "Rescan imprime la fila y añade el INSERT a tc_sql"
+msgstr "El reescaneo imprime la fila y añade el INSERT a tc_sql"
 
 #: lessons/study-guides/languages/m4.md:67
 msgctxt "s-4e849497d6b9-0032"

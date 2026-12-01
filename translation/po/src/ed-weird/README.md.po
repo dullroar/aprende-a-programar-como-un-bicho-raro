@@ -189,7 +189,7 @@ msgstr "⟦SEP_0003⟧ 2. Horas ⟦SEP_0004⟧ ⟦CODE_0001⟧: diez reglas, una
 #: src/ed-weird/README.md:85
 msgctxt "s-01554f0ce598-0035"
 msgid "⟦SEP_0003⟧ 3. The ledger ⟦SEP_0004⟧ ⟦CODE_0001⟧, then ⟦CODE_0002⟧ ⟦SEP_0005⟧ **Text input.** A line above the first card that says \"the total so far is nothing\" ⟦SEP_0006⟧"
-msgstr "⟦SEP_0003⟧ 3. El libro de cuentas ⟦SEP_0004⟧ ⟦CODE_0001⟧, luego ⟦CODE_0002⟧ ⟦SEP_0005⟧ **Entrada de datos de texto.** Una línea encima de la primera tarjeta que dice \"el total hasta ahora es nada\" ⟦SEP_0006⟧"
+msgstr "⟦SEP_0003⟧ 3. El libro mayor ⟦SEP_0004⟧ ⟦CODE_0001⟧, luego ⟦CODE_0002⟧ ⟦SEP_0005⟧ **Entrada de datos de texto.** Una línea encima de la primera tarjeta que dice \"el total hasta ahora es nada\" ⟦SEP_0006⟧"
 
 #: src/ed-weird/README.md:86
 msgctxt "s-aeaab12b7bc1-0036"
@@ -379,7 +379,7 @@ msgstr "**GNU ed permite ⟦CODE_0001⟧ en una lista de comandos. Nosotros no l
 #: src/ed-weird/README.md:140
 msgctxt "s-10ffc213c945-0071"
 msgid "**Positions matter.** ⟦CODE_0001⟧ and ⟦CODE_0002⟧ reach the ledger by position: it is the line directly above the card. If anything put another line between them, every total would be wrong. This is why the ledger line is created before the run starts, and why dead cards stay in place until the cleanup."
-msgstr "**Las posiciones importan.** ⟦CODE_0001⟧ y ⟦CODE_0002⟧ llegan al libro de registro por posición: es la línea justo encima de la tarjeta. Si algo pusiera otra línea entre las dos, todos los totales serían incorrectos. Por eso la línea del libro de registro se crea antes de que empiece la ejecución, y por eso las tarjetas muertas permanecen en su lugar hasta la limpieza."
+msgstr "**Las posiciones importan.** ⟦CODE_0001⟧ y ⟦CODE_0002⟧ llegan al libro de registro por posición: es la línea justo encima de la tarjeta. Si algo pusiera otra línea entre las dos, todos los totales serían incorrectos. Por eso la línea del libro mayor se crea antes de que empiece la ejecución, y por eso las tarjetas muertas permanecen en su lugar hasta la limpieza."
 
 #: src/ed-weird/README.md:141
 msgctxt "s-4c21825801cb-0072"

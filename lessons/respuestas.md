@@ -281,7 +281,7 @@ El `mktemp` falso produce los dados. El recorrido lee el último carácter de ca
 
 1. `DICE="0 0 0 0 0"`: cinco tarjetas de 10 horas, totales 10, 20, 30, 40, 50. La ejecución continúa en 40, porque 40 no es más de 40. La quinta tarjeta recibe la categoría de la línea 5, `Reuniones` (la lista de categorías es Reuniones, Programación, Depuración, Aprendizaje, Reuniones). `DICE="9 9 9 9 9"`: tres tarjetas de 19 horas, 19, 38, 57.
 2. `DICE="3 3 3 3 3"` son 13 horas por tarjeta. Con `x\{41,\}`: 13, 26, 39, 52, cuatro tarjetas. Con `x\{31,\}`: 13, 26, 39, tres tarjetas, porque 39 es más de 30 y la barra se convierte en un signo de exclamación. `check-demo.sh out.txt 30` pasa la prueba. La regla de parada es la expresión regular sobre las marcas.
-3. La salida tiene una quinta línea, `Dead 0 52`. En la tarjeta 4 el total es 52, así que la línea del libro de registro tiene un `!`. La tarjeta 5 se une a ella, la regla Dead reescribe la línea unida como `Dead 0!` más las marcas y las reglas decimales imprimen el total. Con la limpieza activa `g/^Dead /d` la elimina. **Características:** el paso 1 es la tabla de reescritura y el direccionamiento (una cantidad distinta de marcas); el paso 2 es un intervalo de expresión regular; el paso 3 es `g` con `d`.
+3. La salida tiene una quinta línea, `Dead 0 52`. En la tarjeta 4 el total es 52, así que la línea del libro mayor tiene un `!`. La tarjeta 5 se une a ella, la regla Dead reescribe la línea unida como `Dead 0!` más las marcas y las reglas decimales imprimen el total. Con la limpieza activa `g/^Dead /d` la elimina. **Características:** el paso 1 es la tabla de reescritura y el direccionamiento (una cantidad distinta de marcas); el paso 2 es un intervalo de expresión regular; el paso 3 es `g` con `d`.
 
 ## B19. Ex: mueve el límite en la cinta y corta el bucle
 
@@ -426,7 +426,7 @@ main = do
 ```bash
 lessons/tools/run-in-sandbox.sh lessons/solutions runghc f-takewhile.hs
 # takeWhile: [15,26,38]          <- el total que cruza el tope, 49, se descarta
-# span: [15,26,38,49]            <- kept
+# span: [15,26,38,49]            <- se conserva
 ```
 
 Control negativo: cambia el límite a `<= 50` y `takeWhile` devuelve los cuatro totales. **Etiqueta: garantizado**, porque ambas funciones están especificadas por el `Prelude` de Haskell y tu prueba no depende de la implementación.

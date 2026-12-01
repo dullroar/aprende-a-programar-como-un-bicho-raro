@@ -115,7 +115,7 @@ msgstr "COMMIT-SCRIPT: ejecuta sqlite3"
 #: src/cobol/README.md:56
 msgctxt "s-8063f52f8de4-0021"
 msgid "DISPLAY summary, STOP RUN"
-msgstr "DISPLAY summary, STOP RUN"
+msgstr "DISPLAY del resumen, STOP RUN"
 
 #: src/cobol/README.md:59
 msgctxt "s-f147bc981918-0022"

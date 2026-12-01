@@ -34,7 +34,7 @@ Setenta líneas de comandos de ed. Un lanzador que proporciona cinco dígitos al
 
 - **El orden de las categorías es el direccionamiento.** `1s/^/Reuniones /` coloca un nombre en la línea 1 y `2s/^/Programación /` en la línea 2.
 - **Una tabla de reescritura hace la búsqueda.** Hay diez reglas: `g/x7$/s/7$/xxxxxxx/` y nueve más. Un dígito se convierte en esa cantidad de marcas.
-- **Un marcador inicia el registro.** `Start 0|` aporta el total cero encima de la primera tarjeta. Después de la pasada, `g/^Start /d` elimina ese marcador de la salida.
+- **Un marcador inicia el libro mayor.** `Start 0|` aporta el total cero encima de la primera tarjeta. Después de la pasada, `g/^Start /d` elimina ese marcador de la salida.
 - **Sumar es escribir marcas una al lado de otra.** `-t.` copia la línea anterior (el total acumulado), `-,.j` la une a la tarjeta y un `s` junta ambos grupos de marcas.
 - **Un `s` fallido es un `if`.** Dentro de un comando global no hace nada ni detiene la lista. Así, cada sustitución significa "si la línea tiene esta forma, reescríbela".
 - **La regla de parada es una expresión regular.** `x\{41,\}` significa "41 o más marcas". La barra antes de las marcas se convierte en un signo de exclamación. La siguiente tarjeta ve el signo y se convierte en una línea `Dead`.
@@ -56,7 +56,7 @@ Etiquetas: los comandos `s`, `g`, `t`, `j`, `d` y `0a` están en POSIX. Que un `
 ### Haz esto en producción y te despiden
 
 - **El sistema unario no escala.** Un millón es un millón de caracteres.
-- **El programa depende de las posiciones.** Una línea de más entre una tarjeta y su libro de cuentas arruina todos los totales.
+- **El programa depende de las posiciones.** Una línea de más entre una tarjeta y su libro mayor arruina todos los totales.
 - **Nadie puede depurar diez reglas de reescritura a simple vista.** La entrada tiene una prueba que la compara con un modelo breve.
 
 Usos legítimos: `ed` y `ex` en scripts para hacer ediciones exactas y automatizables (`ed -s file < commands`). Por ejemplo, un paso de compilación que debe cambiar una línea de un archivo de configuración.

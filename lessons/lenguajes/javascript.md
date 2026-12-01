@@ -201,7 +201,7 @@ sequenceDiagram
         alt el total es 40 o menos
             E->>Q: setImmediate: generar después
         else el total pasa de 40
-            E->>D: finished, nested: COMMIT, close
+            E->>D: finished, anidado: COMMIT, cierre
         end
     end
 ```

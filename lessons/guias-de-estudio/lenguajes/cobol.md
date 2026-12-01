@@ -74,7 +74,7 @@ flowchart TD
     C --> D["Muestra la fila con DISPLAY y escribe la línea INSERT con WRITE"]
     D --> B
     B -->|Sí| E["COMMIT-SCRIPT: ejecuta sqlite3"]
-    E --> F["DISPLAY summary, STOP RUN"]
+    E --> F["DISPLAY del resumen, STOP RUN"]
 ```
 
 El primer diagrama es un bucle convencional. La prueba es un nodo real y el ciclo es una arista real. El nodo de prueba le hace una pregunta a los datos.
