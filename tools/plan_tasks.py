@@ -98,9 +98,13 @@ def natural(s):
 def make_units(files, cap):
     """Return {unit_key: unit dict} for every authored file, split over the cap."""
     units = {}
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import edition_authored
     for f in files:
         if f["class"] != "authored":
             continue
+        if edition_authored.is_authored(f["path"]):
+            continue                      # the edition writes this file itself (k03): no translation task
         path, words, segs = f["path"], f["words"], max(f.get("segments", 0), 0)
         parts = max(1, math.ceil(words / cap)) if cap > 0 else 1
         parts = min(parts, max(segs, 1))

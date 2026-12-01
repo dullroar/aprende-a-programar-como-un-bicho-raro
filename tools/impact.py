@@ -40,6 +40,7 @@ from posixpath import dirname, normpath
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import edition_authored  # noqa: E402
 import inventory  # noqa: E402
 
 ROOT = os.path.dirname(HERE)
@@ -300,6 +301,9 @@ def impact(old: dict[str, bytes], new: dict[str, bytes], source_map: list[dict],
             e["generated_only"] = True
             e["traced_to"] = trace_generated(path, new, old, changed_paths)
             e["action"] = "regenerate; never translate"
+        elif (change == "prose" or change == "diagram") and edition_authored.is_authored(path):
+            e["action"] = "review by hand"            # the edition writes this file itself (k03): no PO, no model call
+            e["gates"] = ["verify_fast"]
         elif change == "prose" or change == "diagram":
             e["action"] = "translate-minimal-edit" if kind == "changed" and e["es_unit"] else "translate-new" \
                 if kind == "added" else "remove-or-obsolete"

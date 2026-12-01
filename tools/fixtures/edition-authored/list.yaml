@@ -1,0 +1,6 @@
+# Fixture list for tools/test_edition_authored.py. The hash line is filled by the test.
+- file: free.md
+  english: en.md
+  english_sha256: "0000000000000000000000000000000000000000000000000000000000000000"
+  decision: fixture
+  reason: Test.

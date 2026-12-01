@@ -1,0 +1,22 @@
+# Files that the Spanish edition writes itself (step k03; tools/edition_authored.py; memory/edition-authored-files.md).
+# A listed file is not built from a PO file. The tools do not compare it with the English file or with its PO file.
+# They still lint it as Spanish text, and they tell the maintainer when its English file changes.
+# The PO file of a listed file stays in translation/po/ as the record of the translation. The tools ignore it.
+# List only a front-door or process file that must differ in structure from the English file.
+# Never list a chapter, a lesson, a guide or an entry README.
+#
+# Each entry:
+#
+#   - file: README.md                   # the path in this repository
+#     english: README.md                # the English path, or empty if there is none
+#     english_sha256: "<64 hex digits>" # SHA-256 of the English file at the pinned commit, at the last comparison
+#     decision: k03-authored-files      # the step or decision that allows the entry
+#     reason: One sentence in English.
+#
+# When the English file changes, `--check` fails. Compare the two files, update the Spanish file, then run
+# `python3 -I tools/edition_authored.py --accept FILE`.
+- file: README.md
+  english: README.md
+  english_sha256: "15ff936d9b5504f9e45606054cea4ab1f0b7e06e0a648167c654ddcbd0185fa0"
+  decision: k03-authored-files
+  reason: The front door of the repository must link to the Spanish files and say what this edition is, so it differs in structure from the English README.

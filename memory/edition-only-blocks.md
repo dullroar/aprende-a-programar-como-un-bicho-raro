@@ -50,3 +50,5 @@ The list is `translation/edition-blocks.yaml`. Each entry has:
 2. Add the entry to `translation/edition-blocks.yaml`.
 3. Regenerate the working file from its PO (see `memory/po-edits-and-waivers.md`). The block appears.
 4. Run `edition_blocks.py --check` and `verify.py --fast`.
+
+A whole file that must differ in structure from the English file (the root `README.md`) is not a block. See `memory/edition-authored-files.md`.
