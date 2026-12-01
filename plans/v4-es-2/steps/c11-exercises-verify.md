@@ -54,4 +54,8 @@ If you cannot finish, write "Resume notes" below. Keep the status `in_progress`.
 
 ## Resume notes
 
-(none)
+BLOCKED for the operator. Details are in `plans/v4-es-2/records/c11-verify.md`.
+
+1. E09 has one failure left: `src/find-posix/README.md:139` ("Meetings" must be "Reuniones"). The file is outside `touches`. Add it to `touches` or fix it.
+2. The frozen verifier (`lessons/tools`) matches English categories, so it fails for localized families (A1 run: 3 of 4 fail). Decide: unfreeze `lessons/tools` and localize the patterns, or accept.
+3. `lessons/exercises.md` and `lessons/respuestas.md` are not changed. Entry-by-entry work waits for decision 2.
