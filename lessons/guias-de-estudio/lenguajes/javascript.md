@@ -13,7 +13,7 @@ Al terminar, deberías poder:
 5. Hacer la traza de los tres programas con las mismas tres tarjetas.
 6. Etiquetar cada comportamiento como garantizado, permitido por la implementación o aprovechado por accidente.
 
-**Límites del alcance.** Necesitas saber leer JavaScript moderno: funciones flecha, literales de objeto, propagación (*spread*) y el operador coma. La guía no enseña SQLite ni el pulso de la terminal. Usa Node.js 24 con `node:sqlite` integrado y los métodos auxiliares de iteradores. La página del lenguaje es [JavaScript](../../lenguajes/javascript.md). Para los eventos en general, consulta el capítulo [Eventos, funciones de devolución de llamada y flujo de control reactivo](../../informatica/10-eventos-retrollamadas-y-flujo-de-control-reactivo.md).
+**Límites del alcance.** Necesitas saber leer JavaScript moderno: funciones flecha, literales de objeto, propagación (*spread*) y el operador coma. La guía no enseña SQLite ni el pulso de la terminal. Usa Node.js 24 con `node:sqlite` integrado y los métodos auxiliares de iteradores. La página del lenguaje es [JavaScript](../../lenguajes/javascript.md). Para los eventos en general, consulta el capítulo [Eventos, retrollamadas y flujo de control reactivo](../../informatica/10-eventos-retrollamadas-y-flujo-de-control-reactivo.md).
 
 ## Antes de empezar
 
@@ -41,7 +41,7 @@ Edita solo copias ([Ejecutar cosas de forma segura](../../exercises.md#ejecutar-
 
 ## El reto compartido
 
-La [especificación del reto](../../introduccion.md#qué-hace-el-reto) pide tarjetas con una categoría y de 10 a 19 horas enteras. Las categorías se repiten en ciclo: `Meetings`, `Coding`, `Debugging` y `Learning`. Suma las horas de cada tarjeta al total acumulado. Detente cuando el total pasa de 40. Conserva la **primera tarjeta con la que el total pasa de 40**. Un total de exactamente 40 continúa. Cuatro tarjetas de 10 horas necesitan una quinta tarjeta, de la categoría `Meetings`. Las ejecuciones conformes tienen de 3 a 5 tarjetas y un total de 41 a 59 horas.
+La [especificación del reto](../../introduccion.md#qué-hace-el-reto) pide tarjetas con una categoría y de 10 a 19 horas enteras. Las categorías se repiten en ciclo: `Reuniones`, `Programación`, `Depuración` y `Aprendizaje`. Suma las horas de cada tarjeta al total acumulado. Detente cuando el total pasa de 40. Conserva la **primera tarjeta con la que el total pasa de 40**. Un total de exactamente 40 continúa. Cuatro tarjetas de 10 horas necesitan una quinta tarjeta, de la categoría `Reuniones`. Las ejecuciones conformes tienen de 3 a 5 tarjetas y un total de 41 a 59 horas.
 
 Las tres se detienen en el primer cruce e imprimen un resumen, pero sus límites de escritura en SQLite son distintos. Las dos primeras insertan sobre la marcha. La versión de eventos envuelve la ejecución en una sola transacción. Cada estilo escribe la prueba de parada de forma distinta. En `for`, la condición es `reduce(...) <= 40 ? true : (...show the result..., false)`: `<= 40` es verdadero para 40, así que el bucle se repite ([L54](../../../src/javascript/timecards.mjs#L54)). En el programa raro, `over = total > 40` es falso para 40, así que la máquina sigue respondiendo ([core.mjs L14](../../../src/javascript-weird/core.mjs#L14)). En el programa de eventos, `total > limit` es falso para 40, así que se programa la tarjeta siguiente ([L115](../../../src/javascript-events/timecards.mjs#L115)).
 
@@ -64,14 +64,14 @@ Las tres se detienen en el primer cruce e imprimen un resumen, pero sus límites
 ```mermaid
 flowchart TD
     accTitle: javascript: una sentencia for en Node cuya condición imprime el resultado y el bucle de eventos mantiene vivo el pulso
-    accDescr: Un diagrama de flujo. El inicializador construye un literal de objeto con el generador de semilla, la base de datos SQLite y las categorías. La condición suma las horas con reduce y es verdadera mientras el total no pase de 40. Luego se ejecuta el cuerpo vacío y el iterador agrega horas aleatorias e inserta una tarjeta con el operador coma. Cuando la condición es falsa, una expresión con coma imprime el resultado, inicia un temporizador setInterval si la salida es una terminal y produce false. Así termina el for. Node todavía no termina, porque el temporizador sigue registrado. El bucle de eventos ejecuta la función de devolución de llamada del temporizador, que hace pulsar la línea DEMO ONLY y después borra el temporizador, así que Node termina.
+    accDescr: Un diagrama de flujo. El inicializador construye un literal de objeto con el generador de semilla, la base de datos SQLite y las categorías. La condición suma las horas con reduce y es verdadera mientras el total no pase de 40. Luego se ejecuta el cuerpo vacío y el iterador agrega horas aleatorias e inserta una tarjeta con el operador coma. Cuando la condición es falsa, una expresión con coma imprime el resultado, inicia un temporizador setInterval si la salida es una terminal y produce false. Así termina el for. Node todavía no termina, porque el temporizador sigue registrado. El bucle de eventos ejecuta la retrollamada del temporizador, que hace pulsar la línea DEMO ONLY y después borra el temporizador, así que Node termina.
     A["Inicializador: un literal de objeto contiene la semilla, SQLite, las categorías y el estado"] --> B{{"Condición: ¿reduce sum <= 40?"}}
     B -->|true| C["Cuerpo vacío"]
     C --> D["Iterador, operador coma: agrega las horas, inserta la tarjeta"]
     D --> B
     B -->|false| E["Expresión con coma: console.log muestra el resultado, setInterval se llama si hay una terminal, valor false"]
     E --> F["El for termina; la pila de llamadas se vacía"]
-    F --> G["El bucle de eventos ejecuta la función de devolución de llamada del temporizador: pulsa la línea DEMO ONLY"]
+    F --> G["El bucle de eventos ejecuta la retrollamada del temporizador: pulsa la línea DEMO ONLY"]
     G --> H["clearInterval: no queda nada y Node termina"]
 ```
 
@@ -138,21 +138,21 @@ Con `SEED=1105`, los tres programas sortean las horas 15, 19 y 12. Las trazas us
 
 | Evaluación | Condición (`sum <= 40`) | La cláusula del iterador genera | Suma después |
 | --- | --- | --- | ---: |
-| 1 | 0 ≤ 40: verdadero | `10 + rnd() % 10` = 15, guarda Meetings | 15 |
-| 2 | 15 ≤ 40: verdadero | 19, guarda Coding | 34 |
-| 3 | 34 ≤ 40: verdadero | 12, guarda Debugging | 46 |
+| 1 | 0 ≤ 40: verdadero | `10 + rnd() % 10` = 15, guarda Reuniones | 15 |
+| 2 | 15 ≤ 40: verdadero | 19, guarda Programación | 34 |
+| 3 | 34 ≤ 40: verdadero | 12, guarda Depuración | 46 |
 | 4 | 46 ≤ 40: **falso** | ninguna | imprime el resultado y termina |
 
-La condición se ejecuta *después* de cada paso del iterador, excepto el primero. Por eso el iterador guarda la tarjeta que cruza el límite (12 horas) antes de que la prueba se niegue a continuar. La salida fue `Meetings 15 15`, `Coding 19 34`, `Debugging 12 46`.
+La condición se ejecuta *después* de cada paso del iterador, excepto el primero. Por eso el iterador guarda la tarjeta que cruza el límite (12 horas) antes de que la prueba se niegue a continuar. La salida fue `Reuniones 15 15`, `Programación 19 34`, `Depuración 12 46`.
 
 **`javascript-weird`: quién pidió.** Un script de trabajo envolvió la máquina para registrar cada petición:
 
 ```text
 building the pipeline: nothing asked yet (asks = 0)
 pipeline built: asks = 0
-ask 1: machine answers {"category":"Meetings","hours":15,"total":15}
-ask 2: machine answers {"category":"Coding","hours":19,"total":34}
-ask 3: machine answers {"category":"Debugging","hours":12,"total":46}
+ask 1: machine answers {"category":"Reuniones","hours":15,"total":15}
+ask 2: machine answers {"category":"Programación","hours":19,"total":34}
+ask 3: machine answers {"category":"Depuración","hours":12,"total":46}
 ask 4: machine answers undefined (over)
 toArray done: asks = 4 cards = 3
 ```
@@ -173,7 +173,7 @@ emit generate
   [setImmediate queued: next step waits for a new turn]
 --- event loop turn 3 ---
 emit generate
-  ...same shape: Coding 19 34...
+  ...same shape: Programación 19 34...
 --- event loop turn 4 ---
 emit generate
   emit card-created
@@ -194,7 +194,7 @@ emit generate
 | **Representación** | Una sentencia, con un objeto de estado en el inicializador | Tres clausuras; ningún bucle a nivel de sentencia | Escuchadores de eventos registrados en un solo emisor |
 | **Observabilidad** | Abre el objeto de estado en un depurador | El estado es *inaccesible* por diseño: solo puedes llamar a la clausura | Registra cada `emit`: todo el programa es su traza de eventos |
 | **Pruebas** | Comprobación de estructura: el cuerpo debe estar vacío y el programa debe ser una sola sentencia | Un "laboratorio de clausuras" (`node --test check.mjs`) fija las reglas de la máquina, con funciones puras sin `world` | El programa recibe un objeto `world` (`rng`, `schedule`, `open`, ...), así que una prueba puede inyectar el suyo y ejecutar la traza |
-| **Debugging** | Recorre paso a paso las cláusulas del encabezado | Recorre paso a paso las llamadas a `next()` | Una excepción lanzada sube a través de `emit()`; cada escuchador de eventos la captura y emite `failed` una vez |
+| **Depuración** | Recorre paso a paso las cláusulas del encabezado | Recorre paso a paso las llamadas a `next()` | Una excepción lanzada sube a través de `emit()`; cada escuchador de eventos la captura y emite `failed` una vez |
 | **Portabilidad** | Node 22 o posterior para `node:sqlite` | También necesita métodos auxiliares de iteradores (`Iterator.from`, `.map`, `.toArray`) | Solo la semántica de `EventEmitter` de Node (orden de los escuchadores de eventos, `emit` síncrono) |
 | **Costo** | Una pasada | Perezoso: una tarjeta se crea solo cuando se pide | Un salto por tarjeta y una pila de llamadas plana |
 
@@ -224,10 +224,10 @@ El paso 4 de B22 es el fallo más instructivo de esta familia. El programa es *c
 | Comportamiento | Etiqueta | Por qué |
 | --- | --- | --- |
 | Una clausura mantiene vivas y privadas las variables que captura | **garantizado** | Semántica del lenguaje. |
-| En el arreglo denso de horas, el reductor visita cada tarjeta en cada llamada | **garantizado** | `Array.prototype.reduce` ejecuta la función de devolución de llamada (*callback*) para cada elemento presente, salvo que la evaluación lance una excepción. La entrada simple la llama en cada comprobación de la condición. La entrada rara pliega una sola vez después de reunir las tarjetas. |
+| En el arreglo denso de horas, el reductor visita cada tarjeta en cada llamada | **garantizado** | `Array.prototype.reduce` ejecuta la retrollamada (*callback*) para cada elemento presente, salvo que la evaluación lance una excepción. La entrada simple la llama en cada comprobación de la condición. La entrada rara pliega una sola vez después de reunir las tarjetas. |
 | `emit()` llama a los escuchadores de eventos de forma síncrona, en el orden de registro, antes de regresar | **garantizado** | Comportamiento documentado de Node.js (consulta [`emitter.emit`](https://nodejs.org/api/events.html)). |
 | `emit('error', e)` sin un escuchador de eventos de `error` lanza `e` | **garantizado** | Documentado. El programa registra un escuchador de eventos de `error` para convertir un error perdido en `failed`. |
-| `setImmediate` ejecuta su función de devolución de llamada cuando termina el código actual y antes de los temporizadores de una fase posterior | **garantizado** | Planificación documentada de Node.js. |
+| `setImmediate` ejecuta su retrollamada cuando termina el código actual y antes de los temporizadores de una fase posterior | **garantizado** | Planificación documentada de Node.js. |
 | La clausura de Park-Miller reproduce una ejecución para un `SEED` dado | **garantizado** | Es aritmética simple. `Math.random` no admite semilla. Por eso no se usa. |
 | `node:sqlite` es síncrono, así que se escribe una fila cuando `run()` regresa | **permitido por la implementación** | Es una propiedad del módulo integrado de Node en la versión probada. Si la API pasara a ser asíncrona, la garantía de `card-saved` ("nada aguas abajo ve una tarjeta sin guardar") se rompería. |
 | `Iterator.from(...).map(...).toArray()` | **permitido por la implementación** | Los métodos auxiliares de iteradores son recientes. Existen en el Node 24 al que apuntan las entradas, no en entornos de ejecución más antiguos. |
@@ -237,7 +237,7 @@ Ningún comportamiento de JavaScript de esta guía es simplemente un comportamie
 
 **Costos que conviene declarar.**
 
-- **Una excepción lanzada en una función de devolución de llamada programada no tiene quien la reciba.** Terminaría el proceso. El programa de eventos envuelve cada escuchador de eventos para que una excepción lanzada se convierta en `failed`. Además, `failed` quita todos los escuchadores de eventos para que se ejecute exactamente una vez.
+- **Una excepción lanzada en una retrollamada programada no tiene quien la reciba.** Terminaría el proceso. El programa de eventos envuelve cada escuchador de eventos para que una excepción lanzada se convierta en `failed`. Además, `failed` quita todos los escuchadores de eventos para que se ejecute exactamente una vez.
 - **Reentrada.** Un escuchador de eventos que emite puede volver a entrar en otros escuchadores de eventos. Los programas lo evitan haciendo que cada escuchador de eventos haga una sola cosa y emita una sola vez.
 - **Dependencia oculta del orden.** El orden de los escuchadores de eventos es el orden de registro. Reordenar las llamadas a `on(...)` cambia el programa.
 - **Dónde son legítimas las técnicas.** Las clausuras como estado privado, los iteradores perezosos para fuentes grandes o infinitas y un emisor con fronteras de turno explícitas son JavaScript corriente. Las acrobacias son el `for` de cuerpo vacío y la ausencia de cualquier bucle como sentencia.
@@ -246,9 +246,9 @@ Ningún comportamiento de JavaScript de esta guía es simplemente un comportamie
 
 - **La misma pregunta que en Haskell y LINQ.** La iteración por demanda (pull) en `javascript-weird` es la versión JavaScript de la lista perezosa de [Haskell](haskell.md). Corresponde también a las canalizaciones diferidas de [C#, LINQ, XAML y adaptaciones](csharp-linq-xaml-y-adaptaciones.md). La guía de concepto [Evaluación, demanda y pereza](../conceptos/evaluacion-demanda-y-pereza.md) las pone lado a lado.
 - **El encabezado `for` como programa completo.** Otras cuatro adaptaciones (C#, Java, Go y Kotlin) usan la misma forma de `for` sin cuerpo. Consulta la comparación en la guía de C#.
-- **Fronteras de turno y reentrada.** [Eventos, funciones de devolución de llamada y control reactivo](../conceptos/eventos-retrollamadas-y-control-reactivo.md) generaliza B22. [XAML y afinidad de hilo](csharp-linq-xaml-y-adaptaciones.md) es un riesgo relacionado: importa *dónde* se ejecuta una función de devolución de llamada.
-- **Funciones de devolución de llamada en otras entradas.** Los *callouts* de PCRE2 de [Motores de expresiones regulares y sed](motores-de-regex-y-sed.md) y las acciones de punto de control de [tar](tar.md) también son funciones de devolución de llamada síncronas. Pero las llama el motor, no un bucle de eventos.
-- **En el libro.** [JavaScript](../../lenguajes/javascript.md), [Iteradores y generadores](../../informatica/04-evaluacion-y-demanda.md#iteradores-y-generadores), [Clausuras y entornos léxicos](../../informatica/06-estado-mas-alla-de-las-variables.md#clausuras-y-entornos-léxicos), [Funciones de devolución de llamada](../../informatica/10-eventos-retrollamadas-y-flujo-de-control-reactivo.md#funciones-de-devolución-de-llamada) y [El bucle de eventos y los turnos de planificación](../../informatica/10-eventos-retrollamadas-y-flujo-de-control-reactivo.md#el-bucle-de-eventos-y-la-planificación-de-turnos).
+- **Fronteras de turno y reentrada.** [Eventos, retrollamadas y control reactivo](../conceptos/eventos-retrollamadas-y-control-reactivo.md) generaliza B22. [XAML y afinidad de hilo](csharp-linq-xaml-y-adaptaciones.md) es un riesgo relacionado: importa *dónde* se ejecuta una retrollamada.
+- **Retrollamadas en otras entradas.** Los *callouts* de PCRE2 de [Motores de expresiones regulares y sed](motores-de-regex-y-sed.md) y las acciones de punto de control de [tar](tar.md) también son retrollamadas síncronas. Pero las llama el motor, no un bucle de eventos.
+- **En el libro.** [JavaScript](../../lenguajes/javascript.md), [Iteradores y generadores](../../informatica/04-evaluacion-y-demanda.md#iteradores-y-generadores), [Clausuras y entornos léxicos](../../informatica/06-estado-mas-alla-de-las-variables.md#clausuras-y-entornos-léxicos), [Retrollamadas](../../informatica/10-eventos-retrollamadas-y-flujo-de-control-reactivo.md#funciones-de-devolución-de-llamada) y [El bucle de eventos y los turnos de planificación](../../informatica/10-eventos-retrollamadas-y-flujo-de-control-reactivo.md#el-bucle-de-eventos-y-la-planificación-de-turnos).
 
 ## Autoevaluación
 

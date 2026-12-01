@@ -23,7 +23,7 @@ sequenceDiagram
     Note right of G: conserva el estado interno entre yield
 ```
 
-El consumidor pide y el generador responde. Esto es *demanda* (*pull*): nada se ejecuta hasta que alguien llama a `next()`. El generador solo trabaja lo suficiente para llegar al siguiente `yield`. Un diseño por envío, como el que usa una función de devolución de llamada (*callback*), dibujaría las flechas al revés (consulta [[callback]]). El consumidor también puede detenerse antes si no vuelve a pedir.
+El consumidor pide y el generador responde. Esto es *demanda* (*pull*): nada se ejecuta hasta que alguien llama a `next()`. El generador solo trabaja lo suficiente para llegar al siguiente `yield`. Un diseño por envío, como el que usa una retrollamada (*callback*), dibujaría las flechas al revés (consulta [[callback]]). El consumidor también puede detenerse antes si no vuelve a pedir.
 
 - **Úsalos cuando:** manejes un flujo de datos o describas una serie sin límite y tomes su parte inicial.
 - **Evítalos cuando:** el iterador tenga efectos ocultos o quien lo llama espere reutilizar un iterador de un solo recorrido.

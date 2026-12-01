@@ -120,7 +120,7 @@ Fíjate en dos cosas. Primero, `>in` vale 15 después de cada `step` y 23 en cad
 | **Representación** | El estado está en dos variables con nombre. El bucle es `begin ... until`. | El estado son tres números en la pila de datos. El bucle se forma cuando el intérprete retrocede en el búfer. |
 | **Observabilidad** | Inspecciona `total @` y `cards @` en cualquier momento. | El estado existe solo como profundidad de la pila y orden: solo puedes identificar los valores por su posición en la pila. `.s` lo imprime, pero nada tiene nombre. Un efecto de pila incorrecto aparece como basura varias palabras después. |
 | **Pruebas** | Llama a `over-40?` después de establecer `total`. | La regla está dentro de `rewind?`, que necesita una pila y un `>in` activo. Pruebas la línea completa, no la regla. |
-| **Depuración** (Debugging) | Estándar: haz la traza de las variables. | El contador de programa es un dato. Un depurador que muestra la pila, pero no `>in`, no puede decir dónde leerá a continuación. |
+| **Depuración** | Estándar: haz la traza de las variables. | El contador de programa es un dato. Un depurador que muestra la pila, pero no `>in`, no puede decir dónde leerá a continuación. |
 | **Portabilidad** | Palabras de control de Forth estándar dentro de una definición. | Depende de que `>in` se pueda escribir y de que el intérprete vuelva a leer la misma línea. El programa funciona porque la entrada viene de un archivo, línea por línea. |
 | **Costo** | Normal. | Cada pasada vuelve a analizar las palabras (una búsqueda en el diccionario por palabra). Un error de tecleo en los efectos de pila da datos incorrectos en silencio, sin producir un error. |
 

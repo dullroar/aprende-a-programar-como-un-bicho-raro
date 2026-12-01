@@ -169,7 +169,7 @@ msgstr "**Qué muestra:** el programa es una máquina de estados en una fila de 
 #: src/tar-gnu-weird/README.md:85
 msgctxt "s-410c77e6c11f-0031"
 msgid "**Why this mechanism matters:** this is an event source made from a file's layout. The number of ticks is set by the archive size, so a layout that is too short stalls the machine in the middle of a card. The ticks are callbacks that tar runs for the program. They are not events that the program waits for."
-msgstr "**Por qué importa este mecanismo:** la disposición de un archivo funciona como fuente de eventos. El tamaño del archivo fija el número de pulsos. Si la disposición es demasiado corta, la máquina se atasca a mitad de una tarjeta. Los pulsos son llamadas a una función de devolución de llamada (*callback*), una función que tar ejecuta para el programa. El programa no espera esos eventos."
+msgstr "**Por qué importa este mecanismo:** la disposición de un archivo funciona como fuente de eventos. El tamaño del archivo fija el número de pulsos. Si la disposición es demasiado corta, la máquina se atasca a mitad de una tarjeta. Los pulsos son llamadas a una retrollamada (*callback*), una función que tar ejecuta para el programa. El programa no espera esos eventos."
 
 #: src/tar-gnu-weird/README.md:87
 msgctxt "s-7f97d965b4c0-0032"
@@ -249,7 +249,7 @@ msgstr "⟦SEP_0001⟧ Tarea ⟦SEP_0002⟧ Quién la hace ⟦SEP_0003⟧"
 #: src/tar-gnu-weird/README.md:116
 msgctxt "s-048e25ee486b-0047"
 msgid "⟦SEP_0001⟧ Time passing, and the loop ⟦SEP_0002⟧ **tar's checkpoints**: one callback per record written ⟦SEP_0003⟧"
-msgstr "⟦SEP_0001⟧ El paso del tiempo y el bucle ⟦SEP_0002⟧ **Los puntos de control de tar**: una función de devolución de llamada por registro escrito ⟦SEP_0003⟧"
+msgstr "⟦SEP_0001⟧ El paso del tiempo y el bucle ⟦SEP_0002⟧ **Los puntos de control de tar**: una retrollamada por registro escrito ⟦SEP_0003⟧"
 
 #: src/tar-gnu-weird/README.md:117
 msgctxt "s-4628016e5421-0048"
@@ -319,7 +319,7 @@ msgstr "Por qué es raro"
 #: src/tar-gnu-weird/README.md:145
 msgctxt "s-6b0a1a1b32e9-0061"
 msgid "Checkpoints are a progress indicator. Nobody designed them as a scheduler. Using them as one turns tar into an event source: **control flow is inverted**. The usual program calls tar. Here tar calls the program, once per record, and the program has no loop of its own. It is a callback in an event-driven design, and the clock is the thing that makes it go."
-msgstr "Los puntos de control indican el avance. Nadie los diseñó para planificar la ejecución. Al usarlos para ello, tar se convierte en una fuente de eventos: **se invierte el flujo de control**. Lo habitual es que el programa llame a tar. Aquí tar llama al programa una vez por registro y el programa carece de un bucle propio. Es una función de devolución de llamada en un diseño dirigido por eventos y el reloj la hace avanzar."
+msgstr "Los puntos de control indican el avance. Nadie los diseñó para planificar la ejecución. Al usarlos para ello, tar se convierte en una fuente de eventos: **se invierte el flujo de control**. Lo habitual es que el programa llame a tar. Aquí tar llama al programa una vez por registro y el programa carece de un bucle propio. Es una retrollamada en un diseño dirigido por eventos y el reloj la hace avanzar."
 
 #: src/tar-gnu-weird/README.md:147
 msgctxt "s-339cc2c18f83-0062"
@@ -369,7 +369,7 @@ msgstr "**Qué cuenta un punto de control.** En modo de creación, ⟦CODE_0001�
 #: src/tar-gnu-weird/README.md:158
 msgctxt "s-b4f58fc47605-0071"
 msgid "**A failing callback.** A copy of the entry whose transition fails on every tick: tar still finishes, no card is written, the SQL error reaches stderr, and the run exits 3."
-msgstr "**Una función de devolución de llamada que falla.** En una copia de la entrada, la transición falla en cada pulso. tar termina de todos modos, no se escribe ninguna tarjeta, stderr recibe el error de SQL y la ejecución termina con estado 3."
+msgstr "**Una retrollamada que falla.** En una copia de la entrada, la transición falla en cada pulso. tar termina de todos modos, no se escribe ninguna tarjeta, stderr recibe el error de SQL y la ejecución termina con estado 3."
 
 #: src/tar-gnu-weird/README.md:159
 msgctxt "s-ade61143c233-0072"
@@ -399,7 +399,7 @@ msgstr "**Un punto de control cuenta registros, no archivos.** Con ⟦CODE_0001�
 #: src/tar-gnu-weird/README.md:166
 msgctxt "s-646eb4c9308a-0077"
 msgid "**⟦CODE_0001⟧ counts records, the machine counts callbacks.** With ⟦CODE_0002⟧ the variable reads 2, 4, 6, and so on, and the machine still adds one hour per call. The entry therefore counts calls, and stores the variable only as a record of where each card closed."
-msgstr "**⟦CODE_0001⟧ cuenta registros y la máquina cuenta funciones de devolución de llamada.** Con ⟦CODE_0002⟧, la variable toma los valores 2, 4, 6 y así sucesivamente. La máquina sigue sumando una hora por llamada. Por eso la entrada cuenta llamadas y guarda la variable solo para registrar dónde se cerró cada tarjeta."
+msgstr "**⟦CODE_0001⟧ cuenta registros y la máquina cuenta retrollamadas.** Con ⟦CODE_0002⟧, la variable toma los valores 2, 4, 6 y así sucesivamente. La máquina sigue sumando una hora por llamada. Por eso la entrada cuenta llamadas y guarda la variable solo para registrar dónde se cerró cada tarjeta."
 
 #: src/tar-gnu-weird/README.md:167
 msgctxt "s-12864240ae04-0078"
@@ -409,12 +409,12 @@ msgstr "**El modo cambia el recuento.** Crear el mismo archivo de 21 bloques da 
 #: src/tar-gnu-weird/README.md:168
 msgctxt "s-2d03e8f1bdf1-0079"
 msgid "**The callback's exit status is ignored.** A command that exits with status 7 leaves tar's own status at 0. We saw this on every release we tried. The entry does not rely on it: tar cannot be told to stop, so the machine makes the extra ticks harmless, and a failed tick only means that the machine did not move."
-msgstr "**tar ignora el estado de salida de la función de devolución de llamada.** Un comando que termina con estado 7 deja el estado de tar en 0. Lo vimos en todas las versiones que probamos. La entrada no depende de eso. Como no se le puede pedir a tar que pare, la máquina hace que los pulsos extra sean inocuos. Si un pulso falla, la máquina simplemente no avanza."
+msgstr "**tar ignora el estado de salida de la retrollamada.** Un comando que termina con estado 7 deja el estado de tar en 0. Lo vimos en todas las versiones que probamos. La entrada no depende de eso. Como no se le puede pedir a tar que pare, la máquina hace que los pulsos extra sean inocuos. Si un pulso falla, la máquina simplemente no avanza."
 
 #: src/tar-gnu-weird/README.md:169
 msgctxt "s-9f3723e7e879-0080"
 msgid "**tar does not stop at the stop rule.** After the crossing card tar still writes all its records, and the callback still runs for each. The 18 idle ticks in the example are those. This is why the design has a ⟦CODE_0001⟧ flag, and does not try to kill tar."
-msgstr "**tar sigue después de que se cumple la regla de parada.** Tras la tarjeta que hace pasar el total del límite, tar sigue escribiendo todos sus registros y ejecuta la función de devolución de llamada para cada uno. Esos son los 18 pulsos inactivos del ejemplo. Por eso el diseño usa una bandera ⟦CODE_0001⟧ y no intenta terminar tar."
+msgstr "**tar sigue después de que se cumple la regla de parada.** Tras la tarjeta que hace pasar el total del límite, tar sigue escribiendo todos sus registros y ejecuta la retrollamada para cada uno. Esos son los 18 pulsos inactivos del ejemplo. Por eso el diseño usa una bandera ⟦CODE_0001⟧ y no intenta terminar tar."
 
 #: src/tar-gnu-weird/README.md:170
 msgctxt "s-020162137529-0081"

@@ -10,12 +10,12 @@ msgstr ""
 #: lessons/cs-source/chapters/10-events-callbacks-and-reactive-control-flow.md:2
 msgctxt "s-472ad36fbc84-0000"
 msgid "Events, callbacks and reactive control flow"
-msgstr "Eventos, funciones de devolución de llamada y flujo de control reactivo"
+msgstr "Eventos, retrollamadas y flujo de control reactivo"
 
 #: lessons/cs-source/chapters/10-events-callbacks-and-reactive-control-flow.md:4
 msgctxt "s-56af0099ca4f-0001"
 msgid "For an advanced reading path with traces and experiments, see the [events, callbacks and reactive control study guide](⟦DEST_0001⟧)."
-msgstr "Para una ruta de lectura avanzada con trazas y experimentos, consulta la [guía de estudio sobre eventos, funciones de devolución de llamada y control reactivo](⟦DEST_0001⟧). Una función de devolución de llamada (*callback*) es una función que se entrega para que otro código la llame."
+msgstr "Para una ruta de lectura avanzada con trazas y experimentos, consulta la [guía de estudio sobre eventos, retrollamadas y control reactivo](⟦DEST_0001⟧). Una retrollamada (*callback*) es una función que se entrega para que otro código la llame."
 
 #: lessons/cs-source/chapters/10-events-callbacks-and-reactive-control-flow.md:6
 msgctxt "s-7936ffc88e9a-0002"
@@ -110,7 +110,7 @@ msgstr "⟦SEP_0002⟧ Una ejecución de un millón de tarjetas ⟦SEP_0003⟧ S
 #: lessons/cs-source/chapters/10-events-callbacks-and-reactive-control-flow.md:34
 msgctxt "s-aea6840de744-0020"
 msgid "⟦SEP_0002⟧ A listener that throws ⟦SEP_0003⟧ Not applicable ⟦SEP_0004⟧ The exception goes to the caller of ⟦CODE_0001⟧, up through every card before it ⟦SEP_0005⟧ The exception goes to the scheduled callback, so each listener catches its own ⟦SEP_0006⟧"
-msgstr "⟦SEP_0002⟧ Un escuchador de eventos que lanza una excepción ⟦SEP_0003⟧ No aplica ⟦SEP_0004⟧ La excepción sube a quien llamó a ⟦CODE_0001⟧ y pasa por todas las tarjetas anteriores ⟦SEP_0005⟧ La excepción llega a la función de devolución de llamada programada, así que cada escuchador captura la suya ⟦SEP_0006⟧"
+msgstr "⟦SEP_0002⟧ Un escuchador de eventos que lanza una excepción ⟦SEP_0003⟧ No aplica ⟦SEP_0004⟧ La excepción sube a quien llamó a ⟦CODE_0001⟧ y pasa por todas las tarjetas anteriores ⟦SEP_0005⟧ La excepción llega a la retrollamada programada, así que cada escuchador captura la suya ⟦SEP_0006⟧"
 
 #: lessons/cs-source/chapters/10-events-callbacks-and-reactive-control-flow.md:35
 msgctxt "s-b1544531ecb3-0021"
@@ -270,7 +270,7 @@ msgstr "**¿Termina?** Una cadena de eventos que nunca se detiene es un bucle qu
 #: lessons/cs-source/chapters/10-events-callbacks-and-reactive-control-flow.md:92
 msgctxt "s-3028fd2f5512-0052"
 msgid "A listener cannot pause in the middle and be resumed, so a chain of listeners is not a ⟦MACRO_0001⟧. Each listener runs to its end and returns, and the next one starts fresh. State has to live outside them. The same is true for a ⟦MACRO_0002⟧ used as a callback: it keeps variables, but not a *place* to resume."
-msgstr "Un escuchador de eventos no puede pausarse a mitad de camino y reanudarse después. Por eso una cadena de escuchadores no es una ⟦MACRO_0001⟧. Cada escuchador se ejecuta hasta el final y retorna. El siguiente empieza de cero. El estado debe quedar fuera de los escuchadores. Lo mismo ocurre con un ⟦MACRO_0002⟧ que se usa como función de devolución de llamada: conserva variables, pero no conserva un *punto* para reanudar la ejecución."
+msgstr "Un escuchador de eventos no puede pausarse a mitad de camino y reanudarse después. Por eso una cadena de escuchadores no es una ⟦MACRO_0001⟧. Cada escuchador se ejecuta hasta el final y retorna. El siguiente empieza de cero. El estado debe quedar fuera de los escuchadores. Lo mismo ocurre con un ⟦MACRO_0002⟧ que se usa como retrollamada: conserva variables, pero no conserva un *punto* para reanudar la ejecución."
 
 #: lessons/cs-source/chapters/10-events-callbacks-and-reactive-control-flow.md:94
 msgctxt "s-1a44cd6ae5c8-0053"
@@ -385,7 +385,7 @@ msgstr "Eventos en este repositorio y casos que solo se les parecen"
 #: lessons/cs-source/chapters/10-events-callbacks-and-reactive-control-flow.md:122
 msgctxt "s-f4054a50e2d6-0075"
 msgid "Not every callback is an event, and not every window is event-driven. The table says what each entry really has."
-msgstr "No toda función de devolución de llamada es un evento ni toda ventana se rige por eventos. La tabla muestra qué tiene realmente cada entrada."
+msgstr "No toda retrollamada es un evento ni toda ventana se rige por eventos. La tabla muestra qué tiene realmente cada entrada."
 
 #: lessons/cs-source/chapters/10-events-callbacks-and-reactive-control-flow.md:124
 msgctxt "s-3674b3e34e7c-0076"
@@ -400,7 +400,7 @@ msgstr "⟦SEP_0003⟧ ⟦MACRO_0001⟧ ⟦SEP_0004⟧ Diez escuchadores de even
 #: lessons/cs-source/chapters/10-events-callbacks-and-reactive-control-flow.md:127
 msgctxt "s-c7b5ef449800-0078"
 msgid "⟦SEP_0004⟧ ⟦MACRO_0001⟧ ⟦SEP_0005⟧ A ⟦CODE_0002⟧ statement, then a ⟦CODE_0003⟧ callback for the pulse ⟦SEP_0006⟧ Only the pulse. The cards are a loop ⟦SEP_0007⟧"
-msgstr "⟦SEP_0004⟧ ⟦MACRO_0001⟧ ⟦SEP_0005⟧ Una sentencia ⟦CODE_0002⟧ y luego una función de devolución de llamada de ⟦CODE_0003⟧ para el pulso ⟦SEP_0006⟧ Solo el pulso. Un bucle procesa las tarjetas ⟦SEP_0007⟧"
+msgstr "⟦SEP_0004⟧ ⟦MACRO_0001⟧ ⟦SEP_0005⟧ Una sentencia ⟦CODE_0002⟧ y luego una retrollamada de ⟦CODE_0003⟧ para el pulso ⟦SEP_0006⟧ Solo el pulso. Un bucle procesa las tarjetas ⟦SEP_0007⟧"
 
 #: lessons/cs-source/chapters/10-events-callbacks-and-reactive-control-flow.md:128
 msgctxt "s-79a1a9b9ccff-0079"
@@ -410,17 +410,17 @@ msgstr "⟦SEP_0002⟧ ⟦MACRO_0001⟧ ⟦SEP_0003⟧ Una canalización por dem
 #: lessons/cs-source/chapters/10-events-callbacks-and-reactive-control-flow.md:129
 msgctxt "s-9cd29215c835-0080"
 msgid "⟦SEP_0002⟧ ⟦MACRO_0001⟧ ⟦SEP_0003⟧ tar runs a command at every checkpoint ⟦SEP_0004⟧ **Yes.** A callback from outside moves a state machine one step. There is no loop in the program ⟦SEP_0005⟧"
-msgstr "⟦SEP_0002⟧ ⟦MACRO_0001⟧ ⟦SEP_0003⟧ tar ejecuta un comando en cada punto de control ⟦SEP_0004⟧ **Sí.** Una función de devolución de llamada externa hace que una máquina de estados avance un paso. No hay bucle en el programa ⟦SEP_0005⟧"
+msgstr "⟦SEP_0002⟧ ⟦MACRO_0001⟧ ⟦SEP_0003⟧ tar ejecuta un comando en cada punto de control ⟦SEP_0004⟧ **Sí.** Una retrollamada externa hace que una máquina de estados avance un paso. No hay bucle en el programa ⟦SEP_0005⟧"
 
 #: lessons/cs-source/chapters/10-events-callbacks-and-reactive-control-flow.md:130
 msgctxt "s-e4f5e7207d7b-0081"
 msgid "⟦SEP_0002⟧ ⟦MACRO_0001⟧ ⟦SEP_0003⟧ The engine calls a function at every callout ⟦SEP_0004⟧ A **callback**, but a synchronous one: it is a call from the engine, not a queued event ⟦SEP_0005⟧"
-msgstr "⟦SEP_0002⟧ ⟦MACRO_0001⟧ ⟦SEP_0003⟧ El motor llama a una función en cada callout ⟦SEP_0004⟧ Una **función de devolución de llamada** síncrona. El motor la llama directamente, sin poner un evento en una cola ⟦SEP_0005⟧"
+msgstr "⟦SEP_0002⟧ ⟦MACRO_0001⟧ ⟦SEP_0003⟧ El motor llama a una función en cada callout ⟦SEP_0004⟧ Una **retrollamada** síncrona. El motor la llama directamente, sin poner un evento en una cola ⟦SEP_0005⟧"
 
 #: lessons/cs-source/chapters/10-events-callbacks-and-reactive-control-flow.md:131
 msgctxt "s-595f00e79791-0082"
 msgid "⟦SEP_0002⟧ ⟦MACRO_0001⟧ ⟦SEP_0003⟧ A trigger calls an SQL function, which calls Tcl ⟦SEP_0004⟧ A **callback chain** on one call stack. The database dispatches, and nothing waits in a queue ⟦SEP_0005⟧"
-msgstr "⟦SEP_0002⟧ ⟦MACRO_0001⟧ ⟦SEP_0003⟧ Un disparador llama a una función de SQL que a su vez llama a Tcl ⟦SEP_0004⟧ Una **cadena de funciones de devolución de llamada** en una sola pila de llamadas. La base de datos despacha las llamadas y nada espera en una cola ⟦SEP_0005⟧"
+msgstr "⟦SEP_0002⟧ ⟦MACRO_0001⟧ ⟦SEP_0003⟧ Un disparador llama a una función de SQL que a su vez llama a Tcl ⟦SEP_0004⟧ Una **cadena de retrollamadas** en una sola pila de llamadas. La base de datos despacha las llamadas y nada espera en una cola ⟦SEP_0005⟧"
 
 #: lessons/cs-source/chapters/10-events-callbacks-and-reactive-control-flow.md:132
 msgctxt "s-46a2f6ce203d-0083"

@@ -145,7 +145,7 @@ msgstr "Etiquetas: los efectos de pila y las banderas son comportamiento **garan
 #: lessons/languages/forth.md:55
 msgctxt "s-299b7a6f9cbe-0027"
 msgid "Do this in production and you're fired"
-msgstr "Haz esto en producción y estás despedido"
+msgstr "Haz esto en producción y te despiden"
 
 #: lessons/languages/forth.md:57
 msgctxt "s-b105b53624e4-0028"
@@ -235,4 +235,4 @@ msgstr "Cuando escribes el intérprete, una palabra de análisis sintáctico o u
 #: lessons/languages/forth.md:130
 msgctxt "s-ac0e260e97bf-0045"
 msgid "Computer science behind this page"
-msgstr "Informática detrás de esta página"
+msgstr "La informática detrás de esta página"

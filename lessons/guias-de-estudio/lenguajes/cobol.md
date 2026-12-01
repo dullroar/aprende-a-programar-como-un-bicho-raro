@@ -41,7 +41,7 @@ Trabaja en una copia cuando un ejercicio te pida editar (consulta [Ejecutar cosa
 
 ## El reto compartido
 
-La [especificación del reto](../../introduccion.md#qué-hace-el-reto) pide tarjetas con una categoría y de 10 a 19 horas enteras. Las categorías se repiten en ciclo: `Meetings`, `Coding`, `Debugging` y `Learning`. Suma las horas de cada tarjeta al total acumulado. Detente cuando el total pasa de 40. Conserva la **primera tarjeta con la que el total pasa de 40**. Un total de exactamente 40 continúa. Cuatro tarjetas de 10 horas necesitan una quinta tarjeta, de la categoría `Meetings`. Las ejecuciones conformes tienen de 3 a 5 tarjetas y un total de 41 a 59 horas.
+La [especificación del reto](../../introduccion.md#qué-hace-el-reto) pide tarjetas con una categoría y de 10 a 19 horas enteras. Las categorías se repiten en ciclo: `Reuniones`, `Programación`, `Depuración` y `Aprendizaje`. Suma las horas de cada tarjeta al total acumulado. Detente cuando el total pasa de 40. Conserva la **primera tarjeta con la que el total pasa de 40**. Un total de exactamente 40 continúa. Cuatro tarjetas de 10 horas necesitan una quinta tarjeta, de la categoría `Reuniones`. Las ejecuciones conformes tienen de 3 a 5 tarjetas y un total de 41 a 59 horas.
 
 Dos tarjetas suman 38 horas como máximo, así que una ejecución conforme necesita al menos tres tarjetas.
 
@@ -84,11 +84,11 @@ El primer diagrama es un bucle convencional. La prueba es un nodo real y el cicl
 ```mermaid
 stateDiagram-v2
     accTitle: cobol-weird: el destino de un solo GO TO es el bucle
-    accDescr: Un diagrama de estados. El estado es el destino actual del único GO TO del párrafo NEXT-CARD. Empieza como Meetings. Cada párrafo de categoría lo reescribe con ALTER para apuntar a la categoría siguiente, así que el ciclo es Meetings, Coding, Debugging, Learning y de nuevo Meetings. Cuando el campo de margen de dos dígitos se desborda, ON SIZE ERROR reescribe el destino a FINISH-RUN, que hace la confirmación de la transacción del script y se detiene.
-    state "Meetings" as M
-    state "Coding" as C
-    state "Debugging" as D
-    state "Learning" as L
+    accDescr: Un diagrama de estados. El estado es el destino actual del único GO TO del párrafo NEXT-CARD. Empieza como Reuniones. Cada párrafo de categoría lo reescribe con ALTER para apuntar a la categoría siguiente, así que el ciclo es Reuniones, Programación, Depuración, Aprendizaje y de nuevo Reuniones. Cuando el campo de margen de dos dígitos se desborda, ON SIZE ERROR reescribe el destino a FINISH-RUN, que hace la confirmación de la transacción del script y se detiene.
+    state "Reuniones" as M
+    state "Programación" as C
+    state "Depuración" as D
+    state "Aprendizaje" as L
     state "FINISH-RUN" as F
     state "El GO TO de NEXT-CARD salta a" as T {
         [*] --> M
@@ -108,13 +108,13 @@ El segundo diagrama no tiene ningún nodo de prueba. Es un diagrama de estados c
 Los programas sacan horas aleatorias, así que una ejecución real no se puede fijar de antemano. Para la traza, usa las horas **15, 19, 12**, en ese orden. Para comprobar la traza con el comportamiento real, se ejecutó en el entorno aislado una copia de trabajo de `cobol-weird`. Las horas se leyeron de una cadena de texto fija. Se añadieron dos líneas `DISPLAY` para mostrar `WS-HEADROOM` alrededor de la suma. (Esas líneas están en `RECORD-CARD`. Un `DISPLAY` dentro de `NEXT-CARD` sería otro asunto: consulta los ejercicios.) La salida fue:
 
 ```text
-Meetings	15	15	DEMO ONLY
+Reuniones	15	15	DEMO ONLY
 before add: headroom=59
 after add:  headroom=74
-Coding	19	34	DEMO ONLY
+Programación	19	34	DEMO ONLY
 before add: headroom=74
 after add:  headroom=93
-Debugging	12	46	DEMO ONLY
+Depuración	12	46	DEMO ONLY
 before add: headroom=93
 SIZE ERROR; headroom stays 93
 after add:  headroom=93
@@ -127,33 +127,33 @@ after add:  headroom=93
 
 | Paso | `OVER-FORTY` se prueba con | Sacar | `WS-HOURS` | `WS-TOTAL` después | `WS-ENTRIES` después |
 | --- | --- | --- | ---: | ---: | ---: |
-| 1 | total 0: falso | `MOD(0,4)+1` = 1, Meetings | 15 | 15 | 1 |
-| 2 | total 15: falso | `MOD(1,4)+1` = 2, Coding | 19 | 34 | 2 |
-| 3 | total 34: falso | `MOD(2,4)+1` = 3, Debugging | 12 | 46 | 3 |
+| 1 | total 0: falso | `MOD(0,4)+1` = 1, Reuniones | 15 | 15 | 1 |
+| 2 | total 15: falso | `MOD(1,4)+1` = 2, Programación | 19 | 34 | 2 |
+| 3 | total 34: falso | `MOD(2,4)+1` = 3, Depuración | 12 | 46 | 3 |
 | fin | total 46: **verdadero** | ninguno | ninguno | 46 | 3 |
 
 La tercera tarjeta se conserva porque la prueba ocurre *antes* de la pasada siguiente, así que solo ve el efecto de la tarjeta que acaba de completarse. Por eso la tarjeta del cruce forma parte del resultado.
 
-**`cobol-weird`, la versión que se reescribe a sí misma.** `NEXT-CARD` empieza apuntando a Meetings.
+**`cobol-weird`, la versión que se reescribe a sí misma.** `NEXT-CARD` empieza apuntando a Reuniones.
 
 | Paso | Destino de `NEXT-CARD` en la entrada | Se ejecuta la categoría y luego `ALTER` fija el destino en | `WS-TOTAL` después | `WS-HEADROOM` antes y después | Resultado de la suma |
 | --- | --- | --- | ---: | --- | --- |
-| 1 | Meetings | Coding | 15 | 59, luego 74 | cabe |
-| 2 | Coding | Debugging | 34 | 74, luego 93 | cabe |
-| 3 | Debugging | Learning, luego **FINISH-RUN** | 46 | 93, luego 93 | error de tamaño: 93 + 12 = 105 |
+| 1 | Reuniones | Programación | 15 | 59, luego 74 | cabe |
+| 2 | Programación | Depuración | 34 | 74, luego 93 | cabe |
+| 3 | Depuración | Aprendizaje, luego **FINISH-RUN** | 46 | 93, luego 93 | error de tamaño: 93 + 12 = 105 |
 | fin | FINISH-RUN | ninguna | 46 | 93 | confirma y se detiene |
 
-Fíjate en el paso 3. El párrafo de la categoría Debugging ya fijó el destino en Learning. Luego el manejador del error de tamaño en `RECORD-CARD` sobrescribe ese destino con `FINISH-RUN`. Gana el último `ALTER`. La sentencia `GO TO NEXT-CARD` que sigue es, byte por byte, la misma sentencia que en los pasos 1 y 2.
+Fíjate en el paso 3. El párrafo de la categoría Depuración ya fijó el destino en Aprendizaje. Luego el manejador del error de tamaño en `RECORD-CARD` sobrescribe ese destino con `FINISH-RUN`. Gana el último `ALTER`. La sentencia `GO TO NEXT-CARD` que sigue es, byte por byte, la misma sentencia que en los pasos 1 y 2.
 
 **El caso límite: exactamente 40.** Usa diez horas en cada tarjeta. Esto también se ejecutó en la copia de trabajo.
 
 | Tarjeta | Categoría | Total real | Margen antes | Después de la suma |
 | --- | --- | ---: | ---: | --- |
-| 1 | Meetings | 10 | 59 | 69 |
-| 2 | Coding | 20 | 69 | 79 |
-| 3 | Debugging | 30 | 79 | 89 |
-| 4 | Learning | 40 | 89 | 99, cabe |
-| 5 | Meetings | 50 | 99 | error de tamaño, sigue en 99 |
+| 1 | Reuniones | 10 | 59 | 69 |
+| 2 | Programación | 20 | 69 | 79 |
+| 3 | Depuración | 30 | 79 | 89 |
+| 4 | Aprendizaje | 40 | 89 | 99, cabe |
+| 5 | Reuniones | 50 | 99 | error de tamaño, sigue en 99 |
 
 En la tarjeta 4 el total es exactamente 40 y el margen es 99, el mayor valor que pueden contener dos dígitos. Todavía cabe, así que la ejecución continúa. La quinta tarjeta lo desborda. Ahora cambia el valor inicial de 59 a 49 y ejecuta las mismas tarjetas de diez horas. El margen llega a 99 en la tarjeta **5** (total 50), todavía cabe y se desborda en la tarjeta 6 (total 60). El total final fue 60. El campo contiene 99 en dos momentos distintos con dos significados distintos: "esta suma cupo exactamente" y "esta suma falló y dejó el valor anterior". Para distinguirlos, comprueba si se ejecutó la cláusula de error y adónde apunta ahora `NEXT-CARD`.
 
@@ -166,7 +166,7 @@ El número de líneas es la comparación más débil. Según la convención de c
 | **Representación** | La regla de parada es un rango con nombre sobre los datos: `OVER-FORTY` es verdadera de 41 a 99. La categoría es aritmética sobre un contador. | La categoría siguiente es el destino de un `GO TO`. La regla de parada es la capacidad de un campo de dos dígitos más una cláusula de error. |
 | **Observabilidad** | Imprime `WS-TOTAL`, `WS-ENTRIES` y `OVER-FORTY` y ya tienes la máquina. | Las variables no muestran la categoría siguiente. Debes saber cuál fue el último `ALTER` que se ejecutó. El texto fuente de `NEXT-CARD` dice `GO TO MEETINGS-CARD` y, en tiempo de ejecución, casi nunca lo hace. |
 | **Pruebas** | Fija `WS-TOTAL` en 40, luego en 41 y comprueba la condición. | Debes manejar el programa con horas controladas y observar si el siguiente despacho termina. La regla no se puede probar con una prueba unitaria aparte de los párrafos. |
-| **Debugging** | Basta con vigilar tres campos. | Vigilar solo los campos numéricos es incompleto. Necesitas el destino de salto actual, que la mayoría de los depuradores no muestran. |
+| **Depuración** | Basta con vigilar tres campos. | Vigilar solo los campos numéricos es incompleto. Necesitas el destino de salto actual, que la mayoría de los depuradores no muestran. |
 | **Portabilidad** | COBOL estándar: la semántica de `PIC`, del nivel 88 y de `PERFORM UNTIL` forma parte del lenguaje. | `ALTER` se declaró obsoleto en 1985 y se eliminó del estándar en 2002. GnuCOBOL lo acepta y advierte cinco veces. Un compilador en modo estándar puede no aceptarlo. |
 | **Costo** | Un bucle legible. Cambiar el límite significa editar un rango de `VALUE`, y cambiar el nombre de la condición si quieres que el nombre siga siendo honesto. | El programa no se puede reentrar de forma segura, porque dos llamadores compartirían un mismo `NEXT-CARD` reescrito. Los optimizadores pueden suponer poco sobre un `GO TO` que podría cambiar. |
 
@@ -184,7 +184,7 @@ Todos estos ejercicios están marcados como verificados en el libro: las solucio
 | [C1. Lo raro junto a lo aburrido](../../exercises.md#c1-lo-raro-junto-a-lo-aburrido-verificado) | En cada programa, ¿qué campos vigilarías, aislarías y cambiarías? | Dos programas pueden cumplir el mismo contrato de salida y exponer un estado distinto. La legibilidad y la capacidad de prueba dependen de dónde vive la regla. |
 | [F. Demuestra una afirmación del README](../../exercises.md#f-demuestra-una-afirmación-del-readme-verificada) | ¿Cómo sería una aserción en tiempo de compilación para "GnuCOBOL advierte cinco veces sobre `ALTER`"? | Una afirmación solo es evidencia si puede fallar. Un control negativo (quita un `ALTER` y espera que el conteo cambie) muestra que tu prueba puede detectar el cambio. |
 
-Dos precauciones de la clave de respuestas del libro. En B1 parte 1, una sola ejecución aleatoria puede satisfacer a *ambos* verificadores. Esto ocurre si pasa de 40 y de 50 en la misma tarjeta. Usa la comprobación propia de la entrada como evidencia del fallo. En F, la solución resuelta del libro usa Haskell. Una versión en COBOL es una adaptación que diseñas tú, y la afirmación que prueba es solo el comportamiento de la compilación probada.
+Dos precauciones del solucionario del libro. En B1 parte 1, una sola ejecución aleatoria puede satisfacer a *ambos* verificadores. Esto ocurre si pasa de 40 y de 50 en la misma tarjeta. Usa la comprobación propia de la entrada como evidencia del fallo. En F, la solución resuelta del libro usa Haskell. Una versión en COBOL es una adaptación que diseñas tú, y la afirmación que prueba es solo el comportamiento de la compilación probada.
 
 ## Modos de fallo, costos y límites
 

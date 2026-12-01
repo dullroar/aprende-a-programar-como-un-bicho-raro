@@ -41,7 +41,7 @@ msgstr ""
 "2. Explicar qué es una confirmación y por qué es el punto sin retorno, e identificar la confirmación en varias entradas.\n"
 "3. Explicar por qué los efectos perezosos y un recurso cerrado rompen una confirmación, con los ejemplos de Haskell y PCRE2.\n"
 "4. Explicar cómo un error puede ser una *señal*: un error de tamaño, una violación de restricción, un estado de salida.\n"
-"5. Decir cómo se ve desde fuera una función de devolución de llamada fallida, una coincidencia fallida y un proceso fallido.\n"
+"5. Decir cómo se ve desde fuera una retrollamada (*callback*) fallida, una coincidencia fallida y un proceso fallido.\n"
 "6. Etiquetar afirmaciones como garantizado, permitido por la implementación o aprovechado por accidente."
 
 #: lessons/study-guides/concepts/effects-errors-and-commitment.md:16
@@ -142,7 +142,7 @@ msgstr "**Dónde vive el estado.** Los efectos viven en tres lugares que fallan 
 #: lessons/study-guides/concepts/effects-errors-and-commitment.md:49
 msgctxt "s-dd6c29cf5e11-0024"
 msgid "**What advances the next step.** In effectful code the order of effects follows the order of *evaluation*, which in lazy or callback-driven programs is not the order of the source text. A tar callback ignores the exit status of the command it runs, so a failed tick advances nothing."
-msgstr "**Qué hace avanzar el paso siguiente.** En el código con efectos, el orden de los efectos sigue el orden de *evaluación*. En programas perezosos o dirigidos por funciones de devolución de llamada, ese orden no coincide con el del texto fuente. Una función de devolución de llamada de tar ignora el estado de salida del comando que ejecuta, así que un tic fallido no hace avanzar nada."
+msgstr "**Qué hace avanzar el paso siguiente.** En el código con efectos, el orden de los efectos sigue el orden de *evaluación*. En programas perezosos o dirigidos por retrollamadas, ese orden no coincide con el del texto fuente. Una retrollamada de tar ignora el estado de salida del comando que ejecuta, así que un tic fallido no hace avanzar nada."
 
 #: lessons/study-guides/concepts/effects-errors-and-commitment.md:51
 msgctxt "s-be7829dcd9e0-0025"

@@ -51,3 +51,27 @@
   text: "La edición en español sigue la edición inglesa v5 en el commit fijado en `translation/source.json`."
   decision: c02-identity
   reason: The version history says which English version and commit the Spanish edition follows.
+- id: bicho-house-word
+  file: lessons/intro.md
+  after: s-1e9fa41f8d3c-0005
+  text: "En este libro, un *bug* es un bicho. El bicho raro eres tú."
+  decision: d08-bicho-house-word
+  reason: The text uses "bicho" for "bug" and never says so. The owner approved one sentence that introduces the house word.
+- id: categories-english-guide-regex
+  file: lessons/study-guides/languages/regex-engines-and-sed.md
+  after: s-d7f02f801434-0075
+  text: "Esta entrada imprime las categorías en inglés."
+  decision: d11-frozen-categories
+  reason: The PCRE2 entry is a frozen family and prints the English card categories. The trace below copies its output. Decision D11 asks for one note in each guide.
+- id: categories-english-guide-csharp
+  file: lessons/study-guides/languages/csharp-linq-xaml-and-ports.md
+  after: s-dc5764d5a1fd-0082
+  text: "Estas entradas imprimen las categorías en inglés."
+  decision: d11-frozen-categories
+  reason: The C#, LINQ and XAML entries are frozen families and print the English card categories. The trace below names the values that they yield. Decision D11 asks for one note in each guide.
+- id: categories-english-regex
+  file: lessons/languages/regex.md
+  after: s-fe6aad18e1d3-0034
+  text: "Esta entrada imprime las categorías en inglés."
+  decision: d11-frozen-categories
+  reason: The PCRE2 entry is a frozen family and prints the English card categories. The pattern above shows them as they are. Decision D11 asks for one note in each chapter.

@@ -40,7 +40,7 @@ Trabaja con una copia en cualquier experimento. La salida es aleatoria, así que
 
 ## El reto compartido
 
-La [especificación del reto](../../introduccion.md#qué-hace-el-reto) pide tarjetas con una categoría y de 10 a 19 horas enteras. Las categorías se repiten en ciclo: `Meetings`, `Coding`, `Debugging` y `Learning`. Suma las horas de cada tarjeta al total acumulado. Detente cuando el total pasa de 40. Conserva la **primera tarjeta con la que el total pasa de 40**. Un total de exactamente 40 continúa. Cuatro tarjetas de 10 horas necesitan una quinta tarjeta, de la categoría `Meetings`. Las ejecuciones conformes tienen de 3 a 5 tarjetas y un total de 41 a 59 horas.
+La [especificación del reto](../../introduccion.md#qué-hace-el-reto) pide tarjetas con una categoría y de 10 a 19 horas enteras. Las categorías se repiten en ciclo: `Reuniones`, `Programación`, `Depuración` y `Aprendizaje`. Suma las horas de cada tarjeta al total acumulado. Detente cuando el total pasa de 40. Conserva la **primera tarjeta con la que el total pasa de 40**. Un total de exactamente 40 continúa. Cuatro tarjetas de 10 horas necesitan una quinta tarjeta, de la categoría `Reuniones`. Las ejecuciones conformes tienen de 3 a 5 tarjetas y un total de 41 a 59 horas.
 
 Las dos demostraciones de LINQ usan una semana laboral fija. XAML puede terminar con un total de 40 sin ninguna pasada restante. El almacenamiento y los resúmenes varían según la entrada.
 
@@ -73,7 +73,7 @@ Una traza de lectura no es una traza de programa. Aquí tienes la misma ejecuci�
 | `find-gnu` | `find`, mediante `-exec` y `-fprintf` | Cualquier comando | `mkdir`, `mktemp` y `-fprintf` al fd 3. |
 | `awk-weird` | `gawk`, que lee un flujo de bytes | Lo que coincida con `RS` | Corta `/dev/urandom` en los dígitos, así que los datos son bytes aleatorios. |
 
-La columna tar de la ejecución verificada: el inspector decodificó 12 miembros (`# 12 member(s); 0 the interpreter would refuse`) y la ejecución imprimió `Meetings 15 15`, `Coding 19 34`, `Debugging 12 46`. El paso que *leyó* el programa fue distinto del paso que lo *ejecutó*, y el segundo necesitó una bandera adicional.
+La columna tar de la ejecución verificada: el inspector decodificó 12 miembros (`# 12 member(s); 0 the interpreter would refuse`) y la ejecución imprimió `Reuniones 15 15`, `Programación 19 34`, `Depuración 12 46`. El paso que *leyó* el programa fue distinto del paso que lo *ejecutó*, y el segundo necesitó una bandera adicional.
 
 **Traza de un error.** Mientras se preparaba esta guía, un arnés de pruebas ejecutó el script `regex-sed` directamente, desde una copia de trabajo, sin el envoltorio que conecta el descriptor de archivo 3. El script escribe su SQL con `w /dev/fd/3`. Con el fd 3 cerrado, el propio archivo de script de sed había tomado ese descriptor. Por eso `w` abrió el archivo de script y lo sobrescribió con SQL. El autor del programa había leído el código fuente y lo había probado con su envoltorio. El fallo vino de ejecutarlo de una forma que el autor no previó. El script se restauró desde Git, y el README de sed ahora trae una advertencia: ejecútalo solo mediante su envoltorio o con un destino `3>` explícito. Esa es toda la materia en un incidente: la autoridad depende de cómo ejecutas el programa.
 
@@ -96,7 +96,7 @@ Lee el programa raro junto a su hermano ordinario. La diferencia muestra exactam
 | **Representación** | ¿El programa es texto, un archivo, una tabla, un documento o una disposición? |
 | **Observabilidad** | ¿Puedes leerlo *sin ejecutarlo*? `tar-gnu` tiene un inspector. `xaml` no. |
 | **Pruebas** | ¿Hace cumplir `check.sh` la restricción propia de la entrada (palabras prohibidas, un recuento de `ALTER`, un `Regex.Match`)? Una restricción sin comprobación es una esperanza. |
-| **Debugging** | ¿Un error falla de forma ruidosa (un error de compilación) o de forma silenciosa (una operación sin efecto, una ejecución vacía)? |
+| **Depuración** | ¿Un error falla de forma ruidosa (un error de compilación) o de forma silenciosa (una operación sin efecto, una ejecución vacía)? |
 | **Portabilidad** | ¿Depende de una función de una sola implementación (GNU `RT`, el `--to-command` de GNU tar)? |
 | **Costo** | ¿Qué costo tiene la acrobacia en facilidad de revisión? |
 

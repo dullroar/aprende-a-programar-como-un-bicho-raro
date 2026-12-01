@@ -469,6 +469,10 @@ class Translator:
     def run_file(self, path, po_path=None, start=1, limit=None, redo_fuzzy=False, dry_run=False, log=print):
         """Translate a file's segments into its PO. Returns a result dict; raises TranslateError on a bad run."""
         rel, path = enpath.locate(path, ROOT)
+        import edition_authored
+        if edition_authored.is_authored(rel, ROOT):
+            raise TranslateError("%s is written by the edition itself (translation/edition-authored.yaml); "
+                                 "it has no translation task" % rel)
         text = ap.source_text(rel, path)            # the pinned English text: ids must match the PO that verify reads
         try:
             seg = segment.Segmentation(text, rel)

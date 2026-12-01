@@ -67,7 +67,7 @@ class NegativeTests(unittest.TestCase):
 
     def test_category_without_code_font_is_caught(self):
         d = good()
-        d["frozen"]["timecard_rule"]["es"] = d["frozen"]["timecard_rule"]["es"].replace("`Coding`", "Coding")
+        d["frozen"]["timecard_rule"]["es"] = d["frozen"]["timecard_rule"]["es"].replace("`Programación`", "Programación")
         self.assertTrue(any("`Coding`" in p for p in gc.check(d)))
 
     def test_literal_phase_letter_is_caught(self):

@@ -9,6 +9,7 @@ touches:
   - translation/exception-register.jsonl
   - translation/decisions.md
   - plans/v4-es-2/steps/c05-style-guide-file.md
+  - translation/**
 lane: none
 gate: ! grep -q 'ortografía estadounidense\|"cannot"\|"forever"' guia-de-estilo.md && grep -q 'tarjeta de horas\|Principio de la edición' guia-de-estilo.md && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude

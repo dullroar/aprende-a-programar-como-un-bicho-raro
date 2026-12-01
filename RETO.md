@@ -8,7 +8,7 @@ Lo que empezó en C# se ha escapado a Rust, XAML en tiempo de ejecución, Java, 
 
 Con el sabor particular de mal juicio de tu lenguaje:
 
-- genera tarjetas de horas ficticias, de 10 a 19 horas cada una, para Meetings, Coding, Debugging o Learning;
+- genera tarjetas de horas ficticias, de 10 a 19 horas cada una, para Reuniones, Programación, Depuración o Aprendizaje;
 - sigue añadiéndolas hasta que el total acumulado pase de 40;
 - mantén toda la salida en local, claramente marcada como **DEMO ONLY**, y completamente separada del reporte real de horas; y
 - muestra el resultado en una ventana, un navegador, una terminal o lo que tenga más sentido.

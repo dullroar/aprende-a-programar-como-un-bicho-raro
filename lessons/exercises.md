@@ -26,10 +26,10 @@ cp -r src/cobol-weird "$WORK/"     # then edit $WORK/cobol-weird/... and run the
 
 Reglas básicas:
 
-1. **Datos DEMO ONLY.** Nada se conecta a un sistema real de control horario, y tu ejercicio tampoco debe hacerlo.
+1. **Datos DEMO ONLY.** Nada se conecta a un sistema real de registro de horas, y tu ejercicio tampoco debe hacerlo.
 2. **Se espera que los ejercicios de ruptura fallen en el propio `check.sh` de una entrada.** Ese es el objetivo: la comprobación demostró que la restricción era real.
 3. **Los tiempos de espera agotados son resultados.** Algunas rupturas se ejecutan para siempre. Define `SANDBOX_TIMEOUT=30`; la ejecución imprime entonces `TIMEOUT after 30s` y termina con `124`.
-4. **La salida es aleatoria.** El número de filas y los totales cambian en cada ejecución. Los criterios siguientes están escritos para cumplirse en *todas* las ejecuciones, así que no compares tus números con la clave de respuestas; compara las propiedades.
+4. **La salida es aleatoria.** El número de filas y los totales cambian en cada ejecución. Los criterios siguientes están escritos para cumplirse en *todas* las ejecuciones, así que no compares tus números con el solucionario; compara las propiedades.
 
 ### El verificador compartido
 
@@ -304,7 +304,7 @@ Con la semilla 42 las tarjetas son `Meetings 12`, `Coding 17` y `Debugging 17`, 
 Criterios de aceptación:
 
 - Paso 1: con 45 ticks la tercera tarjeta no termina, así que ves dos tarjetas, el mensaje `the clock ran out` y el estado de salida 3. Con 46 ticks la ejecución termina con tres tarjetas y estado de salida 0.
-- Paso 2: con `--interval 2` la función de devolución de llamada (*callback*) se ejecuta una vez por cada dos registros. Una función de devolución de llamada es una función que el código llama cuando le toca. 92 registros dan 46 ticks, así que la ejecución termina. 91 registros dan 45 ticks, así que se atasca. El último `TAR_CHECKPOINT` en la ejecución terminada es 92, que es el número de registros; la máquina contó 46 llamadas.
+- Paso 2: con `--interval 2` la retrollamada (*callback*) se ejecuta una vez por cada dos registros. Una retrollamada es una función que el código llama cuando le toca. 92 registros dan 46 ticks, así que la ejecución termina. 91 registros dan 45 ticks, así que se atasca. El último `TAR_CHECKPOINT` en la ejecución terminada es 92, que es el número de registros; la máquina contó 46 llamadas.
 - Paso 3: `-b 4` hace que un registro ocupe cuatro bloques. 260 bloques forman 65 registros y 65 ticks. La ejecución termina con las mismas tres tarjetas y hay 19 ticks inactivos.
 - Paso 4: Casi todo `tape.tar` son ceros. Los únicos otros bytes son el encabezado de 512 bytes del miembro (su nombre, su modo y demás), menos de 100 de ellos. La carga útil no importa. Su *tamaño* es el reloj.
 
@@ -386,7 +386,7 @@ Criterios de aceptación:
 
 ### B22. JavaScript, dirigido por eventos: predice la traza y luego elimina el límite (verificado)
 
-**Lección:** [JavaScript](lenguajes/javascript.md#escuchadores-de-eventos-hasta-el-fondo). **Capítulo:** [Eventos, funciones de devolución de llamada y flujo de control reactivo](informatica/10-eventos-retrollamadas-y-flujo-de-control-reactivo.md). **Entrada:** una copia de `src/javascript-events`.
+**Lección:** [JavaScript](lenguajes/javascript.md#escuchadores-de-eventos-hasta-el-fondo). **Capítulo:** [Eventos, retrollamadas y flujo de control reactivo](informatica/10-eventos-retrollamadas-y-flujo-de-control-reactivo.md). **Entrada:** una copia de `src/javascript-events`.
 
 1. Ejecuta el laboratorio de eventos en la copia sin modificar: `node --test check.mjs`. ¿Cuántas pruebas pasan?
 2. **Predice** el orden de las tres líneas que imprime esto y luego ejecútalo:
@@ -487,7 +487,7 @@ for i in $(seq 25); do
 done
 ```
 
-Consulta [`CONTRIBUTING.md`](../CONTRIBUTING.md) si quieres enviarlo. Una respuesta de referencia está en [`lessons/solutions/awk-port`](solutions/awk-port) (consulta la [clave de respuestas](respuestas.md#d-adaptación-del-reto)); intenta primero la tuya. Se escribió antes de que awk estuviera en el repositorio y es un tercer diseño breve (quien llama pasa por la tubería cinco registros y un patrón es la regla de parada), distinto de [`src/awk`](../src/awk/README.md) (un bucle `BEGIN`) y de [`src/awk-weird`](../src/awk-weird/README.md) (gawk y `RS`/`RT`): compara los tres.
+Consulta [`CONTRIBUTING.md`](../CONTRIBUTING.md) si quieres enviarlo. Una respuesta de referencia está en [`lessons/solutions/awk-port`](solutions/awk-port) (consulta el [solucionario](respuestas.md#d-adaptación-del-reto)); intenta primero la tuya. Se escribió antes de que awk estuviera en el repositorio y es un tercer diseño breve (quien llama pasa por la tubería cinco registros y un patrón es la regla de parada), distinto de [`src/awk`](../src/awk/README.md) (un bucle `BEGIN`) y de [`src/awk-weird`](../src/awk-weird/README.md) (gawk y `RS`/`RT`): compara los tres.
 
 ## E. Pista de Windows Sandbox (verificada en Windows 11 Pro)
 
@@ -524,7 +524,7 @@ Criterios de aceptación:
 
 ### F1. Prueba una afirmación de tu elección
 
-Cada README tiene una sección "Gotchas" o "Walls". Elige **una afirmación** y escribe una prueba que fallaría si fuera falsa. Encuentras un ejemplo resuelto en la [clave de respuestas](respuestas.md#f-demuestra-una-afirmación-del-readme): "`takeWhile` no basta" ([`src/haskell/README.md`](../src/haskell/README.md#trampas-que-conviene-conocer)).
+Cada README tiene una sección "Gotchas" o "Walls". Elige **una afirmación** y escribe una prueba que fallaría si fuera falsa. Encuentras un ejemplo resuelto en el [solucionario](respuestas.md#f-demuestra-una-afirmación-del-readme): "`takeWhile` no basta" ([`src/haskell/README.md`](../src/haskell/README.md#trampas-que-conviene-conocer)).
 
 Otras afirmaciones válidas: "`SYSTEM` devuelve el estado de espera sin procesar (el código de salida 3 vuelve como 768)", "GnuCOBOL emite cinco advertencias sobre `ALTER`", "pcre2grep no busca en `PATH`".
 
@@ -559,7 +559,7 @@ Criterios de aceptación:
 
 ## G. Retos abiertos (sin verificar; pueden ser imposibles)
 
-Estos son los huecos de [problemas bloqueantes](problemas-bloqueantes.md). **Nadie ha demostrado que se puedan cerrar**, y no hay clave de respuestas. Ese es el objetivo: un muro bien documentado es un buen resultado ([`RETO.md`](../RETO.md)). Si resuelves uno, envíalo; si no puedes, documenta exactamente dónde falla.
+Estos son los huecos de [problemas bloqueantes](problemas-bloqueantes.md). **Nadie ha demostrado que se puedan cerrar**, y no hay solucionario. Ese es el objetivo: un muro bien documentado es un buen resultado ([`RETO.md`](../RETO.md)). Si resuelves uno, envíalo; si no puedes, documenta exactamente dónde falla.
 
 | Bloqueo | Tarea | Cómo se ve el éxito |
 | --- | --- | --- |

@@ -21,6 +21,8 @@ Read the list. Open only the files whose "Read me when" line matches your task.
   Read me when: you build the Spanish book, guides or PDF, run lessons/book scripts, or a PDF sentinel (PDF-010) or generated-file check fails.
 * [code-localization-part2.md](./code-localization-part2.md)
   Read me when: you localize code comments or categories in Part II (src/ families), run the oracle, or edit a code PO or line-anchors.jsonl.
+* [edition-authored-files.md](./edition-authored-files.md)
+  Read me when: a repository file (the root README.md) must differ in structure from its English file, so the edition writes it by hand and does not build it from a PO file; or the English file of such a file changed.
 * [edition-only-blocks.md](./edition-only-blocks.md)
   Read me when: the Spanish edition needs a paragraph, a list or a table row that has no English segment (the credit to the English source, the license note, the house-word sentence, a note that an entry prints English words).
 * [edition-wording-rules.md](./edition-wording-rules.md)

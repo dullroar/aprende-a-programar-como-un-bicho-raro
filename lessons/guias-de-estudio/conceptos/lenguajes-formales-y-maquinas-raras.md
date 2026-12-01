@@ -33,7 +33,7 @@ Cuando termines, deberías poder:
 
 ## El reto compartido
 
-La [especificación del reto](../../introduccion.md#qué-hace-el-reto) pide tarjetas con una categoría y de 10 a 19 horas enteras. Las categorías se repiten en ciclo: `Meetings`, `Coding`, `Debugging` y `Learning`. Suma las horas de cada tarjeta al total acumulado. Detente cuando el total pasa de 40. Conserva la **primera tarjeta con la que el total pasa de 40**. Un total de exactamente 40 continúa. Cuatro tarjetas de 10 horas necesitan una quinta tarjeta, de la categoría `Meetings`. Las ejecuciones conformes tienen de 3 a 5 tarjetas y un total de 41 a 59 horas.
+La [especificación del reto](../../introduccion.md#qué-hace-el-reto) pide tarjetas con una categoría y de 10 a 19 horas enteras. Las categorías se repiten en ciclo: `Reuniones`, `Programación`, `Depuración` y `Aprendizaje`. Suma las horas de cada tarjeta al total acumulado. Detente cuando el total pasa de 40. Conserva la **primera tarjeta con la que el total pasa de 40**. Un total de exactamente 40 continúa. Cuatro tarjetas de 10 horas necesitan una quinta tarjeta, de la categoría `Reuniones`. Las ejecuciones conformes tienen de 3 a 5 tarjetas y un total de 41 a 59 horas.
 
 Para un lector de lenguajes formales, el reto exige dos capacidades: *contar* (comparar un total con 40) y *repetir con memoria* (llevar el total a la tarjeta siguiente). Una expresión regular pura no tiene ni conteo ilimitado ni repetición con un total acarreado. Cada entrada de esta guía las aporta tomando algo prestado: una pila, marcas de conteo, un reinicio o un anfitrión. El límite es exacto: un total de 40 debe *continuar*, así que la máquina debe distinguir 40 de 41.
 
@@ -75,7 +75,7 @@ Lee la segunda fila: un patrón de PCRE2 que "falla" es el *éxito* del programa
 | **Representación** | Un patrón, un grafo de compilación, un árbol de interfaz | El mismo texto, más los efectos secundarios del motor |
 | **Observabilidad** | Coincidencia, compilación, renderizado | El estado está en capturas, marcas o archivos: `TRACE=1` en sed imprime toda la máquina |
 | **Pruebas** | Probar con entradas de datos | Una segunda implementación lo predice (la simulación con awk de tar) o una mutación demuestra que la regla es real (el literal de 41 `x` cambiado a 51) |
-| **Debugging** | Los diagnósticos propios de la herramienta | Una operación nula silenciosa: un `s` fallido, una coincidencia fallida, una receta que se expande a nada |
+| **Depuración** | Los diagnósticos propios de la herramienta | Una operación nula silenciosa: un `s` fallido, una coincidencia fallida, una receta que se expande a nada |
 | **Portabilidad** | Una notación estándar | Una extensión de un motor: los callouts de PCRE2, el `(?{ })` de Perl, los intervalos `T` y `-E` de GNU sed, el `RT` de gawk |
 | **Costo** | Normal | El retroceso puede ser catastrófico; la entrada de sed lo usa como reloj |
 

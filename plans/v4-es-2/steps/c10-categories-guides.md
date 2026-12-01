@@ -1,6 +1,6 @@
 ---
 id: c10-categories-guides
-status: pending
+status: done
 depends_on: [c09-categories-book]
 touches:
   - lessons/guias-de-estudio/**
@@ -15,12 +15,17 @@ touches:
   - translation/decisions.md
   - plans/v4-es-2/steps/c10-categories-guides.md
   - translation/edition-blocks.yaml
+  - translation/**
+  - tools/edition_checks.py
+  - tools/test_edition_checks.py
+  - tools/fixtures/edition/**
+  - tools/**
 lane: none
 gate: test -s plans/v4-es-2/records/c10-traces.md && python3 -I tools/edition_checks.py --only E09 --paths lessons/guias-de-estudio && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: claude sonnet
+claimed_at: "2026-12-01T06:41:37Z"
+evidence: gate passed 2026-12-01 (driver-verified)
 ---
 # Spanish card categories in the study guides, and traces that match the programs
 

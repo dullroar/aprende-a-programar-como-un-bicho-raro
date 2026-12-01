@@ -70,6 +70,35 @@ class EditionChecksTest(unittest.TestCase):
     def test_e14_ignores_code_spans(self):
         self.assertEqual(run("E14", "pass"), [])
 
+    def test_paths_limit_the_corpus(self):
+        root = os.path.join(FIX, "E12", "fail")
+        for paths, expect in ((["README.md"], True), (["READ*.md"], True), ([""], False), (["docs"], False),
+                              (["lessons/*.md"], False), (["README.md", "docs"], True)):
+            with self.subTest(paths=paths):
+                got = edition_checks.run_checks(root, {"E12"}, paths)
+                self.assertEqual(bool(got), expect)
+
+    def test_paths_name_a_folder_or_a_file(self):
+        ctx = edition_checks.Ctx(os.path.join(FIX, "E12", "fail"), ["lessons", "docs/a.md", "*.md"])
+        self.assertTrue(ctx.in_paths("lessons/x/y.md"))
+        self.assertTrue(ctx.in_paths("docs/a.md"))
+        self.assertTrue(ctx.in_paths("README.md"))
+        self.assertFalse(ctx.in_paths("docs/b.md"))
+        self.assertFalse(ctx.in_paths("lessonsx/y.md"))
+
+    def test_main_paths_option(self):
+        quiet = open(os.devnull, "w")
+        old = sys.stderr, sys.stdout
+        sys.stderr = sys.stdout = quiet
+        try:
+            root = os.path.join(FIX, "E12", "fail")
+            hit = edition_checks.main(["--root", root, "--only", "E12", "--paths", "README.md"])
+            miss = edition_checks.main(["--root", root, "--only", "E12", "--paths", "docs", "lessons"])
+        finally:
+            sys.stderr, sys.stdout = old
+            quiet.close()
+        self.assertEqual((hit, miss), (1, 0))
+
     def test_main_exit_codes(self):
         quiet = open(os.devnull, "w")
         old = sys.stderr, sys.stdout

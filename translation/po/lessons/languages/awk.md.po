@@ -190,7 +190,7 @@ msgstr "Etiquetas: las reglas de patrón y acción, ⟦CODE_0001⟧/⟦CODE_0002
 #: lessons/languages/awk.md:79
 msgctxt "s-299b7a6f9cbe-0036"
 msgid "Do this in production and you're fired"
-msgstr "Haz esto en producción y estás despedido"
+msgstr "Haz esto en producción y te despiden"
 
 #: lessons/languages/awk.md:81
 msgctxt "s-24ad1929e073-0037"
@@ -235,7 +235,7 @@ msgstr "Consulta los [ejercicios](⟦DEST_0001⟧). También hay un ejercicio de
 #: lessons/languages/awk.md:93
 msgctxt "s-12d0b77aba94-0045"
 msgid "Quirks"
-msgstr "Rarezas"
+msgstr "Peculiaridades"
 
 #: lessons/languages/awk.md:95
 msgctxt "s-ad0c5f50877b-0046"
@@ -285,4 +285,4 @@ msgstr "Cuando la entrada *es* el bucle. Un separador de registros con regex es 
 #: lessons/languages/awk.md:155
 msgctxt "s-ac0e260e97bf-0055"
 msgid "Computer science behind this page"
-msgstr "Las ciencias de la computación detrás de esta página"
+msgstr "La informática detrás de esta página"

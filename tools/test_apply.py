@@ -61,7 +61,9 @@ class Identity(unittest.TestCase):
         self.assertGreaterEqual(len(files), 200)
         bad = {}
         for p in files:
-            probs = ap.identity_check(segment.read_raw(enpath.load(ROOT).full(p)), p)      # `p` is the English key
+            # `p` is the English key. The identity PO is built on the pinned English text, the text that the segment ids hash
+            # (a working file is Spanish, so its ids differ from the anchors of the edition blocks).
+            probs = ap.identity_check(ap.source_text(p, enpath.load(ROOT).full(p)), p)
             if probs:
                 bad[p] = probs
         self.assertEqual(bad, {})
@@ -372,14 +374,41 @@ class CategoryWords(unittest.TestCase):
         text = "Ciclo: `Meetings`, `Coding` y Learning. | Debugging, 12 horas |\n"
         self.assertEqual(ap.localize_category_words(text), "Ciclo: `Reuniones`, `Programación` y Aprendizaje. | Depuración, 12 horas |\n")
 
-    def test_gloss_link_fence_and_partial_words_stay(self):
-        text = "**Depuración** (Debugging) [x](a/Coding.md)\n```\nMeetings\n```\nMeetingsX XCoding\n"
+    def test_link_fence_and_partial_words_stay(self):
+        text = "[x](a/Coding.md)\n```\nMeetings\n```\nMeetingsX XCoding\n"
         self.assertEqual(ap.localize_category_words(text), text)
 
-    def test_bold_only_concept_row_label_stays(self):
-        """Negative case: a '| **Debugging** |' concept-table label is not a card category."""
+    def test_gloss_of_the_same_word_goes_and_other_gloss_stays(self):
+        """c10: the program prints the Spanish word, so `**Depuración** (Debugging)` loses its gloss. A gloss of another word stays."""
+        text = "**Depuración** (Debugging) y Depuración (Debugging) y `(Debugging)`\n"
+        want = "**Depuración** y Depuración y `(Debugging)`\n"
+        self.assertEqual(ap.localize_category_words(text), want)
+
+    def test_row_label_pass_changes_only_a_bold_first_cell_outside_fences(self):
+        text = "| **Debugging** | Meetings |\n| Debugging | x |\n```\n| **Debugging** | y |\n```\n"
+        want = "| **Depuración** | Meetings |\n| Debugging | x |\n```\n| **Debugging** | y |\n```\n"
+        self.assertEqual(ap.localize_row_labels(text), want)
+
+    def test_otra_vez_word_closing_a_parenthesis_follows(self):
+        text = "(otra vez Meetings) y (vez Meetings)\n"
+        self.assertEqual(ap.localize_category_words(text), "(otra vez Reuniones) y (vez Meetings)\n")
+
+    def test_word_in_parentheses_follows_outside_code_spans(self):
+        text = "`book` (Meetings), (Coding, Depuración) y (Coding, Learning) y `(Meetings)`\n"
+        want = "`book` (Reuniones), (Programación, Depuración) y (Coding, Learning) y `(Meetings)`\n"
+        self.assertEqual(ap.localize_category_words(text), want)
+
+    def test_ledger_json_and_parenthesized_trace_rows_in_a_fence(self):
+        text = ("```\nMeetings 5      Meetings 15 xxx\nMeetings 15|(15 x)\n(Coding 19 34, same)\n...: Coding 19 34...\n"
+                "{\"category\":\"Debugging\",\"hours\":12}\nMeetings 15 and Coding 1 2 3\n```\n")
+        want = ("```\nReuniones 5      Reuniones 15 xxx\nReuniones 15|(15 x)\n(Programación 19 34, same)\n...: Programación 19 34...\n"
+                "{\"category\":\"Depuración\",\"hours\":12}\nMeetings 15 and Coding 1 2 3\n```\n")
+        self.assertEqual(ap.localize_category_rows(text), want)
+
+    def test_bold_only_concept_row_label_follows(self):
+        """c10: a '| **Debugging** |' concept-table label gets the Spanish word like the rest of the row."""
         text = "| **Debugging** | Un fallo. | Otra fila con Debugging y `Coding`. |\n"
-        want = "| **Debugging** | Un fallo. | Otra fila con Depuración y `Programación`. |\n"
+        want = "| **Depuración** | Un fallo. | Otra fila con Depuración y `Programación`. |\n"
         self.assertEqual(ap.localize_category_words(text), want)
 
     def test_glued_macro_example_follows_and_other_glue_stays(self):
@@ -413,6 +442,16 @@ class CategoryWords(unittest.TestCase):
     def test_mermaid_labels_and_accdescr(self):
         text = '```mermaid\nstateDiagram-v2\n    accDescr: Empieza como Meetings y sigue con Coding.\n    state "Meetings" as M\n```\n'
         want = '```mermaid\nstateDiagram-v2\n    accDescr: Empieza como Reuniones y sigue con Programación.\n    state "Reuniones" as M\n```\n'
+        self.assertEqual(ap.localize_category_words(text), want)
+
+    def test_indented_and_space_padded_rows_in_fence(self):
+        text = "```text\nMeetings   15   15\nCoding     19   34\n   Debugging\t12\n  Learning  7  7\nMeetings 15 and Coding 1\n```\n"
+        want = "```text\nReuniones   15   15\nProgramación     19   34\n   Depuración\t12\n  Aprendizaje  7  7\nMeetings 15 and Coding 1\n```\n"
+        self.assertEqual(ap.localize_category_rows(text), want)
+
+    def test_mermaid_node_label_in_quotes(self):
+        text = '```mermaid\nflowchart LR\n    C1["destino: Meetings"] -->|"ALTER"| C2["destino: Coding"]\n    Meetings --> Coding\n```\n'
+        want = '```mermaid\nflowchart LR\n    C1["destino: Reuniones"] -->|"ALTER"| C2["destino: Programación"]\n    Meetings --> Coding\n```\n'
         self.assertEqual(ap.localize_category_words(text), want)
 
     def test_mermaid_other_lines_and_plain_fences_stay(self):

@@ -40,7 +40,7 @@ Edita solo copias ([Ejecutar cosas de forma segura](../../exercises.md#ejecutar-
 
 ## El reto compartido
 
-La [especificación del reto](../../introduccion.md#qué-hace-el-reto) pide tarjetas con una categoría y de 10 a 19 horas enteras. Las categorías se repiten en ciclo: `Meetings`, `Coding`, `Debugging` y `Learning`. Suma las horas de cada tarjeta al total acumulado. Detente cuando el total pasa de 40. Conserva la **primera tarjeta con la que el total pasa de 40**. Un total de exactamente 40 continúa. Cuatro tarjetas de 10 horas necesitan una quinta tarjeta, de la categoría `Meetings`. Las ejecuciones conformes tienen de 3 a 5 tarjetas y un total de 41 a 59 horas.
+La [especificación del reto](../../introduccion.md#qué-hace-el-reto) pide tarjetas con una categoría y de 10 a 19 horas enteras. Las categorías se repiten en ciclo: `Reuniones`, `Programación`, `Depuración` y `Aprendizaje`. Suma las horas de cada tarjeta al total acumulado. Detente cuando el total pasa de 40. Conserva la **primera tarjeta con la que el total pasa de 40**. Un total de exactamente 40 continúa. Cuatro tarjetas de 10 horas necesitan una quinta tarjeta, de la categoría `Reuniones`. Las ejecuciones conformes tienen de 3 a 5 tarjetas y un total de 41 a 59 horas.
 
 Las dos entradas de Tcl guardan las tarjetas en una transacción de SQLite e imprimen un resumen. Tcl escribe la frontera de dos maneras. En `tcl`, `while {$total <= $limit}` ([L40](../../../src/tcl/timecards.tcl#L40)): se cumple con 40, así que el bucle se repite. En `tcl-weird`, el disparador inserta la tarjeta siguiente `WHERE NEW.running_total <= 40` ([L113](../../../src/tcl-weird/timecards.tcl#L113)). Se inserta una tarjeta solo si el total de la tarjeta *anterior* era de 40 o menos. Por eso la tarjeta que cruza el tope es la última que se inserta.
 
@@ -124,9 +124,9 @@ Los programas sortean horas al azar. Para esta traza, usa las horas **15, 19, 12
   (born: card of 19 hours, total 34)
   (hours proc: handing out 12)
   (born: card of 12 hours, total 46)
-Meetings	15	15	DEMO ONLY
-Coding	19	34	DEMO ONLY
-Debugging	12	46	DEMO ONLY
+Reuniones	15	15	DEMO ONLY
+Programación	19	34	DEMO ONLY
+Depuración	12	46	DEMO ONLY
 # committed total=46 entries=3 DEMO ONLY
 # every proc that ran was fetched from SQLite by unknown: born category hours init runid week
 ```
@@ -155,9 +155,9 @@ Los procedimientos recuperados de la tabla fueron `born`, `category`, `hours`, `
 | **Representación** | Un procedimiento con un bucle y una lista de dicts. | Filas. El programa son datos en `tcl_code`, el bucle es un disparador y la ventana (con `--gui`) también son filas. |
 | **Observabilidad** | Imprime `$cards`. | Tienes que leer la tabla y el disparador. Los procedimientos que reparten e imprimen tarjetas no existen hasta que algo los llama. |
 | **Pruebas** | Llama a `timecards::draw`. | Ejecuta todo. La regla de parada es un `WHERE` dentro de un disparador y no se puede probar sola. |
-| **Debugging** | Trazas de pila normales de Tcl. | Un error de Tcl dentro de una función SQL se informa a través de SQLite. La pila mezcla `unknown`, `uplevel` y `db eval`. |
+| **Depuración** | Trazas de pila normales de Tcl. | Un error de Tcl dentro de una función SQL se informa a través de SQLite. La pila mezcla `unknown`, `uplevel` y `db eval`. |
 | **Portabilidad** | Tcl 8.6 y el paquete `sqlite3`. | Lo mismo, más la semántica de los disparadores y de la recursión de SQLite. Además, la regla de SQLite según la cual el nombre simple de tabla en un disparador TEMP se resuelve a la tabla de `main`. |
-| **Costo** | Un bucle. | Un disparo del disparador por tarjeta, con una función de devolución de llamada de Tcl en cada uno. La profundidad de recursión está limitada (1000 de forma predeterminada). El reto necesita de 3 a 5. |
+| **Costo** | Un bucle. | Un disparo del disparador por tarjeta, con una retrollamada (*callback*) de Tcl en cada uno. La profundidad de recursión está limitada (1000 de forma predeterminada). El reto necesita de 3 a 5. |
 
 La diferencia que hay que recordar: `tcl` tiene *un* motor y `tcl-weird` tiene *dos*. Son SQLite y Tcl. Cada uno llama al otro. El control pasa de uno a otro, y ninguno tiene la imagen completa.
 

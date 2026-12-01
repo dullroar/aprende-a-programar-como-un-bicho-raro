@@ -25,7 +25,7 @@ msgstr "Este plan de estudios convierte el repositorio en un semestre. Enseña i
 #: docs/curriculum.md:7
 msgctxt "s-db7746125d62-0003"
 msgid "**WEIRD** stands for **Weird Execution, Indirect Results and Data**. The W is recursive. The five letters also give the course its five phases."
-msgstr "**{{acronym.word}}** significa **Bicho raro, Interpreta, Camino indirecto, Hallazgos y Octetos**. La {{phase.1.letter}} es recursiva. Es la de {{phase.1.name}}: el bicho aparece hasta en su propio nombre. Las cinco letras también dan al curso sus cinco fases."
+msgstr "**{{acronym.word}}** significa **Bicho raro, Impulso, Camino indirecto, Huellas y Octetos**. La {{phase.1.letter}} es recursiva. Es la de {{phase.1.name}}: el bicho aparece hasta en su propio nombre. Las cinco letras también dan al curso sus cinco fases."
 
 #: docs/curriculum.md:9
 msgctxt "s-6f7e69bb1fdd-0004"
@@ -382,7 +382,7 @@ msgstr "⟦SEP_0004⟧ 9 ⟦SEP_0005⟧ ¿Qué recuerda una clausura (*closure*:
 #: docs/curriculum.md:111
 msgctxt "s-9372623bdaa5-0070"
 msgid "⟦SEP_0004⟧ 10 ⟦SEP_0005⟧ Who owns the next turn? Events and callbacks. ⟦SEP_0006⟧ [Ch 13](⟦DEST_0001⟧), **[events guide](⟦DEST_0002⟧)** ⟦SEP_0007⟧ [B22](⟦DEST_0003⟧) ⟦SEP_0008⟧"
-msgstr "⟦SEP_0004⟧ 10 ⟦SEP_0005⟧ ¿De quién es el siguiente turno? Eventos y funciones de devolución de llamada (*callbacks*: funciones que otro componente invoca cuando corresponde, por ejemplo al emitir un evento). ⟦SEP_0006⟧ [Cap. 13](⟦DEST_0001⟧), **[guía de eventos](⟦DEST_0002⟧)** ⟦SEP_0007⟧ [B22](⟦DEST_0003⟧) ⟦SEP_0008⟧"
+msgstr "⟦SEP_0004⟧ 10 ⟦SEP_0005⟧ ¿De quién es el siguiente turno? Eventos y retrollamadas (*callbacks*: funciones que otro componente invoca cuando corresponde, por ejemplo al emitir un evento). ⟦SEP_0006⟧ [Cap. 13](⟦DEST_0001⟧), **[guía de eventos](⟦DEST_0002⟧)** ⟦SEP_0007⟧ [B22](⟦DEST_0003⟧) ⟦SEP_0008⟧"
 
 #: docs/curriculum.md:112
 msgctxt "s-088e0ee76366-0071"
@@ -497,7 +497,7 @@ msgstr "⟦SEP_0002⟧ [Haskell](⟦DEST_0001⟧) ⟦SEP_0003⟧ 1990 ⟦SEP_000
 #: docs/curriculum.md:138
 msgctxt "s-d2ac8b96ed3a-0093"
 msgid "⟦SEP_0002⟧ [JavaScript](⟦DEST_0001⟧) ⟦SEP_0003⟧ 1995 ⟦SEP_0004⟧ Browsers needed small programs that react to user events. ⟦SEP_0005⟧ The event loop. Closures. Callbacks. ⟦SEP_0006⟧"
-msgstr "⟦SEP_0002⟧ [JavaScript](⟦DEST_0001⟧) ⟦SEP_0003⟧ 1995 ⟦SEP_0004⟧ Los navegadores necesitaban programas pequeños que reaccionaran a los eventos del usuario. ⟦SEP_0005⟧ El bucle de eventos. Clausuras. Funciones de devolución de llamada. ⟦SEP_0006⟧"
+msgstr "⟦SEP_0002⟧ [JavaScript](⟦DEST_0001⟧) ⟦SEP_0003⟧ 1995 ⟦SEP_0004⟧ Los navegadores necesitaban programas pequeños que reaccionaran a los eventos del usuario. ⟦SEP_0005⟧ El bucle de eventos. Clausuras. Retrollamadas. ⟦SEP_0006⟧"
 
 #: docs/curriculum.md:140
 msgctxt "s-ef455ffa7561-0094"
@@ -642,7 +642,7 @@ msgstr "⟦SEP_0001⟧ Parte ⟦SEP_0002⟧ Cuándo ⟦SEP_0003⟧ Peso ⟦SEP_0
 #: docs/curriculum.md:179
 msgctxt "s-04c90b721e60-0122"
 msgid "⟦SEP_0001⟧ Prediction log: one prediction, one run and one evidence answer each week ⟦SEP_0002⟧ Weeks 1 to 15 ⟦SEP_0003⟧ 30% ⟦SEP_0004⟧"
-msgstr "⟦SEP_0001⟧ Registro de predicciones: una predicción, una ejecución y una respuesta con evidencia cada semana ⟦SEP_0002⟧ Semanas de 1 a 15 ⟦SEP_0003⟧ 30 % ⟦SEP_0004⟧"
+msgstr "⟦SEP_0001⟧ Bitácora de predicciones: una predicción, una ejecución y una respuesta con evidencia cada semana ⟦SEP_0002⟧ Semanas de 1 a 15 ⟦SEP_0003⟧ 30 % ⟦SEP_0004⟧"
 
 #: docs/curriculum.md:180
 msgctxt "s-d91cc2e2d067-0123"
@@ -667,7 +667,7 @@ msgstr "Rúbrica"
 #: docs/curriculum.md:186
 msgctxt "s-189e87fc51d4-0127"
 msgid "Score every dimension from 0 to 2: 0 is absent, 1 is partial and 2 is complete. The last column says where each dimension applies. L is the prediction log, C is the capstone and P is the peer review."
-msgstr "Asigna de 0 a 2 puntos a cada dimensión: 0 si falta, 1 si está incompleta y 2 si está completa. La última columna indica dónde se aplica cada dimensión. L es el registro de predicciones, C es el proyecto final y P es la revisión por pares."
+msgstr "Asigna de 0 a 2 puntos a cada dimensión: 0 si falta, 1 si está incompleta y 2 si está completa. La última columna indica dónde se aplica cada dimensión. L es la bitácora de predicciones, C es el proyecto final y P es la revisión por pares."
 
 #: docs/curriculum.md:188
 msgctxt "s-46de323b0b4c-0128"

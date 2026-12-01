@@ -170,7 +170,7 @@ msgstr "Etiquetas: la combinación de métodos ⟦CODE_0001⟧, ⟦CODE_0002⟧,
 #: lessons/languages/lisp.md:71
 msgctxt "s-299b7a6f9cbe-0032"
 msgid "Do this in production and you're fired"
-msgstr "Haz esto en producción y estás despedido"
+msgstr "Haz esto en producción y te despiden"
 
 #: lessons/languages/lisp.md:73
 msgctxt "s-036a62733679-0033"
@@ -210,7 +210,7 @@ msgstr "Consulta los [ejercicios](⟦DEST_0001⟧)."
 #: lessons/languages/lisp.md:84
 msgctxt "s-12d0b77aba94-0040"
 msgid "Quirks"
-msgstr "Particularidades"
+msgstr "Peculiaridades"
 
 #: lessons/languages/lisp.md:86
 msgctxt "s-909f4ec0b57e-0041"

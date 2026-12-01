@@ -33,7 +33,7 @@ Cuando termines, deberías poder:
 
 ## El reto compartido
 
-La [especificación del reto](../../introduccion.md#qué-hace-el-reto) pide tarjetas con una categoría y de 10 a 19 horas enteras. Las categorías se repiten en ciclo: `Meetings`, `Coding`, `Debugging` y `Learning`. Suma las horas de cada tarjeta al total acumulado. Detente cuando el total pasa de 40. Conserva la **primera tarjeta con la que el total pasa de 40**. Un total de exactamente 40 continúa. Cuatro tarjetas de 10 horas necesitan una quinta tarjeta, de la categoría `Meetings`. Las ejecuciones conformes tienen de 3 a 5 tarjetas y un total de 41 a 59 horas.
+La [especificación del reto](../../introduccion.md#qué-hace-el-reto) pide tarjetas con una categoría y de 10 a 19 horas enteras. Las categorías se repiten en ciclo: `Reuniones`, `Programación`, `Depuración` y `Aprendizaje`. Suma las horas de cada tarjeta al total acumulado. Detente cuando el total pasa de 40. Conserva la **primera tarjeta con la que el total pasa de 40**. Un total de exactamente 40 continúa. Cuatro tarjetas de 10 horas necesitan una quinta tarjeta, de la categoría `Reuniones`. Las ejecuciones conformes tienen de 3 a 5 tarjetas y un total de 41 a 59 horas.
 
 Para un lector atento a la portabilidad, las entradas esconden dependencias del anfitrión en el reloj, la fuente de aleatoriedad, el almacenamiento y la cadena de herramientas. Averigua cuáles usa de verdad tu entrada. Las semanas fijas de LINQ no necesitan valores aleatorios. Los ejemplos de C con PCRE2 y de expresiones regulares de .NET necesitan una ruta TSV con permiso de escritura. El verificador compartido `lessons/tools/check-demo.sh` comprueba el informe numérico de las ejecuciones que implementan el reto.
 
@@ -81,7 +81,7 @@ Cada fila se ejecutó en el entorno aislado o en una carpeta de prueba. Dos de e
 | **Representación** | Funciones estándar del lenguaje | Una función de una sola implementación, o un uso que nadie prometió |
 | **Observabilidad** | Los diagnósticos del estándar | Las mediciones del propio README: "probado en GNU tar 1.34 y 1.35" |
 | **Pruebas** | Comprueban el resultado | Comprueban el resultado *y* la restricción (palabras prohibidas, una sola cuenta de `ALTER`, una mutación que debe cambiar el comportamiento) |
-| **Debugging** | Estándar | La pregunta "¿esto falla con ruido o en silencio?" |
+| **Depuración** | Estándar | La pregunta "¿esto falla con ruido o en silencio?" |
 | **Portabilidad** | Amplia | Estrecha; el README dice cuánto |
 | **Costo** | Normal | Un precipicio puede ser el propósito |
 
@@ -115,7 +115,7 @@ Una versión anterior de `tcl-weird` dependía del orden de evaluación de SQLit
 | El desbordamiento sin tratar de COBOL descarta el dígito inicial | **permitido por la implementación** | La compilación probada; el estándar no promete ningún resultado utilizable. |
 | `ALTER` | **permitido por la implementación** | Eliminado del estándar en 2002; GnuCOBOL todavía lo ejecuta. |
 | El `eval` de m4 es de 32 bits | **permitido por la implementación** | GNU m4 1.4.x. `2147483647*4` da `-4` en silencio. |
-| Las funciones de devolución de llamada de los puntos de control de GNU tar y su conteo de registros | **permitido por la implementación** | Opciones documentadas de GNU. Los conteos se midieron en 1.34 y 1.35. |
+| Las retrollamadas (*callbacks*) de los puntos de control de GNU tar y su conteo de registros | **permitido por la implementación** | Opciones documentadas de GNU. Los conteos se midieron en 1.34 y 1.35. |
 | Listar un archivo tar da una cuenta de tics distinta de la de crearlo | conocimiento **aprovechado por accidente** | Tar omite los datos que no necesita leer. Nadie lo promete. |
 | `find -exec` de POSIX sustituye `{}` como argumento completo | **garantizado** dentro de la sintaxis POSIX | POSIX deja sin especificar la sustitución dentro de un argumento más largo, como `{}/b09`; GNU find 4.9, bfs 3.1.2 y busybox 1.36.1 la hacen en la entrada probada. |
 | `find-posix` visita un directorio creado mientras el recorrido está en curso | **aprovechado por accidente** | Observado en esas mismas tres implementaciones. POSIX no promete nada sobre el recorrido cuando algo cambia durante él. Esta es la dependencia más débil y determina la etiqueta del README. |

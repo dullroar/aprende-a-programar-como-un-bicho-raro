@@ -201,8 +201,8 @@ msgid ""
 "something."
 msgstr ""
 "**Úsala cuando:** necesites estado privado sin una clase, una función que "
-"configuras una vez y llamas muchas veces o una función de devolución de "
-"llamada (*callback*) que deba recordar algo."
+"configuras una vez y llamas muchas veces o una retrollamada (*callback*) que"
+" deba recordar algo."
 
 #: lessons/cs-source/concepts/closure.md:35
 msgctxt "s-48200c7f9053-0022"
@@ -228,7 +228,7 @@ msgstr "[Clausura (programación)](⟦DEST_0001⟧)) (Wikipedia)"
 #: lessons/cs-source/concepts/closure.md:40
 msgctxt "s-823f858500e7-0025"
 msgid "[Scope (computer science)](⟦DEST_0001⟧)) (Wikipedia)"
-msgstr "[Ámbito (ciencias de la computación)](⟦DEST_0001⟧)) (Wikipedia)"
+msgstr "[Ámbito (informática)](⟦DEST_0001⟧)) (Wikipedia)"
 
 #: lessons/cs-source/concepts/closure.md:41
 msgctxt "s-f0753644ea07-0026"

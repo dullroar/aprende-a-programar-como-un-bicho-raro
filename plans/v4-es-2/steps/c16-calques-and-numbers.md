@@ -18,6 +18,11 @@ touches:
   - translation/tooling-allowlist.txt
   - plans/v4-es-2/steps/c16-calques-and-numbers.md
   - translation/edition-blocks.yaml
+  - translation/**
+  - tools/edition_checks.py
+  - tools/test_edition_checks.py
+  - tools/fixtures/edition/**
+  - tools/**
 lane: none
 gate: ! grep -rq 'en local\b' lessons/*.md docs README.md && python3 -I tools/edition_checks.py --only E12 && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude

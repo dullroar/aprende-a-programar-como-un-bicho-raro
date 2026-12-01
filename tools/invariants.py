@@ -466,7 +466,8 @@ def shared_paragraph_masked(src, ctx):
     out = _norm_ws(es).replace("{anchor}", "\0")
     out = re.sub(r"\(\.\./\.\./(?:intro|introduccion)\.md#\0\)", "(" + dests[0] + ")", out)
     for k in dnts:
-        out = out.replace("`" + src.mapping[k] + "`", "`" + k + "`", 1)
+        word = src.mapping[k]       # the catalog writes the Spanish name of a card category (decision 11)
+        out = out.replace("`" + categories.EN_TO_ES.get(word, word) + "`", "`" + k + "`", 1)
     return out if "\0" not in out else None
 
 
@@ -477,6 +478,9 @@ def i11_shared(src, tgt_text, ctx, rel=""):
     if es is not None and rel:
         import enpath
         tgt_text = enpath.remap_text(tgt_text, rel)
+    if es is not None:
+        # the DNT category names of the msgstr come back as English words; the apply pass writes the Spanish ones (decision 11)
+        tgt_text = re.sub(r"`(%s)`" % "|".join(categories.EN), lambda m: "`%s`" % categories.EN_TO_ES[m.group(1)], tgt_text)
     if es is None or _template_regex(es).fullmatch(_norm_ws(tgt_text)):
         return []
     return [Finding("I11", "", "the standard shared-challenge paragraph must be the catalog text %s exactly" % SHARED_KEY)]
@@ -721,9 +725,27 @@ def drop_dnt_spans(spans, dnt):
                     if not (k[0] == "`" and (k[1] in dnt or k[1] in categories.ES or k[1] in glued))})
 
 
+def _english_allowed():
+    try:
+        with open(os.path.join(ROOT, "translation", "category-english-allow.txt"), encoding="utf-8") as fh:
+            return {ln.rstrip("\n") for ln in fh if ln.strip() and not ln.startswith("#")}
+    except OSError:
+        return set()
+
+
 def category_findings(es_text, rel=""):
     """Decision 11: the card categories are English or the glossary Spanish word, one form per file, no other spelling."""
     out = []
+    # a line of the English output of a frozen family (translation/category-english-allow.txt, checked by E09) is not a mix
+    allowed = _english_allowed()
+    if rel and allowed:
+        import enpath
+        try:
+            work = os.path.relpath(enpath.locate(rel, ROOT)[1], ROOT)    # the list names the working path of the edition
+        except Exception:
+            work = rel
+        es_text = "\n".join(ln for ln in es_text.split("\n")
+                            if "%s:%s" % (rel, ln.strip()) not in allowed and "%s:%s" % (work, ln.strip()) not in allowed)
     if categories.mixed(es_text):
         out.append(Finding("I13", rel, "card categories mix the English and the Spanish words in one file"))
     bad = categories.wrong_spellings(es_text)
@@ -843,6 +865,39 @@ def check_files(en_text, es_text, rel="", ctx=None, blocks=None):
             if bold_spans(x.masked).__len__() != bold_spans(y.masked).__len__():
                 out.append(Finding("I11", "%s:%d" % (rel, x.start + 1), "bold spans differ"))
     out += [Finding(h.inv, rel, h.msg) for h in prose_lint.file_hits(en_text, es_text, ctx.prose)]
+    return out
+
+
+def check_authored(es_text, rel="", ctx=None):
+    """The checks that still run on a file that the edition writes itself (k03; tools/edition_authored.py). Nothing here
+    compares the file with the English text or with a PO file. What runs: the card categories (I13), banned glossary
+    renderings and banned phrases on the plain Spanish prose (I7), and the lints that need one text only: diagram edge
+    labels (I23), one gloss per file (I24), closed fences and table shape (I26)."""
+    ctx = ctx or Context()
+    es_text = segment.strip_generated(es_text)
+    out = list(category_findings(es_text, rel))
+    low = prose("\n".join(prose_lint.outside_fences(es_text))).lower()
+    # The glossary bans a rendering only where the English uses the term, so a file with no English text cannot use them.
+    # The edition terms are banned everywhere (translation/edition-terms.yaml); this check uses them.
+    try:
+        with open(os.path.join(ROOT, "translation", "edition-terms.yaml"), encoding="utf-8") as fh:
+            terms = (yaml.safe_load(fh) or {}).get("entries", [])
+    except OSError:
+        terms = []
+    lines = prose("\n".join(prose_lint.outside_fences(es_text))).lower().split("\n")
+    for ent in terms:
+        want = ent.get("scope", "prose")          # `prose` looks at body lines, `heading` at heading lines
+        if want not in ("prose", "heading"):
+            continue
+        pat = r"(?<!\w)%s(?!\w)" % re.escape(ent["banned"].lower())
+        if any(re.search(pat, ln) for ln in lines if bool(re.match(r"\s*#{1,6}\s", ln)) == (want == "heading")):
+            out.append(Finding("I7", rel, "banned form '%s' (use '%s')" % (ent["banned"], ent["use"])))
+    for entry in ctx.banned_phrases:
+        if len(entry) <= 2 and entry[0].lower() in low:
+            out.append(Finding("I7", rel, "banned phrase '%s' (%s)" % (entry[0], entry[1])))
+    out += [Finding(h.inv, rel, h.msg) for h in prose_lint.diagram_hits("", es_text, ctx.prose)]
+    out += [Finding(h.inv, rel, h.msg) for h in prose_lint.gloss_hits(es_text, ctx.prose)]
+    out += [Finding(h.inv, rel, h.msg) for h in prose_lint.layout_hits(es_text, es_text)]
     return out
 
 

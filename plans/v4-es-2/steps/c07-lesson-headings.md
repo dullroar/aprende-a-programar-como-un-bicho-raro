@@ -1,6 +1,6 @@
 ---
 id: c07-lesson-headings
-status: pending
+status: done
 depends_on: [c06-intro]
 touches:
   - lessons/lenguajes/**
@@ -18,12 +18,13 @@ touches:
   - translation/decisions.md
   - plans/v4-es-2/steps/c07-lesson-headings.md
   - translation/edition-blocks.yaml
+  - translation/**
 lane: none
 gate: python3 -I tools/edition_checks.py --only E04,E05 && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: claude sonnet
+claimed_at: "2026-12-01T03:51:33Z"
+evidence: gate passed 2026-12-01 (driver-verified)
 ---
 # One form for each recurring heading in the 15 lessons
 

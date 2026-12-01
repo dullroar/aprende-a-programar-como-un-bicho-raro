@@ -10,7 +10,7 @@ Cuando termines, deberías poder:
 2. Explicar qué es una confirmación y por qué es el punto sin retorno, e identificar la confirmación en varias entradas.
 3. Explicar por qué los efectos perezosos y un recurso cerrado rompen una confirmación, con los ejemplos de Haskell y PCRE2.
 4. Explicar cómo un error puede ser una *señal*: un error de tamaño, una violación de restricción, un estado de salida.
-5. Decir cómo se ve desde fuera una función de devolución de llamada fallida, una coincidencia fallida y un proceso fallido.
+5. Decir cómo se ve desde fuera una retrollamada (*callback*) fallida, una coincidencia fallida y un proceso fallido.
 6. Etiquetar afirmaciones como garantizado, permitido por la implementación o aprovechado por accidente.
 
 **Límites del alcance.** La guía usa hechos comprobados en las guías de lenguaje y en los ejercicios. No enseña el funcionamiento interno de las bases de datos ni las jerarquías de excepciones. Su capítulo de origen es [Efectos, errores y confirmación](../../informatica/07-efectos-errores-y-confirmacion.md).
@@ -34,7 +34,7 @@ Cuando termines, deberías poder:
 
 ## El reto compartido
 
-La [especificación del reto](../../introduccion.md#qué-hace-el-reto) pide tarjetas con una categoría y de 10 a 19 horas enteras. Las categorías se repiten en ciclo: `Meetings`, `Coding`, `Debugging` y `Learning`. Suma las horas de cada tarjeta al total acumulado. Detente cuando el total pasa de 40. Conserva la **primera tarjeta con la que el total pasa de 40**. Un total de exactamente 40 continúa. Cuatro tarjetas de 10 horas necesitan una quinta tarjeta, de la categoría `Meetings`. Las ejecuciones conformes tienen de 3 a 5 tarjetas y un total de 41 a 59 horas.
+La [especificación del reto](../../introduccion.md#qué-hace-el-reto) pide tarjetas con una categoría y de 10 a 19 horas enteras. Las categorías se repiten en ciclo: `Reuniones`, `Programación`, `Depuración` y `Aprendizaje`. Suma las horas de cada tarjeta al total acumulado. Detente cuando el total pasa de 40. Conserva la **primera tarjeta con la que el total pasa de 40**. Un total de exactamente 40 continúa. Cuatro tarjetas de 10 horas necesitan una quinta tarjeta, de la categoría `Reuniones`. Las ejecuciones conformes tienen de 3 a 5 tarjetas y un total de 41 a 59 horas.
 
 Comprueba por separado las *filas mostradas*, las *filas guardadas* y el *resumen*. Una tabla de SQLite puede aplicar `CHECK(demo_only=1)`. Un escritor de TSV aplica sus propias reglas. Algunas demos guardan en una sola transacción. pcre2grep guarda en llamadas separadas. .NET informa `captured` como resultado de la expresión regular. El resumen es una afirmación sobre la ejecución. Esta guía la contrasta con los efectos.
 
@@ -46,7 +46,7 @@ Aquí las cinco preguntas tratan de los *efectos*.
 
 **Dónde vive el estado.** Los efectos viven en tres lugares que fallan de forma distinta. *Dentro de la transacción*: las filas guardadas. *Fuera de ella*: las filas impresas, los archivos y la salida de los procesos. *En el motor*: el estado de retroceso que se desenrolla (el `local` de Perl), frente al estado que no se desenrolla (una estructura C de PCRE2).
 
-**Qué hace avanzar el paso siguiente.** En el código con efectos, el orden de los efectos sigue el orden de *evaluación*. En programas perezosos o dirigidos por funciones de devolución de llamada, ese orden no coincide con el del texto fuente. Una función de devolución de llamada de tar ignora el estado de salida del comando que ejecuta, así que un tic fallido no hace avanzar nada.
+**Qué hace avanzar el paso siguiente.** En el código con efectos, el orden de los efectos sigue el orden de *evaluación*. En programas perezosos o dirigidos por retrollamadas, ese orden no coincide con el del texto fuente. Una retrollamada de tar ignora el estado de salida del comando que ejecuta, así que un tic fallido no hace avanzar nada.
 
 **Qué lo detiene.** Un efecto puede detener una ejecución *fallando*. Por ejemplo: una violación de restricción (`stop rule fired: total exceeds 40`), un error de tamaño controlado, una rama de callout vetada, una bandera de parada o un estado de salida. Detenerse por fallo solo funciona si el fallo es *distinguible* de un error real.
 
@@ -110,7 +110,7 @@ La traza decisiva aquí es la de un *fallo*. Para cada entrada, la tabla da el f
 | **Representación** | Calcular una lista y luego escribirla | Una escritura por paso, mientras el motor se ejecuta |
 | **Observabilidad** | Inspeccionar la lista antes de guardar | La terminal y la base de datos pueden discrepar a mitad de la ejecución |
 | **Pruebas** | Comparar la lista final con la base de datos | Comparar las filas impresas, las filas de la base de datos y el resumen: los comprobadores hacen las tres cosas |
-| **Debugging** | Un fallo significa que no se guardó nada | Un fallo deja *algunos* efectos: debes saber cuáles |
+| **Depuración** | Un fallo significa que no se guardó nada | Un fallo deja *algunos* efectos: debes saber cuáles |
 | **Portabilidad** | E/S estándar | Depende de si la semántica del fallo está especificada (el estado de salida de un callout, el de un punto de control) |
 | **Costo** | Un búfer de tarjetas | Efectos parciales y el riesgo de informar éxito por una ejecución parcial |
 

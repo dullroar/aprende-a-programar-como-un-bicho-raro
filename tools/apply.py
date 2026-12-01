@@ -44,6 +44,7 @@ sys.path.insert(0, os.path.join(ROOT, "lessons", "book", "locale"))
 import anchors  # noqa: E402
 import categories  # noqa: E402
 import catalog  # noqa: E402
+import edition_authored  # noqa: E402
 import edition_blocks  # noqa: E402
 import enpath  # noqa: E402
 import segment  # noqa: E402
@@ -144,6 +145,8 @@ def apply_text(text, po, rel_path="", cat=None, strict=True, blocks=None):
         out = localize_category_rows(out)
     if rel_path in category_prose_files() and any(e.msgstr and e.msgstr != e.msgid and "fuzzy" not in e.flags for e in po):
         out = localize_category_words(out)
+    if any(e.msgstr and e.msgstr != e.msgid and "fuzzy" not in e.flags for e in po):
+        out = localize_row_labels(out)
     if fills:          # after the category passes: the text of a block is the edition's own and is never rewritten
         try:
             out = edition_blocks.fill(out, fills, seg.eol)
@@ -157,7 +160,7 @@ CATEGORY_PROSE_FILES = os.path.join("translation", "part2", "category-localized-
 # (?<=Debugging Learning)(?=\)): the last word of the four-word list `$(word n,Meetings Coding Debugging Learning)` (make-gnu)
 # (?<=Meetings) ... (?=Meetings): the tape `MeetingsCodingDebuggingLearningMeetings` of regex-pcre2grep glues the words
 _AFTER_EN = "".join("|(?<=%s)" % w for w in categories.EN)
-_WORD_RE = re.compile(r"(?:(?<![\w(])|(?<=xxx)%s)(%s)(?:(?=tc_tab)|(?![\w)])|(?<=Debugging Learning)(?=\))|(?=%s))"
+_WORD_RE = re.compile(r"(?:(?<![\w(])|(?<=xxx)%s)(%s)(?:(?=tc_tab)|(?![\w)])|(?<=Debugging Learning)(?=\))|(?<=Learning, Meetings)(?=\))|(?=%s))"
                       % (_AFTER_EN, "|".join(categories.EN), "|".join(categories.EN)))
 # a regex alternation of the four words, `(Meetings|Coding|Debugging|Learning)`, bare or with the Markdown-escaped pipe `\|`
 _ALT_RE = re.compile(r"\((%s)\)" % r"\\?\|".join(categories.EN))
@@ -172,6 +175,43 @@ def category_prose_files():
             return {ln.strip() for ln in fh if ln.strip() and not ln.startswith("#")}
     except OSError:
         return set()
+
+
+# an English gloss after the Spanish word of the same category, `**Depuración** (Debugging)`: the program prints the Spanish
+# word now, so the gloss has no use. A gloss of another word stays.
+_GLOSS_RE = re.compile(r"((?:\*\*)?(?:%s)(?:\*\*)?) \((%s)\)" % ("|".join(categories.ES), "|".join(categories.EN)))
+
+
+# a word that opens a parenthesis and ends it or is followed by a comma; `(Coding, Learning)` (two English words) stays
+_PAREN_RE = re.compile(r"(?<=\()(%s)(?=\)|,(?! (?:%s)))" % ("|".join(categories.EN), "|".join(categories.EN)))
+
+
+def _drop_gloss(m):
+    word = m.group(1).strip("*")
+    return m.group(1) if categories.EN_TO_ES[m.group(2)] == word else m.group(0)
+
+
+LABEL_RE = re.compile(r"^(\|\s*\*\*)(%s)(\*\*\s*\|)" % "|".join(categories.EN))
+
+
+def localize_row_labels(text):
+    """Outside fences, the first cell of a table row that holds only a category word in bold, `| **Debugging** | ...`, is the
+    name of a concept (the activity), not a program output. It gets the Spanish word in every file, frozen family or not."""
+    out, fence = [], None
+    for line in text.split("\n"):
+        s = line.lstrip()
+        if fence is None and (s.startswith("```") or s.startswith("~~~")) and len(line) - len(s) <= 3:
+            fence = s[:3]
+        elif fence is not None and s.startswith(fence):
+            fence = None
+        elif fence is None:
+            line = LABEL_RE.sub(lambda m: m.group(1) + categories.EN_TO_ES[m.group(2)] + m.group(3), line)
+        out.append(line)
+    return "\n".join(out)
+
+
+# the word that closes a parenthesis after "otra vez": `(otra vez Meetings)` (tar guide, the fifth slot)
+_AGAIN_RE = re.compile(r"(?<=otra vez )(%s)(?=\))" % "|".join(categories.EN))
 
 
 def localize_category_words(text):
@@ -190,25 +230,49 @@ def localize_category_words(text):
         elif fence is not None and mermaid and (s.startswith("accDescr:") or s.startswith('state "')):
             # Mermaid display text only (an accDescr sentence or a state label); node IDs and syntax never match a whole word.
             line = _WORD_RE.sub(lambda m: categories.EN_TO_ES[m.group(1)], line)
+        elif fence is not None and mermaid and '"' in line:
+            # a node or edge label: only the text inside double quotes changes; IDs and syntax stay
+            line = re.sub(r'"[^"]*"', lambda q: _WORD_RE.sub(lambda m: categories.EN_TO_ES[m.group(1)], q.group(0)), line)
         elif fence is None:
-            # a bold-only word (| **Debugging** | ...) is a concept-table row label, not a card category: it stays
-            parts = re.split(r"(\]\([^)]*\)|https?://\S+|\*\*(?:%s)\*\*)" % "|".join(categories.EN), line)
+            # a bold-only word (| **Debugging** | ...) is a row label of a concept table: the Spanish edition names it in Spanish
+            parts = re.split(r"(\]\([^)]*\)|https?://\S+)", line)
             for i in range(0, len(parts), 2):
+                parts[i] = _GLOSS_RE.sub(_drop_gloss, parts[i])
                 parts[i] = _ALT_RE.sub(lambda m: re.sub("|".join(categories.EN), lambda w: categories.EN_TO_ES[w.group(0)], m.group(0)), parts[i])
                 parts[i] = _WORD_RE.sub(lambda m: categories.EN_TO_ES[m.group(1)], parts[i]).replace("[A-Za-z]", _WIDE)
+                # a word in parentheses in running text, `(Meetings)` or `(Meetings, Coding)`; a code span keeps its own text
+                spans = re.split(r"(`[^`]*`)", parts[i])
+                for j in range(0, len(spans), 2):
+                    spans[j] = _PAREN_RE.sub(lambda m: categories.EN_TO_ES[m.group(1)], spans[j])
+                    spans[j] = _AGAIN_RE.sub(lambda m: categories.EN_TO_ES[m.group(1)], spans[j])
+                parts[i] = "".join(spans)
             line = "".join(parts)
         out.append(line)
     return "\n".join(out)
 
 
 CATEGORY_FILES = os.path.join("translation", "part2", "category-localized-md.txt")
-ROW_RE = re.compile(r"^(%s)(?=\t)" % "|".join(categories.EN))
+# a row: optional indent, the word, then a TAB or two or more spaces and a number (a space-padded sample row of an answer key)
+ROW_RE = re.compile(r"^(\s*)(%s)(?=\t| {2,}\d)( *)" % "|".join(categories.EN))
+
+
+def _row_sub(m):
+    """Spanish word for the English one. The spacing stays as it was: check I13 compares fence blocks except for the words."""
+    return m.group(1) + categories.EN_TO_ES[m.group(2)] + m.group(3)
+
 # the four words in order, space-separated, inside a quoted string (a copied split("Meetings Coding Debugging Learning", ...))
 LIST_RE = re.compile(r'(?<=")%s(?=")|(?<=\{)%s(?=\})' % (" ".join(categories.EN), " ".join(categories.EN)))
 
 
 # a hand-trace summary line in a fence: `Meetings 15 15 / Coding 19 34 / ...` (word, hours, total; slash-separated)
-TRACE_RE = re.compile(r"(?:(?<=^)|(?<= / ))(%s)(?= \d+ \d+(?: / |$))" % "|".join(categories.EN))
+TRACE_RE = re.compile(r"(?:(?<=^)|(?<= / )|(?<=\()|(?<=: ))(%s)(?= \d+ \d+(?: / |$|[,).]))" % "|".join(categories.EN))
+
+# an ed-weird buffer line in a fence: `Meetings 15|(15 x)`, `Coding 9`, and the same line as the right-hand column of a
+# two-column listing (the word is the first one or follows two or more spaces; a number comes next; a mark, a blank or the end closes it)
+LEDGER_RE = re.compile(r"(?:(?<=^)|(?<=  ))(%s)(?= \d+(?:[|!]|\s{2,}|$| x+(?:\s|$)))" % "|".join(categories.EN))
+
+# the category of a JSON record in a fence: `{"category":"Meetings","hours":15}`
+JSON_RE = re.compile(r'(?<="category":")(%s)(?=")' % "|".join(categories.EN))
 
 # the four words in order, each double-quoted, space-separated (a copied Lisp list literal)
 QUOTED_LIST_RE = re.compile(" ".join('"%s"' % w for w in categories.EN))
@@ -243,10 +307,12 @@ def localize_category_rows(text):
         elif fence is not None and s.startswith(fence):
             fence = None
         elif fence is not None:
-            line = ROW_RE.sub(lambda m: categories.EN_TO_ES[m.group(1)], line)
+            line = ROW_RE.sub(_row_sub, line)
             line = LIST_RE.sub(lambda m: " ".join(categories.ES), line)
             line = QUOTED_LIST_RE.sub(lambda m: " ".join('"%s"' % w for w in categories.ES), line)
             line = TRACE_RE.sub(lambda m: categories.EN_TO_ES[m.group(1)], line)
+            line = LEDGER_RE.sub(lambda m: categories.EN_TO_ES[m.group(1)], line)
+            line = JSON_RE.sub(lambda m: categories.EN_TO_ES[m.group(1)], line)
             line = SED_TAPE_RE.sub(lambda m: categories.EN_TO_ES[m.group(1)], line)
             line = KEYVAL_RE.sub(lambda m: categories.EN_TO_ES[m.group(1)], line)
             if SED_CMD_RE.match(line):
@@ -272,7 +338,7 @@ def identity_check(text, rel_path=""):
         except ApplyError as e:
             problems.append("%s PO: %s" % (label, e))
             continue
-        if out != text:
+        if edition_blocks.strip_blocks(out, rel_path) != text:    # a declared edition block (k02) is added text, not a change
             problems.append("%s PO changed the file" % label)
     return problems
 
@@ -302,6 +368,8 @@ def identity_files(files, root=ROOT, layer=None):
     bad = []
     for arg in files:
         p, full = enpath.locate(arg, root, layer)
+        if edition_authored.is_authored(p, root):
+            continue                                   # the edition writes this file itself (k03): no PO layer
         probs = identity_check(segment.read_raw(full), p)
         if probs:
             bad.append("FAIL %s: %s" % (p, "; ".join(probs)))
@@ -327,6 +395,9 @@ def relink(files, write=False, root=ROOT):
     for arg in files or segment.authored_files(root):
         rel_key, full = enpath.locate(arg, root, layer)
         if not rel_key.endswith(".md") or not os.path.isfile(full):
+            continue
+        if edition_authored.is_authored(rel_key, root):
+            print("skipped %s: the edition writes this file itself (translation/edition-authored.yaml)" % rel_key)
             continue
         want = expected_text(rel_key, full, cat, root)
         if segment.read_raw(full) != want:
@@ -383,6 +454,9 @@ def main(argv):
         print("expected exactly one FILE.md; see usage")
         return 2
     rp, src = enpath.locate(args[0], ROOT)
+    if flag_write and edition_authored.is_authored(rp, ROOT):
+        print("skipped %s: the edition writes this file itself (translation/edition-authored.yaml); apply never writes it" % rp)
+        return 0
     text = source_text(rp, src)
     if flag_init:
         target = po_arg or po_path_for(rp)

@@ -736,7 +736,10 @@ def leaks(out_dir):
 
 def collect_units(root, files, cfg, cat, english_text):
     units, skipped = [], 0
+    import edition_authored
     for rel in files:
+        if edition_authored.is_authored(rel, root):
+            continue                      # the edition writes this file itself (k03); its PO is only a record
         po_path = ap.po_path_for(rel, os.path.join(root, "translation", "po"))
         if not os.path.isfile(po_path):
             continue

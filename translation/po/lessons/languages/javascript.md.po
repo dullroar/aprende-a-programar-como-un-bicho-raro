@@ -170,7 +170,7 @@ msgstr "Etiquetas: el comportamiento de la semántica de ⟦CODE_0001⟧, ⟦COD
 #: lessons/languages/javascript.md:54
 msgctxt "s-299b7a6f9cbe-0032"
 msgid "Do this in production and you're fired"
-msgstr "Haz esto en producción y estás despedido"
+msgstr "Haz esto en producción y te despiden"
 
 #: lessons/languages/javascript.md:56
 msgctxt "s-f12f886dc2a3-0033"
@@ -295,7 +295,7 @@ msgstr "Etiquetas: las clausuras, las funciones flecha y el protocolo de iteraci
 #: lessons/languages/javascript.md:97
 msgctxt "s-299b7a6f9cbe-0057"
 msgid "Do this in production and you're fired"
-msgstr "Haz esto en producción y estás despedido"
+msgstr "Haz esto en producción y te despiden"
 
 #: lessons/languages/javascript.md:99
 msgctxt "s-efa9aa229213-0058"
@@ -395,12 +395,12 @@ msgstr "**⟦CODE_0001⟧ síncrono no es el bucle de eventos.** Un emisor es un
 #: lessons/languages/javascript.md:133
 msgctxt "s-c19946109f70-0077"
 msgid "**A turn is the unit of scheduling.** Everything on one turn runs to its end before anything else starts. A callback that runs long stalls the rest."
-msgstr "**Un turno es la unidad de planificación.** Todo lo que hay en un turno se ejecuta hasta terminar antes de que empiece otra cosa. Una función de devolución de llamada que tarda mucho bloquea el resto."
+msgstr "**Un turno es la unidad de planificación.** Todo lo que hay en un turno se ejecuta hasta terminar antes de que empiece otra cosa. Una retrollamada (*callback*) que tarda mucho bloquea el resto."
 
 #: lessons/languages/javascript.md:134
 msgctxt "s-13887f838274-0078"
 msgid "**Errors travel up the call stack.** A listener's ⟦CODE_0001⟧ goes to whoever called ⟦CODE_0002⟧. If that is a scheduled callback, nobody catches it, so each listener needs its own ⟦CODE_0003⟧."
-msgstr "**Los errores suben por la pila de llamadas.** El ⟦CODE_0001⟧ de un escuchador de eventos llega a quien llamó a ⟦CODE_0002⟧. Si es una función de devolución de llamada programada, nadie lo captura. Por eso cada escuchador de eventos necesita su propio ⟦CODE_0003⟧."
+msgstr "**Los errores suben por la pila de llamadas.** El ⟦CODE_0001⟧ de un escuchador de eventos llega a quien llamó a ⟦CODE_0002⟧. Si es una retrollamada programada, nadie lo captura. Por eso cada escuchador de eventos necesita su propio ⟦CODE_0003⟧."
 
 #: lessons/languages/javascript.md:135
 msgctxt "s-b63667d895b3-0079"
@@ -420,7 +420,7 @@ msgstr "Etiquetas: la llamada síncrona de ⟦CODE_0001⟧ y su orden, así como
 #: lessons/languages/javascript.md:140
 msgctxt "s-299b7a6f9cbe-0082"
 msgid "Do this in production and you're fired"
-msgstr "Haz esto en producción y estás despedido"
+msgstr "Haz esto en producción y te despiden"
 
 #: lessons/languages/javascript.md:142
 msgctxt "s-46ce52d33a32-0083"
@@ -455,9 +455,9 @@ msgstr "Ahora rómpelo tú"
 #: lessons/languages/javascript.md:151
 msgctxt "s-d9944933fdbd-0089"
 msgid "See [exercise B22](⟦DEST_0001⟧), and the chapter [Events, callbacks and reactive control flow](⟦DEST_0002⟧)."
-msgstr "Consulta el [ejercicio B22](⟦DEST_0001⟧) y el capítulo [Eventos, funciones de devolución de llamada y flujo de control reactivo](⟦DEST_0002⟧)."
+msgstr "Consulta el [ejercicio B22](⟦DEST_0001⟧) y el capítulo [Eventos, retrollamadas y flujo de control reactivo](⟦DEST_0002⟧)."
 
 #: lessons/languages/javascript.md:242
 msgctxt "s-ac0e260e97bf-0090"
 msgid "Computer science behind this page"
-msgstr "Ciencias de la computación detrás de esta página"
+msgstr "La informática detrás de esta página"

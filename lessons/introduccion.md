@@ -8,16 +8,18 @@ Las acrobacias son la puerta. Estas lecciones son lo que hay detrás.
 
 El libro tiene tres objetivos. El primero es un panorama de la informática, enseñada con lenguajes antiguos y con lenguajes nuevos. El segundo es el hábito de leer un programa como lo haría un adversario, que es una habilidad de seguridad. El tercero es pensar sin las restricciones habituales. El libro no te enseña a atacar sistemas. Te enseña a leer código en el que no confías. Su lema: NO HAY BLOQUEOS, SOLO FALTA IMAGINACIÓN.
 
-En este libro, BICHO significa **Bicho raro, Interpreta, Camino indirecto, Hallazgos y Octetos**. Claro que no. Pero describe con sorprendente acierto lo que hacen estos programas.
+En este libro, BICHO significa **Bicho raro, Impulso, Camino indirecto, Huellas y Octetos**. Mentira, claro. Pero describe con sorprendente acierto lo que hacen estos programas.
+
+En este libro, un *bug* es un bicho. El bicho raro eres tú.
 
 ## Qué hace el reto
 
-Empieza con un total de cero. Crea tarjetas de tiempo ficticias de 10 a 19 horas enteras y alterna entre Meetings, Coding, Debugging y Learning. Suma las horas y conserva la primera tarjeta que hace que el total pase de 40. Un total de exactamente 40 continúa. Eso da de 3 a 5 tarjetas y un total final de 41 a 59. Guarda las tarjetas en local como registros **DEMO ONLY** y muestra el resultado mediante la interfaz disponible. La imagen muestra la versión habitual de esa tarea en SQLite. Cada programa decide cuándo persistir las filas.
+Empieza con un total de cero. Crea tarjetas de horas ficticias de 10 a 19 horas enteras y alterna entre Reuniones, Programación, Depuración y Aprendizaje. Suma las horas y conserva la primera tarjeta que hace que el total pase de 40. Un total de exactamente 40 continúa. Eso da de 3 a 5 tarjetas y un total final de 41 a 59. Guarda las tarjetas localmente como registros **DEMO ONLY** y muestra el resultado mediante la interfaz disponible. La imagen muestra la versión habitual de esa tarea en SQLite. Cada programa decide cuándo persistir las filas.
 
 ```mermaid
 flowchart TD
     accTitle: Qué hace el reto
-    accDescr: Un diagrama de flujo de la tarea compartida. Inicia una ejecución de DEMO ONLY. Genera una tarjeta ficticia de 10 a 19 horas, con una categoría que alterna entre Meetings, Coding, Debugging y Learning. Conserva la tarjeta y suma sus horas al total acumulado. Si el total no pasa de 40, genera otra tarjeta. Si el total pasa de 40, termina de guardar las tarjetas conservadas como registros DEMO ONLY en SQLite local y muestra el resultado.
+    accDescr: Un diagrama de flujo de la tarea compartida. Inicia una ejecución de DEMO ONLY. Genera una tarjeta ficticia de 10 a 19 horas, con una categoría que alterna entre Reuniones, Programación, Depuración y Aprendizaje. Conserva la tarjeta y suma sus horas al total acumulado. Si el total no pasa de 40, genera otra tarjeta. Si el total pasa de 40, termina de guardar las tarjetas conservadas como registros DEMO ONLY en SQLite local y muestra el resultado.
     A["Inicia una ejecución de DEMO ONLY"] --> B["Genera una tarjeta ficticia: de 10 a 19 horas, siguiente categoría"]
     B --> C["Conserva la tarjeta y suma sus horas al total acumulado"]
     C --> D{{"¿El total pasa de 40?"}}
@@ -56,14 +58,14 @@ El objetivo es subir tu comprensión un nivel en dos direcciones a la vez:
 
 ## La estructura de una lección
 
-La mayoría de las lecciones usan estos cinco pasos para enseñar un ejemplo raro. Los capítulos panorámicos agrupan entradas relacionadas y adaptan los pasos a su contenido. Algunos capítulos también reúnen rarezas o comparan el programa raro con su equivalente común.
+La mayoría de las lecciones usan estos cinco pasos para enseñar un ejemplo raro. Los capítulos panorámicos agrupan entradas relacionadas y adaptan los pasos a su contenido. Algunos capítulos también reúnen peculiaridades o comparan el programa raro con su equivalente común.
 
 | Paso | Qué ocurre |
 | --- | --- |
-| 1. **Observa el monstruo** | El programa que funciona y el comando para ejecutarlo ([en un contenedor](exercises.md#ejecutar-con-seguridad)). Intenta entenderlo *antes* de seguir leyendo. |
-| 2. **¿Cómo diablos funciona eso?** | La semántica real: lo que hace en realidad el compilador, el intérprete, el entorno de ejecución o el sistema operativo. El mecanismo, no solo el truco. |
+| 1. **Contempla la monstruosidad** | El programa que funciona y el comando para ejecutarlo ([en un contenedor](exercises.md#ejecutar-con-seguridad)). Intenta entenderlo *antes* de seguir leyendo. |
+| 2. **¿Cómo demonios funciona eso?** | La semántica real: lo que hace en realidad el compilador, el intérprete, el entorno de ejecución o el sistema operativo. El mecanismo, no solo el truco. |
 | 3. **¿Qué acabamos de aprender?** | La idea generalizable. Make es un motor de dependencias que puede reiniciarse a sí mismo. El `ALTER` de COBOL significa que un destino de salto es un estado mutable. LINQ es una canalización de ejecución, no solo un lenguaje de consultas. |
-| 4. **Haz esto en producción y estás despedido** | Los modos de fallo concretos: depuración, optimizadores, concurrencia, portabilidad, seguridad, pruebas y mantenimiento. Además, los casos honestos en los que la técnica es legítima. |
+| 4. **Haz esto en producción y te despiden** | Los modos de fallo concretos: depuración, optimizadores, concurrencia, portabilidad, seguridad, pruebas y mantenimiento. Además, los casos honestos en los que la técnica es legítima. |
 | 5. **Ahora rómpelo tú** | Un experimento que solo funciona si entendiste el paso 2. Predice, cambia, ejecuta y compara. Consulta los [ejercicios](exercises.md). |
 
 Sin el paso 5, esto sería un museo de curiosidades. El ejercicio es lo que convierte la curiosidad en comprensión.
@@ -94,11 +96,11 @@ Empareja cada programa raro con la versión pequeña e idiomática del mismo com
 
 ## Tres puertas de entrada
 
-- **Por concepto de informática**, si quieres ver primero la teoría: [cs/](informatica/README.md). Cada idea incluye una explicación breve de por qué existe, por qué la usa la gente, cuándo encaja y cuándo no, con enlaces a Wikipedia y a otras fuentes duraderas de libre reutilización.
-- **Por lenguaje**, si quieres profundizar en el que usas: [languages/](lenguajes/README.md).
+- **Por concepto de informática**, si quieres ver primero la teoría: [informática](informatica/README.md). Cada idea incluye una explicación breve de por qué existe, por qué la usa la gente, cuándo encaja y cuándo no, con enlaces a Wikipedia y a otras fuentes duraderas de libre reutilización.
+- **Por lenguaje**, si quieres profundizar en el que usas: [lenguajes](lenguajes/README.md).
 - **Por mecanismo**, si quieres explorar una forma poco familiar de computar: [patrones](patrones.md). Un lector que llega por C# puede encontrarse con la evaluación perezosa de Haskell y darse cuenta de que ambos lenguajes plantean la misma pregunta: *¿cuándo se ejecuta realmente el cálculo?* Quien llega por `ALTER`, de COBOL, se encuentra con la maquinaria de reinicio de Make y los registros de expresiones regulares de CMake, que son otras formas de mantener el estado de control fuera de las variables ordinarias. Esa polinización cruzada es la idea central.
 
-Luego consulta las [metas](objetivos.md), lo que se [superó](problemas-superados.md), lo que sigue [bloqueado](problemas-bloqueantes.md) y los [ejercicios](exercises.md).
+Luego consulta los [objetivos](objetivos.md), lo que se [superó](problemas-superados.md), lo que sigue [bloqueado](problemas-bloqueantes.md) y los [ejercicios](exercises.md).
 
 ### Tres documentos
 

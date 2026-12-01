@@ -10,7 +10,7 @@ msgstr ""
 #: lessons/answers-key.md:1
 msgctxt "s-c0dd4061bb00-0000"
 msgid "Answer key"
-msgstr "Clave de respuestas"
+msgstr "Solucionario"
 
 #: lessons/answers-key.md:3
 msgctxt "s-9eae0e6e9b43-0001"
@@ -464,7 +464,7 @@ msgid ""
 "4. The payload is zeros, and the only other bytes are the member's header (a name and some numbers; 74 non-zero bytes in the test run). Nothing reads the content for its meaning. Only the size counts, because the size decides how many records tar writes."
 msgstr ""
 "Con 45 tics la máquina alcanza 45 horas de trabajo, pero la tercera tarjeta necesita el tic 46. Imprime las dos tarjetas cerradas (⟦CODE_0001⟧, ⟦CODE_0002⟧), informa ⟦CODE_0003⟧ y sale con 3. Con 46 tics termina: tres tarjetas, total 46, salida 0.\n"
-"2. ⟦CODE_0004⟧: 92 registros, una función de devolución de llamada cada dos registros, así que hay 46 funciones de devolución de llamada y la ejecución termina. ⟦CODE_0005⟧: 45 funciones de devolución de llamada y se atasca. ⟦CODE_0006⟧ es el número de registro, así que el último valor de la ejecución terminada es 92 y ⟦CODE_0007⟧ lo muestra. La máquina ha contado 46 horas. El script de comprobación lo expresa así: último ⟦CODE_0008⟧ = tics x K.\n"
+"2. ⟦CODE_0004⟧: 92 registros, una retrollamada (*callback*) cada dos registros, así que hay 46 retrollamadas y la ejecución termina. ⟦CODE_0005⟧: 45 retrollamadas y se atasca. ⟦CODE_0006⟧ es el número de registro, así que el último valor de la ejecución terminada es 92 y ⟦CODE_0007⟧ lo muestra. La máquina ha contado 46 horas. El script de comprobación lo expresa así: último ⟦CODE_0008⟧ = tics x K.\n"
 "3. 260 bloques con ⟦CODE_0009⟧ son 65 registros, así que hay ⟦CODE_0010⟧ tics. Las mismas tres tarjetas, un total de 46 y 65 - 46 = 19 tics inactivos. La cinta tiene 65 × 2,048 = 133,120 bytes.\n"
 "4. La carga útil son ceros y los únicos otros bytes son los de la cabecera del miembro (un nombre y algunos números; 74 bytes distintos de cero en la ejecución de prueba). Nada lee el contenido por su significado. Solo cuenta el tamaño, porque decide cuántos registros escribe tar."
 

@@ -45,12 +45,12 @@ Un Makefile **sin `$(shell)`, sin `!=`, sin Guile y sin `load`** (`check.sh` los
 
 Etiquetas: el manual de GNU Make declara **garantizado** que se reconstruyan los makefiles incluidos y se reinicie. Su uso como bucle es **aprovechado por accidente**. `$(file <...)` necesita GNU Make 4.2+. Las lecturas de `/proc` son **permitido por la implementación** en Linux.
 
-### Haz esto en producción y estás despedido
+### Haz esto en producción y te despiden
 
 - **Una ejecución que falla deja `.tc-*.mk` atrás**; el siguiente `make` se niega a iniciar (los trataría como tarjetas reales) hasta que se ejecute `make clean`.
 - **Granularidad de las marcas de tiempo.** El primer diseño reescribió un `.state.mk` y se reinició una vez; luego se detuvo. Las marcas de tiempo de los archivos en WSL eran tan poco precisas que la reescritura parecía no cambiar nada. "De ausente a presente" no es ambiguo; "modificado" sí lo es.
 - **Solo UTC**, porque `/etc/localtime` es binario y Make no puede leerlo.
-- **Debugging** significa razonar a la vez sobre las fases de expansión, los reinicios y el estado de los archivos.
+- **Depuración significa** razonar a la vez sobre las fases de expansión, los reinicios y el estado de los archivos.
 
 Usos legítimos: generar archivos incluidos (`-include $(DEPS)`) que causan un reinicio cuando se regeneran es la forma estándar *prevista* para las dependencias automáticas. La versión rara lleva esa forma hasta sus últimas consecuencias.
 
@@ -93,7 +93,7 @@ El `MATCHES` `if()`/`while()` de CMake guarda sus grupos de captura en variables
 
 Etiquetas: la documentación establece como **garantizado** asignar `CMAKE_MATCH_n` en una coincidencia y expandir la condición `while()` en cada pasada. Borrar todos los registros ante una coincidencia fallida es **permitido por la implementación**, según lo observado.
 
-### Haz esto en producción y estás despedido
+### Haz esto en producción y te despiden
 
 - **La expresión regular de CMake no tiene repetición contada** (`x{41}` no está disponible, de ahí la prueba literal de 41 caracteres), **ni anticipación ni referencias inversas**. Un tentador `(x?x?...)` x 40 para "como máximo 40" retrocedería exponencialmente ante un fallo.
 - **El anfitrión sigue informando.** La salida no puede ocurrir dentro de una condición. Por eso la impresión, las escrituras en SQLite y el resplandor son CMake ordinario después del bucle.
@@ -124,7 +124,7 @@ La versión "aburrida" de CMake fue el primer borrador: `while()`, `math(EXPR)`,
 Nunca como bucle. Pero "un sistema de construcción que regenera sus propias entradas de datos y se reinicia" es justo en lo que se basa la generación automática de dependencias de compilación. Las capturas de regex de CMake son una forma legítima de analizar versiones y rutas. La pirueta consiste en usar esas funciones para todo.
 
 <!-- BEGIN GENERATED program-flow:languages/make-cmake.md -->
-## Cómo corre cada programa
+## Cómo se ejecuta cada programa
 
 Cada imagen de abajo es la sección `## Flujo del programa` del README de una entrada, copiada aquí por la compilación. Muestra cómo ese programa hace el trabajo: lo que el lenguaje, el entorno de ejecución o la herramienta hacen en realidad. [La introducción](../introduccion.md#qué-hace-el-reto) muestra qué pide el reto y en qué se distinguen las entradas.
 
@@ -174,5 +174,5 @@ flowchart TD
 ## La informática detrás de esta página
 
 <!-- BEGIN GENERATED concepts:languages/make-cmake.md -->
-Las ideas de ciencias de la computación detrás de esta página: [Máquinas de registros y máquinas de contadores](../informatica/02-que-cuenta-como-maquina.md#máquinas-de-registros-y-máquinas-de-contadores), [Completitud de Turing](../informatica/02-que-cuenta-como-maquina.md#completitud-de-turing), [Flujo de control](../informatica/03-flujo-de-control-y-continuaciones.md#flujo-de-control), [Iteración de punto fijo](../informatica/03-flujo-de-control-y-continuaciones.md#iteración-de-punto-fijo), [Expresiones regulares](../informatica/05-lenguajes-formales-como-sustratos-de-computacion.md#expresiones-regulares), [Programación declarativa](../informatica/05-lenguajes-formales-como-sustratos-de-computacion.md#programación-declarativa), [Lenguajes específicos de dominio](../informatica/05-lenguajes-formales-como-sustratos-de-computacion.md#lenguajes-específicos-de-dominio), [Automatización de la compilación](../informatica/05-lenguajes-formales-como-sustratos-de-computacion.md#automatización-de-la-compilación), [Estado](../informatica/06-estado-mas-alla-de-las-variables.md#estado), [Grafos de dependencias](../informatica/06-estado-mas-alla-de-las-variables.md#grafos-de-dependencias), [Ley de Hyrum](../informatica/08-fugas-de-abstraccion-y-dependencia-de-la-implementacion.md#ley-de-hyrum).
+Las ideas de la informática detrás de esta página: [Máquinas de registros y máquinas de contadores](../informatica/02-que-cuenta-como-maquina.md#máquinas-de-registros-y-máquinas-de-contadores), [Completitud de Turing](../informatica/02-que-cuenta-como-maquina.md#completitud-de-turing), [Flujo de control](../informatica/03-flujo-de-control-y-continuaciones.md#flujo-de-control), [Iteración de punto fijo](../informatica/03-flujo-de-control-y-continuaciones.md#iteración-de-punto-fijo), [Expresiones regulares](../informatica/05-lenguajes-formales-como-sustratos-de-computacion.md#expresiones-regulares), [Programación declarativa](../informatica/05-lenguajes-formales-como-sustratos-de-computacion.md#programación-declarativa), [Lenguajes específicos de dominio](../informatica/05-lenguajes-formales-como-sustratos-de-computacion.md#lenguajes-específicos-de-dominio), [Automatización de la compilación](../informatica/05-lenguajes-formales-como-sustratos-de-computacion.md#automatización-de-la-compilación), [Estado](../informatica/06-estado-mas-alla-de-las-variables.md#estado), [Grafos de dependencias](../informatica/06-estado-mas-alla-de-las-variables.md#grafos-de-dependencias), [Ley de Hyrum](../informatica/08-fugas-de-abstraccion-y-dependencia-de-la-implementacion.md#ley-de-hyrum).
 <!-- END GENERATED concepts:languages/make-cmake.md -->

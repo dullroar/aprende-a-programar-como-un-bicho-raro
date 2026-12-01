@@ -1,6 +1,6 @@
 <!-- GENERADO por lessons/book/build.py a partir de lessons/cs-source/ y del frontmatter de las entradas. No lo edites; edita las fuentes y ejecuta build.py. -->
 
-# Por concepto de ciencias de la computación
+# Por concepto de informática
 
 La mayoría de los libros de informática te enseñan *un lenguaje*. Esta parte te enseña las *ideas* que comparten los lenguajes. Para cada idea hay una explicación breve y sencilla. Verás por qué existe, por qué se usa y cuándo conviene usarla. También verás cuándo no conviene. Luego verás qué entradas de este repositorio usan esa idea y podrás leer el código.
 
@@ -113,9 +113,9 @@ Las dos partes siguientes examinan el mismo material desde otras perspectivas. [
   - Despacho y disparadores: la regla activa el siguiente paso
   - La entrada de datos es el bucle
   - El orden del documento es el programa
-- [Eventos, funciones de devolución de llamada y flujo de control reactivo](10-eventos-retrollamadas-y-flujo-de-control-reactivo.md)
+- [Eventos, retrollamadas y flujo de control reactivo](10-eventos-retrollamadas-y-flujo-de-control-reactivo.md)
   - Programación dirigida por eventos
-  - Funciones de devolución de llamada
+  - Retrollamadas
   - Publicación y suscripción
   - El bucle de eventos y la planificación de turnos
   - Contrapresión
@@ -133,7 +133,7 @@ Las dos partes siguientes examinan el mismo material desde otras perspectivas. [
 | [Completitud de Turing](02-que-cuenta-como-maquina.md#completitud-de-turing) | ¿Qué cuenta como máquina? | `m4`, `make-gnu`, `regex-sed` |
 | [Comportamiento indefinido, no especificado y definido por la implementación](08-fugas-de-abstraccion-y-dependencia-de-la-implementacion.md#comportamiento-indefinido-no-especificado-y-definido-por-la-implementación) | Fugas de abstracción y dependencia de la implementación | `cobol-weird`, `find-gnu`, `find-posix` |
 | [Continuaciones](03-flujo-de-control-y-continuaciones.md#continuaciones) | Flujo de control y continuaciones | `cobol-weird` (analogía), `forth-weird` (analogía), `javascript-weird` (contraejemplo), `make-gnu` (analogía), `tar-gnu` (contraejemplo) |
-| [Contrapresión](10-eventos-retrollamadas-y-flujo-de-control-reactivo.md#contrapresión) | Eventos, funciones de devolución de llamada y flujo de control reactivo | `javascript-events` (contraejemplo), `javascript-weird` (analogía), `tar-gnu-weird` (analogía) |
+| [Contrapresión](10-eventos-retrollamadas-y-flujo-de-control-reactivo.md#contrapresión) | Eventos, retrollamadas y flujo de control reactivo | `javascript-events` (contraejemplo), `javascript-weird` (analogía), `tar-gnu-weird` (analogía) |
 | [Corrutinas](03-flujo-de-control-y-continuaciones.md#corrutinas) | Flujo de control y continuaciones | `javascript-events` (contraejemplo), `javascript-weird` (analogía), `KotlinChallenge1` (analogía), `PythonChallenge1` (analogía), `RustChallenge1` (analogía) |
 | [Cálculo frente a orquestación](02-que-cuenta-como-maquina.md#cálculo-frente-a-orquestación) | ¿Qué cuenta como máquina? | `ed-weird`, `ex-weird`, `javascript-weird`, `regex-pcre2`, `tar-gnu`, `tar-gnu-weird`, `xaml` |
 | [Código automodificable](03-flujo-de-control-y-continuaciones.md#código-automodificable) | Flujo de control y continuaciones | `apl-weird`, `cobol-weird`, `ex-weird` |
@@ -143,7 +143,7 @@ Las dos partes siguientes examinan el mismo material desde otras perspectivas. [
 | [Efectos secundarios](07-efectos-errores-y-confirmacion.md#efectos-secundarios) | Efectos, errores y confirmación | `find-gnu`, `find-posix`, `GoChallenge1`, `haskell-weird`, `JavaChallenge1`, `javascript`, `javascript-events`, `javascript-weird`, `KotlinChallenge1`, `LinqChallenge1`, `LinqChallenge2`, `ModernChallenge1`, `PythonChallenge1`, `regex-pcre2`, `regex-pcre2grep`, `regex-perl`, `RustChallenge1`, `tar-gnu-weird`, `xaml` |
 | [Ejecución de código arbitrario](01-lectura-de-un-programa-adversarial.md#ejecución-de-código-arbitrario) | Cómo leer un programa adversarial | `regex-perl`, `tar-gnu`, `tcl-weird`, `xaml` |
 | [Ejecución diferida](04-evaluacion-y-demanda.md#ejecución-diferida) | Evaluación y demanda | `javascript-events`, `javascript-weird`, `LinqChallenge1`, `LinqChallenge2`, `ModernChallenge1` |
-| [El bucle de eventos y la planificación de turnos](10-eventos-retrollamadas-y-flujo-de-control-reactivo.md#el-bucle-de-eventos-y-la-planificación-de-turnos) | Eventos, funciones de devolución de llamada y flujo de control reactivo | `javascript`, `javascript-events`, `javascript-weird`, `LinqChallenge1`, `ModernChallenge1`, `PythonChallenge1`, `RustChallenge1` |
+| [El bucle de eventos y la planificación de turnos](10-eventos-retrollamadas-y-flujo-de-control-reactivo.md#el-bucle-de-eventos-y-la-planificación-de-turnos) | Eventos, retrollamadas y flujo de control reactivo | `javascript`, `javascript-events`, `javascript-weird`, `LinqChallenge1`, `ModernChallenge1`, `PythonChallenge1`, `RustChallenge1` |
 | [El contador de programa](03-flujo-de-control-y-continuaciones.md#el-contador-de-programa) | Flujo de control y continuaciones | `cobol-weird`, `ex-weird`, `forth-weird` |
 | [El corte: cómo fijar una elección](07-efectos-errores-y-confirmacion.md#el-corte-cómo-fijar-una-elección) | Efectos, errores y confirmación | `regex-pcre2`, `regex-pcre2grep`, `regex-perl` |
 | [Entorno aislado](01-lectura-de-un-programa-adversarial.md#entorno-aislado) | Cómo leer un programa adversarial | todas las entradas |
@@ -156,7 +156,6 @@ Las dos partes siguientes examinan el mismo material desde otras perspectivas. [
 | [Evaluación perezosa](04-evaluacion-y-demanda.md#evaluación-perezosa) | Evaluación y demanda | `haskell`, `haskell-weird`, `javascript-weird`, `KotlinChallenge1`, `LinqChallenge1`, `LinqChallenge2`, `m4`, `RustChallenge1` |
 | [Expresiones regulares](05-lenguajes-formales-como-sustratos-de-computacion.md#expresiones-regulares) | Los lenguajes formales como sustratos de cómputo | `awk`, `awk-weird`, `cmake`, `ed-weird`, `find-gnu`, `regex-dotnet`, `regex-pcre2`, `regex-pcre2grep`, `regex-perl`, `regex-sed` |
 | [Flujo de control](03-flujo-de-control-y-continuaciones.md#flujo-de-control) | Flujo de control y continuaciones | `apl-weird`, `awk`, `awk-weird`, `cmake`, `cobol`, `cobol-weird`, `find-gnu`, `find-posix`, `forth`, `forth-weird`, `GoChallenge1`, `haskell-weird`, `JavaChallenge1`, `javascript`, `javascript-events`, `LinqChallenge1`, `lisp`, `lisp-weird`, `make-gnu`, `ModernChallenge1`, `tcl-weird` |
-| [Funciones de devolución de llamada](10-eventos-retrollamadas-y-flujo-de-control-reactivo.md#funciones-de-devolución-de-llamada) | Eventos, funciones de devolución de llamada y flujo de control reactivo | `javascript`, `javascript-events`, `javascript-weird`, `regex-pcre2`, `regex-pcre2grep` (analogía), `tar-gnu-weird`, `tcl-weird` |
 | [Funciones de primera clase y de orden superior](04-evaluacion-y-demanda.md#funciones-de-primera-clase-y-de-orden-superior) | Evaluación y demanda | `haskell`, `javascript`, `javascript-weird`, `LinqChallenge1`, `RustChallenge1` |
 | [Funtores y mapeo](04-evaluacion-y-demanda.md#funtores-y-mapeo) | Evaluación y demanda | `javascript-weird`, `LinqChallenge1` (analogía) |
 | [Goto y programación estructurada](03-flujo-de-control-y-continuaciones.md#goto-y-programación-estructurada) | Flujo de control y continuaciones | `cobol-weird` |
@@ -190,9 +189,9 @@ Las dos partes siguientes examinan el mismo material desde otras perspectivas. [
 | [Principio de mínimo privilegio](01-lectura-de-un-programa-adversarial.md#principio-de-mínimo-privilegio) | Cómo leer un programa adversarial | `tar-gnu` |
 | [Programación con arreglos](04-evaluacion-y-demanda.md#programación-con-arreglos) | Evaluación y demanda | `apl`, `apl-weird` |
 | [Programación declarativa](05-lenguajes-formales-como-sustratos-de-computacion.md#programación-declarativa) | Los lenguajes formales como sustratos de cómputo | `awk`, `awk-weird`, `cobol`, `LinqChallenge2`, `make-gnu`, `xaml` |
-| [Programación dirigida por eventos](10-eventos-retrollamadas-y-flujo-de-control-reactivo.md#programación-dirigida-por-eventos) | Eventos, funciones de devolución de llamada y flujo de control reactivo | `javascript`, `javascript-events`, `javascript-weird`, `LinqChallenge1` (contraejemplo), `ModernChallenge1` (contraejemplo), `PythonChallenge1` (contraejemplo), `RustChallenge1` (contraejemplo), `tar-gnu-weird`, `xaml` (contraejemplo) |
+| [Programación dirigida por eventos](10-eventos-retrollamadas-y-flujo-de-control-reactivo.md#programación-dirigida-por-eventos) | Eventos, retrollamadas y flujo de control reactivo | `javascript`, `javascript-events`, `javascript-weird`, `LinqChallenge1` (contraejemplo), `ModernChallenge1` (contraejemplo), `PythonChallenge1` (contraejemplo), `RustChallenge1` (contraejemplo), `tar-gnu-weird`, `xaml` (contraejemplo) |
 | [Programación por flujo de datos](04-evaluacion-y-demanda.md#programación-por-flujo-de-datos) | Evaluación y demanda | `javascript-weird`, `LinqChallenge1`, `LinqChallenge2`, `make-gnu` (analogía) |
-| [Publicación y suscripción](10-eventos-retrollamadas-y-flujo-de-control-reactivo.md#publicación-y-suscripción) | Eventos, funciones de devolución de llamada y flujo de control reactivo | `javascript-events`, `tar-gnu-weird` (analogía), `tcl-weird` (analogía) |
+| [Publicación y suscripción](10-eventos-retrollamadas-y-flujo-de-control-reactivo.md#publicación-y-suscripción) | Eventos, retrollamadas y flujo de control reactivo | `javascript-events`, `tar-gnu-weird` (analogía), `tcl-weird` (analogía) |
 | [Recursión](03-flujo-de-control-y-continuaciones.md#recursión) | Flujo de control y continuaciones | `find-gnu`, `find-posix`, `m4`, `tcl-weird` |
 | [Reescritura de términos y de cadenas de texto](05-lenguajes-formales-como-sustratos-de-computacion.md#reescritura-de-términos-y-de-cadenas-de-texto) | Los lenguajes formales como sustratos de cómputo | `ed-weird`, `m4`, `regex-sed` |
 | [Reflexión y metaprogramación](06-estado-mas-alla-de-las-variables.md#reflexión-y-metaprogramación) | Estado más allá de las variables | `apl-weird`, `ex-weird`, `forth-weird`, `lisp-weird`, `tcl`, `tcl-weird`, `xaml` |
@@ -200,6 +199,7 @@ Las dos partes siguientes examinan el mismo material desde otras perspectivas. [
 | [Reproducibilidad y compilaciones deterministas](08-fugas-de-abstraccion-y-dependencia-de-la-implementacion.md#reproducibilidad-y-compilaciones-deterministas) | Fugas de abstracción y dependencia de la implementación | `javascript`, `javascript-events`, `javascript-weird`, `tar-gnu`, `tar-gnu-weird` |
 | [Restricciones de integridad](07-efectos-errores-y-confirmacion.md#restricciones-de-integridad) | Efectos, errores y confirmación | `cobol`, `find-gnu`, `find-posix`, `javascript`, `javascript-events`, `regex-pcre2grep`, `tar-gnu`, `tar-gnu-weird` |
 | [Retroceso](07-efectos-errores-y-confirmacion.md#retroceso) | Efectos, errores y confirmación | `regex-dotnet`, `regex-pcre2`, `regex-pcre2grep`, `regex-perl` |
+| [Retrollamadas](10-eventos-retrollamadas-y-flujo-de-control-reactivo.md#retrollamadas) | Eventos, retrollamadas y flujo de control reactivo | `javascript`, `javascript-events`, `javascript-weird`, `regex-pcre2`, `regex-pcre2grep` (analogía), `tar-gnu-weird`, `tcl-weird` |
 | [Revisión de código](01-lectura-de-un-programa-adversarial.md#revisión-de-código) | Cómo leer un programa adversarial | todas las entradas |
 | [Seguridad basada en teoría de lenguajes](05-lenguajes-formales-como-sustratos-de-computacion.md#seguridad-basada-en-teoría-de-lenguajes) | Los lenguajes formales como sustratos de cómputo | `tar-gnu`, `xaml` |
 | [Seguridad entre hilos y afinidad de hilo](07-efectos-errores-y-confirmacion.md#seguridad-entre-hilos-y-afinidad-de-hilo) | Efectos, errores y confirmación | `GoChallenge1`, `JavaChallenge1`, `KotlinChallenge1`, `LinqChallenge1`, `LinqChallenge2`, `ModernChallenge1`, `PythonChallenge1`, `RustChallenge1` |

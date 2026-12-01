@@ -9,11 +9,13 @@ Usage:
   python3 -I tools/edition_checks.py --only E01,E05  run only those checks
   python3 -I tools/edition_checks.py --list          print one line for each check: id and title
   python3 -I tools/edition_checks.py --summary       print only the count of failures of each check
+  python3 -I tools/edition_checks.py --paths docs 'lessons/*.md'   limit the corpus to files, folders or patterns
 
 Each failure prints `ID path:line message`. The exit code is 0 only when every selected check passes.
 The tool needs only the standard library and PyYAML. The option --root is for the tests (fixtures).
 """
 import argparse
+import fnmatch
 import os
 import re
 import subprocess
@@ -66,8 +68,9 @@ CHECKS = [
 class Ctx:
     """The repository (or a fixture tree) and its derived facts."""
 
-    def __init__(self, root):
+    def __init__(self, root, paths=None):
         self.root = os.path.abspath(root)
+        self.paths = list(paths or [])
         self._cache = {}
         self.pathmap = {}
         pm = self.path("translation/path-map.yaml")
@@ -142,10 +145,25 @@ class Ctx:
             files += self.md_files(self.es_dir(en_dir), recursive=True)
         seen, out = set(), []
         for f in files:
-            if f not in seen:
+            if f not in seen and self.in_paths(f):
                 seen.add(f)
                 out.append(f)
         return sorted(out)
+
+    def in_paths(self, rel):
+        """True if no --paths limit is set, or the file matches a given file, folder or pattern."""
+        if not self.paths:
+            return True
+        parts = rel.split("/")
+        for pat in self.paths:
+            pat = pat.strip("/") if pat != "/" else pat
+            pparts = pat.split("/")
+            if len(pparts) > len(parts):
+                continue
+            # A pattern that is shorter than the path names a folder. An equal length names a file.
+            if all(fnmatch.fnmatchcase(a, b) for a, b in zip(parts, pparts)):
+                return True
+        return False
 
     def tracked(self):
         listing = self.path("tracked-files.txt")
@@ -525,9 +543,11 @@ def check_e14(ctx, out):
 FUNCS = {cid: globals()["check_" + cid.lower()] for cid, _ in CHECKS}
 
 
-def run_checks(root, only=None):
-    """Run the checks on a tree. Return the failures: a list of (id, path, line, message)."""
-    ctx = Ctx(root)
+def run_checks(root, only=None, paths=None):
+    """Run the checks on a tree. Return the failures: a list of (id, path, line, message).
+
+    paths limits the Markdown corpus to the given files, folders or patterns (relative to the root)."""
+    ctx = Ctx(root, paths)
     out = []
     for cid, _ in CHECKS:
         if only is None or cid in only:
@@ -540,6 +560,8 @@ def main(argv=None):
     ap.add_argument("--list", action="store_true", help="print the id and title of each check")
     ap.add_argument("--only", help="comma-separated check ids, for example E01,E05")
     ap.add_argument("--summary", action="store_true", help="print only the count of failures of each check")
+    ap.add_argument("--paths", nargs="+", metavar="PATH",
+                    help="limit the Markdown corpus to these files, folders or patterns (relative to the root)")
     ap.add_argument("--root",default=REPO, help="the tree to check (default: this repository)")
     args = ap.parse_args(argv)
     if args.list:
@@ -553,7 +575,7 @@ def main(argv=None):
         if unknown:
             print("unknown check id: %s" % ", ".join(sorted(unknown)), file=sys.stderr)
             return 2
-    failures = run_checks(args.root, only)
+    failures = run_checks(args.root, only, args.paths)
     counts = Counter(cid for cid, _, _, _ in failures)
     ran = [cid for cid, _ in CHECKS if only is None or cid in only]
     if args.summary:
