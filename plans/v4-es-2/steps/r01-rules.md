@@ -1,6 +1,6 @@
 ---
 id: r01-rules
-status: pending
+status: done
 depends_on: [d01-decisions]
 touches:
   - translation/house-style.es.md
@@ -17,7 +17,7 @@ gate: grep -q 'Principio de la edición' translation/house-style.es.md && test -
 agent: claude
 claimed_by: ""
 claimed_at: ""
-evidence: ""
+evidence: "2026-11-30: full gate passes, including secret_guard.py --tracked (0 findings) and verify --fast OK. Known deviation: humor-register.jsonl keeps old spanish text and status; new text is in reviewer_note (see Resume notes, item 1)."
 ---
 # Write the edition principle and the approved decisions into the style guide and the glossary
 
