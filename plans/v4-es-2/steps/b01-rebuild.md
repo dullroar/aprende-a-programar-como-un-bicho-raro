@@ -1,7 +1,7 @@
 ---
 id: b01-rebuild
 status: pending
-depends_on: [c21-repo-front, h01-harvest, k01-ci-pdf-gate]
+depends_on: [c21-repo-front, h01-harvest, k01-ci-pdf-gate, k04-edition-code-patches]
 touches:
   - "*.pdf"
   - "*.epub"

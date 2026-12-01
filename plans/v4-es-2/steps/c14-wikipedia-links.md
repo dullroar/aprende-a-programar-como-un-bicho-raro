@@ -1,6 +1,6 @@
 ---
 id: c14-wikipedia-links
-status: pending
+status: blocked
 depends_on: [c13-labels-and-vocabulary]
 touches:
   - lessons/cs-source/**
