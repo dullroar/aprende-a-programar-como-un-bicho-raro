@@ -1,6 +1,6 @@
 ---
 id: c01-awk-block
-status: in_progress
+status: done
 depends_on: [u01-repin]
 touches:
   - lessons/lenguajes/awk.md
@@ -12,7 +12,7 @@ agent: claude
 tier: light
 claimed_by: ""
 claimed_at: ""
-evidence: ""
+evidence: "2026-11-30: gate with new scope passes (grep finds 0 English strings in awk.md; verify.py --fast OK; secret_guard 0 findings; git diff --check clean). awk.md was already Spanish from commit d76dc72."
 ---
 # Regenerate the English generated block of the AWK lesson in Spanish
 
