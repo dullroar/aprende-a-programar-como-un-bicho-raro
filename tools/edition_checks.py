@@ -279,7 +279,10 @@ def _locale_needles(ctx):
 def check_e01(ctx, out):
     needles = _locale_needles(ctx)
     for rel in ctx.corpus():
-        for n, line in enumerate(ctx.read(rel).splitlines(), 1):
+        # Prose only. A code span or a fenced block quotes literal text (a template of a README, a worksheet),
+        # and the translation lints (I13) require that text to equal the English source.
+        prose, _blocks = scan(ctx.read(rel))
+        for n, line in prose:
             for text in sorted(needles):
                 if text in line:
                     fail(out, "E01", rel, n, "English locale string: %r (key %s)" % (text, ".".join(needles[text])))

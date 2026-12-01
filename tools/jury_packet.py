@@ -784,7 +784,7 @@ def main(argv):
         return 1
     manifest = build(units, cat, gl, args.out, args.rate, args.seed, cfg, idmap=idmap)
     if args.bundle:
-        make_bundle(args.out, os.path.join(ROOT, "ralph-kit-es", "ADVERSARIAL-REVIEW-PROMPT.md"))
+        make_bundle(args.out, os.path.join(ROOT, "translation", "ralph-kit-es","ADVERSARIAL-REVIEW-PROMPT.md"))
     bad = leaks(args.out)
     print("packets: %d, units: %d (%d segments without a translation skipped)" % (
         len(manifest["packets"]), manifest["units"], skipped))

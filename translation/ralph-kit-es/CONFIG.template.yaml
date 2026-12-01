@@ -6,7 +6,7 @@ english_repo: https://github.com/dullroar/learn-programming-the-weird-way
 english_commit: <FULL-SHA-TO-PIN>        # never a moving branch
 english_tag: <tag-or-empty>
 english_clone_path: ../english-source    # read-only clone, outside this repo
-plan_path: SYNTHESIZED-TRANSLATION-PLAN-es-bicho-raro.md
+plan_path: translation/SYNTHESIZED-TRANSLATION-PLAN-es-bicho-raro.md
 
 # ---- edition identity (provisional defaults; see plan section 16) ----
 spanish_title: "¡Aprende a programar como un bicho raro!"
