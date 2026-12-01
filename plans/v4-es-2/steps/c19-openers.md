@@ -18,6 +18,9 @@ touches:
   - plans/v4-es-2/steps/c19-openers.md
   - translation/edition-blocks.yaml
   - translation/**
+  - tools/edition_checks.py
+  - tools/test_edition_checks.py
+  - tools/fixtures/edition/**
 lane: none
 gate: test -s plans/v4-es-2/records/c19-openers.md && test "$(grep -c '^| ' plans/v4-es-2/records/c19-openers.md)" -ge 30 && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude

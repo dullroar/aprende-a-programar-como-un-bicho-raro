@@ -21,6 +21,9 @@ touches:
   - plans/v4-es-2/steps/c15-course-plan.md
   - translation/edition-blocks.yaml
   - translation/**
+  - tools/edition_checks.py
+  - tools/test_edition_checks.py
+  - tools/fixtures/edition/**
 lane: none
 gate: ! grep -q 'L es el registro\|Uno de \[D\]\|Ejecutar cosas con seguridad' docs/*.md && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude

@@ -19,6 +19,9 @@ touches:
   - plans/v4-es-2/steps/c13-labels-and-vocabulary.md
   - translation/edition-blocks.yaml
   - translation/**
+  - tools/edition_checks.py
+  - tools/test_edition_checks.py
+  - tools/fixtures/edition/**
 lane: none
 gate: ! grep -rq 'Más información:' lessons/cs-source lessons/informatica && ! grep -rq '| [^|]*Regular expressions' lessons/informatica lessons/indice.md lessons/objetivos.md && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude

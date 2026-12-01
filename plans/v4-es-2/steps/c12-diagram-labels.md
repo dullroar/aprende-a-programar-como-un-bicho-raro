@@ -13,6 +13,9 @@ touches:
   - plans/v4-es-2/steps/c12-diagram-labels.md
   - translation/edition-blocks.yaml
   - translation/**
+  - tools/edition_checks.py
+  - tools/test_edition_checks.py
+  - tools/fixtures/edition/**
 lane: none
 gate: python3 -I tools/edition_checks.py --only E10 && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
