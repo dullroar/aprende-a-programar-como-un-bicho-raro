@@ -22,9 +22,9 @@ touches:
 lane: none
 gate: python3 -I tools/edition_checks.py --only E04,E05 && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
-claimed_by: ""
-claimed_at: ""
-evidence: "2026-11-30: gate passed (edition_checks --only E04,E05; verify --fast; secret_guard --tracked; git diff --check). Rarezas and most 'behind this page' forms were already fixed by c06. Fixed lisp, tcl (Peculiaridades) and forth, m4 (La informática detrás de esta página) in lessons and PO files. Updated es/es_id in anchors.json and unit ids in source-map.jsonl by hand: apply.py --relink rewrote English-layout files, so it was reverted. No links to the old anchors exist. concepts_of already uses the right word."
+claimed_by: claude sonnet
+claimed_at: "2026-12-01T03:51:33Z"
+evidence: gate passed 2026-12-01 (driver-verified)
 ---
 # One form for each recurring heading in the 15 lessons
 
