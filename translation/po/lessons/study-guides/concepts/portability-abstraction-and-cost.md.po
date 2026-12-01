@@ -372,7 +372,7 @@ msgstr "⟦SEP_0004⟧ El ⟦CODE_0001⟧ de m4 es de 32 bits ⟦SEP_0005⟧ **p
 #: lessons/study-guides/concepts/portability-abstraction-and-cost.md:118
 msgctxt "s-4239a38f0c97-0070"
 msgid "⟦SEP_0001⟧ GNU tar's checkpoint callbacks and record counting ⟦SEP_0002⟧ **implementation-permitted** ⟦SEP_0003⟧ Documented GNU options. The counts were measured on 1.34 and 1.35. ⟦SEP_0004⟧"
-msgstr "⟦SEP_0001⟧ Las funciones de devolución de llamada de los puntos de control de GNU tar y su conteo de registros ⟦SEP_0002⟧ **permitido por la implementación** ⟦SEP_0003⟧ Opciones documentadas de GNU. Los conteos se midieron en 1.34 y 1.35. ⟦SEP_0004⟧"
+msgstr "⟦SEP_0001⟧ Las retrollamadas (*callbacks*) de los puntos de control de GNU tar y su conteo de registros ⟦SEP_0002⟧ **permitido por la implementación** ⟦SEP_0003⟧ Opciones documentadas de GNU. Los conteos se midieron en 1.34 y 1.35. ⟦SEP_0004⟧"
 
 #: lessons/study-guides/concepts/portability-abstraction-and-cost.md:119
 msgctxt "s-2f1bc143dbd8-0071"

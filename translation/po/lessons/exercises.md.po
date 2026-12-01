@@ -83,7 +83,7 @@ msgstr ""
 "**Datos ⟦DNT_0001⟧.** Nada se conecta a un sistema real de registro de horas, y tu ejercicio tampoco debe hacerlo.\n"
 "2. **Se espera que los ejercicios de ruptura fallen en el propio ⟦CODE_0002⟧ de una entrada.** Ese es el objetivo: la comprobación demostró que la restricción era real.\n"
 "3. **Los tiempos de espera agotados son resultados.** Algunas rupturas se ejecutan para siempre. Define ⟦CODE_0003⟧; la ejecución imprime entonces ⟦CODE_0004⟧ y termina con ⟦CODE_0005⟧.\n"
-"4. **La salida es aleatoria.** El número de filas y los totales cambian en cada ejecución. Los criterios siguientes están escritos para cumplirse en *todas* las ejecuciones, así que no compares tus números con la clave de respuestas; compara las propiedades."
+"4. **La salida es aleatoria.** El número de filas y los totales cambian en cada ejecución. Los criterios siguientes están escritos para cumplirse en *todas* las ejecuciones, así que no compares tus números con el solucionario; compara las propiedades."
 
 #: lessons/exercises.md:34
 msgctxt "s-70c7c58f7056-0014"
@@ -852,7 +852,7 @@ msgstr "Paso 1: con 45 ticks la tercera tarjeta no termina, así que ves dos tar
 #: lessons/exercises.md:307
 msgctxt "s-8f84e2c736c6-0146"
 msgid "Step 2: with ⟦CODE_0001⟧ the callback runs once per two records. 92 records give 46 ticks, so the run finishes. 91 records give 45 ticks, so it stalls. The last ⟦CODE_0002⟧ in the finished run is 92, which is the number of records, and the machine counted 46 calls."
-msgstr "Paso 2: con ⟦CODE_0001⟧ la función de devolución de llamada (*callback*) se ejecuta una vez por cada dos registros. Una función de devolución de llamada es una función que el código llama cuando le toca. 92 registros dan 46 ticks, así que la ejecución termina. 91 registros dan 45 ticks, así que se atasca. El último ⟦CODE_0002⟧ en la ejecución terminada es 92, que es el número de registros; la máquina contó 46 llamadas."
+msgstr "Paso 2: con ⟦CODE_0001⟧ la retrollamada (*callback*) se ejecuta una vez por cada dos registros. Una retrollamada es una función que el código llama cuando le toca. 92 registros dan 46 ticks, así que la ejecución termina. 91 registros dan 45 ticks, así que se atasca. El último ⟦CODE_0002⟧ en la ejecución terminada es 92, que es el número de registros; la máquina contó 46 llamadas."
 
 #: lessons/exercises.md:308
 msgctxt "s-6a10e08df29c-0147"
@@ -1075,7 +1075,7 @@ msgstr "B22. JavaScript, dirigido por eventos: predice la traza y luego elimina 
 #: lessons/exercises.md:389
 msgctxt "s-bae4df71bf98-0185"
 msgid "**Lesson:** [JavaScript](⟦DEST_0001⟧). **Chapter:** [Events, callbacks and reactive control flow](⟦DEST_0002⟧). **Entry:** a copy of ⟦CODE_0003⟧."
-msgstr "**Lección:** [JavaScript](⟦DEST_0001⟧). **Capítulo:** [Eventos, funciones de devolución de llamada y flujo de control reactivo](⟦DEST_0002⟧). **Entrada:** una copia de ⟦CODE_0003⟧."
+msgstr "**Lección:** [JavaScript](⟦DEST_0001⟧). **Capítulo:** [Eventos, retrollamadas y flujo de control reactivo](⟦DEST_0002⟧). **Entrada:** una copia de ⟦CODE_0003⟧."
 
 #: lessons/exercises.md:391
 msgctxt "s-c2ec0f8f3e85-0186"
@@ -1271,7 +1271,7 @@ msgstr ""
 #: lessons/exercises.md:490
 msgctxt "s-8401427d1373-0221"
 msgid "See [⟦CODE_0001⟧](⟦DEST_0002⟧) if you want to send it in. A reference answer lives in [⟦CODE_0003⟧](⟦DEST_0004⟧) (see the [answer key](⟦DEST_0005⟧)); try yours first. It was written before awk was in the repo and is a short third design (the caller pipes in five records and a pattern is the stop rule), distinct from [⟦CODE_0006⟧](⟦DEST_0007⟧) (a ⟦CODE_0008⟧ loop) and [⟦CODE_0009⟧](⟦DEST_0010⟧) (gawk and ⟦CODE_0011⟧/⟦CODE_0012⟧): compare all three."
-msgstr "Consulta [⟦CODE_0001⟧](⟦DEST_0002⟧) si quieres enviarlo. Una respuesta de referencia está en [⟦CODE_0003⟧](⟦DEST_0004⟧) (consulta la [clave de respuestas](⟦DEST_0005⟧)); intenta primero la tuya. Se escribió antes de que awk estuviera en el repositorio y es un tercer diseño breve (quien llama pasa por la tubería cinco registros y un patrón es la regla de parada), distinto de [⟦CODE_0006⟧](⟦DEST_0007⟧) (un bucle ⟦CODE_0008⟧) y de [⟦CODE_0009⟧](⟦DEST_0010⟧) (gawk y ⟦CODE_0011⟧/⟦CODE_0012⟧): compara los tres."
+msgstr "Consulta [⟦CODE_0001⟧](⟦DEST_0002⟧) si quieres enviarlo. Una respuesta de referencia está en [⟦CODE_0003⟧](⟦DEST_0004⟧) (consulta el [solucionario](⟦DEST_0005⟧)); intenta primero la tuya. Se escribió antes de que awk estuviera en el repositorio y es un tercer diseño breve (quien llama pasa por la tubería cinco registros y un patrón es la regla de parada), distinto de [⟦CODE_0006⟧](⟦DEST_0007⟧) (un bucle ⟦CODE_0008⟧) y de [⟦CODE_0009⟧](⟦DEST_0010⟧) (gawk y ⟦CODE_0011⟧/⟦CODE_0012⟧): compara los tres."
 
 #: lessons/exercises.md:492
 msgctxt "s-532678fd7e00-0222"
@@ -1365,7 +1365,7 @@ msgstr "F1. Prueba una afirmación de tu elección"
 #: lessons/exercises.md:527
 msgctxt "s-165c81f209d0-0239"
 msgid "Every README has a \"Gotchas\" or \"Walls\" section. Pick **one claim** and write a test that would fail if it were false. A worked example is in the [answer key](⟦DEST_0001⟧): \"⟦CODE_0002⟧ is not enough\" ([⟦CODE_0003⟧](⟦DEST_0004⟧))."
-msgstr "Cada README tiene una sección \"Gotchas\" o \"Walls\". Elige **una afirmación** y escribe una prueba que fallaría si fuera falsa. Encuentras un ejemplo resuelto en la [clave de respuestas](⟦DEST_0001⟧): \"⟦CODE_0002⟧ no basta\" ([⟦CODE_0003⟧](⟦DEST_0004⟧))."
+msgstr "Cada README tiene una sección \"Gotchas\" o \"Walls\". Elige **una afirmación** y escribe una prueba que fallaría si fuera falsa. Encuentras un ejemplo resuelto en el [solucionario](⟦DEST_0001⟧): \"⟦CODE_0002⟧ no basta\" ([⟦CODE_0003⟧](⟦DEST_0004⟧))."
 
 #: lessons/exercises.md:529
 msgctxt "s-97d64f3d7785-0240"
@@ -1458,7 +1458,7 @@ msgstr "G. Retos abiertos (sin verificar; pueden ser imposibles)"
 #: lessons/exercises.md:562
 msgctxt "s-abd3e909ed1f-0256"
 msgid "These are the gaps from [blocking problems](⟦DEST_0001⟧). **Nobody has shown they can be closed**, and there is no answer key. That is the point: a well-documented wall is a good result ([⟦CODE_0002⟧](⟦DEST_0003⟧)). If you solve one, send it in; if you cannot, write up exactly where it breaks."
-msgstr "Estos son los huecos de [problemas bloqueantes](⟦DEST_0001⟧). **Nadie ha demostrado que se puedan cerrar**, y no hay clave de respuestas. Ese es el objetivo: un muro bien documentado es un buen resultado ([⟦CODE_0002⟧](⟦DEST_0003⟧)). Si resuelves uno, envíalo; si no puedes, documenta exactamente dónde falla."
+msgstr "Estos son los huecos de [problemas bloqueantes](⟦DEST_0001⟧). **Nadie ha demostrado que se puedan cerrar**, y no hay solucionario. Ese es el objetivo: un muro bien documentado es un buen resultado ([⟦CODE_0002⟧](⟦DEST_0003⟧)). Si resuelves uno, envíalo; si no puedes, documenta exactamente dónde falla."
 
 #: lessons/exercises.md:564
 msgctxt "s-03958636a9a6-0257"

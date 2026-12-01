@@ -10,10 +10,10 @@ Al terminar, deberías poder:
 2. Explicar por qué el despachador no pasa ninguna parte de un miembro a un intérprete de comandos (*shell*). Explicar también qué añade el inspector.
 3. Hacer la traza de ambos programas con las mismas tres tarjetas: los miembros en orden en uno, los pulsos de los puntos de control en el otro.
 4. Explicar por qué el número de pulsos del programa raro lo fija la disposición del archivo y no su contenido.
-5. Explicar por qué una función de devolución de llamada (*callback*) que falla, o un archivo corto, detiene el reloj en vez de fallar con ruido.
+5. Explicar por qué una retrollamada (*callback*) que falla, o un archivo corto, detiene el reloj en vez de fallar con ruido.
 6. Etiquetar cada comportamiento como garantizado, permitido por la implementación o aprovechado por accidente.
 
-**Límites del alcance.** Necesitas saber que tar escribe un flujo de bloques de 512 bytes y que GNU tar tiene opciones para funciones de devolución de llamada. La guía no enseña el formato de cabecera ustar, el SQL ni el simulador en awk que prueba la entrada rara. Usa GNU tar 1.34 o 1.35. BSD tar y macOS tar no tienen `--to-command`. La página del libro es [tar](../../lenguajes/tar.md). Para ver las ideas, consulta [Serialización, deserialización y pickling de objetos](../../informatica/06-estado-mas-alla-de-las-variables.md#serialización-deserialización-y-pickling-de-objetos), [Capacidad y autoridad](../../informatica/01-lectura-de-un-programa-adversarial.md#capacidad-y-autoridad) y [Relojes lógicos y orden de los eventos](../../informatica/03-flujo-de-control-y-continuaciones.md#relojes-lógicos-y-orden-de-los-eventos).
+**Límites del alcance.** Necesitas saber que tar escribe un flujo de bloques de 512 bytes y que GNU tar tiene opciones para retrollamadas. La guía no enseña el formato de cabecera ustar, el SQL ni el simulador en awk que prueba la entrada rara. Usa GNU tar 1.34 o 1.35. BSD tar y macOS tar no tienen `--to-command`. La página del libro es [tar](../../lenguajes/tar.md). Para ver las ideas, consulta [Serialización, deserialización y pickling de objetos](../../informatica/06-estado-mas-alla-de-las-variables.md#serialización-deserialización-y-pickling-de-objetos), [Capacidad y autoridad](../../informatica/01-lectura-de-un-programa-adversarial.md#capacidad-y-autoridad) y [Relojes lógicos y orden de los eventos](../../informatica/03-flujo-de-control-y-continuaciones.md#relojes-lógicos-y-orden-de-los-eventos).
 
 ## Antes de empezar
 
@@ -35,7 +35,7 @@ Edita solo copias ([Ejecutar cosas de forma segura](../../exercises.md#ejecutar-
 | Miembro | Un solo archivo guardado dentro del archivo tar. Aquí un miembro es una *instrucción*. |
 | `--to-command` | Una opción de GNU tar que envía el contenido de cada miembro a un comando en lugar de escribir un archivo. |
 | Registro | La unidad que tar escribe cada vez. Con `-b 1` son 512 bytes. |
-| Punto de control | Una función de devolución de llamada que tar puede ejecutar cada N registros, pensada para mostrar el progreso. |
+| Punto de control | Una retrollamada que tar puede ejecutar cada N registros, pensada para mostrar el progreso. |
 | Despachador | El único programa que da sentido al nombre de un miembro. |
 
 ## El reto compartido
@@ -46,7 +46,7 @@ Las dos entradas de tar informan desde SQLite. El programa del archivo despacha 
 
 ## La máquina que hay que identificar
 
-**Qué se repite.** En `tar-gnu`, tar recorre los miembros en el orden del archivo y llama al despachador una vez por miembro (`tar --to-command`, [interpret.sh](../../../src/tar-gnu/interpret.sh)). En `tar-gnu-weird`, es tar otra vez. Actúa mediante sus *puntos de control*: una función de devolución de llamada por cada registro de 512 bytes escrito, con un solo comando `tar` ([README](../../../src/tar-gnu-weird/README.md#el-reloj)).
+**Qué se repite.** En `tar-gnu`, tar recorre los miembros en el orden del archivo y llama al despachador una vez por miembro (`tar --to-command`, [interpret.sh](../../../src/tar-gnu/interpret.sh)). En `tar-gnu-weird`, es tar otra vez. Actúa mediante sus *puntos de control*: una retrollamada por cada registro de 512 bytes escrito, con un solo comando `tar` ([README](../../../src/tar-gnu-weird/README.md#el-reloj)).
 
 **Dónde vive el estado.** En `tar-gnu`, vive en el propio archivo (las instrucciones, las horas de las tarjetas, el límite). También vive en SQLite: el total acumulado y una bandera `halted` en la fila `runs`, más una tabla de traza. En `tar-gnu-weird`, vive en *una fila* de una tabla llamada `fsm`. Guarda la semilla del generador, el número de tarjeta, las horas trabajadas, la meta, el total y una bandera `done`.
 
@@ -102,7 +102,7 @@ sequenceDiagram
     R->>Q: Lee e imprime las tarjetas
 ```
 
-El segundo muestra una función de devolución de llamada que tar invoca por cada registro. El programa no llama al bucle de tar. tar llama al programa.
+El segundo muestra una retrollamada que tar invoca por cada registro. El programa no llama al bucle de tar. tar llama al programa.
 
 ## Traza una ejecución
 
@@ -170,7 +170,7 @@ Las dos entradas son un uso ordinario y una acrobacia de la misma herramienta, y
 | **Portabilidad** | Solo GNU tar: `--to-command` no existe en BSD tar ni en macOS tar. | Solo GNU tar, y el número de registros que escribe un comando se *midió* en las versiones 1.34 y 1.35. |
 | **Costo** | Un proceso del intérprete de comandos por miembro. | Un arranque de `sqlite3` por pulso: unas décimas de segundo para 64 pulsos. |
 
-La primera trata de lo que **significa** una disposición. La segunda trata de **cuándo** ocurren las cosas. En la primera, tar es un analizador sintáctico que además llama a tu código. En la segunda, tar es una fuente de eventos: un programa escrito como función de devolución de llamada, sin bucle propio.
+La primera trata de lo que **significa** una disposición. La segunda trata de **cuándo** ocurren las cosas. En la primera, tar es un analizador sintáctico que además llama a tu código. En la segunda, tar es una fuente de eventos: un programa escrito como retrollamada, sin bucle propio.
 
 ## Qué demuestran los ejercicios
 
@@ -194,7 +194,7 @@ La respuesta de una línea de B16 es la lección. El *inspector* analizó el pro
 | `--checkpoint=N` y `--checkpoint-action=exec=` con `TAR_CHECKPOINT` | **permitido por la implementación** | Funciones documentadas de GNU tar. Un punto de control cuenta *registros*. |
 | Cuántos registros escribe un comando para un conjunto dado de miembros | **permitido por la implementación** | Medido en tar 1.34 y 1.35, con números idénticos, pero deducido de la observación. |
 | Crear un archivo de 21 bloques da 21 pulsos, pero *listarlo* da 10 | **aprovechado por accidente** (conocimiento) | El modo cambia la cuenta porque tar omite los datos que no necesita leer. Nadie lo promete. La entrada solo usa la creación, la regla más simple. |
-| El estado de salida de la función de devolución de llamada se ignora | **aprovechado por accidente** | Un comando que termina con 7 deja el estado de tar en 0 en todas las versiones probadas. La entrada no depende de eso: hace inofensivos los pulsos extra y hace que un pulso fallido sea solo inactivo. |
+| El estado de salida de la retrollamada se ignora | **aprovechado por accidente** | Un comando que termina con 7 deja el estado de tar en 0 en todas las versiones probadas. La entrada no depende de eso: hace inofensivos los pulsos extra y hace que un pulso fallido sea solo inactivo. |
 | tar sigue escribiendo después de la regla de parada | **permitido por la implementación** | No se puede ordenar a tar que se detenga, así que la máquina tiene una bandera `done`. |
 | Leer un archivo con el inspector no ejecuta nada | **garantizado** por diseño, y probado | `inspect.sh` solo analiza. `check.sh` verifica los rechazos. |
 
@@ -209,7 +209,7 @@ La respuesta de una línea de B16 es la lección. El *inspector* analizó el pro
 ## Conexiones a lo largo del repositorio
 
 - **El orden del documento como programa.** `tar-gnu` es el ejemplo del repositorio de datos que se leen en orden y a los que el lector da sentido. [XAML en la guía de C#](csharp-linq-xaml-y-adaptaciones.md) es la misma preocupación en un archivo de marcado: un analizador sintáctico que ejecuta lo que analiza. La guía de concepto [Lectura de programas adversariales](../conceptos/lectura-de-programas-adversariales.md) usa ambos.
-- **Una función de devolución de llamada invertida.** `tar-gnu-weird` es un programa al que llama su entorno, como los callouts de PCRE2 en [Motores de regex y sed](motores-de-regex-y-sed.md) y los escuchadores de eventos de [JavaScript](javascript.md). La guía de concepto [Eventos, funciones de devolución de llamada y control reactivo](../conceptos/eventos-retrollamadas-y-control-reactivo.md) compara quién es dueño del turno siguiente.
+- **Una retrollamada invertida.** `tar-gnu-weird` es un programa al que llama su entorno, como los callouts de PCRE2 en [Motores de regex y sed](motores-de-regex-y-sed.md) y los escuchadores de eventos de [JavaScript](javascript.md). La guía de concepto [Eventos, retrollamadas y control reactivo](../conceptos/eventos-retrollamadas-y-control-reactivo.md) compara quién es dueño del turno siguiente.
 - **Una máquina de estados en una fila.** [Tcl](tcl.md) también guarda su estado en filas de una tabla. La guía de concepto [Estado y control más allá de las variables](../conceptos/estado-y-control-mas-alla-de-las-variables.md) las compara.
 - **La predicción como prueba.** `check.sh` contiene una segunda implementación de la máquina y compara las dos. La guía de concepto [Portabilidad, abstracción y costo](../conceptos/portabilidad-abstraccion-y-costo.md) lo usa para preguntar qué demuestra una observación.
 - **En el libro.** [tar](../../lenguajes/tar.md), [Serialización, deserialización y pickling de objetos](../../informatica/06-estado-mas-alla-de-las-variables.md#serialización-deserialización-y-pickling-de-objetos), [Relojes lógicos y orden de los eventos](../../informatica/03-flujo-de-control-y-continuaciones.md#relojes-lógicos-y-orden-de-los-eventos) y [Capacidad y autoridad](../../informatica/01-lectura-de-un-programa-adversarial.md#capacidad-y-autoridad).
@@ -219,9 +219,9 @@ La respuesta de una línea de B16 es la lección. El *inspector* analizó el pro
 Responde cada pregunta con tus propias palabras antes de leer el texto en cursiva. Di qué evidencia respaldaría cada respuesta.
 
 1. **Traza.** `tar-gnu` se construye con las horas 11, 11, 11, 11, 10 (totales 11, 22, 33, 44). ¿Qué miembros se ejecutan y cuáles se ignoran? *(Las primeras cuatro tarjetas se ejecutan. Tras la tarjeta 4, `041.stop-over` ve 44 y detiene la ejecución. `050.card` y `051.stop-over` se leen y se anotan como `ignored: halted`. `990.show` imprime cuatro filas.)*
-2. **Explica.** ¿Por qué `tar-gnu-weird` sigue dando pulsos cuando la ejecución ya terminó? *(tar escribe todos sus registros y ejecuta la función de devolución de llamada por cada uno. No se puede ordenar a tar que se detenga, así que la bandera `done` de la máquina hace que los pulsos posteriores solo cuenten como inactivos.)*
+2. **Explica.** ¿Por qué `tar-gnu-weird` sigue dando pulsos cuando la ejecución ya terminó? *(tar escribe todos sus registros y ejecuta la retrollamada por cada uno. No se puede ordenar a tar que se detenga, así que la bandera `done` de la máquina hace que los pulsos posteriores solo cuenten como inactivos.)*
 3. **Transfiere.** En `tar-gnu`, el límite vive en el archivo. En otra entrada vive en una regex, en una línea de cinta o en una declaración de datos. ¿Cuál es más fácil de cambiar para quien puede editar datos pero no código, y qué implica eso para la revisión? *(El archivo y la cinta de Ex: ambos son datos. Revisar los *datos* es entonces tan importante como revisar el código, así que un cambio en el límite debe ser visible para el revisor.)*
-4. **Evidencia.** El README dice: "El estado de salida 7 de la función de devolución de llamada deja el estado de tar en 0". Diseña una prueba que pueda fallar. ¿Qué etiqueta se aplica a la afirmación? *(Ejecuta una copia cuya acción `exec` sea `sh -c 'exit 7'` y comprueba el estado de salida de tar. El control negativo es una ejecución en la que falla el propio tar, por ejemplo con un archivo ilegible, que debe dar un estado distinto de cero. La afirmación describe solo las versiones probadas, así que es aprovechada por accidente.)*
+4. **Evidencia.** El README dice: "El estado de salida 7 de la retrollamada deja el estado de tar en 0". Diseña una prueba que pueda fallar. ¿Qué etiqueta se aplica a la afirmación? *(Ejecuta una copia cuya acción `exec` sea `sh -c 'exit 7'` y comprueba el estado de salida de tar. El control negativo es una ejecución en la que falla el propio tar, por ejemplo con un archivo ilegible, que debe dar un estado distinto de cero. La afirmación describe solo las versiones probadas, así que es aprovechada por accidente.)*
 
 ## Lecturas adicionales
 

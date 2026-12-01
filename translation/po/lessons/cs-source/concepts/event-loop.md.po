@@ -15,7 +15,7 @@ msgstr "El bucle de eventos y la planificación de turnos"
 #: lessons/cs-source/concepts/event-loop.md:6
 msgctxt "s-f8abec642b0a-0001"
 msgid "An **event loop** is a loop that waits for something to happen and then runs the code registered for it, one piece at a time. It exists so that one thread can do many things without blocking: while one piece waits for a file or a timer, another can run. Each pass of the loop runs a callback to its end. That is a **turn**. The next turn starts only when the call stack is empty."
-msgstr "Un **bucle de eventos** espera a que suceda algo y ejecuta el código registrado para ese evento, una parte a la vez. Así un hilo puede hacer muchas cosas sin bloquearse: mientras una parte espera un archivo o un temporizador, otra puede ejecutarse. En cada vuelta del bucle, una función de devolución de llamada (*callback*) se ejecuta hasta el final. Eso es un **turno**. El turno siguiente solo empieza cuando la pila de llamadas está vacía."
+msgstr "Un **bucle de eventos** espera a que suceda algo y ejecuta el código registrado para ese evento, una parte a la vez. Así un hilo puede hacer muchas cosas sin bloquearse: mientras una parte espera un archivo o un temporizador, otra puede ejecutarse. En cada vuelta del bucle, una retrollamada (*callback*) se ejecuta hasta el final. Eso es un **turno**. El turno siguiente solo empieza cuando la pila de llamadas está vacía."
 
 #: lessons/cs-source/concepts/event-loop.md:8
 msgctxt "s-7efedaec8ce0-0002"
@@ -35,7 +35,7 @@ msgstr "**Úsalo cuando:** muchas tareas lentas e independientes deban compartir
 #: lessons/cs-source/concepts/event-loop.md:13
 msgctxt "s-8cdf7091a2a3-0005"
 msgid "**Avoid it when:** a callback runs for a long time. Nothing else runs on that thread while it does, so one slow turn stalls every other."
-msgstr "**Evítalo cuando:** una función de devolución de llamada tarde mucho en ejecutarse. En ese lapso no se ejecuta nada más en el hilo. Un turno lento retrasa a todos los demás."
+msgstr "**Evítalo cuando:** una retrollamada tarde mucho en ejecutarse. En ese lapso no se ejecuta nada más en el hilo. Un turno lento retrasa a todos los demás."
 
 #: lessons/cs-source/concepts/event-loop.md:15
 msgctxt "s-250de292f56f-0006"

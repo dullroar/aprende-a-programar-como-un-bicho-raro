@@ -13,7 +13,7 @@ Al terminar, deberías poder:
 5. Hacer la traza de los tres programas con las mismas tres tarjetas.
 6. Etiquetar cada comportamiento como garantizado, permitido por la implementación o aprovechado por accidente.
 
-**Límites del alcance.** Necesitas saber leer JavaScript moderno: funciones flecha, literales de objeto, propagación (*spread*) y el operador coma. La guía no enseña SQLite ni el pulso de la terminal. Usa Node.js 24 con `node:sqlite` integrado y los métodos auxiliares de iteradores. La página del lenguaje es [JavaScript](../../lenguajes/javascript.md). Para los eventos en general, consulta el capítulo [Eventos, funciones de devolución de llamada y flujo de control reactivo](../../informatica/10-eventos-retrollamadas-y-flujo-de-control-reactivo.md).
+**Límites del alcance.** Necesitas saber leer JavaScript moderno: funciones flecha, literales de objeto, propagación (*spread*) y el operador coma. La guía no enseña SQLite ni el pulso de la terminal. Usa Node.js 24 con `node:sqlite` integrado y los métodos auxiliares de iteradores. La página del lenguaje es [JavaScript](../../lenguajes/javascript.md). Para los eventos en general, consulta el capítulo [Eventos, retrollamadas y flujo de control reactivo](../../informatica/10-eventos-retrollamadas-y-flujo-de-control-reactivo.md).
 
 ## Antes de empezar
 
@@ -64,14 +64,14 @@ Las tres se detienen en el primer cruce e imprimen un resumen, pero sus límites
 ```mermaid
 flowchart TD
     accTitle: javascript: una sentencia for en Node cuya condición imprime el resultado y el bucle de eventos mantiene vivo el pulso
-    accDescr: Un diagrama de flujo. El inicializador construye un literal de objeto con el generador de semilla, la base de datos SQLite y las categorías. La condición suma las horas con reduce y es verdadera mientras el total no pase de 40. Luego se ejecuta el cuerpo vacío y el iterador agrega horas aleatorias e inserta una tarjeta con el operador coma. Cuando la condición es falsa, una expresión con coma imprime el resultado, inicia un temporizador setInterval si la salida es una terminal y produce false. Así termina el for. Node todavía no termina, porque el temporizador sigue registrado. El bucle de eventos ejecuta la función de devolución de llamada del temporizador, que hace pulsar la línea DEMO ONLY y después borra el temporizador, así que Node termina.
+    accDescr: Un diagrama de flujo. El inicializador construye un literal de objeto con el generador de semilla, la base de datos SQLite y las categorías. La condición suma las horas con reduce y es verdadera mientras el total no pase de 40. Luego se ejecuta el cuerpo vacío y el iterador agrega horas aleatorias e inserta una tarjeta con el operador coma. Cuando la condición es falsa, una expresión con coma imprime el resultado, inicia un temporizador setInterval si la salida es una terminal y produce false. Así termina el for. Node todavía no termina, porque el temporizador sigue registrado. El bucle de eventos ejecuta la retrollamada del temporizador, que hace pulsar la línea DEMO ONLY y después borra el temporizador, así que Node termina.
     A["Inicializador: un literal de objeto contiene la semilla, SQLite, las categorías y el estado"] --> B{{"Condición: ¿reduce sum <= 40?"}}
     B -->|true| C["Cuerpo vacío"]
     C --> D["Iterador, operador coma: agrega las horas, inserta la tarjeta"]
     D --> B
     B -->|false| E["Expresión con coma: console.log muestra el resultado, setInterval se llama si hay una terminal, valor false"]
     E --> F["El for termina; la pila de llamadas se vacía"]
-    F --> G["El bucle de eventos ejecuta la función de devolución de llamada del temporizador: pulsa la línea DEMO ONLY"]
+    F --> G["El bucle de eventos ejecuta la retrollamada del temporizador: pulsa la línea DEMO ONLY"]
     G --> H["clearInterval: no queda nada y Node termina"]
 ```
 
@@ -224,10 +224,10 @@ El paso 4 de B22 es el fallo más instructivo de esta familia. El programa es *c
 | Comportamiento | Etiqueta | Por qué |
 | --- | --- | --- |
 | Una clausura mantiene vivas y privadas las variables que captura | **garantizado** | Semántica del lenguaje. |
-| En el arreglo denso de horas, el reductor visita cada tarjeta en cada llamada | **garantizado** | `Array.prototype.reduce` ejecuta la función de devolución de llamada (*callback*) para cada elemento presente, salvo que la evaluación lance una excepción. La entrada simple la llama en cada comprobación de la condición. La entrada rara pliega una sola vez después de reunir las tarjetas. |
+| En el arreglo denso de horas, el reductor visita cada tarjeta en cada llamada | **garantizado** | `Array.prototype.reduce` ejecuta la retrollamada (*callback*) para cada elemento presente, salvo que la evaluación lance una excepción. La entrada simple la llama en cada comprobación de la condición. La entrada rara pliega una sola vez después de reunir las tarjetas. |
 | `emit()` llama a los escuchadores de eventos de forma síncrona, en el orden de registro, antes de regresar | **garantizado** | Comportamiento documentado de Node.js (consulta [`emitter.emit`](https://nodejs.org/api/events.html)). |
 | `emit('error', e)` sin un escuchador de eventos de `error` lanza `e` | **garantizado** | Documentado. El programa registra un escuchador de eventos de `error` para convertir un error perdido en `failed`. |
-| `setImmediate` ejecuta su función de devolución de llamada cuando termina el código actual y antes de los temporizadores de una fase posterior | **garantizado** | Planificación documentada de Node.js. |
+| `setImmediate` ejecuta su retrollamada cuando termina el código actual y antes de los temporizadores de una fase posterior | **garantizado** | Planificación documentada de Node.js. |
 | La clausura de Park-Miller reproduce una ejecución para un `SEED` dado | **garantizado** | Es aritmética simple. `Math.random` no admite semilla. Por eso no se usa. |
 | `node:sqlite` es síncrono, así que se escribe una fila cuando `run()` regresa | **permitido por la implementación** | Es una propiedad del módulo integrado de Node en la versión probada. Si la API pasara a ser asíncrona, la garantía de `card-saved` ("nada aguas abajo ve una tarjeta sin guardar") se rompería. |
 | `Iterator.from(...).map(...).toArray()` | **permitido por la implementación** | Los métodos auxiliares de iteradores son recientes. Existen en el Node 24 al que apuntan las entradas, no en entornos de ejecución más antiguos. |
@@ -237,7 +237,7 @@ Ningún comportamiento de JavaScript de esta guía es simplemente un comportamie
 
 **Costos que conviene declarar.**
 
-- **Una excepción lanzada en una función de devolución de llamada programada no tiene quien la reciba.** Terminaría el proceso. El programa de eventos envuelve cada escuchador de eventos para que una excepción lanzada se convierta en `failed`. Además, `failed` quita todos los escuchadores de eventos para que se ejecute exactamente una vez.
+- **Una excepción lanzada en una retrollamada programada no tiene quien la reciba.** Terminaría el proceso. El programa de eventos envuelve cada escuchador de eventos para que una excepción lanzada se convierta en `failed`. Además, `failed` quita todos los escuchadores de eventos para que se ejecute exactamente una vez.
 - **Reentrada.** Un escuchador de eventos que emite puede volver a entrar en otros escuchadores de eventos. Los programas lo evitan haciendo que cada escuchador de eventos haga una sola cosa y emita una sola vez.
 - **Dependencia oculta del orden.** El orden de los escuchadores de eventos es el orden de registro. Reordenar las llamadas a `on(...)` cambia el programa.
 - **Dónde son legítimas las técnicas.** Las clausuras como estado privado, los iteradores perezosos para fuentes grandes o infinitas y un emisor con fronteras de turno explícitas son JavaScript corriente. Las acrobacias son el `for` de cuerpo vacío y la ausencia de cualquier bucle como sentencia.
@@ -246,9 +246,9 @@ Ningún comportamiento de JavaScript de esta guía es simplemente un comportamie
 
 - **La misma pregunta que en Haskell y LINQ.** La iteración por demanda (pull) en `javascript-weird` es la versión JavaScript de la lista perezosa de [Haskell](haskell.md). Corresponde también a las canalizaciones diferidas de [C#, LINQ, XAML y adaptaciones](csharp-linq-xaml-y-adaptaciones.md). La guía de concepto [Evaluación, demanda y pereza](../conceptos/evaluacion-demanda-y-pereza.md) las pone lado a lado.
 - **El encabezado `for` como programa completo.** Otras cuatro adaptaciones (C#, Java, Go y Kotlin) usan la misma forma de `for` sin cuerpo. Consulta la comparación en la guía de C#.
-- **Fronteras de turno y reentrada.** [Eventos, funciones de devolución de llamada y control reactivo](../conceptos/eventos-retrollamadas-y-control-reactivo.md) generaliza B22. [XAML y afinidad de hilo](csharp-linq-xaml-y-adaptaciones.md) es un riesgo relacionado: importa *dónde* se ejecuta una función de devolución de llamada.
-- **Funciones de devolución de llamada en otras entradas.** Los *callouts* de PCRE2 de [Motores de expresiones regulares y sed](motores-de-regex-y-sed.md) y las acciones de punto de control de [tar](tar.md) también son funciones de devolución de llamada síncronas. Pero las llama el motor, no un bucle de eventos.
-- **En el libro.** [JavaScript](../../lenguajes/javascript.md), [Iteradores y generadores](../../informatica/04-evaluacion-y-demanda.md#iteradores-y-generadores), [Clausuras y entornos léxicos](../../informatica/06-estado-mas-alla-de-las-variables.md#clausuras-y-entornos-léxicos), [Funciones de devolución de llamada](../../informatica/10-eventos-retrollamadas-y-flujo-de-control-reactivo.md#funciones-de-devolución-de-llamada) y [El bucle de eventos y los turnos de planificación](../../informatica/10-eventos-retrollamadas-y-flujo-de-control-reactivo.md#el-bucle-de-eventos-y-la-planificación-de-turnos).
+- **Fronteras de turno y reentrada.** [Eventos, retrollamadas y control reactivo](../conceptos/eventos-retrollamadas-y-control-reactivo.md) generaliza B22. [XAML y afinidad de hilo](csharp-linq-xaml-y-adaptaciones.md) es un riesgo relacionado: importa *dónde* se ejecuta una retrollamada.
+- **Retrollamadas en otras entradas.** Los *callouts* de PCRE2 de [Motores de expresiones regulares y sed](motores-de-regex-y-sed.md) y las acciones de punto de control de [tar](tar.md) también son retrollamadas síncronas. Pero las llama el motor, no un bucle de eventos.
+- **En el libro.** [JavaScript](../../lenguajes/javascript.md), [Iteradores y generadores](../../informatica/04-evaluacion-y-demanda.md#iteradores-y-generadores), [Clausuras y entornos léxicos](../../informatica/06-estado-mas-alla-de-las-variables.md#clausuras-y-entornos-léxicos), [Retrollamadas](../../informatica/10-eventos-retrollamadas-y-flujo-de-control-reactivo.md#funciones-de-devolución-de-llamada) y [El bucle de eventos y los turnos de planificación](../../informatica/10-eventos-retrollamadas-y-flujo-de-control-reactivo.md#el-bucle-de-eventos-y-la-planificación-de-turnos).
 
 ## Autoevaluación
 

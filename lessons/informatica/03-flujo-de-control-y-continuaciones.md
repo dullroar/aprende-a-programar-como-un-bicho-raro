@@ -6,7 +6,7 @@ Para una lectura avanzada con trazas y experimentos, consulta la [guía de estud
 
 "¿Qué se ejecuta después?" es una de las dos preguntas básicas sobre cualquier programa. (La otra es "¿qué recuerda?", en el capítulo "Estado más allá de las variables".) La mayoría de los lenguajes la responden con un contador de programa y una pila de llamadas. La mayoría de los programadores no vuelve a pensar en ella. Las entradas de este libro guardan el control en otro lugar, de modo que puedes verlo con claridad.
 
-En COBOL, el control reside en el destino de un `GO TO` que `ALTER` puede cambiar. En Forth, reside en la posición de lectura del intérprete, `>in`, que el programa puede mover hacia atrás. En GNU Make, reside en el conjunto de archivos que existen. La compilación se reinicia cuando se vuelve a generar un makefile. En XAML, reside en el orden de los elementos del documento. Cada mecanismo es una *continuación* disfrazada: el resto del cómputo se guarda en algo distinto de un marco de pila. Este capítulo te da el vocabulario: programación estructurada, recursión, puntos fijos, corrutinas, continuaciones y código automodificable. Termina con una idea sobre *cuándo* se ejecuta el código: los relojes lógicos, que miden el tiempo contando eventos. Las entradas de tar la usan. En otro capítulo de esta parte verás los eventos, las funciones de devolución de llamada (*callback*) y el bucle de eventos, donde otro componente invoca tu código.
+En COBOL, el control reside en el destino de un `GO TO` que `ALTER` puede cambiar. En Forth, reside en la posición de lectura del intérprete, `>in`, que el programa puede mover hacia atrás. En GNU Make, reside en el conjunto de archivos que existen. La compilación se reinicia cuando se vuelve a generar un makefile. En XAML, reside en el orden de los elementos del documento. Cada mecanismo es una *continuación* disfrazada: el resto del cómputo se guarda en algo distinto de un marco de pila. Este capítulo te da el vocabulario: programación estructurada, recursión, puntos fijos, corrutinas, continuaciones y código automodificable. Termina con una idea sobre *cuándo* se ejecuta el código: los relojes lógicos, que miden el tiempo contando eventos. Las entradas de tar la usan. En otro capítulo de esta parte verás los eventos, las retrollamadas (*callback*) y el bucle de eventos, donde otro componente invoca tu código.
 
 **Al terminar este capítulo, podrás:**
 
@@ -221,10 +221,10 @@ flowchart TB
     end
 ```
 
-A la izquierda, el punto de retorno queda oculto en la pila de quien llama. La función llamada no puede nombrarlo. A la derecha es un valor, `K`, que se puede guardar, pasar y usar después (o nunca). El destino mutable de `GO TO` en COBOL, `>in` en Forth y el estado de reinicio de Make son *analogías* del control guardado fuera de la pila de llamadas. Ninguno captura una continuación de primera clase. Una función de devolución de llamada (*callback*) común o una clausura (*closure*) tampoco lo son.
+A la izquierda, el punto de retorno queda oculto en la pila de quien llama. La función llamada no puede nombrarlo. A la derecha es un valor, `K`, que se puede guardar, pasar y usar después (o nunca). El destino mutable de `GO TO` en COBOL, `>in` en Forth y el estado de reinicio de Make son *analogías* del control guardado fuera de la pila de llamadas. Ninguno captura una continuación de primera clase. Una retrollamada (*callback*) común o una clausura (*closure*) tampoco lo son.
 
-- **Úsala cuando:** escribas un compilador, una biblioteca asíncrona o un marco de trabajo web con funciones de devolución de llamada.
-- **Evítala cuando:** programes a mano en un lenguaje sin llamadas de cola. El código se vuelve una serie de funciones de devolución de llamada anidadas. La pila crece.
+- **Úsala cuando:** escribas un compilador, una biblioteca asíncrona o un marco de trabajo web con retrollamadas.
+- **Evítala cuando:** programes a mano en un lenguaje sin llamadas de cola. El código se vuelve una serie de retrollamadas anidadas. La pila crece.
 
 **Lee más:**
 

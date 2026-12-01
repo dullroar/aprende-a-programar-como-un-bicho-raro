@@ -256,7 +256,7 @@ sequenceDiagram
     Note right of G: conserva el estado interno entre yield
 ```
 
-El consumidor pide y el generador responde. Esto es *demanda* (*pull*): nada se ejecuta hasta que alguien llama a `next()`. El generador solo trabaja lo suficiente para llegar al siguiente `yield`. Un diseño por envío, como el que usa una función de devolución de llamada (*callback*), dibujaría las flechas al revés (consulta [Funciones de devolución de llamada](10-eventos-retrollamadas-y-flujo-de-control-reactivo.md#funciones-de-devolución-de-llamada)). El consumidor también puede detenerse antes si no vuelve a pedir.
+El consumidor pide y el generador responde. Esto es *demanda* (*pull*): nada se ejecuta hasta que alguien llama a `next()`. El generador solo trabaja lo suficiente para llegar al siguiente `yield`. Un diseño por envío, como el que usa una retrollamada (*callback*), dibujaría las flechas al revés (consulta [Retrollamadas](10-eventos-retrollamadas-y-flujo-de-control-reactivo.md#retrollamadas)). El consumidor también puede detenerse antes si no vuelve a pedir.
 
 - **Úsalos cuando:** manejes un flujo de datos o describas una serie sin límite y tomes su parte inicial.
 - **Evítalos cuando:** el iterador tenga efectos ocultos o quien lo llama espere reutilizar un iterador de un solo recorrido.
@@ -361,10 +361,10 @@ Un lenguaje tiene **funciones de primera clase** cuando una función es un valor
 
 La idea existe porque permite separar *qué hacer con cada elemento* de *cómo recorrer los elementos*. El recorrido puede usar evaluación perezosa o inmediata, ir en paralelo o detenerse antes. El código que dice qué hacer queda igual. [`haskell`](../../src/haskell/README.md) describe las tarjetas con `zipWith3` y `scanl1`. [`LinqChallenge1`](../../src/LinqChallenge1/README.md) encadena `Select` y `Aggregate`. [`RustChallenge1`](../../src/RustChallenge1/README.md) dirige un bucle con iteradores y clausuras (*closure*), funciones que conservan acceso a su entorno. [`javascript-weird`](../../src/javascript-weird/README.md) sigue la misma forma de principio a fin: una canalización de llamadas a `map` que reciben clausuras y que termina con `toArray`, seguida de un `reduce` sobre la lista completa.
 
-El precio es que hay que leer el código de otro modo. Cuando el recorrido queda oculto en una llamada de biblioteca, no ves en qué orden ni cuántas veces se ejecutan las funciones de devolución de llamada (*callback*). Tampoco ves si el recorrido se detiene antes de terminar. Eso importa cuando la función de devolución de llamada tiene un efecto. `reduce` no puede detenerse antes, pero `some` sí. El `map` perezoso de un iterador procesa un valor a la vez. El `map` de un arreglo termina cada etapa antes de que empiece la siguiente ([`javascript-weird`](../../src/javascript-weird/README.md) muestra ambos órdenes).
+El precio es que hay que leer el código de otro modo. Cuando el recorrido queda oculto en una llamada de biblioteca, no ves en qué orden ni cuántas veces se ejecutan las retrollamadas (*callback*). Tampoco ves si el recorrido se detiene antes de terminar. Eso importa cuando la retrollamada tiene un efecto. `reduce` no puede detenerse antes, pero `some` sí. El `map` perezoso de un iterador procesa un valor a la vez. El `map` de un arreglo termina cada etapa antes de que empiece la siguiente ([`javascript-weird`](../../src/javascript-weird/README.md) muestra ambos órdenes).
 
-- **Úsalas cuando:** el trabajo de cada elemento sea independiente del recorrido o quieras reutilizar un recorrido con muchas funciones de devolución de llamada.
-- **Evítalas cuando:** la función de devolución de llamada tenga efectos ocultos y el orden importe. Anota el orden o usa un bucle sencillo y explica por qué.
+- **Úsalas cuando:** el trabajo de cada elemento sea independiente del recorrido o quieras reutilizar un recorrido con muchas retrollamadas.
+- **Evítalas cuando:** la retrollamada tenga efectos ocultos y el orden importe. Anota el orden o usa un bucle sencillo y explica por qué.
 
 **Lee más:**
 

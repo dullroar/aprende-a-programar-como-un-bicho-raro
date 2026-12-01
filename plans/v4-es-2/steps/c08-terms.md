@@ -1,6 +1,6 @@
 ---
 id: c08-terms
-status: pending
+status: in_progress
 depends_on: [c07-lesson-headings]
 touches:
   - lessons/**
@@ -64,4 +64,21 @@ If you cannot finish, write "Resume notes" below. Keep the status `in_progress`.
 
 ## Resume notes
 
-(none)
+Status: the work of the step is done. The gate does not pass. The cause is outside this step.
+
+Done (2026-11-30):
+
+- Check E06 shows no F09 finding any more (callback, discipline, "tarjeta de horas", "solucionario", "sistema real de registro de horas"). The E06 findings that remain are F08, F16 and F17. They belong to later steps.
+- All edits went through the PO files. The Markdown was regenerated from them. The generated pages were rebuilt with `BOOK_LANG=es` and `lessons/book/build.py --generate`.
+- The callback term is "retrollamada" (decision D3). The first use in a file has "(*callback*)" where it had none. Most files already had the gloss.
+- The discipline is "informática" (decision D9). This includes `opener_title`, `concepts_of` and `index_intro` in `lessons/book/locale/es.yaml`.
+- The heading of `lessons/respuestas.md` is "Solucionario". The anchor in `translation/anchors.json` was changed by hand (two lines), because `anchors.py --generate` fails (see below).
+- Rule 10 of plan.md: the I7 finding on "en local" in the regex study guide was fixed ("localmente"). The I7 finding on "registro" in `lessons/exercises.md` is a false positive of the glossary term "entry". It has a waiver (EXC row in `translation/exception-register.jsonl`).
+- The Make word "meta" (target) in a few places was not changed. It is not a banned form.
+
+Why the gate fails (both causes exist at HEAD before this step):
+
+1. `tools/pathmap.py --check` fails. `TRADUCTORIO.md` and `TRANSLATING.md` are both tracked and have no row in `translation/path-names.es.yaml`. A row `TRANSLATING.md: TRADUCTORIO.md` gives a name collision. `verify --fast` runs this check as soon as a file under `lessons/book/locale/` changes, and this step must change `es.yaml`. A human must decide what to do with the two files. `anchors.py --generate` and `--check` fail for the same reason ("TRADUCTORIO.md: not in the English commit").
+2. The I23 check renders every Mermaid diagram whose text changed. This step changes the callback term inside diagrams. The renderer needs `npm ci` in `lessons/book/diagrams`. With `node_modules` in the tree, `pathmap --check` also lists the extra files as MISSING. I ran the full `verify --fast` with the renderer installed: every file check passed, and only `pathmap` failed. I then removed `node_modules`, `lessons/book/out` and `__pycache__` from the tree.
+
+Next action for an agent or the owner: decide the fate of `TRANSLATING.md` / `TRADUCTORIO.md` (outside the `touches` of this step). Then run `npm ci` in `lessons/book/diagrams`, run `python3 -I tools/verify.py --fast`, and remove `node_modules` and `lessons/book/out` again if `pathmap` needs a clean tree.

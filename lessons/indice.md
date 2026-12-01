@@ -2,7 +2,7 @@
 
 # Índice
 
-Tres índices, todos construidos con los metadatos al comienzo del README de cada entrada: los conceptos de ciencias de la computación, los lenguajes y las entradas mismas. En el PDF, un número de página sigue a cada enlace que apunta dentro del libro.
+Tres índices, todos construidos con los metadatos al comienzo del README de cada entrada: los conceptos de la informática, los lenguajes y las entradas mismas. En el PDF, un número de página sigue a cada enlace que apunta dentro del libro.
 
 ## Índice de conceptos
 
@@ -55,7 +55,6 @@ Tres índices, todos construidos con los metadatos al comienzo del README de cad
 **F**
 
 - [Flujo de control](informatica/03-flujo-de-control-y-continuaciones.md#flujo-de-control): [`apl-weird`](../src/apl-weird/README.md), [`awk`](../src/awk/README.md), [`awk-weird`](../src/awk-weird/README.md), [`cmake`](../src/cmake/README.md), [`cobol`](../src/cobol/README.md), [`cobol-weird`](../src/cobol-weird/README.md), [`find-gnu`](../src/find-gnu/README.md), [`find-posix`](../src/find-posix/README.md), [`forth`](../src/forth/README.md), [`forth-weird`](../src/forth-weird/README.md), [`GoChallenge1`](../src/GoChallenge1/README.md), [`haskell-weird`](../src/haskell-weird/README.md), [`JavaChallenge1`](../src/JavaChallenge1/README.md), [`javascript`](../src/javascript/README.md), [`javascript-events`](../src/javascript-events/README.md), [`LinqChallenge1`](../src/LinqChallenge1/README.md), [`lisp`](../src/lisp/README.md), [`lisp-weird`](../src/lisp-weird/README.md), [`make-gnu`](../src/make-gnu/README.md), [`ModernChallenge1`](../src/ModernChallenge1/README.md), [`tcl-weird`](../src/tcl-weird/README.md)
-- [Funciones de devolución de llamada](informatica/10-eventos-retrollamadas-y-flujo-de-control-reactivo.md#funciones-de-devolución-de-llamada): [`javascript`](../src/javascript/README.md), [`javascript-events`](../src/javascript-events/README.md), [`javascript-weird`](../src/javascript-weird/README.md), [`regex-pcre2`](../src/regex-pcre2/README.md), [`regex-pcre2grep`](../src/regex-pcre2grep/README.md) (analogía), [`tar-gnu-weird`](../src/tar-gnu-weird/README.md), [`tcl-weird`](../src/tcl-weird/README.md)
 - [Funciones de primera clase y de orden superior](informatica/04-evaluacion-y-demanda.md#funciones-de-primera-clase-y-de-orden-superior): [`haskell`](../src/haskell/README.md), [`javascript`](../src/javascript/README.md), [`javascript-weird`](../src/javascript-weird/README.md), [`LinqChallenge1`](../src/LinqChallenge1/README.md), [`RustChallenge1`](../src/RustChallenge1/README.md)
 - [Funtores y mapeo](informatica/04-evaluacion-y-demanda.md#funtores-y-mapeo): [`javascript-weird`](../src/javascript-weird/README.md), [`LinqChallenge1`](../src/LinqChallenge1/README.md) (analogía)
 
@@ -123,6 +122,7 @@ Tres índices, todos construidos con los metadatos al comienzo del README de cad
 - [Reproducibilidad y compilaciones deterministas](informatica/08-fugas-de-abstraccion-y-dependencia-de-la-implementacion.md#reproducibilidad-y-compilaciones-deterministas): [`javascript`](../src/javascript/README.md), [`javascript-events`](../src/javascript-events/README.md), [`javascript-weird`](../src/javascript-weird/README.md), [`tar-gnu`](../src/tar-gnu/README.md), [`tar-gnu-weird`](../src/tar-gnu-weird/README.md)
 - [Restricciones de integridad](informatica/07-efectos-errores-y-confirmacion.md#restricciones-de-integridad): [`cobol`](../src/cobol/README.md), [`find-gnu`](../src/find-gnu/README.md), [`find-posix`](../src/find-posix/README.md), [`javascript`](../src/javascript/README.md), [`javascript-events`](../src/javascript-events/README.md), [`regex-pcre2grep`](../src/regex-pcre2grep/README.md), [`tar-gnu`](../src/tar-gnu/README.md), [`tar-gnu-weird`](../src/tar-gnu-weird/README.md)
 - [Retroceso](informatica/07-efectos-errores-y-confirmacion.md#retroceso): [`regex-dotnet`](../src/regex-dotnet/README.md), [`regex-pcre2`](../src/regex-pcre2/README.md), [`regex-pcre2grep`](../src/regex-pcre2grep/README.md), [`regex-perl`](../src/regex-perl/README.md)
+- [Retrollamadas](informatica/10-eventos-retrollamadas-y-flujo-de-control-reactivo.md#retrollamadas): [`javascript`](../src/javascript/README.md), [`javascript-events`](../src/javascript-events/README.md), [`javascript-weird`](../src/javascript-weird/README.md), [`regex-pcre2`](../src/regex-pcre2/README.md), [`regex-pcre2grep`](../src/regex-pcre2grep/README.md) (analogía), [`tar-gnu-weird`](../src/tar-gnu-weird/README.md), [`tcl-weird`](../src/tcl-weird/README.md)
 - [Revisión de código](informatica/01-lectura-de-un-programa-adversarial.md#revisión-de-código): todas las entradas
 
 **S**
@@ -378,5 +378,5 @@ Guías escritas a mano para lectores avanzados: trazas de una ejecución fija, p
 - [Guía de estudio de lenguajes formales y máquinas raras](guias-de-estudio/conceptos/lenguajes-formales-y-maquinas-raras.md)
 - [Guía de estudio de efectos, errores y confirmación](guias-de-estudio/conceptos/efectos-errores-y-confirmacion.md)
 - [Guía de estudio de portabilidad, abstracción y costo](guias-de-estudio/conceptos/portabilidad-abstraccion-y-costo.md)
-- [Guía de estudio de eventos, funciones de devolución de llamada y control reactivo](guias-de-estudio/conceptos/eventos-retrollamadas-y-control-reactivo.md)
+- [Guía de estudio de eventos, retrollamadas y control reactivo](guias-de-estudio/conceptos/eventos-retrollamadas-y-control-reactivo.md)
 - [Guía de estudio de diseño comparado de máquinas](guias-de-estudio/conceptos/diseno-comparativo-de-maquinas.md)

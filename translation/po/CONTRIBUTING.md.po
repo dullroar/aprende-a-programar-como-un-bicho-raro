@@ -295,7 +295,7 @@ msgstr "La sección es exactamente esto y nada más (sin subencabezados):"
 #: CONTRIBUTING.md:115
 msgctxt "s-bf37367b2e0e-0057"
 msgid "**Pick the diagram type that fits the machine.** ⟦CODE_0001⟧ for branches and loops, ⟦CODE_0002⟧ for callbacks, dispatch and who-calls-whom, ⟦CODE_0003⟧ for a state that changes (a ⟦CODE_0004⟧ target, a parse pointer), a flowchart of data and demand for lazy evaluation. Do not draw a ⟦CODE_0005⟧ loop for a program that has none. The build accepts any diagram family that Mermaid can render."
-msgstr "**Elige el tipo de diagrama que encaje con la máquina.** ⟦CODE_0001⟧ para ramas y bucles, ⟦CODE_0002⟧ para funciones de devolución de llamada (*callbacks*: funciones que entregas para que otro código las llame después), despacho y quién llama a quién, ⟦CODE_0003⟧ para un estado que cambia (un destino de ⟦CODE_0004⟧, un puntero de análisis) y un diagrama de flujo de datos y demanda para la evaluación perezosa. No dibujes un bucle ⟦CODE_0005⟧ para un programa que no lo tiene. La compilación acepta cualquier familia de diagramas que Mermaid pueda dibujar."
+msgstr "**Elige el tipo de diagrama que encaje con la máquina.** ⟦CODE_0001⟧ para ramas y bucles, ⟦CODE_0002⟧ para retrollamadas (*callbacks*: funciones que entregas para que otro código las llame después), despacho y quién llama a quién, ⟦CODE_0003⟧ para un estado que cambia (un destino de ⟦CODE_0004⟧, un puntero de análisis) y un diagrama de flujo de datos y demanda para la evaluación perezosa. No dibujes un bucle ⟦CODE_0005⟧ para un programa que no lo tiene. La compilación acepta cualquier familia de diagramas que Mermaid pueda dibujar."
 
 #: CONTRIBUTING.md:116
 msgctxt "s-0ab83ba60407-0058"

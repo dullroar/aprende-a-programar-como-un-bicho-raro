@@ -245,7 +245,7 @@ msgstr "⟦SEP_0007⟧ El front matter YAML al principio de cada ⟦CODE_0001⟧
 #: lessons/book/README.md:113
 msgctxt "s-227e5f486b39-0047"
 msgid "⟦SEP_0007⟧ [⟦CODE_0001⟧](⟦DEST_0002⟧): one file per computer-science concept (⟦CODE_0003⟧, ⟦CODE_0004⟧, ⟦CODE_0005⟧, then the prose) ⟦SEP_0008⟧ A section in a chapter of ⟦CODE_0006⟧. The file name is the **tag** that entries use ⟦SEP_0009⟧"
-msgstr "⟦SEP_0007⟧ [⟦CODE_0001⟧](⟦DEST_0002⟧): un archivo por concepto de ciencias de la computación (⟦CODE_0003⟧, ⟦CODE_0004⟧, ⟦CODE_0005⟧ y luego la prosa) ⟦SEP_0008⟧ Una sección de un capítulo de ⟦CODE_0006⟧. El nombre del archivo es la **etiqueta** que usan las entradas ⟦SEP_0009⟧"
+msgstr "⟦SEP_0007⟧ [⟦CODE_0001⟧](⟦DEST_0002⟧): un archivo por concepto de informática (⟦CODE_0003⟧, ⟦CODE_0004⟧, ⟦CODE_0005⟧ y luego la prosa) ⟦SEP_0008⟧ Una sección de un capítulo de ⟦CODE_0006⟧. El nombre del archivo es la **etiqueta** que usan las entradas ⟦SEP_0009⟧"
 
 #: lessons/book/README.md:114
 msgctxt "s-23090fe9f86e-0048"
@@ -255,7 +255,7 @@ msgstr "⟦SEP_0003⟧ [⟦CODE_0001⟧](⟦DEST_0002⟧): un archivo por cada p
 #: lessons/book/README.md:115
 msgctxt "s-217a2c36c920-0049"
 msgid "⟦SEP_0005⟧ [⟦CODE_0001⟧](⟦DEST_0002⟧) and [⟦CODE_0003⟧](⟦DEST_0004⟧) ⟦SEP_0006⟧ The chapter introductions and the opener of the \"By computer science concept\" part ⟦SEP_0007⟧"
-msgstr "⟦SEP_0005⟧ [⟦CODE_0001⟧](⟦DEST_0002⟧) y [⟦CODE_0003⟧](⟦DEST_0004⟧) ⟦SEP_0006⟧ Las introducciones de los capítulos y la apertura de la parte \"Por concepto de ciencias de la computación\" ⟦SEP_0007⟧"
+msgstr "⟦SEP_0005⟧ [⟦CODE_0001⟧](⟦DEST_0002⟧) y [⟦CODE_0003⟧](⟦DEST_0004⟧) ⟦SEP_0006⟧ Las introducciones de los capítulos y la apertura de la parte \"Por concepto de informática\" ⟦SEP_0007⟧"
 
 #: lessons/book/README.md:116
 msgctxt "s-404f7c90f674-0050"
