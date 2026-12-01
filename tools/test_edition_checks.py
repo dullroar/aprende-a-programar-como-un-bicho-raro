@@ -32,9 +32,12 @@ class EditionChecksTest(unittest.TestCase):
         failures = run("E15", "fail")
         self.assertEqual(sorted(f[2] for f in failures), [3, 5])
 
-    def test_list_has_15_checks(self):
+    def test_e16_english_question_in_text_block(self):
+        self.assertEqual([f[2] for f in run("E16", "fail")], [6])
+
+    def test_list_has_16_checks(self):
         ids = [cid for cid, _ in edition_checks.CHECKS]
-        self.assertEqual(ids, ["E%02d" % n for n in range(1, 16)])
+        self.assertEqual(ids, ["E%02d" % n for n in range(1, 17)])
         self.assertEqual(set(ids), set(edition_checks.FUNCS))
 
     def test_fixtures_exist(self):

@@ -24,5 +24,12 @@
   "<- turn 3: card 2": "<- turno 3: tarjeta 2",
   "<- turn 4: card 3 (57 hours)": "<- turno 4: tarjeta 3 (57 horas)",
   "// `n` lives on, inside the returned function": "// n sigue vivo dentro de la función devuelta",
-  "<- kept": "<- se conserva"
+  "<- kept": "<- se conserva",
+  "Where is the program?": "¿Dónde está el programa?",
+  "Where is the state?": "¿Dónde está el estado?",
+  "What repeats?": "¿Qué se repite?",
+  "What advances the next step?": "¿Qué hace avanzar el paso siguiente?",
+  "What makes a decision?": "¿Qué toma una decisión?",
+  "What commits effects?": "¿Qué confirma los efectos?",
+  "What evidence proves the claim?": "¿Qué evidencia respalda la afirmación?"
 }

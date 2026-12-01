@@ -24,13 +24,13 @@ Cuando termines, deberías poder:
 **La hoja de trabajo.**
 
 ```text
-Where is the program?
-Where is the state?
-What repeats?
-What advances the next step?
-What makes a decision?
-What commits effects?
-What evidence proves the claim?
+¿Dónde está el programa?
+¿Dónde está el estado?
+¿Qué se repite?
+¿Qué hace avanzar el paso siguiente?
+¿Qué toma una decisión?
+¿Qué confirma los efectos?
+¿Qué evidencia respalda la afirmación?
 ```
 
 **Vocabulario.**
