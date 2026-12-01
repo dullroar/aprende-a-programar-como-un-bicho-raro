@@ -415,6 +415,16 @@ class CategoryWords(unittest.TestCase):
         want = '```mermaid\nstateDiagram-v2\n    accDescr: Empieza como Reuniones y sigue con Programación.\n    state "Reuniones" as M\n```\n'
         self.assertEqual(ap.localize_category_words(text), want)
 
+    def test_indented_and_space_padded_rows_in_fence(self):
+        text = "```text\nMeetings   15   15\nCoding     19   34\n   Debugging\t12\n  Learning  7  7\nMeetings 15 and Coding 1\n```\n"
+        want = "```text\nReuniones   15   15\nProgramación     19   34\n   Depuración\t12\n  Aprendizaje  7  7\nMeetings 15 and Coding 1\n```\n"
+        self.assertEqual(ap.localize_category_rows(text), want)
+
+    def test_mermaid_node_label_in_quotes(self):
+        text = '```mermaid\nflowchart LR\n    C1["destino: Meetings"] -->|"ALTER"| C2["destino: Coding"]\n    Meetings --> Coding\n```\n'
+        want = '```mermaid\nflowchart LR\n    C1["destino: Reuniones"] -->|"ALTER"| C2["destino: Programación"]\n    Meetings --> Coding\n```\n'
+        self.assertEqual(ap.localize_category_words(text), want)
+
     def test_mermaid_other_lines_and_plain_fences_stay(self):
         """Negative case: only accDescr and state labels change; edges, comments and non-mermaid fences stay."""
         text = '```mermaid\nflowchart TD\n    Meetings --> Coding\n    %% Debugging\n```\n```text\naccDescr: Meetings\nstate "Coding"\n```\n'

@@ -31,3 +31,5 @@ lessons/intro.md
 lessons/languages/apl.md
 lessons/languages/awk.md
 lessons/languages/m4.md
+lessons/patterns.md
+lessons/answers-key.md

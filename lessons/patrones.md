@@ -69,7 +69,7 @@ La forma común: *describe la respuesta completa y di cuánto quieres de ella.* 
 ```mermaid
 flowchart LR
     accTitle: Un contador de programa puede codificarse en un destino de salto, en la posición de un analizador sintáctico o en archivos externos
-    accDescr: Tres pistas paralelas pequeñas, y cada una responde a dónde sigue. En COBOL, el destino de salto NEXT-CARD nombra Meetings, ALTER lo reescribe y el destino pasa a nombrar Coding. En Forth, la posición de análisis del intérprete, llamada to-in, apunta aquí, el programa la mueve hacia atrás y las palabras se leen otra vez. En GNU Make existen makefiles y archivos de estado, Make rehace un makefile y luego se reinicia con MAKE_RESTARTS aumentado.
+    accDescr: Tres pistas paralelas pequeñas, y cada una responde a dónde sigue. En COBOL, el destino de salto NEXT-CARD nombra Reuniones, ALTER lo reescribe y el destino pasa a nombrar Programación. En Forth, la posición de análisis del intérprete, llamada to-in, apunta aquí, el programa la mueve hacia atrás y las palabras se leen otra vez. En GNU Make existen makefiles y archivos de estado, Make rehace un makefile y luego se reinicia con MAKE_RESTARTS aumentado.
     subgraph MAKE["¿Dónde sigue? Estado externo de compilación (Make)"]
         direction LR
         M1["makefile y archivos de estado"] --> M2["rehacer un makefile"] --> M3["Make se reinicia: MAKE_RESTARTS aumenta"]
@@ -80,7 +80,7 @@ flowchart LR
     end
     subgraph COBOL["¿Dónde sigue? Destino de rama mutable (COBOL)"]
         direction LR
-        C1["destino de NEXT-CARD: Meetings"] -->|"ALTER"| C2["destino de NEXT-CARD: Coding"]
+        C1["destino de NEXT-CARD: Reuniones"] -->|"ALTER"| C2["destino de NEXT-CARD: Programación"]
     end
 ```
 
@@ -177,7 +177,7 @@ LINQ, Haskell y XAML ponen un efecto dentro de algo que parece una descripción 
 | Un valor de retorno corta una cadena de métodos (`or`) | [Lisp raro](lenguajes/lisp.md#combinación-de-métodos-como-flujo-de-control) |
 | Un patrón deja de coincidir y un `exit` termina el bucle | [AWK raro](lenguajes/awk.md#registros-a-partir-de-un-flujo-de-bytes-aleatorios-awk-weird) |
 | Un `INSERT ... SELECT ... WHERE` que no selecciona nada termina un disparador recursivo | [Tcl raro](lenguajes/tcl.md#sqlite-como-programa) |
-| Una guarda ausente no falla: cuenta una tarjeta fantasma (`RT` vacío) o ninguna tarjeta (mawk) | [AWK raro](lenguajes/awk.md#haz-esto-en-producción-y-estás-despedido) |
+| Una guarda ausente no falla: cuenta una tarjeta fantasma (`RT` vacío) o ninguna tarjeta (mawk) | [AWK raro](lenguajes/awk.md#haz-esto-en-producción-y-te-despiden) |
 | Un código de fallo inesperado *no* es "sin coincidencia" a propósito (`PCRE2_ERROR_CALLOUT`, no `-1`) | [PCRE2](lenguajes/regex.md#pcre2-los-callouts-como-conjunto-de-instrucciones) |
 
 Fíjate en que **`CHECK(demo_only=1)` aparece en casi todas las entradas**: una tabla que hace irrepresentable una fila que no sea de demostración, y que cada `check.sh` intenta violar. Eso es manejo de errores usado como *garantía* y no como flujo de control, y es un patrón que vale la pena conservar.
