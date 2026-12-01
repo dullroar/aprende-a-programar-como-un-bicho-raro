@@ -75,3 +75,9 @@
   text: "Esta entrada imprime las categorías en inglés."
   decision: d11-frozen-categories
   reason: The PCRE2 entry is a frozen family and prints the English card categories. The pattern above shows them as they are. Decision D11 asks for one note in each chapter.
+- id: course-plan-definitions
+  file: docs/curriculum.md
+  after: s-81a51588d581-0078
+  text: "Una clausura (*closure*) es una función que conserva las variables del lugar donde se creó. Una retrollamada (*callback*) es una función que otro componente invoca cuando corresponde, por ejemplo al emitir un evento."
+  decision: c15-course-plan
+  reason: The two definitions leave the table cells of weeks 9 and 10 and stand in one sentence under the table.

@@ -1,8 +1,8 @@
-# Plan de estudios
+# Programa del curso
 
 Un curso de 16 semanas basado en *¡Aprende a programar como un bicho raro!*
 
-Este plan de estudios convierte el repositorio en un semestre. Enseña informática mediante un recorrido por lenguajes e implementaciones. La mayoría son antiguos, extraños o ambas cosas. Las ideas son el tema. Los lenguajes son la evidencia.
+Este programa convierte el repositorio en un semestre. Enseña informática mediante un recorrido por lenguajes e implementaciones. La mayoría son antiguos, extraños o ambas cosas. Las ideas son el tema. Los lenguajes son la evidencia.
 
 **BICHO** significa **Bicho raro, Impulso, Camino indirecto, Huellas y Octetos**. La B es recursiva. Es la de Bicho raro: el bicho aparece hasta en su propio nombre. Las cinco letras también dan al curso sus cinco fases.
 
@@ -17,7 +17,7 @@ Necesitas un lenguaje que conozcas bien, un intérprete de comandos (*shell*) y 
 ## Lo que podrás hacer
 
 1. Identificar la máquina dentro de un programa: lo que se repite, dónde vive el estado, lo que hace avanzar el paso siguiente, qué lo detiene y qué confirma.
-2. Leer un programa desconocido y hacer una lista de lo que puede causar antes de ejecutarlo.
+2. Leer un programa desconocido y hacer una lista de los efectos que puede causar antes de ejecutarlo.
 3. Predecir una traza y luego poner a prueba la predicción con una ejecución.
 4. Clasificar una afirmación con una de estas etiquetas: **garantizado**, **permitido por la implementación** o **aprovechado por accidente**, y dar la evidencia.
 5. Resolver un problema bajo una restricción y comparar los diseños por algo más que el número de líneas.
@@ -31,7 +31,7 @@ El curso sigue las reglas que enseña. No usa una variable como contador. La fas
 ```mermaid
 flowchart TD
     accTitle: El semestre como un algoritmo BICHO
-    accDescr: Un diagrama de flujo. El curso empieza con el puntero de fase en B, Bicho raro. Un recuadro alrededor de las cinco fases indica que cada semana repite un ciclo: identifica la máquina, traza una ejecución, predice, ejecuta y prueba. Dentro del recuadro, el puntero pasa de B a I, a C, a H y a O. B cubre las semanas 1 y 2. I (Impulso) cubre las semanas de 3 a 6. C (Camino indirecto) cubre las semanas de 7 a 10. H (Huellas) cubre las semanas de 11 a 13. O (Octetos) cubre las semanas 14 y 15. Después de O, la semana 16 es una decisión que pregunta si un desconocido puede reproducir tu afirmación a partir de tu evidencia. Si la respuesta es sí, el curso registra el resultado con un *commit* de Git y termina. Si la respuesta es no y esta fue la primera pasada, una flecha vuelve a B, y lees tu propio programa como lo haría un adversario. Si la respuesta es no después de la segunda pasada, el curso termina y indicas qué falta. Se permite como máximo una pasada más.
+    accDescr: Un diagrama de flujo. El curso empieza con el puntero de fase en B, Bicho raro. Un recuadro alrededor de las cinco fases indica que cada semana repite un ciclo: identifica la máquina, traza una ejecución, predice, ejecuta y demuestra. Dentro del recuadro, el puntero pasa de B a I, a C, a H y a O. B cubre las semanas 1 y 2. I (Impulso) cubre las semanas de 3 a 6. C (Camino indirecto) cubre las semanas de 7 a 10. H (Huellas) cubre las semanas de 11 a 13. O (Octetos) cubre las semanas 14 y 15. Después de O, la semana 16 es una decisión que pregunta si un desconocido puede reproducir tu afirmación a partir de tu evidencia. Si la respuesta es sí, el curso registra el resultado con un *commit* de Git y termina. Si la respuesta es no y esta fue la primera pasada, una flecha vuelve a B, y lees tu propio programa como lo haría un adversario. Si la respuesta es no después de la segunda pasada, el curso termina y indicas qué falta. Se permite como máximo una pasada más.
     S(["Inicio: fase = B"]) --> W
     subgraph weeks["Cada semana: identifica, traza, predice, ejecuta, demuestra"]
         W["B: Bicho raro, semanas 1 a 2<br/>¿Qué puede causar el programa?"] --> E["I: Impulso, semanas 3 a 6<br/>¿Qué lo hace avanzar?"] --> I["C: Camino indirecto, semanas 7 a 10<br/>¿Quién demanda el trabajo?"] --> R["H: Huellas, semanas 11 a 13<br/>¿Qué sobrevive al fallo?"] --> D["O: Octetos, semanas 14 a 15<br/>¿Cuándo es el código solo datos?"]
@@ -55,7 +55,7 @@ Una semana tiene los mismos cuatro pasos. Vienen de las [guías de estudio](../l
 3. **Predice y luego ejecuta.** Escribe tu predicción en el archivo de la bitácora de predicciones y regístrala con un *commit* de Git, un punto fijo en el historial del proyecto. Luego ejecuta el ejercicio verificado en el entorno aislado. El *commit* fija tu predicción antes de la ejecución. Anota el identificador del *commit* en el registro de la ejecución para unir ambos. Compara la predicción con lo observado.
 4. **Demuestra.** Responde la pregunta de evidencia de la guía. Una afirmación necesita una prueba que pueda fallar.
 
-Todos los programas usan datos ficticios marcados con **DEMO ONLY**. Lee primero el código fuente. Ejecútalo solo en el entorno aislado. Consulta [Ejecutar cosas con seguridad](../lessons/exercises.md#ejecutar-con-seguridad).
+Todos los programas usan datos ficticios marcados con **DEMO ONLY**. Lee primero el código fuente. Ejecútalo solo en el entorno aislado. Consulta [Ejecutar con seguridad](../lessons/exercises.md#ejecutar-con-seguridad).
 
 ### Cuánto debes hacer
 
@@ -92,7 +92,7 @@ Cada semana, añade una entrada a la bitácora de predicciones. Usa las mismas c
 
 ## Semana a semana
 
-Los enlaces llevan a los capítulos del libro, a las guías de estudio y a los ejercicios. Este plan de estudios no cambia ninguno de ellos. Los números de capítulo son los del libro impreso, donde la introducción es el capítulo 1. La primera guía en negrita es la obligatoria.
+Los enlaces llevan a los capítulos del libro, a las guías de estudio y a los ejercicios. Este programa no cambia ninguno de ellos. Los números de capítulo son los del libro impreso, donde la introducción es el capítulo 1. La primera guía en negrita es la obligatoria.
 
 | Semana | Pregunta | Lee | Haz |
 | --- | --- | --- | --- |
@@ -107,8 +107,8 @@ Los enlaces llevan a los capítulos del libro, a las guías de estudio y a los e
 | | **C: Camino indirecto** | | |
 | 7 | ¿Quién demanda el trabajo? Haskell: pereza. | [Cap. 7](../lessons/informatica/04-evaluacion-y-demanda.md), **[guía de la demanda](../lessons/guias-de-estudio/conceptos/evaluacion-demanda-y-pereza.md)**, [guía de Haskell](../lessons/guias-de-estudio/lenguajes/haskell.md) | [B2](../lessons/exercises.md#b2-haskell-rompe-la-pereza-verificado) |
 | 8 | ¿Pueden las reglas de despacho ser un bucle? Lisp. **Examen parcial.** | **[guía de Lisp](../lessons/guias-de-estudio/lenguajes/common-lisp.md)** | [B10](../lessons/exercises.md#b10-lisp-cambia-la-combinación-de-métodos-verificado) |
-| 9 | ¿Qué recuerda una clausura (*closure*: función que conserva las variables del lugar donde se creó)? JavaScript. | **[guía de JavaScript](../lessons/guias-de-estudio/lenguajes/javascript.md)** | [B20](../lessons/exercises.md#b20-javascript-lee-las-cláusulas-mueve-el-límite-y-haz-fallar-la-comprobación-de-estructura-verificado), [B21](../lessons/exercises.md#b21-javascript-más-raro-mueve-la-regla-de-parada-a-una-clausura-closure-y-observa-la-demanda-verificado) |
-| 10 | ¿De quién es el siguiente turno? Eventos y retrollamadas (*callbacks*: funciones que otro componente invoca cuando corresponde, por ejemplo al emitir un evento). | [Cap. 13](../lessons/informatica/10-eventos-retrollamadas-y-flujo-de-control-reactivo.md), **[guía de eventos](../lessons/guias-de-estudio/conceptos/eventos-retrollamadas-y-control-reactivo.md)** | [B22](../lessons/exercises.md#b22-javascript-dirigido-por-eventos-predice-la-traza-y-luego-elimina-el-límite-verificado) |
+| 9 | ¿Qué recuerda una clausura? JavaScript. | **[guía de JavaScript](../lessons/guias-de-estudio/lenguajes/javascript.md)** | [B20](../lessons/exercises.md#b20-javascript-lee-las-cláusulas-mueve-el-límite-y-haz-fallar-la-comprobación-de-estructura-verificado), [B21](../lessons/exercises.md#b21-javascript-más-raro-mueve-la-regla-de-parada-a-una-clausura-closure-y-observa-la-demanda-verificado) |
+| 10 | ¿De quién es el siguiente turno? Eventos y retrollamadas. | [Cap. 13](../lessons/informatica/10-eventos-retrollamadas-y-flujo-de-control-reactivo.md), **[guía de eventos](../lessons/guias-de-estudio/conceptos/eventos-retrollamadas-y-control-reactivo.md)** | [B22](../lessons/exercises.md#b22-javascript-dirigido-por-eventos-predice-la-traza-y-luego-elimina-el-límite-verificado) |
 | | **H: Huellas** | | |
 | 11 | ¿Qué se confirma de verdad? Efectos, errores y consultas. | [Cap. 10](../lessons/informatica/07-efectos-errores-y-confirmacion.md), **[guía de efectos](../lessons/guias-de-estudio/conceptos/efectos-errores-y-confirmacion.md)**, [guía de C# y LINQ](../lessons/guias-de-estudio/lenguajes/csharp-linq-xaml-y-adaptaciones.md) | [B7](../lessons/exercises.md#b7-linq-enumera-dos-veces-verificado) |
 | 12 | ¿Qué sobrevive a una coincidencia fallida? Regex y sed. | **[guía de regex y sed](../lessons/guias-de-estudio/lenguajes/motores-de-regex-y-sed.md)** | [B8](../lessons/exercises.md#b8-regex-qué-sobrevive-a-una-coincidencia-fallida-verificado), [B9](../lessons/exercises.md#b9-sed-observa-un-cálculo-verificado) |
@@ -116,7 +116,9 @@ Los enlaces llevan a los capítulos del libro, a las guías de estudio y a los e
 | | **O: Octetos** | | |
 | 14 | ¿Cuándo es una notación una máquina? Lenguajes formales y m4. | [Cap. 8](../lessons/informatica/05-lenguajes-formales-como-sustratos-de-computacion.md), **[guía de lenguajes formales](../lessons/guias-de-estudio/conceptos/lenguajes-formales-y-maquinas-raras.md)**, [guía de m4](../lessons/guias-de-estudio/lenguajes/m4.md) | [B11](../lessons/exercises.md#b11-m4-cita-la-recursión-verificado) |
 | 15 | ¿Cuándo son los datos un programa? Tcl y tar. | Cap. 12, solo las secciones 12.11 y 12.12: [dónde vive el programa](../lessons/informatica/09-casos-de-estudio-comparativos.md#dónde-vive-el-programa-y-qué-hace-que-se-ejecute-el-siguiente-paso) y [ponerlo por escrito](../lessons/informatica/09-casos-de-estudio-comparativos.md#cómo-se-escribe-un-programa-se-vuelve-a-leer-y-se-ejecuta), **[guía de Tcl](../lessons/guias-de-estudio/lenguajes/tcl.md)**, [guía de tar](../lessons/guias-de-estudio/lenguajes/tar.md) | [B12](../lessons/exercises.md#b12-tcl-edita-el-programa-en-la-base-de-datos-verificado), [B16](../lessons/exercises.md#b16-tar-lee-el-programa-y-luego-ejecútalo-verificado) |
-| 16 | ¿Puede un desconocido reproducir tu afirmación? Proyecto final. | **[guía comparativa](../lessons/guias-de-estudio/conceptos/diseno-comparativo-de-maquinas.md)** | Uno de [D](../lessons/exercises.md#d-adapta-el-reto-verificado-respuesta-de-referencia-en-awk) o [F1](../lessons/exercises.md#f1-prueba-una-afirmación-de-tu-elección) |
+| 16 | ¿Puede un desconocido reproducir tu afirmación? Proyecto final. | **[guía comparativa](../lessons/guias-de-estudio/conceptos/diseno-comparativo-de-maquinas.md)** | [D](../lessons/exercises.md#d-adapta-el-reto-verificado-respuesta-de-referencia-en-awk) o [F1](../lessons/exercises.md#f1-prueba-una-afirmación-de-tu-elección), a elección |
+
+Una clausura (*closure*) es una función que conserva las variables del lugar donde se creó. Una retrollamada (*callback*) es una función que otro componente invoca cuando corresponde, por ejemplo al emitir un evento.
 
 ## Lenguajes antiguos, problemas reales
 
@@ -183,19 +185,19 @@ La seguridad no es una unidad aparte. Recorre todo el curso. Cada fila de abajo 
 
 ### Rúbrica
 
-Asigna de 0 a 2 puntos a cada dimensión: 0 si falta, 1 si está incompleta y 2 si está completa. La última columna indica dónde se aplica cada dimensión. L es la bitácora de predicciones, C es el proyecto final y P es la revisión por pares.
+Asigna de 0 a 2 puntos a cada dimensión: 0 si falta, 1 si está incompleta y 2 si está completa. La última columna indica dónde se aplica cada dimensión. B es la bitácora de predicciones, F es el proyecto final y P es la revisión por pares.
 
 | Dimensión | Una puntuación de 2 requiere | Se usa en |
 | --- | --- | --- |
-| Traza y predicción | Una traza a mano y una predicción registrada antes de la ejecución. El informe indica dónde difirió la ejecución. | L, C |
-| Evidencia | Cada afirmación cita un comando o una línea de código fuente. Un control negativo muestra que la afirmación puede fallar. | L, C, P |
-| Grado de garantía | Garantizado, permitido por la implementación o aprovechado por accidente, con la especificación o la implementación nombrada. | L, C, P |
-| Mecanismo | Las cinco preguntas tienen respuesta: qué hace de bucle, qué hace de estado, qué hace de reloj, qué hace de decisión y qué hace de confirmación. | L, C |
-| Reproducibilidad | Una persona ajena puede seguir los pasos y obtener el mismo resultado. Las versiones y las entradas de datos están fijadas. | C, P |
-| Ventajas y desventajas | El informe dice qué costo tiene el diseño y cuándo evitarlo. Compara por algo más que el número de líneas. | C |
-| Seguridad | Primero se leyó el código fuente. Todas las ejecuciones se hicieron en el entorno aislado, con datos marcados con DEMO ONLY. | L, C, P |
+| Traza y predicción | Una traza a mano y una predicción registrada antes de la ejecución. El informe indica dónde difirió la ejecución. | B, F |
+| Evidencia | Cada afirmación cita un comando o una línea de código fuente. Un control negativo muestra que la afirmación puede fallar. | B, F, P |
+| Grado de garantía | Garantizado, permitido por la implementación o aprovechado por accidente, con la especificación o la implementación nombrada. | B, F, P |
+| Mecanismo | Las cinco preguntas tienen respuesta: qué hace de bucle, qué hace de estado, qué hace de reloj, qué hace de decisión y qué hace de confirmación. | B, F |
+| Reproducibilidad | Una persona ajena puede seguir los pasos y obtener el mismo resultado. Las versiones y las entradas de datos están fijadas. | F, P |
+| Ventajas y desventajas | El informe dice qué costo tiene el diseño y cuándo evitarlo. Compara por algo más que el número de líneas. | F |
+| Seguridad | Primero se leyó el código fuente. Todas las ejecuciones se hicieron en el entorno aislado, con datos marcados con DEMO ONLY. | B, F, P |
 
-La bitácora de predicciones usa las cuatro dimensiones marcadas con L, de hasta 2 puntos cada una, así que una entrada vale hasta 8 puntos. El proyecto final usa las siete dimensiones. La revisión por pares se califica según el informe del revisor, con las dimensiones marcadas con P. El informe también nombra una cosa que el programa del compañero de clase puede causar y que el autor no indicó.
+La bitácora de predicciones usa las cuatro dimensiones marcadas con B, de hasta 2 puntos cada una, así que una entrada vale hasta 8 puntos. El proyecto final usa las siete dimensiones. La revisión por pares se califica según el informe del revisor, con las dimensiones marcadas con P. El informe también nombra una cosa que el programa del compañero de clase puede causar y que el autor no indicó.
 
 Los lectores autodidactas pueden mantener el mismo orden y prescindir de las ponderaciones. Sustituye la revisión por pares: comparte tu programa con una persona o publícalo en un foro. Pide que encuentren lo que tu programa puede causar.
 

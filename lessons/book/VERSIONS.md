@@ -8,9 +8,9 @@ Objetivos declarados, resultados para cada capítulo y lección, un eje de segur
 
 La edición en español sigue la edición inglesa v5 en el commit fijado en `translation/source.json`.
 
-- **Los objetivos y un mapa de los tres documentos.** La introducción declara ahora los tres objetivos del libro: un panorama de la informática, el hábito de leer un programa como lo haría un adversario y pensar sin las restricciones habituales. Una tabla muestra los tres documentos (el libro, las guías de estudio y el plan de estudios) y cómo usar cada uno.
+- **Los objetivos y un mapa de los tres documentos.** La introducción declara ahora los tres objetivos del libro: un panorama de la informática, el hábito de leer un programa como lo haría un adversario y pensar sin las restricciones habituales. Una tabla muestra los tres documentos (el libro, las guías de estudio y el programa del curso) y cómo usar cada uno.
 - **Resultados de cada capítulo y lección.** Cada capítulo y cada lección de lenguaje cierra su apertura con tres resultados: "Al terminar este capítulo, podrás:". Algunos están marcados como habilidades de seguridad.
-- **Un eje de seguridad y una ruta de posgrado en el plan de estudios.** El plan de estudios nombra el eje de seguridad a lo largo de sus semanas y añade una ruta de posgrado con lecturas (Trojan Source, Dijkstra, Hughes, Gray y los trabajos de LangSec).
+- **Un eje de seguridad y una ruta de posgrado en el programa del curso.** El programa nombra el eje de seguridad a lo largo de sus semanas y añade una ruta de posgrado con lecturas (Trojan Source, Dijkstra, Hughes, Gray y los trabajos de LangSec).
 - **Correcciones de la traducción al español.** Quienes revisaron la edición en español encontraron errores en los README de las entradas, las páginas de conceptos, las páginas de lecciones y las guías de estudio. Se corrigieron en el texto fuente en inglés. Entre las correcciones están los textos de Java, Kotlin, C#, LINQ, Forth, Tcl, PCRE2 y APL, los conceptos de bucle de eventos y de monoide, y varias tablas de las guías de estudio.
 
 ## v4
