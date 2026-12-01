@@ -122,15 +122,15 @@ Las tres estrategias que no son de evaluación inmediata fallan de forma distint
 | Comportamiento | Etiqueta | Por qué |
 | --- | --- | --- |
 | `span` y `take` leen de una lista solo lo que deben | **garantizado** | La semántica no estricta de Haskell. |
-| Un valor perezoso se fuerza como máximo una vez | **garantizado** (compartición) | La semántica habitual de llamada por necesidad; GHC la implementa, y el informe del lenguaje deja cierta libertad. |
+| Un valor perezoso se fuerza como máximo una vez | **permitido por la implementación** (compartición) | La semántica habitual de llamada por necesidad; GHC la implementa, y el informe del lenguaje deja cierta libertad. |
 | `unsafeInterleaveIO` difiere su acción hasta que se pide el resultado | **garantizado** | Está documentado, y es "unsafe" por lo que no promete. |
 | Dónde cae ese efecto respecto a efectos no relacionados | **permitido por la implementación** | El programa es correcto por la dependencia de datos. |
 | El `Select` de LINQ to Objects en B7 difiere su proyección y otra enumeración repite el trabajo | **garantizado** para la canalización mostrada | B7 ejecuta el efecto cero veces al construir y tres veces por enumeración completa. El `Sum()` terminal enumera de inmediato en la condición de C#. |
-| `reduce` no puede detenerse antes | **garantizado** | Visita todos los elementos. |
+| `reduce` visita todos los elementos a menos que una excepción lo detenga | **garantizado** | No tiene `break`. |
 | `emit()` es síncrono y `setImmediate` es un turno posterior | **garantizado** | Comportamiento documentado de Node.js. |
 | El `or` de Lisp se detiene en el primer método verdadero | **garantizado** | Combinación de métodos estándar. |
 | El `AND` de CMake evalúa los dos operandos | **aprovechado por accidente** | Observado; hasta donde la guía pudo encontrar, la documentación no lo promete y el programa lo necesita. |
-| m4 expande los argumentos antes de la llamada | **garantizado** | Está documentado. Es la regla de parada. |
+| m4 expande los argumentos sin comillas antes de la llamada | **garantizado** | Está documentado. Es la regla de parada. |
 
 **Costos que hay que declarar.**
 

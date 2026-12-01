@@ -27,6 +27,12 @@ flowchart TB
 
 Los valores del 1 al 5 son solo una muestra. La llamada por necesidad de Haskell *recuerda* un valor evaluado. En cambio, una canalización enumerable diferida suele recalcularlo cada vez que la enumeras. APL suele evaluar un arreglo entero, así que se parece más a la fila de evaluación inmediata. La imagen compara estrategias sin reproducir la traza exacta de ninguna entrada.
 
+**Al terminar este capítulo, podrás:**
+
+- Predecir cuánto de una secuencia se calcula con evaluación inmediata, perezosa y diferida cuando el consumidor pide solo un prefijo.
+- Explicar por qué `reduce` no puede detenerse antes, y qué hace en su lugar un cortocircuito o un plegado perezoso.
+- Explicar por qué, cuando una lista perezosa hace entrada y salida, leer la lista es lo que hace el trabajo.
+
 | Entrada | Nombre | Evaluación |
 | --- | --- | --- |
 | [`apl`](../../src/apl/README.md) | APL | eager |
@@ -274,7 +280,7 @@ El consumidor pide y el generador responde. Esto es *demanda* (*pull*): nada se 
 
 ## Transparencia referencial
 
-Una expresión es referencialmente transparente si puedes reemplazarla por su valor y el programa no cambia. `2 + 3` lo es. `readLine()` no lo es, porque da una respuesta distinta cada vez. Esta es la regla de las funciones *puras*: son fáciles de probar, guardar en caché, ejecutar en paralelo y reordenar. Los efectos rompen esta propiedad. De eso se trata [`haskell-weird`](../../src/haskell-weird/README.md): oculta la entrada de datos y la salida dentro de una lista que parece contener solo datos. Cuando se permita romper la regla, el código debe decirlo bien claro.
+Una expresión es referencialmente transparente si puedes reemplazarla por su valor y el programa no cambia. `2 + 3` lo es. `readLine()` no lo es, porque su resultado depende de una entrada externa, y reemplazar la llamada por un valor omitiría la lectura. Esta es la regla de las funciones *puras*: son fáciles de probar, guardar en caché, ejecutar en paralelo y reordenar. Los efectos rompen esta propiedad. De eso se trata [`haskell-weird`](../../src/haskell-weird/README.md): oculta la entrada de datos y la salida dentro de una lista que parece contener solo datos. Cuando se permita romper la regla, el código debe decirlo bien claro.
 
 ```mermaid
 flowchart LR
@@ -406,7 +412,7 @@ La evaluación perezosa también varía. `map` de Python y un `Select` de LINQ s
 
 Un **monoide** es un tipo con una operación de combinación *asociativa* y un valor *neutro*. Los enteros con `+` y `0` forman un monoide. También lo forman las cadenas de texto con la concatenación y `""`. Un **plegado** (también llamado `reduce` o `Aggregate`) reduce una lista a un solo valor. Parte de un valor inicial y combina los elementos uno por uno.
 
-Si la operación es asociativa, da igual cómo agrupes los elementos: `(a + b) + c = a + (b + c)`. Eso permite repartir un plegado entre hilos o reanudarlo desde un resultado parcial. Si hay un valor neutro, el plegado de una lista vacía tiene un resultado razonable: el valor inicial.
+Si la operación es asociativa, da igual cómo agrupes los elementos: `(a + b) + c = a + (b + c)`. Eso permite repartir un plegado entre hilos, si cada parte empieza desde el valor neutro y cualquier otro valor inicial se usa una sola vez. Si hay un valor neutro, el plegado de una lista vacía tiene un resultado razonable: el valor inicial.
 
 Un **barrido** (`scanl` en Haskell) es un plegado que conserva cada resultado parcial: `scanl (+) 0 [10,12,15]` es `[0,10,22,37]`. Un total acumulado es un barrido. [`haskell`](../../src/haskell/README.md) usa `scanl1` para obtener cada total acumulado de las horas de las tarjetas. Luego usa `span` para tomar tarjetas hasta la que hace que el total pase de 40. Un plegado solo da el último total y no puede indicar dónde detenerse. En JavaScript, `reduce` es un plegado. No puede detenerse antes por sí solo, porque debe recorrer todo el arreglo (no tiene `break`). Para detenerse hace falta `some`, `find`, un generador u otra herramienta. [`javascript-weird`](../../src/javascript-weird/README.md) muestra cada opción.
 

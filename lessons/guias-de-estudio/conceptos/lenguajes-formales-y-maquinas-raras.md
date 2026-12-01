@@ -35,7 +35,7 @@ Cuando termines, deberías poder:
 
 La [especificación del reto](../../introduccion.md#qué-hace-el-reto) pide tarjetas con una categoría y de 10 a 19 horas enteras. Las categorías se repiten en ciclo: `Meetings`, `Coding`, `Debugging` y `Learning`. Suma las horas de cada tarjeta al total acumulado. Detente cuando el total pasa de 40. Conserva la **primera tarjeta con la que el total pasa de 40**. Un total de exactamente 40 continúa. Cuatro tarjetas de 10 horas necesitan una quinta tarjeta, de la categoría `Meetings`. Las ejecuciones conformes tienen de 3 a 5 tarjetas y un total de 41 a 59 horas.
 
-Para un lector de lenguajes formales, el reto exige dos capacidades: *contar* (comparar un total con 40) y *repetir con memoria* (llevar el total a la tarjeta siguiente). Una expresión regular pura no tiene ninguna. Cada entrada de esta guía las aporta tomando algo prestado: una pila, marcas de conteo, un reinicio o un anfitrión. El límite es exacto: un total de 40 debe *continuar*, así que la máquina debe distinguir 40 de 41.
+Para un lector de lenguajes formales, el reto exige dos capacidades: *contar* (comparar un total con 40) y *repetir con memoria* (llevar el total a la tarjeta siguiente). Una expresión regular pura no tiene ni conteo ilimitado ni repetición con un total acarreado. Cada entrada de esta guía las aporta tomando algo prestado: una pila, marcas de conteo, un reinicio o un anfitrión. El límite es exacto: un total de 40 debe *continuar*, así que la máquina debe distinguir 40 de 41.
 
 ## La máquina que hay que identificar
 

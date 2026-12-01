@@ -8,6 +8,12 @@ Toda abstracción oculta algo y tarde o temprano lo que oculta sale a la luz. De
 
 Estas ideas explican las tres etiquetas que usa cada lección. **Garantizado** significa que la especificación lo promete. **Permitido por la implementación** significa que una implementación lo permite. **Aprovechado por accidente** significa que funciona y nadie lo prometió. Los conceptos que siguen te dan el vocabulario: abstracciones con fugas, comportamiento indefinido y no especificado, portabilidad, optimizadores, ley de Hyrum, complejidad temporal y ReDoS (denegación de servicio por expresiones regulares). También incluyen la reproducibilidad: anotar toda entrada de datos para que las mismas fuentes den el mismo resultado.
 
+**Al terminar este capítulo, podrás:**
+
+- Clasificar un comportamiento como garantizado, permitido por la implementación o aprovechado por accidente, y nombrar la evidencia de tu respuesta.
+- Explicar por qué una expresión regular rápida en todas las pruebas puede tardar un año con una sola entrada mala, y por qué esa entrada es un riesgo de denegación de servicio (ReDoS).
+- Explicar la ley de Hyrum, y por qué un optimizador puede eliminar código que, según el lenguaje, nadie puede ver.
+
 ## Abstracciones con fugas
 
 Una abstracción oculta detalles para que puedas pensar a un nivel más alto. Una abstracción *con fugas* deja ver lo que oculta cuando algo falla o cuando importa la velocidad. En 2002 Joel Spolsky acuñó la "ley de las abstracciones con fugas": toda abstracción no trivial deja escapar algo, al menos un poco. Este libro es una colección de fugas que buscamos a propósito. La "búsqueda de coincidencias de texto" deja entrever el costo del retroceso. Una "dependencia" de una herramienta de compilación deja ver las marcas de tiempo de los archivos. La "consulta" de LINQ deja ver los límites de su proveedor de SQL. Puedes seguir usando la abstracción. Solo necesitas conocer la capa que tiene debajo.
@@ -72,7 +78,7 @@ El software es portable si se ejecuta bien en más de un entorno: otro sistema o
 
 ## Optimizadores
 
-Un compilador optimizador reescribe tu programa para que se ejecute más rápido o use menos memoria. Debe conservar el *comportamiento observable* que define el lenguaje (la regla "como si"). Así puedes escribir código claro y aun así obtener código rápido. La fuga está en que todo lo que el lenguaje no considera observable puede desaparecer. En [`regex-pcre2`](../../src/regex-pcre2/README.md), los callouts solo tienen efecto si el motor pasa por ellos. El optimizador puede saltárselos. Por eso el programa compila el patrón con `PCRE2_NO_AUTO_POSSESS`, `PCRE2_NO_START_OPTIMIZE` y `PCRE2_NO_DOTSTAR_ANCHOR`. Tampoco usa el JIT, que no admite callouts.
+Un compilador optimizador reescribe tu programa para que se ejecute más rápido o use menos memoria. Debe conservar el *comportamiento observable* que define el lenguaje (la regla "como si"). Así puedes escribir código claro y aun así obtener código rápido. La fuga está en que todo lo que el lenguaje no considera observable puede desaparecer. En [`regex-pcre2`](../../src/regex-pcre2/README.md), los callouts solo tienen efecto si el motor pasa por ellos. El optimizador puede saltárselos. Por eso el programa compila el patrón con `PCRE2_NO_AUTO_POSSESS`, `PCRE2_NO_START_OPTIMIZE` y `PCRE2_NO_DOTSTAR_ANCHOR`. No usa el JIT: usa el intérprete, que ejecuta cada callout en orden.
 
 - **Úsalo cuando:** trabajes con código puro. Confía en el optimizador y mide antes de optimizar a mano.
 - **Evítalo cuando:** la corrección dependa de efectos que el lenguaje puede descartar.

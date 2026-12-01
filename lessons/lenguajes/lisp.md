@@ -4,6 +4,12 @@ Entradas: [`src/lisp`](../../src/lisp/README.md) (una forma `LOOP`) y [`src/lisp
 
 Para una ruta de lectura avanzada con trazas y experimentos, consulta la [guía de estudio de Common Lisp](../guias-de-estudio/lenguajes/common-lisp.md).
 
+**Al terminar esta lección, podrás:**
+
+- Trazar qué métodos se ejecutan en una llamada, con la lista de precedencia de clases como bucle y `OR` como regla de parada.
+- Explicar la combinación de métodos como un flujo de control que decide el orden de las definiciones de clases.
+- Nombrar el costo: un flujo de control que nada cerca de la llamada muestra, y un límite que forma parte del diseño de la clase.
+
 ## Qué hace especial a Common Lisp
 
 En Common Lisp, casi todos los mecanismos que el lenguaje *usa* son también mecanismos a los que puedes *acceder*: el lector que convierte texto en datos, el expansor de macros, el despacho del sistema de objetos y el sistema de condiciones. La entrada idiomática usa muy poco de eso. La rara usa el sistema de objetos como una construcción de flujo de control.
@@ -78,7 +84,7 @@ Consulta los [ejercicios](../exercises.md#b10-lisp-cambia-la-combinación-de-mé
 ## Particularidades
 
 - **El orden de las cláusulas de `LOOP` importa.** Mueve `until` por encima de `collect` y se descarta la tarjeta que cruza el tope. Es la misma trampa que en `takeWhile` de Haskell ([por qué `span`](haskell.md)).
-- **Las definiciones deben ejecutarse en orden.** Una clase debe existir antes de que otra pueda heredar de ella, así que `defcard` va primero por la cola. Las implementaciones difieren en si una referencia adelantada es una advertencia.
+- **Las definiciones se ejecutan en orden.** Este programa define `defcard` empezando por el final, de modo que cada superclase ya esté definida. CLOS permite una referencia hacia adelante, pero las implementaciones difieren en si eso produce una advertencia.
 - **`sql-quote` no escapa.** Cada valor es un número o una de cuatro palabras fijas; no lo reutilices para nada más.
 - **No existe un formateador** para Common Lisp; la disposición sigue a mano la sangría de `lisp-mode` de Emacs.
 

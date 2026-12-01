@@ -3,7 +3,7 @@
 > **40 retos en 29 lenguajes**
 <!-- Keep this line current whenever an entry is added: challenges = the folders in src/; languages = the distinct ids that entries list under `languages:` (the same languages as the book's Index of languages). `python lessons/book/build.py --check` prints both numbers and warns when this line is stale. -->
 
-Una serie de respuestas a un reto de código que se transformó en un conjunto de ejercicios educativos sobre lenguajes de programación y sobre cómo pensar en ellos. **Nuevo: [*¡Aprende a programar como un bicho raro!*](lessons/README.md)**, un conjunto de lecciones basadas en estos ejemplos. El libro se numera desde la v3 (la v4 añade una imagen de cómo se ejecuta cada programa y un capítulo sobre eventos): consulta [qué añadió cada versión](lessons/book/VERSIONS.md).
+Una serie de respuestas a un reto de código que se transformó en un conjunto de ejercicios educativos sobre lenguajes de programación y sobre cómo pensar en ellos. **Nuevo: [*¡Aprende a programar como un bicho raro!*](lessons/README.md)**, un conjunto de lecciones basadas en estos ejemplos. El libro se numera desde la v3 (la v5 añade los objetivos, los resultados de cada capítulo y lección, y un eje de seguridad; la v4 añadió una imagen de cómo se ejecuta cada programa y un capítulo sobre eventos): consulta [qué añadió cada versión](lessons/book/VERSIONS.md). Hay una edición en español en [aprende-a-programar-como-un-bicho-raro](https://github.com/dullroar/aprende-a-programar-como-un-bicho-raro).
 
 **BICHO** significa **Bicho raro, Interpreta, Camino indirecto, Hallazgos y Octetos**. La B es recursiva. Al menos los programas tienen una regla de parada.
 

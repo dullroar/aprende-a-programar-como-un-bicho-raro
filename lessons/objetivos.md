@@ -76,7 +76,7 @@ No sabes para qué sirve una característica hasta que sabes qué pasa cuando la
 | Lenguaje | Fortaleza que revela la versión rara | Debilidad que revela |
 | --- | --- | --- |
 | APL | El pensamiento con arreglos reemplaza la mayoría de los bucles; el código son datos | Difícil de leer, de teclear y de escribir en una pizarra (consulta [APL](lenguajes/apl.md)) |
-| AWK | El bucle de registros y las reglas de patrón-acción hacen que el análisis sintáctico y el filtrado sean muy breves | El subconjunto portable es pequeño y el estándar no incluye las expresiones regulares `RS` y `RT`, que son extensiones de gawk |
+| AWK | El bucle de registros y las reglas de patrón-acción hacen que el análisis sintáctico y el filtrado sean muy breves | El subconjunto portable es pequeño y el estándar no incluye `RS` como expresión regular ni la variable `RT`, que son extensiones de gawk |
 | C# | Rico en expresiones: LINQ, los tipos anónimos, la reflexión y XAML en tiempo de ejecución pueden convivir en un mismo encabezado `for` | `void` no se compone; `DbContext` no es seguro para hilos; en el nivel superior se requieren sentencias, no expresiones |
 | CMake | `while()` vuelve a expandir su condición, y `MATCHES` deja capturas en variables | Su expresión regular no admite repetición contada, anticipación (*lookahead*) ni referencias inversas |
 | COBOL | Aritmética decimal y cláusulas *picture* de campo que hacen el redondeo y las comprobaciones de rango como datos | Un flujo de control que `ALTER` puede volver ilegible; columnas fijas; un vocabulario difícil de extender |

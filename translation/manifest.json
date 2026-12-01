@@ -23,7 +23,7 @@
   ".gitignore": {
    "class": "owned",
    "es_path": ".gitignore",
-   "sha256": "45af784a3e86589904a31b821dad259085d36a53523c769cb916f59818e93696"
+   "sha256": "6c5aabda4516f230124b5e014f6eba7ae75c4494abfc1c7fa6d051e358e735a8"
   },
   "CHALLENGE.md": {
    "class": "authored",
@@ -33,7 +33,7 @@
   "CONTRIBUTING.md": {
    "class": "authored",
    "es_path": "CONTRIBUTING.md",
-   "sha256": "4f8eaec8deafbd747976423fe74424dd6f93253e224d8d7c056fcfd2be3486e5"
+   "sha256": "a9baa949565026dde9f4303faf19dfae3c05831741597160e0bce42b33ec6c2b"
   },
   "LICENSE": {
    "class": "frozen",
@@ -43,12 +43,17 @@
   "README.md": {
    "class": "authored",
    "es_path": "README.md",
-   "sha256": "6896f526f2b0f4cd1159d852882f0fa84fac1530bde9ac4eec1cdf25a0312fcb"
+   "sha256": "15ff936d9b5504f9e45606054cea4ab1f0b7e06e0a648167c654ddcbd0185fa0"
   },
   "SANDBOX-SETUP.md": {
    "class": "authored",
    "es_path": "SANDBOX-SETUP.md",
    "sha256": "06b2291d4ba42ea581a239f07d0654960b8549a562734a84775f6c1522d49848"
+  },
+  "TRANSLATING.md": {
+   "class": "authored",
+   "es_path": "TRANSLATING.md",
+   "sha256": "5f1482af193bc223c7ae3c041f67f3ad5c92e96d6636767af09c4d7a6331161f"
   },
   "build.gradle": {
    "class": "frozen",
@@ -58,12 +63,12 @@
   "curriculum.epub": {
    "class": "archival",
    "es_path": "curriculum.epub",
-   "sha256": "ea67e8415aa58ed8e63114b5c8b03c1cde69f55b652833ffa64c7204cb82d276"
+   "sha256": "0b3ae23bb9f35808824be8b506baaf8991464a3f685d81a7a800c0e847e2a03d"
   },
   "curriculum.pdf": {
    "class": "archival",
    "es_path": "curriculum.pdf",
-   "sha256": "d92a4b2a5e9e8773a099f8df0b6cd2c22ac77b8122bf6b64d794a260aa083ff4"
+   "sha256": "da9ca00953dc6a496079079167af5acdbb8ec164d395f4797460d76ef2e3ca4f"
   },
   "docs/My Code Challenge.pdf": {
    "class": "archival",
@@ -73,7 +78,7 @@
   "docs/curriculum.md": {
    "class": "authored",
    "es_path": "docs/plan-de-estudios.md",
-   "sha256": "1ed1e0b28408458062ebc3ac64646999837623fe5763dc10945231463315f426"
+   "sha256": "c583f78ff902b1c5ad5503965540c5df7bcda37451aa20ce9541a06d2d898d12"
   },
   "docs/images/modern-wpf-demo.png": {
    "class": "archival",
@@ -128,22 +133,22 @@
   "learn-programming-the-weird-way-study-guides.epub": {
    "class": "archival",
    "es_path": "learn-programming-the-weird-way-study-guides.epub",
-   "sha256": "4ea448ff21b557975d82461ca06b2db8683d862107854932c55dabc8ace4cc90"
+   "sha256": "bafbc1daf3297f04b68df527e712c295eaa77c1afdc980e1cbfe8baa32a110a4"
   },
   "learn-programming-the-weird-way-study-guides.pdf": {
    "class": "archival",
    "es_path": "learn-programming-the-weird-way-study-guides.pdf",
-   "sha256": "fa12a0ce4174b0674476df941ce20c17d144abf1f62c42e9a9a1b93883b45ec9"
+   "sha256": "2264c8005f0c32a5a32e969ab2be5817cc0ca3a24f2d2bab723da53c81fc1285"
   },
   "learn-programming-the-weird-way.epub": {
    "class": "archival",
    "es_path": "learn-programming-the-weird-way.epub",
-   "sha256": "24977159ba9aa4cef3a4484800370ea9a3fe482b7e6a220fef81e836b3c9013a"
+   "sha256": "e0ce5f7e9fbb3b03f208dcb99b1a5663b6de3aa02bdb4774805bd1c9eed1969e"
   },
   "learn-programming-the-weird-way.pdf": {
    "class": "archival",
    "es_path": "learn-programming-the-weird-way.pdf",
-   "sha256": "021a24a03b3e7db4eb8932647d73eea1f260105b66c04b2afc1c9ad4e36c619d"
+   "sha256": "9f59189434882f1e1262d10a5ac9d90922b4dfab13bdb1eddd6a914c89c0034f"
   },
   "lessons/.gitattributes": {
    "class": "frozen",
@@ -178,12 +183,7 @@
   "lessons/book/VERSIONS.md": {
    "class": "authored",
    "es_path": "lessons/book/VERSIONS.md",
-   "sha256": "6ef25957c94719c80b9a5bda0d49f01c3c43a8b31d35c2d685274ef1a3591332"
-  },
-  "lessons/book/__pycache__/build.cpython-312.pyc": {
-   "class": "frozen",
-   "es_path": "lessons/book/__pycache__/build.cpython-312.pyc",
-   "sha256": "5e2c1c566e3f04c746221383a65c7f1cad21e9ab9dce749a585ae0fde308e318"
+   "sha256": "78a5e0c2765ccbf7401a34a83a95812fca861f1b4c67dfbb96767a1ab3a83a42"
   },
   "lessons/book/book.css": {
    "class": "tooling",
@@ -253,7 +253,7 @@
   "lessons/book/link-hosts.txt": {
    "class": "tooling",
    "es_path": "lessons/book/link-hosts.txt",
-   "sha256": "21404a5e43948e266c33fefc2d698dc7fe77a05755742a01e101288cab554607"
+   "sha256": "d60e8e06d88b2a0a204768bed4baa7776182a661dde2040cf23eb5f226a1da34"
   },
   "lessons/book/lint_pdf.py": {
    "class": "tooling",
@@ -263,7 +263,7 @@
   "lessons/book/metadata.yaml": {
    "class": "tooling",
    "es_path": "lessons/book/metadata.yaml",
-   "sha256": "91bfd3936b594b4421334908f1c771698f952bb057d9f86f2e6c68300e1c7d05"
+   "sha256": "928288604efe4bb698c5ea6d5dd76835cb86fc09a54081f0327efedac99432c2"
   },
   "lessons/book/pdf_layout.py": {
    "class": "tooling",
@@ -333,7 +333,7 @@
   "lessons/book/test_study_guides.py": {
    "class": "tooling",
    "es_path": "lessons/book/test_study_guides.py",
-   "sha256": "877c2c6e914e05bee26ffa3a501f9188390d485a8a2311ed55785ed7f8ad58bd"
+   "sha256": "3c3347bd7627d2081a51d0d14c72a5dcc4948dc4020e04933c6b54868458e4ee"
   },
   "lessons/book/wrap-code.lua": {
    "class": "tooling",
@@ -343,52 +343,52 @@
   "lessons/cs-source/chapters/01-reading-an-adversarial-program.md": {
    "class": "authored",
    "es_path": "lessons/cs-source/chapters/01-reading-an-adversarial-program.md",
-   "sha256": "cca8b5c7bbf24ae4dec2c88b03c2c42179ff25b9604ed5f13adfc15f565fb55c"
+   "sha256": "8166e949b68942fb6f2bea9108c269ded7ba8981f54b2d8134f448098e6a6214"
   },
   "lessons/cs-source/chapters/02-what-counts-as-a-machine.md": {
    "class": "authored",
    "es_path": "lessons/cs-source/chapters/02-what-counts-as-a-machine.md",
-   "sha256": "99cd981f4d1e4ab6d6f7cfdc6bd9a1154efa8f31f39acfd154a0aa92c4cbeb81"
+   "sha256": "8fabebd10783c1445c76c0fa137cafb282f38e16e7a33291e23cbc346871835c"
   },
   "lessons/cs-source/chapters/03-control-flow-and-continuations.md": {
    "class": "authored",
    "es_path": "lessons/cs-source/chapters/03-control-flow-and-continuations.md",
-   "sha256": "41633846db1d9718c2ac2a1884d8f03c21b44b41dd2564e0cd0f73038294b137"
+   "sha256": "d9ea6fb8b3ddb8616d224f4493eaf2e45ba64a02a7e72e90fae55679259d857a"
   },
   "lessons/cs-source/chapters/04-evaluation-and-demand.md": {
    "class": "authored",
    "es_path": "lessons/cs-source/chapters/04-evaluation-and-demand.md",
-   "sha256": "de1861bdf41b903defa3037f0714be346d6ffb91139b20163fec92370ab84f9c"
+   "sha256": "790babfb14b42c436c10bee0206883eb5743db254175cf4cbc5a3abd03056203"
   },
   "lessons/cs-source/chapters/05-formal-languages-as-computational-substrates.md": {
    "class": "authored",
    "es_path": "lessons/cs-source/chapters/05-formal-languages-as-computational-substrates.md",
-   "sha256": "a06b10b4277cc8ab6f9f9b4f2ef72e90c287c602c065ecd6d55211e688ff8ff1"
+   "sha256": "b8c62381a885a00c0fd4ea0c39fe0b388bf05f0a9e6169d481510e22df74901e"
   },
   "lessons/cs-source/chapters/06-state-beyond-variables.md": {
    "class": "authored",
    "es_path": "lessons/cs-source/chapters/06-state-beyond-variables.md",
-   "sha256": "dd18b62cf380bb6f2d26b55ca4b615b5d6524beab6333fd748470405f05c0f86"
+   "sha256": "950d211f597daeb2d08a814b53883ca126e9ffe6a8e34d61ff1fd4505cbff693"
   },
   "lessons/cs-source/chapters/07-effects-errors-and-commitment.md": {
    "class": "authored",
    "es_path": "lessons/cs-source/chapters/07-effects-errors-and-commitment.md",
-   "sha256": "c49e38c1bf83091c639ead391f6e6be5f9aa7e9f734ab2e7f8d226816ea29488"
+   "sha256": "78cf79f3930a7e0796a3427cc7ac90d7ac5b99f1ab95074d3d99296ec68e35b2"
   },
   "lessons/cs-source/chapters/08-abstraction-leaks-and-implementation-dependence.md": {
    "class": "authored",
    "es_path": "lessons/cs-source/chapters/08-abstraction-leaks-and-implementation-dependence.md",
-   "sha256": "7a33678392d8e184685227176d9d1943687328d79af294aac6a93c000a01cb83"
+   "sha256": "a56a686463cf386b9ad77752a94fde8d4c4bacd31a3f86bf3ae8953d44504119"
   },
   "lessons/cs-source/chapters/09-comparative-case-studies.md": {
    "class": "authored",
    "es_path": "lessons/cs-source/chapters/09-comparative-case-studies.md",
-   "sha256": "0ab6494136440f36dd5c0e51ebfbb0c141566922406a1464239922e978f0071b"
+   "sha256": "bb11cfb3135a0aac4a73a0a813946c74b8b3c4136065166bf51e481c70dbabd0"
   },
   "lessons/cs-source/chapters/10-events-callbacks-and-reactive-control-flow.md": {
    "class": "authored",
    "es_path": "lessons/cs-source/chapters/10-events-callbacks-and-reactive-control-flow.md",
-   "sha256": "bbe1a2e1695ca493666252746eea7038c910bee98c1e99674289b4598e0cbb95"
+   "sha256": "236a55f15d022c6b919548d069acfa4649ce9306bfff2230f669f2cfca6b8767"
   },
   "lessons/cs-source/concepts/arbitrary-code-execution.md": {
    "class": "authored",
@@ -453,7 +453,7 @@
   "lessons/cs-source/concepts/compiler-optimization.md": {
    "class": "authored",
    "es_path": "lessons/cs-source/concepts/compiler-optimization.md",
-   "sha256": "8990220f7c392a6ea7cdb8ab10a4e4148b4c6fa5239dbcbc9ccbdda7c5863a60"
+   "sha256": "d3c9a36a546693345b4cb1eb934b2afef1a203b5f644c636e149f1a18a30a2bc"
   },
   "lessons/cs-source/concepts/computation-versus-orchestration.md": {
    "class": "authored",
@@ -528,7 +528,7 @@
   "lessons/cs-source/concepts/event-loop.md": {
    "class": "authored",
    "es_path": "lessons/cs-source/concepts/event-loop.md",
-   "sha256": "4e343632e8df51817bae857c40498d373e42de523b709e43989b6027cd626798"
+   "sha256": "61ba98a15711044d7c8545f719691c72bec505ba192a8b74a80010e9abb46a84"
   },
   "lessons/cs-source/concepts/exception-handling.md": {
    "class": "authored",
@@ -653,7 +653,7 @@
   "lessons/cs-source/concepts/monoid-and-fold.md": {
    "class": "authored",
    "es_path": "lessons/cs-source/concepts/monoid-and-fold.md",
-   "sha256": "f97d6a4d720e35c524a0cdeeb9cf3e146d606e04b9ac0d23a107848244b8bae8"
+   "sha256": "f166c65ab650f0f2c220599ecb36b01c4cbeb5cff05a05ee7d2ee3ba77de831a"
   },
   "lessons/cs-source/concepts/observability.md": {
    "class": "authored",
@@ -678,7 +678,7 @@
   "lessons/cs-source/concepts/program-counter.md": {
    "class": "authored",
    "es_path": "lessons/cs-source/concepts/program-counter.md",
-   "sha256": "8acc10d76da33b7d72ef5a9536a29b3a13caa79e2e2147ff2ad0d477f00240fa"
+   "sha256": "c1ca48449d2930bbcddb790c8b7b5f2487a340c614014a1bfb83df23b7322c96"
   },
   "lessons/cs-source/concepts/publish-subscribe.md": {
    "class": "authored",
@@ -698,7 +698,7 @@
   "lessons/cs-source/concepts/referential-transparency.md": {
    "class": "authored",
    "es_path": "lessons/cs-source/concepts/referential-transparency.md",
-   "sha256": "5cf152d88ff4bd75f982d1953b8733484dcca90143df90751da03e9b21121be2"
+   "sha256": "bdf7cc66a6c5d3999e04f3677e5700a61f5012c00b53ffc8925f41c2a818d14a"
   },
   "lessons/cs-source/concepts/reflection-and-metaprogramming.md": {
    "class": "authored",
@@ -728,7 +728,7 @@
   "lessons/cs-source/concepts/scope-and-binding.md": {
    "class": "authored",
    "es_path": "lessons/cs-source/concepts/scope-and-binding.md",
-   "sha256": "a710b64ef104660c8ad2ad6e6ba1869697d1f9b687c0555e7ef25081cb3f277a"
+   "sha256": "c9e0bcbe48b4f4e6f317c21797709362367d0660a360d66c2b2ec38712fe9298"
   },
   "lessons/cs-source/concepts/self-modifying-code.md": {
    "class": "authored",
@@ -888,52 +888,52 @@
   "lessons/cs/01-reading-an-adversarial-program.md": {
    "class": "generated",
    "es_path": "lessons/informatica/01-lectura-de-un-programa-adversarial.md",
-   "sha256": "a18f1323c57c18dbaf3bf999205a84a2d2bcbbdc57fad8637a9aba6ba4d8e37f"
+   "sha256": "42a8e7c602df793bba9749d0b400dc0644c23426737c41bfbd6914075cb356cf"
   },
   "lessons/cs/02-what-counts-as-a-machine.md": {
    "class": "generated",
    "es_path": "lessons/informatica/02-que-cuenta-como-maquina.md",
-   "sha256": "38a89ffdabb72b73ec5b9fd6523aebe2dac04a6f858670f3238586a3fa60241a"
+   "sha256": "8db77eea7bebf1e48bef0b46d0b459ce206c7cef8a30c9de4df277e62f3cf625"
   },
   "lessons/cs/03-control-flow-and-continuations.md": {
    "class": "generated",
    "es_path": "lessons/informatica/03-flujo-de-control-y-continuaciones.md",
-   "sha256": "c49363953d501831d6ca840b61b5ed67d6e4b8a7a8b115bfabe3a2edde31f5ae"
+   "sha256": "b726acd53167aeff111e4afb5d4004bb702447cd30dee2c23aee22c80c5375df"
   },
   "lessons/cs/04-evaluation-and-demand.md": {
    "class": "generated",
    "es_path": "lessons/informatica/04-evaluacion-y-demanda.md",
-   "sha256": "8599877e383dfea875a2f97789b3f849c5472eede37a0fbfbd7cffcb0e491420"
+   "sha256": "0b3bfd627349212a0216a2d6606340949fcfe744ffcfdf830e9eabff9df0b55c"
   },
   "lessons/cs/05-formal-languages-as-computational-substrates.md": {
    "class": "generated",
    "es_path": "lessons/informatica/05-lenguajes-formales-como-sustratos-de-computacion.md",
-   "sha256": "90f4cfb4b348fdba6a788ab0081795845f3b01282a834d257e4865984871734f"
+   "sha256": "ac8d7e5f6cd9b341c6704d057fbe5f908f6a18ee4f917301bbcde15f748745cb"
   },
   "lessons/cs/06-state-beyond-variables.md": {
    "class": "generated",
    "es_path": "lessons/informatica/06-estado-mas-alla-de-las-variables.md",
-   "sha256": "29edcc88790ecde8dbf651c1989193e1b32bf47fce98870cb2832f87d0dfc3fe"
+   "sha256": "55c356c1effa01b84c4897eb067a342b505c274f9c3f9ab4b93ec2c9cbbe86c5"
   },
   "lessons/cs/07-effects-errors-and-commitment.md": {
    "class": "generated",
    "es_path": "lessons/informatica/07-efectos-errores-y-confirmacion.md",
-   "sha256": "b60ad9d01eff5205e6867305e9b370e4c775af6c6a2eb15ae342cee5cfe65080"
+   "sha256": "8337c2651b5abdd033ee330d4f22a77d5991f55a92af86e36447b605b4cf576b"
   },
   "lessons/cs/08-abstraction-leaks-and-implementation-dependence.md": {
    "class": "generated",
    "es_path": "lessons/informatica/08-fugas-de-abstraccion-y-dependencia-de-la-implementacion.md",
-   "sha256": "ff119bf9ebe68181622a447c3f72f8ca72926eccc0a272a4dc78ef5c4f354847"
+   "sha256": "c304bd90c7f6d46f657936426f98f3361d639e819995f6b5c03a575bd4a2d2a8"
   },
   "lessons/cs/09-comparative-case-studies.md": {
    "class": "generated",
    "es_path": "lessons/informatica/09-casos-de-estudio-comparativos.md",
-   "sha256": "629214c58a7de7b03c8b854463c806660a9add9e3f31d9be90df6c2adb59f30a"
+   "sha256": "e516c7d98f8aa9a558c7835d409fd0ea2ded48454bb26188d24ebf165eea36e1"
   },
   "lessons/cs/10-events-callbacks-and-reactive-control-flow.md": {
    "class": "generated",
    "es_path": "lessons/informatica/10-eventos-retrollamadas-y-flujo-de-control-reactivo.md",
-   "sha256": "e3b64813582c305f242e5086849f1ae85451c5e614901471e0e0b88ad40cb0c4"
+   "sha256": "764bb000214a82382cfc8ee5d3433df513d920cba1caf608b90dae5b233ea466"
   },
   "lessons/cs/README.md": {
    "class": "generated",
@@ -948,12 +948,12 @@
   "lessons/curriculum/front-matter.md": {
    "class": "authored",
    "es_path": "lessons/plan-de-estudios/preliminares.md",
-   "sha256": "a075f3c762b44514891f5e1d5a181eee2ee15595b9a0211bc4571328cff2f953"
+   "sha256": "a5a4918e676f139bcf838f87412e2d3c9be9823202e9a82cf3f441cc84ddcd00"
   },
   "lessons/curriculum/metadata.yaml": {
    "class": "tooling",
    "es_path": "lessons/plan-de-estudios/metadata.yaml",
-   "sha256": "118205ae086d9034f674b62ccc27eaf0d61193a0ff8be21a4842051ee1b46b13"
+   "sha256": "047ff86de8abd39245e81d535792185628bc35ef22f86a0bb7a423e8a546c85c"
   },
   "lessons/exercises.md": {
    "class": "authored",
@@ -963,12 +963,12 @@
   "lessons/front-matter.md": {
    "class": "authored",
    "es_path": "lessons/preliminares.md",
-   "sha256": "1c76ce243cccca4616c34897b2933be689c9823afbf119aaa8acf13a00bfd72f"
+   "sha256": "b9c88266d2db0f3ae72ee12092d7c363ea7c492f48b576c7af504a5396a2fe24"
   },
   "lessons/goals.md": {
    "class": "authored",
    "es_path": "lessons/objetivos.md",
-   "sha256": "248a4c4adf5b746c52e88bd618e90494c68ca1f3039647816e457cbc8a735fbd"
+   "sha256": "6180ca03f8efede62aca6ba505da5b087dd9da023ef75cf46f4a242658afd719"
   },
   "lessons/index.md": {
    "class": "authored",
@@ -978,7 +978,7 @@
   "lessons/intro.md": {
    "class": "authored",
    "es_path": "lessons/introduccion.md",
-   "sha256": "b7cca14557ef30b91edbe7474131c646e2c8511850b698942a7d21a2957cd8d8"
+   "sha256": "8c7257841005313020644e4c543cb62b3b37611bebcb2da3c78a1f8a4ff6da3c"
   },
   "lessons/languages/README.md": {
    "class": "authored",
@@ -988,82 +988,82 @@
   "lessons/languages/apl.md": {
    "class": "authored",
    "es_path": "lessons/lenguajes/apl.md",
-   "sha256": "49b7b256d98fa619739efee2737954452eb96244acf9f1ebf1f30e21d74d81e3"
+   "sha256": "93d71472908166fd4f4071be642c2eee1b83a4e07e6e7be40702f5c024c5da01"
   },
   "lessons/languages/awk.md": {
    "class": "authored",
    "es_path": "lessons/lenguajes/awk.md",
-   "sha256": "96a87df438a0cd4f7c4808235c941b11675a975968820fe175f559d18321ca83"
+   "sha256": "b30c5703d2eec2e55693d8cab5c088723781928645920a095863e4513edad5a3"
   },
   "lessons/languages/cobol.md": {
    "class": "authored",
    "es_path": "lessons/lenguajes/cobol.md",
-   "sha256": "691857382bd6cc6ad737b01f2b8274285002b8418c5bbc6d7ba6cd0d927b2a43"
+   "sha256": "7a7f8490da9b8a5b4d7a8721ed320fff916ecc8a2d44af7b5bab01921e9e978e"
   },
   "lessons/languages/csharp-linq-xaml.md": {
    "class": "authored",
    "es_path": "lessons/lenguajes/csharp-linq-xaml.md",
-   "sha256": "e5a33939db85df23e2df9356c14f3ef4332bdc271c0cfc057a95135ad3eb1286"
+   "sha256": "ab1cf6ac3a815436d5645982e7f8e5f4ef1e4e34779e66803791de49d9b32425"
   },
   "lessons/languages/editors.md": {
    "class": "authored",
    "es_path": "lessons/lenguajes/editores.md",
-   "sha256": "253519f206bab899ed29e4f3a5f0272b712cd816bbc1424ce59434412b080579"
+   "sha256": "63580902e0313a4893b26a5787901f968ec4d81b224452842ab45e799e0a6810"
   },
   "lessons/languages/find.md": {
    "class": "authored",
    "es_path": "lessons/lenguajes/find.md",
-   "sha256": "024e2265c31c332105fbde387cdc5e84da5eb0dbf6956f2355e9457639ecf12f"
+   "sha256": "423b093504bdf721e8dcf3d4514995f0f56e049b6bfec6d6d3e1d894749cc6dc"
   },
   "lessons/languages/forth.md": {
    "class": "authored",
    "es_path": "lessons/lenguajes/forth.md",
-   "sha256": "fb7d40d9af6bcb184cf5aae176eaacb41ef8ad45cf6441a06fbf322ccf308c7d"
+   "sha256": "592e442080367dcd496b3c98bcdec8307db066e3f325e60122d55fce05ff0946"
   },
   "lessons/languages/haskell.md": {
    "class": "authored",
    "es_path": "lessons/lenguajes/haskell.md",
-   "sha256": "32f64e619f8657e670844278ab511d4103942c8a8f5d50a66f4a3ca71babc58e"
+   "sha256": "cc94610228373e03dede2b0eae3b50f8a5c9536c7e676253a9ac188771161520"
   },
   "lessons/languages/javascript.md": {
    "class": "authored",
    "es_path": "lessons/lenguajes/javascript.md",
-   "sha256": "59030b366741dc580c16369a70a54c80b89d289e05db9d19f55aa9f345cb4f85"
+   "sha256": "3dc7c597fcbc392fee6f7c71da22f4c1e47089df6de134671acd48162ae091f8"
   },
   "lessons/languages/lisp.md": {
    "class": "authored",
    "es_path": "lessons/lenguajes/lisp.md",
-   "sha256": "37a1ddc566519dd2571494902924ddf4f9a432394d268ce763067f5f39cc3e99"
+   "sha256": "fdf1474267a59cf9f0b19c4bb24ab4060e01e9d1cfc4e88ecadaf5902c69f055"
   },
   "lessons/languages/m4.md": {
    "class": "authored",
    "es_path": "lessons/lenguajes/m4.md",
-   "sha256": "6c455d8dd1595c9f270dc741a519e2083919b479b8c42956eaedff46c0b39d77"
+   "sha256": "d9163c7e00db86c85ec874a60f1ae35a53ee96a79625b46e39d982fadd8b2b21"
   },
   "lessons/languages/make-cmake.md": {
    "class": "authored",
    "es_path": "lessons/lenguajes/make-cmake.md",
-   "sha256": "11ad1d049d9d70d6bfd819811d40a56a27d9ee6d1647c4dbdf360123cad75e02"
+   "sha256": "f57d2b17752a739cf63b94181c7de6f2806d1a910cbdfd1230de3eeda5d2864d"
   },
   "lessons/languages/regex.md": {
    "class": "authored",
    "es_path": "lessons/lenguajes/regex.md",
-   "sha256": "9d01309d1d40ffd91f7cfb67e441c0b66813935d53d55d8f44e557dce8c9be34"
+   "sha256": "c99a18f24652965b149c4cfc26c67b5f367092d9fbfb0b51d8c74258e661410c"
   },
   "lessons/languages/tar.md": {
    "class": "authored",
    "es_path": "lessons/lenguajes/tar.md",
-   "sha256": "ecbb1ff661aff706df63ca79512736ff3dfcf76108d3c6ddc3510fc662dfb941"
+   "sha256": "c80a52eca9ae3b3c0ca2f40796f130320282acb48419e98b932bbc50e2437c0a"
   },
   "lessons/languages/tcl.md": {
    "class": "authored",
    "es_path": "lessons/lenguajes/tcl.md",
-   "sha256": "a7db3a85fa7e7a46de3aaf869b92a244c4b13d3c392f51b1a7a6fd026f82d0d4"
+   "sha256": "f931a3f1b30fe78ee2f82b36e15327acfcbb50910dbd942e5f5430cb565b7ce0"
   },
   "lessons/patterns.md": {
    "class": "authored",
    "es_path": "lessons/patrones.md",
-   "sha256": "360287a2c3b73d1c9821801ef3b518e09ba9d9f48c27bc9a6de18b77499216ee"
+   "sha256": "db7660fee9c736f95549a46c7dbab17af8429212809b0f017b14deec89cc8351"
   },
   "lessons/problems-overcome.md": {
    "class": "authored",
@@ -1123,7 +1123,7 @@
   "lessons/study-guides/concepts/comparative-machine-design.md": {
    "class": "authored",
    "es_path": "lessons/guias-de-estudio/conceptos/diseno-comparativo-de-maquinas.md",
-   "sha256": "1adf2ff34ebbb55973fcb78590374aaf17c8a09c148f93c7991b322c78ef7115"
+   "sha256": "9b93fdaa59adb3f1fcf6dd3d536ad840ae38199af7555f5db148a13ab642bf29"
   },
   "lessons/study-guides/concepts/effects-errors-and-commitment.md": {
    "class": "authored",
@@ -1133,7 +1133,7 @@
   "lessons/study-guides/concepts/evaluation-demand-and-laziness.md": {
    "class": "authored",
    "es_path": "lessons/guias-de-estudio/conceptos/evaluacion-demanda-y-pereza.md",
-   "sha256": "c9e91eccc74d4c39571f21a2f6fe0c57d31436ae4a2cb38df5014bf9c7e3ba91"
+   "sha256": "1ece75fba0b9c74f8c12d01511059d95b497c5eba0ae910f597f561a058e3114"
   },
   "lessons/study-guides/concepts/events-callbacks-and-reactive-control.md": {
    "class": "authored",
@@ -1143,12 +1143,12 @@
   "lessons/study-guides/concepts/formal-languages-and-weird-machines.md": {
    "class": "authored",
    "es_path": "lessons/guias-de-estudio/conceptos/lenguajes-formales-y-maquinas-raras.md",
-   "sha256": "3cc13b2392ee7d5005de2674045efe4ee215172645c901423c87c28d7ced4c69"
+   "sha256": "5468b1717be15b84584876ad4b2412f800d246d9c685d9dda096f02619239991"
   },
   "lessons/study-guides/concepts/portability-abstraction-and-cost.md": {
    "class": "authored",
    "es_path": "lessons/guias-de-estudio/conceptos/portabilidad-abstraccion-y-costo.md",
-   "sha256": "62d5ae6b0dcf81323bc1d73da50240b8467d9882aafd66a04f828ece15fc3acd"
+   "sha256": "1a42d8b8c072a89e7bc8ee063566401528746d26961b9a3d7a6b74360dc290b1"
   },
   "lessons/study-guides/concepts/reading-adversarial-programs.md": {
    "class": "authored",
@@ -1158,17 +1158,17 @@
   "lessons/study-guides/concepts/state-and-control-beyond-variables.md": {
    "class": "authored",
    "es_path": "lessons/guias-de-estudio/conceptos/estado-y-control-mas-alla-de-las-variables.md",
-   "sha256": "58e2c5e42fa442d16f64161033a5d8468fd2b7479e669bf03d51b9deb8d3e99e"
+   "sha256": "088040b0a34d41ddb7e8b8d2c34b8810f449d66085e88aecc422757cdf2309b7"
   },
   "lessons/study-guides/front-matter.md": {
    "class": "authored",
    "es_path": "lessons/guias-de-estudio/preliminares.md",
-   "sha256": "1134840c707a1acfb28991e67d312612970fa1d601ba841211f52c339afc5c39"
+   "sha256": "ad5b970dde45a583e84b9355a2f5d22d0d46d27c5b542434562f87ba58f18ddf"
   },
   "lessons/study-guides/languages/apl.md": {
    "class": "authored",
    "es_path": "lessons/guias-de-estudio/lenguajes/apl.md",
-   "sha256": "118984d0dca53be43d05f5b3b7670877c8678db0de4e47eabc2baa3f95dbcd0c"
+   "sha256": "f48fad2d027e5566929e9dd90c89a59d6a59d5950c9dac6f6f32343c55814307"
   },
   "lessons/study-guides/languages/cobol.md": {
    "class": "authored",
@@ -1193,7 +1193,7 @@
   "lessons/study-guides/languages/forth.md": {
    "class": "authored",
    "es_path": "lessons/guias-de-estudio/lenguajes/forth.md",
-   "sha256": "24d76baf5191cc0d7e71d490352ce039eb7ef554a550d9e7a0c6b20971600b7f"
+   "sha256": "389c90bf8a42f82e43cf40937c1d585fd52d1ee7fe960918e44299d3c0cd0b83"
   },
   "lessons/study-guides/languages/haskell.md": {
    "class": "authored",
@@ -1228,12 +1228,12 @@
   "lessons/study-guides/languages/tcl.md": {
    "class": "authored",
    "es_path": "lessons/guias-de-estudio/lenguajes/tcl.md",
-   "sha256": "8b588a8a52a12bc49268198974566e60be62f3cd9dedd824700029f2a0a6e425"
+   "sha256": "0437b0b16ba5fc2b727920b9fcbccd97e29f3808dbb53fd77bcb99d86b5f4720"
   },
   "lessons/study-guides/metadata.yaml": {
    "class": "tooling",
    "es_path": "lessons/guias-de-estudio/metadata.yaml",
-   "sha256": "273ba46fe1772368d53ebb31393fa8dd6e4efee4243884d1111da2d17c9fbc65"
+   "sha256": "1227a26ede0da47ae54feda6e621da3c04eaaf04d4b9bd6868e8809bf9044f89"
   },
   "lessons/tools/README.md": {
    "class": "authored",
@@ -1428,7 +1428,7 @@
   "src/JavaChallenge1/README.md": {
    "class": "authored",
    "es_path": "src/JavaChallenge1/README.md",
-   "sha256": "1e60b8ee4beb5c39ad3683d6fc14781a59e2ddafaa316d9ada1490f212dd2cc9"
+   "sha256": "56b6f442cfbfb84c22344115177a3d04065d76e831a9de817e16eebb4b42f7f8"
   },
   "src/JavaChallenge1/build.gradle": {
    "class": "frozen",
@@ -1493,7 +1493,7 @@
   "src/KotlinChallenge1/README.md": {
    "class": "authored",
    "es_path": "src/KotlinChallenge1/README.md",
-   "sha256": "da60e4b46c7d0b7c3a35896f7566854ec79c0b6c2b363d2feaeacce696a78e2f"
+   "sha256": "22cc5409f1f2e1cff5a1747604aae89f9e97fa8c51b56f36f43f82af9eb5d4bb"
   },
   "src/KotlinChallenge1/build.gradle": {
    "class": "frozen",
@@ -1558,7 +1558,7 @@
   "src/LinqChallenge1/README.md": {
    "class": "authored",
    "es_path": "src/LinqChallenge1/README.md",
-   "sha256": "f71dbb440b27a94f8369a843cc0e896b02899e8d16f4771a2a1f14f4c637e2d9"
+   "sha256": "2b3bf0e7309a0bdecee8fcb790047ce7e39c512a27a18801f560c071f14fae26"
   },
   "src/LinqChallenge1/TimecardDbContext.cs": {
    "class": "frozen",
@@ -1588,7 +1588,7 @@
   "src/LinqChallenge2/README.md": {
    "class": "authored",
    "es_path": "src/LinqChallenge2/README.md",
-   "sha256": "26aaa573a52cc182fddbb322747232afc27abb4525f4ff6b98793a11ca5b26e7"
+   "sha256": "394d01d29e6b2f604a0d95cd855105167aedc6834e8f08a4b5b402944f5069c5"
   },
   "src/LinqChallenge2/TimecardDbContext.cs": {
    "class": "frozen",
@@ -1628,7 +1628,7 @@
   "src/ModernChallenge1/README.md": {
    "class": "authored",
    "es_path": "src/ModernChallenge1/README.md",
-   "sha256": "29ded0982f298fc1cd0182b088a7cbad8574f1761980a7264b348eabf6b24bb7"
+   "sha256": "0741a6e3d06ff812cede53433ed2f289a1bef8075607118f656f67349a975e0b"
   },
   "src/PythonChallenge1/.gitignore": {
    "class": "frozen",
@@ -1643,7 +1643,7 @@
   "src/PythonChallenge1/README.md": {
    "class": "authored",
    "es_path": "src/PythonChallenge1/README.md",
-   "sha256": "010b5594ee80f0d2b1ca22a0f040f438179024c1b9675cf0bd71209fc5cafea2"
+   "sha256": "13d988a986cc1ed5f630cbbf536983cdc0c96d29e6b73badeeaaa327c9c1d4cd"
   },
   "src/PythonChallenge1/program.py": {
    "class": "frozen",
@@ -1763,7 +1763,7 @@
   "src/awk/timecards.awk": {
    "class": "frozen",
    "es_path": "src/awk/timecards.awk",
-   "sha256": "c4547294405664597798bc127e97f177aaf3e1d0c89f187e96bc75b1603e5c4a"
+   "sha256": "1f9069711cd35d99dbce3e68625623dff78407dd951da91c79015ec4e8ea31bc"
   },
   "src/cmake/Dockerfile": {
    "class": "frozen",
@@ -1968,7 +1968,7 @@
   "src/forth/README.md": {
    "class": "authored",
    "es_path": "src/forth/README.md",
-   "sha256": "22eb95b6bb28807b014bc6bf367214d866b847d4bf7784518f74c6bfafe37efa"
+   "sha256": "0b4165806e65cd2d1491d10d40768dc7f469edf74177149eff9db164ac58248d"
   },
   "src/forth/check.sh": {
    "class": "frozen",
@@ -2238,7 +2238,7 @@
   "src/regex-pcre2/README.md": {
    "class": "authored",
    "es_path": "src/regex-pcre2/README.md",
-   "sha256": "9e3aa8d3291cde8e5510ee21d776d6b67e743936c3f375a225c8708f817fba20"
+   "sha256": "eb71d0c148e540665edc6d964e58ac009e1db2598bb9b3dccfc047b92e55cb05"
   },
   "src/regex-pcre2/check.sh": {
    "class": "frozen",
@@ -2413,7 +2413,7 @@
   "src/tcl-weird/README.md": {
    "class": "authored",
    "es_path": "src/tcl-weird/README.md",
-   "sha256": "5d27e05b233c22de7cf8a0b72ba6a31bcf95998f2c58afaace03b6b7e7a71c2a"
+   "sha256": "33ad9f34b75ef26fa39cb81eba66932d5091fe413699efe1e08373c8573fb479"
   },
   "src/tcl-weird/check.sh": {
    "class": "frozen",

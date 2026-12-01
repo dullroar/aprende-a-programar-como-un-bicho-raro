@@ -8,6 +8,12 @@ Un lenguaje formal es una notación con reglas estrictas que una máquina puede 
 
 Este capítulo explica la teoría: la jerarquía de Chomsky (¿qué potencia necesita una máquina para procesar una notación?), el análisis sintáctico, la reescritura, las macros y los lenguajes declarativos. También explica los intérpretes y las máquinas virtuales (una representación más algo que le da comportamiento). Incluye la teoría de categorías, de la cual una pequeña parte sirve para decir con exactitud qué conserva una canalización. Termina con dos ideas de seguridad que explican por qué esto importa fuera del libro. Si un lenguaje de entrada de datos tiene más poder del que sus autores creían, leer los datos de entrada equivale a ejecutar un programa. Consulta [seguridad basada en teoría de lenguajes](#seguridad-basada-en-teoría-de-lenguajes) y [máquinas raras](#máquinas-raras).
 
+**Al terminar este capítulo, podrás:**
+
+- Ubicar una notación en la jerarquía de Chomsky según cuánta máquina necesita.
+- Explicar por qué un lenguaje de entrada más potente de lo que sus autores imaginaron convierte la lectura de la entrada en la ejecución de un programa.
+- Identificar la máquina rara de una entrada: nombrar la entrada de datos que la impulsa y el cómputo que nadie pretendió, como lo haría la revisión de seguridad de un analizador sintáctico.
+
 ## La jerarquía de Chomsky
 
 En 1956 Noam Chomsky ordenó los lenguajes formales en cuatro clases según su potencia: regulares, libres de contexto, sensibles al contexto y sin restricciones. Cada clase necesita una máquina más potente que la anterior. En orden, son un autómata finito, un autómata con pila (una máquina finita más una pila), una máquina de Turing acotada y una sin límites. La jerarquía responde una pregunta práctica: *¿cuánta máquina necesita esta notación?* Una expresión regular clásica no puede comprobar si los corchetes están balanceados, porque para eso necesita una pila. Los motores reales de expresiones regulares van más allá de la clase clásica. Los grupos de balanceo de .NET en [`regex-dotnet`](../../src/regex-dotnet/README.md) le dan al motor una pila de capturas. Esa es exactamente la potencia adicional.

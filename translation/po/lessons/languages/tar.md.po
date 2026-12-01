@@ -23,291 +23,311 @@ msgid "For an advanced reading path with traces and experiments, see the [tar st
 msgstr "Para una ruta de lectura avanzada con trazas y experimentos, consulta la [guía de estudio de tar](⟦DEST_0001⟧)."
 
 #: lessons/languages/tar.md:7
-msgctxt "s-dca5e81ecedc-0003"
+msgctxt "s-607cb983b9bc-0003"
+msgid "**After this lesson you can:**"
+msgstr "**Al terminar esta lección, podrás:**"
+
+#: lessons/languages/tar.md:9
+msgctxt "s-1245a3797f54-0004"
+msgid "Explain how the order of records in a tar archive can be a program or a clock."
+msgstr "Explicar cómo el orden de los registros de un archivo tar puede ser un programa o un reloj."
+
+#: lessons/languages/tar.md:10
+msgctxt "s-10170208a2a2-0005"
+msgid "Explain why an archive that runs is a program that arrived as data."
+msgstr "Explicar por qué un archivo que se ejecuta es un programa que llegó como datos."
+
+#: lessons/languages/tar.md:11
+msgctxt "s-49ba0ed0e561-0006"
+msgid "Name the risk: a careless dispatcher that runs ⟦CODE_0001⟧ on an archive from a stranger is a remote command runner."
+msgstr "Nombrar el riesgo: un despachador descuidado que ejecuta ⟦CODE_0001⟧ sobre un archivo tar de un desconocido es un ejecutor remoto de comandos."
+
+#: lessons/languages/tar.md:13
+msgctxt "s-dca5e81ecedc-0007"
 msgid "What makes tar special"
 msgstr "Qué hace especial a tar"
 
-#: lessons/languages/tar.md:9
-msgctxt "s-b2ff52136de5-0004"
+#: lessons/languages/tar.md:15
+msgctxt "s-b2ff52136de5-0008"
 msgid "⟦SEP_0001⟧ Feature ⟦SEP_0002⟧ What it teaches ⟦SEP_0003⟧"
 msgstr "⟦SEP_0001⟧ Característica ⟦SEP_0002⟧ Qué enseña ⟦SEP_0003⟧"
 
-#: lessons/languages/tar.md:11
-msgctxt "s-9454b6e2a585-0005"
+#: lessons/languages/tar.md:17
+msgctxt "s-9454b6e2a585-0009"
 msgid "⟦SEP_0001⟧ An archive is a sequence of 512-byte blocks: a header block, then the data blocks, then the next header ⟦SEP_0002⟧ There is no index and no directory. To find a member you read from the start. That is a stream, and a stream is a natural tape for an interpreter. ⟦SEP_0003⟧"
 msgstr "⟦SEP_0001⟧ Un archivo es una secuencia de bloques de 512 bytes: un bloque de cabecera, luego los bloques de datos y después la siguiente cabecera ⟦SEP_0002⟧ No hay índice ni directorio. Para encontrar un miembro, lees desde el principio. Eso es un flujo, y un flujo es una cinta natural para un intérprete. ⟦SEP_0003⟧"
 
-#: lessons/languages/tar.md:12
-msgctxt "s-15fbaacf006c-0006"
+#: lessons/languages/tar.md:18
+msgctxt "s-15fbaacf006c-0010"
 msgid "⟦SEP_0002⟧ ⟦CODE_0001⟧ writes the members as files ⟦SEP_0003⟧ Extraction is passive. An archive cannot make tar run anything. ⟦SEP_0004⟧"
 msgstr "⟦SEP_0002⟧ ⟦CODE_0001⟧ escribe los miembros como archivos ⟦SEP_0003⟧ La extracción es pasiva. Un archivo no puede hacer que tar ejecute nada. ⟦SEP_0004⟧"
 
-#: lessons/languages/tar.md:13
-msgctxt "s-9f741991ac35-0007"
+#: lessons/languages/tar.md:19
+msgctxt "s-9f741991ac35-0011"
 msgid "⟦SEP_0003⟧ GNU ⟦CODE_0001⟧ starts ⟦CODE_0002⟧ for each regular member and pipes the member to it ⟦SEP_0004⟧ The *operator* attaches an interpreter. The command line carries the power, and the archive does not. ⟦SEP_0005⟧"
 msgstr "⟦SEP_0003⟧ GNU ⟦CODE_0001⟧ inicia ⟦CODE_0002⟧ para cada miembro regular y le envía el miembro por una tubería ⟦SEP_0004⟧ El *operador* conecta un intérprete. La línea de comandos lleva el poder; el archivo no. ⟦SEP_0005⟧"
 
-#: lessons/languages/tar.md:14
-msgctxt "s-10b727ca9ed8-0008"
+#: lessons/languages/tar.md:20
+msgctxt "s-10b727ca9ed8-0012"
 msgid "⟦SEP_0003⟧ ⟦CODE_0001⟧, ⟦CODE_0002⟧ and more are set for each command ⟦SEP_0004⟧ The member's metadata becomes the command's input, next to its bytes. ⟦SEP_0005⟧"
 msgstr "⟦SEP_0003⟧ ⟦CODE_0001⟧, ⟦CODE_0002⟧ y otras variables se establecen para cada comando ⟦SEP_0004⟧ Los metadatos del miembro pasan a ser la entrada de datos del comando, junto con sus bytes. ⟦SEP_0005⟧"
 
-#: lessons/languages/tar.md:15
-msgctxt "s-2db71df15eb5-0009"
+#: lessons/languages/tar.md:21
+msgctxt "s-2db71df15eb5-0013"
 msgid "⟦SEP_0001⟧ tar keeps going when the command fails ⟦SEP_0002⟧ There is no built-in \"stop\". A control rule must be the interpreter's own. ⟦SEP_0003⟧"
 msgstr "⟦SEP_0001⟧ tar continúa cuando falla el comando ⟦SEP_0002⟧ No hay una \"parada\" incorporada. Una regla de control debe ser propia del intérprete. ⟦SEP_0003⟧"
 
-#: lessons/languages/tar.md:16
-msgctxt "s-aa12235af5bd-0010"
+#: lessons/languages/tar.md:22
+msgctxt "s-aa12235af5bd-0014"
 msgid "⟦SEP_0003⟧ ⟦CODE_0001⟧ runs ⟦CODE_0002⟧ every N records ⟦SEP_0004⟧ A progress report is an event source. It can be a clock. ⟦SEP_0005⟧"
 msgstr "⟦SEP_0003⟧ ⟦CODE_0001⟧ ejecuta ⟦CODE_0002⟧ cada N registros ⟦SEP_0004⟧ Un informe de progreso es una fuente de eventos. Puede ser un reloj. ⟦SEP_0005⟧"
 
-#: lessons/languages/tar.md:17
-msgctxt "s-1146a20cf944-0011"
+#: lessons/languages/tar.md:23
+msgctxt "s-1146a20cf944-0015"
 msgid "⟦SEP_0002⟧ ⟦CODE_0001⟧ sets the *record* size to N blocks of 512 bytes ⟦SEP_0003⟧ The unit of time is a record, and the archive's size, not its content, decides how many there are. ⟦SEP_0004⟧"
 msgstr "⟦SEP_0002⟧ ⟦CODE_0001⟧ fija el tamaño del *registro* en N bloques de 512 bytes ⟦SEP_0003⟧ La unidad de tiempo es un registro. El tamaño del archivo, no su contenido, determina cuántos registros hay. ⟦SEP_0004⟧"
 
-#: lessons/languages/tar.md:19
-msgctxt "s-2cc8b36e2407-0012"
+#: lessons/languages/tar.md:25
+msgctxt "s-2cc8b36e2407-0016"
 msgid "A program that is an archive"
 msgstr "Un programa que es un archivo"
 
-#: lessons/languages/tar.md:21
-msgctxt "s-cc9cfaabc50d-0013"
+#: lessons/languages/tar.md:27
+msgctxt "s-cc9cfaabc50d-0017"
 msgid "Behold the monstrosity"
 msgstr "Contempla la monstruosidad"
 
-#: lessons/languages/tar.md:27
-msgctxt "s-03c3e021008f-0014"
+#: lessons/languages/tar.md:33
+msgctxt "s-03c3e021008f-0018"
 msgid "A tar archive of twelve tiny files. A dispatcher of about 80 lines. No loop in the dispatcher, no random numbers, no number 40."
 msgstr "Un archivo tar de doce archivos diminutos. Un despachador de unas 80 líneas. Sin bucle en el despachador, sin números aleatorios y sin el número 40."
 
-#: lessons/languages/tar.md:29
-msgctxt "s-415f5fa29cf9-0015"
+#: lessons/languages/tar.md:35
+msgctxt "s-415f5fa29cf9-0019"
 msgid "How the hell does that work?"
 msgstr "¿Cómo demonios funciona eso?"
 
-#: lessons/languages/tar.md:31
-msgctxt "s-8e5312236e38-0016"
+#: lessons/languages/tar.md:37
+msgctxt "s-8e5312236e38-0020"
 msgid "**The members are the instructions.** ⟦CODE_0001⟧ is \"add a card\". Its body is ⟦CODE_0002⟧ and ⟦CODE_0003⟧. The name carries the order, and the body carries the operands."
 msgstr "**Los miembros son las instrucciones.** ⟦CODE_0001⟧ es \"agrega una tarjeta\". Su cuerpo es ⟦CODE_0002⟧ y ⟦CODE_0003⟧. El nombre lleva el orden y el cuerpo lleva los operandos."
 
-#: lessons/languages/tar.md:32
-msgctxt "s-01820e61e541-0017"
+#: lessons/languages/tar.md:38
+msgctxt "s-01820e61e541-0021"
 msgid "**tar is the loop.** It reads the next member and starts the dispatcher, until the archive ends."
 msgstr "**tar es el bucle.** Lee el siguiente miembro e inicia el despachador, hasta que termina el archivo."
 
-#: lessons/languages/tar.md:33
-msgctxt "s-5ba4020ee2d1-0018"
+#: lessons/languages/tar.md:39
+msgctxt "s-5ba4020ee2d1-0022"
 msgid "**The dice are rolled when the program is written.** A builder draws the five hours from a seeded generator and stores the seed in the first member. The same seed gives the same bytes."
 msgstr "**Los dados se tiran al escribir el programa.** Un generador de archivos sortea las cinco horas con un generador con semilla y guarda la semilla en el primer miembro. La misma semilla produce los mismos bytes."
 
-#: lessons/languages/tar.md:34
-msgctxt "s-ec6af70145fd-0019"
+#: lessons/languages/tar.md:40
+msgctxt "s-ec6af70145fd-0023"
 msgid "**The stop rule is data.** Each card is followed by a ⟦CODE_0001⟧ member that holds ⟦CODE_0002⟧. The dispatcher only knows what ⟦CODE_0003⟧ *means*: halt if the total is over the limit."
 msgstr "**La regla de parada son datos.** Cada tarjeta va seguida de un miembro ⟦CODE_0001⟧ que contiene ⟦CODE_0002⟧. El despachador solo sabe qué *significa* ⟦CODE_0003⟧: detenerse si el total supera el límite."
 
-#: lessons/languages/tar.md:35
-msgctxt "s-87de35126c28-0020"
+#: lessons/languages/tar.md:41
+msgctxt "s-87de35126c28-0024"
 msgid "**Reading is not running.** ⟦CODE_0001⟧ lists and decodes every member with ⟦CODE_0002⟧ and ⟦CODE_0003⟧. ⟦CODE_0004⟧ is the only place where ⟦CODE_0005⟧ appears."
 msgstr "**Leer no es ejecutar.** ⟦CODE_0001⟧ lista y decodifica cada miembro con ⟦CODE_0002⟧ y ⟦CODE_0003⟧. ⟦CODE_0004⟧ es el único lugar donde aparece ⟦CODE_0005⟧."
 
-#: lessons/languages/tar.md:37
-msgctxt "s-463e70af72f4-0021"
+#: lessons/languages/tar.md:43
+msgctxt "s-463e70af72f4-0025"
 msgid "The [README](⟦DEST_0001⟧) has the full table of who does what."
 msgstr "El [README](⟦DEST_0001⟧) contiene la tabla completa de quién hace qué."
 
-#: lessons/languages/tar.md:39
-msgctxt "s-d2bbf037de84-0022"
+#: lessons/languages/tar.md:45
+msgctxt "s-d2bbf037de84-0026"
 msgid "What did we just learn?"
 msgstr "¿Qué acabamos de aprender?"
 
-#: lessons/languages/tar.md:41
-msgctxt "s-820f21123d03-0023"
+#: lessons/languages/tar.md:47
+msgctxt "s-820f21123d03-0027"
 msgid "**Serialization, deserialization and execution are three acts.** You can write a program down, parse it and run it. Most formats let you do the first two without the third. Python's ⟦CODE_0001⟧ does not."
 msgstr "**La serialización, la deserialización y la ejecución son tres actos.** Puedes escribir un programa, analizarlo y ejecutarlo. La mayoría de los formatos permiten hacer los dos primeros sin el tercero. ⟦CODE_0001⟧ de Python no lo permite."
 
-#: lessons/languages/tar.md:42
-msgctxt "s-698726d1866d-0024"
+#: lessons/languages/tar.md:48
+msgctxt "s-698726d1866d-0028"
 msgid "**The trust boundary is the command line.** A plain extraction runs nothing. Adding ⟦CODE_0001⟧ is a decision, and it is the operator's decision."
 msgstr "**La frontera de confianza es la línea de comandos.** Una extracción simple no ejecuta nada. Agregar ⟦CODE_0001⟧ es una decisión y le corresponde al operador."
 
-#: lessons/languages/tar.md:43
-msgctxt "s-9f72deb0caeb-0025"
+#: lessons/languages/tar.md:49
+msgctxt "s-9f72deb0caeb-0029"
 msgid "**Fail closed.** The dispatcher refuses an unknown record, and then it refuses every record after it, because tar will not stop on its own."
 msgstr "**Falla de forma cerrada.** El despachador rechaza un registro desconocido y luego rechaza todos los registros posteriores, porque tar no se detendrá por sí solo."
 
-#: lessons/languages/tar.md:44
-msgctxt "s-d184862447ee-0026"
+#: lessons/languages/tar.md:50
+msgctxt "s-d184862447ee-0030"
 msgid "**Four kinds of \"the same\".** Same bytes, same structure, same behavior and same live process are four different claims. This entry makes the first three and says plainly that it does not make the fourth."
 msgstr "**Cuatro formas de \"lo mismo\".** Los mismos bytes, la misma estructura, el mismo comportamiento y el mismo proceso en ejecución son cuatro afirmaciones distintas. Esta entrada hace las tres primeras y dice claramente que no hace la cuarta."
 
-#: lessons/languages/tar.md:45
-msgctxt "s-81dc8216f708-0027"
+#: lessons/languages/tar.md:51
+msgctxt "s-81dc8216f708-0031"
 msgid "**A format is a contract.** ⟦CODE_0001⟧ is not part of tar. Two programs agree on it."
 msgstr "**Un formato es un contrato.** ⟦CODE_0001⟧ no es parte de tar. Dos programas se ponen de acuerdo sobre él."
 
-#: lessons/languages/tar.md:47
-msgctxt "s-2caa32f1d5e4-0028"
+#: lessons/languages/tar.md:53
+msgctxt "s-2caa32f1d5e4-0032"
 msgid "Tags: ⟦CODE_0001⟧ and ⟦CODE_0002⟧ are GNU extensions (**implementation-permitted**). The ⟦CODE_0003⟧ format and the order of members are in POSIX. That tar keeps going after a failed command is what GNU tar 1.35 does today, and the manual does not promise it: it is **accidentally exploited**, and the entry does not depend on it, because it writes its own halt."
 msgstr "Etiquetas: ⟦CODE_0001⟧ y ⟦CODE_0002⟧ son extensiones de GNU (**permitido por la implementación**). El formato ⟦CODE_0003⟧ y el orden de los miembros están en POSIX. GNU tar 1.35 continúa hoy después de un comando fallido y el manual no lo promete. Es un comportamiento **aprovechado por accidente**. La entrada no depende de él porque escribe su propia detención."
 
-#: lessons/languages/tar.md:49
-msgctxt "s-299b7a6f9cbe-0029"
+#: lessons/languages/tar.md:55
+msgctxt "s-299b7a6f9cbe-0033"
 msgid "Do this in production and you're fired"
 msgstr "Haz esto en producción y estás despedido"
 
-#: lessons/languages/tar.md:51
-msgctxt "s-6f9ad2fc72eb-0030"
+#: lessons/languages/tar.md:57
+msgctxt "s-6f9ad2fc72eb-0034"
 msgid "**An archive that runs is a program that arrived as data.** If the operator runs ⟦CODE_0001⟧ on an archive from a stranger, the stranger's records decide what happens. Here the dispatcher is strict. A careless one is a remote command runner."
 msgstr "**Un archivo que se ejecuta es un programa que llegó como datos.** Si el operador ejecuta ⟦CODE_0001⟧ sobre un archivo de un desconocido, los registros del desconocido deciden qué ocurre. Aquí el despachador es estricto. Uno descuidado ejecuta comandos remotos."
 
-#: lessons/languages/tar.md:52
-msgctxt "s-a4f6a78a8d4a-0031"
+#: lessons/languages/tar.md:58
+msgctxt "s-a4f6a78a8d4a-0035"
 msgid "**Your own format has no tooling.** Nothing but a test keeps the builder and the dispatcher in step."
 msgstr "**Tu propio formato no tiene herramientas.** Solo una prueba mantiene al constructor y al despachador sincronizados."
 
-#: lessons/languages/tar.md:53
-msgctxt "s-ab7384a7ffe7-0032"
+#: lessons/languages/tar.md:59
+msgctxt "s-ab7384a7ffe7-0036"
 msgid "**tar was not built for this.** Real tar jobs are backup, packaging and transport."
 msgstr "**tar no se creó para esto.** Las tareas reales de tar son la copia de seguridad, el empaquetado y el transporte."
 
-#: lessons/languages/tar.md:55
-msgctxt "s-7ea9e6d0afac-0033"
+#: lessons/languages/tar.md:61
+msgctxt "s-7ea9e6d0afac-0037"
 msgid "Legitimate uses: ⟦CODE_0001⟧ as a filter, such as checksumming each member while you extract. A tar archive as a *container* for a program's data, with a manifest."
 msgstr "Usos legítimos: ⟦CODE_0001⟧ como filtro, por ejemplo, para calcular la suma de comprobación de cada miembro al extraerlo. Un archivo tar como *contenedor* de datos de un programa, con un manifiesto."
 
-#: lessons/languages/tar.md:57
-msgctxt "s-5e3bcdfbf845-0034"
+#: lessons/languages/tar.md:63
+msgctxt "s-5e3bcdfbf845-0038"
 msgid "Now break it yourself"
 msgstr "Ahora rómpelo tú"
 
-#: lessons/languages/tar.md:59
-msgctxt "s-f60e6a00e0b2-0035"
+#: lessons/languages/tar.md:65
+msgctxt "s-f60e6a00e0b2-0039"
 msgid "See [exercise B16](⟦DEST_0001⟧)."
 msgstr "Consulta el [ejercicio B16](⟦DEST_0001⟧)."
 
-#: lessons/languages/tar.md:61
-msgctxt "s-cf445c47f4b7-0036"
+#: lessons/languages/tar.md:67
+msgctxt "s-cf445c47f4b7-0040"
 msgid "The archive is the clock"
 msgstr "El archivo es el reloj"
 
-#: lessons/languages/tar.md:63
-msgctxt "s-cc9cfaabc50d-0037"
+#: lessons/languages/tar.md:69
+msgctxt "s-cc9cfaabc50d-0041"
 msgid "Behold the monstrosity"
 msgstr "Contempla la monstruosidad"
 
-#: lessons/languages/tar.md:69
-msgctxt "s-5310fc444a90-0038"
+#: lessons/languages/tar.md:75
+msgctxt "s-5310fc444a90-0042"
 msgid "A tar archive whose payload is all zeros, and a state machine that moves one step each time tar says \"I wrote a record\". The program has no loop. tar is the loop."
 msgstr "Un archivo tar cuya carga útil contiene solo ceros y una máquina de estados que avanza un paso cada vez que tar dice \"escribí un registro\". El programa no tiene bucle. tar es el bucle."
 
-#: lessons/languages/tar.md:71
-msgctxt "s-415f5fa29cf9-0039"
+#: lessons/languages/tar.md:77
+msgctxt "s-415f5fa29cf9-0043"
 msgid "How the hell does that work?"
 msgstr "¿Cómo demonios funciona eso?"
 
-#: lessons/languages/tar.md:73
-msgctxt "s-5e3f0f91b345-0040"
+#: lessons/languages/tar.md:79
+msgctxt "s-5e3f0f91b345-0044"
 msgid "**One checkpoint is one hour.** ⟦CODE_0001⟧ runs a command for every 512 bytes it writes. The command is a single SQL transaction."
 msgstr "**Un punto de control equivale a una hora.** ⟦CODE_0001⟧ ejecuta un comando por cada 512 bytes que escribe. El comando es una sola transacción SQL."
 
-#: lessons/languages/tar.md:74
-msgctxt "s-0909ea2efbe8-0041"
+#: lessons/languages/tar.md:80
+msgctxt "s-0909ea2efbe8-0045"
 msgid "**The state is one row.** It holds the hours worked on the open card, the length of the card, the running total, the generator's seed and a ⟦CODE_0001⟧ flag."
 msgstr "**El estado es una fila.** Contiene las horas trabajadas en la tarjeta abierta, la duración de la tarjeta, el total acumulado, la semilla del generador y una bandera ⟦CODE_0001⟧."
 
-#: lessons/languages/tar.md:75
-msgctxt "s-972ed3d411d4-0042"
+#: lessons/languages/tar.md:81
+msgctxt "s-972ed3d411d4-0046"
 msgid "**The layout is the schedule.** The number of ticks is ⟦CODE_0001⟧. Make the archive shorter and the clock stops in the middle of a card. Make it longer and the extra ticks only count as idle."
 msgstr "**La disposición es el calendario.** El número de pulsos es ⟦CODE_0001⟧. Acorta el archivo y el reloj se detiene a mitad de una tarjeta. Alárgalo y los pulsos adicionales solo cuentan como tiempo inactivo."
 
-#: lessons/languages/tar.md:76
-msgctxt "s-f3baa3442479-0043"
+#: lessons/languages/tar.md:82
+msgctxt "s-f3baa3442479-0047"
 msgid "**The stop rule is a flag, because tar will not stop.** After the crossing card the archive is still being written, and the command still runs. It does nothing but count."
 msgstr "**La regla de parada es una bandera, porque tar no se detiene.** Después de la tarjeta que cruza el tope, el archivo se sigue escribiendo y el comando se sigue ejecutando. Solo cuenta."
 
-#: lessons/languages/tar.md:77
-msgctxt "s-9f488588498b-0044"
+#: lessons/languages/tar.md:83
+msgctxt "s-9f488588498b-0048"
 msgid "**⟦CODE_0001⟧ predicts, not just observes.** A second machine, written in awk, says which cards must exist for any seed and any layout. The entry must agree for 65 combinations."
 msgstr "**⟦CODE_0001⟧ predice, no solo observa.** Una segunda máquina, escrita en awk, dice qué tarjetas deben existir para cualquier semilla y disposición. La entrada debe coincidir para 65 combinaciones."
 
-#: lessons/languages/tar.md:79
-msgctxt "s-5091d7d80874-0045"
+#: lessons/languages/tar.md:85
+msgctxt "s-5091d7d80874-0049"
 msgid "The [README](⟦DEST_0001⟧) has the register table and the full list of what we measured."
 msgstr "El [README](⟦DEST_0001⟧) contiene la tabla de registros y la lista completa de lo que medimos."
 
-#: lessons/languages/tar.md:81
-msgctxt "s-d2bbf037de84-0046"
+#: lessons/languages/tar.md:87
+msgctxt "s-d2bbf037de84-0050"
 msgid "What did we just learn?"
 msgstr "¿Qué acabamos de aprender?"
 
-#: lessons/languages/tar.md:83
-msgctxt "s-52052a7e6fb6-0047"
+#: lessons/languages/tar.md:89
+msgctxt "s-52052a7e6fb6-0051"
 msgid "**A progress indicator is an event source.** Once something calls your code at a steady beat, you have a clock. Event-driven programs work like this."
 msgstr "**Un indicador de progreso es una fuente de eventos.** Cuando algo llama a tu código a un ritmo constante, tienes un reloj. Así funcionan los programas orientados a eventos."
 
-#: lessons/languages/tar.md:84
-msgctxt "s-ebd7360d684a-0048"
+#: lessons/languages/tar.md:90
+msgctxt "s-ebd7360d684a-0052"
 msgid "**A logical clock counts events, not seconds.** Ticks here are records written. Nothing in the run depends on how long a second takes."
 msgstr "**Un reloj lógico cuenta eventos, no segundos.** Aquí los pulsos son registros escritos. Nada en la ejecución depende de cuánto dura un segundo."
 
-#: lessons/languages/tar.md:85
-msgctxt "s-9c1e5eca41ee-0049"
+#: lessons/languages/tar.md:91
+msgctxt "s-9c1e5eca41ee-0053"
 msgid "**Control flow can be inverted.** The program does not call tar. tar calls the program."
 msgstr "**El flujo de control puede invertirse.** El programa no llama a tar. tar llama al programa."
 
-#: lessons/languages/tar.md:86
-msgctxt "s-899244ef7c5f-0050"
+#: lessons/languages/tar.md:92
+msgctxt "s-899244ef7c5f-0054"
 msgid "**A layout can set the pace as well as the meaning.** The payload of this archive is all zeros, and its size still decides when everything happens."
 msgstr "**Una disposición puede marcar el ritmo además del significado.** El contenido de este archivo consta solo de ceros. Aun así, su tamaño decide cuándo ocurre todo."
 
-#: lessons/languages/tar.md:87
-msgctxt "s-3ad96190aa77-0051"
+#: lessons/languages/tar.md:93
+msgctxt "s-3ad96190aa77-0055"
 msgid "**Say what a count counts.** A checkpoint counts records. A record is a number of blocks. The same archive gives 21 ticks when created, 10 when listed and 21 when extracted."
 msgstr "**Di qué cuenta un conteo.** Un punto de control cuenta registros. Un registro es una cantidad de bloques. El mismo archivo da 21 pulsos al crearlo, 10 al listarlo y 21 al extraerlo."
 
-#: lessons/languages/tar.md:89
-msgctxt "s-3edd9cd8fe8b-0052"
+#: lessons/languages/tar.md:95
+msgctxt "s-3edd9cd8fe8b-0056"
 msgid "Tags: ⟦CODE_0001⟧, ⟦CODE_0002⟧ and ⟦CODE_0003⟧ are GNU extensions (**implementation-permitted**), tested on GNU tar 1.34 and 1.35. The exact tick count in list mode is **accidentally exploited** knowledge, and the entry does not use it."
 msgstr "Etiquetas: ⟦CODE_0001⟧, ⟦CODE_0002⟧ y ⟦CODE_0003⟧ son extensiones GNU (**permitido por la implementación**), probadas en GNU tar 1.34 y 1.35. El número exacto de pulsos en modo de lista es conocimiento **aprovechado por accidente**. La entrada no lo usa."
 
-#: lessons/languages/tar.md:91
-msgctxt "s-299b7a6f9cbe-0053"
+#: lessons/languages/tar.md:97
+msgctxt "s-299b7a6f9cbe-0057"
 msgid "Do this in production and you're fired"
 msgstr "Haz esto en producción y estás despedido"
 
-#: lessons/languages/tar.md:93
-msgctxt "s-ef530fc2836f-0054"
+#: lessons/languages/tar.md:99
+msgctxt "s-ef530fc2836f-0058"
 msgid "**It is a progress meter.** If someone changes the blocking factor, your schedule changes with it."
 msgstr "**Es un indicador de progreso.** Si alguien cambia el factor de bloqueo, tu calendario cambia con él."
 
-#: lessons/languages/tar.md:94
-msgctxt "s-37316ffa49ff-0055"
+#: lessons/languages/tar.md:100
+msgctxt "s-37316ffa49ff-0059"
 msgid "**Every tick starts a process.** Do not use a checkpoint as a scheduler. Use a scheduler."
 msgstr "**Cada pulso inicia un proceso.** No uses un punto de control como programador de tareas. Usa un programador de tareas."
 
-#: lessons/languages/tar.md:95
-msgctxt "s-783ed4f01f7c-0056"
+#: lessons/languages/tar.md:101
+msgctxt "s-783ed4f01f7c-0060"
 msgid "**A failing callback is silent to tar.** Look for your own errors. The entry sends them to standard error and exits 3."
 msgstr "**Si falla una función de devolución de llamada, tar no lo anuncia.** Busca tus propios errores. La entrada los envía a la salida de error estándar y termina con 3."
 
-#: lessons/languages/tar.md:97
-msgctxt "s-bb6bd1a820a4-0057"
+#: lessons/languages/tar.md:103
+msgctxt "s-bb6bd1a820a4-0061"
 msgid "Legitimate uses: progress bars for long backups, and ⟦CODE_0001⟧ to pause a job for a cooperating process, as the manual shows."
 msgstr "Usos legítimos: barras de progreso para copias de seguridad largas y ⟦CODE_0001⟧ para pausar una tarea para un proceso cooperante, como muestra el manual."
 
-#: lessons/languages/tar.md:99
-msgctxt "s-5e3bcdfbf845-0058"
+#: lessons/languages/tar.md:105
+msgctxt "s-5e3bcdfbf845-0062"
 msgid "Now break it yourself"
 msgstr "Ahora rómpelo tú"
 
-#: lessons/languages/tar.md:101
-msgctxt "s-ca314e0ca1eb-0059"
+#: lessons/languages/tar.md:107
+msgctxt "s-ca314e0ca1eb-0063"
 msgid "See [exercise B17](⟦DEST_0001⟧)."
 msgstr "Mira el [ejercicio B17](⟦DEST_0001⟧)."
 
-#: lessons/languages/tar.md:165
-msgctxt "s-ac0e260e97bf-0060"
+#: lessons/languages/tar.md:171
+msgctxt "s-ac0e260e97bf-0064"
 msgid "Computer science behind this page"
 msgstr "La informática detrás de esta página"

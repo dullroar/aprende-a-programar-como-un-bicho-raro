@@ -4,6 +4,12 @@ Entradas: [`src/javascript`](../../src/javascript/README.md) (el `for` sin cuerp
 
 Para una ruta de lectura avanzada con trazas y experimentos, consulta la [guía de estudio de JavaScript](../guias-de-estudio/lenguajes/javascript.md).
 
+**Al terminar esta lección, podrás:**
+
+- Encontrar el cuerpo del bucle de un `for` con cuerpo vacío, y el estado en una clausura o en un escuchador de eventos.
+- Explicar cómo las clausuras guardan estado oculto y cómo los escuchadores de eventos deciden qué se ejecuta a continuación.
+- Nombrar el costo: un iterador agotado que no devuelve nada y no da ningún error, efectos dentro de `map` y un emisor sin contrapresión.
+
 ## Qué hace especial a JavaScript
 
 | Característica | Qué enseña |

@@ -235,9 +235,9 @@ msgid "INSERT the first card"
 msgstr "INSERT de la primera tarjeta"
 
 #: lessons/study-guides/languages/tcl.md:85
-msgctxt "s-81dfdf185a28-0043"
-msgid "each INSERT fires the trigger, while the total is 40 or less"
-msgstr "Cada INSERT activa el disparador mientras el total es de 40 o menos"
+msgctxt "s-695005ca40b5-0043"
+msgid "each INSERT fires the trigger"
+msgstr "cada INSERT activa el disparador"
 
 #: lessons/study-guides/languages/tcl.md:86
 msgctxt "s-cf0a8ebe69d8-0044"
@@ -270,9 +270,9 @@ msgid "the row is printed"
 msgstr "Se imprime la fila"
 
 #: lessons/study-guides/languages/tcl.md:92
-msgctxt "s-c017e69b4d40-0050"
-msgid "INSERT the next card: the trigger fires again"
-msgstr "INSERT de la siguiente tarjeta: se repite el disparo"
+msgctxt "s-9862a202f88b-0050"
+msgid "draw and INSERT the next card, only while the total is 40 or less"
+msgstr "extrae y haz INSERT de la siguiente tarjeta, solo mientras el total es de 40 o menos"
 
 #: lessons/study-guides/languages/tcl.md:94
 msgctxt "s-e21355536745-0051"

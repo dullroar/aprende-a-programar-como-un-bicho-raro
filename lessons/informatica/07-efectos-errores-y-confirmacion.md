@@ -8,6 +8,12 @@ Un programa que no hace nada fuera de sí mismo es un calefactor carísimo. Los 
 
 Las entradas de este capítulo juegan con los tres conceptos. Un motor de expresiones regulares ejecuta toda la demostración y luego *provoca un fallo a propósito*. La lección está en lo que sobrevive al fallo. Una infracción de una restricción, un desbordamiento aritmético o el estado de salida de un programa *es* la regla de parada. La confirmación de una transacción de base de datos solo ocurre cuando el trabajo termina. Los conceptos que siguen dan un nombre y una razón a cada caso: efectos secundarios, sistemas de efectos, excepciones, estado de salida, restricciones, retroceso, corte, transacciones, idempotencia y seguridad entre hilos.
 
+**Al terminar este capítulo, podrás:**
+
+- Distinguir el efecto secundario, el error y la confirmación en una entrada, y decir cuándo ocurre cada uno.
+- Predecir qué sobrevive cuando un programa falla a propósito, por ejemplo después de una reversión, de un estado de salida distinto de cero o de un corte.
+- Explicar por qué un paso que puede ejecutarse dos veces debe ser idempotente.
+
 ## Efectos secundarios
 
 Un efecto secundario es cualquier cosa que una operación hace además de devolver un valor: escribir un archivo, cambiar una variable, imprimir o insertar una fila en una base de datos. Los programas existen para producir efectos, así que los efectos no son malos. El problema es que *el orden, la cantidad y el momento* empiezan a importar. Ejecuta la operación dos veces y podrías obtener dos filas. Ejecútala más tarde y podrías obtener otra respuesta. Varias entradas esconden un efecto en lo que parece una simple descripción: una lista perezosa de Haskell, una consulta LINQ o un árbol XAML. De ahí sale una regla: **quien lee la estructura decide si ocurre el efecto y cuándo.** `evaluate (length cards)` en Haskell y el `Aggregate` final en LINQ significan "fuerza la evaluación ahora".
@@ -286,7 +292,7 @@ sequenceDiagram
 
 | Entrada | Lenguaje | Cómo se relaciona | Qué enseña |
 | --- | --- | --- | --- |
-| [`forth`](../../src/forth/README.md) | Forth | demuestra | Que un lenguaje de pila necesita un `begin ... until` y una tubería para ser un programa completo. |
+| [`forth`](../../src/forth/README.md) | Forth | demuestra | Que este programa en Forth necesita un `begin ... until` y una tubería para ser un programa completo. |
 | [`regex-perl`](../../src/regex-perl/README.md) | Perl, Regular expressions | demuestra | Que Perl puede ejecutar código durante una coincidencia de una expresión regular. |
 | [`tcl`](../../src/tcl/README.md) | Tcl | demuestra | Que el Tcl idiomático agrupa los procedimientos en un espacio de nombres y usa diccionarios para los registros. Usa `expr` entre llaves y `db eval` para enlazar variables Tcl en SQL. |
 

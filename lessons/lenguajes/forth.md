@@ -4,6 +4,12 @@ Entradas: [`src/forth`](../../src/forth/README.md) (un `begin ... until`) y [`sr
 
 Para un recorrido avanzado de lectura con trazas y experimentos, consulta la [guía de estudio de Forth](../guias-de-estudio/lenguajes/forth.md).
 
+**Al terminar esta lección, podrás:**
+
+- Trazar cómo mover `>in` hacia atrás crea un bucle en la entrada rara.
+- Explicar la posición de lectura como un contador de programa que el programa puede cambiar.
+- Predecir qué se rompe cuando un token se mueve, y por qué el fallo es un bucle desbocado silencioso.
+
 ## Qué hace especial a Forth
 
 Forth casi no tiene sintaxis: el intérprete lee una palabra delimitada por espacios, la busca y la ejecuta. Las palabras pasan valores en una **pila**, y cada definición lleva un comentario de pila como `( hours -- )`. El lenguaje es lo bastante pequeño para que puedas acceder al propio intérprete.
@@ -96,7 +102,7 @@ flowchart TD
     E -->|true| F["main: confirma la transacción, cierra la tubería, informa"]
 ```
 
-**Qué muestra:** Forth tiene un solo bucle ordinario, `begin ... until`. El cuerpo del bucle ejecuta `card` y después `over-40?` deja una bandera (un valor booleano) en la pila para que `until` la tome. El estado vive en dos variables, `total` y `cards`, y la pila de datos lleva valores entre palabras.
+**Qué muestra:** este programa en Forth tiene un solo bucle ordinario, `begin ... until`. El cuerpo del bucle ejecuta `card` y después `over-40?` deja una bandera (un valor booleano) en la pila para que `until` la tome. El estado vive en dos variables, `total` y `cards`, y la pila de datos lleva valores entre palabras.
 
 **Por qué importa este mecanismo:** la regla de parada es una bandera, no una condición en el encabezado del bucle. La bandera se calcula después de la tarjeta, así que la tarjeta con la que el total pasa del límite se conserva. El hermano raro [`forth-weird`](../../src/forth-weird/README.md) no tiene `begin` ni `until`.
 

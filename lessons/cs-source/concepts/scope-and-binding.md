@@ -7,7 +7,7 @@ El *ámbito* es la parte de un programa donde un nombre es visible. El *enlace* 
 
 ```mermaid
 flowchart TB
-    accTitle: El ámbito fija dónde se busca un nombre. El enlace es el valor al que remite el nombre
+    accTitle: El ámbito fija dónde se busca un nombre y el enlace une el nombre con el valor al que remite
     accDescr: Dos recuadros anidados. El ámbito exterior enlaza x con 10 e y con 20. El ámbito interior, dibujado dentro del exterior, enlaza x con 99. La expresión x más y se evalúa en el ámbito interior. La búsqueda de x encuentra primero x igual a 99 en el ámbito interior. Esa x oculta la del ámbito exterior. La búsqueda de y no encuentra nada en el ámbito interior, así que sigue hacia afuera y encuentra y igual a 20. El resultado es 99 más 20, que da 119.
     subgraph OUT["Ámbito exterior"]
         direction TB

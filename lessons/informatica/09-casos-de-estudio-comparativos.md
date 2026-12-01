@@ -138,6 +138,12 @@ El orden del documento es el orden del programa. [`xaml`](../../src/xaml/README.
 | [`tar-gnu`](../../src/tar-gnu/README.md) | GNU tar, SQLite | Un lector de cinta (tar) que alimenta a un intérprete de cinco palabras | Los miembros del archivo, que son el programa, más una fila de SQLite que indica si la ejecución se detuvo o falló | eager | permitido por la implementación |
 | [`xaml`](../../src/xaml/README.md) | XAML, C# | Un constructor de grafos de objetos que ejecuta métodos durante el análisis sintáctico | El orden del documento y los arreglos "portadores" | declarative | aprovechado por accidente |
 
+**Al terminar este capítulo, podrás:**
+
+- Comparar dos entradas según dónde vive el programa y qué hace que se ejecute el paso siguiente.
+- Trazar cómo una entrada escribe un programa, lo lee de nuevo y lo ejecuta.
+- Explicar qué te dicen sobre una entrada las columnas de evaluación y de grado de garantía más débil de la tabla final.
+
 ## ¿Dónde vive el programa y qué hace que se ejecute el siguiente paso?
 
 Haz estas dos preguntas sobre cualquier entrada y las raras dejarán de parecer iguales. La primera indica dónde se guardan el programa y su estado. La segunda indica qué hace que se ejecute el siguiente paso.

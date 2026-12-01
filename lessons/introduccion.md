@@ -6,6 +6,8 @@ El [reto de código](../README.md) plantea una sola pregunta en muchos acentos: 
 
 Las acrobacias son la puerta. Estas lecciones son lo que hay detrás.
 
+El libro tiene tres objetivos. El primero es un panorama de la informática, enseñada con lenguajes antiguos y con lenguajes nuevos. El segundo es el hábito de leer un programa como lo haría un adversario, que es una habilidad de seguridad. El tercero es pensar sin las restricciones habituales. El libro no te enseña a atacar sistemas. Te enseña a leer código en el que no confías. Su lema: NO HAY BLOQUEOS, SOLO FALTA IMAGINACIÓN.
+
 En este libro, BICHO significa **Bicho raro, Interpreta, Camino indirecto, Hallazgos y Octetos**. Claro que no. Pero describe con sorprendente acierto lo que hacen estos programas.
 
 ## Qué hace el reto
@@ -98,6 +100,16 @@ Empareja cada programa raro con la versión pequeña e idiomática del mismo com
 
 Luego consulta las [metas](objetivos.md), lo que se [superó](problemas-superados.md), lo que sigue [bloqueado](problemas-bloqueantes.md) y los [ejercicios](exercises.md).
 
+### Tres documentos
+
+Este proyecto tiene tres documentos. Comparten las mismas entradas y las mismas ideas.
+
+| Documento | Cómo usarlo |
+| --- | --- |
+| El libro (este documento) | Léelo: las ideas, las lecciones y los ejercicios. |
+| [Las guías de estudio](guias-de-estudio/README.md) | Trabájalas: una traza fija, predicciones y preguntas de evidencia para cada familia de lenguajes y cada concepto. |
+| [El plan de estudios](../docs/plan-de-estudios.md) | Síguelo: 16 semanas que ponen en orden el libro y las guías de estudio. |
+
 ## Una advertencia
 
-Esta no es una guía de estilo para producción. No pruebes nada de esto en el trabajo y no se lo digas al jefe. Estos programas funcionan con datos **DEMO ONLY** y con almacenamiento temporal local. Ejecútalos en un [contenedor o entorno aislado (*sandbox*) que limita el acceso al sistema anfitrión](exercises.md#ejecutar-con-seguridad).
+Esta no es una guía de estilo para producción. No pruebes nada de esto en el trabajo y no se lo digas al jefe. Estos programas funcionan con datos **DEMO ONLY** y con almacenamiento temporal local. Ejecútalos en un [contenedor o entorno aislado (*sandbox*) que limita el acceso al sistema anfitrión](exercises.md#ejecutar-con-seguridad). La advertencia también es una lección: estos programas hacen a propósito lo que un atacante hace por sorpresa, y el capítulo [Cómo leer un programa adversarial](informatica/01-lectura-de-un-programa-adversarial.md) enseña a leerlos.

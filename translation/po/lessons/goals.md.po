@@ -98,9 +98,9 @@ msgid "⟦SEP_0002⟧ APL ⟦SEP_0003⟧ Array thinking replaces most loops; cod
 msgstr "⟦SEP_0002⟧ APL ⟦SEP_0003⟧ El pensamiento con arreglos reemplaza la mayoría de los bucles; el código son datos ⟦SEP_0004⟧ Difícil de leer, de teclear y de escribir en una pizarra (consulta [APL](⟦DEST_0001⟧)) ⟦SEP_0005⟧"
 
 #: lessons/goals.md:79
-msgctxt "s-4bdb2ab684fa-0018"
-msgid "⟦SEP_0003⟧ AWK ⟦SEP_0004⟧ The record loop and pattern-action rules make parsing and filtering tiny ⟦SEP_0005⟧ The portable subset is small, and the standard stops short of regex ⟦CODE_0001⟧ and ⟦CODE_0002⟧, which are gawk extensions ⟦SEP_0006⟧"
-msgstr "⟦SEP_0003⟧ AWK ⟦SEP_0004⟧ El bucle de registros y las reglas de patrón-acción hacen que el análisis sintáctico y el filtrado sean muy breves ⟦SEP_0005⟧ El subconjunto portable es pequeño y el estándar no incluye las expresiones regulares ⟦CODE_0001⟧ y ⟦CODE_0002⟧, que son extensiones de gawk ⟦SEP_0006⟧"
+msgctxt "s-f2605d7637bc-0018"
+msgid "⟦SEP_0003⟧ AWK ⟦SEP_0004⟧ The record loop and pattern-action rules make parsing and filtering tiny ⟦SEP_0005⟧ The portable subset is small, and the standard stops short of regex ⟦CODE_0001⟧ and the ⟦CODE_0002⟧ variable, which are gawk extensions ⟦SEP_0006⟧"
+msgstr "⟦SEP_0003⟧ AWK ⟦SEP_0004⟧ El bucle de registros y las reglas de patrón-acción hacen que el análisis sintáctico y el filtrado sean muy breves ⟦SEP_0005⟧ El subconjunto portable es pequeño y el estándar no incluye ⟦CODE_0001⟧ como expresión regular ni la variable ⟦CODE_0002⟧, que son extensiones de gawk ⟦SEP_0006⟧"
 
 #: lessons/goals.md:80
 msgctxt "s-129e4b75c55a-0019"

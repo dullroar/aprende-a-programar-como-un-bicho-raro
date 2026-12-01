@@ -84,7 +84,7 @@ Python no tiene un `for` de tres partes, ni expresiones con coma, ni sentencias 
 - **Inicializador.** `SimpleNamespace` guarda el estado. Se pasa a una lambda que construye `step`.
 - **Condición.** Una expresión condicional, en pseudocódigo: `(update ...) if total <= 40 and categories else (show the window ...)`.
 - **Actualización.** Una tupla de llamadas cuyo último elemento es `True`; `[-1]` lo elige. Las tuplas se evalúan de izquierda a derecha, y eso reemplaza la lista con comas. Bloquea, suma horas, prepara una tarjeta, desbloquea e inicia un `threading.Thread`.
-- **Cuerpo vacío.** El cuerpo es `...`, una expresión constante y nada más. Un `pass` sería una segunda sentencia.
+- **Cuerpo vacío.** El cuerpo no hace ningún trabajo. Es `...`, una expresión constante sin más; no es una sentencia `pass`.
 - **Ventana.** La ventana es una ventana de Tk, descrita por una cadena de texto XML que `xml.etree.ElementTree` analiza en tiempo de ejecución, con un widget por elemento mediante `getattr(tkinter, tag)`. `after()` reprograma un temporizador que acerca el color de cada etiqueta al del fondo (las etiquetas de Tk no tienen canal alfa, el valor que controla la transparencia). `mainloop()` bloquea la ejecución hasta que se cierra la ventana.
 - **Guardado.** El programa usa `sqlite3` de la biblioteca estándar. `getattr(repo, "save_all")` hace el papel de la reflexión.
 - **Advertencia.** `main` es exactamente una sentencia `for`, pero las lambdas y las comprensiones que contiene son solo expresiones. Las importaciones, la entidad y el repositorio quedan fuera de `main`.
@@ -92,7 +92,7 @@ Python no tiene un `for` de tres partes, ni expresiones con coma, ni sentencias 
 ## Trampas que conviene conocer
 
 - **`main` es una sola sentencia `for`, pero no todo lo es.** Las lambdas y las comprensiones que contiene son solo expresiones. Las importaciones, la entidad y el repositorio quedan fuera de `main`.
-- **El cuerpo vacío es `...`.** Un `pass` sería una segunda sentencia.
+- **El cuerpo vacío es `...`.** Consulta "Cuerpo vacío" más arriba.
 - **Los datos viven junto al programa.** Los registros se guardan en `data/`, junto a `program.py`, sin importar el directorio de trabajo.
 - **Las etiquetas de Tk no tienen canal alfa.** Por eso el pulso mezcla el color de cada etiqueta hacia el color del fondo, en lugar de desvanecerla.
 - **Esta adaptación no tiene script de verificación,** así que la verificación automatizada del entorno aislado (*sandbox*, que limita el acceso al sistema anfitrión) todavía no la cubre. El perfil de Windows Sandbox ya se probó.

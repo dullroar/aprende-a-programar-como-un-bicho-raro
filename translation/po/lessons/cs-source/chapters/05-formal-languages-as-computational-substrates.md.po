@@ -26,3 +26,23 @@ msgstr "Un lenguaje formal es una notación con reglas estrictas que una máquin
 msgctxt "s-9d83fd0936fe-0003"
 msgid "This chapter gives you the theory underneath: the Chomsky hierarchy (how much machine does a notation need?), parsing, rewriting, macros and declarative languages, interpreters and virtual machines (a representation plus something that gives it behavior) and category theory, a small part of which is useful for saying exactly what a pipeline preserves. It ends with two security ideas that explain why this matters outside the book. If an input language is more powerful than its authors realized, then reading the input is the same as running a program. See [language-theoretic security](⟦DEST_0001⟧) and [weird machines](⟦DEST_0002⟧)."
 msgstr "Este capítulo explica la teoría: la jerarquía de Chomsky (¿qué potencia necesita una máquina para procesar una notación?), el análisis sintáctico, la reescritura, las macros y los lenguajes declarativos. También explica los intérpretes y las máquinas virtuales (una representación más algo que le da comportamiento). Incluye la teoría de categorías, de la cual una pequeña parte sirve para decir con exactitud qué conserva una canalización. Termina con dos ideas de seguridad que explican por qué esto importa fuera del libro. Si un lenguaje de entrada de datos tiene más poder del que sus autores creían, leer los datos de entrada equivale a ejecutar un programa. Consulta [seguridad basada en teoría de lenguajes](⟦DEST_0001⟧) y [máquinas raras](⟦DEST_0002⟧)."
+
+#: lessons/cs-source/chapters/05-formal-languages-as-computational-substrates.md:10
+msgctxt "s-1b775604dc67-0004"
+msgid "**After this chapter you can:**"
+msgstr "**Al terminar este capítulo, podrás:**"
+
+#: lessons/cs-source/chapters/05-formal-languages-as-computational-substrates.md:12
+msgctxt "s-75fd19ebbbe2-0005"
+msgid "Place a notation on the Chomsky hierarchy by naming how much machine it needs."
+msgstr "Ubicar una notación en la jerarquía de Chomsky según cuánta máquina necesita."
+
+#: lessons/cs-source/chapters/05-formal-languages-as-computational-substrates.md:13
+msgctxt "s-5c7feb5bda1f-0006"
+msgid "Explain why an input language that is more powerful than its authors realized makes reading the input the same as running a program."
+msgstr "Explicar por qué un lenguaje de entrada más potente de lo que sus autores imaginaron convierte la lectura de la entrada en la ejecución de un programa."
+
+#: lessons/cs-source/chapters/05-formal-languages-as-computational-substrates.md:14
+msgctxt "s-e4d972d00537-0007"
+msgid "Identify the weird machine in an entry: name the input that drives it and the computation that nobody intended, as a security review of a parser would."
+msgstr "Identificar la máquina rara de una entrada: nombrar la entrada de datos que la impulsa y el cómputo que nadie pretendió, como lo haría la revisión de seguridad de un analizador sintáctico."

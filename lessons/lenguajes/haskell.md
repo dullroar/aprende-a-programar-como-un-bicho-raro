@@ -4,6 +4,12 @@ Entradas: [`src/haskell`](../../src/haskell/README.md) (una función pura) y [`s
 
 Para una ruta de lectura avanzada con trazas y experimentos, consulta la [guía de estudio de Haskell](../guias-de-estudio/lenguajes/haskell.md).
 
+**Al terminar esta lección, podrás:**
+
+- Predecir cuándo se disparan los efectos de una lista perezosa: leer la lista hace el trabajo.
+- Explicar por qué `take 1 over` dispara un efecto más de lo que podrías esperar.
+- Explicar por qué los efectos cuyo momento depende del consumidor son difíciles de probar y poco seguros de compartir.
+
 ## Qué hace especial a Haskell
 
 Haskell es **perezoso**: un valor se calcula solo cuando algo lo demanda. La entrada ordinaria usa eso para una regla de parada que no es una condición de bucle, sino *cuánto eliges leer de una lista*.

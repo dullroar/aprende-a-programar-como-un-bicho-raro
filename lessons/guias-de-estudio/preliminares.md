@@ -5,12 +5,12 @@
 -->
 <section class="titlepage">
 <h1 class="book-title">¡Aprende a programar como un bicho raro! <span class="book-version">Guías de estudio</span></h1>
-<p class="book-subtitle">Trazas, predicciones y evidencia para lectores avanzados.<br/>Complemento de <em>¡Aprende a programar como un bicho raro!</em> v4.</p>
+<p class="book-subtitle">Trazas, predicciones y evidencia para lectores avanzados.<br/>Complemento de <em>¡Aprende a programar como un bicho raro!</em> v5.</p>
 <p class="book-authors">Jim Lehmer<br/>Ken Astl</p>
 </section>
 
 <section class="copyrightpage">
-<p>¡Aprende a programar como un bicho raro! Guías de estudio (complemento de v4)</p>
+<p>¡Aprende a programar como un bicho raro! Guías de estudio (complemento de v5)</p>
 <p>Copyright &#169; 2026 Jim Lehmer y Ken Astl</p>
 <p>Publicado bajo la licencia MIT.</p>
 <p>Permission is hereby granted, free of charge, to any person obtaining a copy of these study guides and associated documentation files (the &#8220;Software&#8221;), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:</p>

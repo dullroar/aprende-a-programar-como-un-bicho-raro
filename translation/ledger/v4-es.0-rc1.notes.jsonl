@@ -2693,3 +2693,28 @@
 {"segment_id": "s-143f6e39cc4d-0000", "ts": "2026-11-22T18:16:42Z", "findings": ["I7: glossary term sandbox must be rendered 'entorno aislado (*sandbox*)'"]}
 {"segment_id": "s-f3a2755f4d2b-0001", "ts": "2026-11-22T18:16:42Z", "findings": ["I7: glossary term build must be rendered 'compilación'"]}
 {"segment_id": "s-1e366edfb1dc-0007", "ts": "2026-11-22T18:16:42Z", "findings": ["I7: glossary term build must be rendered 'compilación'"]}
+{"segment_id": "s-518d122d714f-0006", "ts": "2026-12-01T02:58:22Z", "findings": ["I7: glossary term state must be rendered 'estado'", "I7: glossary term cost must be rendered 'costo'"]}
+{"segment_id": "s-42618ee606b8-0007", "ts": "2026-12-01T02:58:23Z", "findings": ["I7: glossary term assurance must be rendered 'grado de garantía'"]}
+{"segment_id": "s-91d812ecdc0c-0001", "ts": "2026-12-01T02:58:24Z", "findings": ["I25: comma before a simple 'y' ('avanza el ancho de la instrucción, y X avanza por el texto'): no comma before a simple o or y"]}
+{"segment_id": "s-518d122d714f-0006", "ts": "2026-12-01T02:59:16Z", "findings": ["I7: glossary term state must be rendered 'estado'"]}
+{"segment_id": "s-ced345117b7e-0007", "ts": "2026-12-01T03:00:27Z", "findings": ["I25: comma before a simple 'y' ('no puedes entender un párrafo leyéndolo, y los depuradores m'): no comma before a simple o or y"]}
+{"segment_id": "s-74648e92a0bf-0004", "ts": "2026-12-01T03:00:28Z", "findings": ["I7: glossary term listener must be rendered 'escuchador de eventos'"]}
+{"segment_id": "s-ed013390bc55-0005", "ts": "2026-12-01T03:00:28Z", "findings": ["I7: glossary term listener must be rendered 'escuchador de eventos'"]}
+{"segment_id": "s-4956ada81e6b-0005", "ts": "2026-12-01T03:00:28Z", "findings": ["I7: glossary term build must be rendered 'compilación'"]}
+{"segment_id": "s-64c1fd02217f-0001", "ts": "2026-12-01T03:04:16Z", "findings": ["I7: glossary term event must be rendered 'evento'", "I7: glossary term claim must be rendered 'afirmación'"]}
+{"segment_id": "s-e5aad20b832e-0001", "ts": "2026-12-01T03:04:16Z", "findings": ["I7: glossary term event must be rendered 'evento'", "I7: glossary term claim must be rendered 'afirmación'", "I7: glossary term file must be rendered 'archivo'", "I9: looks English: 71 of 194 words are English function words", "I12: sentence of 67 words (limit 29): Permission is hereby granted, free of ch...", "I12: sentence of 30 words (limit 29): THE SOFTWARE IS PROVIDED &#8220;AS IS&#8...", "I12: sentence of 46 words (limit 29): IN NO EVENT SHALL THE AUTHORS OR COPYRIG..."]}
+{"segment_id": "s-ee8616502dd0-0002", "ts": "2026-12-01T03:04:17Z", "findings": ["TRANSLATE: the reply is the English text unchanged"]}
+{"segment_id": "s-5ba6c1338d34-0004", "ts": "2026-12-01T03:04:17Z", "findings": ["I7: glossary term state must be rendered 'estado'"]}
+{"segment_id": "s-2d752d55c5a4-0032", "ts": "2026-12-01T03:04:17Z", "findings": ["I7: glossary term file must be rendered 'archivo'"]}
+{"segment_id": "s-a8eed7e5fae0-0043", "ts": "2026-12-01T03:04:17Z", "findings": ["I7: glossary term statement must be rendered 'sentencia'"]}
+{"segment_id": "s-4acfaa5dde4a-0044", "ts": "2026-12-01T03:04:17Z", "findings": ["I7: glossary term cost must be rendered 'costo'"]}
+{"segment_id": "s-335f6041707c-0045", "ts": "2026-12-01T03:04:17Z", "findings": ["I7: glossary term transaction must be rendered 'transacción'"]}
+{"segment_id": "s-d10c8fe60261-0046", "ts": "2026-12-01T03:04:17Z", "findings": ["I7: glossary term buffer must be rendered 'búfer'"]}
+{"segment_id": "s-3e03acf7e905-0107", "ts": "2026-12-01T03:04:17Z", "findings": ["I7: glossary term reader must be rendered 'lector'"]}
+{"segment_id": "s-bbc4535a3a04-0128", "ts": "2026-12-01T03:04:18Z", "findings": ["I12: sentence of 34 words (limit 29): Tres entradas comparten la etiqueta de r..."]}
+{"segment_id": "s-4b7e14a7478a-0024", "ts": "2026-12-01T03:04:19Z", "findings": ["I7: glossary term build must be rendered 'compilación'"]}
+{"segment_id": "s-c1d8ba5254f6-0046", "ts": "2026-12-01T03:04:19Z", "findings": ["I7: glossary term build must be rendered 'compilación'"]}
+{"segment_id": "s-69e1769bdaaa-0027", "ts": "2026-12-01T03:04:20Z", "findings": ["I7: glossary term build must be rendered 'compilación'"]}
+{"segment_id": "s-2294b559dc19-0033", "ts": "2026-12-01T03:04:20Z", "findings": ["I7: glossary term build must be rendered 'compilación'"]}
+{"segment_id": "s-4acfaa5dde4a-0044", "ts": "2026-12-01T03:05:37Z", "findings": ["I7: glossary term cost must be rendered 'costo'"]}
+{"segment_id": "s-d10c8fe60261-0046", "ts": "2026-12-01T03:05:37Z", "findings": ["I12: sentence of 31 words (limit 29): Bratus y otros, \"Exploit Programming: Fr..."]}

@@ -4,6 +4,12 @@ Entradas: [`src/tar-gnu`](../../src/tar-gnu/README.md) (el archivo es un program
 
 Para una ruta de lectura avanzada con trazas y experimentos, consulta la [guía de estudio de tar](../guias-de-estudio/lenguajes/tar.md).
 
+**Al terminar esta lección, podrás:**
+
+- Explicar cómo el orden de los registros de un archivo tar puede ser un programa o un reloj.
+- Explicar por qué un archivo que se ejecuta es un programa que llegó como datos.
+- Nombrar el riesgo: un despachador descuidado que ejecuta `--to-command` sobre un archivo tar de un desconocido es un ejecutor remoto de comandos.
+
 ## Qué hace especial a tar
 
 | Característica | Qué enseña |

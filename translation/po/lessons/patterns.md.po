@@ -193,19 +193,19 @@ msgid "Demand-limited stream"
 msgstr "Flujo limitado por demanda"
 
 #: lessons/patterns.md:52
-msgctxt "s-9449599e07ac-0037"
-msgid "card 19: total 19"
-msgstr "tarjeta 19: total 19"
+msgctxt "s-48d22eb45404-0037"
+msgid "19-hour card: total 19"
+msgstr "tarjeta de 19 horas: total 19"
 
 #: lessons/patterns.md:52
-msgctxt "s-d22403b0a020-0038"
-msgid "card 19: total 38"
-msgstr "tarjeta 19: total 38"
+msgctxt "s-a9fe29f29aa6-0038"
+msgid "19-hour card: total 38"
+msgstr "tarjeta de 19 horas: total 38"
 
 #: lessons/patterns.md:52
-msgctxt "s-2d1971c01225-0039"
-msgid "card 19: total 57, over 40: the crossing card is included"
-msgstr "tarjeta 19: total 57, más de 40: se incluye la tarjeta que cruza el tope"
+msgctxt "s-0f40ace9357c-0039"
+msgid "19-hour card: total 57, over 40: the crossing card is included"
+msgstr "tarjeta de 19 horas: total 57, más de 40: se incluye la tarjeta que cruza el tope"
 
 #: lessons/patterns.md:52
 msgctxt "s-9727365c0280-0040"
@@ -223,19 +223,19 @@ msgid "Unrestricted fold: reduce"
 msgstr "Pliegue sin restricción: reduce"
 
 #: lessons/patterns.md:55
-msgctxt "s-9449599e07ac-0043"
-msgid "card 19: total 19"
-msgstr "tarjeta 19: total 19"
+msgctxt "s-48d22eb45404-0043"
+msgid "19-hour card: total 19"
+msgstr "tarjeta de 19 horas: total 19"
 
 #: lessons/patterns.md:55
-msgctxt "s-d22403b0a020-0044"
-msgid "card 19: total 38"
-msgstr "tarjeta 19: total 38"
+msgctxt "s-a9fe29f29aa6-0044"
+msgid "19-hour card: total 38"
+msgstr "tarjeta de 19 horas: total 38"
 
 #: lessons/patterns.md:55
-msgctxt "s-fc563edf2c70-0045"
-msgid "card 19: total 57"
-msgstr "tarjeta 19: total 57"
+msgctxt "s-7b128faacbf1-0045"
+msgid "19-hour card: total 57"
+msgstr "tarjeta de 19 horas: total 57"
 
 #: lessons/patterns.md:55
 msgctxt "s-8a9c59c5603e-0046"

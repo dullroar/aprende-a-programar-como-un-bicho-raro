@@ -660,9 +660,9 @@ msgid "⟦SEP_0003⟧ In ⟦CODE_0001⟧, a total of 40 admits a next insert ⟦
 msgstr "⟦SEP_0003⟧ En ⟦CODE_0001⟧, un total de 40 admite una inserción siguiente ⟦SEP_0004⟧ **garantizado** por la comparación de enteros en el disparador ⟦SEP_0005⟧ El disparador evalúa ⟦CODE_0002⟧. La cadena de disparadores y su transacción tienen sus propios requisitos previos. ⟦SEP_0006⟧"
 
 #: lessons/study-guides/concepts/comparative-machine-design.md:196
-msgctxt "s-5f6ce3caea56-0128"
-msgid "⟦SEP_0003⟧ Three entries share the stop-rule label \"accidentally exploited\" because of a specific observed behavior (Make's remake, CMake's ⟦CODE_0001⟧, ed's silent ⟦CODE_0002⟧) ⟦SEP_0004⟧ **accidentally exploited** ⟦SEP_0005⟧ Each is observed, not promised. ⟦SEP_0006⟧"
-msgstr "⟦SEP_0003⟧ Tres entradas comparten la etiqueta de regla de parada \"aprovechado por accidente\" por un comportamiento observado concreto (la reconstrucción de Make, ⟦CODE_0001⟧ de CMake, el ⟦CODE_0002⟧ silencioso de ed) ⟦SEP_0004⟧ **aprovechado por accidente** ⟦SEP_0005⟧ Cada uno se observa, no se promete. ⟦SEP_0006⟧"
+msgctxt "s-bbc4535a3a04-0128"
+msgid "⟦SEP_0003⟧ Three entries share the stop-rule label \"accidentally exploited\" because of a specific observed behavior (Make's use of the remake as a loop, CMake's ⟦CODE_0001⟧, ed's silent ⟦CODE_0002⟧) ⟦SEP_0004⟧ **accidentally exploited** ⟦SEP_0005⟧ Each is observed, not promised. The GNU Make manual documents the remake itself. The use of it as a loop is the accident. ⟦SEP_0006⟧"
+msgstr "⟦SEP_0003⟧ Tres entradas comparten la etiqueta de regla de parada \"aprovechado por accidente\". Se basan en un comportamiento observado concreto (el uso de la reconstrucción de Make como bucle, ⟦CODE_0001⟧ de CMake, el ⟦CODE_0002⟧ silencioso de ed) ⟦SEP_0004⟧ **aprovechado por accidente** ⟦SEP_0005⟧ Cada uno se observa, no se promete. El manual de GNU Make documenta la reconstrucción en sí. Usarla como bucle es el accidente. ⟦SEP_0006⟧"
 
 #: lessons/study-guides/concepts/comparative-machine-design.md:197
 msgctxt "s-e4140d1a9794-0129"

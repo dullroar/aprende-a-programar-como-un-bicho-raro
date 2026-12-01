@@ -4,13 +4,13 @@
   (book/book.css) gives each page its own sheet. It is not a chapter and is not in chapters.txt.
 -->
 <section class="titlepage">
-<h1 class="book-title">Aprende a programar como un bicho raro <span class="book-version">v4</span></h1>
+<h1 class="book-title">Aprende a programar como un bicho raro <span class="book-version">v5</span></h1>
 <p class="book-subtitle">Programas que no deberías escribir.<br/>Funciones del lenguaje que deberías entender.</p>
 <p class="book-authors">Jim Lehmer<br/>Ken Astl</p>
 </section>
 
 <section class="copyrightpage">
-<p>¡Aprende a programar como un bicho raro! v4</p>
+<p>¡Aprende a programar como un bicho raro! v5</p>
 <p>Copyright &#169; 2026 Jim Lehmer y Ken Astl</p>
 <p>Publicado bajo la licencia MIT.</p>
 <p>Por la presente se concede permiso, libre de cargo, a cualquier persona que obtenga una copia de este libro y de los archivos de documentación asociados (el &#8220;Software&#8221;), para tratar con el Software sin restricción, incluidos sin limitación los derechos a usar, copiar, modificar, fusionar, publicar, distribuir, sublicenciar y/o vender copias del Software, y para permitir que lo hagan las personas a quienes se proporcione el Software, sujeto a las siguientes condiciones:</p>

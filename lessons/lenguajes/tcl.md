@@ -4,6 +4,12 @@ Entradas: [`src/tcl`](../../src/tcl/README.md) (un bucle `while`, diccionarios y
 
 Para una ruta de lectura avanzada con trazas y experimentos, consulta la [guía de estudio de Tcl](../guias-de-estudio/lenguajes/tcl.md).
 
+**Al terminar esta lección, podrás:**
+
+- Trazar cómo `unknown` obtiene de SQLite un comando que falta, y por qué todo comando en Tcl es una cadena de texto.
+- Explicar una tabla de base de datos como el lugar donde vive un programa.
+- Nombrar el costo: un programa que no está en el control de versiones, un `unknown` global que controla cualquiera que pueda escribir en la tabla, y disparadores que las trazas de pila ocultan.
+
 ## Qué hace especial a Tcl
 
 La regla de Tcl es: "todo es un comando y cada comando recibe sus argumentos como cadenas de texto". No hay palabras clave para `while`, `proc` ni `if`: son comandos. `{...}` es solo una forma de entregar a un comando una cadena de texto sin evaluar. Esto hace que el lenguaje sea pequeño y que dos funciones sean baratas, aunque la mayoría de los lenguajes las considere exóticas: **reescribir cómo se resuelven los comandos desconocidos** y **ejecutar una cadena de texto como código en otro ámbito**.
@@ -134,14 +140,14 @@ sequenceDiagram
     participant U as Manejador unknown
     participant T as Tabla tcl_code
     H->>D: INSERT de la primera tarjeta
-    loop Cada INSERT activa el disparador mientras el total es de 40 o menos
+    loop cada INSERT activa el disparador
         D->>H: La función SQL tcl llama al comando Tcl born
         H->>U: born aún no existe: Tcl llama a unknown
         U->>T: Busca los parámetros y el cuerpo
         T-->>U: Texto del procedimiento
         U->>H: Define el procedimiento y repite la llamada
         H-->>D: Se imprime la fila
-        D->>D: INSERT de la siguiente tarjeta: se repite el disparo
+        D->>D: extrae y haz INSERT de la siguiente tarjeta, solo mientras el total es de 40 o menos
     end
     D-->>H: El total pasa de 40: cesan las inserciones y los disparos
     H->>H: Imprime el resumen

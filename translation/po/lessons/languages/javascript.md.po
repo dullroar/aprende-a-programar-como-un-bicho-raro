@@ -23,421 +23,441 @@ msgid "For an advanced reading path with traces and experiments, see the [JavaSc
 msgstr "Para una ruta de lectura avanzada con trazas y experimentos, consulta la [guía de estudio de JavaScript](⟦DEST_0001⟧)."
 
 #: lessons/languages/javascript.md:7
-msgctxt "s-433eaf795b02-0003"
+msgctxt "s-607cb983b9bc-0003"
+msgid "**After this lesson you can:**"
+msgstr "**Al terminar esta lección, podrás:**"
+
+#: lessons/languages/javascript.md:9
+msgctxt "s-74648e92a0bf-0004"
+msgid "Find the loop body of a ⟦CODE_0001⟧ with an empty body, and the state in a closure or a listener."
+msgstr "Encontrar el cuerpo del bucle de un ⟦CODE_0001⟧ con cuerpo vacío, y el estado en una clausura o en un escuchador de eventos."
+
+#: lessons/languages/javascript.md:10
+msgctxt "s-ed013390bc55-0005"
+msgid "Explain how closures hold hidden state and how listeners choose what runs next."
+msgstr "Explicar cómo las clausuras guardan estado oculto y cómo los escuchadores de eventos deciden qué se ejecuta a continuación."
+
+#: lessons/languages/javascript.md:11
+msgctxt "s-04b9f094621c-0006"
+msgid "Name the cost: a spent iterator that gives nothing with no error, effects inside ⟦CODE_0001⟧ and an emitter with no backpressure."
+msgstr "Nombrar el costo: un iterador agotado que no devuelve nada y no da ningún error, efectos dentro de ⟦CODE_0001⟧ y un emisor sin contrapresión."
+
+#: lessons/languages/javascript.md:13
+msgctxt "s-433eaf795b02-0007"
 msgid "What makes JavaScript special"
 msgstr "Qué hace especial a JavaScript"
 
-#: lessons/languages/javascript.md:9
-msgctxt "s-b2ff52136de5-0004"
+#: lessons/languages/javascript.md:15
+msgctxt "s-b2ff52136de5-0008"
 msgid "⟦SEP_0001⟧ Feature ⟦SEP_0002⟧ What it teaches ⟦SEP_0003⟧"
 msgstr "⟦SEP_0001⟧ Característica ⟦SEP_0002⟧ Qué enseña ⟦SEP_0003⟧"
 
-#: lessons/languages/javascript.md:11
-msgctxt "s-c2816d806efe-0005"
+#: lessons/languages/javascript.md:17
+msgctxt "s-c2816d806efe-0009"
 msgid "⟦SEP_0002⟧ ⟦CODE_0001⟧ ⟦SEP_0003⟧ A loop is three expressions and a statement. The order is fixed: init once, then test, body, update, test, body, update, until the test is false. ⟦SEP_0004⟧"
 msgstr "⟦SEP_0002⟧ ⟦CODE_0001⟧ ⟦SEP_0003⟧ Un bucle consta de tres expresiones y una sentencia. El orden es fijo: inicialización una vez; luego prueba, cuerpo, actualización, prueba, cuerpo, actualización, hasta que la prueba sea falsa. ⟦SEP_0004⟧"
 
-#: lessons/languages/javascript.md:12
-msgctxt "s-e603b2636d0d-0006"
+#: lessons/languages/javascript.md:18
+msgctxt "s-e603b2636d0d-0010"
 msgid "⟦SEP_0002⟧ The comma operator ⟦CODE_0001⟧ ⟦SEP_0003⟧ Evaluate both, give the second. It lets one expression do several things in order, which is how the iterator clause adds a card *and* saves it. ⟦SEP_0004⟧"
 msgstr "⟦SEP_0002⟧ El operador coma ⟦CODE_0001⟧ ⟦SEP_0003⟧ Evalúa ambos y devuelve el segundo. Permite que una expresión haga varias cosas en orden. Así la cláusula del iterador añade una tarjeta *y* la guarda. ⟦SEP_0004⟧"
 
-#: lessons/languages/javascript.md:13
-msgctxt "s-92ca50083119-0007"
+#: lessons/languages/javascript.md:19
+msgctxt "s-92ca50083119-0011"
 msgid "⟦SEP_0004⟧ Truthiness and ⟦CODE_0001⟧, ⟦CODE_0002⟧ ⟦SEP_0005⟧ A test can be any value, and ⟦CODE_0003⟧ is an expression, not a statement. So the stop rule can be a value, and a side effect can sit in the false branch. ⟦SEP_0006⟧"
 msgstr "⟦SEP_0004⟧ Valores verdaderos o falsos y ⟦CODE_0001⟧, ⟦CODE_0002⟧ ⟦SEP_0005⟧ Una prueba puede ser cualquier valor, y ⟦CODE_0003⟧ es una expresión, no una sentencia. Por eso la regla de parada puede ser un valor y un efecto secundario puede estar en la rama falsa. ⟦SEP_0006⟧"
 
-#: lessons/languages/javascript.md:14
-msgctxt "s-c53df3c418ed-0008"
+#: lessons/languages/javascript.md:20
+msgctxt "s-c53df3c418ed-0012"
 msgid "⟦SEP_0003⟧ ⟦CODE_0001⟧ in a ⟦CODE_0002⟧ header ⟦SEP_0004⟧ The loop variable is copied for each iteration. A closure made in the body sees its own copy. A copy of an *object reference* is a reference to the same object, so the state is shared. ⟦SEP_0005⟧"
 msgstr "⟦SEP_0003⟧ ⟦CODE_0001⟧ en un encabezado ⟦CODE_0002⟧ ⟦SEP_0004⟧ La variable del bucle se copia en cada iteración. Una clausura creada en el cuerpo ve su propia copia. Una copia de una *referencia a un objeto* apunta al mismo objeto, así que el estado se comparte. ⟦SEP_0005⟧"
 
-#: lessons/languages/javascript.md:15
-msgctxt "s-b8908d68a3af-0009"
+#: lessons/languages/javascript.md:21
+msgctxt "s-b8908d68a3af-0013"
 msgid "⟦SEP_0001⟧ Arrow functions and closures ⟦SEP_0002⟧ A function carries the variables around it. The seeded random generator is a closure over one number. ⟦SEP_0003⟧"
 msgstr "⟦SEP_0001⟧ Funciones flecha y clausuras ⟦SEP_0002⟧ Una función lleva consigo las variables que la rodean. El generador aleatorio con semilla es una clausura sobre un número. ⟦SEP_0003⟧"
 
-#: lessons/languages/javascript.md:16
-msgctxt "s-674c49e926a6-0010"
+#: lessons/languages/javascript.md:22
+msgctxt "s-674c49e926a6-0014"
 msgid "⟦SEP_0005⟧ Iterators and the iteration protocol ⟦SEP_0006⟧ An object with ⟦CODE_0001⟧ and a ⟦CODE_0002⟧ method can be consumed by ⟦CODE_0003⟧, by spread, by ⟦CODE_0004⟧. The *consumer* decides how many values to ask for. ⟦SEP_0007⟧"
 msgstr "⟦SEP_0005⟧ Iteradores y el protocolo de iteración ⟦SEP_0006⟧ Un objeto con ⟦CODE_0001⟧ y un método ⟦CODE_0002⟧ puede consumirse con ⟦CODE_0003⟧, con propagación o con ⟦CODE_0004⟧. El *consumidor* decide cuántos valores pedir. ⟦SEP_0007⟧"
 
-#: lessons/languages/javascript.md:17
-msgctxt "s-e2beb66ae5c0-0011"
+#: lessons/languages/javascript.md:23
+msgctxt "s-e2beb66ae5c0-0015"
 msgid "⟦SEP_0001⟧ Node.js: the event loop ⟦SEP_0002⟧ JavaScript runs on one thread. Timers fire only when the current code is done. The pulse works because the loop is finished first. ⟦SEP_0003⟧"
 msgstr "⟦SEP_0001⟧ Node.js: el bucle de eventos ⟦SEP_0002⟧ JavaScript se ejecuta en un solo hilo. Los temporizadores se activan solo cuando termina el código actual. El pulso funciona porque el bucle termina primero. ⟦SEP_0003⟧"
 
-#: lessons/languages/javascript.md:19
-msgctxt "s-2ef786357c67-0012"
+#: lessons/languages/javascript.md:25
+msgctxt "s-2ef786357c67-0016"
 msgid "The bodiless for in Node"
 msgstr "El for sin cuerpo en Node"
 
-#: lessons/languages/javascript.md:21
-msgctxt "s-cc9cfaabc50d-0013"
+#: lessons/languages/javascript.md:27
+msgctxt "s-cc9cfaabc50d-0017"
 msgid "Behold the monstrosity"
 msgstr "Contempla la monstruosidad"
 
-#: lessons/languages/javascript.md:27
-msgctxt "s-fddf528980a2-0014"
+#: lessons/languages/javascript.md:33
+msgctxt "s-fddf528980a2-0018"
 msgid "One statement, about 80 lines long. The body is empty. No function is declared in the file."
 msgstr "Una sentencia de unas 80 líneas. El cuerpo está vacío. No se declara ninguna función en el archivo."
 
-#: lessons/languages/javascript.md:29
-msgctxt "s-415f5fa29cf9-0015"
+#: lessons/languages/javascript.md:35
+msgctxt "s-415f5fa29cf9-0019"
 msgid "How the hell does that work?"
 msgstr "¿Cómo demonios funciona eso?"
 
-#: lessons/languages/javascript.md:31
-msgctxt "s-5360790f71a3-0016"
+#: lessons/languages/javascript.md:37
+msgctxt "s-5360790f71a3-0020"
 msgid "**The initializer builds the state.** One ⟦CODE_0001⟧ holds a list of hours, the database, the clock and a seeded random generator. A ⟦CODE_0002⟧ allows one declaration, so the state is one object. The global Web Crypto object supplies a seed through ⟦CODE_0003⟧ when ⟦CODE_0004⟧ is unset. ⟦CODE_0005⟧ is a separate export of ⟦CODE_0006⟧."
 msgstr "**El inicializador construye el estado.** Un ⟦CODE_0001⟧ contiene una lista de horas, la base de datos, el reloj y un generador aleatorio con semilla. Un ⟦CODE_0002⟧ permite una declaración, así que el estado es un objeto. El objeto global Web Crypto proporciona una semilla mediante ⟦CODE_0003⟧ cuando ⟦CODE_0004⟧ no está definido. ⟦CODE_0005⟧ es una exportación independiente de ⟦CODE_0006⟧."
 
-#: lessons/languages/javascript.md:32
-msgctxt "s-093386d6f099-0017"
+#: lessons/languages/javascript.md:38
+msgctxt "s-093386d6f099-0021"
 msgid "**The condition is the stop rule, and the report.** ⟦CODE_0001⟧. While it says ⟦CODE_0002⟧ the loop goes on. When it says ⟦CODE_0003⟧ it has already printed the result."
 msgstr "**La condición es la regla de parada y el informe.** ⟦CODE_0001⟧. Mientras indica ⟦CODE_0002⟧, el bucle continúa. Cuando indica ⟦CODE_0003⟧, ya imprimió el resultado."
 
-#: lessons/languages/javascript.md:33
-msgctxt "s-5fe84683ea7d-0018"
+#: lessons/languages/javascript.md:39
+msgctxt "s-5fe84683ea7d-0022"
 msgid "**The iterator is the work.** It draws the hours and saves the card. After the initial test, each update saves its card before the next test. That is why the crossing card is included."
 msgstr "**El iterador hace el trabajo.** Obtiene las horas y guarda la tarjeta. Después de la prueba inicial, cada actualización guarda su tarjeta antes de la siguiente prueba. Por eso se incluye la tarjeta que cruza el tope."
 
-#: lessons/languages/javascript.md:34
-msgctxt "s-1c7ac4ea4773-0019"
+#: lessons/languages/javascript.md:40
+msgctxt "s-1c7ac4ea4773-0023"
 msgid "**A timer is the animation.** On a terminal, ⟦CODE_0001⟧ pulses the ⟦DNT_0002⟧ line. It starts only after the loop, so it cannot slow the cards down."
 msgstr "**Un temporizador produce la animación.** En una terminal, ⟦CODE_0001⟧ hace pulsar la línea ⟦DNT_0002⟧. Solo comienza después del bucle, así que no puede retrasar las tarjetas."
 
-#: lessons/languages/javascript.md:36
-msgctxt "s-d7ce762e217a-0020"
+#: lessons/languages/javascript.md:42
+msgctxt "s-d7ce762e217a-0024"
 msgid "The [README](⟦DEST_0001⟧) has the table of what the C# did and what this does, and a measured comparison with the original."
 msgstr "El [README](⟦DEST_0001⟧) contiene la tabla de lo que hacía el programa de C# y lo que hace este, además de una comparación medida con el original."
 
-#: lessons/languages/javascript.md:38
-msgctxt "s-d2bbf037de84-0021"
+#: lessons/languages/javascript.md:44
+msgctxt "s-d2bbf037de84-0025"
 msgid "What did we just learn?"
 msgstr "¿Qué acabamos de aprender?"
 
-#: lessons/languages/javascript.md:40
-msgctxt "s-17ad0bbcc186-0022"
+#: lessons/languages/javascript.md:46
+msgctxt "s-17ad0bbcc186-0026"
 msgid "**Evaluation order is the program.** Init, test, body, update: the order is the control flow, and you can put side effects in any clause."
 msgstr "**El orden de evaluación es el programa.** Inicialización, prueba, cuerpo, actualización: el orden es el flujo de control y puedes poner efectos secundarios en cualquier cláusula."
 
-#: lessons/languages/javascript.md:41
-msgctxt "s-88d99608092c-0023"
+#: lessons/languages/javascript.md:47
+msgctxt "s-88d99608092c-0027"
 msgid "**A conditional is a value.** ⟦CODE_0001⟧ and ⟦CODE_0002⟧ choose between expressions, so they can choose between *effects*."
 msgstr "**Una expresión condicional es un valor.** ⟦CODE_0001⟧ y ⟦CODE_0002⟧ eligen entre expresiones, así que pueden elegir entre *efectos*."
 
-#: lessons/languages/javascript.md:42
-msgctxt "s-d93dd8576fa7-0024"
+#: lessons/languages/javascript.md:48
+msgctxt "s-d93dd8576fa7-0028"
 msgid "**State has to live somewhere that survives an iteration.** A ⟦CODE_0001⟧ number would be copied. An object is shared."
 msgstr "**El estado tiene que vivir en un lugar que sobreviva a una iteración.** Un número ⟦CODE_0001⟧ se copiaría. Un objeto se comparte."
 
-#: lessons/languages/javascript.md:43
-msgctxt "s-0d5acc2c5a41-0025"
+#: lessons/languages/javascript.md:49
+msgctxt "s-0d5acc2c5a41-0029"
 msgid "**The event loop is a second loop.** The ⟦CODE_0001⟧ runs to the end first. The timer runs after. They do not interleave."
 msgstr "**El bucle de eventos es un segundo bucle.** Primero se ejecuta ⟦CODE_0001⟧ hasta el final. Después se ejecuta el temporizador. No se intercalan."
 
-#: lessons/languages/javascript.md:44
-msgctxt "s-c24cc7871f95-0026"
+#: lessons/languages/javascript.md:50
+msgctxt "s-c24cc7871f95-0030"
 msgid "**The comma has two meanings.** In a declaration it separates declarators. In an expression it is an operator. C# lets you mix the two in an initializer. JavaScript does not."
 msgstr "**La coma tiene dos significados.** En una declaración separa declaradores. En una expresión es un operador. C# permite mezclar los dos en un inicializador. JavaScript no."
 
-#: lessons/languages/javascript.md:46
-msgctxt "s-0a5bc85bc419-0027"
+#: lessons/languages/javascript.md:52
+msgctxt "s-0a5bc85bc419-0031"
 msgid "Tags: the ⟦CODE_0001⟧ semantics, ⟦CODE_0002⟧, ⟦CODE_0003⟧, the comma operator and closures are **guaranteed** by the ECMAScript specification. ⟦CODE_0004⟧ is a Node.js API, outside the language standard (**implementation-permitted**)."
 msgstr "Etiquetas: el comportamiento de la semántica de ⟦CODE_0001⟧, ⟦CODE_0002⟧, ⟦CODE_0003⟧, el operador coma y las clausuras es **garantizado** por la especificación ECMAScript. ⟦CODE_0004⟧ es una API de Node.js, fuera del estándar del lenguaje (**permitido por la implementación**)."
 
-#: lessons/languages/javascript.md:48
-msgctxt "s-299b7a6f9cbe-0028"
+#: lessons/languages/javascript.md:54
+msgctxt "s-299b7a6f9cbe-0032"
 msgid "Do this in production and you're fired"
 msgstr "Haz esto en producción y estás despedido"
 
-#: lessons/languages/javascript.md:50
-msgctxt "s-f12f886dc2a3-0029"
+#: lessons/languages/javascript.md:56
+msgctxt "s-f12f886dc2a3-0033"
 msgid "**A ⟦CODE_0001⟧ with an empty body hides the program in its header.** Nobody can find the loop body, because there is none."
 msgstr "**Un ⟦CODE_0001⟧ con cuerpo vacío esconde el programa en su encabezado.** Nadie puede encontrar el cuerpo del bucle porque no existe."
 
-#: lessons/languages/javascript.md:51
-msgctxt "s-fe50d618d8b7-0030"
+#: lessons/languages/javascript.md:57
+msgctxt "s-fe50d618d8b7-0034"
 msgid "**Side effects in a condition are a bug waiting.** If the test runs twice, the result prints twice."
 msgstr "**Los efectos secundarios en una condición son un bicho a punto de aparecer.** Si la prueba se ejecuta dos veces, el resultado se imprime dos veces."
 
-#: lessons/languages/javascript.md:52
-msgctxt "s-f56475f87f31-0031"
+#: lessons/languages/javascript.md:58
+msgctxt "s-f56475f87f31-0035"
 msgid "**The state object is a global in disguise.** Anything can reach into it."
 msgstr "**El objeto de estado es una variable global disfrazada.** Cualquier cosa puede acceder a él."
 
-#: lessons/languages/javascript.md:54
-msgctxt "s-16ce4b506df0-0032"
+#: lessons/languages/javascript.md:60
+msgctxt "s-16ce4b506df0-0036"
 msgid "Legitimate uses: ⟦CODE_0001⟧ with a ⟦CODE_0002⟧, and a comma in an update clause for two counters."
 msgstr "Usos legítimos: ⟦CODE_0001⟧ con un ⟦CODE_0002⟧ y una coma en una cláusula de actualización para dos contadores."
 
-#: lessons/languages/javascript.md:56
-msgctxt "s-5e3bcdfbf845-0033"
+#: lessons/languages/javascript.md:62
+msgctxt "s-5e3bcdfbf845-0037"
 msgid "Now break it yourself"
 msgstr "Ahora rómpelo tú"
 
-#: lessons/languages/javascript.md:58
-msgctxt "s-58e910267478-0034"
+#: lessons/languages/javascript.md:64
+msgctxt "s-58e910267478-0038"
 msgid "See [exercise B20](⟦DEST_0001⟧)."
 msgstr "Mira el [ejercicio B20](⟦DEST_0001⟧)."
 
-#: lessons/languages/javascript.md:60
-msgctxt "s-d2b0031231d3-0035"
+#: lessons/languages/javascript.md:66
+msgctxt "s-d2b0031231d3-0039"
 msgid "Closures all the way down"
 msgstr "Clausuras hasta el fondo"
 
-#: lessons/languages/javascript.md:62
-msgctxt "s-cc9cfaabc50d-0036"
+#: lessons/languages/javascript.md:68
+msgctxt "s-cc9cfaabc50d-0040"
 msgid "Behold the monstrosity"
 msgstr "Contempla la monstruosidad"
 
-#: lessons/languages/javascript.md:68
-msgctxt "s-eeaab87be2f2-0037"
+#: lessons/languages/javascript.md:74
+msgctxt "s-eeaab87be2f2-0041"
 msgid "No ⟦CODE_0001⟧, no ⟦CODE_0002⟧, no ⟦CODE_0003⟧. The algorithm is three closures of one line each. The program is one pipeline: ⟦CODE_0004⟧."
 msgstr "Sin ⟦CODE_0001⟧, sin ⟦CODE_0002⟧, sin ⟦CODE_0003⟧. El algoritmo consta de tres clausuras de una línea cada una. El programa es una canalización: ⟦CODE_0004⟧."
 
-#: lessons/languages/javascript.md:70
-msgctxt "s-415f5fa29cf9-0038"
+#: lessons/languages/javascript.md:76
+msgctxt "s-415f5fa29cf9-0042"
 msgid "How the hell does that work?"
 msgstr "¿Cómo demonios funciona eso?"
 
-#: lessons/languages/javascript.md:72
-msgctxt "s-2d4e381402b8-0039"
+#: lessons/languages/javascript.md:78
+msgctxt "s-2d4e381402b8-0043"
 msgid "**A closure is a state machine.** ⟦CODE_0001⟧ returns a function. It remembers a count, a total and a stop flag in variables that only it can reach. Each call makes the next card."
 msgstr "**Una clausura es una máquina de estados.** ⟦CODE_0001⟧ devuelve una función. Recuerda un conteo, un total y una bandera de parada en variables que solo ella puede alcanzar. Cada llamada crea la siguiente tarjeta."
 
-#: lessons/languages/javascript.md:73
-msgctxt "s-779a584ca60e-0040"
+#: lessons/languages/javascript.md:79
+msgctxt "s-779a584ca60e-0044"
 msgid "**The iteration protocol is the loop.** An object with a ⟦CODE_0001⟧ method that says ⟦CODE_0002⟧ when it is finished. ⟦CODE_0003⟧ keeps asking until it hears that."
 msgstr "**El protocolo de iteración es el bucle.** Un objeto con un método ⟦CODE_0001⟧ que dice ⟦CODE_0002⟧ cuando termina. ⟦CODE_0003⟧ sigue preguntando hasta que escucha eso."
 
-#: lessons/languages/javascript.md:74
-msgctxt "s-90222a056c4e-0041"
+#: lessons/languages/javascript.md:80
+msgctxt "s-90222a056c4e-0045"
 msgid "**The stop rule is a variable.** ⟦CODE_0001⟧, set in the same call that makes the crossing card. After that the machine answers ⟦CODE_0002⟧, and the stream ends."
 msgstr "**La regla de parada es una variable.** ⟦CODE_0001⟧, fijada en la misma llamada que crea la tarjeta que cruza el tope. Después, la máquina responde ⟦CODE_0002⟧ y termina el flujo."
 
-#: lessons/languages/javascript.md:75
-msgctxt "s-553ede7d8a0c-0042"
+#: lessons/languages/javascript.md:81
+msgctxt "s-553ede7d8a0c-0046"
 msgid "**Demand decides.** Nothing is drawn until something asks. ⟦CODE_0001⟧ draws one card. ⟦CODE_0002⟧ draws all of them."
 msgstr "**La demanda decide.** No se sortea nada hasta que algo lo pide. ⟦CODE_0001⟧ sortea una tarjeta. ⟦CODE_0002⟧ las sortea todas."
 
-#: lessons/languages/javascript.md:76
-msgctxt "s-d697d4de46d8-0043"
+#: lessons/languages/javascript.md:82
+msgctxt "s-d697d4de46d8-0047"
 msgid "**⟦CODE_0001⟧ is the fold that cannot stop.** It runs for every element. So it adds up the finished list, and the stop is done somewhere else."
 msgstr "**⟦CODE_0001⟧ es el plegado que no puede detenerse.** Se ejecuta para cada elemento. Así suma la lista terminada y la parada se hace en otro lugar."
 
-#: lessons/languages/javascript.md:78
-msgctxt "s-ae24aa0271c0-0044"
+#: lessons/languages/javascript.md:84
+msgctxt "s-ae24aa0271c0-0048"
 msgid "The [README](⟦DEST_0001⟧) has the closure diagram, a table of five ways to stop and a comparison of the C# original, the bodiless ⟦CODE_0002⟧ and this one."
 msgstr "El [README](⟦DEST_0001⟧) tiene el diagrama de la clausura, una tabla de cinco formas de detenerse y una comparación del C# original, el ⟦CODE_0002⟧ sin cuerpo y este."
 
-#: lessons/languages/javascript.md:80
-msgctxt "s-d2bbf037de84-0045"
+#: lessons/languages/javascript.md:86
+msgctxt "s-d2bbf037de84-0049"
 msgid "What did we just learn?"
 msgstr "¿Qué acabamos de aprender?"
 
-#: lessons/languages/javascript.md:82
-msgctxt "s-3e729e65bbb1-0046"
+#: lessons/languages/javascript.md:88
+msgctxt "s-3e729e65bbb1-0050"
 msgid "**A closure is a function plus its environment.** Lambda syntax alone is not a closure that matters. A function that changes a variable that lives past the call is."
 msgstr "**Una clausura es una función más su entorno.** La sintaxis lambda por sí sola no es una clausura que importe. Sí lo es una función que cambia una variable que perdura después de la llamada."
 
-#: lessons/languages/javascript.md:83
-msgctxt "s-7be21727b552-0047"
+#: lessons/languages/javascript.md:89
+msgctxt "s-7be21727b552-0051"
 msgid "**Closures capture variables, not values.** Two closures over one variable share it. Every call to a factory makes new variables."
 msgstr "**Las clausuras capturan variables, no valores.** Dos clausuras sobre una variable la comparten. Cada llamada a una fábrica crea variables nuevas."
 
-#: lessons/languages/javascript.md:84
-msgctxt "s-b01cc21d469e-0048"
+#: lessons/languages/javascript.md:90
+msgctxt "s-b01cc21d469e-0052"
 msgid "**⟦CODE_0001⟧ is not a captured variable.** Detach a method and it loses its ⟦CODE_0002⟧. A closure keeps what it captured."
 msgstr "**⟦CODE_0001⟧ no es una variable capturada.** Separa un método y perderá su ⟦CODE_0002⟧. Una clausura conserva lo que capturó."
 
-#: lessons/languages/javascript.md:85
-msgctxt "s-a102f0dfb69f-0049"
+#: lessons/languages/javascript.md:91
+msgctxt "s-a102f0dfb69f-0053"
 msgid "**A closure is not a continuation.** It can be called again. It cannot resume in the middle of something, or go back."
 msgstr "**Una clausura no es una continuación.** Se puede llamar de nuevo. No puede reanudar algo por la mitad ni volver atrás."
 
-#: lessons/languages/javascript.md:86
-msgctxt "s-0c427346bded-0050"
+#: lessons/languages/javascript.md:92
+msgctxt "s-0c427346bded-0054"
 msgid "**Lazy and eager give different orders of effects.** ⟦CODE_0001⟧ runs ⟦CODE_0002⟧. ⟦CODE_0003⟧ runs ⟦CODE_0004⟧. For pure functions nobody can tell. With effects you can, and that is why the \"map preserves composition\" law needs pure functions."
 msgstr "**La evaluación diferida y la inmediata producen los efectos en distinto orden.** ⟦CODE_0001⟧ ejecuta ⟦CODE_0002⟧. ⟦CODE_0003⟧ ejecuta ⟦CODE_0004⟧. Con funciones puras nadie puede distinguirlos. Con efectos sí se puede. Por eso la ley \"map preserva la composición\" necesita funciones puras."
 
-#: lessons/languages/javascript.md:87
-msgctxt "s-c1757801a7b7-0051"
+#: lessons/languages/javascript.md:93
+msgctxt "s-c1757801a7b7-0055"
 msgid "**Only some operations can stop early.** ⟦CODE_0001⟧, ⟦CODE_0002⟧, ⟦CODE_0003⟧ and a source that says ⟦CODE_0004⟧ can. ⟦CODE_0005⟧ cannot. A ⟦CODE_0006⟧ can, and it is the wrong tool."
 msgstr "**Solo algunas operaciones pueden detenerse antes.** ⟦CODE_0001⟧, ⟦CODE_0002⟧, ⟦CODE_0003⟧ y una fuente que dice ⟦CODE_0004⟧ pueden hacerlo. ⟦CODE_0005⟧ no puede. Un ⟦CODE_0006⟧ sí puede, pero es la herramienta equivocada."
 
-#: lessons/languages/javascript.md:89
-msgctxt "s-51368e3a515f-0052"
+#: lessons/languages/javascript.md:95
+msgctxt "s-51368e3a515f-0056"
 msgid "Tags: closures, arrow functions and the iteration protocol are in the ECMAScript specification, and so are the iterator helpers since ECMAScript 2025 (**guaranteed**). ⟦CODE_0001⟧, ⟦CODE_0002⟧'s timing and ⟦CODE_0003⟧ are engine and Node details, used only in the check."
 msgstr "Etiquetas: las clausuras, las funciones flecha y el protocolo de iteración están en la especificación ECMAScript. También lo están los auxiliares de iteradores desde ECMAScript 2025 (**garantizado**). ⟦CODE_0001⟧, el momento de ⟦CODE_0002⟧ y ⟦CODE_0003⟧ son detalles del motor y de Node, usados solo en la comprobación."
 
-#: lessons/languages/javascript.md:91
-msgctxt "s-299b7a6f9cbe-0053"
+#: lessons/languages/javascript.md:97
+msgctxt "s-299b7a6f9cbe-0057"
 msgid "Do this in production and you're fired"
 msgstr "Haz esto en producción y estás despedido"
 
-#: lessons/languages/javascript.md:93
-msgctxt "s-efa9aa229213-0054"
+#: lessons/languages/javascript.md:99
+msgctxt "s-efa9aa229213-0058"
 msgid "**Effects inside ⟦CODE_0001⟧ surprise people.** A reader expects ⟦CODE_0002⟧ to be pure. This one saves rows."
 msgstr "**Los efectos dentro de ⟦CODE_0001⟧ sorprenden.** Un lector espera que ⟦CODE_0002⟧ sea pura. Esta guarda filas."
 
-#: lessons/languages/javascript.md:94
-msgctxt "s-0a0772af9dfb-0055"
+#: lessons/languages/javascript.md:100
+msgctxt "s-0a0772af9dfb-0059"
 msgid "**Hidden state is hard to inspect.** A debugger shows captured variables, and ⟦CODE_0001⟧ of the function does not."
 msgstr "**Es difícil inspeccionar el estado oculto.** Un depurador muestra las variables capturadas, pero ⟦CODE_0001⟧ de la función no las muestra."
 
-#: lessons/languages/javascript.md:95
-msgctxt "s-b3ffbe14cb02-0056"
+#: lessons/languages/javascript.md:101
+msgctxt "s-b3ffbe14cb02-0060"
 msgid "**An iterator that is spent is a trap.** A second pass over it gives nothing, with no error."
 msgstr "**Un iterador agotado es una trampa.** Una segunda pasada no devuelve nada, sin ningún error."
 
-#: lessons/languages/javascript.md:97
-msgctxt "s-35b49dc4e710-0057"
+#: lessons/languages/javascript.md:103
+msgctxt "s-35b49dc4e710-0061"
 msgid "Legitimate uses: closures for private state, factories for configured functions, lazy pipelines for streams that are too big to hold and ⟦CODE_0001⟧/⟦CODE_0002⟧ for \"stop at the first\"."
 msgstr "Usos legítimos: clausuras para estado privado, fábricas de funciones configuradas y canalizaciones diferidas para flujos demasiado grandes para almacenarlos. También ⟦CODE_0001⟧/⟦CODE_0002⟧ para \"detenerse en el primero\"."
 
-#: lessons/languages/javascript.md:99
-msgctxt "s-5e3bcdfbf845-0058"
+#: lessons/languages/javascript.md:105
+msgctxt "s-5e3bcdfbf845-0062"
 msgid "Now break it yourself"
 msgstr "Ahora rómpelo tú"
 
-#: lessons/languages/javascript.md:101
-msgctxt "s-f0043a70f096-0059"
+#: lessons/languages/javascript.md:107
+msgctxt "s-f0043a70f096-0063"
 msgid "See [exercise B21](⟦DEST_0001⟧)."
 msgstr "Mira el [ejercicio B21](⟦DEST_0001⟧)."
 
-#: lessons/languages/javascript.md:103
-msgctxt "s-75cf1969e29d-0060"
+#: lessons/languages/javascript.md:109
+msgctxt "s-75cf1969e29d-0064"
 msgid "Listeners all the way down"
 msgstr "Escuchadores de eventos hasta el fondo"
 
-#: lessons/languages/javascript.md:105
-msgctxt "s-cc9cfaabc50d-0061"
+#: lessons/languages/javascript.md:111
+msgctxt "s-cc9cfaabc50d-0065"
 msgid "Behold the monstrosity"
 msgstr "Contempla la monstruosidad"
 
-#: lessons/languages/javascript.md:111
-msgctxt "s-99f0c1da50c6-0062"
+#: lessons/languages/javascript.md:117
+msgctxt "s-99f0c1da50c6-0066"
 msgid "No ⟦CODE_0001⟧, no ⟦CODE_0002⟧, no pipeline, no closure factory. The visible start-up is one line, ⟦CODE_0003⟧. Everything else is a listener: a small function that Node calls when an event arrives."
 msgstr "Sin ⟦CODE_0001⟧, sin ⟦CODE_0002⟧, sin canalización ni fábrica de clausuras. El inicio visible ocupa una línea, ⟦CODE_0003⟧. Todo lo demás es un escuchador de eventos: una función pequeña que Node llama cuando llega un evento."
 
-#: lessons/languages/javascript.md:113
-msgctxt "s-415f5fa29cf9-0063"
+#: lessons/languages/javascript.md:119
+msgctxt "s-415f5fa29cf9-0067"
 msgid "How the hell does that work?"
 msgstr "¿Cómo demonios funciona eso?"
 
-#: lessons/languages/javascript.md:115
-msgctxt "s-ccb245f65620-0064"
+#: lessons/languages/javascript.md:121
+msgctxt "s-ccb245f65620-0068"
 msgid "**A listener does one thing and emits the next event.** ⟦CODE_0001⟧ draws a card and emits ⟦CODE_0002⟧. ⟦CODE_0003⟧ saves it and emits ⟦CODE_0004⟧. ⟦CODE_0005⟧ updates the total and emits ⟦CODE_0006⟧. ⟦CODE_0007⟧ is the stop rule."
 msgstr "**Un escuchador de eventos hace una cosa y emite el siguiente evento.** ⟦CODE_0001⟧ sortea una tarjeta y emite ⟦CODE_0002⟧. ⟦CODE_0003⟧ la guarda y emite ⟦CODE_0004⟧. ⟦CODE_0005⟧ actualiza el total y emite ⟦CODE_0006⟧. ⟦CODE_0007⟧ es la regla de parada."
 
-#: lessons/languages/javascript.md:116
-msgctxt "s-ef15a3c1a229-0065"
+#: lessons/languages/javascript.md:122
+msgctxt "s-ef15a3c1a229-0069"
 msgid "**⟦CODE_0001⟧ is a call.** It runs every listener of the event, in order, before it returns. The listener sits on top of the caller on the call stack."
 msgstr "**⟦CODE_0001⟧ es una llamada.** Ejecuta cada escuchador de eventos del evento, en orden, antes de regresar. El escuchador está encima de quien lo llama en la pila de llamadas."
 
-#: lessons/languages/javascript.md:117
-msgctxt "s-444df4d5912f-0066"
+#: lessons/languages/javascript.md:123
+msgctxt "s-444df4d5912f-0070"
 msgid "**⟦CODE_0001⟧ is a request.** ⟦CODE_0002⟧ does not emit ⟦CODE_0003⟧ again. It asks the event loop for it. Node runs it on a later turn, when the stack is empty. Without that, every card would add frames to the stack, and a long run would end with a ⟦CODE_0004⟧."
 msgstr "**⟦CODE_0001⟧ es una solicitud.** ⟦CODE_0002⟧ no vuelve a emitir ⟦CODE_0003⟧. Se lo pide al bucle de eventos. Node lo ejecuta en un turno posterior, cuando la pila está vacía. Sin eso, cada tarjeta añadiría marcos a la pila y una ejecución larga terminaría con un ⟦CODE_0004⟧."
 
-#: lessons/languages/javascript.md:118
-msgctxt "s-08c04dcd2f59-0067"
+#: lessons/languages/javascript.md:124
+msgctxt "s-08c04dcd2f59-0071"
 msgid "**The save comes first.** ⟦CODE_0001⟧ is synchronous, so the row is written when ⟦CODE_0002⟧ returns. The running total changes only after that."
 msgstr "**El guardado va primero.** ⟦CODE_0001⟧ es síncrono, así que la fila se escribe cuando ⟦CODE_0002⟧ regresa. Solo después cambia el total acumulado."
 
-#: lessons/languages/javascript.md:119
-msgctxt "s-bc02fb72e852-0068"
+#: lessons/languages/javascript.md:125
+msgctxt "s-bc02fb72e852-0072"
 msgid "**A failure is one event.** Every listener catches its own throw and emits ⟦CODE_0001⟧. ⟦CODE_0002⟧ rolls back, closes the database, prints one line and removes every listener."
 msgstr "**Un fallo es un evento.** Cada escuchador de eventos captura su propia excepción emitida y emite ⟦CODE_0001⟧. ⟦CODE_0002⟧ revierte la transacción, cierra la base de datos, imprime una línea y elimina todos los escuchadores de eventos."
 
-#: lessons/languages/javascript.md:121
-msgctxt "s-6862fc96ccfe-0069"
+#: lessons/languages/javascript.md:127
+msgctxt "s-6862fc96ccfe-0073"
 msgid "The [README](⟦DEST_0001⟧) has the table of events, the trace and the comparison with the other two Node entries."
 msgstr "El [README](⟦DEST_0001⟧) contiene la tabla de eventos, la traza y la comparación con las otras dos entradas de Node."
 
-#: lessons/languages/javascript.md:123
-msgctxt "s-d2bbf037de84-0070"
+#: lessons/languages/javascript.md:129
+msgctxt "s-d2bbf037de84-0074"
 msgid "What did we just learn?"
 msgstr "¿Qué acabamos de aprender?"
 
-#: lessons/languages/javascript.md:125
-msgctxt "s-76483087bec7-0071"
+#: lessons/languages/javascript.md:131
+msgctxt "s-76483087bec7-0075"
 msgid "**Control flow can be a set of registrations.** The order of the program is in the event names, and in what each listener emits."
 msgstr "**El flujo de control puede ser un conjunto de registros.** El orden del programa está en los nombres de los eventos y en lo que emite cada escuchador de eventos."
 
-#: lessons/languages/javascript.md:126
-msgctxt "s-0542925eab45-0072"
+#: lessons/languages/javascript.md:132
+msgctxt "s-0542925eab45-0076"
 msgid "**Synchronous ⟦CODE_0001⟧ is not the event loop.** An emitter is a table of listeners and a function that calls them. The queue and the loop belong to Node."
 msgstr "**⟦CODE_0001⟧ síncrono no es el bucle de eventos.** Un emisor es una tabla de escuchadores de eventos y una función que los llama. La cola y el bucle pertenecen a Node."
 
-#: lessons/languages/javascript.md:127
-msgctxt "s-c19946109f70-0073"
+#: lessons/languages/javascript.md:133
+msgctxt "s-c19946109f70-0077"
 msgid "**A turn is the unit of scheduling.** Everything on one turn runs to its end before anything else starts. A callback that runs long stalls the rest."
 msgstr "**Un turno es la unidad de planificación.** Todo lo que hay en un turno se ejecuta hasta terminar antes de que empiece otra cosa. Una función de devolución de llamada que tarda mucho bloquea el resto."
 
-#: lessons/languages/javascript.md:128
-msgctxt "s-13887f838274-0074"
+#: lessons/languages/javascript.md:134
+msgctxt "s-13887f838274-0078"
 msgid "**Errors travel up the call stack.** A listener's ⟦CODE_0001⟧ goes to whoever called ⟦CODE_0002⟧. If that is a scheduled callback, nobody catches it, so each listener needs its own ⟦CODE_0003⟧."
 msgstr "**Los errores suben por la pila de llamadas.** El ⟦CODE_0001⟧ de un escuchador de eventos llega a quien llamó a ⟦CODE_0002⟧. Si es una función de devolución de llamada programada, nadie lo captura. Por eso cada escuchador de eventos necesita su propio ⟦CODE_0003⟧."
 
-#: lessons/languages/javascript.md:129
-msgctxt "s-b63667d895b3-0075"
+#: lessons/languages/javascript.md:135
+msgctxt "s-b63667d895b3-0079"
 msgid "**The name ⟦CODE_0001⟧ is special.** ⟦CODE_0002⟧ with no listener throws ⟦CODE_0003⟧."
 msgstr "**El nombre ⟦CODE_0001⟧ es especial.** ⟦CODE_0002⟧ sin un escuchador de eventos lanza ⟦CODE_0003⟧."
 
-#: lessons/languages/javascript.md:130
-msgctxt "s-6a9e759055b6-0076"
+#: lessons/languages/javascript.md:136
+msgctxt "s-6a9e759055b6-0080"
 msgid "**Cleanup is part of the design.** A listener, timer or immediate that stays behind keeps a process alive or leaks."
 msgstr "**La limpieza forma parte del diseño.** Un escuchador de eventos, temporizador o inmediato que queda pendiente mantiene vivo un proceso o provoca una fuga."
 
-#: lessons/languages/javascript.md:132
-msgctxt "s-26b89e364f0b-0077"
+#: lessons/languages/javascript.md:138
+msgctxt "s-26b89e364f0b-0081"
 msgid "Tags: ⟦CODE_0001⟧'s synchronous call and its order, and ⟦CODE_0002⟧ running after the current operation, are documented Node behavior (**guaranteed**). See the Node.js [⟦CODE_0003⟧ documentation](⟦DEST_0004⟧). The order of ⟦CODE_0005⟧ against ⟦CODE_0006⟧ is not promised everywhere, so the program does not depend on it."
 msgstr "Etiquetas: la llamada síncrona de ⟦CODE_0001⟧ y su orden, así como la ejecución de ⟦CODE_0002⟧ después de la operación actual, son comportamiento documentado de Node (**garantizado**). Consulta la [documentación de ⟦CODE_0003⟧](⟦DEST_0004⟧) de Node.js. El orden de ⟦CODE_0005⟧ frente a ⟦CODE_0006⟧ no está prometido en todas partes, así que el programa no depende de él."
 
-#: lessons/languages/javascript.md:134
-msgctxt "s-299b7a6f9cbe-0078"
+#: lessons/languages/javascript.md:140
+msgctxt "s-299b7a6f9cbe-0082"
 msgid "Do this in production and you're fired"
 msgstr "Haz esto en producción y estás despedido"
 
-#: lessons/languages/javascript.md:136
-msgctxt "s-46ce52d33a32-0079"
+#: lessons/languages/javascript.md:142
+msgctxt "s-46ce52d33a32-0083"
 msgid "**One listener per event is a function call with extra steps.** If only one party can ever care, call it."
 msgstr "**Un escuchador de eventos por evento es una llamada a función con pasos extra.** Si solo una parte puede tener interés, llámala."
 
-#: lessons/languages/javascript.md:137
-msgctxt "s-acc1c6370b34-0080"
+#: lessons/languages/javascript.md:143
+msgctxt "s-acc1c6370b34-0084"
 msgid "**The order is hard to see.** A reader must find every ⟦CODE_0001⟧ to know what follows what."
 msgstr "**El orden es difícil de ver.** Un lector debe encontrar cada ⟦CODE_0001⟧ para saber qué sigue a qué."
 
-#: lessons/languages/javascript.md:138
-msgctxt "s-2ca84a3ecd60-0081"
+#: lessons/languages/javascript.md:144
+msgctxt "s-2ca84a3ecd60-0085"
 msgid "**There is no backpressure.** An emitter keeps emitting. This program is safe only because each card waits for the one before it."
 msgstr "**No hay contrapresión.** Un emisor sigue emitiendo. Este programa es seguro solo porque cada tarjeta espera a la anterior."
 
-#: lessons/languages/javascript.md:139
-msgctxt "s-c0ed973d9be4-0082"
+#: lessons/languages/javascript.md:145
+msgctxt "s-c0ed973d9be4-0086"
 msgid "**Listeners that change the listeners during an ⟦CODE_0001⟧** make the order hard to predict. This program removes its listeners only at the very end."
 msgstr "**Los escuchadores de eventos que cambian los escuchadores durante un ⟦CODE_0001⟧** hacen difícil predecir el orden. Este programa elimina sus escuchadores solo al final."
 
-#: lessons/languages/javascript.md:141
-msgctxt "s-51d8d9310707-0083"
+#: lessons/languages/javascript.md:147
+msgctxt "s-51d8d9310707-0087"
 msgid "Legitimate uses: many parties may care about one thing (a server's ⟦CODE_0001⟧, a UI's ⟦CODE_0002⟧), the sender must not know the receivers and the work is I/O that should not block the thread."
 msgstr "Usos legítimos: muchas partes pueden tener interés en una cosa (el ⟦CODE_0001⟧ de un servidor, el ⟦CODE_0002⟧ de una interfaz), el remitente no debe conocer a los destinatarios y el trabajo es de entrada y salida que no debería bloquear el hilo."
 
-#: lessons/languages/javascript.md:143
-msgctxt "s-5e3bcdfbf845-0084"
+#: lessons/languages/javascript.md:149
+msgctxt "s-5e3bcdfbf845-0088"
 msgid "Now break it yourself"
 msgstr "Ahora rómpelo tú"
 
-#: lessons/languages/javascript.md:145
-msgctxt "s-d9944933fdbd-0085"
+#: lessons/languages/javascript.md:151
+msgctxt "s-d9944933fdbd-0089"
 msgid "See [exercise B22](⟦DEST_0001⟧), and the chapter [Events, callbacks and reactive control flow](⟦DEST_0002⟧)."
 msgstr "Consulta el [ejercicio B22](⟦DEST_0001⟧) y el capítulo [Eventos, funciones de devolución de llamada y flujo de control reactivo](⟦DEST_0002⟧)."
 
-#: lessons/languages/javascript.md:236
-msgctxt "s-ac0e260e97bf-0086"
+#: lessons/languages/javascript.md:242
+msgctxt "s-ac0e260e97bf-0090"
 msgid "Computer science behind this page"
 msgstr "Ciencias de la computación detrás de esta página"
