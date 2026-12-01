@@ -7,6 +7,9 @@ touches:
   - translation/po/README.md.po
   - plans/v4-es-2/steps/c03-readme.md
   - translation/**
+  - tools/edition_checks.py
+  - tools/test_edition_checks.py
+  - tools/fixtures/edition/**
 lane: none
 gate: ! grep -q 'curriculum\.pdf\|curriculum\.epub\|weirder\|docs/curriculum.md\|stacked-bar-charts.md\|tarjetas de tiempo' README.md && python3 -I tools/edition_checks.py --only E02 && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
