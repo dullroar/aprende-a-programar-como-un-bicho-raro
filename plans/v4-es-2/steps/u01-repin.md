@@ -1,6 +1,6 @@
 ---
 id: u01-repin
-status: pending
+status: done
 depends_on: [d02-open-work, r02-edition-checks]
 touches:
   - translation/source.json
@@ -30,7 +30,7 @@ gate: test -s plans/v4-es-2/records/u01-repin.md && grep -Eq '^(new-pin: [0-9a-f
 agent: claude
 claimed_by: ""
 claimed_at: ""
-evidence: ""
+evidence: "Gate passed 2026-11-30: record has new-pin b5fd037486b2045c829d3a2bbe414d3c3b352223; verify --fast OK; secret_guard --tracked 0 findings; git diff --check clean."
 ---
 # Move the pin to the fixed English text and translate the difference
 
