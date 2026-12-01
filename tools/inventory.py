@@ -57,7 +57,7 @@ TOOLING_PATTERNS = (
 SPANISH_OUTPUTS = {"aprende-a-programar-como-un-bicho-raro.pdf", "aprende-a-programar-como-un-bicho-raro.epub",
                    "aprende-a-programar-como-un-bicho-raro-guias-de-estudio.pdf",
                    "aprende-a-programar-como-un-bicho-raro-guias-de-estudio.epub",
-                   "plan-de-estudios.pdf", "plan-de-estudios.epub"}
+                   "programa-del-curso.pdf", "programa-del-curso.epub"}
 # English publications that the Spanish repository does not keep (plan v4-es-2, step c04).
 OMITTED_ENGLISH = {"learn-programming-the-weird-way.pdf", "learn-programming-the-weird-way.epub",
                    "learn-programming-the-weird-way-study-guides.pdf",

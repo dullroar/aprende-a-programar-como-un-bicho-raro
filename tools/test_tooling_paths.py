@@ -122,7 +122,7 @@ class RealTooling(unittest.TestCase):
     def test_the_default_set_covers_the_builders(self):
         names = {os.path.relpath(f, tp.ROOT) for f in tp.default_files()}
         for must in ("lessons/book/cs.py", "lessons/book/study_guides.py", "lessons/book/build.py",
-                     "lessons/plan-de-estudios/build.py", "lessons/guias-de-estudio/build.py",     # the builders move with their folder
+                     "lessons/programa-del-curso/build.py", "lessons/guias-de-estudio/build.py",     # the builders move with their folder
                      "lessons/book/guide_impact.py"):
             self.assertIn(must, names)
         for must in ("lessons/book/test_repo_links.py", "lessons/book/test_cs.py", "lessons/book/test_study_guides.py",

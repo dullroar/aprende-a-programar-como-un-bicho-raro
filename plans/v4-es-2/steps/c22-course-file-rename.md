@@ -1,6 +1,6 @@
 ---
 id: c22-course-file-rename
-status: pending
+status: done
 depends_on: [b01-rebuild]
 touches:
   - .github/workflows/pdf-release-gate.yml
@@ -21,9 +21,9 @@ touches:
 lane: none
 gate: test -f programa-del-curso.pdf && test -f programa-del-curso.epub && test -f docs/programa-del-curso.md && test -d lessons/programa-del-curso && ! test -e plan-de-estudios.pdf && ! test -e docs/plan-de-estudios.md && ! test -e lessons/plan-de-estudios && grep -q 'programa-del-curso' .github/workflows/pdf-release-gate.yml && ! grep -q 'plan-de-estudios' .github/workflows/pdf-release-gate.yml README.md && python3 tools/pathmap.py --check && python3 -I tools/edition_checks.py && python3 -I tools/verify.py --fast && test -s plans/v4-es-2/records/c22-course-file-rename.md && grep -q '^hashes-equal: yes$' plans/v4-es-2/records/c22-course-file-rename.md && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: claude sonnet
+claimed_at: "2026-12-01T15:24:54Z"
+evidence: gate passed 2026-12-01 (driver-verified)
 ---
 # Rename the files of the course document to "programa-del-curso"
 

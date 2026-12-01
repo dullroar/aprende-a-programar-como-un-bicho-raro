@@ -33,7 +33,7 @@ Sabes que quieres escribir código maravillosamente malo. **Claro que sí lo sab
 
 Puedes leer el libro completo ([PDF](aprende-a-programar-como-un-bicho-raro.pdf), [EPUB](aprende-a-programar-como-un-bicho-raro.epub)) y sus guías de estudio ([PDF](aprende-a-programar-como-un-bicho-raro-guias-de-estudio.pdf), [EPUB](aprende-a-programar-como-un-bicho-raro-guias-de-estudio.epub)) sin conexión.
 
-¿Quieres un plan para todo un semestre? El **[programa del curso, de 16 semanas](docs/plan-de-estudios.md)** ([PDF](plan-de-estudios.pdf), [EPUB](plan-de-estudios.epub)) organiza en secuencia los capítulos del libro, las guías de estudio y los ejercicios para estudiantes de los últimos años de grado, estudiantes de posgrado y programadores autodidactas.
+¿Quieres un plan para todo un semestre? El **[programa del curso, de 16 semanas](docs/programa-del-curso.md)** ([PDF](programa-del-curso.pdf), [EPUB](programa-del-curso.epub)) organiza en secuencia los capítulos del libro, las guías de estudio y los ejercicios para estudiantes de los últimos años de grado, estudiantes de posgrado y programadores autodidactas.
 
 ## ¿Listo para jugar?
 
@@ -106,7 +106,7 @@ lessons/                      # ¡Aprende a programar como un bicho raro!: lecci
 sandbox/                      # dónde se ejecutan las entradas sin riesgo: imágenes Docker, Windows Sandbox, la puerta de Actions
 build.gradle, gradlew*        # el wrapper de Gradle de la raíz: ejecuta las versiones en Java, Kotlin, Python y Go
 docs/
-  plan-de-estudios.md         # el programa del curso, de 16 semanas (genera plan-de-estudios.pdf y .epub en la raíz)
+  programa-del-curso.md         # el programa del curso, de 16 semanas (genera programa-del-curso.pdf y .epub en la raíz)
   My Code Challenge.pdf       # presentación original, anonimizada
   graficos-de-barras-apiladas.md  # la entrada de blog de 2013, sin código subyacente, que inspiró la entrada XAML
   images/                     # capturas de pantalla que usan los README de las subcarpetas

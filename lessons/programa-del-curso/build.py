@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Build the curriculum (docs/curriculum.md) as its own document set: one HTML file, one EPUB and one PDF.
 
-    python lessons/plan-de-estudios/build.py            # writes curriculum.pdf and curriculum.epub in the repository root
-    python lessons/plan-de-estudios/build.py --release  # build and require the PDF layout and content checks
-    python lessons/plan-de-estudios/build.py --check    # lint the curriculum, build the HTML and verify every internal link resolves
-    python lessons/plan-de-estudios/build.py --artifacts-dir DIR   # write the PDF and EPUB to DIR (used to test reproducibility)
+    python lessons/programa-del-curso/build.py            # writes curriculum.pdf and curriculum.epub in the repository root
+    python lessons/programa-del-curso/build.py --release  # build and require the PDF layout and content checks
+    python lessons/programa-del-curso/build.py --check    # lint the curriculum, build the HTML and verify every internal link resolves
+    python lessons/programa-del-curso/build.py --artifacts-dir DIR   # write the PDF and EPUB to DIR (used to test reproducibility)
 
 The words the checks depend on come from the locale catalog (lessons/book/locale/<lang>.yaml): the printed chapter label ("Ch" or "Cap."),
 the sentence limit, the register rule, and the acronym, the phase letters and their weeks. The language is BOOK_LANG (default "en").

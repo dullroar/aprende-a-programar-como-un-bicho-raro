@@ -50,8 +50,8 @@ class I17(unittest.TestCase):
 
     def test_old_english_name_names_the_fix(self):
         docs = {"a.md": ("[x](docs/curriculum.md)", "")}
-        p = self.run_i17(docs, {"docs/plan-de-estudios.md"}, {"docs/curriculum.md": "docs/plan-de-estudios.md"})
-        self.assertTrue(p and "plan-de-estudios.md" in p[0], p)
+        p = self.run_i17(docs, {"docs/programa-del-curso.md"}, {"docs/curriculum.md": "docs/programa-del-curso.md"})
+        self.assertTrue(p and "programa-del-curso.md" in p[0], p)
 
     def test_link_out_of_the_repository_fails(self):
         p = self.run_i17({"a.md": ("[x](../../etc/passwd)", "")}, set())

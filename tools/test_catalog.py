@@ -212,7 +212,7 @@ class Paths(Scratch):
                          "lessons/guias-de-estudio/lenguajes/make-y-cmake.md")
         self.assertEqual(es.path("lessons/study-guides/chapters.txt"), "lessons/guias-de-estudio/chapters.txt")
         self.assertEqual(es.lessons_path("cs/README.md"), "informatica/README.md")
-        self.assertEqual(es.path("docs/curriculum.md"), "docs/plan-de-estudios.md")
+        self.assertEqual(es.path("docs/curriculum.md"), "docs/programa-del-curso.md")
 
     def test_kept_paths_do_not_move(self):
         es = spanish_layout()

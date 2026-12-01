@@ -201,7 +201,7 @@ cs:
   study_guides_languages: "Familias de lenguajes"
   study_guides_concepts: "Conceptos"
 
-# lessons/plan-de-estudios/build.py: the words its checks depend on (the acronym and phase letters come from the acronym and phases blocks).
+# lessons/programa-del-curso/build.py: the words its checks depend on (the acronym and phase letters come from the acronym and phases blocks).
 # Display names of languages (id from lessons/cs-source/languages.txt). languages.txt is shared with English and stays as it is.
 language_names:
   regex: "Expresiones regulares"
@@ -253,7 +253,7 @@ identity:
   book_title: "¡Aprende a programar como un bicho raro!"   # the title in metadata.yaml is this, a space and "v<book-version>"
   book_stem: "aprende-a-programar-como-un-bicho-raro"       # the PDF and EPUB are <stem>.pdf and <stem>.epub
   study_guides_stem: "aprende-a-programar-como-un-bicho-raro-guias-de-estudio"
-  curriculum_stem: "plan-de-estudios"
+  curriculum_stem: "programa-del-curso"
   toc_title: "Contenido"                                    # the PDF's table of contents heading
 
 # BEGIN GENERATED paths (tools/pathmap.py --write; do not edit by hand)
@@ -261,14 +261,14 @@ paths:
   layout: "spanish"
   dirs:
     "lessons/cs": "lessons/informatica"
-    "lessons/curriculum": "lessons/plan-de-estudios"
+    "lessons/curriculum": "lessons/programa-del-curso"
     "lessons/languages": "lessons/lenguajes"
     "lessons/study-guides": "lessons/guias-de-estudio"
     "lessons/study-guides/concepts": "lessons/guias-de-estudio/conceptos"
     "lessons/study-guides/languages": "lessons/guias-de-estudio/lenguajes"
   files:
     "CHALLENGE.md": "RETO.md"
-    "docs/curriculum.md": "docs/plan-de-estudios.md"
+    "docs/curriculum.md": "docs/programa-del-curso.md"
     "docs/stacked-bar-charts.md": "docs/graficos-de-barras-apiladas.md"
     "house-style.md": "guia-de-estilo.md"
     "lessons/answers-key.md": "lessons/respuestas.md"
@@ -284,9 +284,9 @@ paths:
     "lessons/cs/09-comparative-case-studies.md": "lessons/informatica/09-casos-de-estudio-comparativos.md"
     "lessons/cs/10-events-callbacks-and-reactive-control-flow.md": "lessons/informatica/10-eventos-retrollamadas-y-flujo-de-control-reactivo.md"
     "lessons/cs/README.md": "lessons/informatica/README.md"
-    "lessons/curriculum/build.py": "lessons/plan-de-estudios/build.py"
-    "lessons/curriculum/front-matter.md": "lessons/plan-de-estudios/preliminares.md"
-    "lessons/curriculum/metadata.yaml": "lessons/plan-de-estudios/metadata.yaml"
+    "lessons/curriculum/build.py": "lessons/programa-del-curso/build.py"
+    "lessons/curriculum/front-matter.md": "lessons/programa-del-curso/preliminares.md"
+    "lessons/curriculum/metadata.yaml": "lessons/programa-del-curso/metadata.yaml"
     "lessons/front-matter.md": "lessons/preliminares.md"
     "lessons/goals.md": "lessons/objetivos.md"
     "lessons/index.md": "lessons/indice.md"

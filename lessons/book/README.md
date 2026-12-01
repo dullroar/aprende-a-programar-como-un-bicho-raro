@@ -169,12 +169,12 @@ El [control de publicación del PDF](README.md#control-de-publicación-del-pdf) 
 
 ## Compilación del programa del curso
 
-El programa del curso es un solo archivo escrito a mano, [`docs/plan-de-estudios.md`](../../docs/plan-de-estudios.md): un plan de curso de 16 semanas que apunta a los capítulos del libro, a las guías de estudio y a los ejercicios sin modificarlos. Se compila como su propio HTML, PDF y EPUB, aparte del libro y de las guías de estudio.
+El programa del curso es un solo archivo escrito a mano, [`docs/programa-del-curso.md`](../../docs/programa-del-curso.md): un plan de curso de 16 semanas que apunta a los capítulos del libro, a las guías de estudio y a los ejercicios sin modificarlos. Se compila como su propio HTML, PDF y EPUB, aparte del libro y de las guías de estudio.
 
 ```bash
-python lessons/plan-de-estudios/build.py --check   # lint the curriculum, build the HTML, verify every internal link
-python lessons/plan-de-estudios/build.py           # write curriculum.pdf and curriculum.epub in the repository root
+python lessons/programa-del-curso/build.py --check   # lint the curriculum, build the HTML, verify every internal link
+python lessons/programa-del-curso/build.py           # write curriculum.pdf and curriculum.epub in the repository root
 python lessons/book/test_curriculum.py       # the tests: plan, diagram, links, house style, page limit
 ```
 
-[`lessons/plan-de-estudios/build.py`](../plan-de-estudios/build.py) importa el `build_documents` de esta compilación, igual que la compilación de las guías de estudio, de modo que se comparten la reescritura de enlaces, el renderizado de Mermaid, la llamada a Pandoc, la hoja de estilo, la regla de reproducibilidad y el lint del PDF. Sus propias comprobaciones cubren las semanas de 1 a 16 una sola vez cada una, el único diagrama con `accTitle` y `accDescr`, los enlaces y los sitios, el estilo de la casa (como máximo 25 palabras por frase de prosa, sin contracciones, sin rayas) y un límite de 12 páginas de PDF. La página de título y los metadatos están en [`lessons/plan-de-estudios/`](../plan-de-estudios/). Cuando cambia la edición del libro, también debe cambiar `companion-to` en `metadata.yaml`, después de que alguien revise el plan de estudios.
+[`lessons/programa-del-curso/build.py`](../programa-del-curso/build.py) importa el `build_documents` de esta compilación, igual que la compilación de las guías de estudio, de modo que se comparten la reescritura de enlaces, el renderizado de Mermaid, la llamada a Pandoc, la hoja de estilo, la regla de reproducibilidad y el lint del PDF. Sus propias comprobaciones cubren las semanas de 1 a 16 una sola vez cada una, el único diagrama con `accTitle` y `accDescr`, los enlaces y los sitios, el estilo de la casa (como máximo 25 palabras por frase de prosa, sin contracciones, sin rayas) y un límite de 12 páginas de PDF. La página de título y los metadatos están en [`lessons/programa-del-curso/`](../programa-del-curso/). Cuando cambia la edición del libro, también debe cambiar `companion-to` en `metadata.yaml`, después de que alguien revise el plan de estudios.
