@@ -15,9 +15,9 @@ lane: none
 gate: ! grep -q 'curriculum\.pdf\|curriculum\.epub\|weirder\|docs/curriculum.md\|stacked-bar-charts.md\|tarjetas de tiempo' README.md && python3 -I tools/edition_checks.py --only E02 && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
 tier: light
-claimed_by: ""
-claimed_at: ""
-evidence: "2026-12-01: the gate command passes (no old terms in README.md; E02 ok; verify --fast OK; secret_guard 0 findings; git diff --check clean). README.md links to the Spanish files, has the edition sentence, 'ed, más raro', 'tarjetas de horas', and a Spanish repository map with real paths."
+claimed_by: claude sonnet
+claimed_at: "2026-12-01T13:40:35Z"
+evidence: gate passed 2026-12-01 (driver-verified)
 ---
 # README: links to the Spanish files, the results table, the repository map
 
