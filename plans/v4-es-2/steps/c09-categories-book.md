@@ -58,4 +58,16 @@ If you cannot finish, write "Resume notes" below. Keep the status `in_progress`.
 
 ## Resume notes
 
-(none)
+BLOCKED (2026-11-30). No content was edited.
+
+Reason: the `gate` uses `tools/edition_checks.py --paths ...`. That option does not exist. Step r02 did not add it. The step text says to add it. But `tools/` is not in `touches`, so a change to `tools/edition_checks.py` would fail the scope check of the driver.
+
+Facts found:
+- `python3 -I tools/edition_checks.py --only E09 --summary` reports 160 failures today.
+- `--list` shows E09 as "No English card category outside the allowed output lines". The check is in `tools/edition_checks.py` (`check_e09`). It reads the allow list `translation/category-english-allow.txt`.
+
+Options for the owner or plan manager:
+1. Add `tools/edition_checks.py` (and its test) to `touches` of this step. Then an agent adds `--paths` and does the edits.
+2. Add `--paths` in a small extra step before c09.
+
+Work that remains after that: edit the 160 places through the PO workflow (see plan.md), change `timecard_rule.es` in the glossary, change the DNT rule for category words, and add frozen-family lines to the allow list with the D11 sentence.
