@@ -20,6 +20,7 @@ touches:
   - tools/edition_checks.py
   - tools/test_edition_checks.py
   - tools/fixtures/edition/**
+  - tools/**
 lane: none
 gate: test -s plans/v4-es-2/records/c11-verify.md && grep -q '^verifier: ' plans/v4-es-2/records/c11-verify.md && python3 -I tools/edition_checks.py --only E09 && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude

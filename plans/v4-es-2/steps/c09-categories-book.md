@@ -23,6 +23,7 @@ touches:
   - tools/edition_checks.py
   - tools/test_edition_checks.py
   - tools/fixtures/edition/**
+  - tools/**
 lane: none
 gate: python3 -I tools/edition_checks.py --only E09 --paths 'lessons/*.md' 'lessons/lenguajes' 'lessons/informatica' 'lessons/cs-source' 'docs' README.md RETO.md && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude

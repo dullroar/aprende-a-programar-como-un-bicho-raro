@@ -22,6 +22,7 @@ touches:
   - tools/edition_checks.py
   - tools/test_edition_checks.py
   - tools/fixtures/edition/**
+  - tools/**
 lane: none
 gate: test -s translation/wikipedia-es-map.yaml && python3 -I tools/test_wikipedia_map.py && python3 -I tools/edition_checks.py --only E11 && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude

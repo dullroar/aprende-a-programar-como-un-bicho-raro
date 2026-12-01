@@ -9,6 +9,7 @@ touches:
   - tools/edition_checks.py
   - tools/test_edition_checks.py
   - tools/fixtures/edition/**
+  - tools/**
 lane: none
 gate: test -s plans/v4-es-2/records/c20-file-names.md && python3 tools/pathmap.py --check && python3 tools/inventory.py --check && python3 -I tools/edition_checks.py --only E14 && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude

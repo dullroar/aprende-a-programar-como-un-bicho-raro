@@ -9,6 +9,7 @@ touches:
   - tools/edition_checks.py
   - tools/test_edition_checks.py
   - tools/fixtures/edition/**
+  - tools/**
 lane: none
 gate: test -s plans/v4-es-2/records/c21-repo-front.md && grep -q 'edition_checks' scripts/verify_fast.sh && python3 -I tools/edition_checks.py && python3 scripts/build_indexes.py --check && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
