@@ -18,3 +18,7 @@
 <p>EL SOFTWARE SE PROPORCIONA &#8220;TAL CUAL&#8221;, SIN GARANTÍA DE NINGÚN TIPO, EXPRESA O IMPLÍCITA, INCLUIDAS, ENTRE OTRAS, LAS GARANTÍAS DE COMERCIABILIDAD, IDONEIDAD PARA UN FIN PARTICULAR Y NO INFRACCIÓN. EN NINGÚN CASO LOS AUTORES O TITULARES DEL COPYRIGHT SERÁN RESPONSABLES DE NINGUNA RECLAMACIÓN, DAÑO U OTRA RESPONSABILIDAD, YA SEA EN UNA ACCIÓN CONTRACTUAL, EXTRACONTRACTUAL O DE OTRO TIPO, DERIVADA DE, O EN RELACIÓN CON, EL SOFTWARE O EL USO U OTRAS OPERACIONES CON EL SOFTWARE.</p>
 <p>Código fuente y programas de ejemplo: <a href="{{REPOSITORY_WEB_URL}}">{{REPOSITORY_WEB_LABEL}}</a></p>
 </section>
+
+Esta traducción de la licencia es informativa. El texto vinculante es el archivo `LICENSE`, en inglés.
+
+Edición en español de *Learn Programming the Weird Way!* (v5), de Jim Lehmer y Ken Astl. Traducción y adaptación hechas con modelos de lenguaje. El texto vinculante de la licencia es el archivo `LICENSE`, en inglés.

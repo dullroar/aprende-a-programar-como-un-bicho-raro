@@ -1,6 +1,6 @@
 ---
 id: c02-identity
-status: pending
+status: done
 depends_on: [c01-awk-block, k02-edition-blocks]
 touches:
   - lessons/preliminares.md
@@ -25,7 +25,7 @@ gate: python3 -I tools/edition_checks.py --only E07,E08 && python3 -I tools/veri
 agent: claude
 claimed_by: ""
 claimed_at: ""
-evidence: ""
+evidence: "2026-11-30: gate (edition_checks --only E07,E08; verify --fast; secret_guard --tracked; git diff --check) passes. build_indexes --check and test_edition_blocks pass. Six edition blocks added in translation/edition-blocks.yaml (credit x3, license note x2, VERSIONS line). Rule 10: in VERSIONS.md.po, old I7 terms callback, computer-science and how-each-program-runs corrected."
 ---
 # Title pages: one subtitle, the credit to the English source, the license note
 
@@ -62,7 +62,14 @@ If you cannot finish, write "Resume notes" below. Keep the status `in_progress`.
 
 ## Resume notes
 
-Status: blocked. The step cannot pass its gate with the files in `touches`.
+Closed on 2026-11-30 with edition blocks (option a). Two points for later steps:
+
+- The copyright section of each title-page file is one segment. A block after it falls after the closing section tag, not inside it. Step `b01` (build and CSS) must decide how it prints. It may use a page of its own.
+- `d06-credit` already ends with the sentence about `LICENSE`. The separate license note repeats it. Remove one when the owner prefers.
+- The VERSIONS line says English v5 (the version of the pinned English book), not v4 as this step wrote. It points to `translation/source.json` for the commit.
+- Step `z01` adds "y revisadas por personas" to the three credit blocks.
+
+Old notes of the blocked session (kept for history). Status then: blocked. The step cannot pass its gate with the files in `touches`.
 
 Done (through the PO files, with the working files rebuilt from them):
 
