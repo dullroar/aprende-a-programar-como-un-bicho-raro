@@ -22,6 +22,7 @@ Necesitas un lenguaje que conozcas bien, un intérprete de comandos (*shell*) y 
 4. Clasificar una afirmación con una de estas etiquetas: **garantizado**, **permitido por la implementación** o **aprovechado por accidente**, y dar la evidencia.
 5. Resolver un problema bajo una restricción y comparar los diseños por algo más que el número de líneas.
 6. Explicar qué problema de su época resolvió un lenguaje y cuáles de sus ideas sigues usando.
+7. Explicar cómo un formato de entrada, un patrón o un archivo se convierte en un programa cuando lo interpreta una herramienta de confianza, y nombrar una defensa.
 
 ## El semestre como algoritmo
 
@@ -51,7 +52,7 @@ Una semana tiene los mismos cuatro pasos. Vienen de las [guías de estudio](../l
 
 1. **Identifica la máquina.** Lee la guía y el comienzo del capítulo del libro. Encuentra el bucle, el estado, el reloj, la decisión y la confirmación.
 2. **Traza una ejecución.** Sigue a mano la ejecución fija de la guía. Escribe el estado antes y después de cada paso.
-3. **Predice y luego ejecuta.** Escribe tu predicción en el archivo de registro y registra la predicción con un *commit* de Git, un punto fijo en el historial del proyecto. Luego ejecuta el ejercicio verificado en el entorno aislado. La hora del *commit* demuestra el orden. Compara la predicción con lo observado.
+3. **Predice y luego ejecuta.** Escribe tu predicción en el archivo de la bitácora de predicciones y regístrala con un *commit* de Git, un punto fijo en el historial del proyecto. Luego ejecuta el ejercicio verificado en el entorno aislado. El *commit* fija tu predicción antes de la ejecución. Anota el identificador del *commit* en el registro de la ejecución para unir ambos. Compara la predicción con lo observado.
 4. **Demuestra.** Responde la pregunta de evidencia de la guía. Una afirmación necesita una prueba que pueda fallar.
 
 Todos los programas usan datos ficticios marcados con **DEMO ONLY**. Lee primero el código fuente. Ejecútalo solo en el entorno aislado. Consulta [Ejecutar cosas con seguridad](../lessons/exercises.md#ejecutar-con-seguridad).
@@ -63,6 +64,20 @@ El conjunto completo es demasiado para la mayoría de las semanas, así que el t
 - **Obligatorio (unas 6 horas).** La guía en negrita de la columna Lee, los cuatro pasos y el primer ejercicio de la columna Haz.
 - **Elige una (unas 2 horas más).** Un segundo ejercicio de la columna Haz, o una segunda guía de la columna Lee.
 - **Profundización opcional.** El resto del capítulo, el capítulo del libro sobre el lenguaje de la semana y el código fuente.
+
+### Ruta de posgrado
+
+Los estudiantes de posgrado hacen el nivel obligatorio y sustituyen el nivel "Elige una" por una tarea escrita en cada fase. Cada tarea ocupa una página. Relaciona una fuente primaria con las entradas de esa fase. Di qué predijo la fuente y qué no vio.
+
+| Fase | Fuente primaria que debes leer | Tarea escrita |
+| --- | --- | --- |
+| B: Bicho raro | Boucher y Anderson, "Trojan Source: Invisible Vulnerabilities" ([página del proyecto](https://trojansource.codes/)) | Relaciona el ataque con tus entradas de las semanas 1 y 2. ¿Qué entrada podría ocultar un carácter? |
+| I: Interpreta | Dijkstra, "Go To Statement Considered Harmful" (la sentencia go to, considerada dañina), memorando EWD 215 ([archivo de Dijkstra](https://www.cs.utexas.edu/~EWD/)) | Relaciona el argumento con COBOL, Forth y Make. ¿Qué entrada tiene un salto que el argumento no previó? |
+| C: Camino indirecto | Hughes, "Why Functional Programming Matters" (por qué importa la programación funcional; no hay una copia gratuita aprobada; consulta [John Hughes](https://en.wikipedia.org/wiki/John_Hughes_(computer_scientist))) | Relaciona los argumentos a favor de la pereza con las entradas de Haskell y JavaScript. ¿Dónde tiene la demanda un costo mayor que lo que ahorra? |
+| H: Hallazgos | Gray, "The Transaction Concept: Virtues and Limitations" (el concepto de transacción: virtudes y limitaciones; no hay una copia gratuita aprobada; consulta [Jim Gray](https://en.wikipedia.org/wiki/Jim_Gray_(computer_scientist))) | Relaciona el artículo con tus filas de punto de confirmación. ¿Qué efecto de las entradas de regex, sed y AWK sobrevive a un fallo? |
+| O: Octetos | Bratus y otros, "Exploit Programming: From Buffer Overflows to Weird Machines and Theory of Computation" (desbordamientos de búfer, máquinas raras y teoría de la computación; [LangSec](https://langsec.org/)) | Relaciona el artículo con las entradas de m4, Tcl y tar. Nombra una máquina rara que el artículo no previó. |
+
+Para los estudiantes de posgrado, las tareas escritas sustituyen el nivel "Elige una" del trabajo semanal. No sustituyen el nivel obligatorio. El proyecto final también debe incluir una comparación con un diseño publicado.
 
 ### El registro
 
@@ -133,6 +148,20 @@ Un programa adversarial se escribe para sorprender a su lector. Trata todo progr
 - **Sigue la confirmación.** Averigua qué efectos sobreviven a un fallo. Averigua qué se confirma de verdad.
 - **Prueba el límite.** El reto compartido conserva la primera tarjeta con la que el total pasa de 40. Un total de exactamente 40 continúa. En los límites se esconden los bichos.
 - **Cambia de lado.** Escribe el programa como su autor. Después léelo como su revisor.
+
+## El eje de seguridad
+
+La seguridad no es una unidad aparte. Recorre todo el curso. Cada fila de abajo es una idea que lleva una semana.
+
+| Semana | Idea | Dónde la trata el libro |
+| --- | --- | --- |
+| Semana 1 | Modelo de amenazas y entorno aislado | [Modelo de amenazas](../lessons/informatica/01-lectura-de-un-programa-adversarial.md#modelo-de-amenazas), [Entorno aislado](../lessons/informatica/01-lectura-de-un-programa-adversarial.md#entorno-aislado) |
+| Semana 1 | Trojan Source: un carácter oculto cambia lo que ve un lector | [Trojan Source](../lessons/informatica/01-lectura-de-un-programa-adversarial.md#trojan-source-caracteres-que-no-puedes-ver), ejercicio [F2](../lessons/exercises.md#f2-trojan-source-oculta-un-carácter-y-luego-encuéntralo-verificado) |
+| Semana 12 | Denegación de servicio mediante expresiones regulares y código que se ejecuta durante una coincidencia | [Denegación de servicio](../lessons/informatica/08-fugas-de-abstraccion-y-dependencia-de-la-implementacion.md#denegación-de-servicio-mediante-expresiones-regulares), [código en una coincidencia](../lessons/informatica/09-casos-de-estudio-comparativos.md#búsqueda-con-regex-efectos-secundarios-y-fallo-deliberado) |
+| Semana 13 | El comportamiento no especificado es superficie de ataque | [Comportamiento indefinido, no especificado y definido por la implementación](../lessons/informatica/08-fugas-de-abstraccion-y-dependencia-de-la-implementacion.md#comportamiento-indefinido-no-especificado-y-definido-por-la-implementación) |
+| Semana 14 | Seguridad basada en teoría de lenguajes y máquinas raras | [Seguridad basada en teoría de lenguajes](../lessons/informatica/05-lenguajes-formales-como-sustratos-de-computacion.md#seguridad-basada-en-teoría-de-lenguajes), [Máquinas raras](../lessons/informatica/05-lenguajes-formales-como-sustratos-de-computacion.md#máquinas-raras) |
+| Semana 15 | La deserialización y la afirmación "son solo datos" | [Serialización y deserialización](../lessons/informatica/06-estado-mas-alla-de-las-variables.md#serialización-deserialización-y-pickling-de-objetos) |
+| Semana 15 | Capacidad y autoridad | [Capacidad y autoridad](../lessons/informatica/01-lectura-de-un-programa-adversarial.md#capacidad-y-autoridad) |
 
 ## Cómo pensar de otra manera sobre la resolución de problemas
 
