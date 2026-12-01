@@ -1,7 +1,7 @@
 ---
 id: b02-pdf-check
 status: pending
-depends_on: [v02-cold-read-fixes]
+depends_on: [c24-last-findings]
 touches:
   - plans/v4-es-2/records/b02-pdf-check.md
   - plans/v4-es-2/steps/b02-pdf-check.md
