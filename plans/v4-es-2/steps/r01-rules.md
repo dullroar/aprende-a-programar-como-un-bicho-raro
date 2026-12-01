@@ -1,6 +1,6 @@
 ---
 id: r01-rules
-status: pending
+status: blocked
 depends_on: [d01-decisions]
 touches:
   - translation/house-style.es.md
