@@ -89,7 +89,7 @@ msgstr "⟦SEP_0001⟧ Evento ⟦SEP_0002⟧ Un aviso de que algo ocurrió. ⟦S
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:30
 msgctxt "s-80cdefd319d0-0013"
 msgid "⟦SEP_0001⟧ Emitter ⟦SEP_0002⟧ An object that calls the listeners registered for an event. ⟦SEP_0003⟧"
-msgstr "⟦SEP_0001⟧ Emisor ⟦SEP_0002⟧ Un objeto que llama a los escuchadores de eventos registrados para un evento. ⟦SEP_0003⟧"
+msgstr "⟦SEP_0001⟧ Emisor ⟦SEP_0002⟧ Un objeto que llama a los oyentes de eventos (*listener*) registrados para un evento. ⟦SEP_0003⟧"
 
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:31
 msgctxt "s-5c743c4be7b1-0014"
@@ -131,31 +131,31 @@ msgstr "La máquina que hay que identificar"
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:43
 msgctxt "s-4b58e134bed0-0021"
 msgid "**What repeats.** A cycle of events: ⟦CODE_0001⟧, ⟦CODE_0002⟧, ⟦CODE_0003⟧, ⟦CODE_0004⟧ and back to ⟦CODE_0005⟧. No statement repeats. Each event's listener does one small thing and emits the next event."
-msgstr "**Qué se repite.** Un ciclo de eventos: ⟦CODE_0001⟧, ⟦CODE_0002⟧, ⟦CODE_0003⟧, ⟦CODE_0004⟧ y de vuelta a ⟦CODE_0005⟧. No se repite ninguna sentencia. Cada evento tiene un escuchador de eventos que hace una cosa pequeña y emite el evento siguiente."
+msgstr "**Qué se repite.** Un ciclo de eventos: ⟦CODE_0001⟧, ⟦CODE_0002⟧, ⟦CODE_0003⟧, ⟦CODE_0004⟧ y de vuelta a ⟦CODE_0005⟧. No se repite ninguna sentencia. Cada evento tiene un oyente de eventos que hace una cosa pequeña y emite el evento siguiente."
 
 #. I25: comma before a simple 'y' ('que comparten los escuchadores de eventos,
 #. y en los *registr'): no comma before a simple o or y
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:45
 msgctxt "s-e8ba0ece005d-0022"
 msgid "**Where state lives.** In one object ⟦CODE_0001⟧ (⟦CODE_0002⟧, ⟦CODE_0003⟧, ⟦CODE_0004⟧, ⟦CODE_0005⟧, ⟦CODE_0006⟧) shared by the listeners, and in the emitter's *registrations*: which listeners exist is part of the program. Removing every listener at the end (⟦CODE_0007⟧) is how the program makes itself unable to run again."
-msgstr "**Dónde vive el estado.** En un objeto ⟦CODE_0001⟧ (⟦CODE_0002⟧, ⟦CODE_0003⟧, ⟦CODE_0004⟧, ⟦CODE_0005⟧, ⟦CODE_0006⟧) que comparten los escuchadores de eventos y en los *registros* del emisor: qué escuchadores existen forma parte del programa. Quitar todos los escuchadores al final (⟦CODE_0007⟧) es la forma en que el programa se vuelve incapaz de ejecutarse otra vez."
+msgstr "**Dónde vive el estado.** En un objeto ⟦CODE_0001⟧ (⟦CODE_0002⟧, ⟦CODE_0003⟧, ⟦CODE_0004⟧, ⟦CODE_0005⟧, ⟦CODE_0006⟧) que comparten los oyentes de eventos y en los *registros* del emisor: qué oyentes existen forma parte del programa. Quitar todos los oyentes al final (⟦CODE_0007⟧) es la forma en que el programa se vuelve incapaz de ejecutarse otra vez."
 
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:47
 msgctxt "s-a6ae334ec8d1-0023"
 msgid "**What advances the next step.** A plain ⟦CODE_0001⟧ calls every listener *now*, before it returns, in registration order. ⟦CODE_0002⟧ calls ⟦CODE_0003⟧, so the next step waits for a new turn. Two kinds of arrow, two different machines."
-msgstr "**Qué hace avanzar el paso siguiente.** Un ⟦CODE_0001⟧ simple llama a cada escuchador de eventos *ahora*, antes de regresar, en el orden de registro. ⟦CODE_0002⟧ llama a ⟦CODE_0003⟧, así que el paso siguiente espera a un turno nuevo. Dos tipos de flecha, dos máquinas distintas."
+msgstr "**Qué hace avanzar el paso siguiente.** Un ⟦CODE_0001⟧ simple llama a cada oyente de eventos *ahora*, antes de regresar, en el orden de registro. ⟦CODE_0002⟧ llama a ⟦CODE_0003⟧, así que el paso siguiente espera a un turno nuevo. Dos tipos de flecha, dos máquinas distintas."
 
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:49
 msgctxt "s-662077f76fe1-0024"
 msgid "**What stops it.** ⟦CODE_0001⟧ emits ⟦CODE_0002⟧ instead of scheduling another ⟦CODE_0003⟧. After ⟦CODE_0004⟧, ⟦CODE_0005⟧ removes every listener."
-msgstr "**Qué lo detiene.** ⟦CODE_0001⟧ emite ⟦CODE_0002⟧ en lugar de programar otro ⟦CODE_0003⟧. Después de ⟦CODE_0004⟧, ⟦CODE_0005⟧ quita todos los escuchadores de eventos."
+msgstr "**Qué lo detiene.** ⟦CODE_0001⟧ emite ⟦CODE_0002⟧ en lugar de programar otro ⟦CODE_0003⟧. Después de ⟦CODE_0004⟧, ⟦CODE_0005⟧ quita todos los oyentes de eventos."
 
 #. I12: sentence of 38 words (limit 29): Una excepción lanzada en cualquier
 #. escuc...
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:51
 msgctxt "s-5ad5fedbb9ff-0025"
 msgid "**What commits.** ⟦CODE_0001⟧ runs ⟦CODE_0002⟧, ⟦CODE_0003⟧ inserts a row synchronously (⟦CODE_0004⟧ is synchronous) and ⟦CODE_0005⟧ runs ⟦CODE_0006⟧. A throw in any listener is caught and emitted as ⟦CODE_0007⟧, which runs ⟦CODE_0008⟧ *once*, and removes all listeners so that a second failure finds nobody to tell."
-msgstr "**Qué confirma.** ⟦CODE_0001⟧ ejecuta ⟦CODE_0002⟧, ⟦CODE_0003⟧ inserta una fila de forma síncrona (⟦CODE_0004⟧ es síncrono) y ⟦CODE_0005⟧ ejecuta ⟦CODE_0006⟧. Una excepción lanzada en cualquier escuchador de eventos se captura y se emite como ⟦CODE_0007⟧. Eso ejecuta ⟦CODE_0008⟧ *una vez* y quita todos los escuchadores, de modo que un segundo fallo no encuentra a nadie a quien avisar."
+msgstr "**Qué confirma.** ⟦CODE_0001⟧ ejecuta ⟦CODE_0002⟧, ⟦CODE_0003⟧ inserta una fila de forma síncrona (⟦CODE_0004⟧ es síncrono) y ⟦CODE_0005⟧ ejecuta ⟦CODE_0006⟧. Una excepción lanzada en cualquier oyente de eventos se captura y se emite como ⟦CODE_0007⟧. Eso ejecuta ⟦CODE_0008⟧ *una vez* y quita todos los oyentes, de modo que un segundo fallo no encuentra a nadie a quien avisar."
 
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:57
 msgctxt "s-ff88af615858-0026"
@@ -165,7 +165,7 @@ msgstr "Un turno de eventos programados. emit anida llamadas y el bucle de event
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:58
 msgctxt "s-4c1397e4ee6f-0027"
 msgid "A sequence diagram. The event loop starts a turn by calling the generate listener. That listener emits card-created, so the emitter calls the card-created listener inside it. That listener emits card-saved, so the emitter calls the card-saved listener inside it. Each listener then returns, in the reverse order, so the stack unwinds. The last listener has asked the event loop for the next turn with setImmediate. The event loop starts the next turn only after the stack is empty."
-msgstr "Diagrama de secuencia. El bucle de eventos inicia un turno al llamar al escuchador de eventos de generate. Ese escuchador emite card-created, así que el emisor llama al escuchador de card-created dentro de la llamada en curso. Ese escuchador emite card-saved y el emisor llama al escuchador de card-saved dentro de esa llamada. Los escuchadores retornan en orden inverso y así se vacía la pila. El último escuchador le pidió al bucle de eventos el siguiente turno con setImmediate. El bucle de eventos solo inicia ese turno cuando la pila está vacía."
+msgstr "Diagrama de secuencia. El bucle de eventos inicia un turno al llamar al oyente de eventos de generate. Ese oyente emite card-created, así que el emisor llama al oyente de card-created dentro de la llamada en curso. Ese oyente emite card-saved y el emisor llama al oyente de card-saved dentro de esa llamada. Los oyentes retornan en orden inverso y así se vacía la pila. El último oyente le pidió al bucle de eventos el siguiente turno con setImmediate. El bucle de eventos solo inicia ese turno cuando la pila está vacía."
 
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:59
 msgctxt "s-ddb496fea2fc-0028"
@@ -175,17 +175,17 @@ msgstr "Bucle de eventos"
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:60
 msgctxt "s-e4371dff1745-0029"
 msgid "generate listener"
-msgstr "Escuchador de eventos de generate"
+msgstr "Oyente de eventos de generate"
 
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:61
 msgctxt "s-e69868ea2ef7-0030"
 msgid "card-created listener"
-msgstr "Escuchador de eventos de card-created"
+msgstr "Oyente de eventos de card-created"
 
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:62
 msgctxt "s-59e6f88635ba-0031"
 msgid "card-saved listener"
-msgstr "Escuchador de eventos de card-saved"
+msgstr "Oyente de eventos de card-saved"
 
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:63
 msgctxt "s-d78b0b6960ad-0032"
@@ -285,7 +285,7 @@ msgstr "⟦SEP_0002⟧ Dimensión ⟦SEP_0003⟧ Un bucle ⟦SEP_0004⟧ ⟦CODE
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:117
 msgctxt "s-736663870e5a-0051"
 msgid "⟦SEP_0001⟧ **Representation** ⟦SEP_0002⟧ A statement ⟦SEP_0003⟧ Listeners registered on an emitter ⟦SEP_0004⟧ PCRE2 callouts, tar checkpoints, SQLite triggers ⟦SEP_0005⟧"
-msgstr "⟦SEP_0001⟧ **Representación** ⟦SEP_0002⟧ Una sentencia ⟦SEP_0003⟧ Escuchadores de eventos registrados en un emisor ⟦SEP_0004⟧ *Callouts* de PCRE2, puntos de control de tar, disparadores de SQLite ⟦SEP_0005⟧"
+msgstr "⟦SEP_0001⟧ **Representación** ⟦SEP_0002⟧ Una sentencia ⟦SEP_0003⟧ Oyentes de eventos registrados en un emisor ⟦SEP_0004⟧ *Callouts* de PCRE2, puntos de control de tar, disparadores de SQLite ⟦SEP_0005⟧"
 
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:118
 msgctxt "s-ec5437e5f628-0052"
@@ -305,7 +305,7 @@ msgstr "⟦SEP_0003⟧ **⟦DNT_0001⟧** ⟦SEP_0004⟧ Una traza de pila ⟦SE
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:121
 msgctxt "s-feb7bd214eb8-0055"
 msgid "⟦SEP_0003⟧ **Portability** ⟦SEP_0004⟧ Any language ⟦SEP_0005⟧ Node's ⟦CODE_0001⟧ semantics (listener order, synchronous ⟦CODE_0002⟧) ⟦SEP_0006⟧ GNU tar's checkpoints, PCRE2's callouts ⟦SEP_0007⟧"
-msgstr "⟦SEP_0003⟧ **Portabilidad** ⟦SEP_0004⟧ Cualquier lenguaje ⟦SEP_0005⟧ La semántica de ⟦CODE_0001⟧ de Node (orden de los escuchadores de eventos, ⟦CODE_0002⟧ síncrono) ⟦SEP_0006⟧ Los puntos de control de GNU tar, los *callouts* de PCRE2 ⟦SEP_0007⟧"
+msgstr "⟦SEP_0003⟧ **Portabilidad** ⟦SEP_0004⟧ Cualquier lenguaje ⟦SEP_0005⟧ La semántica de ⟦CODE_0001⟧ de Node (orden de los oyentes de eventos, ⟦CODE_0002⟧ síncrono) ⟦SEP_0006⟧ Los puntos de control de GNU tar, los *callouts* de PCRE2 ⟦SEP_0007⟧"
 
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:122
 msgctxt "s-c4c2834b86a5-0056"
@@ -370,12 +370,12 @@ msgstr "⟦SEP_0001⟧ Comportamiento ⟦SEP_0002⟧ Etiqueta ⟦SEP_0003⟧ Por
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:141
 msgctxt "s-56c3edd0018d-0068"
 msgid "⟦SEP_0002⟧ ⟦CODE_0001⟧ calls listeners synchronously, in registration order, before it returns ⟦SEP_0003⟧ **guaranteed** ⟦SEP_0004⟧ Documented Node.js behavior. ⟦SEP_0005⟧"
-msgstr "⟦SEP_0002⟧ ⟦CODE_0001⟧ llama a los escuchadores de eventos de forma síncrona, en orden de registro, antes de regresar ⟦SEP_0003⟧ **garantizado** ⟦SEP_0004⟧ Comportamiento documentado de Node.js. ⟦SEP_0005⟧"
+msgstr "⟦SEP_0002⟧ ⟦CODE_0001⟧ llama a los oyentes de eventos de forma síncrona, en orden de registro, antes de regresar ⟦SEP_0003⟧ **garantizado** ⟦SEP_0004⟧ Comportamiento documentado de Node.js. ⟦SEP_0005⟧"
 
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:142
 msgctxt "s-d771c330ff65-0069"
 msgid "⟦SEP_0005⟧ ⟦CODE_0001⟧ with no ⟦CODE_0002⟧ listener throws ⟦CODE_0003⟧ ⟦SEP_0006⟧ **guaranteed** ⟦SEP_0007⟧ Documented. The program turns it into ⟦CODE_0004⟧. ⟦SEP_0008⟧"
-msgstr "⟦SEP_0005⟧ ⟦CODE_0001⟧ sin un escuchador de eventos de ⟦CODE_0002⟧ lanza ⟦CODE_0003⟧ ⟦SEP_0006⟧ **garantizado** ⟦SEP_0007⟧ Está documentado. El programa lo convierte en ⟦CODE_0004⟧. ⟦SEP_0008⟧"
+msgstr "⟦SEP_0005⟧ ⟦CODE_0001⟧ sin un oyente de eventos de ⟦CODE_0002⟧ lanza ⟦CODE_0003⟧ ⟦SEP_0006⟧ **garantizado** ⟦SEP_0007⟧ Está documentado. El programa lo convierte en ⟦CODE_0004⟧. ⟦SEP_0008⟧"
 
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:143
 msgctxt "s-af5c54dc0e75-0070"
@@ -415,12 +415,12 @@ msgstr "**La trampa del medio.** Un emisor síncrono *parece* eventos y se compo
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:152
 msgctxt "s-bc7d504809f2-0077"
 msgid "**Throws have no caller.** A throw inside a scheduled callback would end the process. Each listener catches it and emits ⟦CODE_0001⟧."
-msgstr "**Las excepciones lanzadas no tienen quien las llame.** Una excepción lanzada dentro de una retrollamada programada terminaría el proceso. Cada escuchador de eventos la captura y emite ⟦CODE_0001⟧."
+msgstr "**Las excepciones lanzadas no tienen quien las llame.** Una excepción lanzada dentro de una retrollamada programada terminaría el proceso. Cada oyente de eventos la captura y emite ⟦CODE_0001⟧."
 
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:153
 msgctxt "s-99d3bd08647d-0078"
 msgid "**Hidden order.** Listener order is registration order. Reordering registrations changes the program."
-msgstr "**Orden oculto.** El orden de los escuchadores de eventos es el orden de registro. Reordenar los registros cambia el programa."
+msgstr "**Orden oculto.** El orden de los oyentes de eventos es el orden de registro. Reordenar los registros cambia el programa."
 
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:154
 msgctxt "s-f2a6f49f84d8-0079"

@@ -1,6 +1,6 @@
 ---
 id: c02-polish-2
-status: pending
+status: done
 depends_on: [b01-rebuild]
 touches:
   - lessons/**
@@ -27,9 +27,9 @@ touches:
 lane: none
 gate: test -s plans/bow-es/records/c02-polish-2.md && grep -q '^hashes-equal: yes$' plans/bow-es/records/c02-polish-2.md && grep -q '^diagrams-with-a-line-through-a-label: 0$' plans/bow-es/records/c02-polish-2.md && test "$(pdftotext -layout aprende-a-programar-como-un-bicho-raro.pdf - | grep -ci 'escuchador\|[0-9] ticks\|raro!\.')" -eq 0 && test "$(pdftotext -layout aprende-a-programar-como-un-bicho-raro-guias-de-estudio.pdf - | grep -ci 'escuchador')" -eq 0 && python3 -I tools/edition_checks.py && python3 -I tools/humor_register.py --check && python3 -I tools/lock_code.py --verify && python3 tools/pathmap.py --check && python3 scripts/build_indexes.py --check && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: claude sonnet
+claimed_at: "2026-12-01T20:58:37Z"
+evidence: gate passed 2026-12-01 (driver-verified)
 ---
 # Correct what the page check found, so that the first reader meets no visible defect
 

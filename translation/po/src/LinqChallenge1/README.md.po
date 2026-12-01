@@ -110,7 +110,7 @@ msgstr "SaveChanges: guarda las entidades"
 #: src/LinqChallenge1/README.md:60
 msgctxt "s-04fb89b926f0-0020"
 msgid "Deferred: nothing runs until the final Aggregate asks"
-msgstr "Ejecución diferida: espera al Aggregate final"
+msgstr "Diferida"
 
 #: src/LinqChallenge1/README.md:61
 msgctxt "s-4c84502cb4cf-0021"

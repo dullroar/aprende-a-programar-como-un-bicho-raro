@@ -1,13 +1,13 @@
 # JavaScript
 
-Entradas: [`src/javascript`](../../src/javascript/README.md) (el `for` sin cuerpo del original, en Node.js), [`src/javascript-weird`](../../src/javascript-weird/README.md) (clausuras (*closures*), funciones que conservan su entorno, y un iterador perezoso, sin sentencia de bucle) y [`src/javascript-events`](../../src/javascript-events/README.md) (diez escuchadores de eventos en un `EventEmitter`, sin sentencia de bucle ni canalización). JavaScript es el lenguaje del navegador y con Node.js también es un lenguaje de scripting de propósito general en el servidor. Su sentencia `for` es el `for` de C: tres cláusulas y un cuerpo. Aquí el cuerpo está vacío y las tres cláusulas son todo el programa.
+Entradas: [`src/javascript`](../../src/javascript/README.md) (el `for` sin cuerpo del original, en Node.js), [`src/javascript-weird`](../../src/javascript-weird/README.md) (clausuras (*closures*), funciones que conservan su entorno, y un iterador perezoso, sin sentencia de bucle) y [`src/javascript-events`](../../src/javascript-events/README.md) (diez oyentes de eventos (*listener*) en un `EventEmitter`, sin sentencia de bucle ni canalización). JavaScript es el lenguaje del navegador y con Node.js también es un lenguaje de scripting de propósito general en el servidor. Su sentencia `for` es el `for` de C: tres cláusulas y un cuerpo. Aquí el cuerpo está vacío y las tres cláusulas son todo el programa.
 
 Para una ruta de lectura avanzada con trazas y experimentos, consulta la [guía de estudio de JavaScript](../guias-de-estudio/lenguajes/javascript.md).
 
 **Al terminar esta lección, podrás:**
 
-- Encontrar el cuerpo del bucle de un `for` con cuerpo vacío, y el estado en una clausura o en un escuchador de eventos.
-- Explicar cómo las clausuras guardan estado oculto y cómo los escuchadores de eventos deciden qué se ejecuta a continuación.
+- Encontrar el cuerpo del bucle de un `for` con cuerpo vacío, y el estado en una clausura o en un oyente de eventos.
+- Explicar cómo las clausuras guardan estado oculto y cómo los oyentes de eventos deciden qué se ejecuta a continuación.
 - Nombrar el costo: un iterador agotado que no devuelve nada y no da ningún error, efectos dentro de `map` y un emisor sin contrapresión.
 
 ## Qué hace especial a JavaScript
@@ -104,9 +104,9 @@ Usos legítimos: clausuras para estado privado, fábricas de funciones configura
 
 ### Ahora rómpelo tú
 
-Mira el [ejercicio B21](../exercises.md#b21-javascript-más-raro-mueve-la-regla-de-parada-a-una-clausura-closure-y-observa-la-demanda-verificado).
+Mira el [ejercicio B21](../exercises.md#b21-javascript-más-raro-mueve-la-regla-de-parada-a-una-clausura-y-observa-la-demanda-verificado).
 
-## Escuchadores de eventos hasta el fondo
+## Oyentes de eventos hasta el fondo
 
 ### Contempla el engendro
 
@@ -114,41 +114,41 @@ Mira el [ejercicio B21](../exercises.md#b21-javascript-más-raro-mueve-la-regla-
 sandbox/container/run-image.sh src/javascript-events
 ```
 
-Sin `for`, sin `while`, sin canalización ni fábrica de clausuras. El inicio visible ocupa una línea, `program(realWorld()).emit('start')`. Todo lo demás es un escuchador de eventos: una función pequeña que Node llama cuando llega un evento.
+Sin `for`, sin `while`, sin canalización ni fábrica de clausuras. El inicio visible ocupa una línea, `program(realWorld()).emit('start')`. Todo lo demás es un oyente de eventos: una función pequeña que Node llama cuando llega un evento.
 
 ### ¿Cómo demonios funciona eso?
 
-- **Un escuchador de eventos hace una cosa y emite el siguiente evento.** `generate` sortea una tarjeta y emite `card-created`. `card-created` la guarda y emite `card-saved`. `card-saved` actualiza el total y emite `total-updated`. `total-updated` es la regla de parada.
-- **`emit()` es una llamada.** Ejecuta cada escuchador de eventos del evento, en orden, antes de regresar. El escuchador está encima de quien lo llama en la pila de llamadas.
+- **Un oyente de eventos hace una cosa y emite el siguiente evento.** `generate` sortea una tarjeta y emite `card-created`. `card-created` la guarda y emite `card-saved`. `card-saved` actualiza el total y emite `total-updated`. `total-updated` es la regla de parada.
+- **`emit()` es una llamada.** Ejecuta cada oyente de eventos del evento, en orden, antes de regresar. El oyente está encima de quien lo llama en la pila de llamadas.
 - **`setImmediate()` es una solicitud.** `total-updated` no vuelve a emitir `generate`. Se lo pide al bucle de eventos. Node lo ejecuta en un turno posterior, cuando la pila está vacía. Sin eso, cada tarjeta añadiría marcos a la pila y una ejecución larga terminaría con un `RangeError`.
 - **El guardado va primero.** `node:sqlite` es síncrono, así que la fila se escribe cuando `run()` regresa. Solo después cambia el total acumulado.
-- **Un fallo es un evento.** Cada escuchador de eventos captura su propia excepción emitida y emite `failed`. `failed` revierte la transacción, cierra la base de datos, imprime una línea y elimina todos los escuchadores de eventos.
+- **Un fallo es un evento.** Cada oyente de eventos captura su propia excepción emitida y emite `failed`. `failed` revierte la transacción, cierra la base de datos, imprime una línea y elimina todos los oyentes de eventos.
 
 El [README](../../src/javascript-events/README.md#cómo-funciona-el-truco) contiene la tabla de eventos, la traza y la comparación con las otras dos entradas de Node.
 
 ### ¿Qué acabamos de aprender?
 
-- **El flujo de control puede ser un conjunto de registros.** El orden del programa está en los nombres de los eventos y en lo que emite cada escuchador de eventos.
-- **`emit()` síncrono no es el bucle de eventos.** Un emisor es una tabla de escuchadores de eventos y una función que los llama. La cola y el bucle pertenecen a Node.
+- **El flujo de control puede ser un conjunto de registros.** El orden del programa está en los nombres de los eventos y en lo que emite cada oyente de eventos.
+- **`emit()` síncrono no es el bucle de eventos.** Un emisor es una tabla de oyentes de eventos y una función que los llama. La cola y el bucle pertenecen a Node.
 - **Un turno es la unidad de planificación.** Todo lo que hay en un turno se ejecuta hasta terminar antes de que empiece otra cosa. Una retrollamada (*callback*) que tarda mucho bloquea el resto.
-- **Los errores suben por la pila de llamadas.** El `throw` de un escuchador de eventos llega a quien llamó a `emit`. Si es una retrollamada programada, nadie lo captura. Por eso cada escuchador de eventos necesita su propio `try`.
-- **El nombre `error` es especial.** `emit('error', e)` sin un escuchador de eventos lanza `e`.
-- **La limpieza forma parte del diseño.** Un escuchador de eventos, temporizador o inmediato que queda pendiente mantiene vivo un proceso o provoca una fuga.
+- **Los errores suben por la pila de llamadas.** El `throw` de un oyente de eventos llega a quien llamó a `emit`. Si es una retrollamada programada, nadie lo captura. Por eso cada oyente de eventos necesita su propio `try`.
+- **El nombre `error` es especial.** `emit('error', e)` sin un oyente de eventos lanza `e`.
+- **La limpieza forma parte del diseño.** Un oyente de eventos, temporizador o inmediato que queda pendiente mantiene vivo un proceso o provoca una fuga.
 
 Etiquetas: la llamada síncrona de `EventEmitter` y su orden, así como la ejecución de `setImmediate()` después de la operación actual, son comportamiento documentado de Node (**garantizado**). Consulta la [documentación de `events`](https://nodejs.org/api/events.html) de Node.js (en inglés). El orden de `setImmediate` frente a `setTimeout(fn, 0)` no está prometido en todas partes, así que el programa no depende de él.
 
 ### Haz esto en producción y te despiden
 
-- **Un escuchador de eventos por evento es una llamada a función con pasos extra.** Si solo una parte puede tener interés, llámala.
+- **Un oyente de eventos por evento es una llamada a función con pasos extra.** Si solo una parte puede tener interés, llámala.
 - **El orden es difícil de ver.** Un lector debe encontrar cada `emit` para saber qué sigue a qué.
 - **No hay contrapresión.** Un emisor sigue emitiendo. Este programa es seguro solo porque cada tarjeta espera a la anterior.
-- **Los escuchadores de eventos que cambian los escuchadores durante un `emit`** hacen difícil predecir el orden. Este programa elimina sus escuchadores solo al final.
+- **Los oyentes de eventos que cambian los oyentes durante un `emit`** hacen difícil predecir el orden. Este programa elimina sus oyentes solo al final.
 
 Usos legítimos: muchas partes pueden tener interés en una cosa (el `request` de un servidor, el `click` de una interfaz), el remitente no debe conocer a los destinatarios y el trabajo es de entrada y salida que no debería bloquear el hilo.
 
 ### Ahora rómpelo tú
 
-Consulta el [ejercicio B22](../exercises.md#b22-javascript-dirigido-por-eventos-predice-la-traza-y-luego-elimina-el-límite-verificado) y el capítulo [Eventos, retrollamadas y flujo de control reactivo](../informatica/10-eventos-retrollamadas-y-flujo-de-control-reactivo.md).
+Consulta el [ejercicio B22](../exercises.md#b22-javascript-dirigido-por-eventos-predice-la-traza-y-luego-quita-el-límite-verificado) y el capítulo [Eventos, retrollamadas y flujo de control reactivo](../informatica/10-eventos-retrollamadas-y-flujo-de-control-reactivo.md).
 
 <!-- BEGIN GENERATED program-flow:languages/javascript.md -->
 ## Cómo se ejecuta cada programa
@@ -175,7 +175,7 @@ flowchart TD
 
 **Qué muestra:** las tres cláusulas de un `for`, donde la condición es una expresión condicional que hace el trabajo final cuando es falsa. La única parte asíncrona es el pulso. Hasta que termina `for`, todo se ejecuta de forma síncrona en una sola pila de llamadas.
 
-**Por qué importa este mecanismo:** el programa tiene un bucle, una parada y una segunda fase, y la segunda fase existe solo porque un temporizador mantiene vivo el bucle de eventos. Sin una terminal no hay temporizador y Node termina en cuanto acaba `for`. Las otras dos entradas de Node se centran en esta planificación: [`javascript-weird`](../../src/javascript-weird/README.md) (clausuras) y [`javascript-events`](../../src/javascript-events/README.md) (escuchadores de eventos).
+**Por qué importa este mecanismo:** el programa tiene un bucle, una parada y una segunda fase, y la segunda fase existe solo porque un temporizador mantiene vivo el bucle de eventos. Sin una terminal no hay temporizador y Node termina en cuanto acaba `for`. Las otras dos entradas de Node se centran en esta planificación: [`javascript-weird`](../../src/javascript-weird/README.md) (clausuras) y [`javascript-events`](../../src/javascript-events/README.md) (oyentes de eventos).
 
 ### Flujo del programa de `javascript-events`
 
@@ -184,13 +184,13 @@ Desde [`javascript-events`](../../src/javascript-events/README.md) ([sección or
 ```mermaid
 sequenceDiagram
     accTitle: javascript-events: emit es una llamada, setImmediate es un turno posterior
-    accDescr: Un diagrama de secuencia. El módulo principal emite start. El escuchador de eventos de start abre la base de datos, inicia una transacción y guarda la ejecución. Después pide al bucle de eventos el evento generate para un turno posterior con setImmediate. La llamada a emit termina y la pila de llamadas queda vacía. En un turno posterior, el bucle de eventos emite generate. El escuchador de generate crea una tarjeta y emite card-created. El escuchador de card-created se ejecuta de inmediato dentro de la misma llamada y guarda la tarjeta en SQLite. Ese escuchador emite card-saved, cuyo escuchador actualiza el total e imprime la fila. Ese escuchador emite total-updated. Si el total no pasa de 40, el escuchador de total-updated pide al bucle de eventos el siguiente generate para un turno posterior y la pila se desenrolla. Si el total pasa de 40, emite finished, cuyo escuchador confirma la transacción, imprime y cierra. Un throw en cualquier escuchador emite failed, que revierte la transacción e informa una sola vez.
+    accDescr: Un diagrama de secuencia. El módulo principal emite start. El oyente de eventos de start abre la base de datos, inicia una transacción y guarda la ejecución. Después pide al bucle de eventos el evento generate para un turno posterior con setImmediate. La llamada a emit termina y la pila de llamadas queda vacía. En un turno posterior, el bucle de eventos emite generate. El oyente de generate crea una tarjeta y emite card-created. El oyente de card-created se ejecuta de inmediato dentro de la misma llamada y guarda la tarjeta en SQLite. Ese oyente emite card-saved, cuyo oyente actualiza el total e imprime la fila. Ese oyente emite total-updated. Si el total no pasa de 40, el oyente de total-updated pide al bucle de eventos el siguiente generate para un turno posterior y la pila se desenrolla. Si el total pasa de 40, emite finished, cuyo oyente confirma la transacción, imprime y cierra. Un throw en cualquier oyente emite failed, que revierte la transacción e informa una sola vez.
     participant M as Módulo principal
     participant E as EventEmitter
     participant Q as Cola del bucle de eventos
     participant D as SQLite
     M->>E: emitir start
-    E->>D: escuchador de eventos de start: BEGIN, guarda la ejecución
+    E->>D: oyente de eventos de start: BEGIN, guarda la ejecución
     E->>Q: setImmediate: generar, más tarde
     E-->>M: emit retorna: la pila está vacía
     loop un turno del bucle de eventos por cada tarjeta
@@ -206,7 +206,7 @@ sequenceDiagram
     end
 ```
 
-**Qué muestra:** dos tipos de flecha. Un `emit` es una llamada: el escuchador de eventos se ejecuta *dentro* de ella, encima del llamador, y `emit` solo regresa cuando el escuchador de eventos termina. Las flechas `setImmediate` son solicitudes: el siguiente `generate` espera en la cola del bucle de eventos hasta que la pila quede vacía. Cada tarjeta es un turno del bucle y cuatro emisiones se anidan dentro de ese turno. Una excepción lanzada en cualquier escuchador de eventos emite `failed`, que revierte, informa una sola vez y elimina todos los escuchadores de eventos.
+**Qué muestra:** dos tipos de flecha. Un `emit` es una llamada: el oyente de eventos se ejecuta *dentro* de ella, encima del llamador, y `emit` solo regresa cuando el oyente de eventos termina. Las flechas `setImmediate` son solicitudes: el siguiente `generate` espera en la cola del bucle de eventos hasta que la pila quede vacía. Cada tarjeta es un turno del bucle y cuatro emisiones se anidan dentro de ese turno. Una excepción lanzada en cualquier oyente de eventos emite `failed`, que revierte, informa una sola vez y elimina todos los oyentes de eventos.
 
 **Por qué importa este mecanismo:** el programa no tiene sentencias de bucle ni recursión. El ciclo es "total-updated le pide al bucle de eventos otro generate". Sin ese límite, los mismos eventos se anidarían un nivel más por cada tarjeta. La escritura en la base de datos termina dentro de `card-created`, antes de que el total cambie en `card-saved`.
 
@@ -236,7 +236,7 @@ sequenceDiagram
 
 **Qué muestra:** la demanda fluye *hacia arriba* por la canalización y las tarjetas fluyen *hacia abajo*. No se saca nada hasta que `toArray()` lo pide, y cada petición hace pasar una tarjeta por todo el recorrido: sacada, sellada, guardada. El bucle es el consumidor que vuelve a pedir. Una clausura es una función que conserva las variables del lugar donde se creó. Las tres clausuras (`cards`, `machine`, `hoursFrom`) forman aquí una sola columna, porque cada una es llamada por la anterior.
 
-**Por qué importa este mecanismo:** el estado vive en clausuras: el número del generador y el conteo, el total y la bandera de parada de la máquina. Nada más puede acceder a él. La regla de parada es una variable capturada, `over`, que se asigna en la misma llamada que crea la tarjeta que cruza. Compara [`javascript`](../../src/javascript/README.md), donde una sentencia `for` impulsa el mismo trabajo, y [`javascript-events`](../../src/javascript-events/README.md), donde lo hacen los escuchadores de eventos.
+**Por qué importa este mecanismo:** el estado vive en clausuras: el número del generador y el conteo, el total y la bandera de parada de la máquina. Nada más puede acceder a él. La regla de parada es una variable capturada, `over`, que se asigna en la misma llamada que crea la tarjeta que cruza. Compara [`javascript`](../../src/javascript/README.md), donde una sentencia `for` impulsa el mismo trabajo, y [`javascript-events`](../../src/javascript-events/README.md), donde lo hacen los oyentes de eventos.
 <!-- END GENERATED program-flow:languages/javascript.md -->
 
 ## La informática detrás de esta página

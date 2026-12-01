@@ -8,7 +8,7 @@ msgstr "// Demuestra las restricciones de esta entrada solo con el texto fuente:
 
 msgctxt "L2"
 msgid "// process or vm module, the start-up is ONE emit, every event of the contract has a listener, and the only way to the next"
-msgstr "// ningún módulo de procesos ni vm, el arranque es UN solo emit, cada evento del contrato tiene un escuchador, y la única vía a la siguiente"
+msgstr "// ningún módulo de procesos ni vm, el arranque es UN solo emit, cada evento del contrato tiene un oyente, y la única vía a la siguiente"
 
 msgctxt "L3"
 msgid "// card is through the scheduler (never an emit that calls itself)."
@@ -20,7 +20,7 @@ msgstr "// El arranque es una sola sentencia, y es un solo emit."
 
 msgctxt "L48"
 msgid "// Every event of the contract has a listener, and nothing else is listened to."
-msgstr "// Cada evento del contrato tiene un escuchador, y no se escucha nada más."
+msgstr "// Cada evento del contrato tiene un oyente, y no se escucha nada más."
 
 msgctxt "L53"
 msgid "// The next card is only ever asked for through `later`, which goes through the scheduler. An emit of 'generate' would be a recursion."

@@ -317,7 +317,7 @@ msgstr "⟦SEP_0003⟧ ⟦CODE_0001⟧, error de tamaño ⟦SEP_0004⟧ la suma 
 #: lessons/study-guides/concepts/effects-errors-and-commitment.md:98
 msgctxt "s-26a51f9fa088-0059"
 msgid "⟦SEP_0004⟧ ⟦CODE_0001⟧, a listener throws ⟦SEP_0005⟧ an uncommitted insert: ⟦CODE_0002⟧ once ⟦SEP_0006⟧ rows already printed ⟦SEP_0007⟧ ⟦CODE_0003⟧ and exit 1 ⟦SEP_0008⟧"
-msgstr "⟦SEP_0004⟧ ⟦CODE_0001⟧, un escuchador de eventos lanza una excepción ⟦SEP_0005⟧ una inserción sin confirmar: ⟦CODE_0002⟧ una vez ⟦SEP_0006⟧ filas ya impresas ⟦SEP_0007⟧ ⟦CODE_0003⟧ y estado de salida 1 ⟦SEP_0008⟧"
+msgstr "⟦SEP_0004⟧ ⟦CODE_0001⟧, un oyente de eventos (*listener*) lanza una excepción ⟦SEP_0005⟧ una inserción sin confirmar: ⟦CODE_0002⟧ una vez ⟦SEP_0006⟧ filas ya impresas ⟦SEP_0007⟧ ⟦CODE_0003⟧ y estado de salida 1 ⟦SEP_0008⟧"
 
 #: lessons/study-guides/concepts/effects-errors-and-commitment.md:100
 msgctxt "s-2426b7a216db-0060"

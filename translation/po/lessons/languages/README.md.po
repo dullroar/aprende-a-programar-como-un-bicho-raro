@@ -70,7 +70,7 @@ msgstr "⟦SEP_0004⟧ [Haskell](⟦DEST_0001⟧) ⟦SEP_0005⟧ ⟦CODE_0002⟧
 #: lessons/languages/README.md:16
 msgctxt "s-e246f6c8333e-0012"
 msgid "⟦SEP_0009⟧ [JavaScript](⟦DEST_0001⟧) ⟦SEP_0010⟧ ⟦CODE_0002⟧, ⟦CODE_0003⟧, ⟦CODE_0004⟧ ⟦SEP_0011⟧ The original's bodiless ⟦CODE_0005⟧ in Node.js; no loop at all, in two ways: closures remember the state and a lazy iterator pulls the cards, or ten listeners on an ⟦CODE_0006⟧ emit the next step to each other ⟦SEP_0012⟧ Evaluation order, closures, iterators and demand, why ⟦CODE_0007⟧ cannot stop, synchronous ⟦CODE_0008⟧ versus the event loop ⟦SEP_0013⟧"
-msgstr "⟦SEP_0009⟧ [JavaScript](⟦DEST_0001⟧) ⟦SEP_0010⟧ ⟦CODE_0002⟧, ⟦CODE_0003⟧, ⟦CODE_0004⟧ ⟦SEP_0011⟧ El ⟦CODE_0005⟧ sin cuerpo del original en Node.js; ningún bucle, de dos maneras: las clausuras recuerdan el estado y un iterador perezoso tira de las tarjetas, o diez escuchadores de eventos en un ⟦CODE_0006⟧ se emiten el paso siguiente unos a otros ⟦SEP_0012⟧ Orden de evaluación, clausuras, iteradores y demanda, por qué ⟦CODE_0007⟧ no puede detenerse, ⟦CODE_0008⟧ síncrono frente al bucle de eventos ⟦SEP_0013⟧"
+msgstr "⟦SEP_0009⟧ [JavaScript](⟦DEST_0001⟧) ⟦SEP_0010⟧ ⟦CODE_0002⟧, ⟦CODE_0003⟧, ⟦CODE_0004⟧ ⟦SEP_0011⟧ El ⟦CODE_0005⟧ sin cuerpo del original en Node.js; ningún bucle, de dos maneras: las clausuras recuerdan el estado y un iterador perezoso tira de las tarjetas, o diez oyentes de eventos (*listener*) en un ⟦CODE_0006⟧ se emiten el paso siguiente unos a otros ⟦SEP_0012⟧ Orden de evaluación, clausuras, iteradores y demanda, por qué ⟦CODE_0007⟧ no puede detenerse, ⟦CODE_0008⟧ síncrono frente al bucle de eventos ⟦SEP_0013⟧"
 
 #: lessons/languages/README.md:17
 msgctxt "s-ea9288c04b3b-0013"

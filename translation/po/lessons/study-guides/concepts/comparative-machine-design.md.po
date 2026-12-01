@@ -352,7 +352,7 @@ msgstr "⟦SEP_0003⟧ ⟦CODE_0001⟧ ⟦SEP_0004⟧ tres clausuras ⟦SEP_0005
 #: lessons/study-guides/concepts/comparative-machine-design.md:116
 msgctxt "s-728015e9a48b-0066"
 msgid "⟦SEP_0003⟧ ⟦CODE_0001⟧ ⟦SEP_0004⟧ listeners on an emitter ⟦SEP_0005⟧ object ⟦CODE_0002⟧ and the registrations ⟦SEP_0006⟧ events, one turn per card ⟦SEP_0007⟧"
-msgstr "⟦SEP_0003⟧ ⟦CODE_0001⟧ ⟦SEP_0004⟧ escuchadores de eventos en un emisor ⟦SEP_0005⟧ el objeto ⟦CODE_0002⟧ y los registros ⟦SEP_0006⟧ eventos, un turno por tarjeta ⟦SEP_0007⟧"
+msgstr "⟦SEP_0003⟧ ⟦CODE_0001⟧ ⟦SEP_0004⟧ oyentes de eventos (*listener*) en un emisor ⟦SEP_0005⟧ el objeto ⟦CODE_0002⟧ y los registros ⟦SEP_0006⟧ eventos, un turno por tarjeta ⟦SEP_0007⟧"
 
 #: lessons/study-guides/concepts/comparative-machine-design.md:117
 msgctxt "s-f482ce8276e9-0067"
@@ -447,7 +447,7 @@ msgstr "⟦SEP_0004⟧ ⟦CODE_0001⟧ ⟦SEP_0005⟧ la petición del consumido
 #: lessons/study-guides/concepts/comparative-machine-design.md:137
 msgctxt "s-491cb382feaf-0085"
 msgid "⟦SEP_0007⟧ ⟦CODE_0001⟧ ⟦SEP_0008⟧ ⟦CODE_0002⟧ and ⟦CODE_0003⟧ ⟦SEP_0009⟧ ⟦CODE_0004⟧ in a listener ⟦SEP_0010⟧ ⟦CODE_0005⟧ in ⟦CODE_0006⟧ ⟦SEP_0011⟧ scratch script logging every emit and turn ⟦SEP_0012⟧"
-msgstr "⟦SEP_0007⟧ ⟦CODE_0001⟧ ⟦SEP_0008⟧ ⟦CODE_0002⟧ y ⟦CODE_0003⟧ ⟦SEP_0009⟧ ⟦CODE_0004⟧ en un escuchador de eventos ⟦SEP_0010⟧ ⟦CODE_0005⟧ en ⟦CODE_0006⟧ ⟦SEP_0011⟧ script de prueba que registra cada emisión y cada turno ⟦SEP_0012⟧"
+msgstr "⟦SEP_0007⟧ ⟦CODE_0001⟧ ⟦SEP_0008⟧ ⟦CODE_0002⟧ y ⟦CODE_0003⟧ ⟦SEP_0009⟧ ⟦CODE_0004⟧ en un oyente de eventos ⟦SEP_0010⟧ ⟦CODE_0005⟧ en ⟦CODE_0006⟧ ⟦SEP_0011⟧ script de prueba que registra cada emisión y cada turno ⟦SEP_0012⟧"
 
 #: lessons/study-guides/concepts/comparative-machine-design.md:138
 msgctxt "s-1c00221cdaab-0086"

@@ -120,7 +120,7 @@ msgstr "⟦SEP_0003⟧ ⟦MACRO_0001⟧ ⟦SEP_0004⟧ Variables capturadas por 
 #: lessons/cs-source/chapters/09-comparative-case-studies.md:35
 msgctxt "s-e212610d71d7-0022"
 msgid "⟦SEP_0004⟧ ⟦MACRO_0001⟧ ⟦SEP_0005⟧ One object that only the listeners of an ⟦CODE_0002⟧ touch ⟦SEP_0006⟧ An event, then the scheduler: each listener emits the next event, and ⟦CODE_0003⟧ gives the event loop a turn between cards ⟦SEP_0007⟧"
-msgstr "⟦SEP_0004⟧ ⟦MACRO_0001⟧ ⟦SEP_0005⟧ Un objeto al que solo acceden los escuchadores de eventos de un ⟦CODE_0002⟧ ⟦SEP_0006⟧ Un evento y luego el planificador: cada escuchador de eventos emite el siguiente evento y ⟦CODE_0003⟧ da un turno al bucle de eventos entre tarjetas ⟦SEP_0007⟧"
+msgstr "⟦SEP_0004⟧ ⟦MACRO_0001⟧ ⟦SEP_0005⟧ Un objeto al que solo acceden los oyentes de eventos (*listener*) de un ⟦CODE_0002⟧ ⟦SEP_0006⟧ Un evento y luego el planificador: cada oyente de eventos emite el siguiente evento y ⟦CODE_0003⟧ da un turno al bucle de eventos entre tarjetas ⟦SEP_0007⟧"
 
 #: lessons/cs-source/chapters/09-comparative-case-studies.md:37
 msgctxt "s-283ffa56f970-0023"

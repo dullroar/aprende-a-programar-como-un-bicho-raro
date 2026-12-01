@@ -72,11 +72,11 @@ Usa esta hoja de trabajo para cada entrada. Las cinco respuestas de la primera c
 flowchart TB
     accTitle: Una máquina combina un estado y una regla para el siguiente estado. Puede prescindir de un procesador
     accDescr: Diagrama de un sistema de transición. El estado s se representa con bits, una pila, texto, rutas u otros valores. Pasa al estado s prima mediante un paso permitido: la regla de transición. Si hay una entrada de datos o un evento, alimenta el paso. El paso puede producir un efecto o un resultado observable. Un marco alrededor de ambos estados indica que el invariante se cumple tanto en s como en s prima.
-    subgraph INV["El invariante I se cumple en s y en s′"]
+    subgraph INV["Invariante I en s y en s′"]
         S["Estado s: bits, pila, texto, rutas, ..."] --> T(["Paso permitido: regla de transición"]) --> S2["Estado s′"]
     end
     IN["Entrada de datos o evento (si hay)"] -.-> T
-    T -.-> OUT["Efecto o resultado observable (si hay)"]
+    T -.-> OUT["Efecto o salida observable (si hay)"]
 ```
 
 La imagen del libro de una máquina: un estado, un paso permitido y un invariante que se cumple a través de él. Cada fila de la tabla anterior es una manera de llenar los recuadros.
@@ -118,7 +118,7 @@ Un lenguaje puede ocultarte el estado de control de dos maneras. Puede guardarlo
 | [B1. COBOL: predice y luego rompe ALTER](../../exercises.md#b1-cobol-predice-y-luego-rompe-alter-verificado) | Empieza el margen en 49. ¿Dónde se detiene la ejecución? | Por encima de 50. Un número de los datos codifica la regla, y la comprobación propia de la entrada falla porque tiene el 40 fijo en el código. |
 | [B3. Forth: mueve el ancla](../../exercises.md#b3-forth-mueve-el-ancla-verificado) | Escribe `>in @ 0 0 step rewind?` (estado después del ancla). | No se detiene: el estado se vuelve a crear en cada pasada. El *orden* del estado y del ancla forma parte del programa. |
 | [B4. Make: quita la operación sin efecto y sobrescribe el reloj](../../exercises.md#b4-make-quita-la-operación-sin-efecto-y-sobrescribe-el-reloj-verificado) | Borra `@:`. | `entries=0`: no se ejecutó ningún comando, así que ningún archivo se "rehízo" y Make nunca se reinició. |
-| [B5. CMake: muta el literal](../../exercises.md#b5-cmake-muta-el-literal-verificado) | Acorta el literal de 41 `x`. | La regla de parada se mueve, porque el literal *es* la regla. |
+| [B5. CMake: modifica el literal](../../exercises.md#b5-cmake-modifica-el-literal-verificado) | Acorta el literal de 41 `x`. | La regla de parada se mueve, porque el literal *es* la regla. |
 | [B19. Ex: mueve el límite en la cinta y corta el bucle](../../exercises.md#b19-ex-mueve-el-límite-en-la-cinta-y-corta-el-bucle-verificado) | Quita `\|@n`. | Una tarjeta. Nada vuelve a ejecutar el registro, así que el programa nunca se reinicia solo. |
 | [C3. Un bucle cuyo estado no es una variable](../../exercises.md#c3-un-bucle-cuyo-estado-no-es-una-variable-verificado) | En awk, sin ninguna palabra clave de bucle, imprime de 1 a N para una N que elige quien llama. ¿Dónde puede vivir el estado? | En la entrada de datos: los datos de *quien llama* son el contador. |
 

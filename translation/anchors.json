@@ -749,8 +749,8 @@
     {
      "en": "B2. Haskell: break the laziness",
      "en_id": "b2-haskell-break-the-laziness",
-     "es": "B2. Haskell: rompe la evaluación perezosa",
-     "es_id": "b2-haskell-rompe-la-evaluación-perezosa",
+     "es": "B2. Haskell: rompe la pereza",
+     "es_id": "b2-haskell-rompe-la-pereza",
      "level": 2,
      "line": 46
     },
@@ -781,8 +781,8 @@
     {
      "en": "B6. APL: the off-by-one rewrite",
      "en_id": "b6-apl-the-off-by-one-rewrite",
-     "es": "B6. APL: la reescritura con error de uno",
-     "es_id": "b6-apl-la-reescritura-con-error-de-uno",
+     "es": "B6. APL: la reescritura del error por uno",
+     "es_id": "b6-apl-la-reescritura-del-error-por-uno",
      "level": 2,
      "line": 88
     },
@@ -821,8 +821,8 @@
     {
      "en": "B11. m4: quote the recursion",
      "en_id": "b11-m4-quote-the-recursion",
-     "es": "B11. m4: entrecomilla la recursión",
-     "es_id": "b11-m4-entrecomilla-la-recursión",
+     "es": "B11. m4: cita la recursión",
+     "es_id": "b11-m4-cita-la-recursión",
      "level": 2,
      "line": 178
     },
@@ -901,8 +901,8 @@
     {
      "en": "B21. JavaScript, weirder: move the stop rule in a closure and watch the demand",
      "en_id": "b21-javascript-weirder-move-the-stop-rule-in-a-closure-and-watch-the-demand",
-     "es": "B21. JavaScript, más raro: mueve la regla de parada en una clausura y observa la demanda",
-     "es_id": "b21-javascript-más-raro-mueve-la-regla-de-parada-en-una-clausura-y-observa-la-demanda",
+     "es": "B21. JavaScript, más raro: mueve la regla de parada a una clausura y observa la demanda",
+     "es_id": "b21-javascript-más-raro-mueve-la-regla-de-parada-a-una-clausura-y-observa-la-demanda",
      "level": 2,
      "line": 300
     },
@@ -992,7 +992,7 @@
     "answer-key": "solucionario",
     "b1-cobol-predict-then-break-alter": "b1-cobol-predice-y-luego-rompe-alter",
     "b10-lisp-swap-the-method-combination": "b10-lisp-cambia-la-combinación-de-métodos",
-    "b11-m4-quote-the-recursion": "b11-m4-entrecomilla-la-recursión",
+    "b11-m4-quote-the-recursion": "b11-m4-cita-la-recursión",
     "b12-tcl-edit-the-program-in-the-database": "b12-tcl-edita-el-programa-en-la-base-de-datos",
     "b13-awk-the-missing-rt": "b13-awk-el-rt-que-falta",
     "b14-find-rig-the-dice": "b14-find-manipula-los-dados",
@@ -1001,14 +1001,14 @@
     "b17-tar-weirder-predict-the-clock": "b17-tar-más-raro-predice-el-reloj",
     "b18-ed-move-the-stop-rule-and-break-the-cleanup": "b18-ed-mueve-la-regla-de-parada-y-rompe-la-limpieza",
     "b19-ex-move-the-limit-on-the-tape-and-cut-the-loop": "b19-ex-mueve-el-límite-en-la-cinta-y-corta-el-bucle",
-    "b2-haskell-break-the-laziness": "b2-haskell-rompe-la-evaluación-perezosa",
+    "b2-haskell-break-the-laziness": "b2-haskell-rompe-la-pereza",
     "b20-javascript-read-the-clauses-move-the-limit-and-fail-the-structure-check": "b20-javascript-lee-las-cláusulas-mueve-el-límite-y-haz-fallar-la-comprobación-de-estructura",
-    "b21-javascript-weirder-move-the-stop-rule-in-a-closure-and-watch-the-demand": "b21-javascript-más-raro-mueve-la-regla-de-parada-en-una-clausura-y-observa-la-demanda",
+    "b21-javascript-weirder-move-the-stop-rule-in-a-closure-and-watch-the-demand": "b21-javascript-más-raro-mueve-la-regla-de-parada-a-una-clausura-y-observa-la-demanda",
     "b22-javascript-event-driven-predict-the-trace-then-remove-the-boundary": "b22-javascript-dirigido-por-eventos-predice-la-traza-y-luego-quita-el-límite",
     "b3-forth-move-the-anchor": "b3-forth-mueve-el-ancla",
     "b4-make-remove-the-no-op-and-override-the-clock": "b4-make-quita-la-operación-sin-efecto-y-sobrescribe-el-reloj",
     "b5-cmake-mutate-the-literal": "b5-cmake-modifica-el-literal",
-    "b6-apl-the-off-by-one-rewrite": "b6-apl-la-reescritura-con-error-de-uno",
+    "b6-apl-the-off-by-one-rewrite": "b6-apl-la-reescritura-del-error-por-uno",
     "b7-linq-enumerate-twice": "b7-linq-enumera-dos-veces",
     "b8-regex-what-survives-a-failed-match": "b8-regex-qué-sobrevive-a-una-coincidencia-fallida",
     "b9-sed-watch-a-computation": "b9-sed-observa-un-cálculo",
@@ -3159,8 +3159,8 @@
     {
      "en": "B5. CMake: mutate the literal (verified)",
      "en_id": "b5-cmake-mutate-the-literal-verified",
-     "es": "B5. CMake: muta el literal (verificado)",
-     "es_id": "b5-cmake-muta-el-literal-verificado",
+     "es": "B5. CMake: modifica el literal (verificado)",
+     "es_id": "b5-cmake-modifica-el-literal-verificado",
      "level": 3,
      "line": 117
     },
@@ -3239,8 +3239,8 @@
     {
      "en": "B15. GNU find: move the stop rule, read the profile (verified)",
      "en_id": "b15-gnu-find-move-the-stop-rule-read-the-profile-verified",
-     "es": "B15. GNU find: mueve la regla de parada, lee el perfil (verificado)",
-     "es_id": "b15-gnu-find-mueve-la-regla-de-parada-lee-el-perfil-verificado",
+     "es": "B15. GNU find: mueve la regla de parada y lee el perfil (verificado)",
+     "es_id": "b15-gnu-find-mueve-la-regla-de-parada-y-lee-el-perfil-verificado",
      "level": 3,
      "line": 266
     },
@@ -3287,16 +3287,16 @@
     {
      "en": "B21. JavaScript, weirder: move the stop rule in a closure and watch the demand (verified)",
      "en_id": "b21-javascript-weirder-move-the-stop-rule-in-a-closure-and-watch-the-demand-verified",
-     "es": "B21. JavaScript, más raro: mueve la regla de parada a una clausura (*closure*) y observa la demanda (verificado)",
-     "es_id": "b21-javascript-más-raro-mueve-la-regla-de-parada-a-una-clausura-closure-y-observa-la-demanda-verificado",
+     "es": "B21. JavaScript, más raro: mueve la regla de parada a una clausura y observa la demanda (verificado)",
+     "es_id": "b21-javascript-más-raro-mueve-la-regla-de-parada-a-una-clausura-y-observa-la-demanda-verificado",
      "level": 3,
      "line": 362
     },
     {
      "en": "B22. JavaScript, event-driven: predict the trace, then remove the boundary (verified)",
      "en_id": "b22-javascript-event-driven-predict-the-trace-then-remove-the-boundary-verified",
-     "es": "B22. JavaScript, dirigido por eventos: predice la traza y luego elimina el límite (verificado)",
-     "es_id": "b22-javascript-dirigido-por-eventos-predice-la-traza-y-luego-elimina-el-límite-verificado",
+     "es": "B22. JavaScript, dirigido por eventos: predice la traza y luego quita el límite (verificado)",
+     "es_id": "b22-javascript-dirigido-por-eventos-predice-la-traza-y-luego-quita-el-límite-verificado",
      "level": 3,
      "line": 387
     },
@@ -3359,8 +3359,8 @@
     {
      "en": "E2. Change the XAML interpreter's seed",
      "en_id": "e2-change-the-xaml-interpreters-seed",
-     "es": "E2. Cambia la semilla del intérprete XAML",
-     "es_id": "e2-cambia-la-semilla-del-intérprete-xaml",
+     "es": "E2. Cambia la semilla del intérprete de XAML",
+     "es_id": "e2-cambia-la-semilla-del-intérprete-de-xaml",
      "level": 3,
      "line": 510
     },
@@ -3407,18 +3407,18 @@
     "b12-tcl-edit-the-program-in-the-database-verified": "b12-tcl-edita-el-programa-en-la-base-de-datos-verificado",
     "b13-awk-the-missing-rt-verified": "b13-awk-el-rt-que-falta-verificado",
     "b14-find-rig-the-dice-verified": "b14-find-manipula-los-dados-verificado",
-    "b15-gnu-find-move-the-stop-rule-read-the-profile-verified": "b15-gnu-find-mueve-la-regla-de-parada-lee-el-perfil-verificado",
+    "b15-gnu-find-move-the-stop-rule-read-the-profile-verified": "b15-gnu-find-mueve-la-regla-de-parada-y-lee-el-perfil-verificado",
     "b16-tar-read-the-program-then-run-it-verified": "b16-tar-lee-el-programa-y-luego-ejecútalo-verificado",
     "b17-tar-weirder-predict-the-clock-verified": "b17-tar-más-raro-predice-el-reloj-verificado",
     "b18-ed-move-the-stop-rule-and-break-the-cleanup-verified": "b18-ed-mueve-la-regla-de-parada-y-rompe-la-limpieza-verificado",
     "b19-ex-move-the-limit-on-the-tape-and-cut-the-loop-verified": "b19-ex-mueve-el-límite-en-la-cinta-y-corta-el-bucle-verificado",
     "b2-haskell-break-the-laziness-verified": "b2-haskell-rompe-la-pereza-verificado",
     "b20-javascript-read-the-clauses-move-the-limit-and-fail-the-structure-check-verified": "b20-javascript-lee-las-cláusulas-mueve-el-límite-y-haz-fallar-la-comprobación-de-estructura-verificado",
-    "b21-javascript-weirder-move-the-stop-rule-in-a-closure-and-watch-the-demand-verified": "b21-javascript-más-raro-mueve-la-regla-de-parada-a-una-clausura-closure-y-observa-la-demanda-verificado",
-    "b22-javascript-event-driven-predict-the-trace-then-remove-the-boundary-verified": "b22-javascript-dirigido-por-eventos-predice-la-traza-y-luego-elimina-el-límite-verificado",
+    "b21-javascript-weirder-move-the-stop-rule-in-a-closure-and-watch-the-demand-verified": "b21-javascript-más-raro-mueve-la-regla-de-parada-a-una-clausura-y-observa-la-demanda-verificado",
+    "b22-javascript-event-driven-predict-the-trace-then-remove-the-boundary-verified": "b22-javascript-dirigido-por-eventos-predice-la-traza-y-luego-quita-el-límite-verificado",
     "b3-forth-move-the-anchor-verified": "b3-forth-mueve-el-ancla-verificado",
     "b4-make-remove-the-no-op-and-override-the-clock-verified": "b4-make-quita-la-operación-sin-efecto-y-sobrescribe-el-reloj-verificado",
-    "b5-cmake-mutate-the-literal-verified": "b5-cmake-muta-el-literal-verificado",
+    "b5-cmake-mutate-the-literal-verified": "b5-cmake-modifica-el-literal-verificado",
     "b6-apl-the-off-by-one-rewrite-verified": "b6-apl-la-reescritura-del-error-por-uno-verificada",
     "b7-linq-enumerate-twice-verified": "b7-linq-enumera-dos-veces-verificado",
     "b8-regex-what-survives-a-failed-match-verified": "b8-regex-qué-sobrevive-a-una-coincidencia-fallida-verificado",
@@ -3430,7 +3430,7 @@
     "d-port-the-challenge-verified-reference-answer-in-awk": "d-adapta-el-reto-verificado-respuesta-de-referencia-en-awk",
     "e-windows-sandbox-track-verified-on-windows-11-pro": "e-pista-de-windows-sandbox-verificada-en-windows-11-pro",
     "e1-run-and-read-the-evidence": "e1-ejecuta-y-lee-la-evidencia",
-    "e2-change-the-xaml-interpreters-seed": "e2-cambia-la-semilla-del-intérprete-xaml",
+    "e2-change-the-xaml-interpreters-seed": "e2-cambia-la-semilla-del-intérprete-de-xaml",
     "exercises": "ejercicios",
     "f-prove-a-readme-claim-verified": "f-demuestra-una-afirmación-del-readme-verificada",
     "f1-test-a-claim-of-your-choice": "f1-prueba-una-afirmación-de-tu-elección",
@@ -5082,8 +5082,8 @@
     {
      "en": "Listeners all the way down",
      "en_id": "listeners-all-the-way-down",
-     "es": "Escuchadores de eventos hasta el fondo",
-     "es_id": "escuchadores-de-eventos-hasta-el-fondo",
+     "es": "Oyentes de eventos hasta el fondo",
+     "es_id": "oyentes-de-eventos-hasta-el-fondo",
      "level": 2,
      "line": 109
     },
@@ -5182,7 +5182,7 @@
     "how-the-hell-does-that-work-1": "cómo-demonios-funciona-eso-1",
     "how-the-hell-does-that-work-2": "cómo-demonios-funciona-eso-2",
     "javascript": "javascript",
-    "listeners-all-the-way-down": "escuchadores-de-eventos-hasta-el-fondo",
+    "listeners-all-the-way-down": "oyentes-de-eventos-hasta-el-fondo",
     "now-break-it-yourself": "ahora-rómpelo-tú",
     "now-break-it-yourself-1": "ahora-rómpelo-tú-1",
     "now-break-it-yourself-2": "ahora-rómpelo-tú-2",
@@ -11004,8 +11004,8 @@
     {
      "en": "JavaScript, event-driven: one line of work, an entire program in the listeners",
      "en_id": "javascript-event-driven-one-line-of-work-an-entire-program-in-the-listeners",
-     "es": "JavaScript, orientado a eventos: una línea de trabajo, un programa entero en los escuchadores de eventos",
-     "es_id": "javascript-orientado-a-eventos-una-línea-de-trabajo-un-programa-entero-en-los-escuchadores-de-eventos",
+     "es": "JavaScript, orientado a eventos: una línea de trabajo, un programa entero en los oyentes de eventos",
+     "es_id": "javascript-orientado-a-eventos-una-línea-de-trabajo-un-programa-entero-en-los-oyentes-de-eventos",
      "level": 1,
      "line": 16
     },
@@ -11068,8 +11068,8 @@
     {
      "en": "When a listener throws",
      "en_id": "when-a-listener-throws",
-     "es": "Cuando un escuchador de eventos lanza una excepción",
-     "es_id": "cuando-un-escuchador-de-eventos-lanza-una-excepción",
+     "es": "Cuando un oyente de eventos lanza una excepción",
+     "es_id": "cuando-un-oyente-de-eventos-lanza-una-excepción",
      "level": 3,
      "line": 143
     },
@@ -11133,7 +11133,7 @@
    "map": {
     "gotchas-worth-knowing": "trampas-que-conviene-conocer",
     "how-the-stunt-works": "cómo-funciona-el-truco",
-    "javascript-event-driven-one-line-of-work-an-entire-program-in-the-listeners": "javascript-orientado-a-eventos-una-línea-de-trabajo-un-programa-entero-en-los-escuchadores-de-eventos",
+    "javascript-event-driven-one-line-of-work-an-entire-program-in-the-listeners": "javascript-orientado-a-eventos-una-línea-de-trabajo-un-programa-entero-en-los-oyentes-de-eventos",
     "no-leftovers": "sin-restos",
     "program-flow": "flujo-del-programa",
     "run-it": "ejecútalo",
@@ -11143,7 +11143,7 @@
     "the-world-is-an-argument": "el-mundo-es-un-argumento",
     "two-kinds-of-then": "dos-tipos-de-luego",
     "what-checksh-enforces": "qué-impone-checksh",
-    "when-a-listener-throws": "cuando-un-escuchador-de-eventos-lanza-una-excepción",
+    "when-a-listener-throws": "cuando-un-oyente-de-eventos-lanza-una-excepción",
     "when-you-should-not-do-this": "cuándo-no-debes-hacer-esto",
     "where-does-the-program-live-and-what-makes-the-next-step-run": "dónde-vive-el-programa-y-qué-hace-que-se-ejecute-el-siguiente-paso",
     "why-this-is-weird": "por-qué-es-raro"

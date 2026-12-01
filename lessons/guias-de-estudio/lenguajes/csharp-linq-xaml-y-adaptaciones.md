@@ -88,7 +88,7 @@ flowchart TD
     subgraph E["Evaluación inmediata"]
         A["Aggregate: acumula días y rechaza lo que pasa de 40 h"] --> B["SaveChanges: guarda las entidades"]
     end
-    subgraph D["Ejecución diferida: espera al Aggregate final"]
+    subgraph D["Diferida"]
         C["Repeat 1 y SelectMany: EF Core y AsEnumerable"] --> F["Aggregate: reduce las filas a un informe"]
         F --> G["Select: construye y muestra la ventana WPF"]
         G --> H["Select: inicia el pulso y llama a Application.Run"]
@@ -200,11 +200,11 @@ Las adaptaciones muestran que el "bucle sin cuerpo" es una *forma*, no una carac
 
 | Ejercicio | Predice primero | Qué muestra la evidencia |
 | --- | --- | --- |
-| [B7. LINQ: enumerar dos veces](../../exercises.md#b7-linq-enumera-dos-veces-verificado) | ¿Cuántas líneas `effect` hay después de (a) declarar `q`, (b) un `q.Sum()`, (c) `Sum` y `ToList`, (d) `ToList` y luego `Sum` sobre la lista? | 0, 3, 6, 3. `Select` es diferido y cada enumeración lo vuelve a ejecutar. También se verificó en esta guía. |
+| [B7. LINQ: enumera dos veces](../../exercises.md#b7-linq-enumera-dos-veces-verificado) | ¿Cuántas líneas `effect` hay después de (a) declarar `q`, (b) un `q.Sum()`, (c) `Sum` y `ToList`, (d) `ToList` y luego `Sum` sobre la lista? | 0, 3, 6, 3. `Select` es diferido y cada enumeración lo vuelve a ejecutar. También se verificó en esta guía. |
 | B7, la semilla | ¿Cuáles son las cinco horas para la semilla 42? | `16 11 11 15 11`. Un `Random` con semilla da las mismas tarjetas en cada ejecución, y por eso un archivo `.xaml` con la semilla 42 es reproducible. |
 | B7, el operador de evaluación inmediata | ¿Qué operador de `LinqChallenge1` es de evaluación inmediata y fuerza las etapas diferidas que le siguen? | `Aggregate`. |
 | [E1. Ejecuta y lee la evidencia](../../exercises.md#e1-ejecuta-y-lee-la-evidencia) (Windows) | ¿Las filas de qué entrada dan un total de exactamente 40 porque los datos son fijos? | `LinqChallenge1`. `xaml` es la aleatoria. |
-| [E2. Cambia la semilla del intérprete de XAML](../../exercises.md#e2-cambia-la-semilla-del-intérprete-xaml) (Windows) | Cambia `42` por `7` en `strict.xaml`. ¿Cambian las horas? | Sí, y la misma secuencia en cada ejecución con la misma semilla. El bucle se desenrolló cuatro veces porque XAML no tiene bucle. No se agregó una quinta pasada, así que `xaml` es la única entrada que no puede repartir una quinta tarjeta. Los portadores `x:Array` hacen el papel de variables. |
+| [E2. Cambia la semilla del intérprete de XAML](../../exercises.md#e2-cambia-la-semilla-del-intérprete-de-xaml) (Windows) | Cambia `42` por `7` en `strict.xaml`. ¿Cambian las horas? | Sí, y la misma secuencia en cada ejecución con la misma semilla. El bucle se desenrolló cuatro veces porque XAML no tiene bucle. No se agregó una quinta pasada, así que `xaml` es la única entrada que no puede repartir una quinta tarjeta. Los portadores `x:Array` hacen el papel de variables. |
 | [C1. Lo raro junto a lo aburrido](../../exercises.md#c1-lo-raro-junto-a-lo-aburrido-verificado) | Compara `ModernChallenge1` con un bucle ordinario de C#. | Mismo contrato de salida; el original expone su estado en un único objeto anónimo. |
 
 ## Modos de fallo, costos y límites

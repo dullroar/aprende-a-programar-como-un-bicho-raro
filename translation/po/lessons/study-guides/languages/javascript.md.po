@@ -20,7 +20,7 @@ msgstr "Para qué sirve esta guía"
 #: lessons/study-guides/languages/javascript.md:5
 msgctxt "s-400e3c8ca9de-0002"
 msgid "This guide reads three Node.js programs that solve the same challenge in three different control styles: [⟦CODE_0001⟧](⟦DEST_0002⟧), one bodiless ⟦CODE_0003⟧ statement whose three clauses do everything; [⟦CODE_0004⟧](⟦DEST_0005⟧), three closures and a lazy iterator with no loop statement; and [⟦CODE_0006⟧](⟦DEST_0007⟧), ten listeners on one ⟦CODE_0008⟧. The question is: **who owns the next step: the loop header, the consumer that pulls or the event loop?**"
-msgstr "Esta guía lee tres programas de Node.js que resuelven el mismo reto con tres estilos de control distintos. [⟦CODE_0001⟧](⟦DEST_0002⟧): una sola sentencia ⟦CODE_0003⟧ sin cuerpo, cuyas tres cláusulas lo hacen todo. [⟦CODE_0004⟧](⟦DEST_0005⟧): tres clausuras (*closures*) y un iterador perezoso, sin ninguna sentencia de bucle. [⟦CODE_0006⟧](⟦DEST_0007⟧): diez escuchadores de eventos sobre un mismo ⟦CODE_0008⟧. La pregunta es: **¿quién es dueño del paso siguiente: el encabezado del bucle, el consumidor que demanda o el bucle de eventos?**"
+msgstr "Esta guía lee tres programas de Node.js que resuelven el mismo reto con tres estilos de control distintos. [⟦CODE_0001⟧](⟦DEST_0002⟧): una sola sentencia ⟦CODE_0003⟧ sin cuerpo, cuyas tres cláusulas lo hacen todo. [⟦CODE_0004⟧](⟦DEST_0005⟧): tres clausuras (*closures*) y un iterador perezoso, sin ninguna sentencia de bucle. [⟦CODE_0006⟧](⟦DEST_0007⟧): diez oyentes de eventos (*listener*) sobre un mismo ⟦CODE_0008⟧. La pregunta es: **¿quién es dueño del paso siguiente: el encabezado del bucle, el consumidor que demanda o el bucle de eventos?**"
 
 #: lessons/study-guides/languages/javascript.md:7
 msgctxt "s-d84bcb27c154-0003"
@@ -97,7 +97,7 @@ msgstr "⟦SEP_0001⟧ Demanda (pull) ⟦SEP_0002⟧ El consumidor pide el sigui
 #: lessons/study-guides/languages/javascript.md:39
 msgctxt "s-184793c73d8a-0015"
 msgid "⟦SEP_0002⟧ ⟦CODE_0001⟧ ⟦SEP_0003⟧ Calls every listener of an event, in registration order, *before it returns*. ⟦SEP_0004⟧"
-msgstr "⟦SEP_0002⟧ ⟦CODE_0001⟧ ⟦SEP_0003⟧ Llama a todos los escuchadores de eventos de un evento, en el orden de registro, *antes de regresar*. ⟦SEP_0004⟧"
+msgstr "⟦SEP_0002⟧ ⟦CODE_0001⟧ ⟦SEP_0003⟧ Llama a todos los oyentes de eventos de un evento, en el orden de registro, *antes de regresar*. ⟦SEP_0004⟧"
 
 #: lessons/study-guides/languages/javascript.md:40
 msgctxt "s-eba59cb10a5d-0016"
@@ -137,12 +137,12 @@ msgstr "**Evaluación.** Las tres entradas originales se siembran mediante el �
 #: lessons/study-guides/languages/javascript.md:54
 msgctxt "s-48f6e49acf62-0023"
 msgid "**Where state lives.** In ⟦CODE_0001⟧, the properties of one object literal that the ⟦CODE_0002⟧ initializer builds: hours so far, the database, the random closure and the clock. In ⟦CODE_0003⟧, three closures: a source of hours over one number, a card machine over ⟦CODE_0004⟧, ⟦CODE_0005⟧ and ⟦CODE_0006⟧ and an iterator wrapper. None of that state can be reached except by calling the function ([core.mjs](⟦DEST_0007⟧)). In ⟦CODE_0008⟧, an object ⟦CODE_0009⟧ (⟦CODE_0010⟧, ⟦CODE_0011⟧, ⟦CODE_0012⟧, ...) shared by the listeners, plus the registrations on the emitter itself."
-msgstr "**Dónde vive el estado.** En ⟦CODE_0001⟧, las propiedades de un literal de objeto que crea el inicializador de ⟦CODE_0002⟧: horas acumuladas, base de datos, clausura aleatoria y reloj. En ⟦CODE_0003⟧, tres clausuras: una fuente de horas sobre un número; una máquina de tarjetas sobre ⟦CODE_0004⟧, ⟦CODE_0005⟧ y ⟦CODE_0006⟧; y un envoltorio de iterador. A nada de ese estado se llega si no es llamando a la función ([core.mjs](⟦DEST_0007⟧)). En ⟦CODE_0008⟧, un objeto ⟦CODE_0009⟧ (⟦CODE_0010⟧, ⟦CODE_0011⟧, ⟦CODE_0012⟧, ...) compartido por los escuchadores de eventos, más los registros del propio emisor."
+msgstr "**Dónde vive el estado.** En ⟦CODE_0001⟧, las propiedades de un literal de objeto que crea el inicializador de ⟦CODE_0002⟧: horas acumuladas, base de datos, clausura aleatoria y reloj. En ⟦CODE_0003⟧, tres clausuras: una fuente de horas sobre un número; una máquina de tarjetas sobre ⟦CODE_0004⟧, ⟦CODE_0005⟧ y ⟦CODE_0006⟧; y un envoltorio de iterador. A nada de ese estado se llega si no es llamando a la función ([core.mjs](⟦DEST_0007⟧)). En ⟦CODE_0008⟧, un objeto ⟦CODE_0009⟧ (⟦CODE_0010⟧, ⟦CODE_0011⟧, ⟦CODE_0012⟧, ...) compartido por los oyentes de eventos, más los registros del propio emisor."
 
 #: lessons/study-guides/languages/javascript.md:56
 msgctxt "s-656da36cc864-0024"
 msgid "**What advances the next step.** In ⟦CODE_0001⟧, the third ⟦CODE_0002⟧ clause draws one card and saves it. In ⟦CODE_0003⟧, a call to the iterator's ⟦CODE_0004⟧. In ⟦CODE_0005⟧, one listener emits the event that the next listener is waiting for."
-msgstr "**Qué hace avanzar el paso siguiente.** En ⟦CODE_0001⟧, la tercera cláusula de ⟦CODE_0002⟧ genera una tarjeta y la guarda. En ⟦CODE_0003⟧, una llamada a ⟦CODE_0004⟧ del iterador. En ⟦CODE_0005⟧, un escuchador de eventos emite el evento que espera el siguiente escuchador de eventos."
+msgstr "**Qué hace avanzar el paso siguiente.** En ⟦CODE_0001⟧, la tercera cláusula de ⟦CODE_0002⟧ genera una tarjeta y la guarda. En ⟦CODE_0003⟧, una llamada a ⟦CODE_0004⟧ del iterador. En ⟦CODE_0005⟧, un oyente de eventos emite el evento que espera el siguiente oyente de eventos."
 
 #: lessons/study-guides/languages/javascript.md:58
 msgctxt "s-65defcbcbfde-0025"
@@ -152,7 +152,7 @@ msgstr "**Qué lo detiene.** En ⟦CODE_0001⟧, la condición devuelve ⟦CODE_
 #: lessons/study-guides/languages/javascript.md:60
 msgctxt "s-5c0e753f1412-0026"
 msgid "**What commits.** In ⟦CODE_0001⟧, rows are saved by the iterator clause as they are made, and the condition prints. In ⟦CODE_0002⟧, each ask saves its record in a ⟦CODE_0003⟧ stage, and the summary is printed after the pipeline is complete. In ⟦CODE_0004⟧, ⟦CODE_0005⟧ runs ⟦CODE_0006⟧, ⟦CODE_0007⟧ inserts a row synchronously and ⟦CODE_0008⟧ runs ⟦CODE_0009⟧. A throw in any listener becomes a ⟦CODE_0010⟧ event, which does a ⟦CODE_0011⟧ exactly once."
-msgstr "**Qué confirma.** En ⟦CODE_0001⟧, la cláusula del iterador guarda las filas a medida que se crean, y la condición imprime. En ⟦CODE_0002⟧, cada petición guarda su registro en una etapa ⟦CODE_0003⟧, y el resumen se imprime cuando la canalización está completa. En ⟦CODE_0004⟧, ⟦CODE_0005⟧ ejecuta ⟦CODE_0006⟧, ⟦CODE_0007⟧ inserta una fila de forma síncrona y ⟦CODE_0008⟧ ejecuta ⟦CODE_0009⟧. Una excepción lanzada en cualquier escuchador de eventos se convierte en un evento ⟦CODE_0010⟧, que hace un ⟦CODE_0011⟧ exactamente una vez."
+msgstr "**Qué confirma.** En ⟦CODE_0001⟧, la cláusula del iterador guarda las filas a medida que se crean, y la condición imprime. En ⟦CODE_0002⟧, cada petición guarda su registro en una etapa ⟦CODE_0003⟧, y el resumen se imprime cuando la canalización está completa. En ⟦CODE_0004⟧, ⟦CODE_0005⟧ ejecuta ⟦CODE_0006⟧, ⟦CODE_0007⟧ inserta una fila de forma síncrona y ⟦CODE_0008⟧ ejecuta ⟦CODE_0009⟧. Una excepción lanzada en cualquier oyente de eventos se convierte en un evento ⟦CODE_0010⟧, que hace un ⟦CODE_0011⟧ exactamente una vez."
 
 #: lessons/study-guides/languages/javascript.md:66
 msgctxt "s-96b03bd3fb64-0027"
@@ -307,7 +307,7 @@ msgstr "javascript-events: emit es una llamada, setImmediate es un turno posteri
 #: lessons/study-guides/languages/javascript.md:109
 msgctxt "s-08aefc36032b-0057"
 msgid "A sequence diagram. The main module emits start. The listener for start opens the database, begins a transaction and saves the run, then asks the event loop for the generate event on a later turn with setImmediate. Emit returns and the call stack is empty. On a later turn the event loop emits generate. The generate listener makes a card and emits card-created, whose listener runs at once inside the same call and saves the card to SQLite. That listener emits card-saved, whose listener updates the total and prints the row. That listener emits total-updated. If the total is 40 or less, its listener asks the event loop for the next generate on a later turn, and the stack unwinds. If the total is over 40, it emits finished, whose listener commits, prints and closes. A throw in any listener emits failed, which rolls back and reports once."
-msgstr "Un diagrama de secuencia. El módulo principal emite start. El escuchador de eventos de start abre la base de datos, inicia una transacción y guarda la ejecución. Después pide al bucle de eventos el evento generate para un turno posterior con setImmediate. La llamada a emit termina y la pila de llamadas queda vacía. En un turno posterior, el bucle de eventos emite generate. El escuchador de generate crea una tarjeta y emite card-created. El escuchador de card-created se ejecuta de inmediato dentro de la misma llamada y guarda la tarjeta en SQLite. Ese escuchador emite card-saved, cuyo escuchador actualiza el total e imprime la fila. Ese escuchador emite total-updated. Si el total no pasa de 40, el escuchador de total-updated pide al bucle de eventos el siguiente generate para un turno posterior y la pila se desenrolla. Si el total pasa de 40, emite finished, cuyo escuchador confirma la transacción, imprime y cierra. Un throw en cualquier escuchador emite failed, que revierte la transacción e informa una sola vez."
+msgstr "Un diagrama de secuencia. El módulo principal emite start. El oyente de eventos de start abre la base de datos, inicia una transacción y guarda la ejecución. Después pide al bucle de eventos el evento generate para un turno posterior con setImmediate. La llamada a emit termina y la pila de llamadas queda vacía. En un turno posterior, el bucle de eventos emite generate. El oyente de generate crea una tarjeta y emite card-created. El oyente de card-created se ejecuta de inmediato dentro de la misma llamada y guarda la tarjeta en SQLite. Ese oyente emite card-saved, cuyo oyente actualiza el total e imprime la fila. Ese oyente emite total-updated. Si el total no pasa de 40, el oyente de total-updated pide al bucle de eventos el siguiente generate para un turno posterior y la pila se desenrolla. Si el total pasa de 40, emite finished, cuyo oyente confirma la transacción, imprime y cierra. Un throw en cualquier oyente emite failed, que revierte la transacción e informa una sola vez."
 
 #: lessons/study-guides/languages/javascript.md:110
 msgctxt "s-3154953dede1-0058"
@@ -337,7 +337,7 @@ msgstr "emitir start"
 #: lessons/study-guides/languages/javascript.md:115
 msgctxt "s-c7005c3b7666-0063"
 msgid "start listener: BEGIN, save the run"
-msgstr "escuchador de eventos de start: BEGIN, guarda la ejecución"
+msgstr "oyente de eventos de start: BEGIN, guarda la ejecución"
 
 #: lessons/study-guides/languages/javascript.md:116
 msgctxt "s-78399ab58e66-0064"
@@ -397,7 +397,7 @@ msgstr "finished, anidado: COMMIT, cierre"
 #: lessons/study-guides/languages/javascript.md:131
 msgctxt "s-00a534687250-0075"
 msgid "The third distinguishes two kinds of arrow: a plain ⟦CODE_0001⟧ that returns after the listeners have run, and a hop to a later turn."
-msgstr "El tercero distingue dos clases de flecha: un ⟦CODE_0001⟧ simple, que regresa después de que se ejecutaron los escuchadores de eventos, y un salto a un turno posterior."
+msgstr "El tercero distingue dos clases de flecha: un ⟦CODE_0001⟧ simple, que regresa después de que se ejecutaron los oyentes de eventos, y un salto a un turno posterior."
 
 #: lessons/study-guides/languages/javascript.md:133
 msgctxt "s-67a72cdadc6f-0076"
@@ -447,7 +447,7 @@ msgstr "La condición se ejecuta *después* de cada paso del iterador, excepto e
 #: lessons/study-guides/languages/javascript.md:148
 msgctxt "s-27a9c428a398-0085"
 msgid "**⟦CODE_0001⟧: who asked.** A scratch script wrapped the machine so that each ask was logged:"
-msgstr "**⟦CODE_0001⟧: quién pidió.** Un script de trabajo envolvió la máquina para registrar cada petición:"
+msgstr "**⟦CODE_0001⟧: quién pidió.** Un script de trabajo envolvió la máquina para registrar cada petición. El registro está en inglés porque así lo escribió ese script:"
 
 #: lessons/study-guides/languages/javascript.md:160
 msgctxt "s-7fc069726348-0086"
@@ -457,7 +457,7 @@ msgstr "Importan dos hechos. Construir la canalización no pidió nada. Y hubo *
 #: lessons/study-guides/languages/javascript.md:162
 msgctxt "s-9b59c0e6b297-0087"
 msgid "**⟦CODE_0001⟧: the turns.** A scratch script logged every ⟦CODE_0002⟧ (indented by nesting depth) and every hop to a new turn:"
-msgstr "**⟦CODE_0001⟧: los turnos.** Un script de trabajo registró cada ⟦CODE_0002⟧ (con sangría según la profundidad de anidamiento) y cada salto a un turno nuevo:"
+msgstr "**⟦CODE_0001⟧: los turnos.** Un script de trabajo registró cada ⟦CODE_0002⟧ (con sangría según la profundidad de anidamiento) y cada salto a un turno nuevo. El registro está en inglés porque así lo escribió ese script:"
 
 #: lessons/study-guides/languages/javascript.md:186
 msgctxt "s-b56c9b2ecc69-0088"
@@ -467,7 +467,7 @@ msgstr "(Las filas impresas y el resumen aparecen entre las líneas en la salida
 #: lessons/study-guides/languages/javascript.md:188
 msgctxt "s-d2aa3efa1831-0089"
 msgid "**Exactly 40.** With four 10-hour cards: the ⟦CODE_0001⟧ test ⟦CODE_0002⟧ is true, so a fifth card is drawn. The weird machine has ⟦CODE_0003⟧, false, so it answers again. The events listener evaluates ⟦CODE_0004⟧, false and schedules a fifth ⟦CODE_0005⟧. All three continue."
-msgstr "**Exactamente 40.** Con cuatro tarjetas de 10 horas, la prueba ⟦CODE_0001⟧ ⟦CODE_0002⟧ es verdadera, así que se genera una quinta tarjeta. La máquina rara (*weird machine*) tiene ⟦CODE_0003⟧, falso, así que vuelve a responder. El escuchador de eventos del programa de eventos evalúa ⟦CODE_0004⟧ (falso) y programa un quinto ⟦CODE_0005⟧. Los tres programas continúan."
+msgstr "**Exactamente 40.** Con cuatro tarjetas de 10 horas, la prueba ⟦CODE_0001⟧ ⟦CODE_0002⟧ es verdadera, así que se genera una quinta tarjeta. La máquina rara (*weird machine*) tiene ⟦CODE_0003⟧, falso, así que vuelve a responder. El oyente de eventos del programa de eventos evalúa ⟦CODE_0004⟧ (falso) y programa un quinto ⟦CODE_0005⟧. Los tres programas continúan."
 
 #: lessons/study-guides/languages/javascript.md:190
 msgctxt "s-405c1b857089-0090"
@@ -482,7 +482,7 @@ msgstr "⟦SEP_0004⟧ Dimensión ⟦SEP_0005⟧ ⟦CODE_0001⟧ ⟦SEP_0006⟧ 
 #: lessons/study-guides/languages/javascript.md:194
 msgctxt "s-3648804eae3f-0092"
 msgid "⟦SEP_0001⟧ **Representation** ⟦SEP_0002⟧ One statement, with a state object in the initializer ⟦SEP_0003⟧ Three closures; no statement-level loop ⟦SEP_0004⟧ Listeners registered on one emitter ⟦SEP_0005⟧"
-msgstr "⟦SEP_0001⟧ **Representación** ⟦SEP_0002⟧ Una sentencia, con un objeto de estado en el inicializador ⟦SEP_0003⟧ Tres clausuras; ningún bucle a nivel de sentencia ⟦SEP_0004⟧ Escuchadores de eventos registrados en un solo emisor ⟦SEP_0005⟧"
+msgstr "⟦SEP_0001⟧ **Representación** ⟦SEP_0002⟧ Una sentencia, con un objeto de estado en el inicializador ⟦SEP_0003⟧ Tres clausuras; ningún bucle a nivel de sentencia ⟦SEP_0004⟧ Oyentes de eventos registrados en un solo emisor ⟦SEP_0005⟧"
 
 #: lessons/study-guides/languages/javascript.md:195
 msgctxt "s-cc3b3271a4b3-0093"
@@ -497,12 +497,12 @@ msgstr "⟦SEP_0007⟧ **Pruebas** ⟦SEP_0008⟧ Comprobación de estructura: e
 #: lessons/study-guides/languages/javascript.md:197
 msgctxt "s-7ece99b526ac-0095"
 msgid "⟦SEP_0005⟧ **⟦DNT_0001⟧** ⟦SEP_0006⟧ Step through the header clauses ⟦SEP_0007⟧ Step through ⟦CODE_0002⟧ calls ⟦SEP_0008⟧ A throw travels up through ⟦CODE_0003⟧; every listener catches it and emits ⟦CODE_0004⟧ once ⟦SEP_0009⟧"
-msgstr "⟦SEP_0005⟧ **⟦DNT_0001⟧** ⟦SEP_0006⟧ Recorre paso a paso las cláusulas del encabezado ⟦SEP_0007⟧ Recorre paso a paso las llamadas a ⟦CODE_0002⟧ ⟦SEP_0008⟧ Una excepción lanzada sube a través de ⟦CODE_0003⟧; cada escuchador de eventos la captura y emite ⟦CODE_0004⟧ una vez ⟦SEP_0009⟧"
+msgstr "⟦SEP_0005⟧ **⟦DNT_0001⟧** ⟦SEP_0006⟧ Recorre paso a paso las cláusulas del encabezado ⟦SEP_0007⟧ Recorre paso a paso las llamadas a ⟦CODE_0002⟧ ⟦SEP_0008⟧ Una excepción lanzada sube a través de ⟦CODE_0003⟧; cada oyente de eventos la captura y emite ⟦CODE_0004⟧ una vez ⟦SEP_0009⟧"
 
 #: lessons/study-guides/languages/javascript.md:198
 msgctxt "s-3d55e595201d-0096"
 msgid "⟦SEP_0007⟧ **Portability** ⟦SEP_0008⟧ Node 22+ for ⟦CODE_0001⟧ ⟦SEP_0009⟧ Also needs iterator helpers (⟦CODE_0002⟧, ⟦CODE_0003⟧, ⟦CODE_0004⟧) ⟦SEP_0010⟧ Only Node's ⟦CODE_0005⟧ semantics (listener order, synchronous ⟦CODE_0006⟧) ⟦SEP_0011⟧"
-msgstr "⟦SEP_0007⟧ **Portabilidad** ⟦SEP_0008⟧ Node 22 o posterior para ⟦CODE_0001⟧ ⟦SEP_0009⟧ También necesita métodos auxiliares de iteradores (⟦CODE_0002⟧, ⟦CODE_0003⟧, ⟦CODE_0004⟧) ⟦SEP_0010⟧ Solo la semántica de ⟦CODE_0005⟧ de Node (orden de los escuchadores de eventos, ⟦CODE_0006⟧ síncrono) ⟦SEP_0011⟧"
+msgstr "⟦SEP_0007⟧ **Portabilidad** ⟦SEP_0008⟧ Node 22 o posterior para ⟦CODE_0001⟧ ⟦SEP_0009⟧ También necesita métodos auxiliares de iteradores (⟦CODE_0002⟧, ⟦CODE_0003⟧, ⟦CODE_0004⟧) ⟦SEP_0010⟧ Solo la semántica de ⟦CODE_0005⟧ de Node (orden de los oyentes de eventos, ⟦CODE_0006⟧ síncrono) ⟦SEP_0011⟧"
 
 #: lessons/study-guides/languages/javascript.md:199
 msgctxt "s-219b3941d7fb-0097"
@@ -528,7 +528,7 @@ msgstr ""
 #: lessons/study-guides/languages/javascript.md:207
 msgctxt "s-29fcb934bde1-0100"
 msgid "A synchronous ⟦CODE_0001⟧ calls its listeners directly. The event chain recurses until a scheduling boundary lets those calls return."
-msgstr "Un ⟦CODE_0001⟧ síncrono llama directamente a sus escuchadores de eventos. La cadena de eventos hace recursión hasta que una frontera de planificación deja que esas llamadas regresen."
+msgstr "Un ⟦CODE_0001⟧ síncrono llama directamente a sus oyentes de eventos. La cadena de eventos hace recursión hasta que una frontera de planificación deja que esas llamadas regresen."
 
 #: lessons/study-guides/languages/javascript.md:209
 msgctxt "s-716cae37520b-0101"
@@ -563,7 +563,7 @@ msgstr "⟦SEP_0008⟧ B21, pasos 3 y 4 ⟦SEP_0009⟧ ⟦CODE_0001⟧ frente a 
 #: lessons/study-guides/languages/javascript.md:217
 msgctxt "s-5202ad975903-0107"
 msgid "⟦SEP_0011⟧ [B22. JavaScript, event-driven](⟦DEST_0001⟧), steps 2-3 ⟦SEP_0012⟧ ⟦CODE_0002⟧, ⟦CODE_0003⟧ and ⟦CODE_0004⟧: in what order? And the trace of three 19-hour cards? ⟦SEP_0013⟧ ⟦CODE_0005⟧, ⟦CODE_0006⟧, ⟦CODE_0007⟧. ⟦CODE_0008⟧ calls listeners before it returns; ⟦CODE_0009⟧ only asks. In the card trace ⟦CODE_0010⟧ returns before any card is made. ⟦SEP_0014⟧"
-msgstr "⟦SEP_0011⟧ [B22. JavaScript, dirigido por eventos](⟦DEST_0001⟧), pasos 2 y 3 ⟦SEP_0012⟧ ⟦CODE_0002⟧, ⟦CODE_0003⟧ y ⟦CODE_0004⟧: ¿en qué orden? ¿Y la traza de tres tarjetas de 19 horas? ⟦SEP_0013⟧ ⟦CODE_0005⟧, ⟦CODE_0006⟧, ⟦CODE_0007⟧. ⟦CODE_0008⟧ llama a los escuchadores de eventos antes de regresar; ⟦CODE_0009⟧ solo pide. En la traza de las tarjetas, ⟦CODE_0010⟧ regresa antes de que exista ninguna tarjeta. ⟦SEP_0014⟧"
+msgstr "⟦SEP_0011⟧ [B22. JavaScript, dirigido por eventos](⟦DEST_0001⟧), pasos 2 y 3 ⟦SEP_0012⟧ ⟦CODE_0002⟧, ⟦CODE_0003⟧ y ⟦CODE_0004⟧: ¿en qué orden? ¿Y la traza de tres tarjetas de 19 horas? ⟦SEP_0013⟧ ⟦CODE_0005⟧, ⟦CODE_0006⟧, ⟦CODE_0007⟧. ⟦CODE_0008⟧ llama a los oyentes de eventos antes de regresar; ⟦CODE_0009⟧ solo pide. En la traza de las tarjetas, ⟦CODE_0010⟧ regresa antes de que exista ninguna tarjeta. ⟦SEP_0014⟧"
 
 #: lessons/study-guides/languages/javascript.md:218
 msgctxt "s-a9edfe31b74e-0108"
@@ -598,12 +598,12 @@ msgstr "⟦SEP_0002⟧ En el arreglo denso de horas, el reductor visita cada tar
 #: lessons/study-guides/languages/javascript.md:228
 msgctxt "s-6e5a8b0eeb7f-0114"
 msgid "⟦SEP_0004⟧ ⟦CODE_0001⟧ calls listeners synchronously, in registration order, before it returns ⟦SEP_0005⟧ **guaranteed** ⟦SEP_0006⟧ Documented Node.js behavior (see [⟦CODE_0002⟧](⟦DEST_0003⟧)). ⟦SEP_0007⟧"
-msgstr "⟦SEP_0004⟧ ⟦CODE_0001⟧ llama a los escuchadores de eventos de forma síncrona, en el orden de registro, antes de regresar ⟦SEP_0005⟧ **garantizado** ⟦SEP_0006⟧ Comportamiento documentado de Node.js (consulta [⟦CODE_0002⟧](⟦DEST_0003⟧) (en inglés)). ⟦SEP_0007⟧"
+msgstr "⟦SEP_0004⟧ ⟦CODE_0001⟧ llama a los oyentes de eventos de forma síncrona, en el orden de registro, antes de regresar ⟦SEP_0005⟧ **garantizado** ⟦SEP_0006⟧ Comportamiento documentado de Node.js (consulta [⟦CODE_0002⟧](⟦DEST_0003⟧) (en inglés)). ⟦SEP_0007⟧"
 
 #: lessons/study-guides/languages/javascript.md:229
 msgctxt "s-83497db1c1f3-0115"
 msgid "⟦SEP_0006⟧ ⟦CODE_0001⟧ with no ⟦CODE_0002⟧ listener throws ⟦CODE_0003⟧ ⟦SEP_0007⟧ **guaranteed** ⟦SEP_0008⟧ Documented. The program registers an ⟦CODE_0004⟧ listener to turn a stray error into ⟦CODE_0005⟧. ⟦SEP_0009⟧"
-msgstr "⟦SEP_0006⟧ ⟦CODE_0001⟧ sin un escuchador de eventos de ⟦CODE_0002⟧ lanza ⟦CODE_0003⟧ ⟦SEP_0007⟧ **garantizado** ⟦SEP_0008⟧ Documentado. El programa registra un escuchador de eventos de ⟦CODE_0004⟧ para convertir un error perdido en ⟦CODE_0005⟧. ⟦SEP_0009⟧"
+msgstr "⟦SEP_0006⟧ ⟦CODE_0001⟧ sin un oyente de eventos de ⟦CODE_0002⟧ lanza ⟦CODE_0003⟧ ⟦SEP_0007⟧ **garantizado** ⟦SEP_0008⟧ Documentado. El programa registra un oyente de eventos de ⟦CODE_0004⟧ para convertir un error perdido en ⟦CODE_0005⟧. ⟦SEP_0009⟧"
 
 #: lessons/study-guides/languages/javascript.md:230
 msgctxt "s-8e3f439b4e32-0116"
@@ -643,17 +643,17 @@ msgstr "**Costos que conviene declarar.**"
 #: lessons/study-guides/languages/javascript.md:240
 msgctxt "s-59aeaf5b61d7-0123"
 msgid "**A throw in a scheduled callback has no caller.** It would end the process. The events program wraps every listener so that a throw becomes ⟦CODE_0001⟧, and ⟦CODE_0002⟧ removes every listener so that it runs exactly once."
-msgstr "**Una excepción lanzada en una retrollamada programada no tiene quien la reciba.** Terminaría el proceso. El programa de eventos envuelve cada escuchador de eventos para que una excepción lanzada se convierta en ⟦CODE_0001⟧. Además, ⟦CODE_0002⟧ quita todos los escuchadores de eventos para que se ejecute exactamente una vez."
+msgstr "**Una excepción lanzada en una retrollamada programada no tiene quien la reciba.** Terminaría el proceso. El programa de eventos envuelve cada oyente de eventos para que una excepción lanzada se convierta en ⟦CODE_0001⟧. Además, ⟦CODE_0002⟧ quita todos los oyentes de eventos para que se ejecute exactamente una vez."
 
 #: lessons/study-guides/languages/javascript.md:241
 msgctxt "s-c2265f8a5b06-0124"
 msgid "**Reentrancy.** A listener that emits can re-enter other listeners. The programs avoid it by having each listener do one thing and emit once."
-msgstr "**Reentrada.** Un escuchador de eventos que emite puede volver a entrar en otros escuchadores de eventos. Los programas lo evitan haciendo que cada escuchador de eventos haga una sola cosa y emita una sola vez."
+msgstr "**Reentrada.** Un oyente de eventos que emite puede volver a entrar en otros oyentes de eventos. Los programas lo evitan haciendo que cada oyente de eventos haga una sola cosa y emita una sola vez."
 
 #: lessons/study-guides/languages/javascript.md:242
 msgctxt "s-89b32a2e7971-0125"
 msgid "**Hidden order dependence.** Listener order is registration order. Reordering the ⟦CODE_0001⟧ calls changes the program."
-msgstr "**Dependencia oculta del orden.** El orden de los escuchadores de eventos es el orden de registro. Reordenar las llamadas a ⟦CODE_0001⟧ cambia el programa."
+msgstr "**Dependencia oculta del orden.** El orden de los oyentes de eventos es el orden de registro. Reordenar las llamadas a ⟦CODE_0001⟧ cambia el programa."
 
 #: lessons/study-guides/languages/javascript.md:243
 msgctxt "s-db9fc133b0f1-0126"

@@ -159,7 +159,7 @@ msgstr "**Qué muestra:** las tres cláusulas de un ⟦CODE_0001⟧, donde la co
 #: src/javascript/README.md:82
 msgctxt "s-283d8f054902-0029"
 msgid "**Why this mechanism matters:** the program has a loop, a stop and a second phase, and the second phase exists only because a timer keeps the event loop alive. Without a terminal there is no timer, and Node exits as soon as the ⟦CODE_0001⟧ ends. The other two Node entries make this scheduling the point: [⟦CODE_0002⟧](⟦DEST_0003⟧) (closures) and [⟦CODE_0004⟧](⟦DEST_0005⟧) (listeners)."
-msgstr "**Por qué importa este mecanismo:** el programa tiene un bucle, una parada y una segunda fase, y la segunda fase existe solo porque un temporizador mantiene vivo el bucle de eventos. Sin una terminal no hay temporizador y Node termina en cuanto acaba ⟦CODE_0001⟧. Las otras dos entradas de Node se centran en esta planificación: [⟦CODE_0002⟧](⟦DEST_0003⟧) (clausuras) y [⟦CODE_0004⟧](⟦DEST_0005⟧) (escuchadores de eventos)."
+msgstr "**Por qué importa este mecanismo:** el programa tiene un bucle, una parada y una segunda fase, y la segunda fase existe solo porque un temporizador mantiene vivo el bucle de eventos. Sin una terminal no hay temporizador y Node termina en cuanto acaba ⟦CODE_0001⟧. Las otras dos entradas de Node se centran en esta planificación: [⟦CODE_0002⟧](⟦DEST_0003⟧) (clausuras) y [⟦CODE_0004⟧](⟦DEST_0005⟧) (oyentes de eventos)."
 
 #: src/javascript/README.md:84
 msgctxt "s-7f97d965b4c0-0030"

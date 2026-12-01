@@ -74,7 +74,7 @@ Cada entrada compila la misma demo pequeña: inventa algunas tarjetas de horas d
 | **Java** | Ken | Un solo `for` sin cuerpo; una clase anónima guarda el estado del bucle | El mismo truco del bucle sin cuerpo, al estilo de Java | [`src/JavaChallenge1`](src/JavaChallenge1/README.md) |
 | **JavaScript** | Jim | El `for` sin cuerpo del original, en Node.js: un objeto para el estado, `node:sqlite` y un temporizador que hace pulsar la línea DEMO ONLY en una terminal | Las cláusulas `for`, el operador coma y el bucle de eventos | [`src/javascript`](src/javascript/README.md) |
 | **JavaScript, más raro** | Jim | Sin sentencia de bucle. Tres clausuras (*closures*: funciones que conservan las variables del lugar donde se crearon) hacen las tarjetas y una canalización de iteradores las demanda una por una. `reduce` suma la lista terminada, porque no puede detenerse antes de tiempo | Clausuras, iteración perezosa y por qué `reduce` no puede detenerse | [`src/javascript-weird`](src/javascript-weird/README.md) |
-| **JavaScript, dirigido por eventos** | Jim | Sin sentencia de bucle y sin canalización. Diez escuchadores de eventos en un mismo `EventEmitter` forman todo el programa, y cada uno emite el evento que espera el siguiente. `setImmediate` da un turno al bucle de eventos entre tarjetas, así que la pila de llamadas nunca crece | Eventos, retrollamadas (*callbacks*: funciones que pasas a otro código para que las llame después), el bucle de eventos y por qué un `emit()` síncrono no es asíncrono | [`src/javascript-events`](src/javascript-events/README.md) |
+| **JavaScript, dirigido por eventos** | Jim | Sin sentencia de bucle y sin canalización. Diez oyentes de eventos en un mismo `EventEmitter` forman todo el programa, y cada uno emite el evento que espera el siguiente. `setImmediate` da un turno al bucle de eventos entre tarjetas, así que la pila de llamadas nunca crece | Eventos, retrollamadas (*callbacks*: funciones que pasas a otro código para que las llame después), el bucle de eventos y por qué un `emit()` síncrono no es asíncrono | [`src/javascript-events`](src/javascript-events/README.md) |
 | **Kotlin** | Ken | El mismo reto, construido como una secuencia | El mismo truco, con los constructores de secuencias de Kotlin | [`src/KotlinChallenge1`](src/KotlinChallenge1/README.md) |
 | **LINQ, cadena fluida** | Jim | Una sola cadena de métodos LINQ es todo el programa | Cadenas de métodos LINQ, de principio a fin | [`src/LinqChallenge1`](src/LinqChallenge1/README.md) |
 | **LINQ, expresión de consulta** | Jim | Casi todas las líneas son `from`/`where`/`let`/`select` | Sintaxis de consulta de C#, llevada hasta donde da de sí | [`src/LinqChallenge2`](src/LinqChallenge2/README.md) |
@@ -139,7 +139,7 @@ src/
   tar-gnu-weird/              # GNU tar: los puntos de control son el reloj de una máquina de estados
   javascript/                 # JavaScript (Node.js): el for sin cuerpo del original
   javascript-weird/           # JavaScript (Node.js): clausuras y un iterador perezoso, sin sentencia de bucle
-  javascript-events/          # JavaScript (Node.js): diez escuchadores en un EventEmitter, sin sentencia de bucle
+  javascript-events/          # JavaScript (Node.js): diez oyentes en un EventEmitter, sin sentencia de bucle
   forth/                      # Forth: un solo begin ... until y una tubería hacia SQLite
   forth-weird/                # Forth: sin palabras de control de flujo; el bucle rebobina >in
   lisp/                       # Common Lisp: una sola forma LOOP

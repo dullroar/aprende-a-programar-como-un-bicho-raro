@@ -66,7 +66,7 @@ msgstr "Código anfitrión: un INSERT, sin bucle"
 #: lessons/cs-source/concepts/database-trigger.md:12
 msgctxt "s-a42197690deb-0005"
 msgid "Table event: a row is inserted"
-msgstr "Evento de tabla: se inserta una fila"
+msgstr "Evento de tabla: fila insertada"
 
 #: lessons/cs-source/concepts/database-trigger.md:13
 msgctxt "s-1fa2fa31761d-0006"

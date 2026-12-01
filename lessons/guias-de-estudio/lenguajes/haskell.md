@@ -112,8 +112,8 @@ sequenceDiagram
     M->>P: BEGIN y el esquema
     M->>L: sheet regresa de inmediato: no se fuerza ninguna celda
     M->>L: evalúa la longitud de las tarjetas conservadas
-    loop cada celda, hasta la tarjeta que cruza el límite
-        L->>P: el efecto de la tarjeta: imprime la fila, escribe el INSERT
+    loop cada celda, hasta la tarjeta del cruce
+        L->>P: efecto de la tarjeta: imprime la fila, escribe el INSERT
     end
     L-->>M: el conteo
     M->>P: COMMIT

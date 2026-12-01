@@ -52,7 +52,7 @@ flowchart TD
     F --> B
     B -->|Sí| G["done: imprime el resumen y escribe COMMIT en el descriptor 3"]
     G --> H["En terminal: pulso al ritmo del retroceso de una expresión regular"]
-    H --> I["Q1: sed termina a propósito con estado 1. sqlite3 lee el descriptor 3"]
+    H --> I["Q1: sed termina con estado 1 a propósito y sqlite3 lee el descriptor 3"]
 ```
 
 **Qué muestra:** la única memoria es una línea de texto y cada paso es una sustitución en ella. Los saltos (`b` y `t`) y las pruebas de dirección forman un contador de programa. El bucle vuelve de `row` a `entry`. La regla de parada usa una expresión regular que encuentra 41 marcas de conteo.

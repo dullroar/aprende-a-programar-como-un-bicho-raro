@@ -99,7 +99,7 @@ msgstr "inicia y se ejecuta hasta que cede"
 #: lessons/cs-source/concepts/coroutine.md:19
 msgctxt "s-a3cc9f28b9c4-0011"
 msgid "yield back to A"
-msgstr "devuelve el control a A"
+msgstr "devuelve control a A"
 
 #: lessons/cs-source/concepts/coroutine.md:20
 msgctxt "s-2ce58ff8771b-0012"
@@ -119,7 +119,7 @@ msgstr "se reanuda tras ceder, sin volver al inicio"
 #: lessons/cs-source/concepts/coroutine.md:23
 msgctxt "s-a3cc9f28b9c4-0015"
 msgid "yield back to A"
-msgstr "devuelve el control a A"
+msgstr "devuelve control a A"
 
 #: lessons/cs-source/concepts/coroutine.md:24
 msgctxt "s-bd3bf0448076-0016"

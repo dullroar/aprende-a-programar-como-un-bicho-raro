@@ -25,7 +25,7 @@ msgstr "Cada entrada de este libro responde una pregunta: **¿quién decide qué
 #: lessons/cs-source/chapters/10-events-callbacks-and-reactive-control-flow.md:8
 msgctxt "s-bb07710edf15-0003"
 msgid "That sounds like a window with buttons, but it is a general way to build control flow, and this book has it in small, honest forms. ⟦MACRO_0001⟧ is built from nothing else: ten listeners on one emitter, and no loop statement. The other chapters show how code is chosen by a counter, a demand or a rewrite. This one shows what changes when a *notification* does the choosing."
-msgstr "Eso suena a una ventana con botones, pero es una forma general de organizar el flujo de control. Este libro la muestra con ejemplos pequeños y sin trucos ocultos. ⟦MACRO_0001⟧ usa solo diez escuchadores de eventos en un emisor. Un escuchador es una función que se registra para un evento y el emisor anuncia el evento. No hay ninguna sentencia de bucle. Los demás capítulos muestran cómo un contador, una demanda o una reescritura decide qué código se ejecuta. Este muestra qué cambia cuando la que decide es una *notificación*."
+msgstr "Eso suena a una ventana con botones, pero es una forma general de organizar el flujo de control. Este libro la muestra con ejemplos pequeños y sin trucos ocultos. ⟦MACRO_0001⟧ usa solo diez oyentes de eventos (*listener*) en un emisor. Un oyente es una función que se registra para un evento y el emisor anuncia el evento. No hay ninguna sentencia de bucle. Los demás capítulos muestran cómo un contador, una demanda o una reescritura decide qué código se ejecuta. Este muestra qué cambia cuando la que decide es una *notificación*."
 
 #: lessons/cs-source/chapters/10-events-callbacks-and-reactive-control-flow.md:10
 msgctxt "s-1b775604dc67-0004"
@@ -90,12 +90,12 @@ msgstr "⟦SEP_0001⟧ ⟦SEP_0002⟧ Un bucle ⟦SEP_0003⟧ Un emisor síncron
 #: lessons/cs-source/chapters/10-events-callbacks-and-reactive-control-flow.md:30
 msgctxt "s-25151304205d-0016"
 msgid "⟦SEP_0005⟧ Example ⟦SEP_0006⟧ ⟦MACRO_0001⟧ ⟦SEP_0007⟧ The same listeners, with ⟦CODE_0002⟧ in place of ⟦CODE_0003⟧ ⟦SEP_0008⟧ ⟦MACRO_0004⟧ ⟦SEP_0009⟧"
-msgstr "⟦SEP_0005⟧ Ejemplo ⟦SEP_0006⟧ ⟦MACRO_0001⟧ ⟦SEP_0007⟧ Los mismos escuchadores de eventos, con ⟦CODE_0002⟧ en lugar de ⟦CODE_0003⟧ ⟦SEP_0008⟧ ⟦MACRO_0004⟧ ⟦SEP_0009⟧"
+msgstr "⟦SEP_0005⟧ Ejemplo ⟦SEP_0006⟧ ⟦MACRO_0001⟧ ⟦SEP_0007⟧ Los mismos oyentes de eventos, con ⟦CODE_0002⟧ en lugar de ⟦CODE_0003⟧ ⟦SEP_0008⟧ ⟦MACRO_0004⟧ ⟦SEP_0009⟧"
 
 #: lessons/cs-source/chapters/10-events-callbacks-and-reactive-control-flow.md:31
 msgctxt "s-42c8b38ae2ad-0017"
 msgid "⟦SEP_0003⟧ Who starts the next card ⟦SEP_0004⟧ The ⟦CODE_0001⟧ statement ⟦SEP_0005⟧ The last listener, by calling ⟦CODE_0002⟧ ⟦SEP_0006⟧ The last listener, by asking the event loop ⟦SEP_0007⟧"
-msgstr "⟦SEP_0003⟧ Quién inicia la siguiente tarjeta ⟦SEP_0004⟧ La sentencia ⟦CODE_0001⟧ ⟦SEP_0005⟧ El último escuchador de eventos, que llama a ⟦CODE_0002⟧ ⟦SEP_0006⟧ El último escuchador de eventos, que se lo pide al bucle de eventos ⟦SEP_0007⟧"
+msgstr "⟦SEP_0003⟧ Quién inicia la siguiente tarjeta ⟦SEP_0004⟧ La sentencia ⟦CODE_0001⟧ ⟦SEP_0005⟧ El último oyente de eventos, que llama a ⟦CODE_0002⟧ ⟦SEP_0006⟧ El último oyente de eventos, que se lo pide al bucle de eventos ⟦SEP_0007⟧"
 
 #: lessons/cs-source/chapters/10-events-callbacks-and-reactive-control-flow.md:32
 msgctxt "s-566d4c9b7bf5-0018"
@@ -110,17 +110,17 @@ msgstr "⟦SEP_0002⟧ Una ejecución de un millón de tarjetas ⟦SEP_0003⟧ S
 #: lessons/cs-source/chapters/10-events-callbacks-and-reactive-control-flow.md:34
 msgctxt "s-aea6840de744-0020"
 msgid "⟦SEP_0002⟧ A listener that throws ⟦SEP_0003⟧ Not applicable ⟦SEP_0004⟧ The exception goes to the caller of ⟦CODE_0001⟧, up through every card before it ⟦SEP_0005⟧ The exception goes to the scheduled callback, so each listener catches its own ⟦SEP_0006⟧"
-msgstr "⟦SEP_0002⟧ Un escuchador de eventos que lanza una excepción ⟦SEP_0003⟧ No aplica ⟦SEP_0004⟧ La excepción sube a quien llamó a ⟦CODE_0001⟧ y pasa por todas las tarjetas anteriores ⟦SEP_0005⟧ La excepción llega a la retrollamada programada, así que cada escuchador captura la suya ⟦SEP_0006⟧"
+msgstr "⟦SEP_0002⟧ Un oyente de eventos que lanza una excepción ⟦SEP_0003⟧ No aplica ⟦SEP_0004⟧ La excepción sube a quien llamó a ⟦CODE_0001⟧ y pasa por todas las tarjetas anteriores ⟦SEP_0005⟧ La excepción llega a la retrollamada programada, así que cada oyente captura la suya ⟦SEP_0006⟧"
 
 #: lessons/cs-source/chapters/10-events-callbacks-and-reactive-control-flow.md:35
 msgctxt "s-b1544531ecb3-0021"
 msgid "⟦SEP_0001⟧ Who else can run between two cards ⟦SEP_0002⟧ Nobody ⟦SEP_0003⟧ Nobody ⟦SEP_0004⟧ Anything on the event loop: timers, I/O, other listeners ⟦SEP_0005⟧"
-msgstr "⟦SEP_0001⟧ Qué más se puede ejecutar entre dos tarjetas ⟦SEP_0002⟧ Nada ⟦SEP_0003⟧ Nada ⟦SEP_0004⟧ Cualquier tarea del bucle de eventos: temporizadores, entrada y salida (I/O) u otros escuchadores de eventos ⟦SEP_0005⟧"
+msgstr "⟦SEP_0001⟧ Qué más se puede ejecutar entre dos tarjetas ⟦SEP_0002⟧ Nada ⟦SEP_0003⟧ Nada ⟦SEP_0004⟧ Cualquier tarea del bucle de eventos: temporizadores, entrada y salida (I/O) u otros oyentes de eventos ⟦SEP_0005⟧"
 
 #: lessons/cs-source/chapters/10-events-callbacks-and-reactive-control-flow.md:37
 msgctxt "s-0fba7eeffb58-0022"
 msgid "The middle column is the trap. It *looks* like events, and it behaves like a recursion. In Node, ⟦CODE_0001⟧ calls every listener of the event, in the order they were registered, **before it returns**. A listener that emits again makes the stack deeper. The event loop is not involved at all. Only a call to something like ⟦CODE_0002⟧ hands the next step to the event loop, and then the stack unwinds first."
-msgstr "La columna del medio tiene trampa. *Parece* un caso de eventos, pero se comporta como una recursión. En Node, ⟦CODE_0001⟧ llama a todos los escuchadores del evento en el orden en que se registraron **antes de retornar**. Si un escuchador de eventos vuelve a emitir, la pila crece. El bucle de eventos no interviene en absoluto. Solo una llamada a algo como ⟦CODE_0002⟧ le deja el siguiente paso al bucle de eventos. Primero se vacía la pila."
+msgstr "La columna del medio tiene trampa. *Parece* un caso de eventos, pero se comporta como una recursión. En Node, ⟦CODE_0001⟧ llama a todos los oyentes del evento en el orden en que se registraron **antes de retornar**. Si un oyente de eventos vuelve a emitir, la pila crece. El bucle de eventos no interviene en absoluto. Solo una llamada a algo como ⟦CODE_0002⟧ le deja el siguiente paso al bucle de eventos. Primero se vacía la pila."
 
 #: lessons/cs-source/chapters/10-events-callbacks-and-reactive-control-flow.md:39
 msgctxt "s-eff55e492c13-0023"
@@ -145,7 +145,7 @@ msgstr "Un turno de eventos programados. emit anida llamadas y el bucle de event
 #: lessons/cs-source/chapters/10-events-callbacks-and-reactive-control-flow.md:58
 msgctxt "s-4c1397e4ee6f-0027"
 msgid "A sequence diagram. The event loop starts a turn by calling the generate listener. That listener emits card-created, so the emitter calls the card-created listener inside it. That listener emits card-saved, so the emitter calls the card-saved listener inside it. Each listener then returns, in the reverse order, so the stack unwinds. The last listener has asked the event loop for the next turn with setImmediate. The event loop starts the next turn only after the stack is empty."
-msgstr "Diagrama de secuencia. El bucle de eventos inicia un turno al llamar al escuchador de eventos de generate. Ese escuchador emite card-created, así que el emisor llama al escuchador de card-created dentro de la llamada en curso. Ese escuchador emite card-saved y el emisor llama al escuchador de card-saved dentro de esa llamada. Los escuchadores retornan en orden inverso y así se vacía la pila. El último escuchador le pidió al bucle de eventos el siguiente turno con setImmediate. El bucle de eventos solo inicia ese turno cuando la pila está vacía."
+msgstr "Diagrama de secuencia. El bucle de eventos inicia un turno al llamar al oyente de eventos de generate. Ese oyente emite card-created, así que el emisor llama al oyente de card-created dentro de la llamada en curso. Ese oyente emite card-saved y el emisor llama al oyente de card-saved dentro de esa llamada. Los oyentes retornan en orden inverso y así se vacía la pila. El último oyente le pidió al bucle de eventos el siguiente turno con setImmediate. El bucle de eventos solo inicia ese turno cuando la pila está vacía."
 
 #: lessons/cs-source/chapters/10-events-callbacks-and-reactive-control-flow.md:59
 msgctxt "s-ddb496fea2fc-0028"
@@ -155,17 +155,17 @@ msgstr "Bucle de eventos"
 #: lessons/cs-source/chapters/10-events-callbacks-and-reactive-control-flow.md:60
 msgctxt "s-e4371dff1745-0029"
 msgid "generate listener"
-msgstr "Escuchador de eventos de generate"
+msgstr "Oyente de eventos de generate"
 
 #: lessons/cs-source/chapters/10-events-callbacks-and-reactive-control-flow.md:61
 msgctxt "s-e69868ea2ef7-0030"
 msgid "card-created listener"
-msgstr "Escuchador de eventos de card-created"
+msgstr "Oyente de eventos de card-created"
 
 #: lessons/cs-source/chapters/10-events-callbacks-and-reactive-control-flow.md:62
 msgctxt "s-59e6f88635ba-0031"
 msgid "card-saved listener"
-msgstr "Escuchador de eventos de card-saved"
+msgstr "Oyente de eventos de card-saved"
 
 #: lessons/cs-source/chapters/10-events-callbacks-and-reactive-control-flow.md:63
 msgctxt "s-d78b0b6960ad-0032"
@@ -220,17 +220,17 @@ msgstr "Las fuentes son la [documentación de ⟦CODE_0001⟧](⟦DEST_0002⟧) 
 #: lessons/cs-source/chapters/10-events-callbacks-and-reactive-control-flow.md:77
 msgctxt "s-df03b3f17370-0042"
 msgid "**⟦CODE_0001⟧ is synchronous.** Listeners run in registration order, before ⟦CODE_0002⟧ returns. This is documented, so it is a promise and not an accident."
-msgstr "**⟦CODE_0001⟧ es síncrono.** Los escuchadores de eventos se ejecutan en el orden en que se registraron, antes de que ⟦CODE_0002⟧ retorne. La documentación lo promete. No ocurre por accidente."
+msgstr "**⟦CODE_0001⟧ es síncrono.** Los oyentes de eventos se ejecutan en el orden en que se registraron, antes de que ⟦CODE_0002⟧ retorne. La documentación lo promete. No ocurre por accidente."
 
 #: lessons/cs-source/chapters/10-events-callbacks-and-reactive-control-flow.md:78
 msgctxt "s-5f472fb0f9ae-0043"
 msgid "**The name ⟦CODE_0001⟧ is special.** ⟦CODE_0002⟧ with no listener *throws* ⟦CODE_0003⟧. Every other name with no listener does nothing."
-msgstr "**El nombre ⟦CODE_0001⟧ es especial.** Si no hay un escuchador de eventos, ⟦CODE_0002⟧ *lanza* ⟦CODE_0003⟧. Si no hay un escuchador para cualquier otro nombre, no pasa nada."
+msgstr "**El nombre ⟦CODE_0001⟧ es especial.** Si no hay un oyente de eventos, ⟦CODE_0002⟧ *lanza* ⟦CODE_0003⟧. Si no hay un oyente para cualquier otro nombre, no pasa nada."
 
 #: lessons/cs-source/chapters/10-events-callbacks-and-reactive-control-flow.md:79
 msgctxt "s-7f7342258a16-0044"
 msgid "**A copy of the listener list is made for each ⟦CODE_0001⟧.** A listener that removes listeners (or adds some) changes the *next* emit, not the one in flight."
-msgstr "**Cada ⟦CODE_0001⟧ usa una copia de la lista de escuchadores de eventos.** Si un escuchador quita o agrega escuchadores, cambia lo que hará el *siguiente* emit. La emisión en curso no cambia."
+msgstr "**Cada ⟦CODE_0001⟧ usa una copia de la lista de oyentes de eventos.** Si un oyente quita o agrega oyentes, cambia lo que hará el *siguiente* emit. La emisión en curso no cambia."
 
 #: lessons/cs-source/chapters/10-events-callbacks-and-reactive-control-flow.md:80
 msgctxt "s-35777dda6da6-0045"
@@ -240,12 +240,12 @@ msgstr "**Los temporizadores, los trabajos inmediatos y las microtareas tienen u
 #: lessons/cs-source/chapters/10-events-callbacks-and-reactive-control-flow.md:81
 msgctxt "s-6759a96c4d46-0046"
 msgid "**An ⟦CODE_0001⟧ listener's failure is not caught by a ⟦CODE_0002⟧ around ⟦CODE_0003⟧.** The listener returns a promise, and ⟦CODE_0004⟧ has already returned. The option ⟦CODE_0005⟧ turns such a rejection into an ⟦CODE_0006⟧ event."
-msgstr "**Un ⟦CODE_0002⟧ alrededor de ⟦CODE_0003⟧ no captura el fallo de un escuchador de eventos ⟦CODE_0001⟧.** El escuchador devuelve una promesa y ⟦CODE_0004⟧ ya retornó. La opción ⟦CODE_0005⟧ convierte ese rechazo en un evento ⟦CODE_0006⟧."
+msgstr "**Un ⟦CODE_0002⟧ alrededor de ⟦CODE_0003⟧ no captura el fallo de un oyente de eventos ⟦CODE_0001⟧.** El oyente devuelve una promesa y ⟦CODE_0004⟧ ya retornó. La opción ⟦CODE_0005⟧ convierte ese rechazo en un evento ⟦CODE_0006⟧."
 
 #: lessons/cs-source/chapters/10-events-callbacks-and-reactive-control-flow.md:82
 msgctxt "s-6f17c9c1c2ca-0047"
 msgid "**Listeners need an owner.** A listener that nobody removes can keep a whole object alive. Node warns when one event has more than ten listeners, because that is usually a leak. A timer or an immediate left behind can keep the process from ending. ⟦MACRO_0001⟧ ends by removing every listener, and its lab checks that no timer or immediate is left."
-msgstr "**Alguien debe hacerse cargo de los escuchadores de eventos.** Un escuchador que nadie retira puede mantener vivo un objeto entero. Node avisa cuando un evento tiene más de diez escuchadores, porque eso suele indicar una fuga. Un temporizador o un trabajo inmediato pendiente puede impedir que el proceso termine. Al terminar, ⟦MACRO_0001⟧ retira todos los escuchadores. Su laboratorio comprueba que no quede ningún temporizador ni trabajo inmediato."
+msgstr "**Alguien debe hacerse cargo de los oyentes de eventos.** Un oyente que nadie retira puede mantener vivo un objeto entero. Node avisa cuando un evento tiene más de diez oyentes, porque eso suele indicar una fuga. Un temporizador o un trabajo inmediato pendiente puede impedir que el proceso termine. Al terminar, ⟦MACRO_0001⟧ retira todos los oyentes. Su laboratorio comprueba que no quede ningún temporizador ni trabajo inmediato."
 
 #: lessons/cs-source/chapters/10-events-callbacks-and-reactive-control-flow.md:84
 msgctxt "s-3998f27f40da-0048"
@@ -255,22 +255,22 @@ msgstr "Máquinas de estados, reentrada y finalización"
 #: lessons/cs-source/chapters/10-events-callbacks-and-reactive-control-flow.md:86
 msgctxt "s-7e682d4ed339-0049"
 msgid "A program of listeners is a ⟦MACRO_0001⟧: a state, and moves that events trigger. ⟦MACRO_0002⟧ keeps its state in one object that only listeners touch, and each listener is one transition. Two questions decide whether such a program is sound."
-msgstr "Un programa de escuchadores de eventos es un ⟦MACRO_0001⟧: tiene un estado y los eventos provocan transiciones. ⟦MACRO_0002⟧ guarda su estado en un solo objeto al que solo acceden los escuchadores. Cada escuchador es una transición. Dos preguntas permiten saber si un programa así está bien construido."
+msgstr "Un programa de oyentes de eventos es un ⟦MACRO_0001⟧: tiene un estado y los eventos provocan transiciones. ⟦MACRO_0002⟧ guarda su estado en un solo objeto al que solo acceden los oyentes. Cada oyente es una transición. Dos preguntas permiten saber si un programa así está bien construido."
 
 #: lessons/cs-source/chapters/10-events-callbacks-and-reactive-control-flow.md:88
 msgctxt "s-0e9c511d8ec0-0050"
 msgid "**Can a listener be called again while it is still running?** That is *reentrancy*. A synchronous ⟦CODE_0001⟧ allows it: a listener emits an event whose listener emits the first event again. The synchronous column above is exactly that, and its price is the stack. The scheduled version cannot be re-entered, because the next card is a new turn."
-msgstr "**¿Se puede volver a llamar a un escuchador de eventos mientras aún se ejecuta?** Eso es la *reentrada*. Un ⟦CODE_0001⟧ síncrono lo permite: un escuchador emite un evento y el escuchador de ese evento vuelve a emitir el primero. Eso es justo lo que ocurre en la columna síncrona de arriba. La pila paga el precio. La versión programada no admite esa reentrada porque la siguiente tarjeta se procesa en otro turno."
+msgstr "**¿Se puede volver a llamar a un oyente de eventos mientras aún se ejecuta?** Eso es la *reentrada*. Un ⟦CODE_0001⟧ síncrono lo permite: un oyente emite un evento y el oyente de ese evento vuelve a emitir el primero. Eso es justo lo que ocurre en la columna síncrona de arriba. La pila paga el precio. La versión programada no admite esa reentrada porque la siguiente tarjeta se procesa en otro turno."
 
 #: lessons/cs-source/chapters/10-events-callbacks-and-reactive-control-flow.md:90
 msgctxt "s-a30bb774486e-0051"
 msgid "**Does it end?** A chain of events that never stops is a loop that nobody can see. The program must have one listener that does *not* announce the next step, and it must tidy up: roll back what was not committed, close the database, remove the listeners and stop the timers. In ⟦MACRO_0001⟧ that is ⟦CODE_0002⟧ (or ⟦CODE_0003⟧), and then ⟦CODE_0004⟧ removes everything."
-msgstr "**¿Termina?** Una cadena de eventos que nunca se detiene es un bucle que nadie ve. El programa debe tener un escuchador de eventos que *no* anuncie el siguiente paso. También debe revertir lo que no se confirmó, cerrar la base de datos, retirar los escuchadores y detener los temporizadores. En ⟦MACRO_0001⟧ esa función corresponde a ⟦CODE_0002⟧ (o a ⟦CODE_0003⟧). Luego ⟦CODE_0004⟧ retira todo."
+msgstr "**¿Termina?** Una cadena de eventos que nunca se detiene es un bucle que nadie ve. El programa debe tener un oyente de eventos que *no* anuncie el siguiente paso. También debe revertir lo que no se confirmó, cerrar la base de datos, retirar los oyentes y detener los temporizadores. En ⟦MACRO_0001⟧ esa función corresponde a ⟦CODE_0002⟧ (o a ⟦CODE_0003⟧). Luego ⟦CODE_0004⟧ retira todo."
 
 #: lessons/cs-source/chapters/10-events-callbacks-and-reactive-control-flow.md:92
 msgctxt "s-1be6bb6b8e51-0052"
 msgid "A listener cannot pause in the middle and be resumed, so a chain of listeners is not a coroutine (see ⟦MACRO_0001⟧). Each listener runs to its end and returns, and the next one starts fresh. State has to live outside them. The same is true for a closure (see ⟦MACRO_0002⟧) used as a callback: it keeps variables, but not a *place* to resume."
-msgstr "Un escuchador de eventos no puede pausarse a mitad de camino y reanudarse después. Por eso una cadena de escuchadores no es una corrutina (mira ⟦MACRO_0001⟧). Cada escuchador se ejecuta hasta el final y retorna. El siguiente empieza de cero. El estado debe quedar fuera de los escuchadores. Lo mismo ocurre con una clausura (mira ⟦MACRO_0002⟧) que se usa como retrollamada: conserva variables, pero no conserva un *punto* para reanudar la ejecución."
+msgstr "Un oyente de eventos no puede pausarse a mitad de camino y reanudarse después. Por eso una cadena de oyentes no es una corrutina (mira ⟦MACRO_0001⟧). Cada oyente se ejecuta hasta el final y retorna. El siguiente empieza de cero. El estado debe quedar fuera de los oyentes. Lo mismo ocurre con una clausura (mira ⟦MACRO_0002⟧) que se usa como retrollamada: conserva variables, pero no conserva un *punto* para reanudar la ejecución."
 
 #: lessons/cs-source/chapters/10-events-callbacks-and-reactive-control-flow.md:94
 msgctxt "s-1a44cd6ae5c8-0053"
@@ -365,7 +365,7 @@ msgstr "Los eventos tampoco convienen cuando:"
 #: lessons/cs-source/chapters/10-events-callbacks-and-reactive-control-flow.md:116
 msgctxt "s-3988b214e80d-0071"
 msgid "there is exactly one listener, and it is always the same one. A function call says the same thing, is shorter and a debugger can step through it;"
-msgstr "hay exactamente un escuchador de eventos y siempre es el mismo. Una llamada a una función dice lo mismo y es más corta. Un depurador permite recorrerla paso a paso;"
+msgstr "hay exactamente un oyente de eventos y siempre es el mismo. Una llamada a una función dice lo mismo y es más corta. Un depurador permite recorrerla paso a paso;"
 
 #: lessons/cs-source/chapters/10-events-callbacks-and-reactive-control-flow.md:117
 msgctxt "s-5c6fc320aeea-0072"
@@ -395,7 +395,7 @@ msgstr "⟦SEP_0001⟧ Entrada ⟦SEP_0002⟧ Qué tiene ⟦SEP_0003⟧ ¿El pro
 #: lessons/cs-source/chapters/10-events-callbacks-and-reactive-control-flow.md:126
 msgctxt "s-0575efe9a17d-0077"
 msgid "⟦SEP_0003⟧ ⟦MACRO_0001⟧ ⟦SEP_0004⟧ Ten listeners on one emitter; ⟦CODE_0002⟧ between cards; a pulse timer ⟦SEP_0005⟧ **Yes.** The listeners are the program ⟦SEP_0006⟧"
-msgstr "⟦SEP_0003⟧ ⟦MACRO_0001⟧ ⟦SEP_0004⟧ Diez escuchadores de eventos en un emisor, ⟦CODE_0002⟧ entre tarjetas y un temporizador para el pulso ⟦SEP_0005⟧ **Sí.** Los escuchadores de eventos son el programa ⟦SEP_0006⟧"
+msgstr "⟦SEP_0003⟧ ⟦MACRO_0001⟧ ⟦SEP_0004⟧ Diez oyentes de eventos en un emisor, ⟦CODE_0002⟧ entre tarjetas y un temporizador para el pulso ⟦SEP_0005⟧ **Sí.** Los oyentes de eventos son el programa ⟦SEP_0006⟧"
 
 #: lessons/cs-source/chapters/10-events-callbacks-and-reactive-control-flow.md:127
 msgctxt "s-c7b5ef449800-0078"

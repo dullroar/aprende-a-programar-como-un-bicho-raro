@@ -92,7 +92,7 @@ Estas reglas salen de `review-decisions-2026-11-20.md` y completan las reglas 1 
 
 ### 2.2 Términos de la revisión editorial
 
-Las decisiones de vocabulario de esa revisión (Parte C) viven en `glossary.es.yaml`. Las más visibles: *retrollamada* (*callback*; decisión d03 del plan v4-es-2, que sustituye a «función de devolución de llamada» y se glosa con «(*callback*)» en el primer uso de cada capítulo; «plomería» se admite como figura retórica por la decisión d10 c), *escuchador de eventos*, *evaluación inmediata* (se retira «calcular al escribir»), *ámbito* para el enlace de nombres y *alcance* para lo que cubre una guía, *commit de Git* frente a *confirmación de la transacción*, *intérprete de comandos* (*shell*) frente a *terminal*, y *adaptación* para *port*.
+Las decisiones de vocabulario de esa revisión (Parte C) viven en `glossary.es.yaml`. Las más visibles: *retrollamada* (*callback*; decisión d03 del plan v4-es-2, que sustituye a «función de devolución de llamada» y se glosa con «(*callback*)» en el primer uso de cada capítulo; «plomería» se admite como figura retórica por la decisión d10 c), *oyente de eventos* (*listener*; decisión del plan bow-es, paso c02, que sustituye a «escuchador», prohibido por la comprobación E06 y glosado una vez en cada capítulo, lección y guía), *evaluación inmediata* (se retira «calcular al escribir»), *ámbito* para el enlace de nombres y *alcance* para lo que cubre una guía, *commit de Git* frente a *confirmación de la transacción*, *intérprete de comandos* (*shell*) frente a *terminal*, y *adaptación* para *port*.
 
 ## 3. Decisiones heredadas de la guía en inglés
 

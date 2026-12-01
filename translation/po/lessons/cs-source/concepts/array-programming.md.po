@@ -74,7 +74,7 @@ msgstr "totales: 19 35 54 65"
 #: lessons/cs-source/concepts/array-programming.md:13
 msgctxt "s-0de9c66dd293-0007"
 msgid "compare every total with 40"
-msgstr "compara cada total con 40"
+msgstr "compara totales con 40"
 
 #: lessons/cs-source/concepts/array-programming.md:13
 msgctxt "s-b92a0eeb46c0-0008"
@@ -94,7 +94,7 @@ msgstr "tarjetas que se conservan: 3"
 #: lessons/cs-source/concepts/array-programming.md:15
 msgctxt "s-4583c775feba-0011"
 msgid "take 3 from hours"
-msgstr "toma 3 del arreglo de horas"
+msgstr "toma 3 de las horas"
 
 #: lessons/cs-source/concepts/array-programming.md:15
 msgctxt "s-e3e6edff91d4-0012"

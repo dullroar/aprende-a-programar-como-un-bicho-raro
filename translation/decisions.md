@@ -14,6 +14,7 @@ Source: `review-decisions-2026-11-20.md` (Parts B, C, F). Applied in this commit
 | --- | --- | --- |
 | callback | retrollamada | función de devolución de llamada (*callback*); `retrollamada` is now banned |
 | listener | oyente | escuchador de eventos |
+| listener (plan bow-es, step c02-polish-2, 2026-12-01) | escuchador de eventos | oyente de eventos (*listener* at first use); `escuchador` is now banned |
 | eager evaluation | evaluación ansiosa, "calcular al escribir" | evaluación inmediata; both retired |
 | scope | ámbito, alcance banned | ámbito (binding); new term `scope-coverage` = alcance (what a guide covers) |
 | transaction commit | confirmación | confirmación de la transacción |

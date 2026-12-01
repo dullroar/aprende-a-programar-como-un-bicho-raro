@@ -535,7 +535,7 @@ msgstr "**⟦CODE_0001⟧**: la prueba de ciclo de vida depende de una recolecci
 #: lessons/blocking-problems.md:145
 msgctxt "s-2a8cf52461e4-0105"
 msgid "**⟦CODE_0001⟧**: needs Node 24 or newer, to keep the three Node entries in step. ⟦CODE_0002⟧ is synchronous, so the program must schedule each card with ⟦CODE_0003⟧ or the stack grows with every card. A throw in a listener goes to the caller of ⟦CODE_0004⟧, so every listener catches its own. An emitter has no backpressure: this program is safe only because each card waits for the one before it."
-msgstr "**⟦CODE_0001⟧**: requiere Node 24 o posterior, para mantener las tres entradas de Node al paso. ⟦CODE_0002⟧ es síncrono, así que el programa debe planificar cada tarjeta con ⟦CODE_0003⟧ o la pila crece con cada tarjeta. Una excepción lanzada en un escuchador de eventos llega a quien llama a ⟦CODE_0004⟧, así que cada escuchador de eventos captura la suya. Un emisor no tiene contrapresión: este programa es seguro solo porque cada tarjeta espera a la anterior. "
+msgstr "**⟦CODE_0001⟧**: requiere Node 24 o posterior, para mantener las tres entradas de Node al paso. ⟦CODE_0002⟧ es síncrono, así que el programa debe planificar cada tarjeta con ⟦CODE_0003⟧ o la pila crece con cada tarjeta. Una excepción lanzada en un oyente de eventos llega a quien llama a ⟦CODE_0004⟧, así que cada oyente de eventos captura la suya. Un emisor no tiene contrapresión: este programa es seguro solo porque cada tarjeta espera a la anterior. "
 
 #: lessons/blocking-problems.md:147
 msgctxt "s-a4fe8b822d92-0106"

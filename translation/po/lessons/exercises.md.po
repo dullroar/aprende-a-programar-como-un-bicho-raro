@@ -312,7 +312,7 @@ msgstr "Paso 2: las filas muestran la semana ISO ⟦CODE_0001⟧, que coincide c
 #: lessons/exercises.md:117
 msgctxt "s-85af0838d3dc-0054"
 msgid "B5. CMake: mutate the literal (verified)"
-msgstr "B5. CMake: muta el literal (verificado)"
+msgstr "B5. CMake: modifica el literal (verificado)"
 
 #: lessons/exercises.md:119
 msgctxt "s-1788765218d5-0055"
@@ -427,7 +427,7 @@ msgstr "Las cinco horas para la semilla 42 son ⟦CODE_0001⟧. Explica por qué
 #: lessons/exercises.md:157
 msgctxt "s-0772df0f8aec-0073"
 msgid "Name the one operator in [⟦CODE_0001⟧](⟦DEST_0002⟧) that is *eager* and forces the lazy stages. In [⟦CODE_0003⟧](⟦DEST_0004⟧), when does the query produce the sum that controls the loop?"
-msgstr "Nombra el único operador de [⟦CODE_0001⟧](⟦DEST_0002⟧) que es *ansioso* (*eager*) y fuerza las etapas perezosas. En [⟦CODE_0003⟧](⟦DEST_0004⟧), ¿cuándo produce la consulta la suma que controla el bucle?"
+msgstr "Nombra el único operador de [⟦CODE_0001⟧](⟦DEST_0002⟧) que usa *evaluación inmediata* (*eager*) y fuerza las etapas perezosas. En [⟦CODE_0003⟧](⟦DEST_0004⟧), ¿cuándo produce la consulta la suma que controla el bucle?"
 
 #: lessons/exercises.md:159
 msgctxt "s-27ac632e873f-0074"
@@ -734,7 +734,7 @@ msgstr "Paso 3: se descartan los dos caracteres, así que las horas son 10. Cinc
 #: lessons/exercises.md:266
 msgctxt "s-1c66ea6c956e-0126"
 msgid "B15. GNU find: move the stop rule, read the profile (verified)"
-msgstr "B15. GNU find: mueve la regla de parada, lee el perfil (verificado)"
+msgstr "B15. GNU find: mueve la regla de parada y lee el perfil (verificado)"
 
 #: lessons/exercises.md:268
 msgctxt "s-a4ceb0bead18-0127"
@@ -824,7 +824,7 @@ msgstr "**Lección:** [tar](⟦DEST_0001⟧). **Entrada:** una copia de ⟦CODE_
 #: lessons/exercises.md:297
 msgctxt "s-cdea4041af0a-0142"
 msgid "For seed 42 the cards are ⟦CODE_0001⟧, ⟦CODE_0002⟧, ⟦CODE_0003⟧, so the total reaches 12, 29 and 46 hours. The run needs 46 ticks."
-msgstr "Con la semilla 42 las tarjetas son ⟦CODE_0001⟧, ⟦CODE_0002⟧ y ⟦CODE_0003⟧, así que el total sube a 12, 29 y 46 horas. La ejecución necesita 46 ticks."
+msgstr "Con la semilla 42 las tarjetas son ⟦CODE_0001⟧, ⟦CODE_0002⟧ y ⟦CODE_0003⟧, así que el total sube a 12, 29 y 46 horas. La ejecución necesita 46 tics."
 
 #: lessons/exercises.md:299
 msgctxt "s-566970f44bc6-0143"
@@ -857,7 +857,7 @@ msgstr "Paso 2: con ⟦CODE_0001⟧ la retrollamada (*callback*) se ejecuta una 
 #: lessons/exercises.md:308
 msgctxt "s-6a10e08df29c-0147"
 msgid "Step 3: ⟦CODE_0001⟧ makes a record four blocks. 260 blocks make 65 records and 65 ticks. The run finishes with the same three cards, and 19 ticks are idle."
-msgstr "Paso 3: ⟦CODE_0001⟧ hace que un registro ocupe cuatro bloques. 260 bloques forman 65 registros y 65 ticks. La ejecución termina con las mismas tres tarjetas y hay 19 tics inactivos."
+msgstr "Paso 3: ⟦CODE_0001⟧ hace que un registro ocupe cuatro bloques. 260 bloques forman 65 registros y 65 tics. La ejecución termina con las mismas tres tarjetas y hay 19 tics inactivos."
 
 #: lessons/exercises.md:309
 msgctxt "s-5365a93db466-0148"
@@ -1019,7 +1019,7 @@ msgstr "Paso 4: ⟦CODE_0001⟧ y ⟦CODE_0002⟧. La semana es la semana ISO, y
 #: lessons/exercises.md:362
 msgctxt "s-ec74321c9024-0175"
 msgid "B21. JavaScript, weirder: move the stop rule in a closure and watch the demand (verified)"
-msgstr "B21. JavaScript, más raro: mueve la regla de parada a una clausura (*closure*) y observa la demanda (verificado)"
+msgstr "B21. JavaScript, más raro: mueve la regla de parada a una clausura y observa la demanda (verificado)"
 
 #: lessons/exercises.md:364
 msgctxt "s-fc87325fed7e-0176"
@@ -1070,7 +1070,7 @@ msgstr "Paso 4: dos líneas ⟦CODE_0001⟧ (y ⟦CODE_0002⟧). El consumidor d
 #: lessons/exercises.md:387
 msgctxt "s-db039090db1b-0184"
 msgid "B22. JavaScript, event-driven: predict the trace, then remove the boundary (verified)"
-msgstr "B22. JavaScript, dirigido por eventos: predice la traza y luego elimina el límite (verificado)"
+msgstr "B22. JavaScript, dirigido por eventos: predice la traza y luego quita el límite (verificado)"
 
 #: lessons/exercises.md:389
 msgctxt "s-bae4df71bf98-0185"
@@ -1094,7 +1094,7 @@ msgstr "**Predice** la traza de una ejecución en la que las tres tarjetas tiene
 #: lessons/exercises.md:415
 msgctxt "s-1e4fb07edb92-0188"
 msgid "In the copy, remove the scheduling boundary: in the ⟦CODE_0001⟧ listener, replace ⟦CODE_0002⟧ with ⟦CODE_0003⟧. Run the lab again, and ⟦CODE_0004⟧. Then run a very long run:"
-msgstr "En la copia, quita el límite de planificación: en el escuchador de eventos ⟦CODE_0001⟧, reemplaza ⟦CODE_0002⟧ por ⟦CODE_0003⟧. Ejecuta el laboratorio de nuevo y ⟦CODE_0004⟧. Luego haz una ejecución muy larga:"
+msgstr "En la copia, quita el límite de planificación: en el oyente de eventos ⟦CODE_0001⟧, reemplaza ⟦CODE_0002⟧ por ⟦CODE_0003⟧. Ejecuta el laboratorio de nuevo y ⟦CODE_0004⟧. Luego haz una ejecución muy larga:"
 
 #: lessons/exercises.md:423
 msgctxt "s-25a6d88c8d4f-0189"
@@ -1114,7 +1114,7 @@ msgstr "Paso 1: pasan las 14 pruebas."
 #: lessons/exercises.md:428
 msgctxt "s-d3add27dbd3c-0192"
 msgid "Step 2: ⟦CODE_0001⟧, ⟦CODE_0002⟧, ⟦CODE_0003⟧. ⟦CODE_0004⟧ calls the listener before it returns. ⟦CODE_0005⟧ only asks, and the function runs after the current code has finished."
-msgstr "Paso 2: ⟦CODE_0001⟧, ⟦CODE_0002⟧, ⟦CODE_0003⟧. ⟦CODE_0004⟧ llama al escuchador de eventos antes de devolver el control. ⟦CODE_0005⟧ solo pregunta, y la función se ejecuta después de que termine el código actual."
+msgstr "Paso 2: ⟦CODE_0001⟧, ⟦CODE_0002⟧, ⟦CODE_0003⟧. ⟦CODE_0004⟧ llama al oyente de eventos antes de devolver el control. ⟦CODE_0005⟧ solo pregunta, y la función se ejecuta después de que termine el código actual."
 
 #: lessons/exercises.md:429
 msgctxt "s-d8e92930325f-0193"
@@ -1316,7 +1316,7 @@ msgstr "Nombra una entrada cuyas filas dan un total de exactamente 40 porque los
 #: lessons/exercises.md:510
 msgctxt "s-d8383a3cc59b-0230"
 msgid "E2. Change the XAML interpreter's seed"
-msgstr "E2. Cambia la semilla del intérprete XAML"
+msgstr "E2. Cambia la semilla del intérprete de XAML"
 
 #: lessons/exercises.md:512
 msgctxt "s-4c1536bdefc2-0231"
