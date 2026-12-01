@@ -21,9 +21,9 @@ touches:
 lane: none
 gate: test -s plans/v4-es-2/records/c20-file-names.md && python3 tools/pathmap.py --check && python3 tools/inventory.py --check && python3 -I tools/edition_checks.py --only E14 && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
-claimed_by: ""
-claimed_at: ""
-evidence: "Gate command passed on 2026-12-01 (record, pathmap --check, inventory --check, E14, verify --fast, secret_guard --tracked, git diff --check). All three candidates kept: a frozen file names each path. E14 skips the generator source lessons/cs-source."
+claimed_by: claude sonnet
+claimed_at: "2026-12-01T14:54:22Z"
+evidence: gate passed 2026-12-01 (driver-verified)
 ---
 # Spanish names for the files that a student sees
 
