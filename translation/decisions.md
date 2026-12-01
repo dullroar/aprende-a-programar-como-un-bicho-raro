@@ -71,3 +71,7 @@ Recorded by Claude from Jim's answers in the session.
 3. **Model-reviewer recall test for the localized code comments:** run it. An AI jury will be used on the comments.
 4. **Part III (translation guide and upstream package):** start it. Note: the plan's entry gate names the outside adversarial review (the Jury) as evidence. That review has not happened yet; Jim waives that part of the gate for starting the drafting work. Nothing is published, pushed or sent to the upstream maintainers by the loop. The approval of both guides stays a separate checkpoint.
 5. **Tag a third release candidate** (`v4-es.0-rc3`, local, not pushed) when the six families and the recall test are done and the release check passes.
+
+## 2026-11-30 CI check "PDF release gate" made able to run (step k01-ci-pdf-gate)
+
+The workflow now installs `requirements-es.txt` (PyYAML), sets `BOOK_LANG=es` and runs on pushes to `loop/es-v4`. No check was removed. Jim authorized this change for this step only.

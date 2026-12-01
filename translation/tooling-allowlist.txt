@@ -24,7 +24,7 @@ lessons/book/guide_impact.py  # P3B-003: guide folder and source patterns from t
 lessons/book/test_document_links.py  # P3B-003: front-matter and guide front matter paths from the catalog
 lessons/book/test_pdf_lint.py  # P3B-006b: the real front matter is found through catalog.checkout()
 .github/workflows/context.yml  # t00: secret guard job (new workflow, not in English)
-.github/workflows/pdf-release-gate.yml  # P3B-005: build commands at the Spanish folder names (data: never in the scratch-proof layer)
+.github/workflows/pdf-release-gate.yml  # P3B-005: build commands at the Spanish folder names; k01-ci-pdf-gate: PyYAML via requirements-es.txt, BOOK_LANG=es, push branch loop/es-v4 (data: never in the scratch-proof layer)
 lessons/book/chapters.txt  # P3B-005: entries in the Spanish layout (data: never in the scratch-proof layer)
 lessons/study-guides/chapters.txt  # P3B-005: entries in the Spanish layout (data: never in the scratch-proof layer)
 lessons/book/guide-dependencies.json  # P3B-005: source-path keys in the Spanish layout (data: never in the scratch-proof layer)
