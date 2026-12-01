@@ -27,9 +27,9 @@ lane: none
 gate: ! grep -rq 'Más información:' lessons/cs-source lessons/informatica && ! grep -rq '| [^|]*Regular expressions' lessons/informatica lessons/indice.md lessons/objetivos.md && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
 tier: light
-claimed_by: ""
-claimed_at: ""
-evidence: "2026-12-01: gate command passes (both greps empty; verify --fast OK 22 checks; secret_guard --tracked 0 findings; git diff --check clean). scratch_proof.py exit 0 (English output unchanged). edition_checks E05 ok; E01/E06 failures remain only in files of later steps. Changes: Lee más: in 12 concept POs and sources; language_names block in es.yaml and en.yaml (en has the English value, because the catalog mirror check needs equal keys); cs.py uses the catalog name and files Spanish entries under the noun after an article (link text unchanged); problemas-superados heading name; regenerated lessons/informatica and indice.md."
+claimed_by: claude sonnet
+claimed_at: "2026-12-01T14:13:46Z"
+evidence: gate passed 2026-12-01 (driver-verified)
 ---
 # The lead-in 'Lee más:', the language names and the order of the index
 
