@@ -78,7 +78,7 @@ Mira [`apl-weird/timecards.apl` L51-54](../../src/apl-weird/timecards.apl#L51-L5
 
 ```apl
 Genes←('N←',⍕N+1) ('C←',⍕4|C+1) ('H←',⍕D) ('T←',⍕T+D)
-Alive←40≥T                                       ⍝ 1 until the total passes 40
+Alive←40≥T                                       ⍝ 1 hasta que el total pasa de 40
 Kid←⎕FX Alive/(⊂'Card',(⍕N+1),Locals),Genes,5↓⊂[1]⎕CR 'Card',⍕N
 ⍎Alive/'Card',⍕N+1
 ```

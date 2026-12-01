@@ -99,7 +99,7 @@ msgstr "Flujo del programa"
 #: src/find-posix/README.md:64
 msgctxt "s-58aa1021ffe3-0017"
 msgid "find-posix: find walks into the directories that its own -exec just made"
-msgstr "find-posix: `find` recorre los directorios que su propio `-exec` acaba de crear"
+msgstr "find-posix: find recorre los directorios que su propio -exec acaba de crear"
 
 #: src/find-posix/README.md:65
 msgctxt "s-51ad458a9c09-0018"

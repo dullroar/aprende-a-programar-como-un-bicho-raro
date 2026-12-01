@@ -135,7 +135,7 @@ msgstr "thread::scope: un hilo de trabajo guarda el lote en una transacción; jo
 #: src/RustChallenge1/README.md:61
 msgctxt "s-1330a7f1df36-0025"
 msgid "GTK Builder XML makes the window; glib MainLoop.run blocks, a timeout redraws"
-msgstr "El XML de GTK Builder crea la ventana; `MainLoop.run` de glib bloquea el hilo y un temporizador redibuja"
+msgstr "El XML de GTK Builder crea la ventana; MainLoop.run de glib bloquea el hilo y un temporizador redibuja"
 
 #: src/RustChallenge1/README.md:62
 msgctxt "s-f634309dad56-0026"

@@ -21,4 +21,4 @@
 
 Esta traducción de la licencia es informativa. El texto vinculante es el archivo `LICENSE`, en inglés.
 
-Edición en español de *Learn Programming the Weird Way!* (v5), de Jim Lehmer y Ken Astl. Traducción y adaptación hechas con modelos de lenguaje. El texto vinculante de la licencia es el archivo `LICENSE`, en inglés.
+Edición en español de *Learn Programming the Weird Way!* (v5), de Jim Lehmer y Ken Astl. Traducción y adaptación hechas con modelos de lenguaje.

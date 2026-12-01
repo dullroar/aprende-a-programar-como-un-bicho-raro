@@ -58,7 +58,7 @@ flowchart TD
     D -->|Sí| E["Some(batch.extended(hours)): un nuevo lote inmutable con una tarjeta más"]
     E --> B
     D -->|No| F["thread::scope: un hilo de trabajo guarda el lote en una transacción; join espera"]
-    F --> G["El XML de GTK Builder crea la ventana; `MainLoop.run` de glib bloquea el hilo y un temporizador redibuja"]
+    F --> G["El XML de GTK Builder crea la ventana; MainLoop.run de glib bloquea el hilo y un temporizador redibuja"]
     G --> H["Cierras la ventana: next devuelve None y el for termina"]
 ```
 

@@ -60,7 +60,7 @@ flowchart TD
     B --> C["Empuja 41 capturas vacías al grupo b: el presupuesto"]
     C --> D{{"¿La pila del presupuesto no está vacía?"}}
     D -->|Sí| E["Selector de categoría: la primera bandera que aún no está activada indica la categoría"]
-    E --> F["Busca de 10 a 19 horas (letras *a*): cada una extrae un token de presupuesto si queda alguno y apila uno en la pila total s"]
+    E --> F["Busca de 10 a 19 horas (la letra 'a'): cada una extrae un token de presupuesto si queda alguno y apila uno en la pila total s"]
     F --> D
     D -->|"no: un lookahead que falla hace fallar la pasada"| G["El bucle de la estrella termina y la coincidencia tiene éxito"]
     G --> H["El anfitrión lee las capturas: las categorías, las horas y el tamaño de s"]

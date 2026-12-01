@@ -240,7 +240,7 @@ Desde [`LinqChallenge1`](../../src/LinqChallenge1/README.md) ([sección original
 
 ```mermaid
 flowchart TD
-    accTitle: LinqChallenge1: una reducción (*fold*) de evaluación inmediata primero y después etapas diferidas que el último Aggregate fuerza
+    accTitle: LinqChallenge1: una reducción (fold) de evaluación inmediata primero y después etapas diferidas que el último Aggregate fuerza
     accDescr: Un diagrama de flujo con dos grupos. El grupo de evaluación inmediata se ejecuta primero porque es el argumento más interno. Un Aggregate acumula los cinco días fijos en entidades rastreadas y rechaza un día que pasaría de 40 horas, y después la tupla llama a SaveChanges. El grupo de ejecución diferida es una cadena de etapas LINQ que no hace nada hasta que se le pide. El Aggregate final lo pide. Esa demanda (pull) activa la consulta de EF Core y el retorno a objetos, luego un segundo Aggregate que reduce las filas guardadas a un informe, luego la etapa que construye y muestra la ventana, y luego la etapa que inicia el pulso y llama a Application.Run, que mantiene en marcha el despachador de WPF hasta que se cierra la ventana.
     subgraph E["Evaluación inmediata"]
         A["Aggregate: acumula días y rechaza lo que pasa de 40 h"] --> B["SaveChanges: guarda las entidades"]
@@ -314,7 +314,7 @@ flowchart TD
     D -->|Sí| E["Some(batch.extended(hours)): un nuevo lote inmutable con una tarjeta más"]
     E --> B
     D -->|No| F["thread::scope: un hilo de trabajo guarda el lote en una transacción; join espera"]
-    F --> G["El XML de GTK Builder crea la ventana; `MainLoop.run` de glib bloquea el hilo y un temporizador redibuja"]
+    F --> G["El XML de GTK Builder crea la ventana; MainLoop.run de glib bloquea el hilo y un temporizador redibuja"]
     G --> H["Cierras la ventana: next devuelve None y el for termina"]
 ```
 

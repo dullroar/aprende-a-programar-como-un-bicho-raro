@@ -18,8 +18,8 @@ Estos programas escriben archivos e inician procesos. No ejecutes en tu propia m
 `<folder>` puede ser cualquier carpeta, no solo una dentro de `src/`. **Trabaja sobre una copia** para que tu copia de trabajo se mantenga limpia:
 
 ```bash
-WORK=$(mktemp -d)                  # a scratch folder
-cp -r src/cobol-weird "$WORK/"     # then edit $WORK/cobol-weird/... and run the commands on that folder
+WORK=$(mktemp -d)                  # una carpeta temporal
+cp -r src/cobol-weird "$WORK/"     # luego edita $WORK/cobol-weird/... y ejecuta los comandos en esa carpeta
 ```
 
 (`run-image.sh` da a su imagen de Docker el nombre de la carpeta, así que conserva el nombre de la carpeta.)
@@ -38,7 +38,7 @@ Reglas básicas:
 ```bash
 sandbox/container/run-image.sh src/cobol-weird > out.txt 2>&1
 bash lessons/tools/check-demo.sh out.txt          # PASS: 3 rows, total 46 (limit 40)
-bash lessons/tools/check-demo.sh out.txt 50       # the same check against a limit of 50
+bash lessons/tools/check-demo.sh out.txt 50       # la misma comprobación con un límite de 50
 ```
 
 ## A. Calentamiento: predice y luego ejecuta

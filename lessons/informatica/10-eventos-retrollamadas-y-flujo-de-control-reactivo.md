@@ -42,13 +42,13 @@ La columna del medio tiene trampa. *Parece* un caso de eventos, pero se comporta
 Una ejecución de [`javascript-events`](../../src/javascript-events/README.md) con tres tarjetas de 19 horas. `>name` marca el inicio de un `emit` y `<name` marca su retorno:
 
 ```text
->start <start                              <- turn 1: asks for the first card, returns
+>start <start                              <- turno 1: pide la primera tarjeta y vuelve
 >generate >card-created >card-saved >total-updated
-<total-updated <card-saved <card-created <generate     <- turn 2: card 1, then the stack is empty
+<total-updated <card-saved <card-created <generate     <- turno 2: tarjeta 1, y luego la pila queda vacía
 >generate >card-created >card-saved >total-updated
-<total-updated <card-saved <card-created <generate     <- turn 3: card 2
+<total-updated <card-saved <card-created <generate     <- turno 3: tarjeta 2
 >generate >card-created >card-saved >total-updated >finished >done
-<done <finished <total-updated <card-saved <card-created <generate   <- turn 4: card 3 (57 hours)
+<done <finished <total-updated <card-saved <card-created <generate   <- turno 4: tarjeta 3 (57 horas)
 ```
 
 El anidamiento muestra la pila de llamadas. Dentro de un turno, los eventos son *llamadas*: `card-created` se ejecuta dentro de `generate` y `generate` no puede retornar hasta que termine esa llamada. Entre turnos, la pila queda vacía y el bucle de eventos retoma el control. El diagrama es una vista simplificada: no incluye la llamada a `total-updated`.

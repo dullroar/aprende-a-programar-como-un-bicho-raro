@@ -197,7 +197,7 @@ msgstr ""
 #: docs/curriculum.md:58
 msgctxt "s-bbf8ff04c331-0033"
 msgid "All programs use fictional **⟦DNT_0001⟧** data. Read the source first. Run it only in the sandbox. See [Running things safely](⟦DEST_0002⟧)."
-msgstr "Todos los programas usan datos ficticios marcados con **⟦DNT_0001⟧**. Lee primero el código fuente. Ejecútalo solo en el entorno aislado. Consulta [Ejecutar con seguridad](⟦DEST_0002⟧)."
+msgstr "Todos los programas usan datos ficticios marcados con **⟦DNT_0001⟧** (en español, \"solo demostración\"). Lee primero el código fuente. Ejecútalo solo en el entorno aislado. Consulta [Ejecutar con seguridad](⟦DEST_0002⟧)."
 
 #: docs/curriculum.md:60
 msgctxt "s-2ca17f5fc616-0034"

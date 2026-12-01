@@ -44,7 +44,7 @@ Existen cinco métodos. Se ejecutan tres o cuatro de ellos. Nada en el programa 
 ```lisp
 (defgeneric punch (ledger)
   (:method-combination or))            ; L60-61
-(defmethod punch or ((ledger card-3)) ...)   ; "or" is the method's qualifier
+(defmethod punch or ((ledger card-3)) ...)   ; "or" es el calificador del método
 ```
 
 `punch` ahora es `(or (method-for-card-1 ...) (method-for-card-2 ...) ...)` en orden de especificidad. Tiene el mismo cortocircuito que el `or` ordinario: el primer resultado verdadero lo termina.
@@ -55,7 +55,7 @@ Existen cinco métodos. Se ejecutan tres o cuatro de ellos. Nada en el programa 
 
 **Enlace dinámico como argumento implícito.** Un [método `:around`](../../src/lisp-weird/timecards.lisp#L93) enlaza la variable especial `*sql*` a un flujo de cadena de texto. Llama a `call-next-method` (toda la cadena `or`) y luego envía el script terminado por una tubería a `sqlite3`. Cada `format *sql*` más abajo en la pila de llamadas escribe en ese flujo, sin que se le pase el flujo.
 
-**El lector construye un anillo.** [`*week*`](../../src/lisp-weird/timecards.lisp#L44-L46) es `'#1=("Meetings" "Coding" "Debugging" "Learning" . #1#)`: `#1=` etiqueta la lista y `#1#` vuelve a apuntar a ella. Las categorías se repiten sin `mod`.
+**El lector construye un anillo.** [`*week*`](../../src/lisp-weird/timecards.lisp#L44-L46) es `'#1=("Reuniones" "Programación" "Depuración" "Aprendizaje" . #1#)`: `#1=` etiqueta la lista y `#1#` vuelve a apuntar a ella. Las categorías se repiten sin `mod`.
 
 **El programa se audita a sí mismo.** La nota final se calcula con el protocolo de metaobjetos: `sb-mop:compute-applicable-methods` pregunta al sistema qué métodos se aplican a este registro. El programa cuenta cuántos se ejecutaron.
 
@@ -135,14 +135,14 @@ sequenceDiagram
     participant P as punch con combinación or
     participant K as métodos card-N
     M->>P: punch en una instancia de card-1
-    P->>A: el método `around` se ejecuta primero
+    P->>A: el método around se ejecuta primero
     A->>A: vincula *sql* a un nuevo flujo de cadena de texto
     A->>P: call-next-method: la cadena de or
     loop cada método aplicable, del más específico al menos específico
         P->>K: card-N reparte una tarjeta: horas, total, impresión, INSERT en *sql*
         K-->>P: ¿el total pasa de 40?
     end
-    Note over P,K: el primer resultado verdadero termina el `or`: los métodos posteriores nunca se ejecutan
+    Note over P,K: el primer resultado verdadero termina el or: los métodos posteriores nunca se ejecutan
     P-->>A: la cadena devuelve
     A->>A: añade COMMIT, canaliza el script a sqlite3
 ```

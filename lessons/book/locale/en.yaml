@@ -124,6 +124,18 @@ cs:
     guaranteed: "guaranteed"
     implementation_permitted: "implementation-permitted"
     accidentally_exploited: "accidentally exploited"
+  # The words of the columns "kind" and "evaluation" in generated tables, keyed by the frontmatter value.
+  kind:
+    idiomatic: "idiomatic"
+    weird: "weird"
+    port: "port"
+  evaluation:
+    eager: "eager"
+    lazy: "lazy"
+    deferred: "deferred"
+    rewriting: "rewriting"
+    search: "search"
+    declarative: "declarative"
   # How an entry relates to a concept (the kind shown in the "In this repo" table and in the indexes).
   relation:
     demonstrates: "demonstrates"

@@ -35,6 +35,7 @@ learn-programming-the-weird-way in English).
 import calendar, json, os, re, shutil, subprocess, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cs, diagrams, repo_links
+from html import escape as html_escape
 from pathlib import PurePosixPath
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -427,10 +428,27 @@ def main():
     if checking:
         check(html)
 
+def front_html(text):
+    """The front matter file as one HTML block (step c23, findings F1 to F3).
+
+    The file is plain HTML. A paragraph of Markdown after the last `</section>` (the credit to the English book and the
+    note on the license, which the edition adds as blocks) was printed raw, with its backticks and asterisks, and fell on
+    the contents page. Each such paragraph now becomes an HTML paragraph in the last section: the copyright page of the
+    book and the study guides, the title page of the course document."""
+    head, sep, tail = text.rpartition("</section>")
+    if not sep or not tail.strip():
+        return text
+    def inline(p):
+        p = html_escape(p, quote=False)
+        p = re.sub(r"`([^`]+)`", r"<code>\1</code>", p)
+        return re.sub(r"(?<![\w*])\*([^*\n]+)\*(?![\w*])", r"<em>\1</em>", p)
+    paragraphs = [" ".join(p.split()) for p in re.split(r"\n\s*\n", tail) if p.strip()]
+    return head + "".join(f'<p class="edition-note">{inline(p)}</p>\n' for p in paragraphs) + "</section>\n"
+
 def write_front(front, md_stem):
     """The title and copyright pages with the repository's address filled in, written beside the other build output."""
     with open(front, encoding="utf-8") as f:
-        text = repo_links.fill_placeholders(f.read())
+        text = repo_links.fill_placeholders(front_html(f.read()))
     os.makedirs(OUT, exist_ok=True)
     path = os.path.join(OUT, md_stem + "-front.html")
     with open(path, "w", encoding="utf-8", newline="\n") as f:

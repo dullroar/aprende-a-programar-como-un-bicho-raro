@@ -180,7 +180,7 @@ msgstr "El patrón completo ([⟦CODE_0001⟧ L24-26](⟦DEST_0002⟧)):"
 #: lessons/languages/regex.md:65
 msgctxt "s-fe6aad18e1d3-0034"
 msgid "(Plus a pulse tail.) The C host compiles it, registers one dispatcher, calls ⟦CODE_0001⟧ once and prints the file. The callout string is an opcode: ⟦CODE_0002⟧, ⟦CODE_0003⟧ (returns 1 once the total is over 40 to fail the branch and end the loop), ⟦CODE_0004⟧, ⟦CODE_0005⟧. **PCRE2 supplies the iteration, the category walk and the backtracking.**"
-msgstr "(Más una cola de pulso.) El anfitrión en C lo compila, registra un despachador, llama a ⟦CODE_0001⟧ una vez e imprime el archivo. La cadena de texto del callout es un código de operación: ⟦CODE_0002⟧, ⟦CODE_0003⟧ (devuelve 1 cuando el total pasa de 40 para que falle la rama y termine el bucle), ⟦CODE_0004⟧, ⟦CODE_0005⟧. **PCRE2 aporta la iteración, el recorrido de las categorías y el retroceso.**"
+msgstr "(Además, un fragmento final que marca el pulso.) El anfitrión en C lo compila, registra un despachador, llama a ⟦CODE_0001⟧ una vez e imprime el archivo. La cadena de texto del callout es un código de operación: ⟦CODE_0002⟧, ⟦CODE_0003⟧ (devuelve 1 cuando el total pasa de 40 para que falle la rama y termine el bucle), ⟦CODE_0004⟧, ⟦CODE_0005⟧. **PCRE2 aporta la iteración, el recorrido de las categorías y el retroceso.**"
 
 #: lessons/languages/regex.md:67
 msgctxt "s-2dc3c233a676-0035"

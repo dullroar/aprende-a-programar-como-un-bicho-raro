@@ -45,7 +45,12 @@ E10_LITERAL_ALLOW = {
 }
 # E13: a comment line that may keep English. Key: "path:line-text". Value: the reason. The list starts empty.
 E13_ALLOW = {}
-E13_WORDS = frozenset("the and of to is are that with from this".split())
+# Step c23 (finding F8): the list holds English words that are not Spanish words. A comment needs two of them.
+E13_WORDS = frozenset("the and of to is are that with from this for it its be by not when then until after before "
+                      "into each all was which than on at as returns kept going passes passed".split())
+# A comment after code (`x = 1   # the die`) starts at a marker that follows a space.
+E13_NOTE = re.compile(r"\s<-\s+(\S.*)$")
+E13_TRAILING =re.compile(r"(?:^|\s)(?:#|//|--|;|⍝|<-|%|\(\*|\{-|REM )\s*(\S.*)$")
 # E04: a step name must be the `###` heading of at least this many lesson files. The tests lower it.
 MIN_LESSONS = 10
 COMMENT_PREFIXES =("#", "//", "--", ";", "%", "/*", "*", "<!--", "(*", "{-", "REM ")
@@ -463,15 +468,25 @@ def check_e09(ctx, out):
     allowed = _category_allow(ctx)
     pat = re.compile(r"(?<!\w)(%s)(?!\w)" % "|".join(CATEGORY_WORDS))
     for rel in ctx.corpus():
-        prose, blocks = scan(ctx.read(rel))
+        text = ctx.read(rel)
+        prose, blocks = scan(text)
+        raw = text.splitlines()
         lines = [(n, LINK_TARGET.sub("](...)", ln)) for n, ln in prose]
         if rel.startswith("lessons/"):
             for _, body in blocks:
                 lines += body
-        for n, line in sorted(lines):
+            # Step c23 (finding F5): scan() blanks the inline code spans of a prose line, and a span is where a
+            # sentence quotes what the program reads or prints (`1s/^/Meetings /`). In a lesson file the span text is
+            # checked too. A line stays allowed when its blanked form or its full form is on the allow list.
+            lines += [(n, LINK_TARGET.sub("](...)", raw[n - 1])) for n, _ in prose if "`" in raw[n - 1]]
+        blanked = dict(lines[:len(prose)])
+        for n, line in sorted(set(lines)):
             m = pat.search(line)
-            if m and "%s:%s" % (rel, line.strip()) not in allowed:
-                fail(out, "E09", rel, n, "English card category %r" % m.group(1))
+            if not m or "%s:%s" % (rel, line.strip()) in allowed:
+                continue
+            if "%s:%s" % (rel, blanked.get(n, line).strip()) in allowed:
+                continue
+            fail(out, "E09", rel, n, "English card category %r" % m.group(1))
 
 
 def _mermaid_labels(line):
@@ -525,18 +540,33 @@ def check_e12(ctx, out):
 
 def check_e13(ctx, out):
     files = ctx.md_files("lessons") + ctx.md_files(ctx.es_dir("lessons/languages")) \
-        + ctx.md_files(ctx.es_dir("lessons/cs-source"), recursive=True)
+        + ctx.md_files(ctx.es_dir("lessons/cs-source"), recursive=True) \
+        + ctx.md_files(ctx.es_dir("lessons/study-guides"), recursive=True)
     for rel in sorted(set(files)):
         _, blocks = scan(ctx.read(rel))
         for info, body in blocks:
-            if info.split()[:1] in ([], ["text"]):
+            # A `mermaid` block holds labels, not code comments.
+            kind = info.split()[:1]
+            if kind == ["mermaid"]:
                 continue
+            # A `text` block (or a block without a language) holds program output. The program wrote the `#` lines in it.
+            # The book wrote only the `<- ...` notes at the end of a line, so only those are checked (step c23, F8).
+            output = kind in ([], ["text"])
             for n, line in body:
                 s = line.strip()
-                if not s.startswith(COMMENT_PREFIXES):
-                    continue
-                words = [w for w in re.findall(r"[A-Za-z']+", s.lower()) if w in E13_WORDS]
-                if len(words) >= 3 and "%s:%s" % (rel, s) not in E13_ALLOW:
+                if output:
+                    m = E13_NOTE.search(s)
+                    comment = m.group(1) if m else ""
+                elif s.startswith(COMMENT_PREFIXES):
+                    comment = s
+                else:
+                    # step c23: a comment that follows code on the same line counts too
+                    m = E13_TRAILING.search(s)
+                    if not m:
+                        continue
+                    comment = m.group(1)
+                words = [w for w in re.findall(r"[A-Za-z']+", comment.lower()) if w in E13_WORDS]
+                if len(words) >= 2 and "%s:%s" % (rel, s) not in E13_ALLOW:
                     fail(out, "E13", rel, n, "English comment line: %s" % s[:70])
 
 

@@ -62,7 +62,7 @@ El patrón completo ([`timecards.c` L24-26](../../src/regex-pcre2/timecards.c#L2
 ^(?C"init")(?:(?C"gate")(Meetings|Coding|Debugging|Learning)(?C"book"))*(*COMMIT)(?C"commit")(*FAIL)
 ```
 
-(Más una cola de pulso.) El anfitrión en C lo compila, registra un despachador, llama a `pcre2_match` una vez e imprime el archivo. La cadena de texto del callout es un código de operación: `init`, `gate` (devuelve 1 cuando el total pasa de 40 para que falle la rama y termine el bucle), `book`, `commit`. **PCRE2 aporta la iteración, el recorrido de las categorías y el retroceso.**
+(Además, un fragmento final que marca el pulso.) El anfitrión en C lo compila, registra un despachador, llama a `pcre2_match` una vez e imprime el archivo. La cadena de texto del callout es un código de operación: `init`, `gate` (devuelve 1 cuando el total pasa de 40 para que falle la rama y termine el bucle), `book`, `commit`. **PCRE2 aporta la iteración, el recorrido de las categorías y el retroceso.**
 
 Esta entrada imprime las categorías en inglés.
 
@@ -241,7 +241,7 @@ flowchart TD
     B --> C["Empuja 41 capturas vacías al grupo b: el presupuesto"]
     C --> D{{"¿La pila del presupuesto no está vacía?"}}
     D -->|Sí| E["Selector de categoría: la primera bandera que aún no está activada indica la categoría"]
-    E --> F["Busca de 10 a 19 horas (letras *a*): cada una extrae un token de presupuesto si queda alguno y apila uno en la pila total s"]
+    E --> F["Busca de 10 a 19 horas (la letra 'a'): cada una extrae un token de presupuesto si queda alguno y apila uno en la pila total s"]
     F --> D
     D -->|"no: un lookahead que falla hace fallar la pasada"| G["El bucle de la estrella termina y la coincidencia tiene éxito"]
     G --> H["El anfitrión lee las capturas: las categorías, las horas y el tamaño de s"]

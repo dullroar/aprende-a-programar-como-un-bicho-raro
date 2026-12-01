@@ -319,9 +319,12 @@ class TestSpanishWords(Base):
                     "**Familias de lenguajes**", "<!-- GENERADO por", "Qué hace de bucle"):
             self.assertIn(lit, text, lit)
 
-    def test_enum_values_in_tables_are_data_and_stay_as_they_are(self):
+    def test_enum_values_in_tables_show_the_spanish_term(self):
+        # Step c23, finding F4: the frontmatter value stays in English, the table shows the term of the glossary.
         text = "\n".join(self.es.values())
-        for value in ("| eager |", "| weird |"):
+        for value in ("| eager |", "| lazy |", "| deferred |", "| weird |", "| idiomatic |", "| port |"):
+            self.assertNotIn(value, text)
+        for value in ("| inmediata |", "| perezosa |", "| diferida |", "| raro |", "| idiomático |", "| adaptación |"):
             self.assertIn(value, text)
         self.assertIn("| Evaluación |", text)
 

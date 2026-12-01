@@ -51,3 +51,7 @@ lessons/study-guides/languages/javascript.md
 lessons/study-guides/languages/regex-engines-and-sed.md
 lessons/study-guides/languages/tar.md
 lessons/study-guides/languages/tcl.md
+lessons/languages/editors.md
+lessons/languages/haskell.md
+lessons/languages/lisp.md
+lessons/languages/tar.md

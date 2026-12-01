@@ -74,7 +74,7 @@ frozen:
     es_values: [Reuniones, Programación, Depuración, Aprendizaje]
     glosses: {Meetings: reuniones, Coding: programación, Debugging: depuración, Learning: aprendizaje}
   weird_idiomatic_enums:
-    note: "Enum values `weird` and `idiomatic` stay in English; prose uses the terms below."
+    note: "Enum values `weird` and `idiomatic` stay in English in the frontmatter and in code. Generated tables show the terms below (step c23)."
     values: [weird, idiomatic]
 
 # ---------------------------------------------------------------------------
