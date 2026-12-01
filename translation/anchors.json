@@ -58,7 +58,7 @@
      "es": "Qué puede contener una solicitud de cambios (*pull request*)",
      "es_id": "qué-puede-contener-una-solicitud-de-cambios-pull-request",
      "level": 2,
-     "line": 5
+     "line": 7
     },
     {
      "en": "How your entry plugs into the book",
@@ -66,7 +66,7 @@
      "es": "Cómo encaja tu entrada en el libro",
      "es_id": "cómo-encaja-tu-entrada-en-el-libro",
      "level": 2,
-     "line": 19
+     "line": 21
     },
     {
      "en": "1. The frontmatter block",
@@ -74,7 +74,7 @@
      "es": "1. El bloque de metadatos",
      "es_id": "1-el-bloque-de-metadatos",
      "level": 3,
-     "line": 25
+     "line": 27
     },
     {
      "en": "2. Tags and languages: the book's vocabularies",
@@ -82,7 +82,7 @@
      "es": "2. Etiquetas y lenguajes: los vocabularios del libro",
      "es_id": "2-etiquetas-y-lenguajes-los-vocabularios-del-libro",
      "level": 3,
-     "line": 61
+     "line": 63
     },
     {
      "en": "3. The section headings every README shares",
@@ -90,7 +90,7 @@
      "es": "3. Los encabezados de sección que todos los README comparten",
      "es_id": "3-los-encabezados-de-sección-que-todos-los-readme-comparten",
      "level": 3,
-     "line": 72
+     "line": 74
     },
     {
      "en": "Program Flow: a picture of the machine",
@@ -98,7 +98,7 @@
      "es": "Flujo del programa: una imagen de la máquina",
      "es_id": "flujo-del-programa-una-imagen-de-la-máquina",
      "level": 3,
-     "line": 90
+     "line": 92
     },
     {
      "en": "4. Voice and tone",
@@ -106,7 +106,7 @@
      "es": "4. Voz y tono",
      "es_id": "4-voz-y-tono",
      "level": 3,
-     "line": 120
+     "line": 122
     },
     {
      "en": "5. Check it before you send it",
@@ -114,7 +114,7 @@
      "es": "5. Compruébalo antes de enviarlo",
      "es_id": "5-compruébalo-antes-de-enviarlo",
      "level": 3,
-     "line": 124
+     "line": 126
     },
     {
      "en": "Your language's toolchain",
@@ -122,7 +122,7 @@
      "es": "Las herramientas de tu lenguaje",
      "es_id": "las-herramientas-de-tu-lenguaje",
      "level": 2,
-     "line": 128
+     "line": 130
     },
     {
      "en": "Before you open the pull request",
@@ -130,7 +130,7 @@
      "es": "Antes de abrir la solicitud de cambios",
      "es_id": "antes-de-abrir-la-solicitud-de-cambios",
      "level": 2,
-     "line": 132
+     "line": 134
     },
     {
      "en": "What happens next",
@@ -138,7 +138,7 @@
      "es": "Qué pasa después",
      "es_id": "qué-pasa-después",
      "level": 2,
-     "line": 144
+     "line": 146
     }
    ],
    "map": {
@@ -389,7 +389,7 @@
      "es": "El semestre como algoritmo",
      "es_id": "el-semestre-como-algoritmo",
      "level": 2,
-     "line": 26
+     "line": 27
     },
     {
      "en": "How every week works",
@@ -397,7 +397,7 @@
      "es": "Cómo funciona cada semana",
      "es_id": "cómo-funciona-cada-semana",
      "level": 2,
-     "line": 48
+     "line": 49
     },
     {
      "en": "How much to do",
@@ -405,7 +405,15 @@
      "es": "Cuánto debes hacer",
      "es_id": "cuánto-debes-hacer",
      "level": 3,
-     "line": 59
+     "line": 60
+    },
+    {
+     "en": "Graduate track",
+     "en_id": "graduate-track",
+     "es": "Ruta de posgrado",
+     "es_id": "ruta-de-posgrado",
+     "level": 3,
+     "line": 68
     },
     {
      "en": "The log",
@@ -413,7 +421,7 @@
      "es": "El registro",
      "es_id": "el-registro",
      "level": 3,
-     "line": 67
+     "line": 82
     },
     {
      "en": "Week by week",
@@ -421,7 +429,7 @@
      "es": "Semana a semana",
      "es_id": "semana-a-semana",
      "level": 2,
-     "line": 78
+     "line": 93
     },
     {
      "en": "Old languages, real problems",
@@ -429,7 +437,7 @@
      "es": "Lenguajes antiguos, problemas reales",
      "es_id": "lenguajes-antiguos-problemas-reales",
      "level": 2,
-     "line": 106
+     "line": 121
     },
     {
      "en": "How to think about adversarial programs",
@@ -437,7 +445,15 @@
      "es": "Cómo pensar sobre los programas adversariales",
      "es_id": "cómo-pensar-sobre-los-programas-adversariales",
      "level": 2,
-     "line": 125
+     "line": 140
+    },
+    {
+     "en": "The security strand",
+     "en_id": "the-security-strand",
+     "es": "El eje de seguridad",
+     "es_id": "el-eje-de-seguridad",
+     "level": 2,
+     "line": 152
     },
     {
      "en": "How to think about problem-solving differently",
@@ -445,7 +461,7 @@
      "es": "Cómo pensar de otra manera sobre la resolución de problemas",
      "es_id": "cómo-pensar-de-otra-manera-sobre-la-resolución-de-problemas",
      "level": 2,
-     "line": 137
+     "line": 166
     },
     {
      "en": "Assessment",
@@ -453,7 +469,7 @@
      "es": "Evaluación",
      "es_id": "evaluación",
      "level": 2,
-     "line": 146
+     "line": 175
     },
     {
      "en": "Rubric",
@@ -461,7 +477,7 @@
      "es": "Rúbrica",
      "es_id": "rúbrica",
      "level": 3,
-     "line": 155
+     "line": 184
     },
     {
      "en": "Scope",
@@ -469,12 +485,13 @@
      "es": "Alcance",
      "es_id": "alcance",
      "level": 2,
-     "line": 173
+     "line": 202
     }
    ],
    "map": {
     "assessment": "evaluación",
     "curriculum": "plan-de-estudios",
+    "graduate-track": "ruta-de-posgrado",
     "how-every-week-works": "cómo-funciona-cada-semana",
     "how-much-to-do": "cuánto-debes-hacer",
     "how-to-think-about-adversarial-programs": "cómo-pensar-sobre-los-programas-adversariales",
@@ -483,6 +500,7 @@
     "rubric": "rúbrica",
     "scope": "alcance",
     "the-log": "el-registro",
+    "the-security-strand": "el-eje-de-seguridad",
     "the-semester-as-an-algorithm": "el-semestre-como-algoritmo",
     "week-by-week": "semana-a-semana",
     "what-you-will-be-able-to-do": "lo-que-podrás-hacer",
@@ -640,8 +658,8 @@
     {
      "en": "Voice",
      "en_id": "voice",
-     "es": "Voz",
-     "es_id": "voz",
+     "es": "Principio de la edición y voz",
+     "es_id": "principio-de-la-edición-y-voz",
      "level": 2,
      "line": 5
     },
@@ -684,7 +702,7 @@
     "source-and-publication": "fuente-y-publicación",
     "spelling-and-punctuation": "ortografía-y-puntuación",
     "study-guides": "guías-de-estudio",
-    "voice": "voz"
+    "voice": "principio-de-la-edición-y-voz"
    }
   },
   "lessons/README.md": {
@@ -1280,12 +1298,20 @@
      "line": 1
     },
     {
+     "en": "v5",
+     "en_id": "v5",
+     "es": "v5",
+     "es_id": "v5",
+     "level": 2,
+     "line": 5
+    },
+    {
      "en": "v4",
      "en_id": "v4",
      "es": "v4",
      "es_id": "v4",
      "level": 2,
-     "line": 5
+     "line": 14
     },
     {
      "en": "v3",
@@ -1293,13 +1319,14 @@
      "es": "v3",
      "es_id": "v3",
      "level": 2,
-     "line": 20
+     "line": 29
     }
    ],
    "map": {
     "book-versions": "versiones-del-libro",
     "v3": "v3",
-    "v4": "v4"
+    "v4": "v4",
+    "v5": "v5"
    }
   },
   "lessons/book/editorial-audit.md": {
@@ -1384,7 +1411,7 @@
      "es": "¿Dónde vive el programa y qué hace que se ejecute el siguiente paso?",
      "es_id": "dónde-vive-el-programa-y-qué-hace-que-se-ejecute-el-siguiente-paso",
      "level": 2,
-     "line": 12
+     "line": 18
     },
     {
      "en": "Writing a program down, reading it back, running it",
@@ -1392,7 +1419,7 @@
      "es": "Cómo se escribe un programa, se vuelve a leer y se ejecuta",
      "es_id": "cómo-se-escribe-un-programa-se-vuelve-a-leer-y-se-ejecuta",
      "level": 2,
-     "line": 31
+     "line": 37
     },
     {
      "en": "Every entry at a glance",
@@ -1400,7 +1427,7 @@
      "es": "Todas las entradas de un vistazo",
      "es_id": "todas-las-entradas-de-un-vistazo",
      "level": 2,
-     "line": 46
+     "line": 52
     }
    ],
    "map": {
@@ -1417,7 +1444,7 @@
      "es": "¿Quién decide qué se ejecuta después?",
      "es_id": "quién-decide-qué-se-ejecuta-después",
      "level": 2,
-     "line": 10
+     "line": 16
     },
     {
      "en": "Three ways to run the same cards",
@@ -1425,7 +1452,7 @@
      "es": "Tres formas de ejecutar el mismo proceso con las tarjetas",
      "es_id": "tres-formas-de-ejecutar-el-mismo-proceso-con-las-tarjetas",
      "level": 2,
-     "line": 20
+     "line": 26
     },
     {
      "en": "A trace you can read",
@@ -1433,7 +1460,7 @@
      "es": "Lee una traza",
      "es_id": "lee-una-traza",
      "level": 2,
-     "line": 33
+     "line": 39
     },
     {
      "en": "Node's rules that matter here",
@@ -1441,7 +1468,7 @@
      "es": "Qué reglas de Node importan aquí",
      "es_id": "qué-reglas-de-node-importan-aquí",
      "level": 2,
-     "line": 67
+     "line": 73
     },
     {
      "en": "State machines, reentrancy and ending",
@@ -1449,7 +1476,7 @@
      "es": "Máquinas de estados, reentrada y finalización",
      "es_id": "máquinas-de-estados-reentrada-y-finalización",
      "level": 2,
-     "line": 78
+     "line": 84
     },
     {
      "en": "Backpressure, and when events are the wrong tool",
@@ -1457,7 +1484,7 @@
      "es": "Contrapresión y cuándo conviene evitar los eventos",
      "es_id": "contrapresión-y-cuándo-conviene-evitar-los-eventos",
      "level": 2,
-     "line": 88
+     "line": 94
     },
     {
      "en": "Events in this repository, and what is only a look-alike",
@@ -1465,7 +1492,7 @@
      "es": "Eventos en este repositorio y casos que solo se les parecen",
      "es_id": "eventos-en-este-repositorio-y-casos-que-solo-se-les-parecen",
      "level": 2,
-     "line": 114
+     "line": 120
     },
     {
      "en": "Predict, then run",
@@ -1473,7 +1500,7 @@
      "es": "Predice y luego ejecuta",
      "es_id": "predice-y-luego-ejecuta",
      "level": 2,
-     "line": 132
+     "line": 138
     }
    ],
    "map": {
@@ -1895,7 +1922,7 @@
      "es": "Modelo de amenazas",
      "es_id": "modelo-de-amenazas",
      "level": 2,
-     "line": 11
+     "line": 17
     },
     {
      "en": "Arbitrary code execution",
@@ -1903,7 +1930,7 @@
      "es": "Ejecución de código arbitrario",
      "es_id": "ejecución-de-código-arbitrario",
      "level": 2,
-     "line": 37
+     "line": 43
     },
     {
      "en": "Sandbox",
@@ -1911,7 +1938,7 @@
      "es": "Entorno aislado",
      "es_id": "entorno-aislado",
      "level": 2,
-     "line": 60
+     "line": 66
     },
     {
      "en": "Principle of least privilege",
@@ -1919,7 +1946,7 @@
      "es": "Principio de mínimo privilegio",
      "es_id": "principio-de-mínimo-privilegio",
      "level": 2,
-     "line": 76
+     "line": 82
     },
     {
      "en": "Code review",
@@ -1927,7 +1954,7 @@
      "es": "Revisión de código",
      "es_id": "revisión-de-código",
      "level": 2,
-     "line": 94
+     "line": 100
     },
     {
      "en": "Trojan Source: characters you cannot see",
@@ -1935,7 +1962,7 @@
      "es": "Trojan Source: caracteres que no puedes ver",
      "es_id": "trojan-source-caracteres-que-no-puedes-ver",
      "level": 2,
-     "line": 109
+     "line": 115
     },
     {
      "en": "Specification versus implementation",
@@ -1943,7 +1970,7 @@
      "es": "Especificación frente a implementación",
      "es_id": "especificación-frente-a-implementación",
      "level": 2,
-     "line": 126
+     "line": 132
     },
     {
      "en": "Capability and authority",
@@ -1951,7 +1978,7 @@
      "es": "Capacidad y autoridad",
      "es_id": "capacidad-y-autoridad",
      "level": 2,
-     "line": 146
+     "line": 152
     }
    ],
    "map": {
@@ -1982,7 +2009,7 @@
      "es": "Modelos de cómputo",
      "es_id": "modelos-de-cómputo",
      "level": 2,
-     "line": 24
+     "line": 30
     },
     {
      "en": "Transition systems and state machines",
@@ -1990,7 +2017,7 @@
      "es": "Sistemas de transición y máquinas de estados",
      "es_id": "sistemas-de-transición-y-máquinas-de-estados",
      "level": 2,
-     "line": 41
+     "line": 47
     },
     {
      "en": "Representing state",
@@ -1998,7 +2025,7 @@
      "es": "Cómo representar el estado",
      "es_id": "cómo-representar-el-estado",
      "level": 2,
-     "line": 64
+     "line": 70
     },
     {
      "en": "Invariants",
@@ -2006,7 +2033,7 @@
      "es": "Invariantes",
      "es_id": "invariantes",
      "level": 2,
-     "line": 89
+     "line": 95
     },
     {
      "en": "Observability",
@@ -2014,7 +2041,7 @@
      "es": "Observabilidad",
      "es_id": "observabilidad",
      "level": 2,
-     "line": 110
+     "line": 116
     },
     {
      "en": "Stack machines",
@@ -2022,7 +2049,7 @@
      "es": "Máquinas de pila",
      "es_id": "máquinas-de-pila",
      "level": 2,
-     "line": 131
+     "line": 137
     },
     {
      "en": "Register machines and counter machines",
@@ -2030,7 +2057,7 @@
      "es": "Máquinas de registros y máquinas de contadores",
      "es_id": "máquinas-de-registros-y-máquinas-de-contadores",
      "level": 2,
-     "line": 173
+     "line": 179
     },
     {
      "en": "Turing machines",
@@ -2038,7 +2065,7 @@
      "es": "Máquinas de Turing",
      "es_id": "máquinas-de-turing",
      "level": 2,
-     "line": 213
+     "line": 219
     },
     {
      "en": "Markov algorithms",
@@ -2046,7 +2073,7 @@
      "es": "Algoritmos de Markov",
      "es_id": "algoritmos-de-markov",
      "level": 2,
-     "line": 233
+     "line": 239
     },
     {
      "en": "Turing completeness",
@@ -2054,7 +2081,7 @@
      "es": "Completitud de Turing",
      "es_id": "completitud-de-turing",
      "level": 2,
-     "line": 268
+     "line": 274
     },
     {
      "en": "Operational semantics",
@@ -2062,7 +2089,7 @@
      "es": "Semántica operacional",
      "es_id": "semántica-operacional",
      "level": 2,
-     "line": 289
+     "line": 295
     },
     {
      "en": "Computation versus orchestration",
@@ -2070,7 +2097,7 @@
      "es": "Cálculo frente a orquestación",
      "es_id": "cálculo-frente-a-orquestación",
      "level": 2,
-     "line": 311
+     "line": 317
     }
    ],
    "map": {
@@ -2105,7 +2132,7 @@
      "es": "Flujo de control",
      "es_id": "flujo-de-control",
      "level": 2,
-     "line": 11
+     "line": 17
     },
     {
      "en": "Goto and structured programming",
@@ -2113,7 +2140,7 @@
      "es": "Goto y programación estructurada",
      "es_id": "goto-y-programación-estructurada",
      "level": 2,
-     "line": 49
+     "line": 55
     },
     {
      "en": "The program counter",
@@ -2121,7 +2148,7 @@
      "es": "El contador de programa",
      "es_id": "el-contador-de-programa",
      "level": 2,
-     "line": 68
+     "line": 74
     },
     {
      "en": "Recursion",
@@ -2129,7 +2156,7 @@
      "es": "Recursión",
      "es_id": "recursión",
      "level": 2,
-     "line": 88
+     "line": 94
     },
     {
      "en": "Fixed-point iteration",
@@ -2137,7 +2164,7 @@
      "es": "Iteración de punto fijo",
      "es_id": "iteración-de-punto-fijo",
      "level": 2,
-     "line": 127
+     "line": 133
     },
     {
      "en": "Coroutines",
@@ -2145,7 +2172,7 @@
      "es": "Corrutinas",
      "es_id": "corrutinas",
      "level": 2,
-     "line": 158
+     "line": 164
     },
     {
      "en": "Continuations",
@@ -2153,7 +2180,7 @@
      "es": "Continuaciones",
      "es_id": "continuaciones",
      "level": 2,
-     "line": 202
+     "line": 208
     },
     {
      "en": "Self-modifying code",
@@ -2161,7 +2188,7 @@
      "es": "Código automodificable",
      "es_id": "código-automodificable",
      "level": 2,
-     "line": 239
+     "line": 245
     },
     {
      "en": "Logical clocks and event ordering",
@@ -2169,7 +2196,7 @@
      "es": "Relojes lógicos y orden de los eventos",
      "es_id": "relojes-lógicos-y-orden-de-los-eventos",
      "level": 2,
-     "line": 259
+     "line": 265
     }
    ],
    "map": {
@@ -2201,7 +2228,7 @@
      "es": "Estrategias de evaluación",
      "es_id": "estrategias-de-evaluación",
      "level": 2,
-     "line": 73
+     "line": 79
     },
     {
      "en": "Eager evaluation",
@@ -2209,7 +2236,7 @@
      "es": "Evaluación inmediata",
      "es_id": "evaluación-inmediata",
      "level": 2,
-     "line": 94
+     "line": 100
     },
     {
      "en": "Lazy evaluation",
@@ -2217,7 +2244,7 @@
      "es": "Evaluación perezosa",
      "es_id": "evaluación-perezosa",
      "level": 2,
-     "line": 116
+     "line": 122
     },
     {
      "en": "Short-circuit evaluation",
@@ -2225,7 +2252,7 @@
      "es": "Evaluación de cortocircuito",
      "es_id": "evaluación-de-cortocircuito",
      "level": 2,
-     "line": 162
+     "line": 168
     },
     {
      "en": "Deferred execution",
@@ -2233,7 +2260,7 @@
      "es": "Ejecución diferida",
      "es_id": "ejecución-diferida",
      "level": 2,
-     "line": 208
+     "line": 214
     },
     {
      "en": "Iterators and generators",
@@ -2241,7 +2268,7 @@
      "es": "Iteradores y generadores",
      "es_id": "iteradores-y-generadores",
      "level": 2,
-     "line": 231
+     "line": 237
     },
     {
      "en": "Referential transparency",
@@ -2249,7 +2276,7 @@
      "es": "Transparencia referencial",
      "es_id": "transparencia-referencial",
      "level": 2,
-     "line": 275
+     "line": 281
     },
     {
      "en": "Array programming",
@@ -2257,7 +2284,7 @@
      "es": "Programación con arreglos",
      "es_id": "programación-con-arreglos",
      "level": 2,
-     "line": 319
+     "line": 325
     },
     {
      "en": "First-class and higher-order functions",
@@ -2265,7 +2292,7 @@
      "es": "Funciones de primera clase y de orden superior",
      "es_id": "funciones-de-primera-clase-y-de-orden-superior",
      "level": 2,
-     "line": 352
+     "line": 358
     },
     {
      "en": "Functors and mapping",
@@ -2273,7 +2300,7 @@
      "es": "Funtores y mapeo",
      "es_id": "funtores-y-mapeo",
      "level": 2,
-     "line": 379
+     "line": 385
     },
     {
      "en": "Monoids and folds",
@@ -2281,7 +2308,7 @@
      "es": "Monoides y plegados",
      "es_id": "monoides-y-plegados",
      "level": 2,
-     "line": 405
+     "line": 411
     },
     {
      "en": "Dataflow programming",
@@ -2289,7 +2316,7 @@
      "es": "Programación por flujo de datos",
      "es_id": "programación-por-flujo-de-datos",
      "level": 2,
-     "line": 435
+     "line": 441
     }
    ],
    "map": {
@@ -2324,7 +2351,7 @@
      "es": "La jerarquía de Chomsky",
      "es_id": "la-jerarquía-de-chomsky",
      "level": 2,
-     "line": 11
+     "line": 17
     },
     {
      "en": "Regular expressions",
@@ -2332,7 +2359,7 @@
      "es": "Expresiones regulares",
      "es_id": "expresiones-regulares",
      "level": 2,
-     "line": 30
+     "line": 36
     },
     {
      "en": "Parsing",
@@ -2340,7 +2367,7 @@
      "es": "Análisis sintáctico",
      "es_id": "análisis-sintáctico",
      "level": 2,
-     "line": 59
+     "line": 65
     },
     {
      "en": "Term and string rewriting",
@@ -2348,7 +2375,7 @@
      "es": "Reescritura de términos y de cadenas de texto",
      "es_id": "reescritura-de-términos-y-de-cadenas-de-texto",
      "level": 2,
-     "line": 81
+     "line": 87
     },
     {
      "en": "Macros and text expansion",
@@ -2356,7 +2383,7 @@
      "es": "Macros y expansión de texto",
      "es_id": "macros-y-expansión-de-texto",
      "level": 2,
-     "line": 102
+     "line": 108
     },
     {
      "en": "Declarative programming",
@@ -2364,7 +2391,7 @@
      "es": "Programación declarativa",
      "es_id": "programación-declarativa",
      "level": 2,
-     "line": 136
+     "line": 142
     },
     {
      "en": "Domain-specific languages",
@@ -2372,7 +2399,7 @@
      "es": "Lenguajes específicos de dominio",
      "es_id": "lenguajes-específicos-de-dominio",
      "level": 2,
-     "line": 159
+     "line": 165
     },
     {
      "en": "Markup languages",
@@ -2380,7 +2407,7 @@
      "es": "Lenguajes de marcado",
      "es_id": "lenguajes-de-marcado",
      "level": 2,
-     "line": 184
+     "line": 190
     },
     {
      "en": "Build automation",
@@ -2388,7 +2415,7 @@
      "es": "Automatización de la compilación",
      "es_id": "automatización-de-la-compilación",
      "level": 2,
-     "line": 205
+     "line": 211
     },
     {
      "en": "Language-theoretic security",
@@ -2396,7 +2423,7 @@
      "es": "Seguridad basada en teoría de lenguajes",
      "es_id": "seguridad-basada-en-teoría-de-lenguajes",
      "level": 2,
-     "line": 239
+     "line": 245
     },
     {
      "en": "Weird machines",
@@ -2404,7 +2431,7 @@
      "es": "Máquinas raras",
      "es_id": "máquinas-raras",
      "level": 2,
-     "line": 259
+     "line": 265
     },
     {
      "en": "Category theory",
@@ -2412,7 +2439,7 @@
      "es": "Teoría de categorías",
      "es_id": "teoría-de-categorías",
      "level": 2,
-     "line": 282
+     "line": 288
     },
     {
      "en": "Interpreters and virtual machines",
@@ -2420,7 +2447,7 @@
      "es": "Intérpretes y máquinas virtuales",
      "es_id": "intérpretes-y-máquinas-virtuales",
      "level": 2,
-     "line": 329
+     "line": 335
     }
    ],
    "map": {
@@ -2456,7 +2483,7 @@
      "es": "Estado",
      "es_id": "estado",
      "level": 2,
-     "line": 11
+     "line": 17
     },
     {
      "en": "The call stack",
@@ -2464,7 +2491,7 @@
      "es": "La pila de llamadas",
      "es_id": "la-pila-de-llamadas",
      "level": 2,
-     "line": 50
+     "line": 56
     },
     {
      "en": "The stack as a data structure",
@@ -2472,7 +2499,7 @@
      "es": "La pila como estructura de datos",
      "es_id": "la-pila-como-estructura-de-datos",
      "level": 2,
-     "line": 88
+     "line": 94
     },
     {
      "en": "Scope and binding",
@@ -2480,7 +2507,7 @@
      "es": "Ámbito y enlace de nombres",
      "es_id": "ámbito-y-enlace-de-nombres",
      "level": 2,
-     "line": 130
+     "line": 136
     },
     {
      "en": "Closures and lexical environments",
@@ -2488,7 +2515,7 @@
      "es": "Clausuras y entornos léxicos",
      "es_id": "clausuras-y-entornos-léxicos",
      "level": 2,
-     "line": 174
+     "line": 180
     },
     {
      "en": "Homoiconicity: code as data",
@@ -2496,7 +2523,7 @@
      "es": "Homoiconicidad: código como datos",
      "es_id": "homoiconicidad-código-como-datos",
      "level": 2,
-     "line": 223
+     "line": 229
     },
     {
      "en": "Reflection and metaprogramming",
@@ -2504,7 +2531,7 @@
      "es": "Reflexión y metaprogramación",
      "es_id": "reflexión-y-metaprogramación",
      "level": 2,
-     "line": 246
+     "line": 252
     },
     {
      "en": "Dependency graphs",
@@ -2512,7 +2539,7 @@
      "es": "Grafos de dependencias",
      "es_id": "grafos-de-dependencias",
      "level": 2,
-     "line": 271
+     "line": 277
     },
     {
      "en": "Database triggers",
@@ -2520,7 +2547,7 @@
      "es": "Disparadores de base de datos",
      "es_id": "disparadores-de-base-de-datos",
      "level": 2,
-     "line": 304
+     "line": 310
     },
     {
      "en": "Serialization, deserialization and object pickling",
@@ -2528,7 +2555,7 @@
      "es": "Serialización, deserialización y pickling de objetos",
      "es_id": "serialización-deserialización-y-pickling-de-objetos",
      "level": 2,
-     "line": 334
+     "line": 340
     }
    ],
    "map": {
@@ -2561,7 +2588,7 @@
      "es": "Efectos secundarios",
      "es_id": "efectos-secundarios",
      "level": 2,
-     "line": 11
+     "line": 17
     },
     {
      "en": "Monads and effect systems",
@@ -2569,7 +2596,7 @@
      "es": "Mónadas y sistemas de efectos",
      "es_id": "mónadas-y-sistemas-de-efectos",
      "level": 2,
-     "line": 64
+     "line": 70
     },
     {
      "en": "Exception handling",
@@ -2577,7 +2604,7 @@
      "es": "Manejo de excepciones",
      "es_id": "manejo-de-excepciones",
      "level": 2,
-     "line": 83
+     "line": 89
     },
     {
      "en": "Exit status",
@@ -2585,7 +2612,7 @@
      "es": "Estado de salida",
      "es_id": "estado-de-salida",
      "level": 2,
-     "line": 121
+     "line": 127
     },
     {
      "en": "Integrity constraints",
@@ -2593,7 +2620,7 @@
      "es": "Restricciones de integridad",
      "es_id": "restricciones-de-integridad",
      "level": 2,
-     "line": 152
+     "line": 158
     },
     {
      "en": "Backtracking",
@@ -2601,7 +2628,7 @@
      "es": "Retroceso",
      "es_id": "retroceso",
      "level": 2,
-     "line": 177
+     "line": 183
     },
     {
      "en": "The cut: committing to a choice",
@@ -2609,7 +2636,7 @@
      "es": "El corte: cómo fijar una elección",
      "es_id": "el-corte-cómo-fijar-una-elección",
      "level": 2,
-     "line": 211
+     "line": 217
     },
     {
      "en": "Transactions",
@@ -2617,7 +2644,7 @@
      "es": "Transacciones",
      "es_id": "transacciones",
      "level": 2,
-     "line": 246
+     "line": 252
     },
     {
      "en": "Idempotence",
@@ -2625,7 +2652,7 @@
      "es": "Idempotencia",
      "es_id": "idempotencia",
      "level": 2,
-     "line": 293
+     "line": 299
     },
     {
      "en": "Thread safety and thread affinity",
@@ -2633,7 +2660,7 @@
      "es": "Seguridad entre hilos y afinidad de hilo",
      "es_id": "seguridad-entre-hilos-y-afinidad-de-hilo",
      "level": 2,
-     "line": 326
+     "line": 332
     }
    ],
    "map": {
@@ -2666,7 +2693,7 @@
      "es": "Abstracciones con fugas",
      "es_id": "abstracciones-con-fugas",
      "level": 2,
-     "line": 11
+     "line": 17
     },
     {
      "en": "Undefined, unspecified and implementation-defined behavior",
@@ -2674,7 +2701,7 @@
      "es": "Comportamiento indefinido, no especificado y definido por la implementación",
      "es_id": "comportamiento-indefinido-no-especificado-y-definido-por-la-implementación",
      "level": 2,
-     "line": 29
+     "line": 35
     },
     {
      "en": "Portability",
@@ -2682,7 +2709,7 @@
      "es": "Portabilidad",
      "es_id": "portabilidad",
      "level": 2,
-     "line": 50
+     "line": 56
     },
     {
      "en": "Optimizers",
@@ -2690,7 +2717,7 @@
      "es": "Optimizadores",
      "es_id": "optimizadores",
      "level": 2,
-     "line": 73
+     "line": 79
     },
     {
      "en": "Hyrum's law",
@@ -2698,7 +2725,7 @@
      "es": "Ley de Hyrum",
      "es_id": "ley-de-hyrum",
      "level": 2,
-     "line": 93
+     "line": 99
     },
     {
      "en": "Performance cliffs and time complexity",
@@ -2706,7 +2733,7 @@
      "es": "Precipicios de rendimiento y complejidad temporal",
      "es_id": "precipicios-de-rendimiento-y-complejidad-temporal",
      "level": 2,
-     "line": 116
+     "line": 122
     },
     {
      "en": "Regular-expression denial of service",
@@ -2714,7 +2741,7 @@
      "es": "Denegación de servicio mediante expresiones regulares",
      "es_id": "denegación-de-servicio-mediante-expresiones-regulares",
      "level": 2,
-     "line": 135
+     "line": 141
     },
     {
      "en": "Reproducibility and deterministic builds",
@@ -2722,7 +2749,7 @@
      "es": "Reproducibilidad y compilaciones deterministas",
      "es_id": "reproducibilidad-y-compilaciones-deterministas",
      "level": 2,
-     "line": 154
+     "line": 160
     }
    ],
    "map": {
@@ -2833,7 +2860,7 @@
      "es": "¿Dónde vive el programa y qué hace que se ejecute el siguiente paso?",
      "es_id": "dónde-vive-el-programa-y-qué-hace-que-se-ejecute-el-siguiente-paso",
      "level": 2,
-     "line": 141
+     "line": 147
     },
     {
      "en": "Writing a program down, reading it back, running it",
@@ -2841,7 +2868,7 @@
      "es": "Cómo se escribe un programa, se vuelve a leer y se ejecuta",
      "es_id": "cómo-se-escribe-un-programa-se-vuelve-a-leer-y-se-ejecuta",
      "level": 2,
-     "line": 160
+     "line": 166
     },
     {
      "en": "Every entry at a glance",
@@ -2849,7 +2876,7 @@
      "es": "Todas las entradas de un vistazo",
      "es_id": "todas-las-entradas-de-un-vistazo",
      "level": 2,
-     "line": 175
+     "line": 181
     }
    ],
    "map": {
@@ -2885,7 +2912,7 @@
      "es": "¿Quién decide qué se ejecuta después?",
      "es_id": "quién-decide-qué-se-ejecuta-después",
      "level": 2,
-     "line": 11
+     "line": 17
     },
     {
      "en": "Three ways to run the same cards",
@@ -2893,7 +2920,7 @@
      "es": "Tres formas de ejecutar el mismo proceso con las tarjetas",
      "es_id": "tres-formas-de-ejecutar-el-mismo-proceso-con-las-tarjetas",
      "level": 2,
-     "line": 21
+     "line": 27
     },
     {
      "en": "A trace you can read",
@@ -2901,7 +2928,7 @@
      "es": "Lee una traza",
      "es_id": "lee-una-traza",
      "level": 2,
-     "line": 34
+     "line": 40
     },
     {
      "en": "Node's rules that matter here",
@@ -2909,7 +2936,7 @@
      "es": "Qué reglas de Node importan aquí",
      "es_id": "qué-reglas-de-node-importan-aquí",
      "level": 2,
-     "line": 68
+     "line": 74
     },
     {
      "en": "State machines, reentrancy and ending",
@@ -2917,7 +2944,7 @@
      "es": "Máquinas de estados, reentrada y finalización",
      "es_id": "máquinas-de-estados-reentrada-y-finalización",
      "level": 2,
-     "line": 79
+     "line": 85
     },
     {
      "en": "Backpressure, and when events are the wrong tool",
@@ -2925,7 +2952,7 @@
      "es": "Contrapresión y cuándo conviene evitar los eventos",
      "es_id": "contrapresión-y-cuándo-conviene-evitar-los-eventos",
      "level": 2,
-     "line": 89
+     "line": 95
     },
     {
      "en": "Events in this repository, and what is only a look-alike",
@@ -2933,7 +2960,7 @@
      "es": "Eventos en este repositorio y casos que solo se les parecen",
      "es_id": "eventos-en-este-repositorio-y-casos-que-solo-se-les-parecen",
      "level": 2,
-     "line": 115
+     "line": 121
     },
     {
      "en": "Predict, then run",
@@ -2941,7 +2968,7 @@
      "es": "Predice y luego ejecuta",
      "es_id": "predice-y-luego-ejecuta",
      "level": 2,
-     "line": 133
+     "line": 139
     },
     {
      "en": "Event-driven programming",
@@ -2949,7 +2976,7 @@
      "es": "Programación dirigida por eventos",
      "es_id": "programación-dirigida-por-eventos",
      "level": 2,
-     "line": 137
+     "line": 143
     },
     {
      "en": "Callbacks",
@@ -2957,7 +2984,7 @@
      "es": "Funciones de devolución de llamada",
      "es_id": "funciones-de-devolución-de-llamada",
      "level": 2,
-     "line": 168
+     "line": 174
     },
     {
      "en": "Publish and subscribe",
@@ -2965,7 +2992,7 @@
      "es": "Publicación y suscripción",
      "es_id": "publicación-y-suscripción",
      "level": 2,
-     "line": 194
+     "line": 200
     },
     {
      "en": "The event loop and scheduling turns",
@@ -2973,7 +3000,7 @@
      "es": "El bucle de eventos y la planificación de turnos",
      "es_id": "el-bucle-de-eventos-y-la-planificación-de-turnos",
      "level": 2,
-     "line": 216
+     "line": 222
     },
     {
      "en": "Backpressure",
@@ -2981,7 +3008,7 @@
      "es": "Contrapresión",
      "es_id": "contrapresión",
      "level": 2,
-     "line": 245
+     "line": 251
     }
    ],
    "map": {
@@ -3526,7 +3553,7 @@
      "es": "Qué hace el reto",
      "es_id": "qué-hace-el-reto",
      "level": 2,
-     "line": 11
+     "line": 13
     },
     {
      "en": "Where entries differ",
@@ -3534,7 +3561,7 @@
      "es": "Dónde difieren las entradas",
      "es_id": "dónde-difieren-las-entradas",
      "level": 3,
-     "line": 28
+     "line": 30
     },
     {
      "en": "The teaching philosophy",
@@ -3542,7 +3569,7 @@
      "es": "La filosofía de enseñanza",
      "es_id": "la-filosofía-de-enseñanza",
      "level": 2,
-     "line": 40
+     "line": 42
     },
     {
      "en": "The shape of a lesson",
@@ -3550,7 +3577,7 @@
      "es": "La estructura de una lección",
      "es_id": "la-estructura-de-una-lección",
      "level": 2,
-     "line": 55
+     "line": 57
     },
     {
      "en": "Three kinds of knowledge",
@@ -3558,7 +3585,7 @@
      "es": "Tres tipos de conocimiento",
      "es_id": "tres-tipos-de-conocimiento",
      "level": 2,
-     "line": 69
+     "line": 71
     },
     {
      "en": "The recurring question",
@@ -3566,7 +3593,7 @@
      "es": "La pregunta recurrente",
      "es_id": "la-pregunta-recurrente",
      "level": 2,
-     "line": 81
+     "line": 83
     },
     {
      "en": "Weird next to boring",
@@ -3574,7 +3601,7 @@
      "es": "Lo raro junto a lo aburrido",
      "es_id": "lo-raro-junto-a-lo-aburrido",
      "level": 2,
-     "line": 89
+     "line": 91
     },
     {
      "en": "Three ways in",
@@ -3582,7 +3609,15 @@
      "es": "Tres puertas de entrada",
      "es_id": "tres-puertas-de-entrada",
      "level": 2,
-     "line": 93
+     "line": 95
+    },
+    {
+     "en": "Three documents",
+     "en_id": "three-documents",
+     "es": "Tres documentos",
+     "es_id": "tres-documentos",
+     "level": 3,
+     "line": 103
     },
     {
      "en": "A word of caution",
@@ -3590,7 +3625,7 @@
      "es": "Una advertencia",
      "es_id": "una-advertencia",
      "level": 2,
-     "line": 101
+     "line": 113
     }
    ],
    "map": {
@@ -3599,6 +3634,7 @@
     "the-recurring-question": "la-pregunta-recurrente",
     "the-shape-of-a-lesson": "la-estructura-de-una-lección",
     "the-teaching-philosophy": "la-filosofía-de-enseñanza",
+    "three-documents": "tres-documentos",
     "three-kinds-of-knowledge": "tres-tipos-de-conocimiento",
     "three-ways-in": "tres-puertas-de-entrada",
     "weird-next-to-boring": "lo-raro-junto-a-lo-aburrido",
@@ -3637,7 +3673,7 @@
      "es": "APL se pensó para la pizarra",
      "es_id": "apl-se-pensó-para-la-pizarra",
      "level": 2,
-     "line": 9
+     "line": 15
     },
     {
      "en": "Array thinking replaces control flow (`apl`)",
@@ -3645,7 +3681,7 @@
      "es": "El pensamiento en arreglos reemplaza al flujo de control (`apl`)",
      "es_id": "el-pensamiento-en-arreglos-reemplaza-al-flujo-de-control-apl",
      "level": 2,
-     "line": 25
+     "line": 31
     },
     {
      "en": "Behold the monstrosity",
@@ -3653,7 +3689,7 @@
      "es": "Contempla la monstruosidad",
      "es_id": "contempla-la-monstruosidad",
      "level": 3,
-     "line": 27
+     "line": 33
     },
     {
      "en": "How the hell does that work?",
@@ -3661,7 +3697,7 @@
      "es": "¿Cómo demonios funciona eso?",
      "es_id": "cómo-demonios-funciona-eso",
      "level": 3,
-     "line": 35
+     "line": 41
     },
     {
      "en": "What did we just learn?",
@@ -3669,7 +3705,7 @@
      "es": "¿Qué acabamos de aprender?",
      "es_id": "qué-acabamos-de-aprender",
      "level": 3,
-     "line": 52
+     "line": 58
     },
     {
      "en": "Self-modifying functions (`apl-weird`)",
@@ -3677,7 +3713,7 @@
      "es": "Funciones que se modifican a sí mismas (`apl-weird`)",
      "es_id": "funciones-que-se-modifican-a-sí-mismas-apl-weird",
      "level": 2,
-     "line": 59
+     "line": 65
     },
     {
      "en": "Behold the monstrosity",
@@ -3685,7 +3721,7 @@
      "es": "Contempla la monstruosidad",
      "es_id": "contempla-la-monstruosidad-1",
      "level": 3,
-     "line": 61
+     "line": 67
     },
     {
      "en": "How the hell does that work?",
@@ -3693,7 +3729,7 @@
      "es": "¿Cómo demonios funciona eso?",
      "es_id": "cómo-demonios-funciona-eso-1",
      "level": 3,
-     "line": 69
+     "line": 75
     },
     {
      "en": "What did we just learn?",
@@ -3701,7 +3737,7 @@
      "es": "¿Qué acabamos de aprender?",
      "es_id": "qué-acabamos-de-aprender-1",
      "level": 3,
-     "line": 88
+     "line": 94
     },
     {
      "en": "Do this in production and you're fired",
@@ -3709,7 +3745,7 @@
      "es": "Haz esto en producción y estás despedido",
      "es_id": "haz-esto-en-producción-y-estás-despedido",
      "level": 3,
-     "line": 94
+     "line": 100
     },
     {
      "en": "Now break it yourself",
@@ -3717,7 +3753,7 @@
      "es": "Ahora rómpelo tú",
      "es_id": "ahora-rómpelo-tú",
      "level": 3,
-     "line": 103
+     "line": 109
     },
     {
      "en": "Quirks",
@@ -3725,7 +3761,7 @@
      "es": "Rarezas",
      "es_id": "rarezas",
      "level": 2,
-     "line": 107
+     "line": 113
     },
     {
      "en": "Weird next to boring",
@@ -3733,7 +3769,7 @@
      "es": "Lo raro junto a lo aburrido",
      "es_id": "lo-raro-junto-a-lo-aburrido",
      "level": 2,
-     "line": 117
+     "line": 123
     },
     {
      "en": "Under what circumstances would this terrible idea become reasonable?",
@@ -3741,31 +3777,31 @@
      "es": "¿En qué circunstancias esta idea terrible se volvería razonable?",
      "es_id": "en-qué-circunstancias-esta-idea-terrible-se-volvería-razonable",
      "level": 2,
-     "line": 121
+     "line": 127
     },
     {
      "en": "How each program runs",
      "en_id": "how-each-program-runs",
-     "es": "Cómo corre cada programa",
-     "es_id": "cómo-corre-cada-programa",
+     "es": "How each program runs",
+     "es_id": "how-each-program-runs",
      "level": 2,
-     "line": 126
+     "line": 132
     },
     {
      "en": "Program flow of `apl`",
      "en_id": "program-flow-of-apl",
-     "es": "Flujo del programa de `apl`",
-     "es_id": "flujo-del-programa-de-apl",
+     "es": "Program flow of `apl`",
+     "es_id": "program-flow-of-apl",
      "level": 3,
-     "line": 130
+     "line": 136
     },
     {
      "en": "Program flow of `apl-weird`",
      "en_id": "program-flow-of-apl-weird",
-     "es": "Flujo del programa de `apl-weird`",
-     "es_id": "flujo-del-programa-de-apl-weird",
+     "es": "Program flow of `apl-weird`",
+     "es_id": "program-flow-of-apl-weird",
      "level": 3,
-     "line": 150
+     "line": 156
     },
     {
      "en": "Computer science behind this page",
@@ -3773,7 +3809,7 @@
      "es": "Las ciencias de la computación detrás de esta página",
      "es_id": "las-ciencias-de-la-computación-detrás-de-esta-página",
      "level": 2,
-     "line": 172
+     "line": 178
     }
    ],
    "map": {
@@ -3784,12 +3820,12 @@
     "behold-the-monstrosity-1": "contempla-la-monstruosidad-1",
     "computer-science-behind-this-page": "las-ciencias-de-la-computación-detrás-de-esta-página",
     "do-this-in-production-and-youre-fired": "haz-esto-en-producción-y-estás-despedido",
-    "how-each-program-runs": "cómo-corre-cada-programa",
+    "how-each-program-runs": "how-each-program-runs",
     "how-the-hell-does-that-work": "cómo-demonios-funciona-eso",
     "how-the-hell-does-that-work-1": "cómo-demonios-funciona-eso-1",
     "now-break-it-yourself": "ahora-rómpelo-tú",
-    "program-flow-of-apl": "flujo-del-programa-de-apl",
-    "program-flow-of-apl-weird": "flujo-del-programa-de-apl-weird",
+    "program-flow-of-apl": "program-flow-of-apl",
+    "program-flow-of-apl-weird": "program-flow-of-apl-weird",
     "quirks": "rarezas",
     "self-modifying-functions-apl-weird": "funciones-que-se-modifican-a-sí-mismas-apl-weird",
     "under-what-circumstances-would-this-terrible-idea-become-reasonable": "en-qué-circunstancias-esta-idea-terrible-se-volvería-razonable",
@@ -3814,7 +3850,7 @@
      "es": "Qué hace especial a AWK",
      "es_id": "qué-hace-especial-a-awk",
      "level": 2,
-     "line": 5
+     "line": 11
     },
     {
      "en": "A portable awk (`awk`)",
@@ -3822,7 +3858,7 @@
      "es": "Un awk portable (`awk`)",
      "es_id": "un-awk-portable-awk",
      "level": 2,
-     "line": 18
+     "line": 24
     },
     {
      "en": "Records from a random byte stream (`awk-weird`)",
@@ -3830,7 +3866,7 @@
      "es": "Registros a partir de un flujo de bytes aleatorios (`awk-weird`)",
      "es_id": "registros-a-partir-de-un-flujo-de-bytes-aleatorios-awk-weird",
      "level": 2,
-     "line": 26
+     "line": 32
     },
     {
      "en": "Behold the monstrosity",
@@ -3838,7 +3874,7 @@
      "es": "Contempla la monstruosidad",
      "es_id": "contempla-la-monstruosidad",
      "level": 3,
-     "line": 28
+     "line": 34
     },
     {
      "en": "How the hell does that work?",
@@ -3846,7 +3882,7 @@
      "es": "¿Cómo demonios funciona eso?",
      "es_id": "cómo-demonios-funciona-eso",
      "level": 3,
-     "line": 43
+     "line": 49
     },
     {
      "en": "What did we just learn?",
@@ -3854,7 +3890,7 @@
      "es": "¿Qué acabamos de aprender?",
      "es_id": "qué-acabamos-de-aprender",
      "level": 3,
-     "line": 64
+     "line": 70
     },
     {
      "en": "Do this in production and you're fired",
@@ -3862,7 +3898,7 @@
      "es": "Haz esto en producción y estás despedido",
      "es_id": "haz-esto-en-producción-y-estás-despedido",
      "level": 3,
-     "line": 73
+     "line": 79
     },
     {
      "en": "Now break it yourself",
@@ -3870,7 +3906,7 @@
      "es": "Ahora rómpelo tú",
      "es_id": "ahora-rómpelo-tú",
      "level": 3,
-     "line": 83
+     "line": 89
     },
     {
      "en": "Quirks",
@@ -3878,7 +3914,7 @@
      "es": "Rarezas",
      "es_id": "rarezas",
      "level": 2,
-     "line": 87
+     "line": 93
     },
     {
      "en": "Weird next to boring",
@@ -3886,7 +3922,7 @@
      "es": "Lo raro junto a lo aburrido",
      "es_id": "lo-raro-junto-a-lo-aburrido",
      "level": 2,
-     "line": 95
+     "line": 101
     },
     {
      "en": "Under what circumstances would this terrible idea become reasonable?",
@@ -3894,7 +3930,7 @@
      "es": "¿En qué circunstancias esta idea terrible se volvería razonable?",
      "es_id": "en-qué-circunstancias-esta-idea-terrible-se-volvería-razonable",
      "level": 2,
-     "line": 99
+     "line": 105
     },
     {
      "en": "How each program runs",
@@ -3902,7 +3938,7 @@
      "es": "How each program runs",
      "es_id": "how-each-program-runs",
      "level": 2,
-     "line": 104
+     "line": 110
     },
     {
      "en": "Program flow of `awk`",
@@ -3910,7 +3946,7 @@
      "es": "Program flow of `awk`",
      "es_id": "program-flow-of-awk",
      "level": 3,
-     "line": 108
+     "line": 114
     },
     {
      "en": "Program flow of `awk-weird`",
@@ -3918,7 +3954,7 @@
      "es": "Program flow of `awk-weird`",
      "es_id": "program-flow-of-awk-weird",
      "level": 3,
-     "line": 128
+     "line": 134
     },
     {
      "en": "Computer science behind this page",
@@ -3926,7 +3962,7 @@
      "es": "Las ciencias de la computación detrás de esta página",
      "es_id": "las-ciencias-de-la-computación-detrás-de-esta-página",
      "level": 2,
-     "line": 149
+     "line": 155
     }
    ],
    "map": {
@@ -3964,7 +4000,7 @@
      "es": "Qué hace especial a COBOL",
      "es_id": "qué-hace-especial-a-cobol",
      "level": 2,
-     "line": 9
+     "line": 15
     },
     {
      "en": "ALTER",
@@ -3972,7 +4008,7 @@
      "es": "ALTER",
      "es_id": "alter",
      "level": 2,
-     "line": 18
+     "line": 24
     },
     {
      "en": "Behold the monstrosity",
@@ -3980,7 +4016,7 @@
      "es": "Contempla la monstruosidad",
      "es_id": "contempla-la-monstruosidad",
      "level": 3,
-     "line": 22
+     "line": 28
     },
     {
      "en": "How the hell does that work?",
@@ -3988,7 +4024,7 @@
      "es": "¿Cómo demonios funciona eso?",
      "es_id": "cómo-demonios-funciona-eso",
      "level": 3,
-     "line": 30
+     "line": 36
     },
     {
      "en": "What did we just learn?",
@@ -3996,7 +4032,7 @@
      "es": "¿Qué acabamos de aprender?",
      "es_id": "qué-acabamos-de-aprender",
      "level": 3,
-     "line": 52
+     "line": 58
     },
     {
      "en": "Do this in production and you're fired",
@@ -4004,7 +4040,7 @@
      "es": "Haz esto en producción y estás despedido",
      "es_id": "haz-esto-en-producción-y-estás-despedido",
      "level": 3,
-     "line": 60
+     "line": 66
     },
     {
      "en": "Now break it yourself",
@@ -4012,7 +4048,7 @@
      "es": "Ahora rómpelo tú",
      "es_id": "ahora-rómpelo-tú",
      "level": 3,
-     "line": 70
+     "line": 76
     },
     {
      "en": "Quirks",
@@ -4020,7 +4056,7 @@
      "es": "Rarezas",
      "es_id": "rarezas",
      "level": 2,
-     "line": 74
+     "line": 80
     },
     {
      "en": "Weird next to boring",
@@ -4028,7 +4064,7 @@
      "es": "Lo raro junto a lo aburrido",
      "es_id": "lo-raro-junto-a-lo-aburrido",
      "level": 2,
-     "line": 86
+     "line": 92
     },
     {
      "en": "Under what circumstances would this terrible idea become reasonable?",
@@ -4036,31 +4072,31 @@
      "es": "¿En qué circunstancias esta idea terrible se volvería razonable?",
      "es_id": "en-qué-circunstancias-esta-idea-terrible-se-volvería-razonable",
      "level": 2,
-     "line": 90
+     "line": 96
     },
     {
      "en": "How each program runs",
      "en_id": "how-each-program-runs",
-     "es": "Cómo corre cada programa",
-     "es_id": "cómo-corre-cada-programa",
+     "es": "How each program runs",
+     "es_id": "how-each-program-runs",
      "level": 2,
-     "line": 95
+     "line": 101
     },
     {
      "en": "Program flow of `cobol`",
      "en_id": "program-flow-of-cobol",
-     "es": "Flujo del programa de `cobol`",
-     "es_id": "flujo-del-programa-de-cobol",
+     "es": "Program flow of `cobol`",
+     "es_id": "program-flow-of-cobol",
      "level": 3,
-     "line": 99
+     "line": 105
     },
     {
      "en": "Program flow of `cobol-weird`",
      "en_id": "program-flow-of-cobol-weird",
-     "es": "Flujo del programa de `cobol-weird`",
-     "es_id": "flujo-del-programa-de-cobol-weird",
+     "es": "Program flow of `cobol-weird`",
+     "es_id": "program-flow-of-cobol-weird",
      "level": 3,
-     "line": 119
+     "line": 125
     },
     {
      "en": "Computer science behind this page",
@@ -4068,7 +4104,7 @@
      "es": "Las ciencias de la computación detrás de esta página",
      "es_id": "las-ciencias-de-la-computación-detrás-de-esta-página",
      "level": 2,
-     "line": 148
+     "line": 154
     }
    ],
    "map": {
@@ -4077,11 +4113,11 @@
     "cobol": "cobol",
     "computer-science-behind-this-page": "las-ciencias-de-la-computación-detrás-de-esta-página",
     "do-this-in-production-and-youre-fired": "haz-esto-en-producción-y-estás-despedido",
-    "how-each-program-runs": "cómo-corre-cada-programa",
+    "how-each-program-runs": "how-each-program-runs",
     "how-the-hell-does-that-work": "cómo-demonios-funciona-eso",
     "now-break-it-yourself": "ahora-rómpelo-tú",
-    "program-flow-of-cobol": "flujo-del-programa-de-cobol",
-    "program-flow-of-cobol-weird": "flujo-del-programa-de-cobol-weird",
+    "program-flow-of-cobol": "program-flow-of-cobol",
+    "program-flow-of-cobol-weird": "program-flow-of-cobol-weird",
     "quirks": "rarezas",
     "under-what-circumstances-would-this-terrible-idea-become-reasonable": "en-qué-circunstancias-esta-idea-terrible-se-volvería-razonable",
     "weird-next-to-boring": "lo-raro-junto-a-lo-aburrido",
@@ -4105,7 +4141,7 @@
      "es": "El original: ModernChallenge1",
      "es_id": "el-original-modernchallenge1",
      "level": 2,
-     "line": 11
+     "line": 17
     },
     {
      "en": "Behold the monstrosity",
@@ -4113,7 +4149,7 @@
      "es": "Contempla la monstruosidad",
      "es_id": "contempla-la-monstruosidad",
      "level": 3,
-     "line": 13
+     "line": 19
     },
     {
      "en": "How the hell does that work?",
@@ -4121,7 +4157,7 @@
      "es": "¿Cómo demonios funciona eso?",
      "es_id": "cómo-demonios-funciona-eso",
      "level": 3,
-     "line": 22
+     "line": 28
     },
     {
      "en": "What did we just learn?",
@@ -4129,7 +4165,7 @@
      "es": "¿Qué acabamos de aprender?",
      "es_id": "qué-acabamos-de-aprender",
      "level": 3,
-     "line": 36
+     "line": 42
     },
     {
      "en": "Do this in production and you're fired",
@@ -4137,7 +4173,7 @@
      "es": "Haz esto en producción y estás despedido",
      "es_id": "haz-esto-en-producción-y-estás-despedido",
      "level": 3,
-     "line": 42
+     "line": 48
     },
     {
      "en": "Deferred execution and the void-to-value trick",
@@ -4145,7 +4181,7 @@
      "es": "La ejecución diferida y el truco de convertir void en valor",
      "es_id": "la-ejecución-diferida-y-el-truco-de-convertir-void-en-valor",
      "level": 2,
-     "line": 51
+     "line": 57
     },
     {
      "en": "LinqChallenge1: one fluent chain",
@@ -4153,7 +4189,7 @@
      "es": "LinqChallenge1: una cadena fluida",
      "es_id": "linqchallenge1-una-cadena-fluida",
      "level": 3,
-     "line": 55
+     "line": 61
     },
     {
      "en": "LinqChallenge2: query syntax all the way down",
@@ -4161,7 +4197,7 @@
      "es": "LinqChallenge2: sintaxis de consulta hasta el fondo",
      "es_id": "linqchallenge2-sintaxis-de-consulta-hasta-el-fondo",
      "level": 3,
-     "line": 69
+     "line": 75
     },
     {
      "en": "What did we just learn?",
@@ -4169,7 +4205,7 @@
      "es": "¿Qué acabamos de aprender?",
      "es_id": "qué-acabamos-de-aprender-1",
      "level": 3,
-     "line": 73
+     "line": 79
     },
     {
      "en": "Do this in production and you're fired",
@@ -4177,7 +4213,7 @@
      "es": "Haz esto en producción y estás despedido",
      "es_id": "haz-esto-en-producción-y-estás-despedido-1",
      "level": 3,
-     "line": 81
+     "line": 87
     },
     {
      "en": "Now break it yourself",
@@ -4185,7 +4221,7 @@
      "es": "Ahora rómpelo tú",
      "es_id": "ahora-rómpelo-tú",
      "level": 3,
-     "line": 88
+     "line": 94
     },
     {
      "en": "XAML",
@@ -4193,7 +4229,7 @@
      "es": "XAML",
      "es_id": "xaml",
      "level": 2,
-     "line": 92
+     "line": 98
     },
     {
      "en": "How is that even possible?",
@@ -4201,7 +4237,7 @@
      "es": "¿Cómo es posible siquiera?",
      "es_id": "cómo-es-posible-siquiera",
      "level": 3,
-     "line": 96
+     "line": 102
     },
     {
      "en": "Honest fine print",
@@ -4209,7 +4245,7 @@
      "es": "Letra pequeña, pero honesta",
      "es_id": "letra-pequeña-pero-honesta",
      "level": 3,
-     "line": 106
+     "line": 112
     },
     {
      "en": "What did we just learn?",
@@ -4217,7 +4253,7 @@
      "es": "¿Qué acabamos de aprender?",
      "es_id": "qué-acabamos-de-aprender-2",
      "level": 3,
-     "line": 114
+     "line": 120
     },
     {
      "en": "The one-statement ports: same trick, different machinery",
@@ -4225,7 +4261,7 @@
      "es": "Las adaptaciones de una sola sentencia: mismo truco, distinta maquinaria",
      "es_id": "las-adaptaciones-de-una-sola-sentencia-mismo-truco-distinta-maquinaria",
      "level": 2,
-     "line": 122
+     "line": 128
     },
     {
      "en": "Under what circumstances would this terrible idea become reasonable?",
@@ -4233,87 +4269,87 @@
      "es": "¿En qué circunstancias esta idea terrible se volvería razonable?",
      "es_id": "en-qué-circunstancias-esta-idea-terrible-se-volvería-razonable",
      "level": 2,
-     "line": 134
+     "line": 140
     },
     {
      "en": "How each program runs",
      "en_id": "how-each-program-runs",
-     "es": "Cómo corre cada programa",
-     "es_id": "cómo-corre-cada-programa",
+     "es": "How each program runs",
+     "es_id": "how-each-program-runs",
      "level": 2,
-     "line": 139
+     "line": 145
     },
     {
      "en": "Program flow of `ModernChallenge1`",
      "en_id": "program-flow-of-modernchallenge1",
-     "es": "Flujo del programa de `ModernChallenge1`",
-     "es_id": "flujo-del-programa-de-modernchallenge1",
+     "es": "Program flow of `ModernChallenge1`",
+     "es_id": "program-flow-of-modernchallenge1",
      "level": 3,
-     "line": 143
+     "line": 149
     },
     {
      "en": "Program flow of `GoChallenge1`",
      "en_id": "program-flow-of-gochallenge1",
-     "es": "Flujo del programa de `GoChallenge1`",
-     "es_id": "flujo-del-programa-de-gochallenge1",
+     "es": "Program flow of `GoChallenge1`",
+     "es_id": "program-flow-of-gochallenge1",
      "level": 3,
-     "line": 165
+     "line": 171
     },
     {
      "en": "Program flow of `JavaChallenge1`",
      "en_id": "program-flow-of-javachallenge1",
-     "es": "Flujo del programa de `JavaChallenge1`",
-     "es_id": "flujo-del-programa-de-javachallenge1",
+     "es": "Program flow of `JavaChallenge1`",
+     "es_id": "program-flow-of-javachallenge1",
      "level": 3,
-     "line": 188
+     "line": 194
     },
     {
      "en": "Program flow of `KotlinChallenge1`",
      "en_id": "program-flow-of-kotlinchallenge1",
-     "es": "Flujo del programa de `KotlinChallenge1`",
-     "es_id": "flujo-del-programa-de-kotlinchallenge1",
+     "es": "Program flow of `KotlinChallenge1`",
+     "es_id": "program-flow-of-kotlinchallenge1",
      "level": 3,
-     "line": 210
+     "line": 216
     },
     {
      "en": "Program flow of `LinqChallenge1`",
      "en_id": "program-flow-of-linqchallenge1",
-     "es": "Flujo del programa de `LinqChallenge1`",
-     "es_id": "flujo-del-programa-de-linqchallenge1",
+     "es": "Program flow of `LinqChallenge1`",
+     "es_id": "program-flow-of-linqchallenge1",
      "level": 3,
-     "line": 231
+     "line": 237
     },
     {
      "en": "Program flow of `LinqChallenge2`",
      "en_id": "program-flow-of-linqchallenge2",
-     "es": "Flujo del programa de `LinqChallenge2`",
-     "es_id": "flujo-del-programa-de-linqchallenge2",
+     "es": "Program flow of `LinqChallenge2`",
+     "es_id": "program-flow-of-linqchallenge2",
      "level": 3,
-     "line": 255
+     "line": 261
     },
     {
      "en": "Program flow of `PythonChallenge1`",
      "en_id": "program-flow-of-pythonchallenge1",
-     "es": "Flujo del programa de `PythonChallenge1`",
-     "es_id": "flujo-del-programa-de-pythonchallenge1",
+     "es": "Program flow of `PythonChallenge1`",
+     "es_id": "program-flow-of-pythonchallenge1",
      "level": 3,
-     "line": 276
+     "line": 282
     },
     {
      "en": "Program flow of `RustChallenge1`",
      "en_id": "program-flow-of-rustchallenge1",
-     "es": "Flujo del programa de `RustChallenge1`",
-     "es_id": "flujo-del-programa-de-rustchallenge1",
+     "es": "Program flow of `RustChallenge1`",
+     "es_id": "program-flow-of-rustchallenge1",
      "level": 3,
-     "line": 297
+     "line": 303
     },
     {
      "en": "Program flow of `xaml`",
      "en_id": "program-flow-of-xaml",
-     "es": "Flujo del programa de `xaml`",
-     "es_id": "flujo-del-programa-de-xaml",
+     "es": "Program flow of `xaml`",
+     "es_id": "program-flow-of-xaml",
      "level": 3,
-     "line": 319
+     "line": 325
     },
     {
      "en": "Computer science behind this page",
@@ -4321,7 +4357,7 @@
      "es": "La informática detrás de esta página",
      "es_id": "la-informática-detrás-de-esta-página",
      "level": 2,
-     "line": 349
+     "line": 355
     }
    ],
    "map": {
@@ -4332,21 +4368,21 @@
     "do-this-in-production-and-youre-fired": "haz-esto-en-producción-y-estás-despedido",
     "do-this-in-production-and-youre-fired-1": "haz-esto-en-producción-y-estás-despedido-1",
     "honest-fine-print": "letra-pequeña-pero-honesta",
-    "how-each-program-runs": "cómo-corre-cada-programa",
+    "how-each-program-runs": "how-each-program-runs",
     "how-is-that-even-possible": "cómo-es-posible-siquiera",
     "how-the-hell-does-that-work": "cómo-demonios-funciona-eso",
     "linqchallenge1-one-fluent-chain": "linqchallenge1-una-cadena-fluida",
     "linqchallenge2-query-syntax-all-the-way-down": "linqchallenge2-sintaxis-de-consulta-hasta-el-fondo",
     "now-break-it-yourself": "ahora-rómpelo-tú",
-    "program-flow-of-gochallenge1": "flujo-del-programa-de-gochallenge1",
-    "program-flow-of-javachallenge1": "flujo-del-programa-de-javachallenge1",
-    "program-flow-of-kotlinchallenge1": "flujo-del-programa-de-kotlinchallenge1",
-    "program-flow-of-linqchallenge1": "flujo-del-programa-de-linqchallenge1",
-    "program-flow-of-linqchallenge2": "flujo-del-programa-de-linqchallenge2",
-    "program-flow-of-modernchallenge1": "flujo-del-programa-de-modernchallenge1",
-    "program-flow-of-pythonchallenge1": "flujo-del-programa-de-pythonchallenge1",
-    "program-flow-of-rustchallenge1": "flujo-del-programa-de-rustchallenge1",
-    "program-flow-of-xaml": "flujo-del-programa-de-xaml",
+    "program-flow-of-gochallenge1": "program-flow-of-gochallenge1",
+    "program-flow-of-javachallenge1": "program-flow-of-javachallenge1",
+    "program-flow-of-kotlinchallenge1": "program-flow-of-kotlinchallenge1",
+    "program-flow-of-linqchallenge1": "program-flow-of-linqchallenge1",
+    "program-flow-of-linqchallenge2": "program-flow-of-linqchallenge2",
+    "program-flow-of-modernchallenge1": "program-flow-of-modernchallenge1",
+    "program-flow-of-pythonchallenge1": "program-flow-of-pythonchallenge1",
+    "program-flow-of-rustchallenge1": "program-flow-of-rustchallenge1",
+    "program-flow-of-xaml": "program-flow-of-xaml",
     "the-one-statement-ports-same-trick-different-machinery": "las-adaptaciones-de-una-sola-sentencia-mismo-truco-distinta-maquinaria",
     "the-original-modernchallenge1": "el-original-modernchallenge1",
     "under-what-circumstances-would-this-terrible-idea-become-reasonable": "en-qué-circunstancias-esta-idea-terrible-se-volvería-razonable",
@@ -4372,7 +4408,7 @@
      "es": "Qué hace especial a ed",
      "es_id": "qué-hace-especial-a-ed",
      "level": 2,
-     "line": 7
+     "line": 13
     },
     {
      "en": "The buffer is the machine",
@@ -4380,7 +4416,7 @@
      "es": "El búfer es la máquina",
      "es_id": "el-búfer-es-la-máquina",
      "level": 2,
-     "line": 17
+     "line": 23
     },
     {
      "en": "Behold the monstrosity",
@@ -4388,7 +4424,7 @@
      "es": "Contempla la monstruosidad",
      "es_id": "contempla-la-monstruosidad",
      "level": 3,
-     "line": 19
+     "line": 25
     },
     {
      "en": "How the hell does that work?",
@@ -4396,7 +4432,7 @@
      "es": "¿Cómo demonios funciona eso?",
      "es_id": "cómo-demonios-funciona-eso",
      "level": 3,
-     "line": 27
+     "line": 33
     },
     {
      "en": "What did we just learn?",
@@ -4404,7 +4440,7 @@
      "es": "¿Qué acabamos de aprender?",
      "es_id": "qué-acabamos-de-aprender",
      "level": 3,
-     "line": 40
+     "line": 46
     },
     {
      "en": "Do this in production and you're fired",
@@ -4412,7 +4448,7 @@
      "es": "Haz esto en producción y estás despedido",
      "es_id": "haz-esto-en-producción-y-estás-despedido",
      "level": 3,
-     "line": 50
+     "line": 56
     },
     {
      "en": "Now break it yourself",
@@ -4420,7 +4456,7 @@
      "es": "Ahora rómpelo tú",
      "es_id": "ahora-rómpelo-tú",
      "level": 3,
-     "line": 58
+     "line": 64
     },
     {
      "en": "A program you can edit",
@@ -4428,7 +4464,7 @@
      "es": "Un programa que puedes editar",
      "es_id": "un-programa-que-puedes-editar",
      "level": 2,
-     "line": 62
+     "line": 68
     },
     {
      "en": "Behold the monstrosity",
@@ -4436,7 +4472,7 @@
      "es": "Contempla la monstruosidad",
      "es_id": "contempla-la-monstruosidad-1",
      "level": 3,
-     "line": 64
+     "line": 70
     },
     {
      "en": "How the hell does that work?",
@@ -4444,7 +4480,7 @@
      "es": "¿Cómo demonios funciona eso?",
      "es_id": "cómo-demonios-funciona-eso-1",
      "level": 3,
-     "line": 72
+     "line": 78
     },
     {
      "en": "What did we just learn?",
@@ -4452,7 +4488,7 @@
      "es": "¿Qué acabamos de aprender?",
      "es_id": "qué-acabamos-de-aprender-1",
      "level": 3,
-     "line": 82
+     "line": 88
     },
     {
      "en": "Do this in production and you're fired",
@@ -4460,7 +4496,7 @@
      "es": "Haz esto en producción y estás despedido",
      "es_id": "haz-esto-en-producción-y-estás-despedido-1",
      "level": 3,
-     "line": 92
+     "line": 98
     },
     {
      "en": "Now break it yourself",
@@ -4468,31 +4504,31 @@
      "es": "Ahora rómpelo tú",
      "es_id": "ahora-rómpelo-tú-1",
      "level": 3,
-     "line": 100
+     "line": 106
     },
     {
      "en": "How each program runs",
      "en_id": "how-each-program-runs",
-     "es": "Cómo corre cada programa",
-     "es_id": "cómo-corre-cada-programa",
+     "es": "How each program runs",
+     "es_id": "how-each-program-runs",
      "level": 2,
-     "line": 105
+     "line": 111
     },
     {
      "en": "Program flow of `ed-weird`",
      "en_id": "program-flow-of-ed-weird",
-     "es": "Flujo del programa de `ed-weird`",
-     "es_id": "flujo-del-programa-de-ed-weird",
+     "es": "Program flow of `ed-weird`",
+     "es_id": "program-flow-of-ed-weird",
      "level": 3,
-     "line": 109
+     "line": 115
     },
     {
      "en": "Program flow of `ex-weird`",
      "en_id": "program-flow-of-ex-weird",
-     "es": "Flujo del programa de `ex-weird`",
-     "es_id": "flujo-del-programa-de-ex-weird",
+     "es": "Program flow of `ex-weird`",
+     "es_id": "program-flow-of-ex-weird",
      "level": 3,
-     "line": 131
+     "line": 137
     },
     {
      "en": "Computer science behind this page",
@@ -4500,7 +4536,7 @@
      "es": "La informática detrás de esta página",
      "es_id": "la-informática-detrás-de-esta-página",
      "level": 2,
-     "line": 153
+     "line": 159
     }
    ],
    "map": {
@@ -4511,13 +4547,13 @@
     "do-this-in-production-and-youre-fired": "haz-esto-en-producción-y-estás-despedido",
     "do-this-in-production-and-youre-fired-1": "haz-esto-en-producción-y-estás-despedido-1",
     "ed-and-ex": "ed-y-ex",
-    "how-each-program-runs": "cómo-corre-cada-programa",
+    "how-each-program-runs": "how-each-program-runs",
     "how-the-hell-does-that-work": "cómo-demonios-funciona-eso",
     "how-the-hell-does-that-work-1": "cómo-demonios-funciona-eso-1",
     "now-break-it-yourself": "ahora-rómpelo-tú",
     "now-break-it-yourself-1": "ahora-rómpelo-tú-1",
-    "program-flow-of-ed-weird": "flujo-del-programa-de-ed-weird",
-    "program-flow-of-ex-weird": "flujo-del-programa-de-ex-weird",
+    "program-flow-of-ed-weird": "program-flow-of-ed-weird",
+    "program-flow-of-ex-weird": "program-flow-of-ex-weird",
     "the-buffer-is-the-machine": "el-búfer-es-la-máquina",
     "what-did-we-just-learn": "qué-acabamos-de-aprender",
     "what-did-we-just-learn-1": "qué-acabamos-de-aprender-1",
@@ -4540,7 +4576,7 @@
      "es": "Qué hace especial a find",
      "es_id": "qué-hace-especial-a-find",
      "level": 2,
-     "line": 5
+     "line": 11
     },
     {
      "en": "A tree walk that digs its own tree",
@@ -4548,7 +4584,7 @@
      "es": "Un recorrido de árbol que cava su propio árbol",
      "es_id": "un-recorrido-de-árbol-que-cava-su-propio-árbol",
      "level": 2,
-     "line": 16
+     "line": 22
     },
     {
      "en": "Behold the monstrosity",
@@ -4556,7 +4592,7 @@
      "es": "Contempla la monstruosidad",
      "es_id": "contempla-la-monstruosidad",
      "level": 3,
-     "line": 18
+     "line": 24
     },
     {
      "en": "How the hell does that work?",
@@ -4564,7 +4600,7 @@
      "es": "¿Cómo demonios funciona eso?",
      "es_id": "cómo-demonios-funciona-eso",
      "level": 3,
-     "line": 26
+     "line": 32
     },
     {
      "en": "What did we just learn?",
@@ -4572,7 +4608,7 @@
      "es": "¿Qué acabamos de aprender?",
      "es_id": "qué-acabamos-de-aprender",
      "level": 3,
-     "line": 40
+     "line": 46
     },
     {
      "en": "Do this in production and you're fired",
@@ -4580,7 +4616,7 @@
      "es": "Haz esto en producción y estás despedido",
      "es_id": "haz-esto-en-producción-y-estás-despedido",
      "level": 3,
-     "line": 51
+     "line": 57
     },
     {
      "en": "Now break it yourself",
@@ -4588,31 +4624,31 @@
      "es": "Ahora rómpelo tú",
      "es_id": "ahora-rómpelo-tú",
      "level": 3,
-     "line": 60
+     "line": 66
     },
     {
      "en": "How each program runs",
      "en_id": "how-each-program-runs",
-     "es": "Cómo corre cada programa",
-     "es_id": "cómo-corre-cada-programa",
+     "es": "How each program runs",
+     "es_id": "how-each-program-runs",
      "level": 2,
-     "line": 65
+     "line": 71
     },
     {
      "en": "Program flow of `find-gnu`",
      "en_id": "program-flow-of-find-gnu",
-     "es": "Flujo del programa de `find-gnu`",
-     "es_id": "flujo-del-programa-de-find-gnu",
+     "es": "Program flow of `find-gnu`",
+     "es_id": "program-flow-of-find-gnu",
      "level": 3,
-     "line": 69
+     "line": 75
     },
     {
      "en": "Program flow of `find-posix`",
      "en_id": "program-flow-of-find-posix",
-     "es": "Flujo del programa de `find-posix`",
-     "es_id": "flujo-del-programa-de-find-posix",
+     "es": "Program flow of `find-posix`",
+     "es_id": "program-flow-of-find-posix",
      "level": 3,
-     "line": 88
+     "line": 94
     },
     {
      "en": "Computer science behind this page",
@@ -4620,7 +4656,7 @@
      "es": "La informática detrás de esta página",
      "es_id": "la-informática-detrás-de-esta-página",
      "level": 2,
-     "line": 108
+     "line": 114
     }
    ],
    "map": {
@@ -4629,11 +4665,11 @@
     "computer-science-behind-this-page": "la-informática-detrás-de-esta-página",
     "do-this-in-production-and-youre-fired": "haz-esto-en-producción-y-estás-despedido",
     "find": "find",
-    "how-each-program-runs": "cómo-corre-cada-programa",
+    "how-each-program-runs": "how-each-program-runs",
     "how-the-hell-does-that-work": "cómo-demonios-funciona-eso",
     "now-break-it-yourself": "ahora-rómpelo-tú",
-    "program-flow-of-find-gnu": "flujo-del-programa-de-find-gnu",
-    "program-flow-of-find-posix": "flujo-del-programa-de-find-posix",
+    "program-flow-of-find-gnu": "program-flow-of-find-gnu",
+    "program-flow-of-find-posix": "program-flow-of-find-posix",
     "what-did-we-just-learn": "qué-acabamos-de-aprender",
     "what-makes-find-special": "qué-hace-especial-a-find"
    }
@@ -4654,7 +4690,7 @@
      "es": "Qué hace especial a Forth",
      "es_id": "qué-hace-especial-a-forth",
      "level": 2,
-     "line": 7
+     "line": 13
     },
     {
      "en": "The parse position as a program counter",
@@ -4662,7 +4698,7 @@
      "es": "La posición de análisis sintáctico como contador de programa",
      "es_id": "la-posición-de-análisis-sintáctico-como-contador-de-programa",
      "level": 2,
-     "line": 17
+     "line": 23
     },
     {
      "en": "Behold the monstrosity",
@@ -4670,7 +4706,7 @@
      "es": "Contempla la monstruosidad",
      "es_id": "contempla-la-monstruosidad",
      "level": 3,
-     "line": 19
+     "line": 25
     },
     {
      "en": "How the hell does that work?",
@@ -4678,7 +4714,7 @@
      "es": "¿Cómo demonios funciona eso?",
      "es_id": "cómo-demonios-funciona-eso",
      "level": 3,
-     "line": 31
+     "line": 37
     },
     {
      "en": "What did we just learn?",
@@ -4686,7 +4722,7 @@
      "es": "¿Qué acabamos de aprender?",
      "es_id": "qué-acabamos-de-aprender",
      "level": 3,
-     "line": 41
+     "line": 47
     },
     {
      "en": "Do this in production and you're fired",
@@ -4694,7 +4730,7 @@
      "es": "Haz esto en producción y estás despedido",
      "es_id": "haz-esto-en-producción-y-estás-despedido",
      "level": 3,
-     "line": 49
+     "line": 55
     },
     {
      "en": "Now break it yourself",
@@ -4702,7 +4738,7 @@
      "es": "Ahora rómpelo tú",
      "es_id": "ahora-rómpelo-tú",
      "level": 3,
-     "line": 58
+     "line": 64
     },
     {
      "en": "Quirks",
@@ -4710,7 +4746,7 @@
      "es": "Peculiaridades",
      "es_id": "peculiaridades",
      "level": 2,
-     "line": 62
+     "line": 68
     },
     {
      "en": "Weird next to boring",
@@ -4718,7 +4754,7 @@
      "es": "Lo raro junto a lo aburrido",
      "es_id": "lo-raro-junto-a-lo-aburrido",
      "level": 2,
-     "line": 70
+     "line": 76
     },
     {
      "en": "Under what circumstances would this terrible idea become reasonable?",
@@ -4726,31 +4762,31 @@
      "es": "¿En qué circunstancias esta idea terrible se volvería razonable?",
      "es_id": "en-qué-circunstancias-esta-idea-terrible-se-volvería-razonable",
      "level": 2,
-     "line": 74
+     "line": 80
     },
     {
      "en": "How each program runs",
      "en_id": "how-each-program-runs",
-     "es": "Cómo corre cada programa",
-     "es_id": "cómo-corre-cada-programa",
+     "es": "How each program runs",
+     "es_id": "how-each-program-runs",
      "level": 2,
-     "line": 79
+     "line": 85
     },
     {
      "en": "Program flow of `forth`",
      "en_id": "program-flow-of-forth",
-     "es": "Flujo del programa de `forth`",
-     "es_id": "flujo-del-programa-de-forth",
+     "es": "Program flow of `forth`",
+     "es_id": "program-flow-of-forth",
      "level": 3,
-     "line": 83
+     "line": 89
     },
     {
      "en": "Program flow of `forth-weird`",
      "en_id": "program-flow-of-forth-weird",
-     "es": "Flujo del programa de `forth-weird`",
-     "es_id": "flujo-del-programa-de-forth-weird",
+     "es": "Program flow of `forth-weird`",
+     "es_id": "program-flow-of-forth-weird",
      "level": 3,
-     "line": 103
+     "line": 109
     },
     {
      "en": "Computer science behind this page",
@@ -4758,7 +4794,7 @@
      "es": "Informática detrás de esta página",
      "es_id": "informática-detrás-de-esta-página",
      "level": 2,
-     "line": 124
+     "line": 130
     }
    ],
    "map": {
@@ -4766,11 +4802,11 @@
     "computer-science-behind-this-page": "informática-detrás-de-esta-página",
     "do-this-in-production-and-youre-fired": "haz-esto-en-producción-y-estás-despedido",
     "forth": "forth",
-    "how-each-program-runs": "cómo-corre-cada-programa",
+    "how-each-program-runs": "how-each-program-runs",
     "how-the-hell-does-that-work": "cómo-demonios-funciona-eso",
     "now-break-it-yourself": "ahora-rómpelo-tú",
-    "program-flow-of-forth": "flujo-del-programa-de-forth",
-    "program-flow-of-forth-weird": "flujo-del-programa-de-forth-weird",
+    "program-flow-of-forth": "program-flow-of-forth",
+    "program-flow-of-forth-weird": "program-flow-of-forth-weird",
     "quirks": "peculiaridades",
     "the-parse-position-as-a-program-counter": "la-posición-de-análisis-sintáctico-como-contador-de-programa",
     "under-what-circumstances-would-this-terrible-idea-become-reasonable": "en-qué-circunstancias-esta-idea-terrible-se-volvería-razonable",
@@ -4795,7 +4831,7 @@
      "es": "Qué hace especial a Haskell",
      "es_id": "qué-hace-especial-a-haskell",
      "level": 2,
-     "line": 7
+     "line": 13
     },
     {
      "en": "Lazy IO as control flow",
@@ -4803,7 +4839,7 @@
      "es": "La E/S perezosa como flujo de control",
      "es_id": "la-es-perezosa-como-flujo-de-control",
      "level": 2,
-     "line": 18
+     "line": 24
     },
     {
      "en": "Behold the monstrosity",
@@ -4811,7 +4847,7 @@
      "es": "Contempla la monstruosidad",
      "es_id": "contempla-la-monstruosidad",
      "level": 3,
-     "line": 20
+     "line": 26
     },
     {
      "en": "How the hell does that work?",
@@ -4819,7 +4855,7 @@
      "es": "¿Cómo demonios funciona eso?",
      "es_id": "cómo-demonios-funciona-eso",
      "level": 3,
-     "line": 28
+     "line": 34
     },
     {
      "en": "What did we just learn?",
@@ -4827,7 +4863,7 @@
      "es": "¿Qué acabamos de aprender?",
      "es_id": "qué-acabamos-de-aprender",
      "level": 3,
-     "line": 38
+     "line": 44
     },
     {
      "en": "Do this in production and you're fired",
@@ -4835,7 +4871,7 @@
      "es": "Haz esto en producción y estás despedido",
      "es_id": "haz-esto-en-producción-y-estás-despedido",
      "level": 3,
-     "line": 46
+     "line": 52
     },
     {
      "en": "Now break it yourself",
@@ -4843,7 +4879,7 @@
      "es": "Ahora rómpelo tú",
      "es_id": "ahora-rómpelo-tú",
      "level": 3,
-     "line": 55
+     "line": 61
     },
     {
      "en": "Quirks",
@@ -4851,7 +4887,7 @@
      "es": "Peculiaridades",
      "es_id": "peculiaridades",
      "level": 2,
-     "line": 59
+     "line": 65
     },
     {
      "en": "Weird next to boring",
@@ -4859,7 +4895,7 @@
      "es": "Lo raro junto a lo aburrido",
      "es_id": "lo-raro-junto-a-lo-aburrido",
      "level": 2,
-     "line": 69
+     "line": 75
     },
     {
      "en": "Under what circumstances would this terrible idea become reasonable?",
@@ -4867,31 +4903,31 @@
      "es": "¿En qué circunstancias esta idea terrible se volvería razonable?",
      "es_id": "en-qué-circunstancias-esta-idea-terrible-se-volvería-razonable",
      "level": 2,
-     "line": 73
+     "line": 79
     },
     {
      "en": "How each program runs",
      "en_id": "how-each-program-runs",
-     "es": "Cómo corre cada programa",
-     "es_id": "cómo-corre-cada-programa",
+     "es": "How each program runs",
+     "es_id": "how-each-program-runs",
      "level": 2,
-     "line": 78
+     "line": 84
     },
     {
      "en": "Program flow of `haskell`",
      "en_id": "program-flow-of-haskell",
-     "es": "Flujo del programa de `haskell`",
-     "es_id": "flujo-del-programa-de-haskell",
+     "es": "Program flow of `haskell`",
+     "es_id": "program-flow-of-haskell",
      "level": 3,
-     "line": 82
+     "line": 88
     },
     {
      "en": "Program flow of `haskell-weird`",
      "en_id": "program-flow-of-haskell-weird",
-     "es": "Flujo del programa de `haskell-weird`",
-     "es_id": "flujo-del-programa-de-haskell-weird",
+     "es": "Program flow of `haskell-weird`",
+     "es_id": "program-flow-of-haskell-weird",
      "level": 3,
-     "line": 103
+     "line": 109
     },
     {
      "en": "Computer science behind this page",
@@ -4899,7 +4935,7 @@
      "es": "Ciencias de la computación detrás de esta página",
      "es_id": "ciencias-de-la-computación-detrás-de-esta-página",
      "level": 2,
-     "line": 132
+     "line": 138
     }
    ],
    "map": {
@@ -4907,12 +4943,12 @@
     "computer-science-behind-this-page": "ciencias-de-la-computación-detrás-de-esta-página",
     "do-this-in-production-and-youre-fired": "haz-esto-en-producción-y-estás-despedido",
     "haskell": "haskell",
-    "how-each-program-runs": "cómo-corre-cada-programa",
+    "how-each-program-runs": "how-each-program-runs",
     "how-the-hell-does-that-work": "cómo-demonios-funciona-eso",
     "lazy-io-as-control-flow": "la-es-perezosa-como-flujo-de-control",
     "now-break-it-yourself": "ahora-rómpelo-tú",
-    "program-flow-of-haskell": "flujo-del-programa-de-haskell",
-    "program-flow-of-haskell-weird": "flujo-del-programa-de-haskell-weird",
+    "program-flow-of-haskell": "program-flow-of-haskell",
+    "program-flow-of-haskell-weird": "program-flow-of-haskell-weird",
     "quirks": "peculiaridades",
     "under-what-circumstances-would-this-terrible-idea-become-reasonable": "en-qué-circunstancias-esta-idea-terrible-se-volvería-razonable",
     "weird-next-to-boring": "lo-raro-junto-a-lo-aburrido",
@@ -4936,7 +4972,7 @@
      "es": "Qué hace especial a JavaScript",
      "es_id": "qué-hace-especial-a-javascript",
      "level": 2,
-     "line": 7
+     "line": 13
     },
     {
      "en": "The bodiless for in Node",
@@ -4944,7 +4980,7 @@
      "es": "El for sin cuerpo en Node",
      "es_id": "el-for-sin-cuerpo-en-node",
      "level": 2,
-     "line": 19
+     "line": 25
     },
     {
      "en": "Behold the monstrosity",
@@ -4952,7 +4988,7 @@
      "es": "Contempla la monstruosidad",
      "es_id": "contempla-la-monstruosidad",
      "level": 3,
-     "line": 21
+     "line": 27
     },
     {
      "en": "How the hell does that work?",
@@ -4960,7 +4996,7 @@
      "es": "¿Cómo demonios funciona eso?",
      "es_id": "cómo-demonios-funciona-eso",
      "level": 3,
-     "line": 29
+     "line": 35
     },
     {
      "en": "What did we just learn?",
@@ -4968,7 +5004,7 @@
      "es": "¿Qué acabamos de aprender?",
      "es_id": "qué-acabamos-de-aprender",
      "level": 3,
-     "line": 38
+     "line": 44
     },
     {
      "en": "Do this in production and you're fired",
@@ -4976,7 +5012,7 @@
      "es": "Haz esto en producción y estás despedido",
      "es_id": "haz-esto-en-producción-y-estás-despedido",
      "level": 3,
-     "line": 48
+     "line": 54
     },
     {
      "en": "Now break it yourself",
@@ -4984,7 +5020,7 @@
      "es": "Ahora rómpelo tú",
      "es_id": "ahora-rómpelo-tú",
      "level": 3,
-     "line": 56
+     "line": 62
     },
     {
      "en": "Closures all the way down",
@@ -4992,7 +5028,7 @@
      "es": "Clausuras hasta el fondo",
      "es_id": "clausuras-hasta-el-fondo",
      "level": 2,
-     "line": 60
+     "line": 66
     },
     {
      "en": "Behold the monstrosity",
@@ -5000,7 +5036,7 @@
      "es": "Contempla la monstruosidad",
      "es_id": "contempla-la-monstruosidad-1",
      "level": 3,
-     "line": 62
+     "line": 68
     },
     {
      "en": "How the hell does that work?",
@@ -5008,7 +5044,7 @@
      "es": "¿Cómo demonios funciona eso?",
      "es_id": "cómo-demonios-funciona-eso-1",
      "level": 3,
-     "line": 70
+     "line": 76
     },
     {
      "en": "What did we just learn?",
@@ -5016,7 +5052,7 @@
      "es": "¿Qué acabamos de aprender?",
      "es_id": "qué-acabamos-de-aprender-1",
      "level": 3,
-     "line": 80
+     "line": 86
     },
     {
      "en": "Do this in production and you're fired",
@@ -5024,7 +5060,7 @@
      "es": "Haz esto en producción y estás despedido",
      "es_id": "haz-esto-en-producción-y-estás-despedido-1",
      "level": 3,
-     "line": 91
+     "line": 97
     },
     {
      "en": "Now break it yourself",
@@ -5032,7 +5068,7 @@
      "es": "Ahora rómpelo tú",
      "es_id": "ahora-rómpelo-tú-1",
      "level": 3,
-     "line": 99
+     "line": 105
     },
     {
      "en": "Listeners all the way down",
@@ -5040,7 +5076,7 @@
      "es": "Escuchadores de eventos hasta el fondo",
      "es_id": "escuchadores-de-eventos-hasta-el-fondo",
      "level": 2,
-     "line": 103
+     "line": 109
     },
     {
      "en": "Behold the monstrosity",
@@ -5048,7 +5084,7 @@
      "es": "Contempla la monstruosidad",
      "es_id": "contempla-la-monstruosidad-2",
      "level": 3,
-     "line": 105
+     "line": 111
     },
     {
      "en": "How the hell does that work?",
@@ -5056,7 +5092,7 @@
      "es": "¿Cómo demonios funciona eso?",
      "es_id": "cómo-demonios-funciona-eso-2",
      "level": 3,
-     "line": 113
+     "line": 119
     },
     {
      "en": "What did we just learn?",
@@ -5064,7 +5100,7 @@
      "es": "¿Qué acabamos de aprender?",
      "es_id": "qué-acabamos-de-aprender-2",
      "level": 3,
-     "line": 123
+     "line": 129
     },
     {
      "en": "Do this in production and you're fired",
@@ -5072,7 +5108,7 @@
      "es": "Haz esto en producción y estás despedido",
      "es_id": "haz-esto-en-producción-y-estás-despedido-2",
      "level": 3,
-     "line": 134
+     "line": 140
     },
     {
      "en": "Now break it yourself",
@@ -5080,39 +5116,39 @@
      "es": "Ahora rómpelo tú",
      "es_id": "ahora-rómpelo-tú-2",
      "level": 3,
-     "line": 143
+     "line": 149
     },
     {
      "en": "How each program runs",
      "en_id": "how-each-program-runs",
-     "es": "Cómo corre cada programa",
-     "es_id": "cómo-corre-cada-programa",
+     "es": "How each program runs",
+     "es_id": "how-each-program-runs",
      "level": 2,
-     "line": 148
+     "line": 154
     },
     {
      "en": "Program flow of `javascript`",
      "en_id": "program-flow-of-javascript",
-     "es": "Flujo del programa de `javascript`",
-     "es_id": "flujo-del-programa-de-javascript",
+     "es": "Program flow of `javascript`",
+     "es_id": "program-flow-of-javascript",
      "level": 3,
-     "line": 152
+     "line": 158
     },
     {
      "en": "Program flow of `javascript-events`",
      "en_id": "program-flow-of-javascript-events",
-     "es": "Flujo del programa de `javascript-events`",
-     "es_id": "flujo-del-programa-de-javascript-events",
+     "es": "Program flow of `javascript-events`",
+     "es_id": "program-flow-of-javascript-events",
      "level": 3,
-     "line": 174
+     "line": 180
     },
     {
      "en": "Program flow of `javascript-weird`",
      "en_id": "program-flow-of-javascript-weird",
-     "es": "Flujo del programa de `javascript-weird`",
-     "es_id": "flujo-del-programa-de-javascript-weird",
+     "es": "Program flow of `javascript-weird`",
+     "es_id": "program-flow-of-javascript-weird",
      "level": 3,
-     "line": 207
+     "line": 213
     },
     {
      "en": "Computer science behind this page",
@@ -5120,7 +5156,7 @@
      "es": "Ciencias de la computación detrás de esta página",
      "es_id": "ciencias-de-la-computación-detrás-de-esta-página",
      "level": 2,
-     "line": 236
+     "line": 242
     }
    ],
    "map": {
@@ -5132,7 +5168,7 @@
     "do-this-in-production-and-youre-fired": "haz-esto-en-producción-y-estás-despedido",
     "do-this-in-production-and-youre-fired-1": "haz-esto-en-producción-y-estás-despedido-1",
     "do-this-in-production-and-youre-fired-2": "haz-esto-en-producción-y-estás-despedido-2",
-    "how-each-program-runs": "cómo-corre-cada-programa",
+    "how-each-program-runs": "how-each-program-runs",
     "how-the-hell-does-that-work": "cómo-demonios-funciona-eso",
     "how-the-hell-does-that-work-1": "cómo-demonios-funciona-eso-1",
     "how-the-hell-does-that-work-2": "cómo-demonios-funciona-eso-2",
@@ -5141,9 +5177,9 @@
     "now-break-it-yourself": "ahora-rómpelo-tú",
     "now-break-it-yourself-1": "ahora-rómpelo-tú-1",
     "now-break-it-yourself-2": "ahora-rómpelo-tú-2",
-    "program-flow-of-javascript": "flujo-del-programa-de-javascript",
-    "program-flow-of-javascript-events": "flujo-del-programa-de-javascript-events",
-    "program-flow-of-javascript-weird": "flujo-del-programa-de-javascript-weird",
+    "program-flow-of-javascript": "program-flow-of-javascript",
+    "program-flow-of-javascript-events": "program-flow-of-javascript-events",
+    "program-flow-of-javascript-weird": "program-flow-of-javascript-weird",
     "the-bodiless-for-in-node": "el-for-sin-cuerpo-en-node",
     "what-did-we-just-learn": "qué-acabamos-de-aprender",
     "what-did-we-just-learn-1": "qué-acabamos-de-aprender-1",
@@ -5167,7 +5203,7 @@
      "es": "Qué hace especial a Common Lisp",
      "es_id": "qué-hace-especial-a-common-lisp",
      "level": 2,
-     "line": 7
+     "line": 13
     },
     {
      "en": "Method combination as control flow",
@@ -5175,7 +5211,7 @@
      "es": "Combinación de métodos como flujo de control",
      "es_id": "combinación-de-métodos-como-flujo-de-control",
      "level": 2,
-     "line": 18
+     "line": 24
     },
     {
      "en": "Behold the monstrosity",
@@ -5183,7 +5219,7 @@
      "es": "Contempla la monstruosidad",
      "es_id": "contempla-la-monstruosidad",
      "level": 3,
-     "line": 20
+     "line": 26
     },
     {
      "en": "How the hell does that work?",
@@ -5191,7 +5227,7 @@
      "es": "¿Cómo demonios funciona eso?",
      "es_id": "cómo-demonios-funciona-eso",
      "level": 3,
-     "line": 34
+     "line": 40
     },
     {
      "en": "What did we just learn?",
@@ -5199,7 +5235,7 @@
      "es": "¿Qué acabamos de aprender?",
      "es_id": "qué-acabamos-de-aprender",
      "level": 3,
-     "line": 56
+     "line": 62
     },
     {
      "en": "Do this in production and you're fired",
@@ -5207,7 +5243,7 @@
      "es": "Haz esto en producción y estás despedido",
      "es_id": "haz-esto-en-producción-y-estás-despedido",
      "level": 3,
-     "line": 65
+     "line": 71
     },
     {
      "en": "Now break it yourself",
@@ -5215,7 +5251,7 @@
      "es": "Ahora rómpelo tú",
      "es_id": "ahora-rómpelo-tú",
      "level": 3,
-     "line": 74
+     "line": 80
     },
     {
      "en": "Quirks",
@@ -5223,7 +5259,7 @@
      "es": "Particularidades",
      "es_id": "particularidades",
      "level": 2,
-     "line": 78
+     "line": 84
     },
     {
      "en": "Weird next to boring",
@@ -5231,7 +5267,7 @@
      "es": "Lo raro junto a lo aburrido",
      "es_id": "lo-raro-junto-a-lo-aburrido",
      "level": 2,
-     "line": 85
+     "line": 91
     },
     {
      "en": "Under what circumstances would this terrible idea become reasonable?",
@@ -5239,31 +5275,31 @@
      "es": "¿En qué circunstancias esta idea terrible se volvería razonable?",
      "es_id": "en-qué-circunstancias-esta-idea-terrible-se-volvería-razonable",
      "level": 2,
-     "line": 89
+     "line": 95
     },
     {
      "en": "How each program runs",
      "en_id": "how-each-program-runs",
-     "es": "Cómo corre cada programa",
-     "es_id": "cómo-corre-cada-programa",
+     "es": "How each program runs",
+     "es_id": "how-each-program-runs",
      "level": 2,
-     "line": 94
+     "line": 100
     },
     {
      "en": "Program flow of `lisp`",
      "en_id": "program-flow-of-lisp",
-     "es": "Flujo del programa de `lisp`",
-     "es_id": "flujo-del-programa-de-lisp",
+     "es": "Program flow of `lisp`",
+     "es_id": "program-flow-of-lisp",
      "level": 3,
-     "line": 98
+     "line": 104
     },
     {
      "en": "Program flow of `lisp-weird`",
      "en_id": "program-flow-of-lisp-weird",
-     "es": "Flujo del programa de `lisp-weird`",
-     "es_id": "flujo-del-programa-de-lisp-weird",
+     "es": "Program flow of `lisp-weird`",
+     "es_id": "program-flow-of-lisp-weird",
      "level": 3,
-     "line": 119
+     "line": 125
     },
     {
      "en": "Computer science behind this page",
@@ -5271,7 +5307,7 @@
      "es": "La informática detrás de esta página",
      "es_id": "la-informática-detrás-de-esta-página",
      "level": 2,
-     "line": 149
+     "line": 155
     }
    ],
    "map": {
@@ -5279,12 +5315,12 @@
     "common-lisp": "common-lisp",
     "computer-science-behind-this-page": "la-informática-detrás-de-esta-página",
     "do-this-in-production-and-youre-fired": "haz-esto-en-producción-y-estás-despedido",
-    "how-each-program-runs": "cómo-corre-cada-programa",
+    "how-each-program-runs": "how-each-program-runs",
     "how-the-hell-does-that-work": "cómo-demonios-funciona-eso",
     "method-combination-as-control-flow": "combinación-de-métodos-como-flujo-de-control",
     "now-break-it-yourself": "ahora-rómpelo-tú",
-    "program-flow-of-lisp": "flujo-del-programa-de-lisp",
-    "program-flow-of-lisp-weird": "flujo-del-programa-de-lisp-weird",
+    "program-flow-of-lisp": "program-flow-of-lisp",
+    "program-flow-of-lisp-weird": "program-flow-of-lisp-weird",
     "quirks": "particularidades",
     "under-what-circumstances-would-this-terrible-idea-become-reasonable": "en-qué-circunstancias-esta-idea-terrible-se-volvería-razonable",
     "weird-next-to-boring": "lo-raro-junto-a-lo-aburrido",
@@ -5308,7 +5344,7 @@
      "es": "Qué hace especial a m4",
      "es_id": "qué-hace-especial-a-m4",
      "level": 2,
-     "line": 7
+     "line": 13
     },
     {
      "en": "A loop made of rescanning",
@@ -5316,7 +5352,7 @@
      "es": "Un bucle hecho de reescaneo",
      "es_id": "un-bucle-hecho-de-reescaneo",
      "level": 2,
-     "line": 20
+     "line": 26
     },
     {
      "en": "Behold the monstrosity",
@@ -5324,7 +5360,7 @@
      "es": "Contempla la monstruosidad",
      "es_id": "contempla-la-monstruosidad",
      "level": 3,
-     "line": 22
+     "line": 28
     },
     {
      "en": "How the hell does that work?",
@@ -5332,7 +5368,7 @@
      "es": "¿Cómo demonios funciona eso?",
      "es_id": "cómo-demonios-funciona-eso",
      "level": 3,
-     "line": 43
+     "line": 49
     },
     {
      "en": "What did we just learn?",
@@ -5340,7 +5376,7 @@
      "es": "¿Qué acabamos de aprender?",
      "es_id": "qué-acabamos-de-aprender",
      "level": 3,
-     "line": 55
+     "line": 61
     },
     {
      "en": "Do this in production and you're fired",
@@ -5348,7 +5384,7 @@
      "es": "Haz esto en producción y estás despedido",
      "es_id": "haz-esto-en-producción-y-estás-despedido",
      "level": 3,
-     "line": 64
+     "line": 70
     },
     {
      "en": "Now break it yourself",
@@ -5356,7 +5392,7 @@
      "es": "Ahora rómpelo tú",
      "es_id": "ahora-rómpelo-tú",
      "level": 3,
-     "line": 74
+     "line": 80
     },
     {
      "en": "Quirks",
@@ -5364,7 +5400,7 @@
      "es": "Peculiaridades",
      "es_id": "peculiaridades",
      "level": 2,
-     "line": 78
+     "line": 84
     },
     {
      "en": "Weird next to boring",
@@ -5372,7 +5408,7 @@
      "es": "Lo raro junto a lo aburrido",
      "es_id": "lo-raro-junto-a-lo-aburrido",
      "level": 2,
-     "line": 86
+     "line": 92
     },
     {
      "en": "Under what circumstances would this terrible idea become reasonable?",
@@ -5380,23 +5416,23 @@
      "es": "¿En qué circunstancias esta idea terrible se volvería razonable?",
      "es_id": "en-qué-circunstancias-esta-idea-terrible-se-volvería-razonable",
      "level": 2,
-     "line": 90
+     "line": 96
     },
     {
      "en": "How each program runs",
      "en_id": "how-each-program-runs",
-     "es": "Cómo corre cada programa",
-     "es_id": "cómo-corre-cada-programa",
+     "es": "How each program runs",
+     "es_id": "how-each-program-runs",
      "level": 2,
-     "line": 95
+     "line": 101
     },
     {
      "en": "Program flow of `m4`",
      "en_id": "program-flow-of-m4",
-     "es": "Flujo del programa de `m4`",
-     "es_id": "flujo-del-programa-de-m4",
+     "es": "Program flow of `m4`",
+     "es_id": "program-flow-of-m4",
      "level": 3,
-     "line": 99
+     "line": 105
     },
     {
      "en": "Computer science behind this page",
@@ -5404,7 +5440,7 @@
      "es": "Informática detrás de esta página",
      "es_id": "informática-detrás-de-esta-página",
      "level": 2,
-     "line": 122
+     "line": 128
     }
    ],
    "map": {
@@ -5412,11 +5448,11 @@
     "behold-the-monstrosity": "contempla-la-monstruosidad",
     "computer-science-behind-this-page": "informática-detrás-de-esta-página",
     "do-this-in-production-and-youre-fired": "haz-esto-en-producción-y-estás-despedido",
-    "how-each-program-runs": "cómo-corre-cada-programa",
+    "how-each-program-runs": "how-each-program-runs",
     "how-the-hell-does-that-work": "cómo-demonios-funciona-eso",
     "m4": "m4",
     "now-break-it-yourself": "ahora-rómpelo-tú",
-    "program-flow-of-m4": "flujo-del-programa-de-m4",
+    "program-flow-of-m4": "program-flow-of-m4",
     "quirks": "peculiaridades",
     "under-what-circumstances-would-this-terrible-idea-become-reasonable": "en-qué-circunstancias-esta-idea-terrible-se-volvería-razonable",
     "weird-next-to-boring": "lo-raro-junto-a-lo-aburrido",
@@ -5440,7 +5476,7 @@
      "es": "GNU Make",
      "es_id": "gnu-make",
      "level": 2,
-     "line": 7
+     "line": 13
     },
     {
      "en": "Behold the monstrosity",
@@ -5448,7 +5484,7 @@
      "es": "Contempla la monstruosidad",
      "es_id": "contempla-la-monstruosidad",
      "level": 3,
-     "line": 9
+     "line": 15
     },
     {
      "en": "How the hell does that work?",
@@ -5456,7 +5492,7 @@
      "es": "¿Cómo demonios funciona eso?",
      "es_id": "cómo-demonios-funciona-eso",
      "level": 3,
-     "line": 17
+     "line": 23
     },
     {
      "en": "What did we just learn?",
@@ -5464,7 +5500,7 @@
      "es": "¿Qué acabamos de aprender?",
      "es_id": "qué-acabamos-de-aprender",
      "level": 3,
-     "line": 34
+     "line": 40
     },
     {
      "en": "Do this in production and you're fired",
@@ -5472,7 +5508,7 @@
      "es": "Haz esto en producción y estás despedido",
      "es_id": "haz-esto-en-producción-y-estás-despedido",
      "level": 3,
-     "line": 42
+     "line": 48
     },
     {
      "en": "Now break it yourself",
@@ -5480,393 +5516,13 @@
      "es": "Ahora rómpelo tú",
      "es_id": "ahora-rómpelo-tú",
      "level": 3,
-     "line": 51
+     "line": 57
     },
     {
      "en": "CMake",
      "en_id": "cmake",
      "es": "CMake",
      "es_id": "cmake",
-     "level": 2,
-     "line": 55
-    },
-    {
-     "en": "Behold the monstrosity",
-     "en_id": "behold-the-monstrosity-1",
-     "es": "Contempla la monstruosidad",
-     "es_id": "contempla-la-monstruosidad-1",
-     "level": 3,
-     "line": 57
-    },
-    {
-     "en": "How the hell does that work?",
-     "en_id": "how-the-hell-does-that-work-1",
-     "es": "¿Cómo demonios funciona eso?",
-     "es_id": "cómo-demonios-funciona-eso-1",
-     "level": 3,
-     "line": 65
-    },
-    {
-     "en": "What did we just learn?",
-     "en_id": "what-did-we-just-learn-1",
-     "es": "¿Qué acabamos de aprender?",
-     "es_id": "qué-acabamos-de-aprender-1",
-     "level": 3,
-     "line": 82
-    },
-    {
-     "en": "Do this in production and you're fired",
-     "en_id": "do-this-in-production-and-youre-fired-1",
-     "es": "Haz esto en producción y estás despedido",
-     "es_id": "haz-esto-en-producción-y-estás-despedido-1",
-     "level": 3,
-     "line": 90
-    },
-    {
-     "en": "Now break it yourself",
-     "en_id": "now-break-it-yourself-1",
-     "es": "Ahora rómpelo tú",
-     "es_id": "ahora-rómpelo-tú-1",
-     "level": 3,
-     "line": 97
-    },
-    {
-     "en": "Quirks",
-     "en_id": "quirks",
-     "es": "Peculiaridades",
-     "es_id": "peculiaridades",
-     "level": 2,
-     "line": 101
-    },
-    {
-     "en": "Weird next to boring",
-     "en_id": "weird-next-to-boring",
-     "es": "Lo raro junto a lo aburrido",
-     "es_id": "lo-raro-junto-a-lo-aburrido",
-     "level": 2,
-     "line": 112
-    },
-    {
-     "en": "Under what circumstances would this terrible idea become reasonable?",
-     "en_id": "under-what-circumstances-would-this-terrible-idea-become-reasonable",
-     "es": "¿En qué circunstancias esta idea terrible se volvería razonable?",
-     "es_id": "en-qué-circunstancias-esta-idea-terrible-se-volvería-razonable",
-     "level": 2,
-     "line": 116
-    },
-    {
-     "en": "How each program runs",
-     "en_id": "how-each-program-runs",
-     "es": "Cómo corre cada programa",
-     "es_id": "cómo-corre-cada-programa",
-     "level": 2,
-     "line": 121
-    },
-    {
-     "en": "Program flow of `cmake`",
-     "en_id": "program-flow-of-cmake",
-     "es": "Flujo del programa de `cmake`",
-     "es_id": "flujo-del-programa-de-cmake",
-     "level": 3,
-     "line": 125
-    },
-    {
-     "en": "Program flow of `make-gnu`",
-     "en_id": "program-flow-of-make-gnu",
-     "es": "Flujo del programa de `make-gnu`",
-     "es_id": "flujo-del-programa-de-make-gnu",
-     "level": 3,
-     "line": 146
-    },
-    {
-     "en": "Computer science behind this page",
-     "en_id": "computer-science-behind-this-page",
-     "es": "La informática detrás de esta página",
-     "es_id": "la-informática-detrás-de-esta-página",
-     "level": 2,
-     "line": 168
-    }
-   ],
-   "map": {
-    "behold-the-monstrosity": "contempla-la-monstruosidad",
-    "behold-the-monstrosity-1": "contempla-la-monstruosidad-1",
-    "cmake": "cmake",
-    "computer-science-behind-this-page": "la-informática-detrás-de-esta-página",
-    "do-this-in-production-and-youre-fired": "haz-esto-en-producción-y-estás-despedido",
-    "do-this-in-production-and-youre-fired-1": "haz-esto-en-producción-y-estás-despedido-1",
-    "gnu-make": "gnu-make",
-    "gnu-make-and-cmake": "gnu-make-y-cmake",
-    "how-each-program-runs": "cómo-corre-cada-programa",
-    "how-the-hell-does-that-work": "cómo-demonios-funciona-eso",
-    "how-the-hell-does-that-work-1": "cómo-demonios-funciona-eso-1",
-    "now-break-it-yourself": "ahora-rómpelo-tú",
-    "now-break-it-yourself-1": "ahora-rómpelo-tú-1",
-    "program-flow-of-cmake": "flujo-del-programa-de-cmake",
-    "program-flow-of-make-gnu": "flujo-del-programa-de-make-gnu",
-    "quirks": "peculiaridades",
-    "under-what-circumstances-would-this-terrible-idea-become-reasonable": "en-qué-circunstancias-esta-idea-terrible-se-volvería-razonable",
-    "weird-next-to-boring": "lo-raro-junto-a-lo-aburrido",
-    "what-did-we-just-learn": "qué-acabamos-de-aprender",
-    "what-did-we-just-learn-1": "qué-acabamos-de-aprender-1"
-   }
-  },
-  "lessons/languages/regex.md": {
-   "headings": [
-    {
-     "en": "Regular expressions: five engines, five personalities",
-     "en_id": "regular-expressions-five-engines-five-personalities",
-     "es": "Expresiones regulares: cinco motores, cinco personalidades",
-     "es_id": "expresiones-regulares-cinco-motores-cinco-personalidades",
-     "level": 1,
-     "line": 1
-    },
-    {
-     "en": "What makes each engine special",
-     "en_id": "what-makes-each-engine-special",
-     "es": "Qué hace especial a cada motor",
-     "es_id": "qué-hace-especial-a-cada-motor",
-     "level": 2,
-     "line": 11
-    },
-    {
-     "en": "Perl: code inside the match",
-     "en_id": "perl-code-inside-the-match",
-     "es": "Perl: código dentro de la coincidencia",
-     "es_id": "perl-código-dentro-de-la-coincidencia",
-     "level": 2,
-     "line": 21
-    },
-    {
-     "en": "Behold the monstrosity",
-     "en_id": "behold-the-monstrosity",
-     "es": "Contempla la monstruosidad",
-     "es_id": "contempla-la-monstruosidad",
-     "level": 3,
-     "line": 23
-    },
-    {
-     "en": "How the hell does that work?",
-     "en_id": "how-the-hell-does-that-work",
-     "es": "¿Cómo demonios funciona eso?",
-     "es_id": "cómo-demonios-funciona-eso",
-     "level": 3,
-     "line": 31
-    },
-    {
-     "en": "Learn and break",
-     "en_id": "learn-and-break",
-     "es": "Aprende y rompe",
-     "es_id": "aprende-y-rompe",
-     "level": 3,
-     "line": 44
-    },
-    {
-     "en": "PCRE2: callouts as an instruction set",
-     "en_id": "pcre2-callouts-as-an-instruction-set",
-     "es": "PCRE2: los callouts como conjunto de instrucciones",
-     "es_id": "pcre2-los-callouts-como-conjunto-de-instrucciones",
-     "level": 2,
-     "line": 51
-    },
-    {
-     "en": "pcre2grep: exit codes as control flow",
-     "en_id": "pcre2grep-exit-codes-as-control-flow",
-     "es": "pcre2grep: códigos de salida como flujo de control",
-     "es_id": "pcre2grep-códigos-de-salida-como-flujo-de-control",
-     "level": 2,
-     "line": 65
-    },
-    {
-     "en": ".NET: balancing groups",
-     "en_id": "net-balancing-groups",
-     "es": ".NET: grupos de equilibrio",
-     "es_id": "net-grupos-de-equilibrio",
-     "level": 2,
-     "line": 75
-    },
-    {
-     "en": "GNU sed",
-     "en_id": "gnu-sed",
-     "es": "GNU sed",
-     "es_id": "gnu-sed",
-     "level": 2,
-     "line": 85
-    },
-    {
-     "en": "What did we just learn?",
-     "en_id": "what-did-we-just-learn",
-     "es": "¿Qué acabamos de aprender?",
-     "es_id": "qué-acabamos-de-aprender",
-     "level": 2,
-     "line": 99
-    },
-    {
-     "en": "Under what circumstances would this terrible idea become reasonable?",
-     "en_id": "under-what-circumstances-would-this-terrible-idea-become-reasonable",
-     "es": "¿En qué circunstancias esta idea terrible se volvería razonable?",
-     "es_id": "en-qué-circunstancias-esta-idea-terrible-se-volvería-razonable",
-     "level": 2,
-     "line": 105
-    },
-    {
-     "en": "Quirks",
-     "en_id": "quirks",
-     "es": "Peculiaridades",
-     "es_id": "peculiaridades",
-     "level": 2,
-     "line": 109
-    },
-    {
-     "en": "How each program runs",
-     "en_id": "how-each-program-runs",
-     "es": "Cómo corre cada programa",
-     "es_id": "cómo-corre-cada-programa",
-     "level": 2,
-     "line": 121
-    },
-    {
-     "en": "Program flow of `regex-dotnet`",
-     "en_id": "program-flow-of-regex-dotnet",
-     "es": "Flujo del programa de `regex-sed`",
-     "es_id": "flujo-del-programa-de-regex-sed",
-     "level": 3,
-     "line": 125
-    },
-    {
-     "en": "Program flow of `regex-sed`",
-     "en_id": "program-flow-of-regex-sed",
-     "es": "Flujo del programa de `regex-pcre2`",
-     "es_id": "flujo-del-programa-de-regex-pcre2",
-     "level": 3,
-     "line": 147
-    },
-    {
-     "en": "Program flow of `regex-pcre2`",
-     "en_id": "program-flow-of-regex-pcre2",
-     "es": "Flujo del programa de `regex-pcre2grep`",
-     "es_id": "flujo-del-programa-de-regex-pcre2grep",
-     "level": 3,
-     "line": 170
-    },
-    {
-     "en": "Program flow of `regex-pcre2grep`",
-     "en_id": "program-flow-of-regex-pcre2grep",
-     "es": "Flujo del programa de `regex-perl`",
-     "es_id": "flujo-del-programa-de-regex-perl",
-     "level": 3,
-     "line": 199
-    },
-    {
-     "en": "Program flow of `regex-perl`",
-     "en_id": "program-flow-of-regex-perl",
-     "es": "Flujo del programa de `regex-dotnet`",
-     "es_id": "flujo-del-programa-de-regex-dotnet",
-     "level": 3,
-     "line": 223
-    },
-    {
-     "en": "Computer science behind this page",
-     "en_id": "computer-science-behind-this-page",
-     "es": "La informática detrás de esta página",
-     "es_id": "la-informática-detrás-de-esta-página",
-     "level": 2,
-     "line": 247
-    }
-   ],
-   "map": {
-    "behold-the-monstrosity": "contempla-la-monstruosidad",
-    "computer-science-behind-this-page": "la-informática-detrás-de-esta-página",
-    "gnu-sed": "gnu-sed",
-    "how-each-program-runs": "cómo-corre-cada-programa",
-    "how-the-hell-does-that-work": "cómo-demonios-funciona-eso",
-    "learn-and-break": "aprende-y-rompe",
-    "net-balancing-groups": "net-grupos-de-equilibrio",
-    "pcre2-callouts-as-an-instruction-set": "pcre2-los-callouts-como-conjunto-de-instrucciones",
-    "pcre2grep-exit-codes-as-control-flow": "pcre2grep-códigos-de-salida-como-flujo-de-control",
-    "perl-code-inside-the-match": "perl-código-dentro-de-la-coincidencia",
-    "program-flow-of-regex-dotnet": "flujo-del-programa-de-regex-sed",
-    "program-flow-of-regex-pcre2": "flujo-del-programa-de-regex-pcre2grep",
-    "program-flow-of-regex-pcre2grep": "flujo-del-programa-de-regex-perl",
-    "program-flow-of-regex-perl": "flujo-del-programa-de-regex-dotnet",
-    "program-flow-of-regex-sed": "flujo-del-programa-de-regex-pcre2",
-    "quirks": "peculiaridades",
-    "regular-expressions-five-engines-five-personalities": "expresiones-regulares-cinco-motores-cinco-personalidades",
-    "under-what-circumstances-would-this-terrible-idea-become-reasonable": "en-qué-circunstancias-esta-idea-terrible-se-volvería-razonable",
-    "what-did-we-just-learn": "qué-acabamos-de-aprender",
-    "what-makes-each-engine-special": "qué-hace-especial-a-cada-motor"
-   }
-  },
-  "lessons/languages/tar.md": {
-   "headings": [
-    {
-     "en": "tar",
-     "en_id": "tar",
-     "es": "tar",
-     "es_id": "tar",
-     "level": 1,
-     "line": 1
-    },
-    {
-     "en": "What makes tar special",
-     "en_id": "what-makes-tar-special",
-     "es": "Qué hace especial a tar",
-     "es_id": "qué-hace-especial-a-tar",
-     "level": 2,
-     "line": 7
-    },
-    {
-     "en": "A program that is an archive",
-     "en_id": "a-program-that-is-an-archive",
-     "es": "Un programa que es un archivo",
-     "es_id": "un-programa-que-es-un-archivo",
-     "level": 2,
-     "line": 19
-    },
-    {
-     "en": "Behold the monstrosity",
-     "en_id": "behold-the-monstrosity",
-     "es": "Contempla la monstruosidad",
-     "es_id": "contempla-la-monstruosidad",
-     "level": 3,
-     "line": 21
-    },
-    {
-     "en": "How the hell does that work?",
-     "en_id": "how-the-hell-does-that-work",
-     "es": "¿Cómo demonios funciona eso?",
-     "es_id": "cómo-demonios-funciona-eso",
-     "level": 3,
-     "line": 29
-    },
-    {
-     "en": "What did we just learn?",
-     "en_id": "what-did-we-just-learn",
-     "es": "¿Qué acabamos de aprender?",
-     "es_id": "qué-acabamos-de-aprender",
-     "level": 3,
-     "line": 39
-    },
-    {
-     "en": "Do this in production and you're fired",
-     "en_id": "do-this-in-production-and-youre-fired",
-     "es": "Haz esto en producción y estás despedido",
-     "es_id": "haz-esto-en-producción-y-estás-despedido",
-     "level": 3,
-     "line": 49
-    },
-    {
-     "en": "Now break it yourself",
-     "en_id": "now-break-it-yourself",
-     "es": "Ahora rómpelo tú",
-     "es_id": "ahora-rómpelo-tú",
-     "level": 3,
-     "line": 57
-    },
-    {
-     "en": "The archive is the clock",
-     "en_id": "the-archive-is-the-clock",
-     "es": "El archivo es el reloj",
-     "es_id": "el-archivo-es-el-reloj",
      "level": 2,
      "line": 61
     },
@@ -5892,7 +5548,7 @@
      "es": "¿Qué acabamos de aprender?",
      "es_id": "qué-acabamos-de-aprender-1",
      "level": 3,
-     "line": 81
+     "line": 88
     },
     {
      "en": "Do this in production and you're fired",
@@ -5900,7 +5556,7 @@
      "es": "Haz esto en producción y estás despedido",
      "es_id": "haz-esto-en-producción-y-estás-despedido-1",
      "level": 3,
-     "line": 91
+     "line": 96
     },
     {
      "en": "Now break it yourself",
@@ -5908,31 +5564,55 @@
      "es": "Ahora rómpelo tú",
      "es_id": "ahora-rómpelo-tú-1",
      "level": 3,
-     "line": 99
+     "line": 103
+    },
+    {
+     "en": "Quirks",
+     "en_id": "quirks",
+     "es": "Peculiaridades",
+     "es_id": "peculiaridades",
+     "level": 2,
+     "line": 107
+    },
+    {
+     "en": "Weird next to boring",
+     "en_id": "weird-next-to-boring",
+     "es": "Lo raro junto a lo aburrido",
+     "es_id": "lo-raro-junto-a-lo-aburrido",
+     "level": 2,
+     "line": 118
+    },
+    {
+     "en": "Under what circumstances would this terrible idea become reasonable?",
+     "en_id": "under-what-circumstances-would-this-terrible-idea-become-reasonable",
+     "es": "¿En qué circunstancias esta idea terrible se volvería razonable?",
+     "es_id": "en-qué-circunstancias-esta-idea-terrible-se-volvería-razonable",
+     "level": 2,
+     "line": 122
     },
     {
      "en": "How each program runs",
      "en_id": "how-each-program-runs",
-     "es": "Cómo corre cada programa",
-     "es_id": "cómo-corre-cada-programa",
+     "es": "How each program runs",
+     "es_id": "how-each-program-runs",
      "level": 2,
-     "line": 104
+     "line": 127
     },
     {
-     "en": "Program flow of `tar-gnu`",
-     "en_id": "program-flow-of-tar-gnu",
-     "es": "Flujo del programa de `tar-gnu`",
-     "es_id": "flujo-del-programa-de-tar-gnu",
+     "en": "Program flow of `cmake`",
+     "en_id": "program-flow-of-cmake",
+     "es": "Program flow of `cmake`",
+     "es_id": "program-flow-of-cmake",
      "level": 3,
-     "line": 108
+     "line": 131
     },
     {
-     "en": "Program flow of `tar-gnu-weird`",
-     "en_id": "program-flow-of-tar-gnu-weird",
-     "es": "Flujo del programa de `tar-gnu-weird`",
-     "es_id": "flujo-del-programa-de-tar-gnu-weird",
+     "en": "Program flow of `make-gnu`",
+     "en_id": "program-flow-of-make-gnu",
+     "es": "Program flow of `make-gnu`",
+     "es_id": "program-flow-of-make-gnu",
      "level": 3,
-     "line": 137
+     "line": 152
     },
     {
      "en": "Computer science behind this page",
@@ -5940,7 +5620,363 @@
      "es": "La informática detrás de esta página",
      "es_id": "la-informática-detrás-de-esta-página",
      "level": 2,
-     "line": 165
+     "line": 174
+    }
+   ],
+   "map": {
+    "behold-the-monstrosity": "contempla-la-monstruosidad",
+    "behold-the-monstrosity-1": "contempla-la-monstruosidad-1",
+    "cmake": "cmake",
+    "computer-science-behind-this-page": "la-informática-detrás-de-esta-página",
+    "do-this-in-production-and-youre-fired": "haz-esto-en-producción-y-estás-despedido",
+    "do-this-in-production-and-youre-fired-1": "haz-esto-en-producción-y-estás-despedido-1",
+    "gnu-make": "gnu-make",
+    "gnu-make-and-cmake": "gnu-make-y-cmake",
+    "how-each-program-runs": "how-each-program-runs",
+    "how-the-hell-does-that-work": "cómo-demonios-funciona-eso",
+    "how-the-hell-does-that-work-1": "cómo-demonios-funciona-eso-1",
+    "now-break-it-yourself": "ahora-rómpelo-tú",
+    "now-break-it-yourself-1": "ahora-rómpelo-tú-1",
+    "program-flow-of-cmake": "program-flow-of-cmake",
+    "program-flow-of-make-gnu": "program-flow-of-make-gnu",
+    "quirks": "peculiaridades",
+    "under-what-circumstances-would-this-terrible-idea-become-reasonable": "en-qué-circunstancias-esta-idea-terrible-se-volvería-razonable",
+    "weird-next-to-boring": "lo-raro-junto-a-lo-aburrido",
+    "what-did-we-just-learn": "qué-acabamos-de-aprender",
+    "what-did-we-just-learn-1": "qué-acabamos-de-aprender-1"
+   }
+  },
+  "lessons/languages/regex.md": {
+   "headings": [
+    {
+     "en": "Regular expressions: five engines, five personalities",
+     "en_id": "regular-expressions-five-engines-five-personalities",
+     "es": "Expresiones regulares: cinco motores, cinco personalidades",
+     "es_id": "expresiones-regulares-cinco-motores-cinco-personalidades",
+     "level": 1,
+     "line": 1
+    },
+    {
+     "en": "What makes each engine special",
+     "en_id": "what-makes-each-engine-special",
+     "es": "Qué hace especial a cada motor",
+     "es_id": "qué-hace-especial-a-cada-motor",
+     "level": 2,
+     "line": 17
+    },
+    {
+     "en": "Perl: code inside the match",
+     "en_id": "perl-code-inside-the-match",
+     "es": "Perl: código dentro de la coincidencia",
+     "es_id": "perl-código-dentro-de-la-coincidencia",
+     "level": 2,
+     "line": 27
+    },
+    {
+     "en": "Behold the monstrosity",
+     "en_id": "behold-the-monstrosity",
+     "es": "Contempla la monstruosidad",
+     "es_id": "contempla-la-monstruosidad",
+     "level": 3,
+     "line": 29
+    },
+    {
+     "en": "How the hell does that work?",
+     "en_id": "how-the-hell-does-that-work",
+     "es": "¿Cómo demonios funciona eso?",
+     "es_id": "cómo-demonios-funciona-eso",
+     "level": 3,
+     "line": 37
+    },
+    {
+     "en": "Learn and break",
+     "en_id": "learn-and-break",
+     "es": "Aprende y rompe",
+     "es_id": "aprende-y-rompe",
+     "level": 3,
+     "line": 50
+    },
+    {
+     "en": "PCRE2: callouts as an instruction set",
+     "en_id": "pcre2-callouts-as-an-instruction-set",
+     "es": "PCRE2: los callouts como conjunto de instrucciones",
+     "es_id": "pcre2-los-callouts-como-conjunto-de-instrucciones",
+     "level": 2,
+     "line": 57
+    },
+    {
+     "en": "pcre2grep: exit codes as control flow",
+     "en_id": "pcre2grep-exit-codes-as-control-flow",
+     "es": "pcre2grep: códigos de salida como flujo de control",
+     "es_id": "pcre2grep-códigos-de-salida-como-flujo-de-control",
+     "level": 2,
+     "line": 71
+    },
+    {
+     "en": ".NET: balancing groups",
+     "en_id": "net-balancing-groups",
+     "es": ".NET: grupos de equilibrio",
+     "es_id": "net-grupos-de-equilibrio",
+     "level": 2,
+     "line": 81
+    },
+    {
+     "en": "GNU sed",
+     "en_id": "gnu-sed",
+     "es": "GNU sed",
+     "es_id": "gnu-sed",
+     "level": 2,
+     "line": 91
+    },
+    {
+     "en": "What did we just learn?",
+     "en_id": "what-did-we-just-learn",
+     "es": "¿Qué acabamos de aprender?",
+     "es_id": "qué-acabamos-de-aprender",
+     "level": 2,
+     "line": 105
+    },
+    {
+     "en": "Under what circumstances would this terrible idea become reasonable?",
+     "en_id": "under-what-circumstances-would-this-terrible-idea-become-reasonable",
+     "es": "¿En qué circunstancias esta idea terrible se volvería razonable?",
+     "es_id": "en-qué-circunstancias-esta-idea-terrible-se-volvería-razonable",
+     "level": 2,
+     "line": 111
+    },
+    {
+     "en": "Quirks",
+     "en_id": "quirks",
+     "es": "Peculiaridades",
+     "es_id": "peculiaridades",
+     "level": 2,
+     "line": 115
+    },
+    {
+     "en": "How each program runs",
+     "en_id": "how-each-program-runs",
+     "es": "How each program runs",
+     "es_id": "how-each-program-runs",
+     "level": 2,
+     "line": 127
+    },
+    {
+     "en": "Program flow of `regex-dotnet`",
+     "en_id": "program-flow-of-regex-dotnet",
+     "es": "Program flow of `regex-dotnet`",
+     "es_id": "program-flow-of-regex-dotnet",
+     "level": 3,
+     "line": 131
+    },
+    {
+     "en": "Program flow of `regex-sed`",
+     "en_id": "program-flow-of-regex-sed",
+     "es": "Program flow of `regex-sed`",
+     "es_id": "program-flow-of-regex-sed",
+     "level": 3,
+     "line": 153
+    },
+    {
+     "en": "Program flow of `regex-pcre2`",
+     "en_id": "program-flow-of-regex-pcre2",
+     "es": "Program flow of `regex-pcre2`",
+     "es_id": "program-flow-of-regex-pcre2",
+     "level": 3,
+     "line": 176
+    },
+    {
+     "en": "Program flow of `regex-pcre2grep`",
+     "en_id": "program-flow-of-regex-pcre2grep",
+     "es": "Program flow of `regex-pcre2grep`",
+     "es_id": "program-flow-of-regex-pcre2grep",
+     "level": 3,
+     "line": 205
+    },
+    {
+     "en": "Program flow of `regex-perl`",
+     "en_id": "program-flow-of-regex-perl",
+     "es": "Program flow of `regex-perl`",
+     "es_id": "program-flow-of-regex-perl",
+     "level": 3,
+     "line": 229
+    },
+    {
+     "en": "Computer science behind this page",
+     "en_id": "computer-science-behind-this-page",
+     "es": "La informática detrás de esta página",
+     "es_id": "la-informática-detrás-de-esta-página",
+     "level": 2,
+     "line": 253
+    }
+   ],
+   "map": {
+    "behold-the-monstrosity": "contempla-la-monstruosidad",
+    "computer-science-behind-this-page": "la-informática-detrás-de-esta-página",
+    "gnu-sed": "gnu-sed",
+    "how-each-program-runs": "how-each-program-runs",
+    "how-the-hell-does-that-work": "cómo-demonios-funciona-eso",
+    "learn-and-break": "aprende-y-rompe",
+    "net-balancing-groups": "net-grupos-de-equilibrio",
+    "pcre2-callouts-as-an-instruction-set": "pcre2-los-callouts-como-conjunto-de-instrucciones",
+    "pcre2grep-exit-codes-as-control-flow": "pcre2grep-códigos-de-salida-como-flujo-de-control",
+    "perl-code-inside-the-match": "perl-código-dentro-de-la-coincidencia",
+    "program-flow-of-regex-dotnet": "program-flow-of-regex-dotnet",
+    "program-flow-of-regex-pcre2": "program-flow-of-regex-pcre2",
+    "program-flow-of-regex-pcre2grep": "program-flow-of-regex-pcre2grep",
+    "program-flow-of-regex-perl": "program-flow-of-regex-perl",
+    "program-flow-of-regex-sed": "program-flow-of-regex-sed",
+    "quirks": "peculiaridades",
+    "regular-expressions-five-engines-five-personalities": "expresiones-regulares-cinco-motores-cinco-personalidades",
+    "under-what-circumstances-would-this-terrible-idea-become-reasonable": "en-qué-circunstancias-esta-idea-terrible-se-volvería-razonable",
+    "what-did-we-just-learn": "qué-acabamos-de-aprender",
+    "what-makes-each-engine-special": "qué-hace-especial-a-cada-motor"
+   }
+  },
+  "lessons/languages/tar.md": {
+   "headings": [
+    {
+     "en": "tar",
+     "en_id": "tar",
+     "es": "tar",
+     "es_id": "tar",
+     "level": 1,
+     "line": 1
+    },
+    {
+     "en": "What makes tar special",
+     "en_id": "what-makes-tar-special",
+     "es": "Qué hace especial a tar",
+     "es_id": "qué-hace-especial-a-tar",
+     "level": 2,
+     "line": 13
+    },
+    {
+     "en": "A program that is an archive",
+     "en_id": "a-program-that-is-an-archive",
+     "es": "Un programa que es un archivo",
+     "es_id": "un-programa-que-es-un-archivo",
+     "level": 2,
+     "line": 25
+    },
+    {
+     "en": "Behold the monstrosity",
+     "en_id": "behold-the-monstrosity",
+     "es": "Contempla la monstruosidad",
+     "es_id": "contempla-la-monstruosidad",
+     "level": 3,
+     "line": 27
+    },
+    {
+     "en": "How the hell does that work?",
+     "en_id": "how-the-hell-does-that-work",
+     "es": "¿Cómo demonios funciona eso?",
+     "es_id": "cómo-demonios-funciona-eso",
+     "level": 3,
+     "line": 35
+    },
+    {
+     "en": "What did we just learn?",
+     "en_id": "what-did-we-just-learn",
+     "es": "¿Qué acabamos de aprender?",
+     "es_id": "qué-acabamos-de-aprender",
+     "level": 3,
+     "line": 45
+    },
+    {
+     "en": "Do this in production and you're fired",
+     "en_id": "do-this-in-production-and-youre-fired",
+     "es": "Haz esto en producción y estás despedido",
+     "es_id": "haz-esto-en-producción-y-estás-despedido",
+     "level": 3,
+     "line": 55
+    },
+    {
+     "en": "Now break it yourself",
+     "en_id": "now-break-it-yourself",
+     "es": "Ahora rómpelo tú",
+     "es_id": "ahora-rómpelo-tú",
+     "level": 3,
+     "line": 63
+    },
+    {
+     "en": "The archive is the clock",
+     "en_id": "the-archive-is-the-clock",
+     "es": "El archivo es el reloj",
+     "es_id": "el-archivo-es-el-reloj",
+     "level": 2,
+     "line": 67
+    },
+    {
+     "en": "Behold the monstrosity",
+     "en_id": "behold-the-monstrosity-1",
+     "es": "Contempla la monstruosidad",
+     "es_id": "contempla-la-monstruosidad-1",
+     "level": 3,
+     "line": 69
+    },
+    {
+     "en": "How the hell does that work?",
+     "en_id": "how-the-hell-does-that-work-1",
+     "es": "¿Cómo demonios funciona eso?",
+     "es_id": "cómo-demonios-funciona-eso-1",
+     "level": 3,
+     "line": 77
+    },
+    {
+     "en": "What did we just learn?",
+     "en_id": "what-did-we-just-learn-1",
+     "es": "¿Qué acabamos de aprender?",
+     "es_id": "qué-acabamos-de-aprender-1",
+     "level": 3,
+     "line": 87
+    },
+    {
+     "en": "Do this in production and you're fired",
+     "en_id": "do-this-in-production-and-youre-fired-1",
+     "es": "Haz esto en producción y estás despedido",
+     "es_id": "haz-esto-en-producción-y-estás-despedido-1",
+     "level": 3,
+     "line": 97
+    },
+    {
+     "en": "Now break it yourself",
+     "en_id": "now-break-it-yourself-1",
+     "es": "Ahora rómpelo tú",
+     "es_id": "ahora-rómpelo-tú-1",
+     "level": 3,
+     "line": 105
+    },
+    {
+     "en": "How each program runs",
+     "en_id": "how-each-program-runs",
+     "es": "How each program runs",
+     "es_id": "how-each-program-runs",
+     "level": 2,
+     "line": 110
+    },
+    {
+     "en": "Program flow of `tar-gnu`",
+     "en_id": "program-flow-of-tar-gnu",
+     "es": "Program flow of `tar-gnu`",
+     "es_id": "program-flow-of-tar-gnu",
+     "level": 3,
+     "line": 114
+    },
+    {
+     "en": "Program flow of `tar-gnu-weird`",
+     "en_id": "program-flow-of-tar-gnu-weird",
+     "es": "Program flow of `tar-gnu-weird`",
+     "es_id": "program-flow-of-tar-gnu-weird",
+     "level": 3,
+     "line": 143
+    },
+    {
+     "en": "Computer science behind this page",
+     "en_id": "computer-science-behind-this-page",
+     "es": "La informática detrás de esta página",
+     "es_id": "la-informática-detrás-de-esta-página",
+     "level": 2,
+     "line": 171
     }
    ],
    "map": {
@@ -5950,13 +5986,13 @@
     "computer-science-behind-this-page": "la-informática-detrás-de-esta-página",
     "do-this-in-production-and-youre-fired": "haz-esto-en-producción-y-estás-despedido",
     "do-this-in-production-and-youre-fired-1": "haz-esto-en-producción-y-estás-despedido-1",
-    "how-each-program-runs": "cómo-corre-cada-programa",
+    "how-each-program-runs": "how-each-program-runs",
     "how-the-hell-does-that-work": "cómo-demonios-funciona-eso",
     "how-the-hell-does-that-work-1": "cómo-demonios-funciona-eso-1",
     "now-break-it-yourself": "ahora-rómpelo-tú",
     "now-break-it-yourself-1": "ahora-rómpelo-tú-1",
-    "program-flow-of-tar-gnu": "flujo-del-programa-de-tar-gnu",
-    "program-flow-of-tar-gnu-weird": "flujo-del-programa-de-tar-gnu-weird",
+    "program-flow-of-tar-gnu": "program-flow-of-tar-gnu",
+    "program-flow-of-tar-gnu-weird": "program-flow-of-tar-gnu-weird",
     "tar": "tar",
     "the-archive-is-the-clock": "el-archivo-es-el-reloj",
     "what-did-we-just-learn": "qué-acabamos-de-aprender",
@@ -5980,7 +6016,7 @@
      "es": "Qué hace especial a Tcl",
      "es_id": "qué-hace-especial-a-tcl",
      "level": 2,
-     "line": 7
+     "line": 13
     },
     {
      "en": "SQLite as the program",
@@ -5988,7 +6024,7 @@
      "es": "SQLite como programa",
      "es_id": "sqlite-como-programa",
      "level": 2,
-     "line": 21
+     "line": 27
     },
     {
      "en": "Behold the monstrosity",
@@ -5996,7 +6032,7 @@
      "es": "Contempla la monstruosidad",
      "es_id": "contempla-la-monstruosidad",
      "level": 3,
-     "line": 23
+     "line": 29
     },
     {
      "en": "How the hell does that work?",
@@ -6004,7 +6040,7 @@
      "es": "¿Cómo demonios funciona eso?",
      "es_id": "cómo-demonios-funciona-eso",
      "level": 3,
-     "line": 31
+     "line": 37
     },
     {
      "en": "What did we just learn?",
@@ -6012,7 +6048,7 @@
      "es": "¿Qué acabamos de aprender?",
      "es_id": "qué-acabamos-de-aprender",
      "level": 3,
-     "line": 61
+     "line": 67
     },
     {
      "en": "Do this in production and you're fired",
@@ -6020,7 +6056,7 @@
      "es": "Haz esto en producción y estás despedido",
      "es_id": "haz-esto-en-producción-y-estás-despedido",
      "level": 3,
-     "line": 70
+     "line": 76
     },
     {
      "en": "Now break it yourself",
@@ -6028,7 +6064,7 @@
      "es": "Ahora rómpelo tú",
      "es_id": "ahora-rómpelo-tú",
      "level": 3,
-     "line": 81
+     "line": 87
     },
     {
      "en": "Quirks",
@@ -6036,7 +6072,7 @@
      "es": "Particularidades",
      "es_id": "particularidades",
      "level": 2,
-     "line": 85
+     "line": 91
     },
     {
      "en": "Weird next to boring",
@@ -6044,7 +6080,7 @@
      "es": "Lo raro junto a lo aburrido",
      "es_id": "lo-raro-junto-a-lo-aburrido",
      "level": 2,
-     "line": 92
+     "line": 98
     },
     {
      "en": "Under what circumstances would this terrible idea become reasonable?",
@@ -6052,31 +6088,31 @@
      "es": "¿En qué circunstancias esta idea terrible se volvería razonable?",
      "es_id": "en-qué-circunstancias-esta-idea-terrible-se-volvería-razonable",
      "level": 2,
-     "line": 96
+     "line": 102
     },
     {
      "en": "How each program runs",
      "en_id": "how-each-program-runs",
-     "es": "Cómo corre cada programa",
-     "es_id": "cómo-corre-cada-programa",
+     "es": "How each program runs",
+     "es_id": "how-each-program-runs",
      "level": 2,
-     "line": 101
+     "line": 107
     },
     {
      "en": "Program flow of `tcl`",
      "en_id": "program-flow-of-tcl",
-     "es": "Flujo del programa de `tcl`",
-     "es_id": "flujo-del-programa-de-tcl",
+     "es": "Program flow of `tcl`",
+     "es_id": "program-flow-of-tcl",
      "level": 3,
-     "line": 105
+     "line": 111
     },
     {
      "en": "Program flow of `tcl-weird`",
      "en_id": "program-flow-of-tcl-weird",
-     "es": "Flujo del programa de `tcl-weird`",
-     "es_id": "flujo-del-programa-de-tcl-weird",
+     "es": "Program flow of `tcl-weird`",
+     "es_id": "program-flow-of-tcl-weird",
      "level": 3,
-     "line": 124
+     "line": 130
     },
     {
      "en": "Computer science behind this page",
@@ -6084,18 +6120,18 @@
      "es": "La informática detrás de esta página",
      "es_id": "la-informática-detrás-de-esta-página",
      "level": 2,
-     "line": 155
+     "line": 161
     }
    ],
    "map": {
     "behold-the-monstrosity": "contempla-la-monstruosidad",
     "computer-science-behind-this-page": "la-informática-detrás-de-esta-página",
     "do-this-in-production-and-youre-fired": "haz-esto-en-producción-y-estás-despedido",
-    "how-each-program-runs": "cómo-corre-cada-programa",
+    "how-each-program-runs": "how-each-program-runs",
     "how-the-hell-does-that-work": "cómo-demonios-funciona-eso",
     "now-break-it-yourself": "ahora-rómpelo-tú",
-    "program-flow-of-tcl": "flujo-del-programa-de-tcl",
-    "program-flow-of-tcl-weird": "flujo-del-programa-de-tcl-weird",
+    "program-flow-of-tcl": "program-flow-of-tcl",
+    "program-flow-of-tcl-weird": "program-flow-of-tcl-weird",
     "quirks": "particularidades",
     "sqlite-as-the-program": "sqlite-como-programa",
     "tcl": "tcl",
