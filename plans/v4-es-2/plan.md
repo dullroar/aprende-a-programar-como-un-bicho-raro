@@ -100,6 +100,7 @@ The Spanish Markdown is not edited directly. The source of each translated file 
 | [k05-audit-fixes](./steps/k05-audit-fixes.md) | agent | Close what the audit of the tool changes found: red checks, lost coverage, weak waivers. | v02 |
 | [c24-last-findings](./steps/c24-last-findings.md) | agent | Correct the last findings of the third page check, and build again. | k05 |
 | [z00-reader-package](./steps/z00-reader-package.md) | agent | Write the package for the native reader (what to read, what to mark, the open questions). | b02 |
+| [k06-ci-green](./steps/k06-ci-green.md) | agent | Make the two workflows of the pull request pass (no English clone on the runner; one generated-page test). | z00 |
 | [z01-native-reader](./steps/z01-native-reader.md) | operator | The owner sends the package to a native reader. | v02 |
 
 ## Operator touchpoints
