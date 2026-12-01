@@ -25,7 +25,7 @@ msgstr "Este programa convierte el repositorio en un semestre. Enseña informát
 #: docs/curriculum.md:7
 msgctxt "s-db7746125d62-0003"
 msgid "**WEIRD** stands for **Weird Execution, Indirect Results and Data**. The W is recursive. The five letters also give the course its five phases."
-msgstr "**{{acronym.word}}** significa **Bicho raro, Impulso, Camino indirecto, Huellas y Octetos**. La {{phase.1.letter}} es recursiva: es la de {{phase.1.name}}. Las cinco letras también dan al curso sus cinco fases."
+msgstr "**{{acronym.word}}** significa **Bicho raro, Impulso, Camino indirecto, Huellas y Octetos**. La {{phase.1.letter}} es recursiva. Es la de {{phase.1.name}}. Las cinco letras también dan al curso sus cinco fases."
 
 #: docs/curriculum.md:9
 msgctxt "s-6f7e69bb1fdd-0004"

@@ -1,6 +1,6 @@
 ---
 id: v02-cold-read-fixes
-status: pending
+status: done
 depends_on: [v01-cold-read]
 touches:
   - "**"
@@ -23,7 +23,7 @@ gate: test -s plans/v4-es-2/records/v02-fixes.md && grep -q '^open-high: 0$' pla
 agent: claude
 claimed_by: ""
 claimed_at: ""
-evidence: ""
+evidence: "gate command run 2026-12-01: record v02-fixes.md (open-high 0, hashes-equal yes), edition_checks E01-E16 ok, verify --fast ok, secret_guard --tracked 0 findings, git diff --check clean. 45 findings fixed, 9 source issues (SI-040 to SI-048), 12 left with a reason."
 ---
 # Fix the accepted findings of the cold read and rebuild
 
@@ -82,4 +82,4 @@ This step is large. Work in this order: the high findings, the medium findings o
 
 ## Resume notes
 
-(none)
+The step is done. The 12 findings that stay `left` and the items for the native reader are in `plans/v4-es-2/records/v02-fixes.md`. The step b02 (third page check) must look again at: the diagram label "Crear thunks (diferidos)", the callout and thunk glosses, and the guide page that quotes `regex-pcre2`.

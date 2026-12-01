@@ -4,7 +4,7 @@ Un curso de 16 semanas basado en *¡Aprende a programar como un bicho raro!*
 
 Este programa convierte el repositorio en un semestre. Enseña informática mediante un recorrido por lenguajes e implementaciones. La mayoría son antiguos, extraños o ambas cosas. Las ideas son el tema. Los lenguajes son la evidencia.
 
-**BICHO** significa **Bicho raro, Impulso, Camino indirecto, Huellas y Octetos**. La B es recursiva: es la de Bicho raro. Las cinco letras también dan al curso sus cinco fases.
+**BICHO** significa **Bicho raro, Impulso, Camino indirecto, Huellas y Octetos**. La B es recursiva. Es la de Bicho raro. Las cinco letras también dan al curso sus cinco fases.
 
 ## Para quién es este curso
 
