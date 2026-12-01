@@ -10,7 +10,7 @@ Con el sabor particular de mal juicio de tu lenguaje:
 
 - genera tarjetas de horas ficticias, de 10 a 19 horas cada una, para Reuniones, Programación, Depuración o Aprendizaje;
 - sigue añadiéndolas hasta que el total acumulado pase de 40;
-- mantén toda la salida en local, claramente marcada como **DEMO ONLY**, y completamente separada del reporte real de horas; y
+- mantén toda la salida localmente, claramente marcada como **DEMO ONLY**, y completamente separada del reporte real de horas; y
 - muestra el resultado en una ventana, un navegador, una terminal o lo que tenga más sentido.
 
 El mecanismo es tuyo. La familia `for` usa un bucle sin cuerpo. Rust retuerce iteradores y clausuras (*closures*: funciones que recuerdan las variables de donde se crearon) hasta darles forma. XAML convierte el análisis sintáctico en ejecución. Las entradas de regex hacen que la coincidencia, el retroceso, los callouts o las pilas de captura hagan el trabajo pesado. Conserva el comportamiento y luego busca la manera más gloriosamente inapropiada que tu lenguaje te permita para expresarlo.

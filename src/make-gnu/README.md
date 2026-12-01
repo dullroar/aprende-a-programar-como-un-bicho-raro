@@ -105,7 +105,7 @@ Siguen más pruebas. El calendario hecho solo con Make se compara con `date -u` 
 - **`#` inicia un comentario, incluso dentro de una cadena de texto SQL en una variable.** El `'# DEMO ONLY'` del encabezado se escribe como `\#`.
 - **No hay forma de crear un directorio ni un archivo SQLite solo con Make.** Por eso existen `mkdir -p` y `sqlite3`.
 - **La hora es UTC.** `/etc/localtime` es binario y Make no tiene forma de leerlo. La hora local solo difiere de esta cerca del límite de una
-  semana. El calendario es válido hasta 2134 inclusive (la regla mide 60,000 días) y maneja el año no bisiesto
+  semana. El calendario es válido hasta 2134 inclusive (la regla mide 60 000 días) y maneja el año no bisiesto
   2100.
 - **Los códigos de escape necesitan un byte ESC.** Make no tiene sintaxis de escape, así que el Makefile contiene un `0x1b` literal (en `define ESC`).
 - **`wt.exe` trata `;` como su propio separador de subcomandos**, así que la línea de comandos de `make pop` no debe contener uno (un primer

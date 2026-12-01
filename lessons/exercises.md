@@ -10,10 +10,10 @@ Estos programas escriben archivos e inician procesos. No ejecutes en tu propia m
 
 | Quieres... | Comando (desde la raíz del repositorio) | Dónde se ejecuta |
 | --- | --- | --- |
-| **Mira** cómo se ejecuta una entrada de Linux | `sandbox/container/run-image.sh <folder>` | Docker: sin red, raíz de solo lectura, usuario `nobody`, límites, tiempo de espera |
-| Ejecuta la **propia verificación** de una entrada | `sandbox/run.sh <folder>` | Imagen Docker con las herramientas, carpeta copiada en un tmpfs |
-| Ejecuta **cualquier comando** en ese modo restringido, con las variables de entorno | `lessons/tools/run-in-sandbox.sh [-e NAME=VALUE] <folder> <command...>` | el mismo modo restringido, sobre una copia privada de la carpeta |
-| Ejecuta una entrada **Windows/WPF** | `sandbox\windows\run.ps1 <folder>` | Windows Sandbox: una máquina virtual desechable con la red desactivada |
+| **Ver** cómo se ejecuta una entrada de Linux | `sandbox/container/run-image.sh <folder>` | Docker: sin red, raíz de solo lectura, usuario `nobody`, límites, tiempo de espera |
+| Ejecutar la **propia verificación** de una entrada | `sandbox/run.sh <folder>` | Imagen Docker con las herramientas, carpeta copiada en un tmpfs |
+| Ejecutar **cualquier comando** en ese modo restringido, con las variables de entorno | `lessons/tools/run-in-sandbox.sh [-e NAME=VALUE] <folder> <command...>` | el mismo modo restringido, sobre una copia privada de la carpeta |
+| Ejecutar una entrada **Windows/WPF** | `sandbox\windows\run.ps1 <folder>` | Windows Sandbox: una máquina virtual desechable con la red desactivada |
 
 `<folder>` puede ser cualquier carpeta, no solo una dentro de `src/`. **Trabaja sobre una copia** para que tu copia de trabajo se mantenga limpia:
 

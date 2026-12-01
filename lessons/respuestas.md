@@ -96,7 +96,7 @@ La prueba de parada debe ir **primero** en la condición porque un `MATCHES` fal
    TIMEOUT after 40s          (exit 124)
    ```
 
-   En la computadora portátil usada para la nueva ejecución del 2026-11-16, la recursión llenó primero el límite de memoria de 2 GB del contenedor. Por eso la ejecución terminó con `Killed` (salida 137) tras unas 2,000 líneas, en vez de agotar el tiempo. En ambos casos nunca llega a `# committed`; cuál observas depende de la máquina.
+   En la computadora portátil usada para la nueva ejecución del 2026-11-16, la recursión llenó primero el límite de memoria de 2 GB del contenedor. Por eso la ejecución terminó con `Killed` (salida 137) tras unas 2000 líneas, en vez de agotar el tiempo. En ambos casos nunca llega a `# committed`; cuál observas depende de la máquina.
 
    Por eso [`apl-weird/check.sh`](../src/apl-weird/check.sh) se ejecuta bajo `timeout`: este fallo es silencioso y estructural.
 2. `⎕IO←1` produce un `INDEX ERROR` en `Card0[5]`, la línea `Show(⊃Categories[C])...`. `C` cuenta las categorías desde 0 (`C←0`, `4|C+1`), que es un índice válido solo con origen 0. No se imprime ninguna fila.
@@ -274,7 +274,7 @@ El `mktemp` falso produce los dados. El recorrido lee el último carácter de ca
 
 1. Con 45 tics la máquina alcanza 45 horas de trabajo, pero la tercera tarjeta necesita el tic 46. Imprime las dos tarjetas cerradas (`Reuniones 12 12`, `Programación 17 29`), informa `the clock ran out` y sale con 3. Con 46 tics termina: tres tarjetas, total 46, salida 0.
 2. `--ticks 92 --interval 2`: 92 registros, una retrollamada (*callback*) cada dos registros, así que hay 46 retrollamadas y la ejecución termina. `--ticks 91`: 45 retrollamadas y se atasca. `TAR_CHECKPOINT` es el número de registro, así que el último valor de la ejecución terminada es 92 y `fsm.tick` lo muestra. La máquina ha contado 46 horas. El script de comprobación lo expresa así: último `TAR_CHECKPOINT` = tics x K.
-3. 260 bloques con `-b 4` son 65 registros, así que hay `floor(65 / 1) = 65` tics. Las mismas tres tarjetas, un total de 46 y 65 - 46 = 19 tics inactivos. La cinta tiene 65 × 2,048 = 133,120 bytes.
+3. 260 bloques con `-b 4` son 65 registros, así que hay `floor(65 / 1) = 65` tics. Las mismas tres tarjetas, un total de 46 y 65 - 46 = 19 tics inactivos. La cinta tiene 65 × 2048 = 133 120 bytes.
 4. La carga útil son ceros y los únicos otros bytes son los de la cabecera del miembro (un nombre y algunos números; 74 bytes distintos de cero en la ejecución de prueba). Nada lee el contenido por su significado. Solo cuenta el tamaño, porque decide cuántos registros escribe tar.
 
 ## B18. ed: mueve la regla de parada y rompe la limpieza

@@ -178,7 +178,7 @@ msgstr "⟦CODE_0001⟧ descarta solo el encabezado y *tres* líneas de genes. P
 #: lessons/answers-key.md:99
 msgctxt "s-b799b7d57c85-0032"
 msgid "On the laptop used for the 2026-11-16 rerun the recursion filled the container's 2 GB memory limit first, so the run ended with ⟦CODE_0001⟧ (exit 137) after about 2,000 lines instead of the timeout. Either way it never reaches ⟦CODE_0002⟧; which one you see depends on the machine."
-msgstr "En la computadora portátil usada para la nueva ejecución del 2026-11-16, la recursión llenó primero el límite de memoria de 2 GB del contenedor. Por eso la ejecución terminó con ⟦CODE_0001⟧ (salida 137) tras unas 2,000 líneas, en vez de agotar el tiempo. En ambos casos nunca llega a ⟦CODE_0002⟧; cuál observas depende de la máquina."
+msgstr "En la computadora portátil usada para la nueva ejecución del 2026-11-16, la recursión llenó primero el límite de memoria de 2 GB del contenedor. Por eso la ejecución terminó con ⟦CODE_0001⟧ (salida 137) tras unas 2000 líneas, en vez de agotar el tiempo. En ambos casos nunca llega a ⟦CODE_0002⟧; cuál observas depende de la máquina."
 
 #: lessons/answers-key.md:101
 msgctxt "s-480e41197a9d-0033"
@@ -465,7 +465,7 @@ msgid ""
 msgstr ""
 "Con 45 tics la máquina alcanza 45 horas de trabajo, pero la tercera tarjeta necesita el tic 46. Imprime las dos tarjetas cerradas (⟦CODE_0001⟧, ⟦CODE_0002⟧), informa ⟦CODE_0003⟧ y sale con 3. Con 46 tics termina: tres tarjetas, total 46, salida 0.\n"
 "2. ⟦CODE_0004⟧: 92 registros, una retrollamada (*callback*) cada dos registros, así que hay 46 retrollamadas y la ejecución termina. ⟦CODE_0005⟧: 45 retrollamadas y se atasca. ⟦CODE_0006⟧ es el número de registro, así que el último valor de la ejecución terminada es 92 y ⟦CODE_0007⟧ lo muestra. La máquina ha contado 46 horas. El script de comprobación lo expresa así: último ⟦CODE_0008⟧ = tics x K.\n"
-"3. 260 bloques con ⟦CODE_0009⟧ son 65 registros, así que hay ⟦CODE_0010⟧ tics. Las mismas tres tarjetas, un total de 46 y 65 - 46 = 19 tics inactivos. La cinta tiene 65 × 2,048 = 133,120 bytes.\n"
+"3. 260 bloques con ⟦CODE_0009⟧ son 65 registros, así que hay ⟦CODE_0010⟧ tics. Las mismas tres tarjetas, un total de 46 y 65 - 46 = 19 tics inactivos. La cinta tiene 65 × 2048 = 133 120 bytes.\n"
 "4. La carga útil son ceros y los únicos otros bytes son los de la cabecera del miembro (un nombre y algunos números; 74 bytes distintos de cero en la ejecución de prueba). Nada lee el contenido por su significado. Solo cuenta el tamaño, porque decide cuántos registros escribe tar."
 
 #: lessons/answers-key.md:280

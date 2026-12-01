@@ -1,6 +1,6 @@
 ---
 id: c16-calques-and-numbers
-status: pending
+status: done
 depends_on: [c15-course-plan]
 touches:
   - lessons/**
@@ -31,7 +31,7 @@ agent: claude
 tier: light
 claimed_by: ""
 claimed_at: ""
-evidence: ""
+evidence: "Gate passed 2026-12-01: no 'en local' in lessons/*.md, docs, README.md; E12 ok; verify.py --fast ok (13 checks); secret_guard --tracked 0 findings; git diff --check clean. F15: 'en local' was only in RETO.md (now 'localmente'); sandbox/README.md has 2 more but is outside touches (left). F16: exercises table cells are infinitives (Ver, Ejecutar x3). F16 'Consulta': no two Consulta sentences are adjacent in one paragraph, so nothing changed. F23 numbers: 10 000, 20 000, 60 000, 65 535 with NBSP; 2000, 2048, 1000 plain; 133 120 also done (answers key). Four I3 waivers (EXC rows) for the plain numbers. Optional pandoc smart quotes: not done (build change, out of scope for a light step). Generated blocks are not rebuilt by apply.expected_text, so the Markdown lines were edited to match the PO."
 ---
 # Regional words, calques and the number format
 
