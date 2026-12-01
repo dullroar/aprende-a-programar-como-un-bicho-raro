@@ -1,6 +1,6 @@
 ---
 id: c01-awk-block
-status: pending
+status: done
 depends_on: [u01-repin]
 touches:
   - lessons/lenguajes/awk.md
@@ -10,9 +10,9 @@ lane: none
 gate: ! grep -q 'How each program runs\|Each picture below\|Program flow of' lessons/lenguajes/awk.md && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
 tier: light
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: claude sonnet
+claimed_at: "2026-12-01T03:21:43Z"
+evidence: gate passed 2026-12-01 (driver-verified)
 ---
 # Regenerate the English generated block of the AWK lesson in Spanish
 
@@ -44,4 +44,15 @@ If you cannot finish, write "Resume notes" below. Keep the status `in_progress`.
 
 ## Resume notes
 
-(none)
+2026-11-30: F01 is already fixed in `lessons/lenguajes/awk.md`. Commit `d76dc72` (u01-repin) regenerated the block in Spanish. The grep part of the gate passes. No file change was needed.
+
+The gate still fails at `edition_checks.py --only E01`. It reports 9 failures, all outside `touches`:
+- `CONTRIBUTING.md` lines 83, 94, 99, 110, 112 (English headings and lead-ins).
+- `README.md` line 4 ("Index of languages").
+- `lessons/guias-de-estudio/conceptos/diseno-comparativo-de-maquinas.md` lines 29, 30, 32 (lead-ins).
+
+`r02-baseline.md` assigns these to step c21. Fix them there, then run the gate here again. Status stays `in_progress`.
+
+2026-11-30 (second run): I checked again. The result is the same: 9 E01 failures, all outside `touches`. No change to `awk.md` is needed. This step is blocked until c21 fixes those files.
+
+2026-11-30 (third run): Same result. 9 E01 failures, all in `CONTRIBUTING.md`, `README.md` and `diseno-comparativo-de-maquinas.md`. They are outside `touches`. `awk.md` is correct. Blocked on c21. Do not guess.
