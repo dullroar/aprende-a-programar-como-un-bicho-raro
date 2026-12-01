@@ -1,6 +1,6 @@
 ---
 id: u01-repin
-status: pending
+status: blocked
 depends_on: [d02-open-work, r02-edition-checks]
 touches:
   - translation/source.json
