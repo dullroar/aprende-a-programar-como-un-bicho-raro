@@ -1,6 +1,6 @@
 ---
 id: c09-categories-book
-status: in_progress
+status: done
 depends_on: [c08-terms]
 touches:
   - lessons/**
@@ -27,9 +27,9 @@ touches:
 lane: none
 gate: python3 -I tools/edition_checks.py --only E09 --paths 'lessons/*.md' 'lessons/lenguajes' 'lessons/informatica' 'lessons/cs-source' 'docs' README.md RETO.md && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: claude sonnet
+claimed_at: "2026-12-01T06:30:19Z"
+evidence: gate passed 2026-12-01 (driver-verified)
 ---
 # Spanish card categories in the book prose
 
