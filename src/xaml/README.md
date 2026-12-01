@@ -17,13 +17,13 @@ counterexamples: [event-driven-programming]
 
 **Te enseña:** que un analizador sintáctico de marcado puede ejecutar un programa mientras describe una interfaz de usuario.
 
-Se supone que XAML describe una interfaz de usuario: un árbol de objetos que se declara sin ejecutarlo. Esta entrada toma esa promesa como un reto. El código C# de esta carpeta se reduce a una sola expresión. Esa expresión entrega un archivo `.xaml` al analizador sintáctico de XAML:
+Se supone que XAML describe una interfaz de usuario: un árbol de objetos que se declara sin ejecutarlo. Esta entrada toma esa promesa como un reto. El código C# de este directorio se reduce a una sola expresión. Esa expresión entrega un archivo `.xaml` al analizador sintáctico de XAML:
 
 ```csharp
 new Application().Run((Window)XamlReader.Load(File.OpenRead(args[0])));
 ```
 
-Todo el comportamiento reside en el archivo `.xaml`: los sorteos, la aritmética, la regla de parada, las escrituras en la base de datos, un hilo en segundo plano y el fundido. Todo se ejecuta **mientras se analiza el archivo**. En toda la carpeta no hay código subyacente ni manejadores de eventos.
+Todo el comportamiento reside en el archivo `.xaml`: los sorteos, la aritmética, la regla de parada, las escrituras en la base de datos, un hilo en segundo plano y el fundido. Todo se ejecuta **mientras se analiza el archivo**. En todo el directorio no hay código subyacente ni manejadores de eventos.
 
 ## Ejecútalo
 
@@ -36,7 +36,7 @@ dotnet run -- sqlite.xaml     # talks to SQLite directly from XAML
 dotnet run -- efcore.xaml     # EF Core: TimeCards.Add and SaveChanges, from XAML
 ```
 
-Los registros se guardan en `src\xaml\data`. Borra esa carpeta para empezar de cero (la regla de parada cuenta las filas ya guardadas). La ventana dice **DEMO ONLY**: nada aquí interactúa con un sistema real de registro de horas.
+Los registros se guardan en `src\xaml\data`. Borra ese directorio para empezar de cero (la regla de parada cuenta las filas ya guardadas). La ventana dice **DEMO ONLY**: nada aquí interactúa con un sistema real de registro de horas.
 
 ![Ventana de demostración de XAML](../../docs/images/xaml-demo.png)
 
@@ -45,7 +45,7 @@ Los registros se guardan en `src\xaml\data`. Borra esa carpeta para empezar de c
 ```mermaid
 sequenceDiagram
     accTitle: xaml: el análisis sintáctico del archivo ejecuta el programa
-    accDescr: Diagrama de secuencia de efcore.xaml. Loader.Main crea la carpeta de datos y llama a XamlReader.Load. El analizador sintáctico de XAML crea los nodos en el orden del documento. Cada ObjectDataProvider se activa en cuanto se crea. En cada una de las cuatro pasadas desenrolladas, se sortea un número y se guarda en un arreglo portador. Con ese número se crea una tarjeta que EF Core inserta. Un disparador SQL borra la fila si el total de las filas anteriores pasa de 40. El analizador devuelve la ventana terminada. Application.Run muestra la ventana y un disparador del evento Loaded inicia la secuencia de animación del fundido. La ejecución termina cuando se cierra la ventana.
+    accDescr: Diagrama de secuencia de efcore.xaml. Loader.Main crea el directorio de datos y llama a XamlReader.Load. El analizador sintáctico de XAML crea los nodos en el orden del documento. Cada ObjectDataProvider se activa en cuanto se crea. En cada una de las cuatro pasadas desenrolladas, se sortea un número y se guarda en un arreglo portador. Con ese número se crea una tarjeta que EF Core inserta. Un disparador SQL borra la fila si el total de las filas anteriores pasa de 40. El analizador devuelve la ventana terminada. Application.Run muestra la ventana y un disparador del evento Loaded inicia la secuencia de animación del fundido. La ejecución termina cuando se cierra la ventana.
     participant L as Loader.Main
     participant P as Analizador sintáctico de XAML
     participant O as Nodos ObjectDataProvider

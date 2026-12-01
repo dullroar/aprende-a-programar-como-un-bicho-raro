@@ -1,6 +1,6 @@
 ---
 id: h01-harvest
-status: pending
+status: done
 depends_on: [d02-open-work, c19-openers]
 touches:
   - review/**
@@ -29,7 +29,7 @@ agent: claude
 tier: light
 claimed_by: ""
 claimed_at: ""
-evidence: ""
+evidence: "gate (record, open-after-triage: 0, verify.py --fast OK 25 checks, secret_guard --tracked, git diff --check) passed 2026-12-01; 46 findings decided: 6 fixed, 9 stale, 19 rejected, 12 needs-native"
 ---
 # Triage the findings of the paid batch pilot that are still open
 

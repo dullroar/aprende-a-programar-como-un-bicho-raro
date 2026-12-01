@@ -120,7 +120,7 @@ Cada pista guarda "lo que pasa después" en un lugar que no es un contador de bu
 | Una suma acumulada hasta el día actual recalculada en cada `where`, y la base de datos; sin variable acumuladora | [csharp-linq-xaml](lenguajes/csharp-linq-xaml.md#la-ejecución-diferida-y-el-truco-de-convertir-void-en-valor): [`LinqChallenge2`](../src/LinqChallenge2/README.md) |
 | El flujo de entrada de datos: todo el texto de macros sin leer | [m4](lenguajes/m4.md#un-bucle-hecho-de-reescaneo): [`m4`](../src/m4/README.md) |
 | Una struct de C que nunca retrocede | [regex](lenguajes/regex.md#pcre2-los-callouts-como-conjunto-de-instrucciones): [`regex-pcre2`](../src/regex-pcre2/README.md) |
-| Filas de SQLite y el código de salida de cada callout | [regex](lenguajes/regex.md#pcre2grep-códigos-de-salida-como-flujo-de-control): [`regex-pcre2grep`](../src/regex-pcre2grep/README.md) |
+| Filas de SQLite y el código de salida de cada callout | [regex](lenguajes/regex.md#pcre2grep-estados-de-salida-como-flujo-de-control): [`regex-pcre2grep`](../src/regex-pcre2grep/README.md) |
 | Variables `local` que se deshacen (los efectos no) | [regex](lenguajes/regex.md#perl-código-dentro-de-la-coincidencia): [`regex-perl`](../src/regex-perl/README.md) |
 | La ruta desde el directorio de inicio hasta el directorio que se visita | [find](lenguajes/find.md): [`find-posix`](../src/find-posix/README.md) |
 | Atributos de un objeto de estado que se pasa a la lambda | [csharp-linq-xaml](lenguajes/csharp-linq-xaml.md#las-adaptaciones-de-una-sola-sentencia-mismo-truco-distinta-maquinaria): [`PythonChallenge1`](../src/PythonChallenge1/README.md) |
@@ -171,7 +171,7 @@ LINQ, Haskell y XAML ponen un efecto dentro de algo que parece una descripción 
 | --- | --- |
 | Una violación de restricción *es* la regla de parada: se dispara `CHECK(ok=1)` y se anuncia el error con nombre | [Make](../src/make-gnu/README.md), [CMake](../src/cmake/README.md), [pcre2grep](../src/regex-pcre2grep/README.md) |
 | El desbordamiento aritmético *es* la regla de parada: `ON SIZE ERROR` | [COBOL](lenguajes/cobol.md#alter) |
-| El código de salida de un programa dirige la coincidencia | [pcre2grep](lenguajes/regex.md#pcre2grep-códigos-de-salida-como-flujo-de-control) |
+| El código de salida de un programa dirige la coincidencia | [pcre2grep](lenguajes/regex.md#pcre2grep-estados-de-salida-como-flujo-de-control) |
 | Un proceso sale con 1 a propósito, y el envoltorio lo vuelve a convertir en 0 | [sed](lenguajes/regex.md#gnu-sed) |
 | Un programa desbocado lo detiene un tiempo límite, no un error | [`apl-weird`](lenguajes/apl.md#funciones-que-se-modifican-a-sí-mismas-apl-weird) y [m4](lenguajes/m4.md) cuando falta una comilla |
 | Un valor de retorno corta una cadena de métodos (`or`) | [Lisp raro](lenguajes/lisp.md#combinación-de-métodos-como-flujo-de-control) |

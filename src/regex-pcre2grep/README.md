@@ -3,7 +3,7 @@ name: "pcre2grep"
 teaches: "que los códigos de salida de un programa pueden dirigir el flujo de control."
 kind: weird
 languages: [pcre2, regex]
-lesson: "lenguajes/regex.md#pcre2grep-códigos-de-salida-como-flujo-de-control"
+lesson: "lenguajes/regex.md#pcre2grep-estados-de-salida-como-flujo-de-control"
 loop-by: backtracking-search
 evaluation: search
 assurance: implementation-permitted
