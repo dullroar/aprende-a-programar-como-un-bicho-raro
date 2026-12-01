@@ -76,7 +76,7 @@ La regla 3 asigna `$0`, lo que hace que awk **vuelva a dividir** el registro en 
 
 Etiquetas: las reglas de patrón y acción, `BEGIN`/`END`, la nueva división de `$0`, `getline` desde un comando y `exit` son comportamiento **garantizado** por POSIX. Un `RS` de varios caracteres como regex es comportamiento **permitido por la implementación** (gawk, mawk, el one-true-awk y busybox lo aceptan). `RT`, `systime()` y `PROCINFO` son extensiones de gawk (comportamiento **permitido por la implementación**). Leer `/dev/urandom` como un archivo normal es comportamiento **permitido por la implementación** (Linux/BSD).
 
-### Haz esto en producción y estás despedido
+### Haz esto en producción y te despiden
 
 - **Solo funciona en gawk y el fallo con otros awk es silencioso.** mawk no tiene `RT`, así que `RT == ""` es *siempre* verdadero, la regla 1 omite todos los registros y la regla de parada nunca se activa. Con `/dev/urandom` mawk lee hasta quedarse sin memoria; con un archivo finito de dígitos informa `total=0 entries=0`. (Pruébalo, con cuidado, en [B13](../exercises.md#b13-awk-el-rt-que-falta-verificado).)
 - **El último registro vacío.** Un archivo cuyo último carácter no es un dígito deja un registro final vacío con `RT == ""`. Sin la regla 1, eso cuenta como una tarjeta de 10 horas.
@@ -90,7 +90,7 @@ Usos legítimos: un `RS` como regex y `RT` son herramientas reales para el **an�
 
 Consulta los [ejercicios](../exercises.md#b13-awk-el-rt-que-falta-verificado). También hay un ejercicio de awk más antiguo que no necesita gawk: [C3](../exercises.md#c3-un-bucle-cuyo-estado-no-es-una-variable-verificado). Hay además una adaptación de referencia a awk en [`solutions/awk-port`](../solutions/awk-port), que es un tercer diseño (quien llama aporta los registros con `seq 5` y un patrón `total <= 40` es la regla de parada).
 
-## Rarezas
+## Peculiaridades
 
 - **Las variables sin inicializar son a la vez `""` y `0`.** `t` no necesita inicialización y `--lint` emite una advertencia de todos modos: la entrada directa inicializa `total` y `cards` por esa razón.
 - **`print > "file"` trunca una vez y luego agrega** durante toda la vida del programa. Una tubería se inicia una sola vez y se reutiliza hasta que haces `close` sobre ella.
@@ -107,7 +107,7 @@ Consulta los [ejercicios](../exercises.md#b13-awk-el-rt-que-falta-verificado). T
 Cuando la entrada *es* el bucle. Un separador de registros con regex es la forma idiomática de leer párrafos, bloques de un archivo de configuración o entradas de un log. Cortar `/dev/urandom` para sacar dados es una acrobacia. Pero el mismo mecanismo le da a awk su fama de hacer en una línea lo que en otros lugares ocupa una página. Ese mecanismo es que un patrón decide dónde termina un registro y otro decide si importa.
 
 <!-- BEGIN GENERATED program-flow:languages/awk.md -->
-## Cómo corre cada programa
+## Cómo se ejecuta cada programa
 
 Cada imagen de abajo es la sección `## Flujo del programa` del README de una entrada, copiada aquí por la compilación. Muestra cómo ese programa hace el trabajo: lo que el lenguaje, el entorno de ejecución o la herramienta hacen en realidad. [La introducción](../introduccion.md#qué-hace-el-reto) muestra qué pide el reto y en qué se distinguen las entradas.
 
@@ -152,7 +152,7 @@ flowchart TD
 **Por qué importa este mecanismo:** la regla de parada es un patrón sin acción, `t > 40 { exit }`, que además es la última regla, así que la tarjeta que cruza el límite ya pasó por todas las reglas anteriores. La entrada de datos es `/dev/urandom`, que nunca termina, así que solo `exit` puede detener el bucle. Compara [`awk`](../../src/awk/README.md), que usa un bucle en `BEGIN`.
 <!-- END GENERATED program-flow:languages/awk.md -->
 
-## Las ciencias de la computación detrás de esta página
+## La informática detrás de esta página
 
 <!-- BEGIN GENERATED concepts:languages/awk.md -->
 Las ideas de ciencias de la computación detrás de esta página: [Flujo de control](../informatica/03-flujo-de-control-y-continuaciones.md#flujo-de-control), [Expresiones regulares](../informatica/05-lenguajes-formales-como-sustratos-de-computacion.md#expresiones-regulares), [Programación declarativa](../informatica/05-lenguajes-formales-como-sustratos-de-computacion.md#programación-declarativa), [Lenguajes específicos de dominio](../informatica/05-lenguajes-formales-como-sustratos-de-computacion.md#lenguajes-específicos-de-dominio), [Estado](../informatica/06-estado-mas-alla-de-las-variables.md#estado), [Portabilidad](../informatica/08-fugas-de-abstraccion-y-dependencia-de-la-implementacion.md#portabilidad).

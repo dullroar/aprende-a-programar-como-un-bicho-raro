@@ -45,7 +45,7 @@ La ventana se construye a partir de una cadena de texto de XAML sin procesar med
 - Un **tipo anónimo** permite reunir estados distintos en una sola expresión.
 - Un efecto secundario de `void` puede convertirse en un valor con un `Func<T>` invocado in situ. Cada entrada posterior reutiliza esta maniobra.
 
-### Haz esto en producción y estás despedido
+### Haz esto en producción y te despiden
 
 - **`DbContext` no es seguro para hilos.** El `Mutex` existe solo para que la estructura de hilo más reflexión funcione siquiera ([README](../../src/ModernChallenge1/README.md#trampas-que-conviene-conocer)); es un vestigio histórico.
 - **La reflexión y un hilo no aportan nada.** Son una cápsula del tiempo deliberada al estilo de 2008; el código moderno usaría `await SaveChangesAsync()`.
@@ -84,7 +84,7 @@ Desde [`LinqChallenge2/Program.cs` L53](../../src/LinqChallenge2/Program.cs#L53)
 
 Etiquetas: el comportamiento de ejecución diferida o inmediata de cada operador está **garantizado** (documentado). El orden de evaluación de izquierda a derecha de las tuplas está **garantizado** por la especificación de C#. El comportamiento por el cual EF traduce una expresión dada está **permitido por la implementación** y depende del proveedor.
 
-### Haz esto en producción y estás despedido
+### Haz esto en producción y te despiden
 
 - **Mutación oculta.** Ambos acumuladores `Aggregate` se modifican in situ (`list.Add`). Es un atajo pragmático, no la pureza de LINQ.
 - **La enumeración repetida ejecuta de nuevo los efectos.** Una consulta con un efecto secundario en un `Select` que se enumera dos veces ejecuta el efecto secundario dos veces.
@@ -142,7 +142,7 @@ Las adaptaciones de Ken conservan la regla del bucle sin cuerpo y usan las pieza
 Poner todo en una cabecera de `for`: nunca. Pero conviene saber que LINQ es diferido y que `IQueryable` y `IEnumerable` son mundos distintos. También conviene saber que `DbContext` no es seguro para hilos y que el analizador sintáctico de XAML puede llamar métodos. Aprende todo eso *antes* de que te lo enseñe un bicho en producción.
 
 <!-- BEGIN GENERATED program-flow:languages/csharp-linq-xaml.md -->
-## Cómo corre cada programa
+## Cómo se ejecuta cada programa
 
 Cada imagen de abajo es la sección `## Flujo del programa` del README de una entrada, copiada aquí por la compilación. Muestra cómo ese programa hace el trabajo: lo que el lenguaje, el entorno de ejecución o la herramienta hacen en realidad. [La introducción](../introduccion.md#qué-hace-el-reto) muestra qué pide el reto y en qué se distinguen las entradas.
 

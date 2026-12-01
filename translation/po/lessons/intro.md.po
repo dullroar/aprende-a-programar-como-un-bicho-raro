@@ -35,7 +35,7 @@ msgstr "El libro tiene tres objetivos. El primero es un panorama de la informát
 #: lessons/intro.md:11
 msgctxt "s-1e9fa41f8d3c-0005"
 msgid "For the purposes of this book, WEIRD stands for **Weird Execution, Indirect Results and Data**. It does not, of course. But it is a surprisingly serviceable description of what these programs are up to."
-msgstr "En este libro, {{acronym.word}} significa **Bicho raro, Interpreta, Camino indirecto, Hallazgos y Octetos**. Claro que no. Pero describe con sorprendente acierto lo que hacen estos programas."
+msgstr "En este libro, {{acronym.word}} significa **Bicho raro, Impulso, Camino indirecto, Huellas y Octetos**. Mentira, claro. Pero describe con sorprendente acierto lo que hacen estos programas."
 
 #: lessons/intro.md:13
 msgctxt "s-8774544170cd-0006"
@@ -45,7 +45,7 @@ msgstr "Qué hace el reto"
 #: lessons/intro.md:15
 msgctxt "s-96396923f3dc-0007"
 msgid "Start with a total of zero. Draw fictional time cards of 10 to 19 whole hours and cycle through ⟦DNT_0001⟧, ⟦DNT_0002⟧, ⟦DNT_0003⟧ and ⟦DNT_0004⟧. Add the hours and keep the first card that takes the total over 40. Exactly 40 continues. That gives 3 to 5 cards and a final total of 41 to 59. Save the cards locally as **⟦DNT_0005⟧** records and show the result through the available interface. The picture shows the usual SQLite version of that task. Each program chooses when to persist the rows."
-msgstr "Empieza con un total de cero. Crea tarjetas de tiempo ficticias de 10 a 19 horas enteras y alterna entre ⟦DNT_0001⟧, ⟦DNT_0002⟧, ⟦DNT_0003⟧ y ⟦DNT_0004⟧. Suma las horas y conserva la primera tarjeta que hace que el total pase de 40. Un total de exactamente 40 continúa. Eso da de 3 a 5 tarjetas y un total final de 41 a 59. Guarda las tarjetas en local como registros **⟦DNT_0005⟧** y muestra el resultado mediante la interfaz disponible. La imagen muestra la versión habitual de esa tarea en SQLite. Cada programa decide cuándo persistir las filas."
+msgstr "Empieza con un total de cero. Crea tarjetas de horas ficticias de 10 a 19 horas enteras y alterna entre ⟦DNT_0001⟧, ⟦DNT_0002⟧, ⟦DNT_0003⟧ y ⟦DNT_0004⟧. Suma las horas y conserva la primera tarjeta que hace que el total pase de 40. Un total de exactamente 40 continúa. Eso da de 3 a 5 tarjetas y un total final de 41 a 59. Guarda las tarjetas localmente como registros **⟦DNT_0005⟧** y muestra el resultado mediante la interfaz disponible. La imagen muestra la versión habitual de esa tarea en SQLite. Cada programa decide cuándo persistir las filas."
 
 #: lessons/intro.md:19
 msgctxt "s-8774544170cd-0008"
@@ -180,7 +180,7 @@ msgstr "La estructura de una lección"
 #: lessons/intro.md:59
 msgctxt "s-0625bc0da54f-0034"
 msgid "Most lessons use these five steps to teach a strange example. Survey chapters group related entries and adapt the steps to fit. Some chapters also collect quirks or compare the weird program with its ordinary counterpart."
-msgstr "La mayoría de las lecciones usan estos cinco pasos para enseñar un ejemplo raro. Los capítulos panorámicos agrupan entradas relacionadas y adaptan los pasos a su contenido. Algunos capítulos también reúnen rarezas o comparan el programa raro con su equivalente común."
+msgstr "La mayoría de las lecciones usan estos cinco pasos para enseñar un ejemplo raro. Los capítulos panorámicos agrupan entradas relacionadas y adaptan los pasos a su contenido. Algunos capítulos también reúnen peculiaridades o comparan el programa raro con su equivalente común."
 
 #: lessons/intro.md:61
 msgctxt "s-a7c675fbe624-0035"
@@ -190,12 +190,12 @@ msgstr "⟦SEP_0001⟧ Paso ⟦SEP_0002⟧ Qué ocurre ⟦SEP_0003⟧"
 #: lessons/intro.md:63
 msgctxt "s-30c63b69de12-0036"
 msgid "⟦SEP_0002⟧ 1. **Behold the monstrosity** ⟦SEP_0003⟧ The working program, and the command to run it ([in a container](⟦DEST_0001⟧)). Try to understand it *before* reading on. ⟦SEP_0004⟧"
-msgstr "⟦SEP_0002⟧ 1. **Observa el monstruo** ⟦SEP_0003⟧ El programa que funciona y el comando para ejecutarlo ([en un contenedor](⟦DEST_0001⟧)). Intenta entenderlo *antes* de seguir leyendo. ⟦SEP_0004⟧"
+msgstr "⟦SEP_0002⟧ 1. **Contempla la monstruosidad** ⟦SEP_0003⟧ El programa que funciona y el comando para ejecutarlo ([en un contenedor](⟦DEST_0001⟧)). Intenta entenderlo *antes* de seguir leyendo. ⟦SEP_0004⟧"
 
 #: lessons/intro.md:64
 msgctxt "s-fcb8c690a2c7-0037"
 msgid "⟦SEP_0001⟧ 2. **How the hell does that work?** ⟦SEP_0002⟧ The real semantics: what the compiler, interpreter, runtime or operating system actually does. The mechanism, not just the trick. ⟦SEP_0003⟧"
-msgstr "⟦SEP_0001⟧ 2. **¿Cómo diablos funciona eso?** ⟦SEP_0002⟧ La semántica real: lo que hace en realidad el compilador, el intérprete, el entorno de ejecución o el sistema operativo. El mecanismo, no solo el truco. ⟦SEP_0003⟧"
+msgstr "⟦SEP_0001⟧ 2. **¿Cómo demonios funciona eso?** ⟦SEP_0002⟧ La semántica real: lo que hace en realidad el compilador, el intérprete, el entorno de ejecución o el sistema operativo. El mecanismo, no solo el truco. ⟦SEP_0003⟧"
 
 #: lessons/intro.md:65
 msgctxt "s-43705fff2687-0038"
@@ -205,7 +205,7 @@ msgstr "⟦SEP_0002⟧ 3. **¿Qué acabamos de aprender?** ⟦SEP_0003⟧ La ide
 #: lessons/intro.md:66
 msgctxt "s-b129a33e31a9-0039"
 msgid "⟦SEP_0001⟧ 4. **Do this in production and you're fired** ⟦SEP_0002⟧ The concrete failure modes: debugging, optimizers, concurrency, portability, security, testing, maintenance. Plus the honest cases where the technique is legitimate. ⟦SEP_0003⟧"
-msgstr "⟦SEP_0001⟧ 4. **Haz esto en producción y estás despedido** ⟦SEP_0002⟧ Los modos de fallo concretos: depuración, optimizadores, concurrencia, portabilidad, seguridad, pruebas y mantenimiento. Además, los casos honestos en los que la técnica es legítima. ⟦SEP_0003⟧"
+msgstr "⟦SEP_0001⟧ 4. **Haz esto en producción y te despiden** ⟦SEP_0002⟧ Los modos de fallo concretos: depuración, optimizadores, concurrencia, portabilidad, seguridad, pruebas y mantenimiento. Además, los casos honestos en los que la técnica es legítima. ⟦SEP_0003⟧"
 
 #: lessons/intro.md:67
 msgctxt "s-f312e48290ba-0040"
@@ -290,12 +290,12 @@ msgstr "Tres puertas de entrada"
 #: lessons/intro.md:97
 msgctxt "s-8e4223f3c87a-0056"
 msgid "**By computer science concept**, if you want the theory first: [cs/](⟦DEST_0001⟧). Each idea gets a short explanation of why it exists, why people use it, when it fits and when it does not, with links to Wikipedia and other long-lived, freely reusable sources."
-msgstr "**Por concepto de informática**, si quieres ver primero la teoría: [cs/](⟦DEST_0001⟧). Cada idea incluye una explicación breve de por qué existe, por qué la usa la gente, cuándo encaja y cuándo no, con enlaces a Wikipedia y a otras fuentes duraderas de libre reutilización."
+msgstr "**Por concepto de informática**, si quieres ver primero la teoría: [informática](⟦DEST_0001⟧). Cada idea incluye una explicación breve de por qué existe, por qué la usa la gente, cuándo encaja y cuándo no, con enlaces a Wikipedia y a otras fuentes duraderas de libre reutilización."
 
 #: lessons/intro.md:98
 msgctxt "s-2842e4581322-0057"
 msgid "**By language**, if you want to deepen the one you use: [languages/](⟦DEST_0001⟧)."
-msgstr "**Por lenguaje**, si quieres profundizar en el que usas: [languages/](⟦DEST_0001⟧)."
+msgstr "**Por lenguaje**, si quieres profundizar en el que usas: [lenguajes](⟦DEST_0001⟧)."
 
 #: lessons/intro.md:99
 msgctxt "s-1372b23798db-0058"
@@ -305,7 +305,7 @@ msgstr "**Por mecanismo**, si quieres explorar una forma poco familiar de comput
 #: lessons/intro.md:101
 msgctxt "s-25fdaa8c461a-0059"
 msgid "Then see [goals](⟦DEST_0001⟧), what was [overcome](⟦DEST_0002⟧), what is still [blocked](⟦DEST_0003⟧) and the [exercises](⟦DEST_0004⟧)."
-msgstr "Luego consulta las [metas](⟦DEST_0001⟧), lo que se [superó](⟦DEST_0002⟧), lo que sigue [bloqueado](⟦DEST_0003⟧) y los [ejercicios](⟦DEST_0004⟧)."
+msgstr "Luego consulta los [objetivos](⟦DEST_0001⟧), lo que se [superó](⟦DEST_0002⟧), lo que sigue [bloqueado](⟦DEST_0003⟧) y los [ejercicios](⟦DEST_0004⟧)."
 
 #: lessons/intro.md:103
 msgctxt "s-39751828d936-0060"

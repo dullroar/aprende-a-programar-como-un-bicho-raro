@@ -4,7 +4,7 @@ Un curso de 16 semanas basado en *¡Aprende a programar como un bicho raro!*
 
 Este plan de estudios convierte el repositorio en un semestre. Enseña informática mediante un recorrido por lenguajes e implementaciones. La mayoría son antiguos, extraños o ambas cosas. Las ideas son el tema. Los lenguajes son la evidencia.
 
-**BICHO** significa **Bicho raro, Interpreta, Camino indirecto, Hallazgos y Octetos**. La B es recursiva. Es la de Bicho raro: el bicho aparece hasta en su propio nombre. Las cinco letras también dan al curso sus cinco fases.
+**BICHO** significa **Bicho raro, Impulso, Camino indirecto, Huellas y Octetos**. La B es recursiva. Es la de Bicho raro: el bicho aparece hasta en su propio nombre. Las cinco letras también dan al curso sus cinco fases.
 
 ## Para quién es este curso
 
@@ -31,10 +31,10 @@ El curso sigue las reglas que enseña. No usa una variable como contador. La fas
 ```mermaid
 flowchart TD
     accTitle: El semestre como un algoritmo BICHO
-    accDescr: Un diagrama de flujo. El curso empieza con el puntero de fase en B, Bicho raro. Un recuadro alrededor de las cinco fases indica que cada semana repite un ciclo: identifica la máquina, traza una ejecución, predice, ejecuta y prueba. Dentro del recuadro, el puntero pasa de B a I, a C, a H y a O. B cubre las semanas 1 y 2. I (Interpreta) cubre las semanas de 3 a 6. C (Camino indirecto) cubre las semanas de 7 a 10. H (Hallazgos) cubre las semanas de 11 a 13. O (Octetos) cubre las semanas 14 y 15. Después de O, la semana 16 es una decisión que pregunta si un desconocido puede reproducir tu afirmación a partir de tu evidencia. Si la respuesta es sí, el curso registra el resultado con un *commit* de Git y termina. Si la respuesta es no y esta fue la primera pasada, una flecha vuelve a B, y lees tu propio programa como lo haría un adversario. Si la respuesta es no después de la segunda pasada, el curso termina y indicas qué falta. Se permite como máximo una pasada más.
+    accDescr: Un diagrama de flujo. El curso empieza con el puntero de fase en B, Bicho raro. Un recuadro alrededor de las cinco fases indica que cada semana repite un ciclo: identifica la máquina, traza una ejecución, predice, ejecuta y prueba. Dentro del recuadro, el puntero pasa de B a I, a C, a H y a O. B cubre las semanas 1 y 2. I (Impulso) cubre las semanas de 3 a 6. C (Camino indirecto) cubre las semanas de 7 a 10. H (Huellas) cubre las semanas de 11 a 13. O (Octetos) cubre las semanas 14 y 15. Después de O, la semana 16 es una decisión que pregunta si un desconocido puede reproducir tu afirmación a partir de tu evidencia. Si la respuesta es sí, el curso registra el resultado con un *commit* de Git y termina. Si la respuesta es no y esta fue la primera pasada, una flecha vuelve a B, y lees tu propio programa como lo haría un adversario. Si la respuesta es no después de la segunda pasada, el curso termina y indicas qué falta. Se permite como máximo una pasada más.
     S(["Inicio: fase = B"]) --> W
     subgraph weeks["Cada semana: identifica, traza, predice, ejecuta, demuestra"]
-        W["B: Bicho raro, semanas 1 a 2<br/>¿Qué puede causar el programa?"] --> E["I: Interpreta, semanas 3 a 6<br/>¿Qué lo hace avanzar?"] --> I["C: Camino indirecto, semanas 7 a 10<br/>¿Quién demanda el trabajo?"] --> R["H: Hallazgos, semanas 11 a 13<br/>¿Qué sobrevive al fallo?"] --> D["O: Octetos, semanas 14 a 15<br/>¿Cuándo es el código solo datos?"]
+        W["B: Bicho raro, semanas 1 a 2<br/>¿Qué puede causar el programa?"] --> E["I: Impulso, semanas 3 a 6<br/>¿Qué lo hace avanzar?"] --> I["C: Camino indirecto, semanas 7 a 10<br/>¿Quién demanda el trabajo?"] --> R["H: Huellas, semanas 11 a 13<br/>¿Qué sobrevive al fallo?"] --> D["O: Octetos, semanas 14 a 15<br/>¿Cuándo es el código solo datos?"]
     end
     D --> C{{"Revisión de la semana 16: ¿puede un desconocido<br/>reproducir tu afirmación?"}}
     C -- "sí" --> X(["Confirma y detente"])
@@ -72,9 +72,9 @@ Los estudiantes de posgrado hacen el nivel obligatorio y sustituyen el nivel "El
 | Fase | Fuente primaria que debes leer | Tarea escrita |
 | --- | --- | --- |
 | B: Bicho raro | Boucher y Anderson, "Trojan Source: Invisible Vulnerabilities" ([página del proyecto](https://trojansource.codes/)) | Relaciona el ataque con tus entradas de las semanas 1 y 2. ¿Qué entrada podría ocultar un carácter? |
-| I: Interpreta | Dijkstra, "Go To Statement Considered Harmful" (la sentencia go to, considerada dañina), memorando EWD 215 ([archivo de Dijkstra](https://www.cs.utexas.edu/~EWD/)) | Relaciona el argumento con COBOL, Forth y Make. ¿Qué entrada tiene un salto que el argumento no previó? |
+| I: Impulso | Dijkstra, "Go To Statement Considered Harmful" (la sentencia go to, considerada dañina), memorando EWD 215 ([archivo de Dijkstra](https://www.cs.utexas.edu/~EWD/)) | Relaciona el argumento con COBOL, Forth y Make. ¿Qué entrada tiene un salto que el argumento no previó? |
 | C: Camino indirecto | Hughes, "Why Functional Programming Matters" (por qué importa la programación funcional; no hay una copia gratuita aprobada; consulta [John Hughes](https://en.wikipedia.org/wiki/John_Hughes_(computer_scientist))) | Relaciona los argumentos a favor de la pereza con las entradas de Haskell y JavaScript. ¿Dónde tiene la demanda un costo mayor que lo que ahorra? |
-| H: Hallazgos | Gray, "The Transaction Concept: Virtues and Limitations" (el concepto de transacción: virtudes y limitaciones; no hay una copia gratuita aprobada; consulta [Jim Gray](https://en.wikipedia.org/wiki/Jim_Gray_(computer_scientist))) | Relaciona el artículo con tus filas de punto de confirmación. ¿Qué efecto de las entradas de regex, sed y AWK sobrevive a un fallo? |
+| H: Huellas | Gray, "The Transaction Concept: Virtues and Limitations" (el concepto de transacción: virtudes y limitaciones; no hay una copia gratuita aprobada; consulta [Jim Gray](https://en.wikipedia.org/wiki/Jim_Gray_(computer_scientist))) | Relaciona el artículo con tus filas de punto de confirmación. ¿Qué efecto de las entradas de regex, sed y AWK sobrevive a un fallo? |
 | O: Octetos | Bratus y otros, "Exploit Programming: From Buffer Overflows to Weird Machines and Theory of Computation" (desbordamientos de búfer, máquinas raras y teoría de la computación; [LangSec](https://langsec.org/)) | Relaciona el artículo con las entradas de m4, Tcl y tar. Nombra una máquina rara que el artículo no previó. |
 
 Para los estudiantes de posgrado, las tareas escritas sustituyen el nivel "Elige una" del trabajo semanal. No sustituyen el nivel obligatorio. El proyecto final también debe incluir una comparación con un diseño publicado.
@@ -99,7 +99,7 @@ Los enlaces llevan a los capítulos del libro, a las guías de estudio y a los e
 | | **B: Bicho raro** | | |
 | 1 | ¿Qué puede causar un programa antes de que yo lo ejecute? | [Cap. 4](../lessons/informatica/01-lectura-de-un-programa-adversarial.md), **[guía](../lessons/guias-de-estudio/conceptos/lectura-de-programas-adversariales.md)** | [A1](../lessons/exercises.md#a1-lee-las-filas-verificado), [F2](../lessons/exercises.md#f2-trojan-source-oculta-un-carácter-y-luego-encuéntralo-verificado) |
 | 2 | ¿Qué cuenta como una máquina? COBOL: un salto es el bucle. | [Cap. 5](../lessons/informatica/02-que-cuenta-como-maquina.md), **[guía de COBOL](../lessons/guias-de-estudio/lenguajes/cobol.md)** | [B1](../lessons/exercises.md#b1-cobol-predice-y-luego-rompe-alter-verificado) |
-| | **I: Interpreta** | | |
+| | **I: Impulso** | | |
 | 3 | ¿Dónde está el contador de programa? Forth: la posición de lectura del intérprete. | [Cap. 6](../lessons/informatica/03-flujo-de-control-y-continuaciones.md), **[guía de Forth](../lessons/guias-de-estudio/lenguajes/forth.md)** | [B3](../lessons/exercises.md#b3-forth-mueve-el-ancla-verificado) |
 | 4 | ¿Quién elige el siguiente paso? Make y CMake: un grafo de dependencias. | **[guía de Make y CMake](../lessons/guias-de-estudio/lenguajes/make-y-cmake.md)** | [B4](../lessons/exercises.md#b4-make-quita-la-operación-sin-efecto-y-sobrescribe-el-reloj-verificado), [B5](../lessons/exercises.md#b5-cmake-muta-el-literal-verificado) |
 | 5 | ¿Dónde vive el estado? ed y Ex: un búfer de texto. | [Cap. 9](../lessons/informatica/06-estado-mas-alla-de-las-variables.md), **[guía de ed y Ex](../lessons/guias-de-estudio/lenguajes/ed-y-ex.md)**, [guía de estado](../lessons/guias-de-estudio/conceptos/estado-y-control-mas-alla-de-las-variables.md) | [B18](../lessons/exercises.md#b18-ed-mueve-la-regla-de-parada-y-rompe-la-limpieza-verificado), [B19](../lessons/exercises.md#b19-ex-mueve-el-límite-en-la-cinta-y-corta-el-bucle-verificado), [C3](../lessons/exercises.md#c3-un-bucle-cuyo-estado-no-es-una-variable-verificado) |
@@ -108,8 +108,8 @@ Los enlaces llevan a los capítulos del libro, a las guías de estudio y a los e
 | 7 | ¿Quién demanda el trabajo? Haskell: pereza. | [Cap. 7](../lessons/informatica/04-evaluacion-y-demanda.md), **[guía de la demanda](../lessons/guias-de-estudio/conceptos/evaluacion-demanda-y-pereza.md)**, [guía de Haskell](../lessons/guias-de-estudio/lenguajes/haskell.md) | [B2](../lessons/exercises.md#b2-haskell-rompe-la-pereza-verificado) |
 | 8 | ¿Pueden las reglas de despacho ser un bucle? Lisp. **Examen parcial.** | **[guía de Lisp](../lessons/guias-de-estudio/lenguajes/common-lisp.md)** | [B10](../lessons/exercises.md#b10-lisp-cambia-la-combinación-de-métodos-verificado) |
 | 9 | ¿Qué recuerda una clausura (*closure*: función que conserva las variables del lugar donde se creó)? JavaScript. | **[guía de JavaScript](../lessons/guias-de-estudio/lenguajes/javascript.md)** | [B20](../lessons/exercises.md#b20-javascript-lee-las-cláusulas-mueve-el-límite-y-haz-fallar-la-comprobación-de-estructura-verificado), [B21](../lessons/exercises.md#b21-javascript-más-raro-mueve-la-regla-de-parada-a-una-clausura-closure-y-observa-la-demanda-verificado) |
-| 10 | ¿De quién es el siguiente turno? Eventos y funciones de devolución de llamada (*callbacks*: funciones que otro componente invoca cuando corresponde, por ejemplo al emitir un evento). | [Cap. 13](../lessons/informatica/10-eventos-retrollamadas-y-flujo-de-control-reactivo.md), **[guía de eventos](../lessons/guias-de-estudio/conceptos/eventos-retrollamadas-y-control-reactivo.md)** | [B22](../lessons/exercises.md#b22-javascript-dirigido-por-eventos-predice-la-traza-y-luego-elimina-el-límite-verificado) |
-| | **H: Hallazgos** | | |
+| 10 | ¿De quién es el siguiente turno? Eventos y retrollamadas (*callbacks*: funciones que otro componente invoca cuando corresponde, por ejemplo al emitir un evento). | [Cap. 13](../lessons/informatica/10-eventos-retrollamadas-y-flujo-de-control-reactivo.md), **[guía de eventos](../lessons/guias-de-estudio/conceptos/eventos-retrollamadas-y-control-reactivo.md)** | [B22](../lessons/exercises.md#b22-javascript-dirigido-por-eventos-predice-la-traza-y-luego-elimina-el-límite-verificado) |
+| | **H: Huellas** | | |
 | 11 | ¿Qué se confirma de verdad? Efectos, errores y consultas. | [Cap. 10](../lessons/informatica/07-efectos-errores-y-confirmacion.md), **[guía de efectos](../lessons/guias-de-estudio/conceptos/efectos-errores-y-confirmacion.md)**, [guía de C# y LINQ](../lessons/guias-de-estudio/lenguajes/csharp-linq-xaml-y-adaptaciones.md) | [B7](../lessons/exercises.md#b7-linq-enumera-dos-veces-verificado) |
 | 12 | ¿Qué sobrevive a una coincidencia fallida? Regex y sed. | **[guía de regex y sed](../lessons/guias-de-estudio/lenguajes/motores-de-regex-y-sed.md)** | [B8](../lessons/exercises.md#b8-regex-qué-sobrevive-a-una-coincidencia-fallida-verificado), [B9](../lessons/exercises.md#b9-sed-observa-un-cálculo-verificado) |
 | 13 | ¿Qué promete la especificación? AWK y find. | [Cap. 11](../lessons/informatica/08-fugas-de-abstraccion-y-dependencia-de-la-implementacion.md), **[guía de portabilidad](../lessons/guias-de-estudio/conceptos/portabilidad-abstraccion-y-costo.md)** | [B13](../lessons/exercises.md#b13-awk-el-rt-que-falta-verificado), [B15](../lessons/exercises.md#b15-gnu-find-mueve-la-regla-de-parada-lee-el-perfil-verificado) |
@@ -135,7 +135,7 @@ Un lenguaje histórico no es una curiosidad. Cada uno resolvió un problema de s
 | [tar](https://en.wikipedia.org/wiki/Tar_(computing)) | Finales de la década de 1970 | Las unidades de cinta leían y escribían mejor en secuencia, y desplazar la cinta hasta una posición concreta era lento. | Serialización. Un archivo empaquetado puede llevar efectos cuando algo lo interpreta. |
 | [Tcl](https://en.wikipedia.org/wiki/Tcl) | 1988 | Los autores de herramientas necesitaban un lenguaje de comandos para integrar en sus programas. | Todo es una cadena de texto. El código se puede tratar como datos. |
 | [Haskell](https://en.wikipedia.org/wiki/Haskell) | 1990 | Los investigadores tenían muchos lenguajes funcionales perezosos y necesitaban un estándar compartido. | Pereza. Pureza. La demanda impulsa la evaluación. |
-| [JavaScript](https://en.wikipedia.org/wiki/JavaScript) | 1995 | Los navegadores necesitaban programas pequeños que reaccionaran a los eventos del usuario. | El bucle de eventos. Clausuras. Funciones de devolución de llamada. |
+| [JavaScript](https://en.wikipedia.org/wiki/JavaScript) | 1995 | Los navegadores necesitaban programas pequeños que reaccionaran a los eventos del usuario. | El bucle de eventos. Clausuras. Retrollamadas. |
 
 ## Cómo pensar sobre los programas adversariales
 
@@ -176,14 +176,14 @@ La seguridad no es una unidad aparte. Recorre todo el curso. Cada fila de abajo 
 
 | Parte | Cuándo | Peso |
 | --- | --- | --- |
-| Registro de predicciones: una predicción, una ejecución y una respuesta con evidencia cada semana | Semanas de 1 a 15 | 30 % |
+| Bitácora de predicciones: una predicción, una ejecución y una respuesta con evidencia cada semana | Semanas de 1 a 15 | 30 % |
 | Examen parcial: haz la traza y la predicción de una entrada que no has visto, y luego prueba la predicción | Semana 8 | 20 % |
 | Proyecto final: adapta el reto a un lenguaje nuevo o demuestra una afirmación del README con una prueba que pueda fallar | Semana 16 | 40 % |
 | Revisión por pares: lee el proyecto final de un compañero como un adversario e informa qué puede causar | Semana 16 | 10 % |
 
 ### Rúbrica
 
-Asigna de 0 a 2 puntos a cada dimensión: 0 si falta, 1 si está incompleta y 2 si está completa. La última columna indica dónde se aplica cada dimensión. L es el registro de predicciones, C es el proyecto final y P es la revisión por pares.
+Asigna de 0 a 2 puntos a cada dimensión: 0 si falta, 1 si está incompleta y 2 si está completa. La última columna indica dónde se aplica cada dimensión. L es la bitácora de predicciones, C es el proyecto final y P es la revisión por pares.
 
 | Dimensión | Una puntuación de 2 requiere | Se usa en |
 | --- | --- | --- |

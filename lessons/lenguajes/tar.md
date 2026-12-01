@@ -52,7 +52,7 @@ El [README](../../src/tar-gnu/README.md#es-solo-un-archivo-tar-serialización-de
 
 Etiquetas: `--to-command` y `--occurrence` son extensiones de GNU (**permitido por la implementación**). El formato `ustar` y el orden de los miembros están en POSIX. GNU tar 1.35 continúa hoy después de un comando fallido y el manual no lo promete. Es un comportamiento **aprovechado por accidente**. La entrada no depende de él porque escribe su propia detención.
 
-### Haz esto en producción y estás despedido
+### Haz esto en producción y te despiden
 
 - **Un archivo que se ejecuta es un programa que llegó como datos.** Si el operador ejecuta `--to-command` sobre un archivo de un desconocido, los registros del desconocido deciden qué ocurre. Aquí el despachador es estricto. Uno descuidado ejecuta comandos remotos.
 - **Tu propio formato no tiene herramientas.** Solo una prueba mantiene al constructor y al despachador sincronizados.
@@ -94,11 +94,11 @@ El [README](../../src/tar-gnu-weird/README.md#cómo-funciona-el-truco) contiene 
 
 Etiquetas: `--checkpoint`, `--checkpoint-action=exec` y `TAR_CHECKPOINT` son extensiones GNU (**permitido por la implementación**), probadas en GNU tar 1.34 y 1.35. El número exacto de pulsos en modo de lista es conocimiento **aprovechado por accidente**. La entrada no lo usa.
 
-### Haz esto en producción y estás despedido
+### Haz esto en producción y te despiden
 
 - **Es un indicador de progreso.** Si alguien cambia el factor de bloqueo, tu calendario cambia con él.
 - **Cada pulso inicia un proceso.** No uses un punto de control como programador de tareas. Usa un programador de tareas.
-- **Si falla una función de devolución de llamada, tar no lo anuncia.** Busca tus propios errores. La entrada los envía a la salida de error estándar y termina con 3.
+- **Si falla una retrollamada, tar no lo anuncia.** Busca tus propios errores. La entrada los envía a la salida de error estándar y termina con 3.
 
 Usos legítimos: barras de progreso para copias de seguridad largas y `--checkpoint-action=wait` para pausar una tarea para un proceso cooperante, como muestra el manual.
 
@@ -107,7 +107,7 @@ Usos legítimos: barras de progreso para copias de seguridad largas y `--checkpo
 Mira el [ejercicio B17](../exercises.md#b17-tar-más-raro-predice-el-reloj-verificado).
 
 <!-- BEGIN GENERATED program-flow:languages/tar.md -->
-## Cómo corre cada programa
+## Cómo se ejecuta cada programa
 
 Cada imagen de abajo es la sección `## Flujo del programa` del README de una entrada, copiada aquí por la compilación. Muestra cómo ese programa hace el trabajo: lo que el lenguaje, el entorno de ejecución o la herramienta hacen en realidad. [La introducción](../introduccion.md#qué-hace-el-reto) muestra qué pide el reto y en qué se distinguen las entradas.
 

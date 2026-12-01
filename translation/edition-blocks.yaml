@@ -51,3 +51,9 @@
   text: "La edición en español sigue la edición inglesa v5 en el commit fijado en `translation/source.json`."
   decision: c02-identity
   reason: The version history says which English version and commit the Spanish edition follows.
+- id: bicho-house-word
+  file: lessons/intro.md
+  after: s-1e9fa41f8d3c-0005
+  text: "En este libro, un *bug* es un bicho. El bicho raro eres tú."
+  decision: d08-bicho-house-word
+  reason: The text uses "bicho" for "bug" and never says so. The owner approved one sentence that introduces the house word.
