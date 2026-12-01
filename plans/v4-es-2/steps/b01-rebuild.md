@@ -26,6 +26,7 @@ touches:
   - CONTRIBUTING.md
   - plans/v4-es-2/records/**
   - memory/**
+  - translation/**
 lane: none
 gate: test -s plans/v4-es-2/records/b01-rebuild.md && grep -q '^hashes-equal: yes$' plans/v4-es-2/records/b01-rebuild.md && grep -q '^pdf-lint: pass$' plans/v4-es-2/records/b01-rebuild.md && python3 -I tools/edition_checks.py && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
