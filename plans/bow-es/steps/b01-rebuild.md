@@ -23,6 +23,7 @@ touches:
   - "*.pdf"
   - "*.epub"
   - plans/bow-es/steps/b01-rebuild.md
+  - .github/workflows/pdf-release-gate.yml
 lane: none
 gate: test -s plans/bow-es/records/b01-rebuild.md && grep -q '^hashes-equal: yes$' plans/bow-es/records/b01-rebuild.md && grep -q '^pdf-lint: pass$' plans/bow-es/records/b01-rebuild.md && grep -q '^workflow-commands-pass: yes$' plans/bow-es/records/b01-rebuild.md && test "$(pdftotext -layout aprende-a-programar-como-un-bicho-raro.pdf - | grep -c 'Prefer to read in English')" -ge 1 && test "$(pdftotext -layout aprende-a-programar-como-un-bicho-raro-guias-de-estudio.pdf - | grep -c 'Prefer to read in English')" -ge 1 && test "$(pdftotext -layout programa-del-curso.pdf - | grep -c 'Prefer to read in English')" -ge 1 && test "$(pdftotext -layout aprende-a-programar-como-un-bicho-raro.pdf - | grep -c 'Parte I: Conceptos')" -ge 1 && test "$(pdftotext -layout programa-del-curso.pdf - | grep -c 'cuatro dimensiones')" -eq 0 && bash lessons/tools/verify-exercises.sh A1 && python3 -I tools/edition_checks.py && python3 -I tools/humor_register.py --check && python3 -I tools/lock_code.py --verify && python3 tools/pathmap.py --check && python3 scripts/build_indexes.py --check && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
@@ -43,6 +44,10 @@ Read `plans/v4-es-2/records/b01-rebuild.md` and `plans/v4-es-2/records/k06-ci-gr
 5. Run each command of the workflow files under `.github/workflows/` that can run here, one time normally and one time with the English clone hidden (the method of `plans/v4-es-2/records/k06-ci-green.md`). Correct each failure. A workflow file is outside `touches`: if a workflow command itself is wrong, stop and write it in "Resume notes".
 6. Run the exercise verifier for the baseline rows (`bash lessons/tools/verify-exercises.sh A1`) and, if time allows, the full run. Write the counts.
 7. `plans/bow-es/records/b01-rebuild.md`: the commands, the six hashes, `hashes-equal: yes|no`, `pdf-lint: pass|fail`, the page counts of the three PDFs, the test results, the table of workflow commands, `workflow-commands-pass: yes|no`, and the verifier counts.
+
+## Notes from the plan manager (2026-12-01)
+
+- The owner allows one change of `.github/workflows/pdf-release-gate.yml` in this step: add the two new tests `python lessons/book/test_outline.py` and `python lessons/book/test_chapter_references.py` to the place where the workflow runs the other `lessons/book/test_*.py` files, with the same environment. If the English workflow at the new pin (`translation/work/upstream/tree-new/.github/workflows/`, if the folder is there) runs them, follow its form. Change nothing else in the workflow. Item 5 of this step otherwise stays as written.
 
 ## Do not change
 
