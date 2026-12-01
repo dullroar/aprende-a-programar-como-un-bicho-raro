@@ -27,9 +27,9 @@ lane: none
 gate: test -s plans/v4-es-2/records/h01-harvest.md && grep -q '^open-after-triage: 0$' plans/v4-es-2/records/h01-harvest.md && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
 tier: light
-claimed_by: ""
-claimed_at: ""
-evidence: "gate (record, open-after-triage: 0, verify.py --fast OK 25 checks, secret_guard --tracked, git diff --check) passed 2026-12-01; 46 findings decided: 6 fixed, 9 stale, 19 rejected, 12 needs-native"
+claimed_by: claude sonnet
+claimed_at: "2026-12-01T15:04:03Z"
+evidence: gate passed 2026-12-01 (driver-verified)
 ---
 # Triage the findings of the paid batch pilot that are still open
 
