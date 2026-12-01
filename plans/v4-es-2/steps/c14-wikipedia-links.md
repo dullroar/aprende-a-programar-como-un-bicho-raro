@@ -1,6 +1,6 @@
 ---
 id: c14-wikipedia-links
-status: pending
+status: blocked
 depends_on: [c13-labels-and-vocabulary]
 touches:
   - lessons/cs-source/**
@@ -64,4 +64,15 @@ If you cannot finish, write "Resume notes" below. Keep the status `in_progress`.
 
 ## Resume notes
 
-(none)
+Status: blocked (2026-12-01).
+
+Reason: the agent session denied network access. A test request to the public MediaWiki API (`action=query&prop=langlinks&lllang=es`) was refused by the permission layer. `translation/wikipedia-es-map.yaml` needs that API.
+
+Decision D5 is `yes` (`d05-es-wikipedia: yes` in `records/d01-decisions.md`), so the full step applies.
+
+What the operator must do:
+1. Write `tools/wikipedia_map.py` (`--build`, `--apply`, `--check`) and `tools/test_wikipedia_map.py`, or let the next agent write them. They need no network.
+2. Run `python3 tools/wikipedia_map.py --build` once with network access. It writes `translation/wikipedia-es-map.yaml`.
+3. Restart the step. The agent then reviews the map, applies it, checks the 14 MDN links, adds `en inglés` to the RFC, Node.js, OWASP and GNU labels, adds `es.wikipedia.org` to `lessons/book/link-hosts.txt` and regenerates `lessons/informatica/`.
+
+No file was changed in this attempt.
