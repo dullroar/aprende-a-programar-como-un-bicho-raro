@@ -1,6 +1,6 @@
 ---
 id: c21-repo-front
-status: pending
+status: done
 depends_on: [c20-file-names]
 touches:
   - "**"
@@ -24,7 +24,7 @@ agent: claude
 tier: light
 claimed_by: ""
 claimed_at: ""
-evidence: ""
+evidence: "Gate command of this step: edition_checks E01-E14 exit 0, build_indexes --check ok, verify.py --fast ok (25 checks), secret_guard --tracked ok, git diff --check ok. 2026-12-01. Record: plans/v4-es-2/records/c21-repo-front.md"
 ---
 # Move the translation scaffolding out of the root, and add the edition checks to the fast gate
 

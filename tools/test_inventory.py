@@ -70,7 +70,8 @@ class ClassifyTests(unittest.TestCase):
             "loop/STATE.md": "owned",
             "translation/glossary.es.yaml": "owned",
             ".gitignore": "owned",
-            "SYNTHESIZED-TRANSLATION-PLAN-es-bicho-raro.md": "owned",
+            "translation/SYNTHESIZED-TRANSLATION-PLAN-es-bicho-raro.md": "owned",
+            "translation/ralph-kit-es/PROMPT.md": "owned",
         }
         for path, want in cases.items():
             with self.subTest(path=path):

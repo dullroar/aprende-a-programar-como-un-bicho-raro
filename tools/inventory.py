@@ -8,7 +8,7 @@ Classes (every non-owned tracked file gets exactly one):
   generated Markdown produced by generators (lessons/cs/*.md). Never translated by hand.
   tooling   build code and metadata adapted through the locale layer (allowlist candidates).
   archival  built publications, images and PDFs/EPUBs kept or rebuilt, never hand-translated.
-  owned     files this Spanish repo owns (loop/, translation/, tools/, ralph-kit-es/, the plan,
+  owned     files this Spanish repo owns (loop/, translation/, tools/, the plan in translation/,
             .gitignore). They are not part of the English inventory and are skipped.
 
 Usage:
@@ -36,15 +36,15 @@ if _HERE not in sys.path:
 
 CLASSES = ("frozen", "authored", "generated", "tooling", "archival", "owned")
 
-OWNED_PREFIXES = ("loop/", "translation/", "tools/", "ralph-kit-es/", ".claude/", ".agents/",
+OWNED_PREFIXES = ("loop/", "translation/", "tools/", ".claude/", ".agents/",
                   "tests/fixtures/", "lessons/book/locale/", "review/",
                   "memory/", "plans/", "scripts/")
 OWNED_FILES = {".gitignore", "requirements-es.txt", "lessons/book/book.es.css",
                "AGENTS.md", "CLAUDE.md", "controls.toml", "GUIA-DEL-REPO.md",
                ".secret-guard-allow", ".github/workflows/context.yml",
-               "TRADUCTORIO.md", "TRANSLATING.md",
+               "TRADUCTORIO.md", "TRANSLATING.md",  # the guide pair stays in the root: CONTRIBUTING.md links to it
                "docs/prit.md"}  # the /prit document: a repository document that the installer puts in docs/
-OWNED_GLOBS = (re.compile(r"^SYNTHESIZED-TRANSLATION-PLAN-.*\.md$"),)
+OWNED_GLOBS = ()
 
 # Tooling: adapted through the locale layer. Everything else non-Markdown is frozen.
 TOOLING_PATTERNS = (
