@@ -517,7 +517,7 @@ msgstr "⟦SEP_0002⟧ Un disparador de SQLite se activa por cada fila insertada
 #: lessons/study-guides/languages/tcl.md:181
 msgctxt "s-50f7c4b0e962-0099"
 msgid "⟦SEP_0001⟧ The trigger chain must fit the configured SQLite depth limit ⟦SEP_0002⟧ **implementation-permitted** ⟦SEP_0003⟧ SQLite documents a default maximum of 1,000. A particular build or connection can set a different limit. This entry needs only 3 to 5 steps. ⟦SEP_0004⟧"
-msgstr "⟦SEP_0001⟧ La cadena de disparadores debe caber en el límite de profundidad configurado de SQLite ⟦SEP_0002⟧ **permitido por la implementación** ⟦SEP_0003⟧ SQLite documenta un máximo predeterminado de 1,000. Una compilación o conexión concreta puede fijar otro límite. Esta entrada solo necesita de 3 a 5 pasos. ⟦SEP_0004⟧"
+msgstr "⟦SEP_0001⟧ La cadena de disparadores debe caber en el límite de profundidad configurado de SQLite ⟦SEP_0002⟧ **permitido por la implementación** ⟦SEP_0003⟧ SQLite documenta un máximo predeterminado de 1000. Una compilación o conexión concreta puede fijar otro límite. Esta entrada solo necesita de 3 a 5 pasos. ⟦SEP_0004⟧"
 
 #: lessons/study-guides/languages/tcl.md:182
 msgctxt "s-0bd1f2b08eca-0100"

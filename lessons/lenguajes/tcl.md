@@ -97,7 +97,7 @@ Mira los [ejercicios](../exercises.md#b12-tcl-edita-el-programa-en-la-base-de-da
 
 ## Lo raro junto a lo aburrido
 
-[`tcl`](../../src/tcl/README.md) es un `while` con espacio de nombres, con diccionarios y parámetros SQL enlazados: ordenado, comprobable y apto para pruebas unitarias (`draw` se llama 2,000 veces en su verificación). [`tcl-weird`](../../src/tcl-weird/README.md) da la misma salida y ninguna de esas propiedades. El primero es cómo se escribe Tcl; el segundo es lo que el principio de Tcl de "todo es un comando de cadena de texto" *permite*. Compara [`haskell`](haskell.md#la-es-perezosa-como-flujo-de-control), donde los efectos se esconden dentro de una lista perezosa, y [CMake](make-cmake.md#cmake), donde una condición `while()` es la máquina de registros.
+[`tcl`](../../src/tcl/README.md) es un `while` con espacio de nombres, con diccionarios y parámetros SQL enlazados: ordenado, comprobable y apto para pruebas unitarias (`draw` se llama 2000 veces en su verificación). [`tcl-weird`](../../src/tcl-weird/README.md) da la misma salida y ninguna de esas propiedades. El primero es cómo se escribe Tcl; el segundo es lo que el principio de Tcl de "todo es un comando de cadena de texto" *permite*. Compara [`haskell`](haskell.md#la-es-perezosa-como-flujo-de-control), donde los efectos se esconden dentro de una lista perezosa, y [CMake](make-cmake.md#cmake), donde una condición `while()` es la máquina de registros.
 
 ## ¿En qué circunstancias esta idea terrible se volvería razonable?
 

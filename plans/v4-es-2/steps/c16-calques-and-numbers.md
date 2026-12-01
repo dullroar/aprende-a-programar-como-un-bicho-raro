@@ -1,6 +1,6 @@
 ---
 id: c16-calques-and-numbers
-status: pending
+status: done
 depends_on: [c15-course-plan]
 touches:
   - lessons/**
@@ -29,9 +29,9 @@ lane: none
 gate: ! grep -rq 'en local\b' lessons/*.md docs README.md && python3 -I tools/edition_checks.py --only E12 && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
 tier: light
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: claude sonnet
+claimed_at: "2026-12-01T14:38:31Z"
+evidence: gate passed 2026-12-01 (driver-verified)
 ---
 # Regional words, calques and the number format
 
