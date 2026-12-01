@@ -672,7 +672,7 @@ msgstr "Asigna de 0 a 2 puntos a cada dimensión: 0 si falta, 1 si está incompl
 #: docs/curriculum.md:188
 msgctxt "s-46de323b0b4c-0128"
 msgid "⟦SEP_0001⟧ Dimension ⟦SEP_0002⟧ A score of 2 needs ⟦SEP_0003⟧ Used in ⟦SEP_0004⟧"
-msgstr "⟦SEP_0001⟧ Dimensión ⟦SEP_0002⟧ Una puntuación de 2 requiere ⟦SEP_0003⟧ Se usa en ⟦SEP_0004⟧"
+msgstr "⟦SEP_0001⟧ Dimensión ⟦SEP_0002⟧ Una puntuación de 2 requiere ⟦SEP_0003⟧ Dónde ⟦SEP_0004⟧"
 
 #: docs/curriculum.md:190
 msgctxt "s-cbe0e8c9f157-0129"
@@ -727,4 +727,4 @@ msgstr "Alcance"
 #: docs/curriculum.md:204
 msgctxt "s-84e12a652ade-0139"
 msgid "This document is a plan. It does not change the [book](⟦DEST_0001⟧), the [study guides](⟦DEST_0002⟧), the [challenge](⟦DEST_0003⟧), the exercises or the solutions. The source and the sample programs are in the [repository's README](⟦DEST_0004⟧)."
-msgstr "Este Programa del curso es un plan. No cambia el [libro](⟦DEST_0001⟧), las [guías de estudio](⟦DEST_0002⟧), el [reto](⟦DEST_0003⟧), los ejercicios ni las soluciones. El código fuente y los programas de ejemplo están en el [README del repositorio](⟦DEST_0004⟧)."
+msgstr "Este programa del curso es un plan. No cambia el [libro](⟦DEST_0001⟧), las [guías de estudio](⟦DEST_0002⟧), el [reto](⟦DEST_0003⟧), los ejercicios ni las soluciones. El código fuente y los programas de ejemplo están en el [README del repositorio](⟦DEST_0004⟧)."

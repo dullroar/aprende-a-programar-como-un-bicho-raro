@@ -85,7 +85,7 @@ msgstr "(cinco de estos, uno por ⟦CODE_0001⟧). El compilador debe saber que 
 #: lessons/answers-key.md:46
 msgctxt "s-5fd611acc548-0015"
 msgid "B2. Haskell: break the laziness"
-msgstr "B2. Haskell: rompe la evaluación perezosa"
+msgstr "B2. Haskell: rompe la pereza"
 
 #: lessons/answers-key.md:48
 msgctxt "s-31bcd073ba01-0016"
@@ -168,7 +168,7 @@ msgstr "La prueba de parada debe ir **primero** en la condición porque un ⟦CO
 #: lessons/answers-key.md:88
 msgctxt "s-39116ae53a59-0030"
 msgid "B6. APL: the off-by-one rewrite"
-msgstr "B6. APL: la reescritura con error de uno"
+msgstr "B6. APL: la reescritura del error por uno"
 
 #: lessons/answers-key.md:90
 msgctxt "s-2ed84a7a9e29-0031"
@@ -305,7 +305,7 @@ msgstr "**La regla de parada es ⟦CODE_0001⟧**, y el programa no falla sin el
 #: lessons/answers-key.md:178
 msgctxt "s-df468c6178f8-0055"
 msgid "B11. m4: quote the recursion"
-msgstr "B11. m4: entrecomilla la recursión"
+msgstr "B11. m4: cita la recursión"
 
 #: lessons/answers-key.md:180
 msgctxt "s-af0bf4f4fcfe-0056"
@@ -523,7 +523,7 @@ msgstr ""
 #: lessons/answers-key.md:300
 msgctxt "s-8fe6ebaa6138-0085"
 msgid "B21. JavaScript, weirder: move the stop rule in a closure and watch the demand"
-msgstr "B21. JavaScript, más raro: mueve la regla de parada en una clausura y observa la demanda"
+msgstr "B21. JavaScript, más raro: mueve la regla de parada a una clausura y observa la demanda"
 
 #: lessons/answers-key.md:302
 msgctxt "s-f19841db72e6-0086"

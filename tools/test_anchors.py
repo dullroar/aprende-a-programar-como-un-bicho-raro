@@ -361,6 +361,21 @@ class TestLayoutText(unittest.TestCase):
         link = "[x](../JavaChallenge1/README.md#side-by-side)"
         self.assertEqual(an.layout_text(link, self.GO, english), link)
 
+    def test_a_bare_pipe_in_a_code_span_of_a_table_row_is_escaped(self):
+        """SI-049: the cell must not end at the pipe inside the span."""
+        row = "| Pass 4 | 0 | `(?(b)...|(?!))` finds `b` empty and takes `(?!)` |\n"
+        want = "| Pass 4 | 0 | `(?(b)...\\|(?!))` finds `b` empty and takes `(?!)` |\n"
+        self.assertEqual(an.layout_text(row, self.GO), want)
+        self.assertEqual(an.layout_text(want, self.GO), want)             # an escaped pipe stays as it is
+
+    def test_pipes_outside_a_table_row_or_in_a_fence_stay(self):
+        prose = "The span `a|b` is not in a table.\n"
+        fenced = "```text\n| `a|b` | x |\n```\n"
+        self.assertEqual(an.layout_text(prose, self.GO), prose)
+        self.assertEqual(an.layout_text(fenced, self.GO), fenced)
+        plain = "| `a` | b | `c` |\n"
+        self.assertEqual(an.layout_text(plain, self.GO), plain)
+
     def test_front_matter_lesson_fragment_is_re_aimed_and_unknown_stays(self):
         spanish = {h["en_id"]: h["es_id"] for h in an.stored_document()["files"]["lessons/languages/m4.md"]["headings"]}
         en = "a-loop-made-of-rescanning"

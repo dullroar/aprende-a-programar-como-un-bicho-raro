@@ -382,7 +382,7 @@ msgstr "⟦SEP_0004⟧ [B4. Make: quita la operación sin efecto y sobrescribe e
 #: lessons/study-guides/concepts/state-and-control-beyond-variables.md:121
 msgctxt "s-3c1655a695e4-0072"
 msgid "⟦SEP_0003⟧ [B5. CMake: mutate the literal](⟦DEST_0001⟧) ⟦SEP_0004⟧ Shorten the 41-⟦CODE_0002⟧ literal. ⟦SEP_0005⟧ The stop rule moves, because the literal *is* the rule. ⟦SEP_0006⟧"
-msgstr "⟦SEP_0003⟧ [B5. CMake: muta el literal](⟦DEST_0001⟧) ⟦SEP_0004⟧ Acorta el literal de 41 ⟦CODE_0002⟧. ⟦SEP_0005⟧ La regla de parada se mueve, porque el literal *es* la regla. ⟦SEP_0006⟧"
+msgstr "⟦SEP_0003⟧ [B5. CMake: modifica el literal](⟦DEST_0001⟧) ⟦SEP_0004⟧ Acorta el literal de 41 ⟦CODE_0002⟧. ⟦SEP_0005⟧ La regla de parada se mueve, porque el literal *es* la regla. ⟦SEP_0006⟧"
 
 #: lessons/study-guides/concepts/state-and-control-beyond-variables.md:122
 msgctxt "s-32694e1849d2-0073"

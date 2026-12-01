@@ -104,7 +104,7 @@ Usos legítimos: clausuras para estado privado, fábricas de funciones configura
 
 ### Ahora rómpelo tú
 
-Mira el [ejercicio B21](../exercises.md#b21-javascript-más-raro-mueve-la-regla-de-parada-a-una-clausura-closure-y-observa-la-demanda-verificado).
+Mira el [ejercicio B21](../exercises.md#b21-javascript-más-raro-mueve-la-regla-de-parada-a-una-clausura-y-observa-la-demanda-verificado).
 
 ## Oyentes de eventos hasta el fondo
 
@@ -148,7 +148,7 @@ Usos legítimos: muchas partes pueden tener interés en una cosa (el `request` d
 
 ### Ahora rómpelo tú
 
-Consulta el [ejercicio B22](../exercises.md#b22-javascript-dirigido-por-eventos-predice-la-traza-y-luego-elimina-el-límite-verificado) y el capítulo [Eventos, retrollamadas y flujo de control reactivo](../informatica/10-eventos-retrollamadas-y-flujo-de-control-reactivo.md).
+Consulta el [ejercicio B22](../exercises.md#b22-javascript-dirigido-por-eventos-predice-la-traza-y-luego-quita-el-límite-verificado) y el capítulo [Eventos, retrollamadas y flujo de control reactivo](../informatica/10-eventos-retrollamadas-y-flujo-de-control-reactivo.md).
 
 <!-- BEGIN GENERATED program-flow:languages/javascript.md -->
 ## Cómo se ejecuta cada programa

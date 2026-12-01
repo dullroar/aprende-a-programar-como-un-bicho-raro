@@ -627,7 +627,7 @@ msgstr "⟦SEP_0007⟧ B8, pcre2grep ⟦SEP_0008⟧ Cambia el primer ⟦CODE_000
 #: lessons/study-guides/languages/regex-engines-and-sed.md:224
 msgctxt "s-26087a2483cd-0121"
 msgid "⟦SEP_0004⟧ [B9. sed: watch a computation](⟦DEST_0001⟧) ⟦SEP_0005⟧ Roughly how many state lines per card? ⟦SEP_0006⟧ Many, and not a constant number, because rejected draws repeat a step. The last ⟦CODE_0002⟧ has 41 or more ⟦CODE_0003⟧. ⟦SEP_0007⟧"
-msgstr "⟦SEP_0004⟧ [B9. sed: observa una computación](⟦DEST_0001⟧) ⟦SEP_0005⟧ ¿Más o menos cuántas líneas de estado hay por tarjeta? ⟦SEP_0006⟧ Muchas, pero no una cantidad constante, porque los sorteos rechazados repiten un paso. El último ⟦CODE_0002⟧ tiene 41 o más ⟦CODE_0003⟧. ⟦SEP_0007⟧"
+msgstr "⟦SEP_0004⟧ [B9. sed: observa un cálculo](⟦DEST_0001⟧) ⟦SEP_0005⟧ ¿Más o menos cuántas líneas de estado hay por tarjeta? ⟦SEP_0006⟧ Muchas, pero no una cantidad constante, porque los sorteos rechazados repiten un paso. El último ⟦CODE_0002⟧ tiene 41 o más ⟦CODE_0003⟧. ⟦SEP_0007⟧"
 
 #: lessons/study-guides/languages/regex-engines-and-sed.md:225
 msgctxt "s-e709dec309a4-0122"

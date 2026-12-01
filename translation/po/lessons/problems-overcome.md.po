@@ -285,7 +285,7 @@ msgstr "⟦SEP_0001⟧ Enfoque ⟦SEP_0002⟧ El obstáculo ⟦SEP_0003⟧ Cómo
 #: lessons/problems-overcome.md:74
 msgctxt "s-ddeebf40652b-0055"
 msgid "⟦SEP_0003⟧ **LINQ** ⟦SEP_0004⟧ Effects must run in order inside lazy stages ⟦SEP_0005⟧ Tuple left-to-right evaluation sequences ⟦CODE_0001⟧; a final eager ⟦CODE_0002⟧ forces the tail ⟦SEP_0006⟧ Eager vs. lazy operators ⟦SEP_0007⟧"
-msgstr "⟦SEP_0003⟧ **LINQ** ⟦SEP_0004⟧ Los efectos deben ejecutarse en orden dentro de etapas diferidas ⟦SEP_0005⟧ La evaluación de tuplas de izquierda a derecha secuencia ⟦CODE_0001⟧; un ⟦CODE_0002⟧ ansioso final fuerza la cola ⟦SEP_0006⟧ Operadores ansiosos frente a diferidos ⟦SEP_0007⟧"
+msgstr "⟦SEP_0003⟧ **LINQ** ⟦SEP_0004⟧ Los efectos deben ejecutarse en orden dentro de etapas diferidas ⟦SEP_0005⟧ La evaluación de tuplas de izquierda a derecha secuencia ⟦CODE_0001⟧; un ⟦CODE_0002⟧ final de evaluación inmediata fuerza la cola ⟦SEP_0006⟧ Operadores de evaluación inmediata frente a diferidos ⟦SEP_0007⟧"
 
 #: lessons/problems-overcome.md:75
 msgctxt "s-e08bb101ff6f-0056"

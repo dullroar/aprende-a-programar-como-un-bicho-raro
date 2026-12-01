@@ -102,7 +102,7 @@ Etiquetas: la documentación establece como **garantizado** asignar `CMAKE_MATCH
 
 ### Ahora rómpelo tú
 
-Mira los [ejercicios](../exercises.md#b5-cmake-muta-el-literal-verificado): el propio `check.sh` del repositorio modifica el literal de 41 caracteres para demostrar que controla el bucle.
+Mira los [ejercicios](../exercises.md#b5-cmake-modifica-el-literal-verificado): el propio `check.sh` del repositorio modifica el literal de 41 caracteres para demostrar que controla el bucle.
 
 ## Peculiaridades
 

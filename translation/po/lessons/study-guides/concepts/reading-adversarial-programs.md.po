@@ -312,7 +312,7 @@ msgstr "⟦SEP_0004⟧ [B16. tar: lee el programa y luego ejecútalo](⟦DEST_00
 #: lessons/study-guides/concepts/reading-adversarial-programs.md:108
 msgctxt "s-37429fc04bcd-0058"
 msgid "⟦SEP_0005⟧ [B13. AWK: the missing RT](⟦DEST_0001⟧) ⟦SEP_0006⟧ Run the unmodified program under ⟦CODE_0002⟧ on a finite file. ⟦SEP_0007⟧ ⟦CODE_0003⟧, no error, exit 0. mawk has no ⟦CODE_0004⟧, so every record is skipped. \"Portable-looking\" code can fail *silently* on the wrong implementation. ⟦SEP_0008⟧"
-msgstr "⟦SEP_0005⟧ [B13. AWK: la RT que falta](⟦DEST_0001⟧) ⟦SEP_0006⟧ Ejecuta el programa sin modificar con ⟦CODE_0002⟧ sobre un archivo finito. ⟦SEP_0007⟧ ⟦CODE_0003⟧, sin error, estado de salida 0. mawk no tiene ⟦CODE_0004⟧, así que omite cada registro. El código \"que parece portable\" puede fallar *en silencio* en la implementación equivocada. ⟦SEP_0008⟧"
+msgstr "⟦SEP_0005⟧ [B13. AWK: el RT que falta](⟦DEST_0001⟧) ⟦SEP_0006⟧ Ejecuta el programa sin modificar con ⟦CODE_0002⟧ sobre un archivo finito. ⟦SEP_0007⟧ ⟦CODE_0003⟧, sin error, estado de salida 0. mawk no tiene ⟦CODE_0004⟧, así que omite cada registro. El código \"que parece portable\" puede fallar *en silencio* en la implementación equivocada. ⟦SEP_0008⟧"
 
 #: lessons/study-guides/concepts/reading-adversarial-programs.md:109
 msgctxt "s-799ecac89008-0059"

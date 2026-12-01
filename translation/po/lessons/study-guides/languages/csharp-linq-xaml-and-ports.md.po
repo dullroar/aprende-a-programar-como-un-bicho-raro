@@ -588,7 +588,7 @@ msgstr "⟦SEP_0001⟧ Ejercicio ⟦SEP_0002⟧ Predice primero ⟦SEP_0003⟧ Q
 #: lessons/study-guides/languages/csharp-linq-xaml-and-ports.md:201
 msgctxt "s-05508265c075-0112"
 msgid "⟦SEP_0010⟧ [B7. LINQ: enumerate twice](⟦DEST_0001⟧) ⟦SEP_0011⟧ How many ⟦CODE_0002⟧ lines after (a) declaring ⟦CODE_0003⟧, (b) one ⟦CODE_0004⟧, (c) ⟦CODE_0005⟧ and ⟦CODE_0006⟧, (d) ⟦CODE_0007⟧ then ⟦CODE_0008⟧ on the list? ⟦SEP_0012⟧ 0, 3, 6, 3. ⟦CODE_0009⟧ is deferred, and each enumeration reruns it. Verified in this guide too. ⟦SEP_0013⟧"
-msgstr "⟦SEP_0010⟧ [B7. LINQ: enumerar dos veces](⟦DEST_0001⟧) ⟦SEP_0011⟧ ¿Cuántas líneas ⟦CODE_0002⟧ hay después de (a) declarar ⟦CODE_0003⟧, (b) un ⟦CODE_0004⟧, (c) ⟦CODE_0005⟧ y ⟦CODE_0006⟧, (d) ⟦CODE_0007⟧ y luego ⟦CODE_0008⟧ sobre la lista? ⟦SEP_0012⟧ 0, 3, 6, 3. ⟦CODE_0009⟧ es diferido y cada enumeración lo vuelve a ejecutar. También se verificó en esta guía. ⟦SEP_0013⟧"
+msgstr "⟦SEP_0010⟧ [B7. LINQ: enumera dos veces](⟦DEST_0001⟧) ⟦SEP_0011⟧ ¿Cuántas líneas ⟦CODE_0002⟧ hay después de (a) declarar ⟦CODE_0003⟧, (b) un ⟦CODE_0004⟧, (c) ⟦CODE_0005⟧ y ⟦CODE_0006⟧, (d) ⟦CODE_0007⟧ y luego ⟦CODE_0008⟧ sobre la lista? ⟦SEP_0012⟧ 0, 3, 6, 3. ⟦CODE_0009⟧ es diferido y cada enumeración lo vuelve a ejecutar. También se verificó en esta guía. ⟦SEP_0013⟧"
 
 #: lessons/study-guides/languages/csharp-linq-xaml-and-ports.md:202
 msgctxt "s-b4ff63f419dc-0113"

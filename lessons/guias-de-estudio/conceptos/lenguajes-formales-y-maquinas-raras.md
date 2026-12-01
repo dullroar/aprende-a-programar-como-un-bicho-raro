@@ -86,9 +86,9 @@ Lee la segunda fila: un patrón de PCRE2 que "falla" es el *éxito* del programa
 | Ejercicio | Predice primero | Qué muestra la evidencia |
 | --- | --- | --- |
 | [B8. Regex: qué sobrevive a una coincidencia fallida](../../exercises.md#b8-regex-qué-sobrevive-a-una-coincidencia-fallida-verificado) | Añade `(?!)` al patrón de .NET. | `match returned: false`, `total=0 entries=0`: la única salida de la notación son sus capturas. |
-| [B9. sed: observa una computación](../../exercises.md#b9-sed-observa-un-cálculo-verificado) | ¿Cuántas líneas de estado hay por tarjeta? | Muchas, no una cantidad constante: un sorteo rechazado repite un paso. Una máquina de reescritura muestra todo su estado. |
-| [B5. CMake: muta el literal](../../exercises.md#b5-cmake-muta-el-literal-verificado) | Acorta a 31 el literal de 41 `x`. | La regla de parada se mueve: el literal es la regla. |
-| [B11. m4: entrecomilla la recursión](../../exercises.md#b11-m4-cita-la-recursión-verificado) | Quita los corchetes. | Una ejecución desbocada: el procesador de macros expande los argumentos antes de llamar a la macro. |
+| [B9. sed: observa un cálculo](../../exercises.md#b9-sed-observa-un-cálculo-verificado) | ¿Cuántas líneas de estado hay por tarjeta? | Muchas, no una cantidad constante: un sorteo rechazado repite un paso. Una máquina de reescritura muestra todo su estado. |
+| [B5. CMake: modifica el literal](../../exercises.md#b5-cmake-modifica-el-literal-verificado) | Acorta a 31 el literal de 41 `x`. | La regla de parada se mueve: el literal es la regla. |
+| [B11. m4: cita la recursión](../../exercises.md#b11-m4-cita-la-recursión-verificado) | Quita los corchetes. | Una ejecución desbocada: el procesador de macros expande los argumentos antes de llamar a la macro. |
 | [B18. ed: mueve la regla de parada y rompe la limpieza](../../exercises.md#b18-ed-mueve-la-regla-de-parada-y-rompe-la-limpieza-verificado) | Cambia `x\{41,\}` por `x\{31,\}`. | La ejecución se detiene tras el primer total que pasa de 30. Un solo contador de repeticiones en una regex es la regla. |
 | [C2. Haz real la restricción](../../exercises.md#c2-haz-real-la-restricción-verificada) | Escribe una verificación que prohíba las palabras de bucle en Forth. | Debe quitar primero los comentarios y las cadenas de texto: una verificación de restricciones es en sí un analizador sintáctico. |
 

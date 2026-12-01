@@ -265,7 +265,7 @@ msgstr "Cuando termines una lección, hazte esta pregunta:"
 #: lessons/intro.md:87
 msgctxt "s-a719b41773b5-0051"
 msgid "Under what circumstances would this terrible idea become a reasonable engineering decision?"
-msgstr "¿En qué circunstancias esta terrible idea se convertiría en una decisión de ingeniería razonable?"
+msgstr "¿En qué circunstancias esta idea terrible se volvería razonable?"
 
 #: lessons/intro.md:89
 msgctxt "s-5f290020162f-0052"

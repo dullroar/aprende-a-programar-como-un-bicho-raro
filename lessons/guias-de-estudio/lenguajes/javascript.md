@@ -145,7 +145,7 @@ Con `SEED=1105`, los tres programas sortean las horas 15, 19 y 12. Las trazas us
 
 La condición se ejecuta *después* de cada paso del iterador, excepto el primero. Por eso el iterador guarda la tarjeta que cruza el límite (12 horas) antes de que la prueba se niegue a continuar. La salida fue `Reuniones 15 15`, `Programación 19 34`, `Depuración 12 46`.
 
-**`javascript-weird`: quién pidió.** Un script de trabajo envolvió la máquina para registrar cada petición:
+**`javascript-weird`: quién pidió.** Un script de trabajo envolvió la máquina para registrar cada petición. El registro está en inglés porque así lo escribió ese script:
 
 ```text
 building the pipeline: nothing asked yet (asks = 0)
@@ -159,7 +159,7 @@ toArray done: asks = 4 cards = 3
 
 Importan dos hechos. Construir la canalización no pidió nada. Y hubo *cuatro* peticiones para tres tarjetas. La tercera respuesta activó `over = true` (46 > 40), y hizo falta la cuarta petición para saber que ya no había más. La parada está en la máquina, no en el consumidor.
 
-**`javascript-events`: los turnos.** Un script de trabajo registró cada `emit` (con sangría según la profundidad de anidamiento) y cada salto a un turno nuevo:
+**`javascript-events`: los turnos.** Un script de trabajo registró cada `emit` (con sangría según la profundidad de anidamiento) y cada salto a un turno nuevo. El registro está en inglés porque así lo escribió ese script:
 
 ```text
 --- event loop turn 1 ---
@@ -212,9 +212,9 @@ Un `emit` síncrono llama directamente a sus oyentes de eventos. La cadena de ev
 | --- | --- | --- |
 | [B20. JavaScript: lee las cláusulas, mueve el límite y haz fallar la comprobación de estructura](../../exercises.md#b20-javascript-lee-las-cláusulas-mueve-el-límite-y-haz-fallar-la-comprobación-de-estructura-verificado) | Con `SEED=42`, ¿qué tarjeta hace que el total pase de 40? Cambia `<= 40` por `<= 20`: ¿cuántas tarjetas? | Tres tarjetas (12, 17, 17: total 46) y, con `<= 20`, dos tarjetas (12 y luego 29). La condición se evalúa después de que el iterador añadió una tarjeta. Una sentencia añadida al cuerpo sigue funcionando bien y la *comprobación de estructura* falla: la restricción era real. |
 | B20, paso 4 | `NOW=2026-12-31` y `NOW=2024-12-30` con `SEED=42`: ¿qué semana? | `2026-W53` y `2025-W01`. El año ISO puede diferir del año civil en Año Nuevo. |
-| [B21. JavaScript, más raro](../../exercises.md#b21-javascript-más-raro-mueve-la-regla-de-parada-a-una-clausura-closure-y-observa-la-demanda-verificado) | Cambia `over = total > 40` por `total > 20`. ¿Qué filas salen? ¿Pasa el laboratorio de clausuras? | Dos tarjetas. El laboratorio falla 7 de 12 pruebas (las que fijan la regla de parada) y pasa las 5 sobre clausuras, a las que no les importa el límite. |
+| [B21. JavaScript, más raro](../../exercises.md#b21-javascript-más-raro-mueve-la-regla-de-parada-a-una-clausura-y-observa-la-demanda-verificado) | Cambia `over = total > 40` por `total > 20`. ¿Qué filas salen? ¿Pasa el laboratorio de clausuras? | Dos tarjetas. El laboratorio falla 7 de 12 pruebas (las que fijan la regla de parada) y pasa las 5 sobre clausuras, a las que no les importa el límite. |
 | B21, pasos 3 y 4 | `take(1)` frente a `take(2)` en la canalización: ¿cuántas líneas `drawn`? | `built`, luego un `drawn` para `take(1)`; dos para `take(2)`. El consumidor decide cuántas tarjetas existen. |
-| [B22. JavaScript, dirigido por eventos](../../exercises.md#b22-javascript-dirigido-por-eventos-predice-la-traza-y-luego-elimina-el-límite-verificado), pasos 2 y 3 | `listener`, `after emit` y `immediate`: ¿en qué orden? ¿Y la traza de tres tarjetas de 19 horas? | `listener`, `after emit`, `immediate`. `emit()` llama a los oyentes de eventos antes de regresar; `setImmediate()` solo pide. En la traza de las tarjetas, `emit('start')` regresa antes de que exista ninguna tarjeta. |
+| [B22. JavaScript, dirigido por eventos](../../exercises.md#b22-javascript-dirigido-por-eventos-predice-la-traza-y-luego-quita-el-límite-verificado), pasos 2 y 3 | `listener`, `after emit` y `immediate`: ¿en qué orden? ¿Y la traza de tres tarjetas de 19 horas? | `listener`, `after emit`, `immediate`. `emit()` llama a los oyentes de eventos antes de regresar; `setImmediate()` solo pide. En la traza de las tarjetas, `emit('start')` regresa antes de que exista ninguna tarjeta. |
 | B22, paso 4 | Reemplaza `later('generate')` por `events.emit('generate')`. ¿Qué pasa con una ejecución muy larga? | Una ejecución normal sigue funcionando, pero el laboratorio falla 2 pruebas y una ejecución larga imprime `Maximum call stack size exceeded` y sale con 1. La frontera es lo que mantiene plana la pila. |
 
 El paso 4 de B22 es el fallo más instructivo de esta familia. El programa es *correcto* para los tamaños que pruebas y se rompe con uno que no pruebas. Una cadena de llamadas `emit` síncronas es una recursión cuya profundidad crece con el número de tarjetas.

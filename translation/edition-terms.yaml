@@ -56,3 +56,9 @@ entries:
   - {banned: "Escuchadores",                   use: "Oyentes",                            scope: prose,    finding: F6 of the first page check}
   - {banned: "escuchadora",                    use: "oyente",                             scope: prose,    finding: F6 of the first page check}
   - {banned: "escuchadoras",                   use: "oyentes",                            scope: prose,    finding: F6 of the first page check}
+  # Eager evaluation (step c02-polish-2: one term, evaluación inmediata)
+  - {banned: "ansioso",                        use: "inmediato (evaluación inmediata)",   scope: prose,    finding: F8 of the first page check}
+  - {banned: "ansiosa",                        use: "inmediata (evaluación inmediata)",   scope: prose,    finding: F8 of the first page check}
+  - {banned: "ansiosos",                       use: "de evaluación inmediata",            scope: prose,    finding: F8 of the first page check}
+  - {banned: "ansiosas",                       use: "de evaluación inmediata",            scope: prose,    finding: F8 of the first page check}
+  - {banned: "Operadores ansiosos",            use: "Operadores de evaluación inmediata", scope: heading,  finding: F8 of the first page check}

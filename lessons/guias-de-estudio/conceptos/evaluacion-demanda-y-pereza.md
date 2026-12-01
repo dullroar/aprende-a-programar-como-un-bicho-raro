@@ -113,7 +113,7 @@ Las tres estrategias que no son de evaluación inmediata fallan de forma distint
 | --- | --- | --- |
 | [B2. Haskell: rompe la pereza](../../exercises.md#b2-haskell-rompe-la-pereza-verificado) | Haz que `entries` sea un `let` perezoso. | `handle is closed`: las tarjetas se pidieron después de cerrar la tubería. |
 | [B7. LINQ: enumera dos veces](../../exercises.md#b7-linq-enumera-dos-veces-verificado) | ¿Cuántas líneas `effect` hay de (a) a (d)? | 0, 3, 6, 3. |
-| [B21. JavaScript, más raro](../../exercises.md#b21-javascript-más-raro-mueve-la-regla-de-parada-a-una-clausura-closure-y-observa-la-demanda-verificado) | `take(1)` frente a `take(2)`: ¿cuántas líneas `drawn`? | Una y dos. El consumidor decide cuántas tarjetas existen. |
+| [B21. JavaScript, más raro](../../exercises.md#b21-javascript-más-raro-mueve-la-regla-de-parada-a-una-clausura-y-observa-la-demanda-verificado) | `take(1)` frente a `take(2)`: ¿cuántas líneas `drawn`? | Una y dos. El consumidor decide cuántas tarjetas existen. |
 | [B11. m4: cita la recursión](../../exercises.md#b11-m4-cita-la-recursión-verificado) | Quita los corchetes de `tc_card()`. | Una ejecución sin fin (tiempo agotado) o `recursion limit exceeded`. m4 expande los argumentos antes de la llamada. |
 | [B10. Lisp: cambia la combinación de métodos](../../exercises.md#b10-lisp-cambia-la-combinación-de-métodos-verificado) | Reemplaza `or` por `progn`. | Cinco tarjetas en cada ejecución: sin cortocircuito y sin parada. |
 

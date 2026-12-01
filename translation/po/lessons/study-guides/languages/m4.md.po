@@ -327,7 +327,7 @@ msgstr "⟦SEP_0001⟧ Ejercicio ⟦SEP_0002⟧ Predice primero ⟦SEP_0003⟧ Q
 #: lessons/study-guides/languages/m4.md:113
 msgctxt "s-0dddcda5eb65-0061"
 msgid "⟦SEP_0006⟧ [B11. m4: quote the recursion](⟦DEST_0001⟧), step 1 ⟦SEP_0007⟧ Run twice with ⟦CODE_0002⟧. What differs? ⟦SEP_0008⟧ The card rows are identical (⟦CODE_0003⟧, ⟦CODE_0004⟧, ⟦CODE_0005⟧; totals 19, 32, 48). Only the run id, which contains the clock, can differ. The generator is a formula, so a pinned seed pins the cards. ⟦SEP_0009⟧"
-msgstr "⟦SEP_0006⟧ [B11. m4: pon comillas a la recursión](⟦DEST_0001⟧), paso 1 ⟦SEP_0007⟧ Ejecuta el programa dos veces con ⟦CODE_0002⟧. ¿Qué cambia? ⟦SEP_0008⟧ Las filas de las tarjetas son idénticas (⟦CODE_0003⟧, ⟦CODE_0004⟧, ⟦CODE_0005⟧; totales 19, 32, 48). Solo puede cambiar el identificador de la ejecución, que contiene el reloj. El generador es una fórmula, así que fijar la semilla determina las tarjetas. ⟦SEP_0009⟧"
+msgstr "⟦SEP_0006⟧ [B11. m4: cita la recursión](⟦DEST_0001⟧), paso 1 ⟦SEP_0007⟧ Ejecuta el programa dos veces con ⟦CODE_0002⟧. ¿Qué cambia? ⟦SEP_0008⟧ Las filas de las tarjetas son idénticas (⟦CODE_0003⟧, ⟦CODE_0004⟧, ⟦CODE_0005⟧; totales 19, 32, 48). Solo puede cambiar el identificador de la ejecución, que contiene el reloj. El generador es una fórmula, así que fijar la semilla determina las tarjetas. ⟦SEP_0009⟧"
 
 #: lessons/study-guides/languages/m4.md:114
 msgctxt "s-af45550f84b0-0062"

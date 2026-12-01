@@ -71,7 +71,7 @@ Los valores perezosos, las recetas expandidas, el texto entre comillas y los sep
 
 | Enfoque | El obstáculo | Cómo se superó | Qué enseña |
 | --- | --- | --- | --- |
-| **LINQ** | Los efectos deben ejecutarse en orden dentro de etapas diferidas | La evaluación de tuplas de izquierda a derecha secuencia `SaveChanges`; un `Aggregate` ansioso final fuerza la cola | Operadores ansiosos frente a diferidos |
+| **LINQ** | Los efectos deben ejecutarse en orden dentro de etapas diferidas | La evaluación de tuplas de izquierda a derecha secuencia `SaveChanges`; un `Aggregate` final de evaluación inmediata fuerza la cola | Operadores de evaluación inmediata frente a diferidos |
 | `haskell-weird` | Los efectos deben ejecutarse por celda, en orden, sobre una lista infinita | `fixIO` nudo más `unsafeInterleaveIO` alrededor de cada celda | El orden de evaluación como significado del programa |
 | `haskell-weird` | Un `let` perezoso forzó las tarjetas después de que se cerró la tubería | `evaluate (length cards)` antes de la confirmación de la transacción | La pereza muerde dos veces |
 | **GNU Make** | La salida de `$(info)` apareció antes del encabezado de SQLite | El informe es una cadena de objetivos *phony* | Make expande una receta antes de ejecutarla |

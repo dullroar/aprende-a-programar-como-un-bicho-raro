@@ -78,7 +78,7 @@ En CMake, `if()`/`while()` `MATCHES` guarda sus grupos de captura en las variabl
 | Pieza | Qué es |
 |---|---|
 | Estado | números son secuencias de `x`: 1 = total hasta ahora, 2 = el dígito consultado en la última pasada, 3 = el resto de la cinta de dígitos, 4 = el registro de las tarjetas terminadas, 5 = horas de la tarjeta agregada en la última pasada |
-| Horas por tarjeta, de 10 a 19 | la tabla `0:xxxxxxxxxx|1:xxxxxxxxxxx|...` está *en el sujeto*; el patrón inserta el dígito de la pasada anterior (`${CMAKE_MATCH_2}:`) y captura esa fila. La escalera es la de 10 a 19 horas por tarjeta |
+| Horas por tarjeta, de 10 a 19 | la tabla `0:xxxxxxxxxx\|1:xxxxxxxxxxx\|...` está *en el sujeto*; el patrón inserta el dígito de la pasada anterior (`${CMAKE_MATCH_2}:`) y captura esa fila. La escalera es la de 10 a 19 horas por tarjeta |
 | Total acumulado | el siguiente sujeto empieza con `${CMAKE_MATCH_1}${CMAKE_MATCH_5}`: concatenación de cadenas de texto de números unarios |
 | Regla de parada | la primera prueba: `NOT` (el total hasta ahora + la última tarjeta coincide con un **literal de 41 caracteres**). Un total de exactamente 40 continúa. Mutar el literal cambia el comportamiento (`check.sh` lo hace) |
 | Control del bucle | el bucle termina cuando la coincidencia dice que no. El "no devolver ninguna coincidencia, a propósito" de las entradas de acrobacias con regex es justo lo que detiene este bucle |

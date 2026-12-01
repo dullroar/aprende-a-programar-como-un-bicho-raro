@@ -729,7 +729,10 @@ def i6(en_text, es_text):
 
 
 def inline_code(text):
-    return Counter(re.findall(r"(?<!`)(`+)(?!`)(.+?)(?<!`)\1(?!`)", text))
+    """The inline code spans of `text` as a Counter of (backticks, body). An escaped pipe in a span counts as a pipe: the
+    layout writes a bare pipe of a table-row span as `\\|` (anchors.escape_table_code_pipes, source issue SI-049)."""
+    return Counter((ticks, body.replace("\\|", "|"))
+                   for ticks, body in re.findall(r"(?<!`)(`+)(?!`)(.+?)(?<!`)\1(?!`)", text))
 
 
 def drop_dnt_spans(spans, dnt):

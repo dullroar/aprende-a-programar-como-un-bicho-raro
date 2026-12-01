@@ -447,7 +447,7 @@ msgstr "La condición se ejecuta *después* de cada paso del iterador, excepto e
 #: lessons/study-guides/languages/javascript.md:148
 msgctxt "s-27a9c428a398-0085"
 msgid "**⟦CODE_0001⟧: who asked.** A scratch script wrapped the machine so that each ask was logged:"
-msgstr "**⟦CODE_0001⟧: quién pidió.** Un script de trabajo envolvió la máquina para registrar cada petición:"
+msgstr "**⟦CODE_0001⟧: quién pidió.** Un script de trabajo envolvió la máquina para registrar cada petición. El registro está en inglés porque así lo escribió ese script:"
 
 #: lessons/study-guides/languages/javascript.md:160
 msgctxt "s-7fc069726348-0086"
@@ -457,7 +457,7 @@ msgstr "Importan dos hechos. Construir la canalización no pidió nada. Y hubo *
 #: lessons/study-guides/languages/javascript.md:162
 msgctxt "s-9b59c0e6b297-0087"
 msgid "**⟦CODE_0001⟧: the turns.** A scratch script logged every ⟦CODE_0002⟧ (indented by nesting depth) and every hop to a new turn:"
-msgstr "**⟦CODE_0001⟧: los turnos.** Un script de trabajo registró cada ⟦CODE_0002⟧ (con sangría según la profundidad de anidamiento) y cada salto a un turno nuevo:"
+msgstr "**⟦CODE_0001⟧: los turnos.** Un script de trabajo registró cada ⟦CODE_0002⟧ (con sangría según la profundidad de anidamiento) y cada salto a un turno nuevo. El registro está en inglés porque así lo escribió ese script:"
 
 #: lessons/study-guides/languages/javascript.md:186
 msgctxt "s-b56c9b2ecc69-0088"

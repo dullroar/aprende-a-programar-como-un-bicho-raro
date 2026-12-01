@@ -169,7 +169,7 @@ La copia de trabajo sorteaba desde la línea de comandos en lugar de `Random`. C
 | Pasada 1: Meetings (Reuniones) | 41, luego 26 | 15 | la pila `b` no está vacía, el selector toma Reuniones, 15 letras `a` retiran cada una un `b` y apilan un `s` |
 | Pasada 2: Programación | 26, luego 7 | 34 | 19 letras |
 | Pasada 3: Depuración | 7, luego 0 | 46 | 12 letras: las primeras 7 retiran un token y las últimas 5 no retiran nada, porque la condición `(?(b)...)` encuentra la pila vacía |
-| Prueba de la pasada 4 | 0 | 46 | `(?(b)...|(?!))` encuentra `b` vacío y toma `(?!)`, lo que hace fallar la pasada. El `*` termina y la coincidencia *tiene éxito* |
+| Prueba de la pasada 4 | 0 | 46 | `(?(b)...\|(?!))` encuentra `b` vacío y toma `(?!)`, lo que hace fallar la pasada. El `*` termina y la coincidencia *tiene éxito* |
 
 La tarjeta que cruza el tope puede rebasar el presupuesto a mitad de sus horas. Solo se rechaza la pasada siguiente. La [comprobación con cinta fija](../../../src/regex-dotnet/check.sh) ejecuta cinco decenas con el patrón original y luego la misma cinta con el patrón con `(?!)` añadido. En .NET SDK 10.0.401, la primera informa de 50 horas en cinco filas con estado de salida 0. El caso de fallo informa de cero horas y cero filas con estado de salida 1. Ambos informes se añaden a TSV.
 
@@ -223,7 +223,7 @@ Buscar y reescribir se diferencian de una manera que vale la pena decir. Una sol
 | --- | --- | --- |
 | [B8. Regex: qué sobrevive a una coincidencia fallida](../../exercises.md#b8-regex-qué-sobrevive-a-una-coincidencia-fallida-verificado), .NET | Añade `(?!)` al patrón. ¿Qué puede seguir leyendo el anfitrión? | `match returned: false` y `total=0 entries=0`. Un `Match` de .NET fallido no expone ninguna captura. El anfitrión añade un informe sin filas de tarjetas y termina con estado 1. Se necesita una coincidencia correcta para devolver las tarjetas. |
 | B8, pcre2grep | Cambia el primer `(?C{/usr/bin/sqlite3` por `(?C{sqlite3`. ¿Qué pasa? | No hay ninguna salida y el estado de salida es 0. `pcre2grep` usa `fork` y `execv`, que no buscan en `PATH`, así que un *callout* que no puede arrancar se ve igual que una rama vetada. |
-| [B9. sed: observa una computación](../../exercises.md#b9-sed-observa-un-cálculo-verificado) | ¿Más o menos cuántas líneas de estado hay por tarjeta? | Muchas, pero no una cantidad constante, porque los sorteos rechazados repiten un paso. El último `tot:` tiene 41 o más `#`. |
+| [B9. sed: observa un cálculo](../../exercises.md#b9-sed-observa-un-cálculo-verificado) | ¿Más o menos cuántas líneas de estado hay por tarjeta? | Muchas, pero no una cantidad constante, porque los sorteos rechazados repiten un paso. El último `tot:` tiene 41 o más `#`. |
 | [C1. Lo raro junto a lo aburrido](../../exercises.md#c1-lo-raro-junto-a-lo-aburrido-verificado) | ¿Qué entrada depurarías primero? | La que tiene todo su estado imprimible: sed. |
 | [A1. Lee las filas](../../exercises.md#a1-lee-las-filas-verificado) | Ejecuta `src/regex-dotnet`, cuyas filas no tienen columna de total acumulado. ¿Cuántas tarjetas hay? | Tienes que sumar tú mismo las horas. Aquí también era invisible el antiguo techo de cuatro tarjetas, porque el caso más raro, exactamente 40, casi nunca aparece. El `check.sh` de cada entrada de regex se encarga ahora de forzarlo. |
 

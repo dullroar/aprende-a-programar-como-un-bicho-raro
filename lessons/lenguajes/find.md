@@ -65,7 +65,7 @@ Usos legítimos: `find ... -exec ... {} +` y `-prune` son herramientas de uso di
 
 ### Ahora rómpelo tú
 
-Mira los [ejercicios](../exercises.md#b14-find-manipula-los-dados-verificado) y [B15](../exercises.md#b15-gnu-find-mueve-la-regla-de-parada-lee-el-perfil-verificado).
+Mira los [ejercicios](../exercises.md#b14-find-manipula-los-dados-verificado) y [B15](../exercises.md#b15-gnu-find-mueve-la-regla-de-parada-y-lee-el-perfil-verificado).
 
 <!-- BEGIN GENERATED program-flow:languages/find.md -->
 ## Cómo se ejecuta cada programa

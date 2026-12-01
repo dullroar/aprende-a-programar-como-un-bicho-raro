@@ -1,6 +1,6 @@
 # Por objetivo
 
-Tres objetivos sostienen todo en [¡Aprende a programar como un bicho raro!](README.md). Cada uno responde de otra forma a la pregunta "¿por qué alguien haría esto?"
+Tres objetivos sostienen todo en [¡Aprende a programar como un bicho raro!](README.md) Cada uno responde de otra forma a la pregunta "¿por qué alguien haría esto?"
 
 ## Enseña computación, no solo trucos computacionales
 

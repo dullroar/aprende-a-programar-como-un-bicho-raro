@@ -86,7 +86,7 @@ El grado de garantía de una entrada tiene una sola etiqueta: la del comportamie
 
 Cuando termines una lección, hazte esta pregunta:
 
-> ¿En qué circunstancias esta terrible idea se convertiría en una decisión de ingeniería razonable?
+> ¿En qué circunstancias esta idea terrible se volvería razonable?
 
 A veces la respuesta es "nunca, dadas las alternativas". A veces es "cuando escribes un compilador, un depurador, un intérprete o un marco de pruebas". En ocasiones es "cuando operas un mainframe en 1978". Una característica de un lenguaje no es buena ni mala en sí misma: su valor depende del problema, del entorno y de las consecuencias. `ALTER` horroriza a los programadores modernos y también cumplió propósitos reales bajo restricciones reales. Eso no significa que debamos revivirlo. Significa que debemos entender por qué funcionaba, qué costaba y qué cambió.
 
