@@ -1,6 +1,6 @@
 ---
 id: c20-file-names
-status: pending
+status: done
 depends_on: [c19-openers]
 touches:
   - "**"
@@ -23,7 +23,7 @@ gate: test -s plans/v4-es-2/records/c20-file-names.md && python3 tools/pathmap.p
 agent: claude
 claimed_by: ""
 claimed_at: ""
-evidence: ""
+evidence: "Gate command passed on 2026-12-01 (record, pathmap --check, inventory --check, E14, verify --fast, secret_guard --tracked, git diff --check). All three candidates kept: a frozen file names each path. E14 skips the generator source lessons/cs-source."
 ---
 # Spanish names for the files that a student sees
 

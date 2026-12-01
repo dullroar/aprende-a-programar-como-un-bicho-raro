@@ -539,6 +539,11 @@ def check_e13(ctx, out):
 
 def check_e14(ctx, out):
     for rel in ctx.corpus():
+        # lessons/cs-source is the generator source. Its links are written for the generated
+        # pages (lessons/informatica and lessons/guias-de-estudio), so they do not resolve here.
+        # The check covers the generated pages instead.
+        if rel.startswith("lessons/cs-source/"):
+            continue
         prose, _ = scan(ctx.read(rel))
         for n, target in _md_links(prose):
             if not _link_exists(ctx, rel, target):
