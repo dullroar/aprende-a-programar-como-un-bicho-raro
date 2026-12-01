@@ -303,46 +303,51 @@ msgid "**By mechanism**, if you want to explore an unfamiliar way of computing: 
 msgstr "**Por mecanismo**, si quieres explorar una forma poco familiar de computar: consulta [la sección de patrones](⟦DEST_0001⟧). Un lector que llega por C# puede encontrarse con la evaluación perezosa de Haskell y darse cuenta de que ambos lenguajes plantean la misma pregunta: *¿cuándo se ejecuta realmente el cálculo?* Quien llega por ⟦CODE_0002⟧, de COBOL, se encuentra con la maquinaria de reinicio de Make y los registros de expresiones regulares de CMake, que son otras formas de mantener el estado de control fuera de las variables ordinarias. Esa polinización cruzada es la idea central."
 
 #: lessons/intro.md:101
-msgctxt "s-25fdaa8c461a-0059"
+msgctxt "s-f085d0ed2045-0059"
+msgid "The book has four parts. Part I, Concepts, has chapters 1 to 10. Part II, Languages, has chapters 11 to 25. Part III, Patterns and problems, has chapters 26 and 27. Part IV, Practice, has chapters 28 and 29. This introduction, the map \"By goal\" and the opening map of each part have no chapter number. The final index has no number either."
+msgstr "El libro tiene cuatro partes. La Parte I, Conceptos, tiene los capítulos 1 a 10. La Parte II, Lenguajes, tiene los capítulos 11 a 25. La Parte III, Patrones y problemas, tiene los capítulos 26 y 27. La Parte IV, Práctica, tiene los capítulos 28 y 29. Esta introducción, el mapa \"Por objetivo\" y el mapa con que abre cada parte no tienen número de capítulo. El índice final tampoco tiene número."
+
+#: lessons/intro.md:103
+msgctxt "s-25fdaa8c461a-0060"
 msgid "Then see [goals](⟦DEST_0001⟧), what was [overcome](⟦DEST_0002⟧), what is still [blocked](⟦DEST_0003⟧) and the [exercises](⟦DEST_0004⟧)."
 msgstr "Luego consulta los [objetivos](⟦DEST_0001⟧), lo que se [superó](⟦DEST_0002⟧), lo que sigue [bloqueado](⟦DEST_0003⟧) y los [ejercicios](⟦DEST_0004⟧)."
 
-#: lessons/intro.md:103
-msgctxt "s-39751828d936-0060"
+#: lessons/intro.md:105
+msgctxt "s-39751828d936-0061"
 msgid "Three documents"
 msgstr "Tres documentos"
 
-#: lessons/intro.md:105
-msgctxt "s-6a7d80e20ab9-0061"
+#: lessons/intro.md:107
+msgctxt "s-6a7d80e20ab9-0062"
 msgid "This project has three documents. They share the same entries and the same ideas."
 msgstr "Este proyecto tiene tres documentos. Comparten las mismas entradas y las mismas ideas."
 
-#: lessons/intro.md:107
-msgctxt "s-89a2bc457638-0062"
+#: lessons/intro.md:109
+msgctxt "s-89a2bc457638-0063"
 msgid "⟦SEP_0001⟧ Document ⟦SEP_0002⟧ How to use it ⟦SEP_0003⟧"
 msgstr "⟦SEP_0001⟧ Documento ⟦SEP_0002⟧ Cómo usarlo ⟦SEP_0003⟧"
 
-#: lessons/intro.md:109
-msgctxt "s-77c6de37e122-0063"
+#: lessons/intro.md:111
+msgctxt "s-77c6de37e122-0064"
 msgid "⟦SEP_0001⟧ The book (this document) ⟦SEP_0002⟧ Read it: the ideas, the lessons and the exercises. ⟦SEP_0003⟧"
 msgstr "⟦SEP_0001⟧ El libro (este documento) ⟦SEP_0002⟧ Léelo: las ideas, las lecciones y los ejercicios. ⟦SEP_0003⟧"
 
-#: lessons/intro.md:110
-msgctxt "s-4d6e7c89e5ab-0064"
+#: lessons/intro.md:112
+msgctxt "s-4d6e7c89e5ab-0065"
 msgid "⟦SEP_0002⟧ [The study guides](⟦DEST_0001⟧) ⟦SEP_0003⟧ Work through them: one fixed trace, predictions and evidence questions for each language family and concept. ⟦SEP_0004⟧"
 msgstr "⟦SEP_0002⟧ [Las guías de estudio](⟦DEST_0001⟧) ⟦SEP_0003⟧ Trabájalas: una traza fija, predicciones y preguntas de evidencia para cada familia de lenguajes y cada concepto. ⟦SEP_0004⟧"
 
-#: lessons/intro.md:111
-msgctxt "s-9583e33c7e61-0065"
+#: lessons/intro.md:113
+msgctxt "s-9583e33c7e61-0066"
 msgid "⟦SEP_0002⟧ [The curriculum](⟦DEST_0001⟧) ⟦SEP_0003⟧ Follow it: 16 weeks that put the book and the study guides in order. ⟦SEP_0004⟧"
 msgstr "⟦SEP_0002⟧ [El programa del curso](⟦DEST_0001⟧) ⟦SEP_0003⟧ Síguelo: 16 semanas que ponen en orden el libro y las guías de estudio. ⟦SEP_0004⟧"
 
-#: lessons/intro.md:113
-msgctxt "s-a9a973a48b5a-0066"
+#: lessons/intro.md:115
+msgctxt "s-a9a973a48b5a-0067"
 msgid "A word of caution"
 msgstr "Una advertencia"
 
-#: lessons/intro.md:115
-msgctxt "s-c21333aa7c12-0067"
+#: lessons/intro.md:117
+msgctxt "s-c21333aa7c12-0068"
 msgid "This is not a production style guide. Do not try any of it at work, and do not tell the boss. These programs work with **⟦DNT_0001⟧** data and local scratch storage. Run them in the [container or sandbox](⟦DEST_0002⟧). The caution is also a lesson: these programs do on purpose what an attacker does by surprise, and the chapter [Reading an adversarial program](⟦DEST_0003⟧) teaches how to read them."
 msgstr "Esta no es una guía de estilo para producción. No pruebes nada de esto en el trabajo y no se lo digas al jefe. Estos programas funcionan con datos **⟦DNT_0001⟧** y con almacenamiento temporal local. Ejecútalos en un [contenedor o entorno aislado (*sandbox*) que limita el acceso al sistema anfitrión](⟦DEST_0002⟧). La advertencia también es una lección: estos programas hacen a propósito lo que un atacante hace por sorpresa, y el capítulo [Cómo leer un programa adversarial](⟦DEST_0003⟧) enseña a leerlos."

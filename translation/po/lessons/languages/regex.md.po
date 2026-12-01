@@ -183,9 +183,9 @@ msgid "(Plus a pulse tail.) The C host compiles it, registers one dispatcher, ca
 msgstr "(Además, un fragmento final que marca el pulso.) El anfitrión en C lo compila, registra un despachador, llama a ⟦CODE_0001⟧ una vez e imprime el archivo. La cadena de texto del *callout* es un código de operación: ⟦CODE_0002⟧, ⟦CODE_0003⟧ (devuelve 1 cuando el total pasa de 40 para que falle la rama y termine el bucle), ⟦CODE_0004⟧, ⟦CODE_0005⟧. **PCRE2 aporta la iteración, el recorrido de las categorías y el retroceso.**"
 
 #: lessons/languages/regex.md:67
-msgctxt "s-2dc3c233a676-0035"
-msgid "**The optimizer caveat is the lesson.** Callouts only mean something if the engine visits them. The program compiles with ⟦CODE_0001⟧ ([L84-86](⟦DEST_0002⟧)) and avoids the JIT, which does not support callouts. This is **implementation-permitted**, and the README did not test what the optimizer would elide with the flags removed."
-msgstr "**La salvedad sobre el optimizador es la lección.** Los *callouts* solo tienen sentido si el motor los visita. El programa se compila con ⟦CODE_0001⟧ ([L84-86](⟦DEST_0002⟧)) y evita el JIT, que no admite *callouts*. Esto es **permitido por la implementación**, y el README no probó qué omitiría el optimizador si se quitaran las banderas."
+msgctxt "s-fff8b73593e2-0035"
+msgid "**The optimizer caveat is the lesson.** Callouts only mean something if the engine visits them. The program compiles with ⟦CODE_0001⟧ ([L84-86](⟦DEST_0002⟧)) and does not use the JIT, so the interpreter runs every callout in the order of the pattern. This is **implementation-permitted**, and the README did not test what the optimizer would elide with the flags removed."
+msgstr "**La salvedad sobre el optimizador es la lección.** Los *callouts* solo tienen sentido si el motor los visita. El programa se compila con ⟦CODE_0001⟧ ([L84-86](⟦DEST_0002⟧)) y no usa el JIT, así que el intérprete ejecuta cada *callout* en el orden del patrón. Esto es **permitido por la implementación**, y el README no probó qué omitiría el optimizador si se quitaran las banderas."
 
 #: lessons/languages/regex.md:68
 msgctxt "s-ff57e0b8ffc3-0036"
@@ -358,9 +358,9 @@ msgid "Perl's ⟦CODE_0001⟧ is needed to silence the \"null iteration\" warnin
 msgstr "Se necesita ⟦CODE_0001⟧ de Perl para silenciar la advertencia \"null iteration\" (iteración nula) en un cuerpo de bucle dinámico."
 
 #: lessons/languages/regex.md:119
-msgctxt "s-d89136041705-0070"
-msgid "PCRE2 JIT does not support callouts; flags can change whether callouts fire."
-msgstr "PCRE2 JIT no admite *callouts*; las banderas pueden cambiar si se activan los *callouts*."
+msgctxt "s-e762f80c3960-0070"
+msgid "PCRE2 flags can change whether callouts fire: the optimizer can skip callout points unless you switch it off. The JIT runs callouts, but with fewer details in the callout block."
+msgstr "Las banderas de PCRE2 pueden cambiar si se activan los *callouts*: el optimizador puede saltarse los puntos de *callout* a menos que lo desactives. El JIT ejecuta los *callouts*, pero con menos detalles en el bloque del *callout*."
 
 #: lessons/languages/regex.md:120
 msgctxt "s-d28bd89d3aba-0071"

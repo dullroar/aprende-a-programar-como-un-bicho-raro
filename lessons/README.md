@@ -17,6 +17,8 @@ Empieza aquí: **[Introducción: por qué existen estas lecciones](introduccion.
 | **Guías de estudio**: trazas, predicciones y evidencia para lectores avanzados | [study-guides/](guias-de-estudio/README.md) |
 | **Programa del curso**: un curso de 16 semanas que ordena los capítulos, las guías y los ejercicios | [docs/programa-del-curso.md](../docs/programa-del-curso.md) |
 
+En el libro impreso, las páginas anteriores forman cuatro partes. Parte I, Conceptos: el mapa "Por concepto de informática" y los capítulos 1 a 10. Parte II, Lenguajes: el mapa "Por lenguaje" y los capítulos 11 a 25. Parte III, Patrones y problemas: el mapa "Por patrón de solución", "Problemas superados" (capítulo 26) y "Problemas de bloqueo" (capítulo 27). Parte IV, Práctica: "Ejercicios" (capítulo 28) y "Solucionario" (capítulo 29). La introducción y los mapas no tienen número de capítulo.
+
 Vuelve al [reto](../README.md).
 
 Para los comandos de publicación, consulta [Construcción del libro](book/README.md), [Construcción de las guías de estudio](book/README.md#compilación-de-las-guías-de-estudio) y [Construcción del programa del curso](book/README.md#compilación-del-programa-del-curso).
