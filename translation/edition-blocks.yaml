@@ -66,7 +66,7 @@
 - id: categories-english-guide-csharp
   file: lessons/study-guides/languages/csharp-linq-xaml-and-ports.md
   after: s-dc5764d5a1fd-0082
-  text: "Estas entradas imprimen las categorías en inglés."
+  text: "Esta entrada imprime las categorías en inglés."
   decision: d11-frozen-categories
   reason: The C#, LINQ and XAML entries are frozen families and print the English card categories. The trace below names the values that they yield. Decision D11 asks for one note in each guide.
 - id: categories-english-regex

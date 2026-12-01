@@ -360,7 +360,7 @@ def check_guide(rel, text, repo=None):
         for spanish, english in SPANISH_TO_ENGLISH_CATEGORIES.items():
             expected = expected.replace(f"`{spanish}`", f"{spanish} (`{english}`)")
         # keep in step with FROZEN_CATEGORY_NOTE of tools/invariants.py
-        expected = expected.replace("Aprendizaje (`Learning`).", "Aprendizaje (`Learning`). Este programa congelado imprime los nombres entre paréntesis, en inglés.", 1)
+        expected = expected.replace("Aprendizaje (`Learning`).", "Aprendizaje (`Learning`). Esta entrada imprime las categorías en inglés.", 1)
     if " ".join(first_paragraph.split()) != expected:
         add(f'"{SECTIONS[S_CHALLENGE]}" must start with the standard paragraph, including the exactly 40 rule')
     if EXACT_FORTY not in shared:

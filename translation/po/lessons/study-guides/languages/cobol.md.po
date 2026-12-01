@@ -605,7 +605,7 @@ msgstr "**Qué significa la etiqueta.** [Portabilidad, abstracción y costo](⟦
 #: lessons/study-guides/languages/cobol.md:221
 msgctxt "s-3af347d8d279-0117"
 msgid "**In the book.** The concept chapters are [What counts as a machine?](⟦DEST_0001⟧), [Control flow and continuations](⟦DEST_0002⟧), [Effects, errors and commitment](⟦DEST_0003⟧) and [Abstraction leaks and implementation dependence](⟦DEST_0004⟧). The language page is [COBOL](⟦DEST_0005⟧)."
-msgstr "**En el libro.** Los capítulos de conceptos son [¿Qué cuenta como máquina?](⟦DEST_0001⟧), [Flujo de control y continuaciones](⟦DEST_0002⟧), [Efectos, errores y confirmación](⟦DEST_0003⟧) y [Fugas de abstracción y dependencia de la implementación](⟦DEST_0004⟧). La página del lenguaje es [COBOL](⟦DEST_0005⟧)."
+msgstr "**En el libro.** Los capítulos de conceptos son [¿Qué cuenta como máquina?](⟦DEST_0001⟧), [Flujo de control y continuaciones](⟦DEST_0002⟧), [Efectos, errores y confirmación](⟦DEST_0003⟧) y [Fugas de abstracción y dependencia de la implementación](⟦DEST_0004⟧). La página del libro es [COBOL](⟦DEST_0005⟧)."
 
 #: lessons/study-guides/languages/cobol.md:223
 msgctxt "s-50944288ce61-0118"

@@ -203,4 +203,4 @@ Los lectores autodidactas pueden mantener el mismo orden y prescindir de las pon
 
 ## Alcance
 
-Este documento es un plan. No cambia el [libro](../lessons/README.md), las [guías de estudio](../lessons/guias-de-estudio/README.md), el [reto](../RETO.md), los ejercicios ni las soluciones. El código fuente y los programas de ejemplo están en el [README del repositorio](../README.md).
+Este Programa del curso es un plan. No cambia el [libro](../lessons/README.md), las [guías de estudio](../lessons/guias-de-estudio/README.md), el [reto](../RETO.md), los ejercicios ni las soluciones. El código fuente y los programas de ejemplo están en el [README del repositorio](../README.md).

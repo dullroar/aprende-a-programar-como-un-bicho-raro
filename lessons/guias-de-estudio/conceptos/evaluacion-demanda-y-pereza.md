@@ -13,7 +13,7 @@ Cuando termines, deberías poder:
 5. Predecir qué cambia cuando se mueve el punto donde hay que forzar un valor respecto a la vida útil de un recurso.
 6. Etiquetar afirmaciones como garantizado, permitido por la implementación o aprovechado por accidente.
 
-**Límites del alcance.** La guía compara las entradas con hechos comprobados en las guías de lenguaje. No enseña mónadas, teoría de categorías ni los sistemas de tipos que intervienen. Su capítulo de origen es [Evaluación y demanda](../../informatica/04-evaluacion-y-demanda.md). Para los eventos, un pariente de estilo *push*, consulta [Eventos, retrollamadas y control reactivo](eventos-retrollamadas-y-control-reactivo.md).
+**Límites del alcance.** La guía compara las entradas con hechos comprobados en las guías de lenguaje. No enseña mónadas, teoría de categorías ni los sistemas de tipos que intervienen. Su capítulo de origen es [Evaluación y demanda](../../informatica/04-evaluacion-y-demanda.md). Para los eventos, un pariente de estilo *push*, consulta [Guía de estudio de eventos, retrollamadas y control reactivo](eventos-retrollamadas-y-control-reactivo.md).
 
 ## Antes de empezar
 
@@ -145,7 +145,7 @@ Las tres estrategias que no son de evaluación inmediata fallan de forma distint
 - **Guías de lenguaje.** [Haskell](../lenguajes/haskell.md), [C#, LINQ, XAML y adaptaciones](../lenguajes/csharp-linq-xaml-y-adaptaciones.md), [JavaScript](../lenguajes/javascript.md), [APL](../lenguajes/apl.md), [Common Lisp](../lenguajes/common-lisp.md), [m4](../lenguajes/m4.md) y [Make y CMake](../lenguajes/make-y-cmake.md) trazan cada una una de estas estrategias.
 - **Estado.** [Estado y control más allá de las variables](estado-y-control-mas-alla-de-las-variables.md) pregunta dónde se guarda el paso siguiente. La demanda es una respuesta: una dependencia de datos.
 - **Confirmación.** [Efectos, errores y confirmación](efectos-errores-y-confirmacion.md) pregunta qué efectos sobreviven.
-- **Eventos.** [Eventos, retrollamadas y control reactivo](eventos-retrollamadas-y-control-reactivo.md) es la versión *push* de esta pregunta.
+- **Eventos.** [Guía de estudio de eventos, retrollamadas y control reactivo](eventos-retrollamadas-y-control-reactivo.md) es la versión *push* de esta pregunta.
 - **En el libro.** [Estrategias de evaluación](../../informatica/04-evaluacion-y-demanda.md#estrategias-de-evaluación), [Evaluación perezosa](../../informatica/04-evaluacion-y-demanda.md#evaluación-perezosa), [Ejecución diferida](../../informatica/04-evaluacion-y-demanda.md#ejecución-diferida), [Evaluación de cortocircuito](../../informatica/04-evaluacion-y-demanda.md#evaluación-de-cortocircuito) y [Transparencia referencial](../../informatica/04-evaluacion-y-demanda.md#transparencia-referencial).
 
 ## Autoevaluación

@@ -45,5 +45,7 @@
   "What commits effects?": "¿Qué confirma los efectos?",
   "What evidence proves the claim?": "¿Qué evidencia respalda la afirmación?",
   "# the stop rule": "# la regla de parada",
-  "# the final state: 41+ tally marks": "# el estado final: 41+ marcas de conteo"
+  "# the final state: 41+ tally marks": "# el estado final: 41+ marcas de conteo",
+  "after step 1 (categories are addresses):": "después del paso 1 (las categorías son direcciones):",
+  "after step 2 (hours as rewrite rules):": "después del paso 2 (las horas como reglas de reescritura):"
 }

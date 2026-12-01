@@ -47,7 +47,7 @@ msgstr ""
 #: lessons/study-guides/languages/regex-engines-and-sed.md:16
 msgctxt "s-aab1439bf7ab-0005"
 msgid "**Scope limits.** You need to know what a capture group, a greedy quantifier and alternation are. The guide does not teach regex syntax from scratch, the SQL or the terminal \"pulse\" animation. It covers Perl 5, PCRE2 10.x, pcre2grep with callout scripts, .NET 10 and GNU sed. For the theory, see [Regular expressions](⟦DEST_0001⟧) and [Backtracking](⟦DEST_0002⟧) in the book. The language page is [Regular expressions: five engines](⟦DEST_0003⟧)."
-msgstr "**Límites del alcance.** Necesitas saber qué son un grupo de captura, un cuantificador voraz y una alternancia. La guía no enseña desde cero la sintaxis de las expresiones regulares, el SQL ni la animación de \"pulso\" en la terminal. Cubre Perl 5, PCRE2 10.x, pcre2grep con scripts de *callout*, .NET 10 y GNU sed. Para la teoría, consulta [Expresiones regulares](⟦DEST_0001⟧) y [Retroceso](⟦DEST_0002⟧) en el libro. La página del lenguaje es [Expresiones regulares: cinco motores](⟦DEST_0003⟧)."
+msgstr "**Límites del alcance.** Necesitas saber qué son un grupo de captura, un cuantificador voraz y una alternancia. La guía no enseña desde cero la sintaxis de las expresiones regulares, el SQL ni la animación de \"pulso\" en la terminal. Cubre Perl 5, PCRE2 10.x, pcre2grep con scripts de *callout*, .NET 10 y GNU sed. Para la teoría, consulta [Expresiones regulares](⟦DEST_0001⟧) y [Retroceso](⟦DEST_0002⟧) en el libro. La página del libro es [Expresiones regulares: cinco motores, cinco personalidades](⟦DEST_0003⟧)."
 
 #: lessons/study-guides/languages/regex-engines-and-sed.md:18
 msgctxt "s-d5bfdd7d989d-0006"
@@ -757,7 +757,7 @@ msgstr "**La autoridad viene del comando, no de los datos.** [tar](⟦DEST_0001�
 #: lessons/study-guides/languages/regex-engines-and-sed.md:258
 msgctxt "s-d36dbeccda39-0147"
 msgid "**In the book.** [Regular expressions: five engines](⟦DEST_0001⟧), [Regular expressions](⟦DEST_0002⟧), [Backtracking](⟦DEST_0003⟧), [The cut](⟦DEST_0004⟧) and [Markov algorithms](⟦DEST_0005⟧)."
-msgstr "**En el libro.** [Expresiones regulares: cinco motores](⟦DEST_0001⟧), [Expresiones regulares](⟦DEST_0002⟧), [Retroceso](⟦DEST_0003⟧), [El corte](⟦DEST_0004⟧) y [Algoritmos de Markov](⟦DEST_0005⟧)."
+msgstr "**En el libro.** [Expresiones regulares: cinco motores, cinco personalidades](⟦DEST_0001⟧), [Expresiones regulares](⟦DEST_0002⟧), [Retroceso](⟦DEST_0003⟧), [El corte](⟦DEST_0004⟧) y [Algoritmos de Markov](⟦DEST_0005⟧)."
 
 #: lessons/study-guides/languages/regex-engines-and-sed.md:260
 msgctxt "s-50944288ce61-0148"

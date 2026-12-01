@@ -47,7 +47,7 @@ msgstr ""
 #: lessons/study-guides/concepts/state-and-control-beyond-variables.md:16
 msgctxt "s-0df4b1fffa4b-0005"
 msgid "**Scope limits.** The guide uses facts verified in the language guides and does not repeat their traces. It does not cover concurrency or the event loop (see [Events, callbacks and reactive control](⟦DEST_0001⟧)). Its source chapters are [What counts as a machine?](⟦DEST_0002⟧), [Control flow and continuations](⟦DEST_0003⟧) and [State beyond variables](⟦DEST_0004⟧). ⟦CODE_0005⟧ and AWK are cited here rather than given their own guide."
-msgstr "**Límites del alcance.** Esta guía usa hechos verificados en las guías de lenguaje y no repite sus trazas. No trata la concurrencia ni el bucle de eventos (consulta [Eventos, retrollamadas y control reactivo](⟦DEST_0001⟧)). Sus capítulos de origen son [¿Qué cuenta como máquina?](⟦DEST_0002⟧), [Flujo de control y continuaciones](⟦DEST_0003⟧) y [Estado más allá de las variables](⟦DEST_0004⟧). ⟦CODE_0005⟧ y AWK se citan aquí en lugar de tener su propia guía."
+msgstr "**Límites del alcance.** Esta guía usa hechos verificados en las guías de lenguaje y no repite sus trazas. No trata la concurrencia ni el bucle de eventos (consulta [Guía de estudio de eventos, retrollamadas y control reactivo](⟦DEST_0001⟧)). Sus capítulos de origen son [¿Qué cuenta como máquina?](⟦DEST_0002⟧), [Flujo de control y continuaciones](⟦DEST_0003⟧) y [Estado más allá de las variables](⟦DEST_0004⟧). ⟦CODE_0005⟧ y AWK se citan aquí en lugar de tener su propia guía."
 
 #: lessons/study-guides/concepts/state-and-control-beyond-variables.md:18
 msgctxt "s-d5bfdd7d989d-0006"
@@ -487,7 +487,7 @@ msgstr "**Demanda y pereza.** [Evaluación, demanda y pereza](⟦DEST_0001⟧) p
 #: lessons/study-guides/concepts/state-and-control-beyond-variables.md:149
 msgctxt "s-07d908ea1cf1-0093"
 msgid "**Events.** [Events, callbacks and reactive control](⟦DEST_0001⟧) asks who owns the next turn."
-msgstr "**Eventos.** [Eventos, retrollamadas y control reactivo](⟦DEST_0001⟧) pregunta quién es dueño del turno siguiente."
+msgstr "**Eventos.** [Guía de estudio de eventos, retrollamadas y control reactivo](⟦DEST_0001⟧) pregunta quién es dueño del turno siguiente."
 
 #: lessons/study-guides/concepts/state-and-control-beyond-variables.md:150
 msgctxt "s-5a3756a43cfb-0094"

@@ -1,6 +1,6 @@
 ---
 id: c01-polish
-status: pending
+status: done
 depends_on: [a01-outline-es]
 touches:
   - lessons/**
@@ -24,9 +24,9 @@ touches:
 lane: none
 gate: test -s plans/bow-es/records/c01-polish.md && grep -q '^open-medium: 0$' plans/bow-es/records/c01-polish.md && python3 -I tools/edition_checks.py && python3 -I tools/humor_register.py --check && python3 -I tools/lock_code.py --verify && python3 tools/pathmap.py --check && python3 scripts/build_indexes.py --check && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: claude sonnet
+claimed_at: "2026-12-01T19:42:43Z"
+evidence: gate passed 2026-12-01 (driver-verified)
 ---
 # Correct the last findings of the fourth page check
 

@@ -835,7 +835,7 @@ msgid ""
 "4. Open the tape of the last run (⟦CODE_0007⟧ counts the bytes that are not zero). What is in it, and does the content matter?"
 msgstr ""
 "**Predice** y luego ejecuta: ⟦CODE_0001⟧ y después ⟦CODE_0002⟧. Mira el estado de salida de cada una (⟦CODE_0003⟧).\n"
-"2. **Predice** cuántos *ticks* obtienes con ⟦CODE_0004⟧ y con ⟦CODE_0005⟧. Luego ejecuta ambos.\n"
+"2. **Predice** cuántos *tics* obtienes con ⟦CODE_0004⟧ y con ⟦CODE_0005⟧. Luego ejecuta ambos.\n"
 "3. **Predice** la salida de ⟦CODE_0006⟧. ¿Cuántos registros escribe tar?\n"
 "4. Abre la cinta de la última ejecución (⟦CODE_0007⟧ cuenta los bytes que no son cero). ¿Qué hay en ella y importa el contenido?"
 
@@ -847,17 +847,17 @@ msgstr "Criterios de aceptación:"
 #: lessons/exercises.md:306
 msgctxt "s-c98d4c84b5f6-0145"
 msgid "Step 1: with 45 ticks the third card is not finished, so you see two cards, the message ⟦CODE_0001⟧ and exit status 3. With 46 ticks the run ends with three cards and exit status 0."
-msgstr "Paso 1: con 45 ticks la tercera tarjeta no termina, así que ves dos tarjetas, el mensaje ⟦CODE_0001⟧ y el estado de salida 3. Con 46 ticks la ejecución termina con tres tarjetas y estado de salida 0."
+msgstr "Paso 1: con 45 tics la tercera tarjeta no termina, así que ves dos tarjetas, el mensaje ⟦CODE_0001⟧ y el estado de salida 3. Con 46 tics la ejecución termina con tres tarjetas y estado de salida 0."
 
 #: lessons/exercises.md:307
 msgctxt "s-8f84e2c736c6-0146"
 msgid "Step 2: with ⟦CODE_0001⟧ the callback runs once per two records. 92 records give 46 ticks, so the run finishes. 91 records give 45 ticks, so it stalls. The last ⟦CODE_0002⟧ in the finished run is 92, which is the number of records, and the machine counted 46 calls."
-msgstr "Paso 2: con ⟦CODE_0001⟧ la retrollamada (*callback*) se ejecuta una vez por cada dos registros. Una retrollamada es una función que el código llama cuando le toca. 92 registros dan 46 ticks, así que la ejecución termina. 91 registros dan 45 ticks, así que se atasca. El último ⟦CODE_0002⟧ en la ejecución terminada es 92, que es el número de registros; la máquina contó 46 llamadas."
+msgstr "Paso 2: con ⟦CODE_0001⟧ la retrollamada (*callback*) se ejecuta una vez por cada dos registros. Una retrollamada es una función que el código llama cuando le toca. 92 registros dan 46 tics, así que la ejecución termina. 91 registros dan 45 tics, así que se atasca. El último ⟦CODE_0002⟧ en la ejecución terminada es 92, que es el número de registros; la máquina contó 46 llamadas."
 
 #: lessons/exercises.md:308
 msgctxt "s-6a10e08df29c-0147"
 msgid "Step 3: ⟦CODE_0001⟧ makes a record four blocks. 260 blocks make 65 records and 65 ticks. The run finishes with the same three cards, and 19 ticks are idle."
-msgstr "Paso 3: ⟦CODE_0001⟧ hace que un registro ocupe cuatro bloques. 260 bloques forman 65 registros y 65 ticks. La ejecución termina con las mismas tres tarjetas y hay 19 ticks inactivos."
+msgstr "Paso 3: ⟦CODE_0001⟧ hace que un registro ocupe cuatro bloques. 260 bloques forman 65 registros y 65 ticks. La ejecución termina con las mismas tres tarjetas y hay 19 tics inactivos."
 
 #: lessons/exercises.md:309
 msgctxt "s-5365a93db466-0148"
@@ -1400,7 +1400,7 @@ msgstr "F2. Trojan Source: oculta un carácter y luego encuéntralo (verificado)
 #: lessons/exercises.md:539
 msgctxt "s-8ab8a1c033d1-0246"
 msgid "**Lesson:** [Trojan Source](⟦DEST_0001⟧). **Entry:** none. No entry in this repository may contain an invisible character, so you make the file yourself, in a scratch folder, and you never commit it. The claim to prove is the one in [⟦CODE_0002⟧](⟦DEST_0003⟧): \"no invisible or direction-changing Unicode characters. APL glyphs and other visible Unicode are fine.\""
-msgstr "**Lección:** [Trojan Source](⟦DEST_0001⟧). **Entrada:** ninguna. Ninguna entrada de este repositorio puede contener un carácter invisible, así que creas el archivo tú mismo en una carpeta temporal y nunca lo subes con *commit*. La afirmación que debes probar es la de [⟦CODE_0002⟧](⟦DEST_0003⟧): \"no invisible or direction-changing Unicode characters. APL glyphs and other visible Unicode are fine.\""
+msgstr "**Lección:** [Trojan Source](⟦DEST_0001⟧). **Entrada:** ninguna. Ninguna entrada de este repositorio puede contener un carácter invisible, así que creas el archivo tú mismo en una carpeta temporal y nunca lo subes con *commit*. La afirmación que debes probar es la de [⟦CODE_0002⟧](⟦DEST_0003⟧): \"sin caracteres Unicode invisibles ni que cambien la dirección del texto. Los glifos de APL y otros caracteres Unicode visibles están permitidos.\""
 
 #: lessons/exercises.md:541
 msgctxt "s-189bbcb5c2bb-0247"
