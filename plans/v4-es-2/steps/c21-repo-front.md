@@ -22,9 +22,9 @@ lane: none
 gate: test -s plans/v4-es-2/records/c21-repo-front.md && grep -q 'edition_checks' scripts/verify_fast.sh && python3 -I tools/edition_checks.py && python3 scripts/build_indexes.py --check && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
 tier: light
-claimed_by: ""
-claimed_at: ""
-evidence: "Gate command of this step: edition_checks E01-E14 exit 0, build_indexes --check ok, verify.py --fast ok (25 checks), secret_guard --tracked ok, git diff --check ok. 2026-12-01. Record: plans/v4-es-2/records/c21-repo-front.md"
+claimed_by: claude sonnet
+claimed_at: "2026-12-01T14:58:27Z"
+evidence: gate passed 2026-12-01 (driver-verified)
 ---
 # Move the translation scaffolding out of the root, and add the edition checks to the fast gate
 
