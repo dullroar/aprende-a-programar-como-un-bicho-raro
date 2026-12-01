@@ -1,6 +1,6 @@
 ---
 id: b02-page-check
-status: pending
+status: done
 depends_on: [c02-polish-2]
 touches:
   - plans/bow-es/records/b02-page-check.md
@@ -8,9 +8,9 @@ touches:
 lane: none
 gate: test -s plans/bow-es/records/b02-page-check.md && grep -q '^result: pass$' plans/bow-es/records/b02-page-check.md
 agent: operator
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: operator
+claimed_at: "2026-12-01T21:04:29Z"
+evidence: gate passed 2026-12-01 (operator step, driver-verified)
 ---
 # Operator: a reader with the PDF tools looks at the pages
 
