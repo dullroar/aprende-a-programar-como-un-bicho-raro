@@ -274,7 +274,7 @@ msgstr "Dos tipos de \"luego\""
 #: src/javascript-events/README.md:120
 msgctxt "s-c81095c1aae6-0052"
 msgid "The Node.js documentation says the same in two places: [⟦CODE_0001⟧](⟦DEST_0002⟧) for ⟦CODE_0003⟧, and the guide to the [event loop, timers and ⟦CODE_0004⟧](⟦DEST_0005⟧) for ⟦CODE_0006⟧."
-msgstr "La documentación de Node.js dice lo mismo en dos lugares: [⟦CODE_0001⟧](⟦DEST_0002⟧) para ⟦CODE_0003⟧ y la guía sobre el [bucle de eventos, los temporizadores y ⟦CODE_0004⟧](⟦DEST_0005⟧) para ⟦CODE_0006⟧."
+msgstr "La documentación de Node.js (en inglés) dice lo mismo en dos lugares: [⟦CODE_0001⟧](⟦DEST_0002⟧) para ⟦CODE_0003⟧ y la guía sobre el [bucle de eventos, los temporizadores y ⟦CODE_0004⟧](⟦DEST_0005⟧) para ⟦CODE_0006⟧."
 
 #: src/javascript-events/README.md:122
 msgctxt "s-3005680d4c70-0053"

@@ -21,4 +21,4 @@ El estado es un solo número pequeño. Quien llama solo aprende qué rama tomar,
 
 **Lee más:**
 
-- [Estado de salida](https://en.wikipedia.org/wiki/Exit_status) (Wikipedia)
+- [Estado de salida](https://es.wikipedia.org/wiki/Estado_de_salida) (Wikipedia)

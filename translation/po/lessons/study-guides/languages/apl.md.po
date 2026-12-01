@@ -583,7 +583,7 @@ msgstr "[APL (lenguaje de programación)](⟦DEST_0001⟧)) (Wikipedia): la hist
 #: lessons/study-guides/languages/apl.md:211
 msgctxt "s-f942b38a6bcd-0111"
 msgid "[Array programming](⟦DEST_0001⟧) (Wikipedia): why whole-array operations replace loops, and what that does to the cost of unused work."
-msgstr "[Programación con arreglos](⟦DEST_0001⟧) (Wikipedia): por qué las operaciones sobre arreglos completos reemplazan los bucles y qué efecto tiene eso en el costo del trabajo que no se usa."
+msgstr "[Programación con arreglos](⟦DEST_0001⟧) (Wikipedia, en inglés): por qué las operaciones sobre arreglos completos reemplazan los bucles y cómo afecta eso al costo del trabajo que no se usa."
 
 #: lessons/study-guides/languages/apl.md:212
 msgctxt "s-2f3844e27424-0112"
@@ -593,4 +593,4 @@ msgstr "[Homoiconicidad](⟦DEST_0001⟧) (Wikipedia): el código como datos. AP
 #: lessons/study-guides/languages/apl.md:213
 msgctxt "s-9011313a440a-0113"
 msgid "[GNU APL](⟦DEST_0001⟧) (GNU Project): the interpreter these entries use, and the source of its ⟦CODE_0002⟧ extension."
-msgstr "[GNU APL](⟦DEST_0001⟧) (Proyecto GNU): el intérprete que usan estas entradas y la fuente de su extensión ⟦CODE_0002⟧."
+msgstr "[GNU APL](⟦DEST_0001⟧) (Proyecto GNU, en inglés): el intérprete que usan estas entradas y la fuente de su extensión ⟦CODE_0002⟧."

@@ -174,7 +174,7 @@ msgstr "[Evaluación perezosa](⟦DEST_0001⟧) (Wikipedia)"
 #: lessons/cs-source/concepts/lazy-evaluation.md:34
 msgctxt "s-fbfd1d3ec133-0023"
 msgid "[Thunk](⟦DEST_0001⟧) (Wikipedia)"
-msgstr "[Thunk](⟦DEST_0001⟧) (Wikipedia)"
+msgstr "[Thunk](⟦DEST_0001⟧) (Wikipedia, en inglés)"
 
 #: lessons/cs-source/concepts/lazy-evaluation.md:35
 msgctxt "s-2c889b358308-0024"

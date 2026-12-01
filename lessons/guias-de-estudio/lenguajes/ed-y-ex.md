@@ -230,7 +230,7 @@ Responde cada pregunta con tus propias palabras antes de leer el texto en cursiv
 
 ## Lecturas adicionales
 
-- [ed (editor de texto)](https://en.wikipedia.org/wiki/Ed_(text_editor)) (Wikipedia): el editor de líneas, su historia y por qué `g/re/p` pasó a ser `grep`.
-- [Ex (editor de texto)](https://en.wikipedia.org/wiki/Ex_(text_editor)) (Wikipedia): el editor de líneas que hay bajo `vi`.
-- [Algoritmo de Markov](https://en.wikipedia.org/wiki/Markov_algorithm) (Wikipedia): el modelo que hay detrás de reescribir marcas para sumar.
+- [ed (editor de texto)](https://es.wikipedia.org/wiki/Ed_(Unix)) (Wikipedia): el editor de líneas, su historia y por qué `g/re/p` pasó a ser `grep`.
+- [Ex (editor de texto)](https://es.wikipedia.org/wiki/Ex_(editor_de_texto)) (Wikipedia): el editor de líneas que hay bajo `vi`.
+- [Algoritmo de Markov](https://en.wikipedia.org/wiki/Markov_algorithm) (Wikipedia, en inglés): el modelo que hay detrás de reescribir marcas para sumar.
 - [Cómputo frente a orquestación](../../informatica/02-que-cuenta-como-maquina.md#cálculo-frente-a-orquestación) (este libro): dónde cae la línea entre el editor y el lanzador.

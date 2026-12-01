@@ -143,7 +143,7 @@ msgstr "**Lee más:**"
 #: lessons/cs-source/concepts/array-programming.md:25
 msgctxt "s-405391623e62-0017"
 msgid "[Array programming](⟦DEST_0001⟧) (Wikipedia)"
-msgstr "[Programación con arreglos](⟦DEST_0001⟧) (Wikipedia)"
+msgstr "[Programación con arreglos](⟦DEST_0001⟧) (Wikipedia, en inglés)"
 
 #: lessons/cs-source/concepts/array-programming.md:26
 msgctxt "s-860007b0cbb2-0018"

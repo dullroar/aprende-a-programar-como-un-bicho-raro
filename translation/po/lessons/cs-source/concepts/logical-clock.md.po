@@ -40,7 +40,7 @@ msgstr "**Lee más:**"
 #: lessons/cs-source/concepts/logical-clock.md:15
 msgctxt "s-ad289340572d-0006"
 msgid "[Logical clock](⟦DEST_0001⟧) (Wikipedia)"
-msgstr "[Reloj lógico](⟦DEST_0001⟧) (Wikipedia)"
+msgstr "[Reloj lógico](⟦DEST_0001⟧) (Wikipedia, en inglés)"
 
 #: lessons/cs-source/concepts/logical-clock.md:16
 msgctxt "s-111ba70e9a2a-0007"

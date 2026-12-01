@@ -226,5 +226,5 @@ Responde cada pregunta con tus propias palabras antes de leer el texto en cursiv
 
 - [Casos de estudio comparados](../../informatica/09-casos-de-estudio-comparativos.md) (este libro): las tablas de papeles y la tabla de todas las entradas de un vistazo.
 - [Patrones de solución](../../patrones.md) (este libro): mecanismos agrupados entre lenguajes.
-- [Completitud de Turing](https://en.wikipedia.org/wiki/Turing_completeness) (Wikipedia): qué significa "puede expresar cualquier cómputo" y por qué muchos sistemas insólitos califican.
-- [Sistema de transiciones](https://en.wikipedia.org/wiki/Transition_system) (Wikipedia): la lectura formal de "estado más paso permitido".
+- [Completitud de Turing](https://es.wikipedia.org/wiki/Turing_completo) (Wikipedia): qué significa "puede expresar cualquier cómputo" y por qué muchos sistemas insólitos califican.
+- [Sistema de transiciones](https://en.wikipedia.org/wiki/Transition_system) (Wikipedia, en inglés): la lectura formal de "estado más paso permitido".

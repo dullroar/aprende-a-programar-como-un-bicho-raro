@@ -45,14 +45,14 @@ msgstr "**Lee más:**"
 #: lessons/cs-source/concepts/event-loop.md:17
 msgctxt "s-29e762e50631-0007"
 msgid "[Event loop](⟦DEST_0001⟧) (Wikipedia)"
-msgstr "[Bucle de eventos](⟦DEST_0001⟧) (Wikipedia)"
+msgstr "[Bucle de eventos](⟦DEST_0001⟧) (Wikipedia, en inglés)"
 
 #: lessons/cs-source/concepts/event-loop.md:18
 msgctxt "s-41625fa0909e-0008"
 msgid "[The event loop](⟦DEST_0001⟧) (MDN)"
-msgstr "[El bucle de eventos](⟦DEST_0001⟧) (MDN)"
+msgstr "[El bucle de eventos](⟦DEST_0001⟧) (MDN, en inglés)"
 
 #: lessons/cs-source/concepts/event-loop.md:19
 msgctxt "s-2f677e74f145-0009"
 msgid "[The Node.js event loop, timers and process.nextTick()](⟦DEST_0001⟧) (Node.js documentation)"
-msgstr "[El bucle de eventos de Node.js, los temporizadores y process.nextTick()](⟦DEST_0001⟧) (documentación de Node.js)"
+msgstr "[El bucle de eventos de Node.js, los temporizadores y process.nextTick()](⟦DEST_0001⟧) (documentación de Node.js, en inglés)"

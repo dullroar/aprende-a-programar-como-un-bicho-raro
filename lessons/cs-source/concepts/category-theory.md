@@ -35,7 +35,7 @@ Este libro usa las ideas donde una entrada les da algo concreto a lo que aferrar
 
 **Lee más:**
 
-- [Teoría de categorías](https://en.wikipedia.org/wiki/Category_theory) (Wikipedia)
-- [Categoría (matemáticas)](https://en.wikipedia.org/wiki/Category_(mathematics)) (Wikipedia)
-- [Composición de funciones](https://en.wikipedia.org/wiki/Function_composition) (Wikipedia)
-- [Isomorfismo](https://en.wikipedia.org/wiki/Isomorphism) (Wikipedia)
+- [Teoría de categorías](https://es.wikipedia.org/wiki/Teor%C3%ADa_de_categor%C3%ADas) (Wikipedia)
+- [Categoría (matemáticas)](https://es.wikipedia.org/wiki/Categor%C3%ADa_(matem%C3%A1ticas)) (Wikipedia)
+- [Composición de funciones](https://es.wikipedia.org/wiki/Funci%C3%B3n_compuesta) (Wikipedia)
+- [Isomorfismo](https://es.wikipedia.org/wiki/Isomorfismo) (Wikipedia)

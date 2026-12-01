@@ -653,12 +653,12 @@ msgstr "[CMake](⟦DEST_0001⟧) (Wikipedia): una orientación general. El manua
 #: lessons/study-guides/languages/make-and-cmake.md:226
 msgctxt "s-0c5c99225ec2-0125"
 msgid "[Remaking Makefiles](⟦DEST_0001⟧) (GNU Make manual): the official statement that Make re-executes itself after it remakes an included makefile. Everything in the Make entry rests on it."
-msgstr "[Remaking Makefiles](⟦DEST_0001⟧) (manual de GNU Make): la declaración oficial de que Make se vuelve a ejecutar tras rehacer un makefile incluido. Todo lo de la entrada de Make descansa en ella."
+msgstr "[Remaking Makefiles](⟦DEST_0001⟧) (manual de GNU Make, en inglés): la declaración oficial de que Make se vuelve a ejecutar tras rehacer un makefile incluido. Todo lo de la entrada de Make descansa en ella."
 
 #: lessons/study-guides/languages/make-and-cmake.md:227
 msgctxt "s-bb9ce1cf6b35-0126"
 msgid "[Reproducible builds](⟦DEST_0001⟧) (Wikipedia): why a build that reads the clock needs an override like ⟦CODE_0002⟧."
-msgstr "[Compilaciones reproducibles](⟦DEST_0001⟧) (Wikipedia): por qué una compilación que lee el reloj necesita una anulación como ⟦CODE_0002⟧."
+msgstr "[Compilaciones reproducibles](⟦DEST_0001⟧) (Wikipedia, en inglés): por qué una compilación que lee el reloj necesita una anulación como ⟦CODE_0002⟧."
 
 #: lessons/study-guides/languages/make-and-cmake.md:228
 msgctxt "s-9c80024e1266-0127"

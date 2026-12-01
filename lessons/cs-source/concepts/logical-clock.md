@@ -12,5 +12,5 @@ En [[entry:tar-gnu-weird]], un punto de control de tar equivale a una hora de tr
 
 **Lee más:**
 
-- [Reloj lógico](https://en.wikipedia.org/wiki/Logical_clock) (Wikipedia)
-- [Marca de tiempo de Lamport](https://en.wikipedia.org/wiki/Lamport_timestamp) (Wikipedia)
+- [Reloj lógico](https://en.wikipedia.org/wiki/Logical_clock) (Wikipedia, en inglés)
+- [Marca de tiempo de Lamport](https://es.wikipedia.org/wiki/Tiempos_l%C3%B3gicos_de_Lamport) (Wikipedia)

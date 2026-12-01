@@ -10,6 +10,6 @@ ReDoS (denegación de servicio mediante expresiones regulares) es un ataque que 
 
 **Lee más:**
 
-- [Denegación de servicio mediante una expresión regular](https://en.wikipedia.org/wiki/Regular_expression_denial_of_service) (Wikipedia)
-- [Ataque de complejidad algorítmica](https://en.wikipedia.org/wiki/Algorithmic_complexity_attack) (Wikipedia)
-- [Denegación de servicio mediante una expresión regular: ReDoS](https://owasp.org/www-community/attacks/Regular_expression_Denial_of_Service_-_ReDoS) (OWASP)
+- [Denegación de servicio mediante una expresión regular](https://es.wikipedia.org/wiki/ReDoS) (Wikipedia)
+- [Ataque de complejidad algorítmica](https://es.wikipedia.org/wiki/Ataque_de_complejidad_algor%C3%ADtmica) (Wikipedia)
+- [Denegación de servicio mediante una expresión regular: ReDoS](https://owasp.org/www-community/attacks/Regular_expression_Denial_of_Service_-_ReDoS) (OWASP, en inglés)

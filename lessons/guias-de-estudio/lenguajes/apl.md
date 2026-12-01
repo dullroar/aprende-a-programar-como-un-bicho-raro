@@ -207,7 +207,7 @@ Responde cada pregunta con tus propias palabras antes de leer el texto en cursiv
 
 ## Lecturas adicionales
 
-- [APL (lenguaje de programación)](https://en.wikipedia.org/wiki/APL_(programming_language)) (Wikipedia): la historia de la notación de arreglos y del conjunto de glifos.
-- [Programación con arreglos](https://en.wikipedia.org/wiki/Array_programming) (Wikipedia): por qué las operaciones sobre arreglos completos reemplazan los bucles y qué efecto tiene eso en el costo del trabajo que no se usa.
-- [Homoiconicidad](https://en.wikipedia.org/wiki/Homoiconicity) (Wikipedia): el código como datos. APL no es homoicónico en el sentido de Lisp. `⎕CR` y `⎕FX` dan una vía de texto al mismo efecto.
-- [GNU APL](https://www.gnu.org/software/apl/) (Proyecto GNU): el intérprete que usan estas entradas y la fuente de su extensión `⎕FIO`.
+- [APL (lenguaje de programación)](https://es.wikipedia.org/wiki/APL) (Wikipedia): la historia de la notación de arreglos y del conjunto de glifos.
+- [Programación con arreglos](https://en.wikipedia.org/wiki/Array_programming) (Wikipedia, en inglés): por qué las operaciones sobre arreglos completos reemplazan los bucles y cómo afecta eso al costo del trabajo que no se usa.
+- [Homoiconicidad](https://es.wikipedia.org/wiki/Homoiconicidad) (Wikipedia): el código como datos. APL no es homoicónico en el sentido de Lisp. `⎕CR` y `⎕FX` dan una vía de texto al mismo efecto.
+- [GNU APL](https://www.gnu.org/software/apl/) (Proyecto GNU, en inglés): el intérprete que usan estas entradas y la fuente de su extensión `⎕FIO`.

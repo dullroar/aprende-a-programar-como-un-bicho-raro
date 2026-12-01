@@ -540,7 +540,7 @@ msgstr "Lecturas adicionales"
 #: lessons/study-guides/concepts/evaluation-demand-and-laziness.md:162
 msgctxt "s-d617b7a252ea-0102"
 msgid "[Evaluation strategy](⟦DEST_0001⟧) (Wikipedia): call-by-value, call-by-name and call-by-need."
-msgstr "[Estrategia de evaluación](⟦DEST_0001⟧) (Wikipedia): llamada por valor, llamada por nombre y llamada por necesidad."
+msgstr "[Estrategia de evaluación](⟦DEST_0001⟧) (Wikipedia, en inglés): llamada por valor, llamada por nombre y llamada por necesidad."
 
 #: lessons/study-guides/concepts/evaluation-demand-and-laziness.md:163
 msgctxt "s-b82c6554cbbf-0103"

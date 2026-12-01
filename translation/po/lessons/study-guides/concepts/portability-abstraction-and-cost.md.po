@@ -505,14 +505,14 @@ msgstr "[Comportamiento indefinido](⟦DEST_0001⟧) (Wikipedia): el caso más f
 #: lessons/study-guides/concepts/portability-abstraction-and-cost.md:155
 msgctxt "s-9f2ddb2027c5-0095"
 msgid "[Hyrum's law](⟦DEST_0001⟧) (Wikipedia): why observable behavior becomes a contract."
-msgstr "[Ley de Hyrum](⟦DEST_0001⟧) (Wikipedia): por qué el comportamiento observable se vuelve un contrato."
+msgstr "[Ley de Hyrum](⟦DEST_0001⟧) (Wikipedia, en inglés): por qué el comportamiento observable se vuelve un contrato."
 
 #: lessons/study-guides/concepts/portability-abstraction-and-cost.md:156
 msgctxt "s-a7368fab1842-0096"
 msgid "[Reproducible builds](⟦DEST_0001⟧) (Wikipedia): what a fixed input can prove."
-msgstr "[Compilaciones reproducibles](⟦DEST_0001⟧) (Wikipedia): qué puede demostrar una entrada fija."
+msgstr "[Compilaciones reproducibles](⟦DEST_0001⟧) (Wikipedia, en inglés): qué puede demostrar una entrada fija."
 
 #: lessons/study-guides/concepts/portability-abstraction-and-cost.md:157
 msgctxt "s-7d051c8e45c8-0097"
 msgid "[Regular expression denial of service](⟦DEST_0001⟧) (OWASP): how a cliff becomes an attack."
-msgstr "[Denegación de servicio mediante expresiones regulares](⟦DEST_0001⟧) (OWASP): cómo un precipicio se vuelve un ataque."
+msgstr "[Denegación de servicio mediante expresiones regulares](⟦DEST_0001⟧) (OWASP, en inglés): cómo un precipicio se vuelve un ataque."

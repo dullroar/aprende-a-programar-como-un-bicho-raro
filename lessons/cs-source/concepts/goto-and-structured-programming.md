@@ -10,6 +10,6 @@ order: 20
 
 **Lee más:**
 
-- [Goto](https://en.wikipedia.org/wiki/Goto) (Wikipedia)
-- [Teorema de la programación estructurada](https://en.wikipedia.org/wiki/Structured_program_theorem) (Wikipedia)
-- [Considerado perjudicial](https://en.wikipedia.org/wiki/Considered_harmful) (Wikipedia)
+- [Goto](https://es.wikipedia.org/wiki/GOTO) (Wikipedia)
+- [Teorema de la programación estructurada](https://es.wikipedia.org/wiki/Teorema_del_programa_estructurado) (Wikipedia)
+- [Considerado perjudicial](https://en.wikipedia.org/wiki/Considered_harmful) (Wikipedia, en inglés)

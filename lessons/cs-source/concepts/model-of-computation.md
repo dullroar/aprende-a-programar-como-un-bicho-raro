@@ -12,6 +12,6 @@ Un modelo de cómputo describe con precisión qué significa "computar": en qué
 
 **Lee más:**
 
-- [Modelo de cómputo](https://en.wikipedia.org/wiki/Model_of_computation) (Wikipedia)
-- [Máquina abstracta](https://en.wikipedia.org/wiki/Abstract_machine) (Wikipedia)
-- [Tesis de Church–Turing](https://en.wikipedia.org/wiki/Church%E2%80%93Turing_thesis) (Wikipedia)
+- [Modelo de cómputo](https://es.wikipedia.org/wiki/Modelo_de_computaci%C3%B3n) (Wikipedia)
+- [Máquina abstracta](https://es.wikipedia.org/wiki/M%C3%A1quina_abstracta) (Wikipedia)
+- [Tesis de Church–Turing](https://es.wikipedia.org/wiki/Tesis_de_Church-Turing) (Wikipedia)

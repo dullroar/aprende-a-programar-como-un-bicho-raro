@@ -40,4 +40,4 @@ msgstr "**Lee más:**"
 #: lessons/cs-source/concepts/backpressure.md:15
 msgctxt "s-1b38aae65235-0006"
 msgid "[Back pressure](⟦DEST_0001⟧) (Wikipedia)"
-msgstr "[Contrapresión](⟦DEST_0001⟧) (Wikipedia)"
+msgstr "[Contrapresión](⟦DEST_0001⟧) (Wikipedia, en inglés)"

@@ -105,7 +105,7 @@ msgstr "**Lee más:**"
 #: lessons/cs-source/concepts/continuation.md:27
 msgctxt "s-7ded42f1c1c4-0019"
 msgid "[Continuation](⟦DEST_0001⟧) (Wikipedia)"
-msgstr "[Continuación](⟦DEST_0001⟧) (Wikipedia)"
+msgstr "[Continuación](⟦DEST_0001⟧) (Wikipedia, en inglés)"
 
 #: lessons/cs-source/concepts/continuation.md:28
 msgctxt "s-f7f7115c3515-0020"
@@ -115,4 +115,4 @@ msgstr "[Estilo de paso de continuaciones](⟦DEST_0001⟧) (Wikipedia)"
 #: lessons/cs-source/concepts/continuation.md:29
 msgctxt "s-8c7db7ba0e7d-0021"
 msgid "[Call-with-current-continuation](⟦DEST_0001⟧) (Wikipedia)"
-msgstr "[Llamada con la continuación actual](⟦DEST_0001⟧) (Wikipedia)"
+msgstr "[Llamada con la continuación actual](⟦DEST_0001⟧) (Wikipedia, en inglés)"

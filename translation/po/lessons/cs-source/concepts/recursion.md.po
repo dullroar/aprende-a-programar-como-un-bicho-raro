@@ -135,7 +135,7 @@ msgstr "[Recursión (informática)](⟦DEST_0001⟧)) (Wikipedia)"
 #: lessons/cs-source/concepts/recursion.md:31
 msgctxt "s-ba85517b22b7-0025"
 msgid "[Tail call](⟦DEST_0001⟧) (Wikipedia)"
-msgstr "[Llamada de cola](⟦DEST_0001⟧) (Wikipedia)"
+msgstr "[Llamada de cola](⟦DEST_0001⟧) (Wikipedia, en inglés)"
 
 #: lessons/cs-source/concepts/recursion.md:32
 msgctxt "s-232b9a6e545a-0026"

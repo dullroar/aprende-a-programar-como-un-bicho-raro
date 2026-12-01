@@ -71,4 +71,4 @@ msgstr "[Teorema de la programación estructurada](⟦DEST_0001⟧) (Wikipedia)"
 #: lessons/cs-source/concepts/goto-and-structured-programming.md:15
 msgctxt "s-b54dfb07372a-0007"
 msgid "[Considered harmful](⟦DEST_0001⟧) (Wikipedia)"
-msgstr "[Considerado perjudicial](⟦DEST_0001⟧) (Wikipedia)"
+msgstr "[Considerado perjudicial](⟦DEST_0001⟧) (Wikipedia, en inglés)"

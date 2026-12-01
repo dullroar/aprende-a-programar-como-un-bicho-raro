@@ -26,5 +26,5 @@ Lo que decide es el orden de las reglas, no la posición en el texto. `BAA` tien
 
 **Lee más:**
 
-- [Algoritmo de Markov](https://en.wikipedia.org/wiki/Markov_algorithm) (Wikipedia)
+- [Algoritmo de Markov](https://en.wikipedia.org/wiki/Markov_algorithm) (Wikipedia, en inglés)
 - [[term-rewriting]] en "Los lenguajes formales como sustratos de cómputo"

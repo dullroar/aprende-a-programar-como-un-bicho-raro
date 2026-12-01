@@ -35,7 +35,7 @@ msgstr "**Lee más:**"
 #: lessons/cs-source/concepts/langsec.md:13
 msgctxt "s-9dd4a837c112-0005"
 msgid "[Language-theoretic security](⟦DEST_0001⟧) (Wikipedia)"
-msgstr "[Seguridad basada en teoría de lenguajes](⟦DEST_0001⟧) (Wikipedia)"
+msgstr "[Seguridad basada en teoría de lenguajes](⟦DEST_0001⟧) (Wikipedia, en inglés)"
 
 #: lessons/cs-source/concepts/langsec.md:14
 msgctxt "s-e529693015c0-0006"
@@ -45,4 +45,4 @@ msgstr "[Principio de robustez](⟦DEST_0001⟧) (Wikipedia)"
 #: lessons/cs-source/concepts/langsec.md:15
 msgctxt "s-cfccc93c6ec5-0007"
 msgid "[RFC 9413: Maintaining Robust Protocols](⟦DEST_0001⟧), a modern IETF view of the principle"
-msgstr "[RFC 9413: Cómo mantener protocolos robustos](⟦DEST_0001⟧), la visión moderna del principio según el IETF"
+msgstr "[RFC 9413: Cómo mantener protocolos robustos](⟦DEST_0001⟧) (en inglés), la visión moderna del principio según el IETF"

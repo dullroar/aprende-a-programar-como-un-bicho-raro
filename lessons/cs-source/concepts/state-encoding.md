@@ -10,5 +10,5 @@ Todo estado debe quedar escrito en algún medio. Un número puede ser marcas de 
 
 **Lee más:**
 
-- [Sistema de numeración unario](https://en.wikipedia.org/wiki/Unary_numeral_system) (Wikipedia)
-- [Numeración de Gödel](https://en.wikipedia.org/wiki/G%C3%B6del_numbering) (Wikipedia)
+- [Sistema de numeración unario](https://es.wikipedia.org/wiki/Sistema_de_numeraci%C3%B3n_unario) (Wikipedia)
+- [Numeración de Gödel](https://es.wikipedia.org/wiki/Numeraci%C3%B3n_de_G%C3%B6del) (Wikipedia)

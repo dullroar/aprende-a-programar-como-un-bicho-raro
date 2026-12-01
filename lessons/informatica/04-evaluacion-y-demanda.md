@@ -85,9 +85,9 @@ Una estrategia de evaluación responde a una pregunta: ¿*cuándo* se calcula un
 
 **Lee más:**
 
-- [Estrategia de evaluación](https://en.wikipedia.org/wiki/Evaluation_strategy) (Wikipedia)
-- [Llamada por necesidad](https://en.wikipedia.org/wiki/Call-by-need) (Wikipedia)
-- [Llamada por nombre](https://en.wikipedia.org/wiki/Call-by-name) (Wikipedia)
+- [Estrategia de evaluación](https://en.wikipedia.org/wiki/Evaluation_strategy) (Wikipedia, en inglés)
+- [Llamada por necesidad](https://en.wikipedia.org/wiki/Call-by-need) (Wikipedia, en inglés)
+- [Llamada por nombre](https://en.wikipedia.org/wiki/Call-by-name) (Wikipedia, en inglés)
 
 **En este repositorio:**
 
@@ -106,7 +106,7 @@ La evaluación inmediata calcula un valor en cuanto el código lo pide. Es la op
 
 **Lee más:**
 
-- [Evaluación inmediata](https://en.wikipedia.org/wiki/Eager_evaluation) (Wikipedia)
+- [Evaluación inmediata](https://en.wikipedia.org/wiki/Eager_evaluation) (Wikipedia, en inglés)
 - [Evaluación perezosa](04-evaluacion-y-demanda.md#evaluación-perezosa), la idea opuesta
 
 **En este repositorio:**
@@ -148,9 +148,9 @@ Un thunk promete calcular un valor. La demanda de una celda ejecuta una vez su t
 
 **Lee más:**
 
-- [Evaluación perezosa](https://en.wikipedia.org/wiki/Lazy_evaluation) (Wikipedia)
-- [Thunk](https://en.wikipedia.org/wiki/Thunk) (Wikipedia)
-- [Reducción de grafos](https://en.wikipedia.org/wiki/Graph_reduction) (Wikipedia)
+- [Evaluación perezosa](https://es.wikipedia.org/wiki/Evaluaci%C3%B3n_perezosa) (Wikipedia)
+- [Thunk](https://en.wikipedia.org/wiki/Thunk) (Wikipedia, en inglés)
+- [Reducción de grafos](https://es.wikipedia.org/wiki/Reducci%C3%B3n_de_grafos) (Wikipedia)
 
 **En este repositorio:**
 
@@ -197,9 +197,9 @@ En ambos paneles, el operando izquierdo determina la respuesta y el derecho se o
 
 **Lee más:**
 
-- [Evaluación de cortocircuito](https://en.wikipedia.org/wiki/Short-circuit_evaluation) (Wikipedia)
-- [Sistema de objetos de Common Lisp](https://en.wikipedia.org/wiki/Common_Lisp_Object_System) (Wikipedia)
-- [AND lógico (`&&`)](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Logical_AND) (MDN), que explica el cortocircuito en palabras sencillas
+- [Evaluación de cortocircuito](https://es.wikipedia.org/wiki/Evaluaci%C3%B3n_de_cortocircuito) (Wikipedia)
+- [Sistema de objetos de Common Lisp](https://es.wikipedia.org/wiki/Common_Lisp_Object_System) (Wikipedia)
+- [AND lógico (`&&`)](https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Operators/Logical_AND) (MDN), que explica el cortocircuito en palabras sencillas
 
 **En este repositorio:**
 
@@ -220,9 +220,9 @@ Con la ejecución diferida describes ahora una consulta o una canalización. La 
 
 **Lee más:**
 
-- [Consulta integrada en el lenguaje](https://en.wikipedia.org/wiki/Language_Integrated_Query) (Wikipedia)
-- [Evaluación perezosa](https://en.wikipedia.org/wiki/Lazy_evaluation) (Wikipedia)
-- [Iterador](https://en.wikipedia.org/wiki/Iterator) (Wikipedia)
+- [Consulta integrada en el lenguaje](https://es.wikipedia.org/wiki/Language_Integrated_Query) (Wikipedia)
+- [Evaluación perezosa](https://es.wikipedia.org/wiki/Evaluaci%C3%B3n_perezosa) (Wikipedia)
+- [Iterador](https://es.wikipedia.org/wiki/Iterador) (Wikipedia)
 
 **En este repositorio:**
 
@@ -263,10 +263,10 @@ El consumidor pide y el generador responde. Esto es *demanda* (*pull*): nada se 
 
 **Lee más:**
 
-- [Iterador](https://en.wikipedia.org/wiki/Iterator) (Wikipedia)
-- [Generador (programación)](https://en.wikipedia.org/wiki/Generator_(computer_programming)) (Wikipedia)
-- [Flujo (informática)](https://en.wikipedia.org/wiki/Stream_(computing)) (Wikipedia)
-- [Iteradores y generadores](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Iterators_and_generators) (MDN), un tutorial claro sobre la idea
+- [Iterador](https://es.wikipedia.org/wiki/Iterador) (Wikipedia)
+- [Generador (programación)](https://es.wikipedia.org/wiki/Generador_(inform%C3%A1tica)) (Wikipedia)
+- [Flujo (informática)](https://en.wikipedia.org/wiki/Stream_(computing)) (Wikipedia, en inglés)
+- [Iteradores y generadores](https://developer.mozilla.org/es/docs/Web/JavaScript/Guide/Iterators_and_generators) (MDN), un tutorial claro sobre la idea
 
 **En este repositorio:**
 
@@ -309,9 +309,9 @@ Puedes sustituir el lado izquierdo por `5` en cualquier parte. No puedes hacer l
 
 **Lee más:**
 
-- [Transparencia referencial](https://en.wikipedia.org/wiki/Referential_transparency) (Wikipedia)
-- [Función pura](https://en.wikipedia.org/wiki/Pure_function) (Wikipedia)
-- [Programación funcional](https://en.wikipedia.org/wiki/Functional_programming) (Wikipedia)
+- [Transparencia referencial](https://es.wikipedia.org/wiki/Transparencia_referencial) (Wikipedia)
+- [Función pura](https://en.wikipedia.org/wiki/Pure_function) (Wikipedia, en inglés)
+- [Programación funcional](https://es.wikipedia.org/wiki/Programaci%C3%B3n_funcional) (Wikipedia)
 
 **En este repositorio:**
 
@@ -343,10 +343,10 @@ Lee la imagen de arriba abajo. Cada paso es una operación sobre un arreglo comp
 
 **Lee más:**
 
-- [Programación con arreglos](https://en.wikipedia.org/wiki/Array_programming) (Wikipedia)
-- [APL (lenguaje de programación)](https://en.wikipedia.org/wiki/APL_(programming_language)) (Wikipedia)
-- [Kenneth E. Iverson](https://en.wikipedia.org/wiki/Kenneth_E._Iverson) (Wikipedia)
-- [Una instrucción, múltiples datos](https://en.wikipedia.org/wiki/Single_instruction,_multiple_data) (Wikipedia)
+- [Programación con arreglos](https://en.wikipedia.org/wiki/Array_programming) (Wikipedia, en inglés)
+- [APL (lenguaje de programación)](https://es.wikipedia.org/wiki/APL) (Wikipedia)
+- [Kenneth E. Iverson](https://es.wikipedia.org/wiki/Kenneth_Iverson) (Wikipedia)
+- [Una instrucción, múltiples datos](https://es.wikipedia.org/wiki/SIMD) (Wikipedia)
 
 **En este repositorio:**
 
@@ -368,9 +368,9 @@ El precio es que hay que leer el código de otro modo. Cuando el recorrido queda
 
 **Lee más:**
 
-- [Función de primera clase](https://en.wikipedia.org/wiki/First-class_function) (Wikipedia)
-- [Función de orden superior](https://en.wikipedia.org/wiki/Higher-order_function) (Wikipedia)
-- [Funciones](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions) (MDN)
+- [Función de primera clase](https://es.wikipedia.org/wiki/Funciones_de_primera_clase) (Wikipedia)
+- [Función de orden superior](https://es.wikipedia.org/wiki/Funci%C3%B3n_de_orden_superior) (Wikipedia)
+- [Funciones](https://developer.mozilla.org/es/docs/Web/JavaScript/Guide/Functions) (MDN)
 
 **En este repositorio:**
 
@@ -398,8 +398,8 @@ La evaluación perezosa también varía. `map` de Python y un `Select` de LINQ s
 
 **Lee más:**
 
-- [Funtor](https://en.wikipedia.org/wiki/Functor) (Wikipedia)
-- [`Array.prototype.map()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map) (MDN)
+- [Funtor](https://es.wikipedia.org/wiki/Funtor) (Wikipedia)
+- [`Array.prototype.map()`](https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/Array/map) (MDN)
 
 **En este repositorio:**
 
@@ -423,10 +423,10 @@ Una operación asociativa difiere de una conmutativa. `"ab" + "c"` no es `"c" + 
 
 **Lee más:**
 
-- [Monoide](https://en.wikipedia.org/wiki/Monoid) (Wikipedia)
-- [Plegado (función de orden superior)](https://en.wikipedia.org/wiki/Fold_(higher-order_function)) (Wikipedia)
-- [Suma acumulada](https://en.wikipedia.org/wiki/Prefix_sum) (Wikipedia)
-- [`Array.prototype.reduce()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce) (MDN)
+- [Monoide](https://es.wikipedia.org/wiki/Monoide) (Wikipedia)
+- [Plegado (función de orden superior)](https://en.wikipedia.org/wiki/Fold_(higher-order_function)) (Wikipedia, en inglés)
+- [Suma acumulada](https://es.wikipedia.org/wiki/Suma_prefija) (Wikipedia)
+- [`Array.prototype.reduce()`](https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce) (MDN)
 
 **En este repositorio:**
 
@@ -463,8 +463,8 @@ Esto importa aquí porque varias entradas trasladan el control de las sentencias
 
 **Lee más:**
 
-- [Programación por flujo de datos](https://en.wikipedia.org/wiki/Dataflow_programming) (Wikipedia)
-- [Canalización (software)](https://en.wikipedia.org/wiki/Pipeline_(software)) (Wikipedia)
+- [Programación por flujo de datos](https://en.wikipedia.org/wiki/Dataflow_programming) (Wikipedia, en inglés)
+- [Canalización (software)](https://es.wikipedia.org/wiki/Tuber%C3%ADa_(inform%C3%A1tica)) (Wikipedia)
 
 **En este repositorio:**
 

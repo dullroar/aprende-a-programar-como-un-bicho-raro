@@ -30,7 +30,7 @@ El consumidor pide y el generador responde. Esto es *demanda* (*pull*): nada se 
 
 **Lee más:**
 
-- [Iterador](https://en.wikipedia.org/wiki/Iterator) (Wikipedia)
-- [Generador (programación)](https://en.wikipedia.org/wiki/Generator_(computer_programming)) (Wikipedia)
-- [Flujo (informática)](https://en.wikipedia.org/wiki/Stream_(computing)) (Wikipedia)
-- [Iteradores y generadores](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Iterators_and_generators) (MDN), un tutorial claro sobre la idea
+- [Iterador](https://es.wikipedia.org/wiki/Iterador) (Wikipedia)
+- [Generador (programación)](https://es.wikipedia.org/wiki/Generador_(inform%C3%A1tica)) (Wikipedia)
+- [Flujo (informática)](https://en.wikipedia.org/wiki/Stream_(computing)) (Wikipedia, en inglés)
+- [Iteradores y generadores](https://developer.mozilla.org/es/docs/Web/JavaScript/Guide/Iterators_and_generators) (MDN), un tutorial claro sobre la idea

@@ -10,5 +10,5 @@ La programación declarativa dice *qué* quieres, no *cómo* obtenerlo. SQL, HTM
 
 **Lee más:**
 
-- [Programación declarativa](https://en.wikipedia.org/wiki/Declarative_programming) (Wikipedia)
-- [Regla de la menor potencia](https://en.wikipedia.org/wiki/Rule_of_least_power) (Wikipedia)
+- [Programación declarativa](https://es.wikipedia.org/wiki/Programaci%C3%B3n_declarativa) (Wikipedia)
+- [Regla de la menor potencia](https://en.wikipedia.org/wiki/Rule_of_least_power) (Wikipedia, en inglés)

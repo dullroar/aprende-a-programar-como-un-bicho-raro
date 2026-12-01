@@ -12,5 +12,5 @@ Varias entradas son intérpretes a pequeña escala. En [[entry:tar-gnu]], el pro
 
 **Lee más:**
 
-- [Intérprete (informática)](https://en.wikipedia.org/wiki/Interpreter_(computing)) (Wikipedia)
-- [Máquina virtual](https://en.wikipedia.org/wiki/Virtual_machine) (Wikipedia)
+- [Intérprete (informática)](https://es.wikipedia.org/wiki/Int%C3%A9rprete_(inform%C3%A1tica)) (Wikipedia)
+- [Máquina virtual](https://es.wikipedia.org/wiki/M%C3%A1quina_virtual) (Wikipedia)

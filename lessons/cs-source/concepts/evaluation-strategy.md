@@ -10,6 +10,6 @@ Una estrategia de evaluación responde a una pregunta: ¿*cuándo* se calcula un
 
 **Lee más:**
 
-- [Estrategia de evaluación](https://en.wikipedia.org/wiki/Evaluation_strategy) (Wikipedia)
-- [Llamada por necesidad](https://en.wikipedia.org/wiki/Call-by-need) (Wikipedia)
-- [Llamada por nombre](https://en.wikipedia.org/wiki/Call-by-name) (Wikipedia)
+- [Estrategia de evaluación](https://en.wikipedia.org/wiki/Evaluation_strategy) (Wikipedia, en inglés)
+- [Llamada por necesidad](https://en.wikipedia.org/wiki/Call-by-need) (Wikipedia, en inglés)
+- [Llamada por nombre](https://en.wikipedia.org/wiki/Call-by-name) (Wikipedia, en inglés)

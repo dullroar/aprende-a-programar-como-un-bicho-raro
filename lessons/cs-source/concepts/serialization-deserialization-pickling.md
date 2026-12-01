@@ -47,9 +47,9 @@ Las cuatro tarjetas representan promesas distintas y ninguna implica otra. Que l
 
 **Lee más:**
 
-- [Serialización](https://en.wikipedia.org/wiki/Serialization) (Wikipedia)
-- [Pickle (Python)](https://en.wikipedia.org/wiki/Pickle_(Python)) (Wikipedia)
-- [Tar (informática)](https://en.wikipedia.org/wiki/Tar_(computing)) (Wikipedia)
-- [Deserialización de datos no confiables](https://owasp.org/www-community/vulnerabilities/Deserialization_of_untrusted_data) (OWASP)
-- [Guía rápida de deserialización](https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html) (OWASP)
-- [`JSON`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON) (MDN)
+- [Serialización](https://es.wikipedia.org/wiki/Serializaci%C3%B3n) (Wikipedia)
+- [Pickle (Python)](https://en.wikipedia.org/wiki/Pickle_(Python)) (Wikipedia, en inglés)
+- [Tar (informática)](https://es.wikipedia.org/wiki/Tar) (Wikipedia)
+- [Deserialización de datos no confiables](https://owasp.org/www-community/vulnerabilities/Deserialization_of_untrusted_data) (OWASP, en inglés)
+- [Guía rápida de deserialización](https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html) (OWASP, en inglés)
+- [`JSON`](https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/JSON) (MDN)

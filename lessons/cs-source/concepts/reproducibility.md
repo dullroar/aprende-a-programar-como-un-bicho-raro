@@ -12,5 +12,5 @@ La compilación del libro que lees funciona así: ordena cada lista, nada consul
 
 **Lee más:**
 
-- [Compilaciones reproducibles](https://en.wikipedia.org/wiki/Reproducible_builds) (Wikipedia)
-- [Algoritmo determinista](https://en.wikipedia.org/wiki/Deterministic_algorithm) (Wikipedia)
+- [Compilaciones reproducibles](https://en.wikipedia.org/wiki/Reproducible_builds) (Wikipedia, en inglés)
+- [Algoritmo determinista](https://es.wikipedia.org/wiki/Algoritmo_determinista) (Wikipedia)

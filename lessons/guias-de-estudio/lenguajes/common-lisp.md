@@ -197,7 +197,7 @@ Responde cada pregunta con tus propias palabras antes de leer el texto en cursiv
 
 ## Lecturas adicionales
 
-- [Common Lisp](https://en.wikipedia.org/wiki/Common_Lisp) (Wikipedia): el lenguaje y su estándar.
-- [Sistema de objetos de Common Lisp](https://en.wikipedia.org/wiki/Common_Lisp_Object_System) (Wikipedia): funciones genéricas, despacho múltiple y combinación de métodos.
-- [Evaluación de cortocircuito](https://en.wikipedia.org/wiki/Short-circuit_evaluation) (Wikipedia): la idea general detrás de la parada de `or`.
+- [Common Lisp](https://es.wikipedia.org/wiki/Common_Lisp) (Wikipedia): el lenguaje y su estándar.
+- [Sistema de objetos de Common Lisp](https://es.wikipedia.org/wiki/Common_Lisp_Object_System) (Wikipedia): funciones genéricas, despacho múltiple y combinación de métodos.
+- [Evaluación de cortocircuito](https://es.wikipedia.org/wiki/Evaluaci%C3%B3n_de_cortocircuito) (Wikipedia): la idea general detrás de la parada de `or`.
 - [Flujo de control](../../informatica/03-flujo-de-control-y-continuaciones.md#flujo-de-control) y [Evaluación de cortocircuito](../../informatica/04-evaluacion-y-demanda.md#evaluación-de-cortocircuito) (este libro): los conceptos que rodean al tema.

@@ -117,7 +117,7 @@ sequenceDiagram
 
 ### Dos tipos de "luego"
 
-La documentación de Node.js dice lo mismo en dos lugares: [`events`](https://nodejs.org/api/events.html) para `emit()` y la guía sobre el [bucle de eventos, los temporizadores y `process.nextTick()`](https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick) para `setImmediate()`.
+La documentación de Node.js (en inglés) dice lo mismo en dos lugares: [`events`](https://nodejs.org/api/events.html) para `emit()` y la guía sobre el [bucle de eventos, los temporizadores y `process.nextTick()`](https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick) para `setImmediate()`.
 
 Esta es la lección. La tabla dice *ahora* en algunas filas y *en un turno posterior* en otras, y no son lo mismo.
 

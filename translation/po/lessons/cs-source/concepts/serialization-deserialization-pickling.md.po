@@ -335,7 +335,7 @@ msgstr "[Serialización](⟦DEST_0001⟧) (Wikipedia)"
 #: lessons/cs-source/concepts/serialization-deserialization-pickling.md:51
 msgctxt "s-24bd3c94241e-0027"
 msgid "[Pickle (Python)](⟦DEST_0001⟧)) (Wikipedia)"
-msgstr "[Pickle (Python)](⟦DEST_0001⟧)) (Wikipedia)"
+msgstr "[Pickle (Python)](⟦DEST_0001⟧)) (Wikipedia, en inglés)"
 
 #: lessons/cs-source/concepts/serialization-deserialization-pickling.md:52
 msgctxt "s-f797c6423e4e-0028"
@@ -345,12 +345,13 @@ msgstr "[Tar (informática)](⟦DEST_0001⟧)) (Wikipedia)"
 #: lessons/cs-source/concepts/serialization-deserialization-pickling.md:53
 msgctxt "s-4bc8efd20902-0029"
 msgid "[Deserialization of untrusted data](⟦DEST_0001⟧) (OWASP)"
-msgstr "[Deserialización de datos no confiables](⟦DEST_0001⟧) (OWASP)"
+msgstr ""
+"[Deserialización de datos no confiables](⟦DEST_0001⟧) (OWASP, en inglés)"
 
 #: lessons/cs-source/concepts/serialization-deserialization-pickling.md:54
 msgctxt "s-ca154d9128eb-0030"
 msgid "[Deserialization Cheat Sheet](⟦DEST_0001⟧) (OWASP)"
-msgstr "[Guía rápida de deserialización](⟦DEST_0001⟧) (OWASP)"
+msgstr "[Guía rápida de deserialización](⟦DEST_0001⟧) (OWASP, en inglés)"
 
 #: lessons/cs-source/concepts/serialization-deserialization-pickling.md:55
 msgctxt "s-134ae4737355-0031"

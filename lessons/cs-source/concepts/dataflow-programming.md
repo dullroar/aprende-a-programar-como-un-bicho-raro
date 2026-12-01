@@ -26,5 +26,5 @@ Esto importa aquí porque varias entradas trasladan el control de las sentencias
 
 **Lee más:**
 
-- [Programación por flujo de datos](https://en.wikipedia.org/wiki/Dataflow_programming) (Wikipedia)
-- [Canalización (software)](https://en.wikipedia.org/wiki/Pipeline_(software)) (Wikipedia)
+- [Programación por flujo de datos](https://en.wikipedia.org/wiki/Dataflow_programming) (Wikipedia, en inglés)
+- [Canalización (software)](https://es.wikipedia.org/wiki/Tuber%C3%ADa_(inform%C3%A1tica)) (Wikipedia)

@@ -14,6 +14,6 @@ Las bibliotecas de interfaz de usuario ejecutan el mismo tipo de bucle. Lo hacen
 
 **Lee más:**
 
-- [Bucle de eventos](https://en.wikipedia.org/wiki/Event_loop) (Wikipedia)
-- [El bucle de eventos](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Event_loop) (MDN)
-- [El bucle de eventos de Node.js, los temporizadores y process.nextTick()](https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick) (documentación de Node.js)
+- [Bucle de eventos](https://en.wikipedia.org/wiki/Event_loop) (Wikipedia, en inglés)
+- [El bucle de eventos](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Event_loop) (MDN, en inglés)
+- [El bucle de eventos de Node.js, los temporizadores y process.nextTick()](https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick) (documentación de Node.js, en inglés)

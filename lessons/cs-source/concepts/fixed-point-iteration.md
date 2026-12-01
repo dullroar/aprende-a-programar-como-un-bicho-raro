@@ -21,5 +21,5 @@ Cada pasada aplica la misma función `f`. La ejecución se detiene cuando una pa
 
 **Lee más:**
 
-- [Iteración de punto fijo](https://en.wikipedia.org/wiki/Fixed-point_iteration) (Wikipedia)
-- [Punto fijo (matemáticas)](https://en.wikipedia.org/wiki/Fixed_point_(mathematics)) (Wikipedia)
+- [Iteración de punto fijo](https://es.wikipedia.org/wiki/M%C3%A9todo_del_punto_fijo) (Wikipedia)
+- [Punto fijo (matemáticas)](https://es.wikipedia.org/wiki/Punto_fijo) (Wikipedia)

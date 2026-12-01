@@ -221,8 +221,8 @@ Responde cada pregunta con tus propias palabras antes de leer el texto en cursiv
 
 ## Lecturas adicionales
 
-- [Make (software)](https://en.wikipedia.org/wiki/Make_(software)) (Wikipedia): para qué sirve Make y cómo funcionan sus reglas de dependencia.
-- [CMake](https://en.wikipedia.org/wiki/CMake) (Wikipedia): una orientación general. El manual de CMake describe las condiciones `if()` y `while()`. Pero su anfitrión no está en la lista de permitidos de este libro, así que léelo en tu copia instalada con `cmake --help-command while`.
-- [Remaking Makefiles](https://www.gnu.org/software/make/manual/html_node/Remaking-Makefiles.html) (manual de GNU Make): la declaración oficial de que Make se vuelve a ejecutar tras rehacer un makefile incluido. Todo lo de la entrada de Make descansa en ella.
-- [Compilaciones reproducibles](https://en.wikipedia.org/wiki/Reproducible_builds) (Wikipedia): por qué una compilación que lee el reloj necesita una anulación como `SOURCE_DATE_EPOCH`.
+- [Make (software)](https://es.wikipedia.org/wiki/Make) (Wikipedia): para qué sirve Make y cómo funcionan sus reglas de dependencia.
+- [CMake](https://es.wikipedia.org/wiki/CMake) (Wikipedia): una orientación general. El manual de CMake describe las condiciones `if()` y `while()`. Pero su anfitrión no está en la lista de permitidos de este libro, así que léelo en tu copia instalada con `cmake --help-command while`.
+- [Remaking Makefiles](https://www.gnu.org/software/make/manual/html_node/Remaking-Makefiles.html) (manual de GNU Make, en inglés): la declaración oficial de que Make se vuelve a ejecutar tras rehacer un makefile incluido. Todo lo de la entrada de Make descansa en ella.
+- [Compilaciones reproducibles](https://en.wikipedia.org/wiki/Reproducible_builds) (Wikipedia, en inglés): por qué una compilación que lee el reloj necesita una anulación como `SOURCE_DATE_EPOCH`.
 - [Iteración de punto fijo](../../informatica/03-flujo-de-control-y-continuaciones.md#iteración-de-punto-fijo) y [Reproducibilidad y compilaciones deterministas](../../informatica/08-fugas-de-abstraccion-y-dependencia-de-la-implementacion.md#reproducibilidad-y-compilaciones-deterministas) (este libro): las dos ideas en las que se apoyan estos programas.

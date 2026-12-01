@@ -55,7 +55,7 @@ msgstr "[Monoide](⟦DEST_0001⟧) (Wikipedia)"
 #: lessons/cs-source/concepts/monoid-and-fold.md:20
 msgctxt "s-42aa66eec6fb-0009"
 msgid "[Fold (higher-order function)](⟦DEST_0001⟧)) (Wikipedia)"
-msgstr "[Plegado (función de orden superior)](⟦DEST_0001⟧)) (Wikipedia)"
+msgstr "[Plegado (función de orden superior)](⟦DEST_0001⟧)) (Wikipedia, en inglés)"
 
 #: lessons/cs-source/concepts/monoid-and-fold.md:21
 msgctxt "s-93d9e96f6bee-0010"

@@ -10,6 +10,6 @@ La especificación de un lenguaje dice qué *significan* los programas. Una impl
 
 **Lee más:**
 
-- [Especificación de lenguajes de programación](https://en.wikipedia.org/wiki/Programming_language_specification) (Wikipedia)
-- [RFC 2119: palabras clave para el uso en los RFC](https://www.rfc-editor.org/rfc/rfc2119), dos páginas que fijan el significado de MUST, SHOULD y MAY
+- [Especificación de lenguajes de programación](https://en.wikipedia.org/wiki/Programming_language_specification) (Wikipedia, en inglés)
+- [RFC 2119: palabras clave para el uso en los RFC](https://www.rfc-editor.org/rfc/rfc2119) (en inglés), dos páginas que fijan el significado de MUST, SHOULD y MAY
 - [[undefined-behavior]] y [[hyrums-law]] en "Fugas de abstracción y dependencia de la implementación"

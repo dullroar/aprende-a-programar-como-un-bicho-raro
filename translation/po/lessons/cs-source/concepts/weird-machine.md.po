@@ -35,7 +35,7 @@ msgstr "**Lee más:**"
 #: lessons/cs-source/concepts/weird-machine.md:13
 msgctxt "s-cbbd951c9faf-0005"
 msgid "[Weird machine](⟦DEST_0001⟧) (Wikipedia)"
-msgstr "[Máquina rara](⟦DEST_0001⟧) (Wikipedia)"
+msgstr "[Máquina rara](⟦DEST_0001⟧) (Wikipedia, en inglés)"
 
 #: lessons/cs-source/concepts/weird-machine.md:14
 msgctxt "s-039bc2c7f69b-0006"

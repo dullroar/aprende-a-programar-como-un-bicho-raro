@@ -250,7 +250,7 @@ Responde cada pregunta con tus propias palabras antes de leer el texto en cursiv
 
 ## Lecturas adicionales
 
-- [Consulta integrada en el lenguaje](https://en.wikipedia.org/wiki/Language_Integrated_Query) (Wikipedia): LINQ y su sintaxis de consulta.
-- [Evaluación perezosa](https://en.wikipedia.org/wiki/Lazy_evaluation) (Wikipedia): la idea general detrás de la ejecución diferida.
-- [XAML](https://en.wikipedia.org/wiki/Extensible_Application_Markup_Language) (Wikipedia): para qué sirve XAML y para qué nunca se pensó su analizador sintáctico.
+- [Consulta integrada en el lenguaje](https://es.wikipedia.org/wiki/Language_Integrated_Query) (Wikipedia): LINQ y su sintaxis de consulta.
+- [Evaluación perezosa](https://es.wikipedia.org/wiki/Evaluaci%C3%B3n_perezosa) (Wikipedia): la idea general detrás de la ejecución diferida.
+- [XAML](https://es.wikipedia.org/wiki/XAML) (Wikipedia): para qué sirve XAML y para qué nunca se pensó su analizador sintáctico.
 - [Seguridad entre hilos y afinidad de hilo](../../informatica/07-efectos-errores-y-confirmacion.md#seguridad-entre-hilos-y-afinidad-de-hilo) y [Ejecución diferida](../../informatica/04-evaluacion-y-demanda.md#ejecución-diferida) (este libro): las dos ideas que sostienen esta familia.

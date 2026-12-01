@@ -10,6 +10,6 @@ Un compilador optimizador reescribe tu programa para que se ejecute más rápido
 
 **Lee más:**
 
-- [Compilador optimizador](https://en.wikipedia.org/wiki/Optimizing_compiler) (Wikipedia)
-- [Regla "como si"](https://en.wikipedia.org/wiki/As-if_rule) (Wikipedia)
-- [Eliminación de código muerto](https://en.wikipedia.org/wiki/Dead-code_elimination) (Wikipedia)
+- [Compilador optimizador](https://es.wikipedia.org/wiki/Compilador_optimizador) (Wikipedia)
+- [Regla "como si"](https://en.wikipedia.org/wiki/As-if_rule) (Wikipedia, en inglés)
+- [Eliminación de código muerto](https://es.wikipedia.org/wiki/Eliminaci%C3%B3n_de_c%C3%B3digo_muerto) (Wikipedia)

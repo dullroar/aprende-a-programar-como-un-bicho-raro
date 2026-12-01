@@ -45,7 +45,7 @@ msgstr "[Inyección de código](⟦DEST_0001⟧) (Wikipedia)"
 #: lessons/cs-source/concepts/arbitrary-code-execution.md:15
 msgctxt "s-efd6a0dd8483-0007"
 msgid "[Code injection](⟦DEST_0001⟧) (OWASP), with examples and defenses"
-msgstr "[Inyección de código](⟦DEST_0001⟧) (OWASP), con ejemplos y defensas"
+msgstr "[Inyección de código](⟦DEST_0001⟧) (OWASP, en inglés), con ejemplos y defensas"
 
 #: lessons/cs-source/concepts/arbitrary-code-execution.md:16
 msgctxt "s-e92e40451dce-0008"

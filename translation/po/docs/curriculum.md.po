@@ -252,7 +252,7 @@ msgstr "⟦SEP_0002⟧ {{phase.2.letter}}: {{phase.2.name}} ⟦SEP_0003⟧ Dijks
 #: docs/curriculum.md:76
 msgctxt "s-4acfaa5dde4a-0044"
 msgid "⟦SEP_0002⟧ I: Indirect ⟦SEP_0003⟧ Hughes, \"Why Functional Programming Matters\" (no approved free copy; see [John Hughes](⟦DEST_0001⟧))) ⟦SEP_0004⟧ Relate the case for laziness to the Haskell and JavaScript entries. Where does demand cost more than it saves? ⟦SEP_0005⟧"
-msgstr "⟦SEP_0002⟧ {{phase.3.letter}}: {{phase.3.name}} ⟦SEP_0003⟧ Hughes, \"Why Functional Programming Matters\" (por qué importa la programación funcional; no hay una copia gratuita aprobada; consulta [John Hughes](⟦DEST_0001⟧))) ⟦SEP_0004⟧ Relaciona los argumentos a favor de la pereza con las entradas de Haskell y JavaScript. ¿Dónde tiene la demanda un costo mayor que lo que ahorra? ⟦SEP_0005⟧"
+msgstr "⟦SEP_0002⟧ {{phase.3.letter}}: {{phase.3.name}} ⟦SEP_0003⟧ Hughes, \"Why Functional Programming Matters\" (por qué importa la programación funcional; no hay una copia gratuita aprobada; consulta [John Hughes](⟦DEST_0001⟧)) (en inglés)) ⟦SEP_0004⟧ Relaciona los argumentos a favor de la pereza con las entradas de Haskell y JavaScript. ¿Dónde tiene la demanda un costo mayor que lo que ahorra? ⟦SEP_0005⟧"
 
 #: docs/curriculum.md:77
 msgctxt "s-335f6041707c-0045"
@@ -487,7 +487,7 @@ msgstr "⟦SEP_0002⟧ [tar](⟦DEST_0001⟧)) ⟦SEP_0003⟧ Finales de la déc
 #: docs/curriculum.md:136
 msgctxt "s-d8e409f82abf-0091"
 msgid "⟦SEP_0002⟧ [Tcl](⟦DEST_0001⟧) ⟦SEP_0003⟧ 1988 ⟦SEP_0004⟧ Tool authors needed a command language to embed in their programs. ⟦SEP_0005⟧ Everything is a string. Code is data. ⟦SEP_0006⟧"
-msgstr "⟦SEP_0002⟧ [Tcl](⟦DEST_0001⟧) ⟦SEP_0003⟧ 1988 ⟦SEP_0004⟧ Los autores de herramientas necesitaban un lenguaje de comandos para integrar en sus programas. ⟦SEP_0005⟧ Todo es una cadena de texto. El código se puede tratar como datos. ⟦SEP_0006⟧"
+msgstr "⟦SEP_0002⟧ [Tcl](⟦DEST_0001⟧) (en inglés) ⟦SEP_0003⟧ 1988 ⟦SEP_0004⟧ Los autores de herramientas necesitaban un lenguaje de comandos para integrar en sus programas. ⟦SEP_0005⟧ Todo es una cadena de texto. El código se puede tratar como datos. ⟦SEP_0006⟧"
 
 #: docs/curriculum.md:137
 msgctxt "s-00e87701df80-0092"

@@ -10,6 +10,6 @@ Los lenguajes funcionales puros tienen una respuesta ingeniosa a los efectos sec
 
 **Lee más:**
 
-- [Mónada (programación funcional)](https://en.wikipedia.org/wiki/Monad_(functional_programming)) (Wikipedia)
-- [Sistema de efectos](https://en.wikipedia.org/wiki/Effect_system) (Wikipedia)
-- [Haskell](https://en.wikipedia.org/wiki/Haskell) (Wikipedia)
+- [Mónada (programación funcional)](https://es.wikipedia.org/wiki/M%C3%B3nada_(programaci%C3%B3n_funcional)) (Wikipedia)
+- [Sistema de efectos](https://es.wikipedia.org/wiki/Sistema_de_efectos) (Wikipedia)
+- [Haskell](https://es.wikipedia.org/wiki/Haskell) (Wikipedia)

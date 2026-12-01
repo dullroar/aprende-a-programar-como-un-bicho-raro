@@ -16,7 +16,7 @@ Una operación asociativa difiere de una conmutativa. `"ab" + "c"` no es `"c" + 
 
 **Lee más:**
 
-- [Monoide](https://en.wikipedia.org/wiki/Monoid) (Wikipedia)
-- [Plegado (función de orden superior)](https://en.wikipedia.org/wiki/Fold_(higher-order_function)) (Wikipedia)
-- [Suma acumulada](https://en.wikipedia.org/wiki/Prefix_sum) (Wikipedia)
-- [`Array.prototype.reduce()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce) (MDN)
+- [Monoide](https://es.wikipedia.org/wiki/Monoide) (Wikipedia)
+- [Plegado (función de orden superior)](https://en.wikipedia.org/wiki/Fold_(higher-order_function)) (Wikipedia, en inglés)
+- [Suma acumulada](https://es.wikipedia.org/wiki/Suma_prefija) (Wikipedia)
+- [`Array.prototype.reduce()`](https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce) (MDN)

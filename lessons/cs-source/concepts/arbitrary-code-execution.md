@@ -10,7 +10,7 @@ La ejecución de código arbitrario ocurre cuando un atacante hace que un progra
 
 **Lee más:**
 
-- [Ejecución de código arbitrario](https://en.wikipedia.org/wiki/Arbitrary_code_execution) (Wikipedia)
-- [Inyección de código](https://en.wikipedia.org/wiki/Code_injection) (Wikipedia)
-- [Inyección de código](https://owasp.org/www-community/attacks/Code_Injection) (OWASP), con ejemplos y defensas
-- [`eval()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/eval) (MDN), cuya advertencia empieza con "¡Nunca uses eval() directo!"
+- [Ejecución de código arbitrario](https://es.wikipedia.org/wiki/Ejecuci%C3%B3n_arbitraria_de_c%C3%B3digo) (Wikipedia)
+- [Inyección de código](https://es.wikipedia.org/wiki/Inyecci%C3%B3n_de_c%C3%B3digo) (Wikipedia)
+- [Inyección de código](https://owasp.org/www-community/attacks/Code_Injection) (OWASP, en inglés), con ejemplos y defensas
+- [`eval()`](https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/eval) (MDN), cuya advertencia empieza con "¡Nunca uses eval() directo!"

@@ -10,6 +10,6 @@ La seguridad basada en teoría de lenguajes (LangSec) es una forma de pensar en 
 
 **Lee más:**
 
-- [Seguridad basada en teoría de lenguajes](https://en.wikipedia.org/wiki/Language-theoretic_security) (Wikipedia)
-- [Principio de robustez](https://en.wikipedia.org/wiki/Robustness_principle) (Wikipedia)
-- [RFC 9413: Cómo mantener protocolos robustos](https://www.rfc-editor.org/rfc/rfc9413), la visión moderna del principio según el IETF
+- [Seguridad basada en teoría de lenguajes](https://en.wikipedia.org/wiki/Language-theoretic_security) (Wikipedia, en inglés)
+- [Principio de robustez](https://es.wikipedia.org/wiki/Principio_de_robustez) (Wikipedia)
+- [RFC 9413: Cómo mantener protocolos robustos](https://www.rfc-editor.org/rfc/rfc9413) (en inglés), la visión moderna del principio según el IETF

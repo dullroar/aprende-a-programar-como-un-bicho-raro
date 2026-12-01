@@ -35,12 +35,12 @@ msgstr "**Lee más:**"
 #: lessons/cs-source/concepts/language-specification.md:13
 msgctxt "s-407e7d7b4206-0005"
 msgid "[Programming language specification](⟦DEST_0001⟧) (Wikipedia)"
-msgstr "[Especificación de lenguajes de programación](⟦DEST_0001⟧) (Wikipedia)"
+msgstr "[Especificación de lenguajes de programación](⟦DEST_0001⟧) (Wikipedia, en inglés)"
 
 #: lessons/cs-source/concepts/language-specification.md:14
 msgctxt "s-171317197421-0006"
 msgid "[RFC 2119: key words for use in RFCs](⟦DEST_0001⟧), two pages that fix the meaning of MUST, SHOULD and MAY"
-msgstr "[RFC 2119: palabras clave para el uso en los RFC](⟦DEST_0001⟧), dos páginas que fijan el significado de MUST, SHOULD y MAY"
+msgstr "[RFC 2119: palabras clave para el uso en los RFC](⟦DEST_0001⟧) (en inglés), dos páginas que fijan el significado de MUST, SHOULD y MAY"
 
 #: lessons/cs-source/concepts/language-specification.md:15
 msgctxt "s-3bcebaf8bbed-0007"

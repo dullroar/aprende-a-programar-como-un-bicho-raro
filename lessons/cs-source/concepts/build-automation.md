@@ -24,6 +24,6 @@ La herramienta compara las fechas de los archivos siguiendo las flechas. `source
 
 **Lee más:**
 
-- [Automatización de la compilación](https://en.wikipedia.org/wiki/Build_automation) (Wikipedia)
-- [Make (programa)](https://en.wikipedia.org/wiki/Make_(software)) (Wikipedia)
-- [Compilaciones reproducibles](https://en.wikipedia.org/wiki/Reproducible_builds) (Wikipedia), la idea detrás de la compilación determinista de este libro
+- [Automatización de la compilación](https://en.wikipedia.org/wiki/Build_automation) (Wikipedia, en inglés)
+- [Make (programa)](https://es.wikipedia.org/wiki/Make) (Wikipedia)
+- [Compilaciones reproducibles](https://en.wikipedia.org/wiki/Reproducible_builds) (Wikipedia, en inglés), la idea detrás de la compilación determinista de este libro

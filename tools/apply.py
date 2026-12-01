@@ -48,6 +48,7 @@ import edition_authored  # noqa: E402
 import edition_blocks  # noqa: E402
 import enpath  # noqa: E402
 import segment  # noqa: E402
+import wikipedia_map  # noqa: E402
 
 PO_DIR = os.path.join(ROOT, "translation", "po")
 DEFAULT_LANG = "es"
@@ -147,6 +148,8 @@ def apply_text(text, po, rel_path="", cat=None, strict=True, blocks=None):
         out = localize_category_words(out)
     if any(e.msgstr and e.msgstr != e.msgid and "fuzzy" not in e.flags for e in po):
         out = localize_row_labels(out)
+    if any(e.msgstr and e.msgstr != e.msgid and "fuzzy" not in e.flags for e in po):       # not an identity or empty PO
+        out = wikipedia_map.rewrite_urls(out, wikipedia_map.cached_map(ROOT))     # a link to a page that has a Spanish page (step c14)
     if fills:          # after the category passes: the text of a block is the edition's own and is never rewritten
         try:
             out = edition_blocks.fill(out, fills, seg.eol)

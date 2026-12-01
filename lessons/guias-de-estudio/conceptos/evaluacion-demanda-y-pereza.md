@@ -159,7 +159,7 @@ Responde cada pregunta con tus propias palabras antes de leer el texto en cursiv
 
 ## Lecturas adicionales
 
-- [Estrategia de evaluación](https://en.wikipedia.org/wiki/Evaluation_strategy) (Wikipedia): llamada por valor, llamada por nombre y llamada por necesidad.
-- [Evaluación perezosa](https://en.wikipedia.org/wiki/Lazy_evaluation) (Wikipedia): thunks, compartición y estructuras infinitas.
-- [Evaluación de cortocircuito](https://en.wikipedia.org/wiki/Short-circuit_evaluation) (Wikipedia): `and` y `or` como flujo de control.
-- [Iteradores y generadores](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Iterators_and_generators) (MDN): el protocolo de demanda en JavaScript.
+- [Estrategia de evaluación](https://en.wikipedia.org/wiki/Evaluation_strategy) (Wikipedia, en inglés): llamada por valor, llamada por nombre y llamada por necesidad.
+- [Evaluación perezosa](https://es.wikipedia.org/wiki/Evaluaci%C3%B3n_perezosa) (Wikipedia): thunks, compartición y estructuras infinitas.
+- [Evaluación de cortocircuito](https://es.wikipedia.org/wiki/Evaluaci%C3%B3n_de_cortocircuito) (Wikipedia): `and` y `or` como flujo de control.
+- [Iteradores y generadores](https://developer.mozilla.org/es/docs/Web/JavaScript/Guide/Iterators_and_generators) (MDN): el protocolo de demanda en JavaScript.

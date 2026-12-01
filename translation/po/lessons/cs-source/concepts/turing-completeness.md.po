@@ -45,4 +45,4 @@ msgstr "[Teorema de Rice](⟦DEST_0001⟧) (Wikipedia)"
 #: lessons/cs-source/concepts/turing-completeness.md:15
 msgctxt "s-da026d0c9514-0007"
 msgid "[Rule of least power](⟦DEST_0001⟧) (Wikipedia)"
-msgstr "[Regla del menor poder](⟦DEST_0001⟧) (Wikipedia)"
+msgstr "[Regla del menor poder](⟦DEST_0001⟧) (Wikipedia, en inglés)"

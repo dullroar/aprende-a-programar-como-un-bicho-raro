@@ -27,5 +27,5 @@ Ambas llamadas devuelven un valor. Solo la segunda cambia también algo fuera de
 
 **Lee más:**
 
-- [Efecto secundario (informática)](https://en.wikipedia.org/wiki/Side_effect_(computer_science)) (Wikipedia)
+- [Efecto secundario (informática)](https://es.wikipedia.org/wiki/Efecto_secundario_(inform%C3%A1tica)) (Wikipedia)
 - [[referential-transparency]] en "Evaluación y demanda"

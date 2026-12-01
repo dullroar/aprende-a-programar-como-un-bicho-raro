@@ -45,4 +45,4 @@ msgstr "[Metaprogramación](⟦DEST_0001⟧) (Wikipedia)"
 #: lessons/cs-source/concepts/reflection-and-metaprogramming.md:15
 msgctxt "s-83e4614b1cbf-0007"
 msgid "[Metaobject](⟦DEST_0001⟧) (Wikipedia)"
-msgstr "[Metaobjeto](⟦DEST_0001⟧) (Wikipedia)"
+msgstr "[Metaobjeto](⟦DEST_0001⟧) (Wikipedia, en inglés)"

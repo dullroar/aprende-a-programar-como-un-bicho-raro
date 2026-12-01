@@ -12,5 +12,5 @@ La idea tiene dos partes fáciles de confundir. El registro (la tabla de escucha
 
 **Lee más:**
 
-- [Patrón de publicación y suscripción](https://en.wikipedia.org/wiki/Publish%E2%80%93subscribe_pattern) (Wikipedia)
-- [Eventos: EventEmitter](https://nodejs.org/api/events.html) (documentación de Node.js)
+- [Patrón de publicación y suscripción](https://es.wikipedia.org/wiki/Publish%2Fsubscribe) (Wikipedia)
+- [Eventos: EventEmitter](https://nodejs.org/api/events.html) (documentación de Node.js, en inglés)

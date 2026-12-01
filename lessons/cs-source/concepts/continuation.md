@@ -24,6 +24,6 @@ A la izquierda, el punto de retorno queda oculto en la pila de quien llama. La f
 
 **Lee más:**
 
-- [Continuación](https://en.wikipedia.org/wiki/Continuation) (Wikipedia)
-- [Estilo de paso de continuaciones](https://en.wikipedia.org/wiki/Continuation-passing_style) (Wikipedia)
-- [Llamada con la continuación actual](https://en.wikipedia.org/wiki/Call-with-current-continuation) (Wikipedia)
+- [Continuación](https://en.wikipedia.org/wiki/Continuation) (Wikipedia, en inglés)
+- [Estilo de paso de continuaciones](https://es.wikipedia.org/wiki/Continuation-passing_style) (Wikipedia)
+- [Llamada con la continuación actual](https://en.wikipedia.org/wiki/Call-with-current-continuation) (Wikipedia, en inglés)

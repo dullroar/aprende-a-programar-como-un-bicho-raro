@@ -12,6 +12,6 @@ Quién puede hacer qué es una cuestión de **autoridad**, además de datos. Un 
 
 **Lee más:**
 
-- [Seguridad basada en capacidades](https://en.wikipedia.org/wiki/Capability-based_security) (Wikipedia)
-- [Principio de mínimo privilegio](https://en.wikipedia.org/wiki/Principle_of_least_privilege) (Wikipedia)
-- [Problema del delegado confundido](https://en.wikipedia.org/wiki/Confused_deputy_problem) (Wikipedia)
+- [Seguridad basada en capacidades](https://en.wikipedia.org/wiki/Capability-based_security) (Wikipedia, en inglés)
+- [Principio de mínimo privilegio](https://es.wikipedia.org/wiki/Principio_de_m%C3%ADnimo_privilegio) (Wikipedia)
+- [Problema del delegado confundido](https://en.wikipedia.org/wiki/Confused_deputy_problem) (Wikipedia, en inglés)

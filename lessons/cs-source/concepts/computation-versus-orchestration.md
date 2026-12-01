@@ -39,5 +39,5 @@ El anfitrión decide *cuándo* y el trabajador decide *cuál es el siguiente val
 
 **Lee más:**
 
-- [Separación de responsabilidades](https://en.wikipedia.org/wiki/Separation_of_concerns) (Wikipedia)
-- [Orquestación (informática)](https://en.wikipedia.org/wiki/Orchestration_(computing)) (Wikipedia)
+- [Separación de responsabilidades](https://es.wikipedia.org/wiki/Separaci%C3%B3n_de_intereses) (Wikipedia)
+- [Orquestación (informática)](https://en.wikipedia.org/wiki/Orchestration_(computing)) (Wikipedia, en inglés)

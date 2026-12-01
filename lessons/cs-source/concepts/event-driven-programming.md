@@ -14,6 +14,6 @@ Una ventana no basta para que un programa se guíe por eventos. Las entradas de 
 
 **Lee más:**
 
-- [Programación dirigida por eventos](https://en.wikipedia.org/wiki/Event-driven_programming) (Wikipedia)
-- [El bucle de eventos](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Event_loop) (MDN)
-- [Eventos: EventEmitter](https://nodejs.org/api/events.html) (documentación de Node.js)
+- [Programación dirigida por eventos](https://es.wikipedia.org/wiki/Programaci%C3%B3n_dirigida_por_eventos) (Wikipedia)
+- [El bucle de eventos](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Event_loop) (MDN, en inglés)
+- [Eventos: EventEmitter](https://nodejs.org/api/events.html) (documentación de Node.js, en inglés)

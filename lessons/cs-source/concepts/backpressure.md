@@ -12,4 +12,4 @@ La demanda es la forma más sencilla de contrapresión y [[entry:javascript-weir
 
 **Lee más:**
 
-- [Contrapresión](https://en.wikipedia.org/wiki/Back_pressure) (Wikipedia)
+- [Contrapresión](https://en.wikipedia.org/wiki/Back_pressure) (Wikipedia, en inglés)

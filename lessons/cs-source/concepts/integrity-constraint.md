@@ -10,5 +10,5 @@ Una restricción de integridad es una regla que la propia base de datos hace cum
 
 **Lee más:**
 
-- [Restricción de integridad](https://en.wikipedia.org/wiki/Integrity_constraint) (Wikipedia)
-- [Restricción de comprobación](https://en.wikipedia.org/wiki/Check_constraint) (Wikipedia)
+- [Restricción de integridad](https://en.wikipedia.org/wiki/Integrity_constraint) (Wikipedia, en inglés)
+- [Restricción de comprobación](https://en.wikipedia.org/wiki/Check_constraint) (Wikipedia, en inglés)

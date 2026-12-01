@@ -73,7 +73,7 @@ sequenceDiagram
 
 ## Qué reglas de Node importan aquí
 
-Las fuentes son la [documentación de `events`](https://nodejs.org/api/events.html) de Node.js y su guía sobre el [bucle de eventos, los temporizadores y `process.nextTick()`](https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick).
+Las fuentes son la [documentación de `events`](https://nodejs.org/api/events.html) de Node.js (en inglés) y su guía sobre el [bucle de eventos, los temporizadores y `process.nextTick()`](https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick) (en inglés).
 
 - **`emit()` es síncrono.** Los escuchadores de eventos se ejecutan en el orden en que se registraron, antes de que `emit` retorne. La documentación lo promete. No ocurre por accidente.
 - **El nombre `error` es especial.** Si no hay un escuchador de eventos, `emit('error', e)` *lanza* `e`. Si no hay un escuchador para cualquier otro nombre, no pasa nada.
@@ -153,9 +153,9 @@ Una ventana no basta para que un programa se guíe por eventos. Las entradas de 
 
 **Lee más:**
 
-- [Programación dirigida por eventos](https://en.wikipedia.org/wiki/Event-driven_programming) (Wikipedia)
-- [El bucle de eventos](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Event_loop) (MDN)
-- [Eventos: EventEmitter](https://nodejs.org/api/events.html) (documentación de Node.js)
+- [Programación dirigida por eventos](https://es.wikipedia.org/wiki/Programaci%C3%B3n_dirigida_por_eventos) (Wikipedia)
+- [El bucle de eventos](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Event_loop) (MDN, en inglés)
+- [Eventos: EventEmitter](https://nodejs.org/api/events.html) (documentación de Node.js, en inglés)
 
 **En este repositorio:**
 
@@ -182,8 +182,8 @@ La retrollamada se puede invocar enseguida, antes de que retorne la función que
 
 **Lee más:**
 
-- [Retrollamada (programación)](https://en.wikipedia.org/wiki/Callback_(computer_programming)) (Wikipedia)
-- [Eventos: EventEmitter](https://nodejs.org/api/events.html) (documentación de Node.js)
+- [Retrollamada (programación)](https://es.wikipedia.org/wiki/Retrollamada_(inform%C3%A1tica)) (Wikipedia)
+- [Eventos: EventEmitter](https://nodejs.org/api/events.html) (documentación de Node.js, en inglés)
 
 **En este repositorio:**
 
@@ -208,8 +208,8 @@ La idea tiene dos partes fáciles de confundir. El registro (la tabla de escucha
 
 **Lee más:**
 
-- [Patrón de publicación y suscripción](https://en.wikipedia.org/wiki/Publish%E2%80%93subscribe_pattern) (Wikipedia)
-- [Eventos: EventEmitter](https://nodejs.org/api/events.html) (documentación de Node.js)
+- [Patrón de publicación y suscripción](https://es.wikipedia.org/wiki/Publish%2Fsubscribe) (Wikipedia)
+- [Eventos: EventEmitter](https://nodejs.org/api/events.html) (documentación de Node.js, en inglés)
 
 **En este repositorio:**
 
@@ -232,9 +232,9 @@ Las bibliotecas de interfaz de usuario ejecutan el mismo tipo de bucle. Lo hacen
 
 **Lee más:**
 
-- [Bucle de eventos](https://en.wikipedia.org/wiki/Event_loop) (Wikipedia)
-- [El bucle de eventos](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Event_loop) (MDN)
-- [El bucle de eventos de Node.js, los temporizadores y process.nextTick()](https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick) (documentación de Node.js)
+- [Bucle de eventos](https://en.wikipedia.org/wiki/Event_loop) (Wikipedia, en inglés)
+- [El bucle de eventos](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Event_loop) (MDN, en inglés)
+- [El bucle de eventos de Node.js, los temporizadores y process.nextTick()](https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick) (documentación de Node.js, en inglés)
 
 **En este repositorio:**
 
@@ -259,7 +259,7 @@ La demanda es la forma más sencilla de contrapresión y [`javascript-weird`](..
 
 **Lee más:**
 
-- [Contrapresión](https://en.wikipedia.org/wiki/Back_pressure) (Wikipedia)
+- [Contrapresión](https://en.wikipedia.org/wiki/Back_pressure) (Wikipedia, en inglés)
 
 **En este repositorio:**
 

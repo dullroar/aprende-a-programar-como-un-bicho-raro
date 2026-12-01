@@ -505,7 +505,7 @@ msgstr "[Macro (informática)](⟦DEST_0001⟧)) (Wikipedia): macros de texto fr
 #: lessons/study-guides/languages/m4.md:164
 msgctxt "s-ed5616cd03aa-0095"
 msgid "[GNU M4 manual](⟦DEST_0001⟧) (GNU Project): the authority for ⟦CODE_0002⟧, ⟦CODE_0003⟧, ⟦CODE_0004⟧, ⟦CODE_0005⟧ and the trace options. Read the sections on quoting and on the order of expansion before you change any bracket."
-msgstr "[Manual de GNU M4](⟦DEST_0001⟧) (Proyecto GNU): la autoridad en ⟦CODE_0002⟧, ⟦CODE_0003⟧, ⟦CODE_0004⟧, ⟦CODE_0005⟧ y las opciones de traza. Lee las secciones sobre las comillas y sobre el orden de expansión antes de cambiar cualquier corchete."
+msgstr "[Manual de GNU M4](⟦DEST_0001⟧) (Proyecto GNU, en inglés): la autoridad en ⟦CODE_0002⟧, ⟦CODE_0003⟧, ⟦CODE_0004⟧, ⟦CODE_0005⟧ y las opciones de traza. Lee las secciones sobre las comillas y sobre el orden de expansión antes de cambiar cualquier corchete."
 
 #: lessons/study-guides/languages/m4.md:165
 msgctxt "s-062a86e9a542-0096"

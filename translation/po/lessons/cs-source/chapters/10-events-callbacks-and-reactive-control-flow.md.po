@@ -215,7 +215,7 @@ msgstr "Qué reglas de Node importan aquí"
 #: lessons/cs-source/chapters/10-events-callbacks-and-reactive-control-flow.md:75
 msgctxt "s-1d3a965ac187-0041"
 msgid "The sources are the Node.js [⟦CODE_0001⟧ documentation](⟦DEST_0002⟧) and its guide to the [event loop, timers and ⟦CODE_0003⟧](⟦DEST_0004⟧)."
-msgstr "Las fuentes son la [documentación de ⟦CODE_0001⟧](⟦DEST_0002⟧) de Node.js y su guía sobre el [bucle de eventos, los temporizadores y ⟦CODE_0003⟧](⟦DEST_0004⟧)."
+msgstr "Las fuentes son la [documentación de ⟦CODE_0001⟧](⟦DEST_0002⟧) de Node.js (en inglés) y su guía sobre el [bucle de eventos, los temporizadores y ⟦CODE_0003⟧](⟦DEST_0004⟧) (en inglés)."
 
 #: lessons/cs-source/chapters/10-events-callbacks-and-reactive-control-flow.md:77
 msgctxt "s-df03b3f17370-0042"

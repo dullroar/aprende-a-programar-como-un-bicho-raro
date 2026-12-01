@@ -12,5 +12,5 @@ La retrollamada se puede invocar enseguida, antes de que retorne la función que
 
 **Lee más:**
 
-- [Retrollamada (programación)](https://en.wikipedia.org/wiki/Callback_(computer_programming)) (Wikipedia)
-- [Eventos: EventEmitter](https://nodejs.org/api/events.html) (documentación de Node.js)
+- [Retrollamada (programación)](https://es.wikipedia.org/wiki/Retrollamada_(inform%C3%A1tica)) (Wikipedia)
+- [Eventos: EventEmitter](https://nodejs.org/api/events.html) (documentación de Node.js, en inglés)

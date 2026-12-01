@@ -175,8 +175,8 @@ Responde cada pregunta con tus propias palabras antes de leer el texto en cursiv
 
 ## Lecturas adicionales
 
-- [Bucle de eventos](https://en.wikipedia.org/wiki/Event_loop) (Wikipedia): la idea detrás de los turnos.
-- [El bucle de eventos de Node.js](https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick) (Node.js): la explicación del propio entorno de ejecución sobre `setImmediate` y los turnos.
-- [Eventos](https://nodejs.org/api/events.html) (Node.js): la documentación de `EventEmitter`, que incluye `emit` síncrono y el evento especial `error`.
-- [Retrollamada (programación)](https://en.wikipedia.org/wiki/Callback_(computer_programming)) (Wikipedia): la idea general.
-- [Contrapresión](https://en.wikipedia.org/wiki/Back_pressure) (Wikipedia): por qué un push necesita un freno.
+- [Bucle de eventos](https://en.wikipedia.org/wiki/Event_loop) (Wikipedia, en inglés): la idea detrás de los turnos.
+- [El bucle de eventos de Node.js](https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick) (Node.js, en inglés): la explicación del propio entorno de ejecución sobre `setImmediate` y los turnos.
+- [Eventos](https://nodejs.org/api/events.html) (Node.js, en inglés): la documentación de `EventEmitter`, que incluye `emit` síncrono y el evento especial `error`.
+- [Retrollamada (programación)](https://es.wikipedia.org/wiki/Retrollamada_(inform%C3%A1tica)) (Wikipedia): la idea general.
+- [Contrapresión](https://en.wikipedia.org/wiki/Back_pressure) (Wikipedia, en inglés): por qué un push necesita un freno.

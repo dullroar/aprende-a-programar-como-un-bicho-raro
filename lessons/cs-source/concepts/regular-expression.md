@@ -10,7 +10,7 @@ Una expresión regular es un patrón compacto para un conjunto de cadenas de tex
 
 **Lee más:**
 
-- [Expresión regular](https://en.wikipedia.org/wiki/Regular_expression) (Wikipedia)
-- [Construcción de Thompson](https://en.wikipedia.org/wiki/Thompson%27s_construction) (Wikipedia)
-- [Estrella de Kleene](https://en.wikipedia.org/wiki/Kleene_star) (Wikipedia)
-- [Expresiones regulares](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions) (MDN), una guía práctica de la notación
+- [Expresión regular](https://es.wikipedia.org/wiki/Expresi%C3%B3n_regular) (Wikipedia)
+- [Construcción de Thompson](https://es.wikipedia.org/wiki/Algoritmo_de_Thompson) (Wikipedia)
+- [Estrella de Kleene](https://es.wikipedia.org/wiki/Clausura_de_Kleene) (Wikipedia)
+- [Expresiones regulares](https://developer.mozilla.org/es/docs/Web/JavaScript/Guide/Regular_expressions) (MDN), una guía práctica de la notación

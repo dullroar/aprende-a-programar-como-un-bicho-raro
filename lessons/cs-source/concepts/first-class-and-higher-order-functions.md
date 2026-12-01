@@ -14,6 +14,6 @@ El precio es que hay que leer el código de otro modo. Cuando el recorrido queda
 
 **Lee más:**
 
-- [Función de primera clase](https://en.wikipedia.org/wiki/First-class_function) (Wikipedia)
-- [Función de orden superior](https://en.wikipedia.org/wiki/Higher-order_function) (Wikipedia)
-- [Funciones](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions) (MDN)
+- [Función de primera clase](https://es.wikipedia.org/wiki/Funciones_de_primera_clase) (Wikipedia)
+- [Función de orden superior](https://es.wikipedia.org/wiki/Funci%C3%B3n_de_orden_superior) (Wikipedia)
+- [Funciones](https://developer.mozilla.org/es/docs/Web/JavaScript/Guide/Functions) (MDN)

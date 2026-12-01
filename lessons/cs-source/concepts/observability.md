@@ -10,5 +10,5 @@ La observabilidad mide cuánto puedes saber del interior de un sistema desde fue
 
 **Lee más:**
 
-- [Observabilidad (software)](https://en.wikipedia.org/wiki/Observability_(software)) (Wikipedia)
-- [Heisenbug](https://en.wikipedia.org/wiki/Heisenbug) (Wikipedia)
+- [Observabilidad (software)](https://en.wikipedia.org/wiki/Observability_(software)) (Wikipedia, en inglés)
+- [Heisenbug](https://es.wikipedia.org/wiki/Heisenbug) (Wikipedia)

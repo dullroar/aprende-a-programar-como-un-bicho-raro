@@ -15,6 +15,6 @@ Un modelo de amenazas responde cuatro preguntas sencillas. ¿Qué protegemos? ¿
 
 **Lee más:**
 
-- [Modelo de amenazas](https://en.wikipedia.org/wiki/Threat_model) (Wikipedia)
-- [RFC 3552, sección 3: el modelo de amenazas de Internet](https://www.rfc-editor.org/rfc/rfc3552), un ejemplo breve y práctico del IETF
-- [Modelado de amenazas](https://owasp.org/www-community/Threat_Modeling) (OWASP), una guía paso a paso
+- [Modelo de amenazas](https://en.wikipedia.org/wiki/Threat_model) (Wikipedia, en inglés)
+- [RFC 3552, sección 3: el modelo de amenazas de Internet](https://www.rfc-editor.org/rfc/rfc3552) (en inglés), un ejemplo breve y práctico del IETF
+- [Modelado de amenazas](https://owasp.org/www-community/Threat_Modeling) (OWASP, en inglés), una guía paso a paso

@@ -32,6 +32,6 @@ Puedes sustituir el lado izquierdo por `5` en cualquier parte. No puedes hacer l
 
 **Lee más:**
 
-- [Transparencia referencial](https://en.wikipedia.org/wiki/Referential_transparency) (Wikipedia)
-- [Función pura](https://en.wikipedia.org/wiki/Pure_function) (Wikipedia)
-- [Programación funcional](https://en.wikipedia.org/wiki/Functional_programming) (Wikipedia)
+- [Transparencia referencial](https://es.wikipedia.org/wiki/Transparencia_referencial) (Wikipedia)
+- [Función pura](https://en.wikipedia.org/wiki/Pure_function) (Wikipedia, en inglés)
+- [Programación funcional](https://es.wikipedia.org/wiki/Programaci%C3%B3n_funcional) (Wikipedia)

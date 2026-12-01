@@ -28,9 +28,9 @@ Un modelo de amenazas responde cuatro preguntas sencillas. ¿Qué protegemos? ¿
 
 **Lee más:**
 
-- [Modelo de amenazas](https://en.wikipedia.org/wiki/Threat_model) (Wikipedia)
-- [RFC 3552, sección 3: el modelo de amenazas de Internet](https://www.rfc-editor.org/rfc/rfc3552), un ejemplo breve y práctico del IETF
-- [Modelado de amenazas](https://owasp.org/www-community/Threat_Modeling) (OWASP), una guía paso a paso
+- [Modelo de amenazas](https://en.wikipedia.org/wiki/Threat_model) (Wikipedia, en inglés)
+- [RFC 3552, sección 3: el modelo de amenazas de Internet](https://www.rfc-editor.org/rfc/rfc3552) (en inglés), un ejemplo breve y práctico del IETF
+- [Modelado de amenazas](https://owasp.org/www-community/Threat_Modeling) (OWASP, en inglés), una guía paso a paso
 
 **En este repositorio:**
 
@@ -49,10 +49,10 @@ La ejecución de código arbitrario ocurre cuando un atacante hace que un progra
 
 **Lee más:**
 
-- [Ejecución de código arbitrario](https://en.wikipedia.org/wiki/Arbitrary_code_execution) (Wikipedia)
-- [Inyección de código](https://en.wikipedia.org/wiki/Code_injection) (Wikipedia)
-- [Inyección de código](https://owasp.org/www-community/attacks/Code_Injection) (OWASP), con ejemplos y defensas
-- [`eval()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/eval) (MDN), cuya advertencia empieza con "¡Nunca uses eval() directo!"
+- [Ejecución de código arbitrario](https://es.wikipedia.org/wiki/Ejecuci%C3%B3n_arbitraria_de_c%C3%B3digo) (Wikipedia)
+- [Inyección de código](https://es.wikipedia.org/wiki/Inyecci%C3%B3n_de_c%C3%B3digo) (Wikipedia)
+- [Inyección de código](https://owasp.org/www-community/attacks/Code_Injection) (OWASP, en inglés), con ejemplos y defensas
+- [`eval()`](https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/eval) (MDN), cuya advertencia empieza con "¡Nunca uses eval() directo!"
 
 **En este repositorio:**
 
@@ -72,8 +72,8 @@ Un entorno aislado (*sandbox*) es un espacio que limita el acceso al sistema anf
 
 **Lee más:**
 
-- [Entorno aislado (seguridad informática)](https://en.wikipedia.org/wiki/Sandbox_(computer_security)) (Wikipedia)
-- [Virtualización a nivel del sistema operativo](https://en.wikipedia.org/wiki/Operating-system-level_virtualization), la idea detrás de los contenedores (Wikipedia)
+- [Entorno aislado (seguridad informática)](https://es.wikipedia.org/wiki/Aislamiento_de_procesos) (Wikipedia)
+- [Virtualización a nivel del sistema operativo](https://es.wikipedia.org/wiki/Virtualizaci%C3%B3n_a_nivel_de_sistema_operativo), la idea detrás de los contenedores (Wikipedia)
 
 **En este repositorio:**
 
@@ -88,8 +88,8 @@ El principio de mínimo privilegio dice que cada parte de un sistema debe recibi
 
 **Lee más:**
 
-- [Principio de mínimo privilegio](https://en.wikipedia.org/wiki/Principle_of_least_privilege) (Wikipedia)
-- [RFC 4949: glosario de seguridad en Internet](https://www.rfc-editor.org/rfc/rfc4949), que define el término (busca "least privilege" en la página)
+- [Principio de mínimo privilegio](https://es.wikipedia.org/wiki/Principio_de_m%C3%ADnimo_privilegio) (Wikipedia)
+- [RFC 4949: glosario de seguridad en Internet](https://www.rfc-editor.org/rfc/rfc4949) (en inglés), que define el término (busca "least privilege" en la página)
 
 **En este repositorio:**
 
@@ -106,7 +106,7 @@ En una revisión de código, otra persona lee tu código antes de que se acepte.
 
 **Lee más:**
 
-- [Revisión de código](https://en.wikipedia.org/wiki/Code_review) (Wikipedia)
+- [Revisión de código](https://es.wikipedia.org/wiki/Revisi%C3%B3n_de_c%C3%B3digo) (Wikipedia)
 
 **En este repositorio:**
 
@@ -121,9 +121,9 @@ Trojan Source es un ataque contra la persona que revisa. Unicode incluye caracte
 
 **Lee más:**
 
-- [Trojan Source](https://en.wikipedia.org/wiki/Trojan_Source) (Wikipedia)
-- [Texto bidireccional](https://en.wikipedia.org/wiki/Bidirectional_text) (Wikipedia)
-- [RFC 3629: UTF-8](https://www.rfc-editor.org/rfc/rfc3629), la codificación que transporta todo este texto
+- [Trojan Source](https://en.wikipedia.org/wiki/Trojan_Source) (Wikipedia, en inglés)
+- [Texto bidireccional](https://es.wikipedia.org/wiki/Texto_bidireccional) (Wikipedia)
+- [RFC 3629: UTF-8](https://www.rfc-editor.org/rfc/rfc3629) (en inglés), la codificación que transporta todo este texto
 
 **En este repositorio:**
 
@@ -138,8 +138,8 @@ La especificación de un lenguaje dice qué *significan* los programas. Una impl
 
 **Lee más:**
 
-- [Especificación de lenguajes de programación](https://en.wikipedia.org/wiki/Programming_language_specification) (Wikipedia)
-- [RFC 2119: palabras clave para el uso en los RFC](https://www.rfc-editor.org/rfc/rfc2119), dos páginas que fijan el significado de MUST, SHOULD y MAY
+- [Especificación de lenguajes de programación](https://en.wikipedia.org/wiki/Programming_language_specification) (Wikipedia, en inglés)
+- [RFC 2119: palabras clave para el uso en los RFC](https://www.rfc-editor.org/rfc/rfc2119) (en inglés), dos páginas que fijan el significado de MUST, SHOULD y MAY
 - [Comportamiento indefinido, no especificado y definido por la implementación](08-fugas-de-abstraccion-y-dependencia-de-la-implementacion.md#comportamiento-indefinido-no-especificado-y-definido-por-la-implementación) y [Ley de Hyrum](08-fugas-de-abstraccion-y-dependencia-de-la-implementacion.md#ley-de-hyrum) en "Fugas de abstracción y dependencia de la implementación"
 
 **En este repositorio:**
@@ -160,9 +160,9 @@ Quién puede hacer qué es una cuestión de **autoridad**, además de datos. Un 
 
 **Lee más:**
 
-- [Seguridad basada en capacidades](https://en.wikipedia.org/wiki/Capability-based_security) (Wikipedia)
-- [Principio de mínimo privilegio](https://en.wikipedia.org/wiki/Principle_of_least_privilege) (Wikipedia)
-- [Problema del delegado confundido](https://en.wikipedia.org/wiki/Confused_deputy_problem) (Wikipedia)
+- [Seguridad basada en capacidades](https://en.wikipedia.org/wiki/Capability-based_security) (Wikipedia, en inglés)
+- [Principio de mínimo privilegio](https://es.wikipedia.org/wiki/Principio_de_m%C3%ADnimo_privilegio) (Wikipedia)
+- [Problema del delegado confundido](https://en.wikipedia.org/wiki/Confused_deputy_problem) (Wikipedia, en inglés)
 
 **En este repositorio:**
 

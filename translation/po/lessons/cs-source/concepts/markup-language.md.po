@@ -72,12 +72,12 @@ msgstr "[XAML](⟦DEST_0001⟧) (Wikipedia)"
 #: lessons/cs-source/concepts/markup-language.md:15
 msgctxt "s-fa84697d0f2a-0007"
 msgid "[XML external entity attack](⟦DEST_0001⟧) (Wikipedia)"
-msgstr "[Ataque de entidad externa XML](⟦DEST_0001⟧) (Wikipedia)"
+msgstr "[Ataque de entidad externa XML](⟦DEST_0001⟧) (Wikipedia, en inglés)"
 
 #: lessons/cs-source/concepts/markup-language.md:16
 msgctxt "s-f0cafbb2ba6a-0008"
 msgid ""
 "[Deserialization cheat sheet](⟦DEST_0001⟧) (OWASP), on loading data safely"
 msgstr ""
-"[Guía rápida de deserialización](⟦DEST_0001⟧) (OWASP), sobre cómo cargar "
-"datos con seguridad"
+"[Guía rápida de deserialización](⟦DEST_0001⟧) (OWASP, en inglés), sobre cómo"
+" cargar datos con seguridad"

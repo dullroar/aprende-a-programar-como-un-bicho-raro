@@ -675,7 +675,7 @@ msgstr "[Tar (informática)](⟦DEST_0001⟧)) (Wikipedia): el formato, sus bloq
 #: lessons/study-guides/languages/tar.md:229
 msgctxt "s-d486dcc94073-0129"
 msgid "[GNU tar: Checkpoints](⟦DEST_0001⟧) (GNU Project): the official description of ⟦CODE_0002⟧, ⟦CODE_0003⟧ and ⟦CODE_0004⟧. The checkpoint behavior this guide leans on is documented here, but how many records a command writes is measured, not promised."
-msgstr "[GNU tar: Puntos de control](⟦DEST_0001⟧) (Proyecto GNU): la descripción oficial de ⟦CODE_0002⟧, ⟦CODE_0003⟧ y ⟦CODE_0004⟧. El comportamiento de los puntos de control en el que se apoya esta guía está documentado aquí, pero cuántos registros escribe un comando se midió y no se promete."
+msgstr "[GNU tar: Puntos de control](⟦DEST_0001⟧) (Proyecto GNU, en inglés): la descripción oficial de ⟦CODE_0002⟧, ⟦CODE_0003⟧ y ⟦CODE_0004⟧. El comportamiento de los puntos de control en el que se apoya esta guía está documentado aquí, pero cuántos registros escribe un comando se midió y no se promete."
 
 #: lessons/study-guides/languages/tar.md:230
 msgctxt "s-dc2ca6e56b00-0130"

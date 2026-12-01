@@ -184,7 +184,7 @@ msgstr "[Generador (programación)](⟦DEST_0001⟧)) (Wikipedia)"
 #: lessons/cs-source/concepts/generators.md:35
 msgctxt "s-a2e2a3189bba-0022"
 msgid "[Stream (computing)](⟦DEST_0001⟧)) (Wikipedia)"
-msgstr "[Flujo (informática)](⟦DEST_0001⟧)) (Wikipedia)"
+msgstr "[Flujo (informática)](⟦DEST_0001⟧)) (Wikipedia, en inglés)"
 
 #: lessons/cs-source/concepts/generators.md:36
 msgctxt "s-a08ca335e818-0023"

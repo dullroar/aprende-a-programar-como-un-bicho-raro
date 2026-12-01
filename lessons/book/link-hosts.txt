@@ -3,6 +3,7 @@
 # Ask before adding a host. `build.py --check` fails on any other host.
 #
 # en.wikipedia.org                CC BY-SA
+# es.wikipedia.org                Spanish Wikipedia, CC BY-SA. Approved in decision D5 (v4-es-2 c14): the Spanish edition links the Spanish article where one exists.
 # www.rfc-editor.org              IETF RFCs, free to reuse
 # owasp.org                       OWASP community pages, CC BY-SA 4.0
 # cheatsheetseries.owasp.org      OWASP cheat sheets, CC BY-SA 4.0
@@ -16,6 +17,7 @@
 # langsec.org                     the LangSec project site, free to read. Approved in u05-link-hosts.
 # arxiv.org                       preprint server, free to read. Approved in u05-link-hosts.
 en.wikipedia.org
+es.wikipedia.org
 www.rfc-editor.org
 owasp.org
 cheatsheetseries.owasp.org

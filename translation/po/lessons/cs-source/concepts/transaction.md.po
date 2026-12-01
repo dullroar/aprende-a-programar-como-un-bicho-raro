@@ -145,4 +145,4 @@ msgstr "[ACID](⟦DEST_0001⟧) (Wikipedia)"
 #: lessons/cs-source/concepts/transaction.md:41
 msgctxt "s-df36d601acac-0027"
 msgid "[Commit (data management)](⟦DEST_0001⟧)) (Wikipedia)"
-msgstr "[Confirmación (gestión de datos)](⟦DEST_0001⟧)) (Wikipedia)"
+msgstr "[Confirmación (gestión de datos)](⟦DEST_0001⟧)) (Wikipedia, en inglés)"

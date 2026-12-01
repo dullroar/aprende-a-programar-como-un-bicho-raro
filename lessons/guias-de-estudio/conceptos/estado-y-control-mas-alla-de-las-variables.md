@@ -161,7 +161,7 @@ Responde cada pregunta con tus propias palabras antes de leer el texto en cursiv
 
 ## Lecturas adicionales
 
-- [Estado (informática)](https://en.wikipedia.org/wiki/State_(computer_science)) (Wikipedia): qué cuenta como estado.
-- [Máquina de estados finitos](https://en.wikipedia.org/wiki/Finite-state_machine) (Wikipedia): el sentido formal de "estado y paso".
-- [Contador de programa](https://en.wikipedia.org/wiki/Program_counter) (Wikipedia): el registro detrás de "qué se ejecuta después".
-- [Continuación](https://en.wikipedia.org/wiki/Continuation) (Wikipedia): la idea de que "el resto de la computación" puede guardarse como un valor.
+- [Estado (informática)](https://es.wikipedia.org/wiki/Estado_(inform%C3%A1tica)) (Wikipedia): qué cuenta como estado.
+- [Máquina de estados finitos](https://es.wikipedia.org/wiki/Aut%C3%B3mata_finito) (Wikipedia): el sentido formal de "estado y paso".
+- [Contador de programa](https://es.wikipedia.org/wiki/Contador_de_programa) (Wikipedia): el registro detrás de "qué se ejecuta después".
+- [Continuación](https://en.wikipedia.org/wiki/Continuation) (Wikipedia, en inglés): la idea de que "el resto de la computación" puede guardarse como un valor.

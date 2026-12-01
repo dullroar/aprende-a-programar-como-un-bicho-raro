@@ -10,5 +10,5 @@ El principio de mínimo privilegio dice que cada parte de un sistema debe recibi
 
 **Lee más:**
 
-- [Principio de mínimo privilegio](https://en.wikipedia.org/wiki/Principle_of_least_privilege) (Wikipedia)
-- [RFC 4949: glosario de seguridad en Internet](https://www.rfc-editor.org/rfc/rfc4949), que define el término (busca "least privilege" en la página)
+- [Principio de mínimo privilegio](https://es.wikipedia.org/wiki/Principio_de_m%C3%ADnimo_privilegio) (Wikipedia)
+- [RFC 4949: glosario de seguridad en Internet](https://www.rfc-editor.org/rfc/rfc4949) (en inglés), que define el término (busca "least privilege" en la página)

@@ -225,7 +225,7 @@ Responde cada pregunta con tus propias palabras antes de leer el texto en cursiv
 
 ## Lecturas adicionales
 
-- [Tar (informática)](https://en.wikipedia.org/wiki/Tar_(computing)) (Wikipedia): el formato, sus bloques y su historia.
-- [GNU tar: Puntos de control](https://www.gnu.org/software/tar/manual/html_node/checkpoints.html) (Proyecto GNU): la descripción oficial de `--checkpoint`, `--checkpoint-action` y `TAR_CHECKPOINT`. El comportamiento de los puntos de control en el que se apoya esta guía está documentado aquí, pero cuántos registros escribe un comando se midió y no se promete.
-- [Serialización](https://en.wikipedia.org/wiki/Serialization) (Wikipedia): por qué los datos que se escriben y se vuelven a leer pueden convertirse en un programa.
+- [Tar (informática)](https://es.wikipedia.org/wiki/Tar) (Wikipedia): el formato, sus bloques y su historia.
+- [GNU tar: Puntos de control](https://www.gnu.org/software/tar/manual/html_node/checkpoints.html) (Proyecto GNU, en inglés): la descripción oficial de `--checkpoint`, `--checkpoint-action` y `TAR_CHECKPOINT`. El comportamiento de los puntos de control en el que se apoya esta guía está documentado aquí, pero cuántos registros escribe un comando se midió y no se promete.
+- [Serialización](https://es.wikipedia.org/wiki/Serializaci%C3%B3n) (Wikipedia): por qué los datos que se escriben y se vuelven a leer pueden convertirse en un programa.
 - [Capacidad y autoridad](../../informatica/01-lectura-de-un-programa-adversarial.md#capacidad-y-autoridad) (este libro): por qué la autoridad viene del comando que ejecuta un programa, no de los datos que lee.

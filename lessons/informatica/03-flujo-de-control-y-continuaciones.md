@@ -23,8 +23,8 @@ El flujo de control es el orden en que se ejecutan los pasos de un programa. Los
 
 **Lee más:**
 
-- [Flujo de control](https://en.wikipedia.org/wiki/Control_flow) (Wikipedia)
-- [Grafo de flujo de control](https://en.wikipedia.org/wiki/Control-flow_graph) (Wikipedia)
+- [Flujo de control](https://es.wikipedia.org/wiki/Estructuras_de_control) (Wikipedia)
+- [Grafo de flujo de control](https://es.wikipedia.org/wiki/Grafo_de_control_de_flujo) (Wikipedia)
 
 **En este repositorio:**
 
@@ -61,9 +61,9 @@ El flujo de control es el orden en que se ejecutan los pasos de un programa. Los
 
 **Lee más:**
 
-- [Goto](https://en.wikipedia.org/wiki/Goto) (Wikipedia)
-- [Teorema de la programación estructurada](https://en.wikipedia.org/wiki/Structured_program_theorem) (Wikipedia)
-- [Considerado perjudicial](https://en.wikipedia.org/wiki/Considered_harmful) (Wikipedia)
+- [Goto](https://es.wikipedia.org/wiki/GOTO) (Wikipedia)
+- [Teorema de la programación estructurada](https://es.wikipedia.org/wiki/Teorema_del_programa_estructurado) (Wikipedia)
+- [Considerado perjudicial](https://en.wikipedia.org/wiki/Considered_harmful) (Wikipedia, en inglés)
 
 **En este repositorio:**
 
@@ -80,8 +80,8 @@ El contador de programa es un registro que guarda la dirección de la siguiente 
 
 **Lee más:**
 
-- [Contador de programa](https://en.wikipedia.org/wiki/Program_counter) (Wikipedia)
-- [Intérprete (informática)](https://en.wikipedia.org/wiki/Interpreter_(computing)) (Wikipedia)
+- [Contador de programa](https://es.wikipedia.org/wiki/Contador_de_programa) (Wikipedia)
+- [Intérprete (informática)](https://es.wikipedia.org/wiki/Int%C3%A9rprete_(inform%C3%A1tica)) (Wikipedia)
 
 **En este repositorio:**
 
@@ -117,9 +117,9 @@ Al descender, cada llamada pasa una instancia más pequeña del problema a la si
 
 **Lee más:**
 
-- [Recursión (informática)](https://en.wikipedia.org/wiki/Recursion_(computer_science)) (Wikipedia)
-- [Llamada de cola](https://en.wikipedia.org/wiki/Tail_call) (Wikipedia)
-- [Recursión](https://developer.mozilla.org/en-US/docs/Glossary/Recursion) (glosario de MDN)
+- [Recursión (informática)](https://es.wikipedia.org/wiki/Recursi%C3%B3n_(ciencias_de_computaci%C3%B3n)) (Wikipedia)
+- [Llamada de cola](https://en.wikipedia.org/wiki/Tail_call) (Wikipedia, en inglés)
+- [Recursión](https://developer.mozilla.org/es/docs/Glossary/Recursion) (glosario de MDN)
 
 **En este repositorio:**
 
@@ -150,8 +150,8 @@ Cada pasada aplica la misma función `f`. La ejecución se detiene cuando una pa
 
 **Lee más:**
 
-- [Iteración de punto fijo](https://en.wikipedia.org/wiki/Fixed-point_iteration) (Wikipedia)
-- [Punto fijo (matemáticas)](https://en.wikipedia.org/wiki/Fixed_point_(mathematics)) (Wikipedia)
+- [Iteración de punto fijo](https://es.wikipedia.org/wiki/M%C3%A9todo_del_punto_fijo) (Wikipedia)
+- [Punto fijo (matemáticas)](https://es.wikipedia.org/wiki/Punto_fijo) (Wikipedia)
 
 **En este repositorio:**
 
@@ -192,7 +192,7 @@ El control cambia solo cuando una corrutina lo cede, así que solo se ejecuta un
 
 **Lee más:**
 
-- [Corrutina](https://en.wikipedia.org/wiki/Coroutine) (Wikipedia)
+- [Corrutina](https://es.wikipedia.org/wiki/Corrutina) (Wikipedia)
 - [Iteradores y generadores](04-evaluacion-y-demanda.md#iteradores-y-generadores) en "Evaluación y demanda"
 
 **En este repositorio:**
@@ -228,9 +228,9 @@ A la izquierda, el punto de retorno queda oculto en la pila de quien llama. La f
 
 **Lee más:**
 
-- [Continuación](https://en.wikipedia.org/wiki/Continuation) (Wikipedia)
-- [Estilo de paso de continuaciones](https://en.wikipedia.org/wiki/Continuation-passing_style) (Wikipedia)
-- [Llamada con la continuación actual](https://en.wikipedia.org/wiki/Call-with-current-continuation) (Wikipedia)
+- [Continuación](https://en.wikipedia.org/wiki/Continuation) (Wikipedia, en inglés)
+- [Estilo de paso de continuaciones](https://es.wikipedia.org/wiki/Continuation-passing_style) (Wikipedia)
+- [Llamada con la continuación actual](https://en.wikipedia.org/wiki/Call-with-current-continuation) (Wikipedia, en inglés)
 
 **En este repositorio:**
 
@@ -251,8 +251,8 @@ El código automodificable cambia sus propias instrucciones mientras se ejecuta.
 
 **Lee más:**
 
-- [Código automodificable](https://en.wikipedia.org/wiki/Self-modifying_code) (Wikipedia)
-- [Compilación en tiempo de ejecución](https://en.wikipedia.org/wiki/Just-in-time_compilation) (Wikipedia)
+- [Código automodificable](https://es.wikipedia.org/wiki/C%C3%B3digo_mutante) (Wikipedia)
+- [Compilación en tiempo de ejecución](https://es.wikipedia.org/wiki/Compilaci%C3%B3n_en_tiempo_de_ejecuci%C3%B3n) (Wikipedia)
 
 **En este repositorio:**
 
@@ -273,8 +273,8 @@ En [`tar-gnu-weird`](../../src/tar-gnu-weird/README.md), un punto de control de 
 
 **Lee más:**
 
-- [Reloj lógico](https://en.wikipedia.org/wiki/Logical_clock) (Wikipedia)
-- [Marca de tiempo de Lamport](https://en.wikipedia.org/wiki/Lamport_timestamp) (Wikipedia)
+- [Reloj lógico](https://en.wikipedia.org/wiki/Logical_clock) (Wikipedia, en inglés)
+- [Marca de tiempo de Lamport](https://es.wikipedia.org/wiki/Tiempos_l%C3%B3gicos_de_Lamport) (Wikipedia)
 
 **En este repositorio:**
 

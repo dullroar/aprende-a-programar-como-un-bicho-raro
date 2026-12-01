@@ -33,6 +33,6 @@ En ambos paneles, el operando izquierdo determina la respuesta y el derecho se o
 
 **Lee más:**
 
-- [Evaluación de cortocircuito](https://en.wikipedia.org/wiki/Short-circuit_evaluation) (Wikipedia)
-- [Sistema de objetos de Common Lisp](https://en.wikipedia.org/wiki/Common_Lisp_Object_System) (Wikipedia)
-- [AND lógico (`&&`)](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Logical_AND) (MDN), que explica el cortocircuito en palabras sencillas
+- [Evaluación de cortocircuito](https://es.wikipedia.org/wiki/Evaluaci%C3%B3n_de_cortocircuito) (Wikipedia)
+- [Sistema de objetos de Common Lisp](https://es.wikipedia.org/wiki/Common_Lisp_Object_System) (Wikipedia)
+- [AND lógico (`&&`)](https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Operators/Logical_AND) (MDN), que explica el cortocircuito en palabras sencillas

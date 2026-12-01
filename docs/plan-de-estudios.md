@@ -73,8 +73,8 @@ Los estudiantes de posgrado hacen el nivel obligatorio y sustituyen el nivel "El
 | --- | --- | --- |
 | B: Bicho raro | Boucher y Anderson, "Trojan Source: Invisible Vulnerabilities" ([página del proyecto](https://trojansource.codes/)) | Relaciona el ataque con tus entradas de las semanas 1 y 2. ¿Qué entrada podría ocultar un carácter? |
 | I: Impulso | Dijkstra, "Go To Statement Considered Harmful" (la sentencia go to, considerada dañina), memorando EWD 215 ([archivo de Dijkstra](https://www.cs.utexas.edu/~EWD/)) | Relaciona el argumento con COBOL, Forth y Make. ¿Qué entrada tiene un salto que el argumento no previó? |
-| C: Camino indirecto | Hughes, "Why Functional Programming Matters" (por qué importa la programación funcional; no hay una copia gratuita aprobada; consulta [John Hughes](https://en.wikipedia.org/wiki/John_Hughes_(computer_scientist))) | Relaciona los argumentos a favor de la pereza con las entradas de Haskell y JavaScript. ¿Dónde tiene la demanda un costo mayor que lo que ahorra? |
-| H: Huellas | Gray, "The Transaction Concept: Virtues and Limitations" (el concepto de transacción: virtudes y limitaciones; no hay una copia gratuita aprobada; consulta [Jim Gray](https://en.wikipedia.org/wiki/Jim_Gray_(computer_scientist))) | Relaciona el artículo con tus filas de punto de confirmación. ¿Qué efecto de las entradas de regex, sed y AWK sobrevive a un fallo? |
+| C: Camino indirecto | Hughes, "Why Functional Programming Matters" (por qué importa la programación funcional; no hay una copia gratuita aprobada; consulta [John Hughes](https://en.wikipedia.org/wiki/John_Hughes_(computer_scientist)) (en inglés)) | Relaciona los argumentos a favor de la pereza con las entradas de Haskell y JavaScript. ¿Dónde tiene la demanda un costo mayor que lo que ahorra? |
+| H: Huellas | Gray, "The Transaction Concept: Virtues and Limitations" (el concepto de transacción: virtudes y limitaciones; no hay una copia gratuita aprobada; consulta [Jim Gray](https://es.wikipedia.org/wiki/Jim_Gray)) | Relaciona el artículo con tus filas de punto de confirmación. ¿Qué efecto de las entradas de regex, sed y AWK sobrevive a un fallo? |
 | O: Octetos | Bratus y otros, "Exploit Programming: From Buffer Overflows to Weird Machines and Theory of Computation" (desbordamientos de búfer, máquinas raras y teoría de la computación; [LangSec](https://langsec.org/)) | Relaciona el artículo con las entradas de m4, Tcl y tar. Nombra una máquina rara que el artículo no previó. |
 
 Para los estudiantes de posgrado, las tareas escritas sustituyen el nivel "Elige una" del trabajo semanal. No sustituyen el nivel obligatorio. El proyecto final también debe incluir una comparación con un diseño publicado.
@@ -124,18 +124,18 @@ Un lenguaje histórico no es una curiosidad. Cada uno resolvió un problema de s
 
 | Lenguaje | Época | Problema de la época | Idea que conservas |
 | --- | --- | --- | --- |
-| [Lisp](https://en.wikipedia.org/wiki/Lisp_(programming_language)) | 1958 | La investigación en IA necesitaba procesar símbolos y listas, no solo números. | El código se puede tratar como datos. Recolección de basura. |
-| [COBOL](https://en.wikipedia.org/wiki/COBOL) | 1959 | Las empresas necesitaban programas legibles para los auditores y utilizables en computadoras de distintas marcas. | Datos declarados como un contrato. Aritmética decimal exacta. |
-| [APL](https://en.wikipedia.org/wiki/APL_(programming_language)) | Década de 1960 | Los matemáticos necesitaban una sola notación para las operaciones sobre arreglos completos. | Piensa en arreglos, no en bucles. |
-| [ed](https://en.wikipedia.org/wiki/Ed_(software)) | 1969 | Las terminales imprimían en papel, así que los usuarios editaban texto sin ver una pantalla. | Los comandos como un lenguaje pequeño. Un comando fallido como condición. |
-| [Forth](https://en.wikipedia.org/wiki/Forth_(programming_language)) | Alrededor de 1970 | Las computadoras pequeñas que controlaban instrumentos tenían muy poca memoria. | Una pila y un diccionario bastan para un lenguaje. |
-| [sed](https://en.wikipedia.org/wiki/Sed) y [AWK](https://en.wikipedia.org/wiki/AWK) | Década de 1970 | Había demasiados archivos para editarlos a mano, así que las canalizaciones filtraban flujos. | Patrón y acción. El bucle implícito. |
-| [m4](https://en.wikipedia.org/wiki/M4_(computer_language)) | Década de 1970 | Un solo texto fuente tenía que producir código para muchos destinos. | La expansión y el reescaneo son cómputo. |
-| [Make](https://en.wikipedia.org/wiki/Make_(software)) | 1976 | Reconstruir a mano después de cada cambio era lento y propenso a errores. | Declara las dependencias. Deja que la herramienta elija el orden. |
-| [tar](https://en.wikipedia.org/wiki/Tar_(computing)) | Finales de la década de 1970 | Las unidades de cinta leían y escribían mejor en secuencia, y desplazar la cinta hasta una posición concreta era lento. | Serialización. Un archivo empaquetado puede llevar efectos cuando algo lo interpreta. |
-| [Tcl](https://en.wikipedia.org/wiki/Tcl) | 1988 | Los autores de herramientas necesitaban un lenguaje de comandos para integrar en sus programas. | Todo es una cadena de texto. El código se puede tratar como datos. |
-| [Haskell](https://en.wikipedia.org/wiki/Haskell) | 1990 | Los investigadores tenían muchos lenguajes funcionales perezosos y necesitaban un estándar compartido. | Pereza. Pureza. La demanda impulsa la evaluación. |
-| [JavaScript](https://en.wikipedia.org/wiki/JavaScript) | 1995 | Los navegadores necesitaban programas pequeños que reaccionaran a los eventos del usuario. | El bucle de eventos. Clausuras. Retrollamadas. |
+| [Lisp](https://es.wikipedia.org/wiki/Lisp) | 1958 | La investigación en IA necesitaba procesar símbolos y listas, no solo números. | El código se puede tratar como datos. Recolección de basura. |
+| [COBOL](https://es.wikipedia.org/wiki/COBOL) | 1959 | Las empresas necesitaban programas legibles para los auditores y utilizables en computadoras de distintas marcas. | Datos declarados como un contrato. Aritmética decimal exacta. |
+| [APL](https://es.wikipedia.org/wiki/APL) | Década de 1960 | Los matemáticos necesitaban una sola notación para las operaciones sobre arreglos completos. | Piensa en arreglos, no en bucles. |
+| [ed](https://es.wikipedia.org/wiki/Ed_(Unix)) | 1969 | Las terminales imprimían en papel, así que los usuarios editaban texto sin ver una pantalla. | Los comandos como un lenguaje pequeño. Un comando fallido como condición. |
+| [Forth](https://es.wikipedia.org/wiki/Forth) | Alrededor de 1970 | Las computadoras pequeñas que controlaban instrumentos tenían muy poca memoria. | Una pila y un diccionario bastan para un lenguaje. |
+| [sed](https://es.wikipedia.org/wiki/Sed_(inform%C3%A1tica)) y [AWK](https://es.wikipedia.org/wiki/AWK) | Década de 1970 | Había demasiados archivos para editarlos a mano, así que las canalizaciones filtraban flujos. | Patrón y acción. El bucle implícito. |
+| [m4](https://es.wikipedia.org/wiki/M4_(lenguaje_de_programaci%C3%B3n)) | Década de 1970 | Un solo texto fuente tenía que producir código para muchos destinos. | La expansión y el reescaneo son cómputo. |
+| [Make](https://es.wikipedia.org/wiki/Make) | 1976 | Reconstruir a mano después de cada cambio era lento y propenso a errores. | Declara las dependencias. Deja que la herramienta elija el orden. |
+| [tar](https://es.wikipedia.org/wiki/Tar) | Finales de la década de 1970 | Las unidades de cinta leían y escribían mejor en secuencia, y desplazar la cinta hasta una posición concreta era lento. | Serialización. Un archivo empaquetado puede llevar efectos cuando algo lo interpreta. |
+| [Tcl](https://en.wikipedia.org/wiki/Tcl) (en inglés) | 1988 | Los autores de herramientas necesitaban un lenguaje de comandos para integrar en sus programas. | Todo es una cadena de texto. El código se puede tratar como datos. |
+| [Haskell](https://es.wikipedia.org/wiki/Haskell) | 1990 | Los investigadores tenían muchos lenguajes funcionales perezosos y necesitaban un estándar compartido. | Pereza. Pureza. La demanda impulsa la evaluación. |
+| [JavaScript](https://es.wikipedia.org/wiki/JavaScript) | 1995 | Los navegadores necesitaban programas pequeños que reaccionaran a los eventos del usuario. | El bucle de eventos. Clausuras. Retrollamadas. |
 
 ## Cómo pensar sobre los programas adversariales
 

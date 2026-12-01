@@ -10,5 +10,5 @@ Un sistema de transición es la máquina más simple: un conjunto de *estados* y
 
 **Lee más:**
 
-- [Sistema de transición](https://en.wikipedia.org/wiki/Transition_system) (Wikipedia)
-- [Máquina de estados finitos](https://en.wikipedia.org/wiki/Finite-state_machine) (Wikipedia)
+- [Sistema de transición](https://en.wikipedia.org/wiki/Transition_system) (Wikipedia, en inglés)
+- [Máquina de estados finitos](https://es.wikipedia.org/wiki/Aut%C3%B3mata_finito) (Wikipedia)

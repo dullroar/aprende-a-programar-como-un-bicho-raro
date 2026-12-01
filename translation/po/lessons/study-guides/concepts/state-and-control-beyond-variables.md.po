@@ -545,4 +545,4 @@ msgstr "[Contador de programa](⟦DEST_0001⟧) (Wikipedia): el registro detrás
 #: lessons/study-guides/concepts/state-and-control-beyond-variables.md:167
 msgctxt "s-1287c4364d0c-0103"
 msgid "[Continuation](⟦DEST_0001⟧) (Wikipedia): the idea that \"the rest of the computation\" can be stored as a value."
-msgstr "[Continuación](⟦DEST_0001⟧) (Wikipedia): la idea de que \"el resto de la computación\" puede guardarse como un valor."
+msgstr "[Continuación](⟦DEST_0001⟧) (Wikipedia, en inglés): la idea de que \"el resto de la computación\" puede guardarse como un valor."

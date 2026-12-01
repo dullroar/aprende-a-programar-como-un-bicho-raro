@@ -145,4 +145,4 @@ msgstr "[Separación de responsabilidades](⟦DEST_0001⟧) (Wikipedia)"
 #: lessons/cs-source/concepts/computation-versus-orchestration.md:43
 msgctxt "s-682de74a586e-0027"
 msgid "[Orchestration (computing)](⟦DEST_0001⟧)) (Wikipedia)"
-msgstr "[Orquestación (informática)](⟦DEST_0001⟧)) (Wikipedia)"
+msgstr "[Orquestación (informática)](⟦DEST_0001⟧)) (Wikipedia, en inglés)"

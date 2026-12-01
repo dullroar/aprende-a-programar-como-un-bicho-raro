@@ -95,7 +95,7 @@ msgstr "[Transparencia referencial](⟦DEST_0001⟧) (Wikipedia)"
 #: lessons/cs-source/concepts/referential-transparency.md:36
 msgctxt "s-57640ab2c477-0017"
 msgid "[Pure function](⟦DEST_0001⟧) (Wikipedia)"
-msgstr "[Función pura](⟦DEST_0001⟧) (Wikipedia)"
+msgstr "[Función pura](⟦DEST_0001⟧) (Wikipedia, en inglés)"
 
 #: lessons/cs-source/concepts/referential-transparency.md:37
 msgctxt "s-168061abec27-0018"

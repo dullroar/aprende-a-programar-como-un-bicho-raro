@@ -10,5 +10,5 @@ El flujo de control es el orden en que se ejecutan los pasos de un programa. Los
 
 **Lee más:**
 
-- [Flujo de control](https://en.wikipedia.org/wiki/Control_flow) (Wikipedia)
-- [Grafo de flujo de control](https://en.wikipedia.org/wiki/Control-flow_graph) (Wikipedia)
+- [Flujo de control](https://es.wikipedia.org/wiki/Estructuras_de_control) (Wikipedia)
+- [Grafo de flujo de control](https://es.wikipedia.org/wiki/Grafo_de_control_de_flujo) (Wikipedia)

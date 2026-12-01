@@ -158,4 +158,4 @@ msgstr "[M4 (lenguaje de programación)](⟦DEST_0001⟧)) (Wikipedia)"
 #: lessons/cs-source/concepts/macro-processing.md:28
 msgctxt "s-e78c8f669c41-0018"
 msgid "[Hygienic macro](⟦DEST_0001⟧) (Wikipedia)"
-msgstr "[Macro higiénica](⟦DEST_0001⟧) (Wikipedia)"
+msgstr "[Macro higiénica](⟦DEST_0001⟧) (Wikipedia, en inglés)"
