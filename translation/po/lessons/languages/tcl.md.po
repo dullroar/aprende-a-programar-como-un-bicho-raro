@@ -225,7 +225,7 @@ msgstr "Mira los [ejercicios](⟦DEST_0001⟧)."
 #: lessons/languages/tcl.md:91
 msgctxt "s-12d0b77aba94-0043"
 msgid "Quirks"
-msgstr "Particularidades"
+msgstr "Peculiaridades"
 
 #: lessons/languages/tcl.md:93
 msgctxt "s-cef7284ba1ff-0044"

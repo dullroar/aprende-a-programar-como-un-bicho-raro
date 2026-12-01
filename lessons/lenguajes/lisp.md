@@ -81,7 +81,7 @@ Usos legítimos: **las combinaciones de `or`/`and` son herramientas reales** par
 
 Consulta los [ejercicios](../exercises.md#b10-lisp-cambia-la-combinación-de-métodos-verificado).
 
-## Particularidades
+## Peculiaridades
 
 - **El orden de las cláusulas de `LOOP` importa.** Mueve `until` por encima de `collect` y se descarta la tarjeta que cruza el tope. Es la misma trampa que en `takeWhile` de Haskell ([por qué `span`](haskell.md)).
 - **Las definiciones se ejecutan en orden.** Este programa define `defcard` empezando por el final, de modo que cada superclase ya esté definida. CLOS permite una referencia hacia adelante, pero las implementaciones difieren en si eso produce una advertencia.

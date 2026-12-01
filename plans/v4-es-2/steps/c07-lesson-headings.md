@@ -1,6 +1,6 @@
 ---
 id: c07-lesson-headings
-status: pending
+status: done
 depends_on: [c06-intro]
 touches:
   - lessons/lenguajes/**
@@ -24,7 +24,7 @@ gate: python3 -I tools/edition_checks.py --only E04,E05 && python3 -I tools/veri
 agent: claude
 claimed_by: ""
 claimed_at: ""
-evidence: ""
+evidence: "2026-11-30: gate passed (edition_checks --only E04,E05; verify --fast; secret_guard --tracked; git diff --check). Rarezas and most 'behind this page' forms were already fixed by c06. Fixed lisp, tcl (Peculiaridades) and forth, m4 (La informática detrás de esta página) in lessons and PO files. Updated es/es_id in anchors.json and unit ids in source-map.jsonl by hand: apply.py --relink rewrote English-layout files, so it was reverted. No links to the old anchors exist. concepts_of already uses the right word."
 ---
 # One form for each recurring heading in the 15 lessons
 

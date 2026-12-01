@@ -127,7 +127,7 @@ flowchart TD
 **Por qué importa este mecanismo:** el contador de programa es una variable, y un programa puede reescribirla. El estado son dos números en la pila de datos, y sobreviven al retroceso porque nada más los toca. Esto funciona porque las palabras se leen de una línea de entrada, y no funciona igual dentro de una definición. Para el bucle ordinario, consulta [`forth`](../../src/forth/README.md).
 <!-- END GENERATED program-flow:languages/forth.md -->
 
-## Informática detrás de esta página
+## La informática detrás de esta página
 
 <!-- BEGIN GENERATED concepts:languages/forth.md -->
 Las ideas de ciencias de la computación detrás de esta página: [Máquinas de pila](../informatica/02-que-cuenta-como-maquina.md#máquinas-de-pila), [Máquinas de registros y máquinas de contadores](../informatica/02-que-cuenta-como-maquina.md#máquinas-de-registros-y-máquinas-de-contadores), [Flujo de control](../informatica/03-flujo-de-control-y-continuaciones.md#flujo-de-control), [El contador de programa](../informatica/03-flujo-de-control-y-continuaciones.md#el-contador-de-programa), [Análisis sintáctico](../informatica/05-lenguajes-formales-como-sustratos-de-computacion.md#análisis-sintáctico), [Estado](../informatica/06-estado-mas-alla-de-las-variables.md#estado), [La pila como estructura de datos](../informatica/06-estado-mas-alla-de-las-variables.md#la-pila-como-estructura-de-datos), [Reflexión y metaprogramación](../informatica/06-estado-mas-alla-de-las-variables.md#reflexión-y-metaprogramación), [Transacciones](../informatica/07-efectos-errores-y-confirmacion.md#transacciones).
