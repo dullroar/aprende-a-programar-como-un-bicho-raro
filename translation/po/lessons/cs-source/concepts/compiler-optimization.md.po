@@ -40,7 +40,7 @@ msgstr "[Compilador optimizador](⟦DEST_0001⟧) (Wikipedia)"
 #: lessons/cs-source/concepts/compiler-optimization.md:14
 msgctxt "s-c71ba2416d89-0006"
 msgid "[As-if rule](⟦DEST_0001⟧) (Wikipedia)"
-msgstr "[Regla \"como si\"](⟦DEST_0001⟧) (Wikipedia)"
+msgstr "[Regla \"como si\"](⟦DEST_0001⟧) (Wikipedia, en inglés)"
 
 #: lessons/cs-source/concepts/compiler-optimization.md:15
 msgctxt "s-453444778478-0007"

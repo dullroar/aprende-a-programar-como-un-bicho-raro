@@ -10,6 +10,6 @@ El estado es todo lo que un programa recuerda entre un paso y otro. Sin él, no 
 
 **Lee más:**
 
-- [Estado (informática)](https://en.wikipedia.org/wiki/State_(computer_science)) (Wikipedia)
-- [Sistema de archivos](https://en.wikipedia.org/wiki/File_system) (Wikipedia), donde la entrada de Make guarda su estado
-- [Variable global](https://en.wikipedia.org/wiki/Global_variable) (Wikipedia)
+- [Estado (informática)](https://es.wikipedia.org/wiki/Estado_(inform%C3%A1tica)) (Wikipedia)
+- [Sistema de archivos](https://es.wikipedia.org/wiki/Sistema_de_archivos) (Wikipedia), donde la entrada de Make guarda su estado
+- [Variable global](https://es.wikipedia.org/wiki/Variable_global) (Wikipedia)

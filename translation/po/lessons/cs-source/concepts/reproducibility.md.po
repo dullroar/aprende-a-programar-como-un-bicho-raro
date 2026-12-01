@@ -40,7 +40,7 @@ msgstr "**Lee más:**"
 #: lessons/cs-source/concepts/reproducibility.md:15
 msgctxt "s-68218a22230e-0006"
 msgid "[Reproducible builds](⟦DEST_0001⟧) (Wikipedia)"
-msgstr "[Compilaciones reproducibles](⟦DEST_0001⟧) (Wikipedia)"
+msgstr "[Compilaciones reproducibles](⟦DEST_0001⟧) (Wikipedia, en inglés)"
 
 #: lessons/cs-source/concepts/reproducibility.md:16
 msgctxt "s-f7f5e94c4357-0007"

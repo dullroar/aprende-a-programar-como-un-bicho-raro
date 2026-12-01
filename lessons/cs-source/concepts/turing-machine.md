@@ -10,6 +10,6 @@ Una máquina de Turing tiene una cinta sin fin de celdas, un cabezal que lee y e
 
 **Lee más:**
 
-- [Máquina de Turing](https://en.wikipedia.org/wiki/Turing_machine) (Wikipedia)
-- [Problema de la parada](https://en.wikipedia.org/wiki/Halting_problem) (Wikipedia)
-- [Tesis de Church-Turing](https://en.wikipedia.org/wiki/Church%E2%80%93Turing_thesis) (Wikipedia)
+- [Máquina de Turing](https://es.wikipedia.org/wiki/M%C3%A1quina_de_Turing) (Wikipedia)
+- [Problema de la parada](https://es.wikipedia.org/wiki/Problema_de_la_parada) (Wikipedia)
+- [Tesis de Church-Turing](https://es.wikipedia.org/wiki/Tesis_de_Church-Turing) (Wikipedia)

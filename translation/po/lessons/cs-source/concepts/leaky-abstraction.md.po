@@ -35,7 +35,7 @@ msgstr "**Lee más:**"
 #: lessons/cs-source/concepts/leaky-abstraction.md:13
 msgctxt "s-dd3c1fff4508-0005"
 msgid "[Leaky abstraction](⟦DEST_0001⟧) (Wikipedia)"
-msgstr "[Abstracción con fugas](⟦DEST_0001⟧) (Wikipedia)"
+msgstr "[Abstracción con fugas](⟦DEST_0001⟧) (Wikipedia, en inglés)"
 
 #: lessons/cs-source/concepts/leaky-abstraction.md:14
 msgctxt "s-a12b292d00b7-0006"

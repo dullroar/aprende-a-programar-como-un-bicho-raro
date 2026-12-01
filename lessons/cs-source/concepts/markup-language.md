@@ -10,7 +10,7 @@ Un lenguaje de marcado es texto con anotaciones que describen su estructura: HTM
 
 **Lee más:**
 
-- [Lenguaje de marcado](https://en.wikipedia.org/wiki/Markup_language) (Wikipedia)
-- [XAML](https://en.wikipedia.org/wiki/XAML) (Wikipedia)
-- [Ataque de entidad externa XML](https://en.wikipedia.org/wiki/XML_external_entity_attack) (Wikipedia)
-- [Guía rápida de deserialización](https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html) (OWASP), sobre cómo cargar datos con seguridad
+- [Lenguaje de marcado](https://es.wikipedia.org/wiki/Lenguaje_de_marcado) (Wikipedia)
+- [XAML](https://es.wikipedia.org/wiki/XAML) (Wikipedia)
+- [Ataque de entidad externa XML](https://en.wikipedia.org/wiki/XML_external_entity_attack) (Wikipedia, en inglés)
+- [Guía rápida de deserialización](https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html) (OWASP, en inglés), sobre cómo cargar datos con seguridad

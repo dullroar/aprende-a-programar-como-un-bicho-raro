@@ -10,6 +10,6 @@ En 1956 Noam Chomsky ordenó los lenguajes formales en cuatro clases según su p
 
 **Lee más:**
 
-- [Jerarquía de Chomsky](https://en.wikipedia.org/wiki/Chomsky_hierarchy) (Wikipedia)
-- [Lenguaje formal](https://en.wikipedia.org/wiki/Formal_language) (Wikipedia)
-- [Autómata con pila](https://en.wikipedia.org/wiki/Pushdown_automaton) (Wikipedia)
+- [Jerarquía de Chomsky](https://es.wikipedia.org/wiki/Jerarqu%C3%ADa_de_Chomsky) (Wikipedia)
+- [Lenguaje formal](https://es.wikipedia.org/wiki/Lenguaje_formal) (Wikipedia)
+- [Autómata con pila](https://es.wikipedia.org/wiki/Aut%C3%B3mata_con_pila) (Wikipedia)

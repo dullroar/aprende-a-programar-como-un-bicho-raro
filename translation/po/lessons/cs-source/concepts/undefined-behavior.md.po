@@ -40,9 +40,9 @@ msgstr "[Comportamiento indefinido](⟦DEST_0001⟧) (Wikipedia)"
 #: lessons/cs-source/concepts/undefined-behavior.md:14
 msgctxt "s-2fba66e1edd4-0006"
 msgid "[Unspecified behavior](⟦DEST_0001⟧) (Wikipedia)"
-msgstr "[Comportamiento no especificado](⟦DEST_0001⟧) (Wikipedia)"
+msgstr "[Comportamiento no especificado](⟦DEST_0001⟧) (Wikipedia, en inglés)"
 
 #: lessons/cs-source/concepts/undefined-behavior.md:15
 msgctxt "s-3252ca50621d-0007"
 msgid "[AddressSanitizer](⟦DEST_0001⟧) (Wikipedia)"
-msgstr "[AddressSanitizer](⟦DEST_0001⟧) (Wikipedia)"
+msgstr "[AddressSanitizer](⟦DEST_0001⟧) (Wikipedia, en inglés)"

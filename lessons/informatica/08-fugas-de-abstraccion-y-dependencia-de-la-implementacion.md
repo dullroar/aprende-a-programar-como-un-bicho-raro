@@ -23,8 +23,8 @@ Una abstracción oculta detalles para que puedas pensar a un nivel más alto. Un
 
 **Lee más:**
 
-- [Abstracción con fugas](https://en.wikipedia.org/wiki/Leaky_abstraction) (Wikipedia)
-- [Abstracción (informática)](https://en.wikipedia.org/wiki/Abstraction_(computer_science)) (Wikipedia)
+- [Abstracción con fugas](https://en.wikipedia.org/wiki/Leaky_abstraction) (Wikipedia, en inglés)
+- [Abstracción (informática)](https://es.wikipedia.org/wiki/Abstracci%C3%B3n_(inform%C3%A1tica)) (Wikipedia)
 
 **En este repositorio:**
 
@@ -41,9 +41,9 @@ Los estándares usan tres palabras distintas para decir "el estándar no lo dice
 
 **Lee más:**
 
-- [Comportamiento indefinido](https://en.wikipedia.org/wiki/Undefined_behavior) (Wikipedia)
-- [Comportamiento no especificado](https://en.wikipedia.org/wiki/Unspecified_behavior) (Wikipedia)
-- [AddressSanitizer](https://en.wikipedia.org/wiki/AddressSanitizer) (Wikipedia)
+- [Comportamiento indefinido](https://es.wikipedia.org/wiki/Comportamiento_indefinido) (Wikipedia)
+- [Comportamiento no especificado](https://en.wikipedia.org/wiki/Unspecified_behavior) (Wikipedia, en inglés)
+- [AddressSanitizer](https://en.wikipedia.org/wiki/AddressSanitizer) (Wikipedia, en inglés)
 
 **En este repositorio:**
 
@@ -62,8 +62,8 @@ El software es portable si se ejecuta bien en más de un entorno: otro sistema o
 
 **Lee más:**
 
-- [Portabilidad del software](https://en.wikipedia.org/wiki/Software_portability) (Wikipedia)
-- [POSIX](https://en.wikipedia.org/wiki/POSIX) (Wikipedia)
+- [Portabilidad del software](https://es.wikipedia.org/wiki/Portabilidad) (Wikipedia)
+- [POSIX](https://es.wikipedia.org/wiki/POSIX) (Wikipedia)
 
 **En este repositorio:**
 
@@ -85,9 +85,9 @@ Un compilador optimizador reescribe tu programa para que se ejecute más rápido
 
 **Lee más:**
 
-- [Compilador optimizador](https://en.wikipedia.org/wiki/Optimizing_compiler) (Wikipedia)
-- [Regla "como si"](https://en.wikipedia.org/wiki/As-if_rule) (Wikipedia)
-- [Eliminación de código muerto](https://en.wikipedia.org/wiki/Dead-code_elimination) (Wikipedia)
+- [Compilador optimizador](https://es.wikipedia.org/wiki/Compilador_optimizador) (Wikipedia)
+- [Regla "como si"](https://en.wikipedia.org/wiki/As-if_rule) (Wikipedia, en inglés)
+- [Eliminación de código muerto](https://es.wikipedia.org/wiki/Eliminaci%C3%B3n_de_c%C3%B3digo_muerto) (Wikipedia)
 
 **En este repositorio:**
 
@@ -105,8 +105,8 @@ La ley de Hyrum dice que, si una interfaz tiene suficientes usuarios, alguien de
 
 **Lee más:**
 
-- [Ley de Hyrum](https://en.wikipedia.org/wiki/Hyrum%27s_law) (Wikipedia)
-- [Compatibilidad con versiones anteriores](https://en.wikipedia.org/wiki/Backward_compatibility) (Wikipedia)
+- [Ley de Hyrum](https://en.wikipedia.org/wiki/Hyrum%27s_law) (Wikipedia, en inglés)
+- [Compatibilidad con versiones anteriores](https://es.wikipedia.org/wiki/Retrocompatibilidad) (Wikipedia)
 
 **En este repositorio:**
 
@@ -128,9 +128,9 @@ La complejidad temporal describe cómo crece el tiempo de ejecución con el tama
 
 **Lee más:**
 
-- [Complejidad temporal](https://en.wikipedia.org/wiki/Time_complexity) (Wikipedia)
-- [Notación de O grande](https://en.wikipedia.org/wiki/Big_O_notation) (Wikipedia)
-- [Teoría de la complejidad computacional](https://en.wikipedia.org/wiki/Computational_complexity_theory) (Wikipedia)
+- [Complejidad temporal](https://es.wikipedia.org/wiki/Complejidad_temporal) (Wikipedia)
+- [Notación de O grande](https://es.wikipedia.org/wiki/Cota_superior_asint%C3%B3tica) (Wikipedia)
+- [Teoría de la complejidad computacional](https://es.wikipedia.org/wiki/Teor%C3%ADa_de_la_complejidad_computacional) (Wikipedia)
 
 **En este repositorio:**
 
@@ -147,9 +147,9 @@ ReDoS (denegación de servicio mediante expresiones regulares) es un ataque que 
 
 **Lee más:**
 
-- [Denegación de servicio mediante una expresión regular](https://en.wikipedia.org/wiki/Regular_expression_denial_of_service) (Wikipedia)
-- [Ataque de complejidad algorítmica](https://en.wikipedia.org/wiki/Algorithmic_complexity_attack) (Wikipedia)
-- [Denegación de servicio mediante una expresión regular: ReDoS](https://owasp.org/www-community/attacks/Regular_expression_Denial_of_Service_-_ReDoS) (OWASP)
+- [Denegación de servicio mediante una expresión regular](https://es.wikipedia.org/wiki/ReDoS) (Wikipedia)
+- [Ataque de complejidad algorítmica](https://es.wikipedia.org/wiki/Ataque_de_complejidad_algor%C3%ADtmica) (Wikipedia)
+- [Denegación de servicio mediante una expresión regular: ReDoS](https://owasp.org/www-community/attacks/Regular_expression_Denial_of_Service_-_ReDoS) (OWASP, en inglés)
 
 **En este repositorio:**
 
@@ -168,8 +168,8 @@ La compilación del libro que lees funciona así: ordena cada lista, nada consul
 
 **Lee más:**
 
-- [Compilaciones reproducibles](https://en.wikipedia.org/wiki/Reproducible_builds) (Wikipedia)
-- [Algoritmo determinista](https://en.wikipedia.org/wiki/Deterministic_algorithm) (Wikipedia)
+- [Compilaciones reproducibles](https://en.wikipedia.org/wiki/Reproducible_builds) (Wikipedia, en inglés)
+- [Algoritmo determinista](https://es.wikipedia.org/wiki/Algoritmo_determinista) (Wikipedia)
 
 **En este repositorio:**
 

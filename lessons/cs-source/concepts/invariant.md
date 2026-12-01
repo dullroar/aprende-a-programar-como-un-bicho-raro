@@ -10,5 +10,5 @@ Una invariante es un hecho que sigue siendo cierto en cada paso. No puedes proba
 
 **Lee más:**
 
-- [Invariante (informática)](https://en.wikipedia.org/wiki/Invariant_(computer_science)) (Wikipedia)
-- [Invariante de bucle](https://en.wikipedia.org/wiki/Loop_invariant) (Wikipedia)
+- [Invariante (informática)](https://es.wikipedia.org/wiki/Invariante) (Wikipedia)
+- [Invariante de bucle](https://es.wikipedia.org/wiki/Ciclo_invariante) (Wikipedia)

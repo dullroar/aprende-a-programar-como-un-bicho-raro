@@ -36,9 +36,9 @@ Un modelo de cómputo describe con precisión qué significa "computar": en qué
 
 **Lee más:**
 
-- [Modelo de cómputo](https://en.wikipedia.org/wiki/Model_of_computation) (Wikipedia)
-- [Máquina abstracta](https://en.wikipedia.org/wiki/Abstract_machine) (Wikipedia)
-- [Tesis de Church–Turing](https://en.wikipedia.org/wiki/Church%E2%80%93Turing_thesis) (Wikipedia)
+- [Modelo de cómputo](https://es.wikipedia.org/wiki/Modelo_de_computaci%C3%B3n) (Wikipedia)
+- [Máquina abstracta](https://es.wikipedia.org/wiki/M%C3%A1quina_abstracta) (Wikipedia)
+- [Tesis de Church–Turing](https://es.wikipedia.org/wiki/Tesis_de_Church-Turing) (Wikipedia)
 
 **En este repositorio:**
 
@@ -53,8 +53,8 @@ Un sistema de transición es la máquina más simple: un conjunto de *estados* y
 
 **Lee más:**
 
-- [Sistema de transición](https://en.wikipedia.org/wiki/Transition_system) (Wikipedia)
-- [Máquina de estados finitos](https://en.wikipedia.org/wiki/Finite-state_machine) (Wikipedia)
+- [Sistema de transición](https://en.wikipedia.org/wiki/Transition_system) (Wikipedia, en inglés)
+- [Máquina de estados finitos](https://es.wikipedia.org/wiki/Aut%C3%B3mata_finito) (Wikipedia)
 
 **En este repositorio:**
 
@@ -76,8 +76,8 @@ Todo estado debe quedar escrito en algún medio. Un número puede ser marcas de 
 
 **Lee más:**
 
-- [Sistema de numeración unario](https://en.wikipedia.org/wiki/Unary_numeral_system) (Wikipedia)
-- [Numeración de Gödel](https://en.wikipedia.org/wiki/G%C3%B6del_numbering) (Wikipedia)
+- [Sistema de numeración unario](https://es.wikipedia.org/wiki/Sistema_de_numeraci%C3%B3n_unario) (Wikipedia)
+- [Numeración de Gödel](https://es.wikipedia.org/wiki/Numeraci%C3%B3n_de_G%C3%B6del) (Wikipedia)
 
 **En este repositorio:**
 
@@ -101,8 +101,8 @@ Una invariante es un hecho que sigue siendo cierto en cada paso. No puedes proba
 
 **Lee más:**
 
-- [Invariante (informática)](https://en.wikipedia.org/wiki/Invariant_(computer_science)) (Wikipedia)
-- [Invariante de bucle](https://en.wikipedia.org/wiki/Loop_invariant) (Wikipedia)
+- [Invariante (informática)](https://es.wikipedia.org/wiki/Invariante) (Wikipedia)
+- [Invariante de bucle](https://es.wikipedia.org/wiki/Ciclo_invariante) (Wikipedia)
 
 **En este repositorio:**
 
@@ -122,8 +122,8 @@ La observabilidad mide cuánto puedes saber del interior de un sistema desde fue
 
 **Lee más:**
 
-- [Observabilidad (software)](https://en.wikipedia.org/wiki/Observability_(software)) (Wikipedia)
-- [Heisenbug](https://en.wikipedia.org/wiki/Heisenbug) (Wikipedia)
+- [Observabilidad (software)](https://en.wikipedia.org/wiki/Observability_(software)) (Wikipedia, en inglés)
+- [Heisenbug](https://es.wikipedia.org/wiki/Heisenbug) (Wikipedia)
 
 **En este repositorio:**
 
@@ -165,9 +165,9 @@ Lee el dibujo de arriba abajo. `ADD` no dice dónde están sus entradas: desapil
 
 **Lee más:**
 
-- [Máquina de pila](https://en.wikipedia.org/wiki/Stack_machine) (Wikipedia)
-- [Notación polaca inversa](https://en.wikipedia.org/wiki/Reverse_Polish_notation) (Wikipedia)
-- [Forth (lenguaje de programación)](https://en.wikipedia.org/wiki/Forth_(programming_language)) (Wikipedia)
+- [Máquina de pila](https://es.wikipedia.org/wiki/M%C3%A1quina_de_pila) (Wikipedia)
+- [Notación polaca inversa](https://es.wikipedia.org/wiki/Notaci%C3%B3n_polaca_inversa) (Wikipedia)
+- [Forth (lenguaje de programación)](https://es.wikipedia.org/wiki/Forth) (Wikipedia)
 
 **En este repositorio:**
 
@@ -204,8 +204,8 @@ A la izquierda, la instrucción nombra sus celdas (`R1` y `R2`). A la derecha, l
 
 **Lee más:**
 
-- [Máquina de registros](https://en.wikipedia.org/wiki/Register_machine) (Wikipedia)
-- [Máquina de contadores](https://en.wikipedia.org/wiki/Counter_machine) (Wikipedia)
+- [Máquina de registros](https://es.wikipedia.org/wiki/M%C3%A1quina_de_registro) (Wikipedia)
+- [Máquina de contadores](https://en.wikipedia.org/wiki/Counter_machine) (Wikipedia, en inglés)
 
 **En este repositorio:**
 
@@ -225,9 +225,9 @@ Una máquina de Turing tiene una cinta sin fin de celdas, un cabezal que lee y e
 
 **Lee más:**
 
-- [Máquina de Turing](https://en.wikipedia.org/wiki/Turing_machine) (Wikipedia)
-- [Problema de la parada](https://en.wikipedia.org/wiki/Halting_problem) (Wikipedia)
-- [Tesis de Church-Turing](https://en.wikipedia.org/wiki/Church%E2%80%93Turing_thesis) (Wikipedia)
+- [Máquina de Turing](https://es.wikipedia.org/wiki/M%C3%A1quina_de_Turing) (Wikipedia)
+- [Problema de la parada](https://es.wikipedia.org/wiki/Problema_de_la_parada) (Wikipedia)
+- [Tesis de Church-Turing](https://es.wikipedia.org/wiki/Tesis_de_Church-Turing) (Wikipedia)
 
 **En este repositorio:**
 
@@ -261,7 +261,7 @@ Lo que decide es el orden de las reglas, no la posición en el texto. `BAA` tien
 
 **Lee más:**
 
-- [Algoritmo de Markov](https://en.wikipedia.org/wiki/Markov_algorithm) (Wikipedia)
+- [Algoritmo de Markov](https://en.wikipedia.org/wiki/Markov_algorithm) (Wikipedia, en inglés)
 - [Reescritura de términos y de cadenas de texto](05-lenguajes-formales-como-sustratos-de-computacion.md#reescritura-de-términos-y-de-cadenas-de-texto) en "Los lenguajes formales como sustratos de cómputo"
 
 **En este repositorio:**
@@ -280,9 +280,9 @@ Un sistema es Turing completo si puede simular cualquier máquina de Turing (con
 
 **Lee más:**
 
-- [Completitud de Turing](https://en.wikipedia.org/wiki/Turing_completeness) (Wikipedia)
-- [Teorema de Rice](https://en.wikipedia.org/wiki/Rice%27s_theorem) (Wikipedia)
-- [Regla del menor poder](https://en.wikipedia.org/wiki/Rule_of_least_power) (Wikipedia)
+- [Completitud de Turing](https://es.wikipedia.org/wiki/Turing_completo) (Wikipedia)
+- [Teorema de Rice](https://es.wikipedia.org/wiki/Teorema_de_Rice) (Wikipedia)
+- [Regla del menor poder](https://en.wikipedia.org/wiki/Rule_of_least_power) (Wikipedia, en inglés)
 
 **En este repositorio:**
 
@@ -303,8 +303,8 @@ Puedes describir así cada entrada que nombra su máquina. Tres lo hacen en su p
 
 **Lee más:**
 
-- [Semántica operacional](https://en.wikipedia.org/wiki/Operational_semantics) (Wikipedia)
-- [Sistema de transiciones](https://en.wikipedia.org/wiki/Transition_system) (Wikipedia)
+- [Semántica operacional](https://es.wikipedia.org/wiki/Sem%C3%A1ntica_operacional) (Wikipedia)
+- [Sistema de transiciones](https://en.wikipedia.org/wiki/Transition_system) (Wikipedia, en inglés)
 
 **En este repositorio:**
 
@@ -352,8 +352,8 @@ El anfitrión decide *cuándo* y el trabajador decide *cuál es el siguiente val
 
 **Lee más:**
 
-- [Separación de responsabilidades](https://en.wikipedia.org/wiki/Separation_of_concerns) (Wikipedia)
-- [Orquestación (informática)](https://en.wikipedia.org/wiki/Orchestration_(computing)) (Wikipedia)
+- [Separación de responsabilidades](https://es.wikipedia.org/wiki/Separaci%C3%B3n_de_intereses) (Wikipedia)
+- [Orquestación (informática)](https://en.wikipedia.org/wiki/Orchestration_(computing)) (Wikipedia, en inglés)
 
 **En este repositorio:**
 

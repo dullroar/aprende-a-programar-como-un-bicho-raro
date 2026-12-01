@@ -40,7 +40,7 @@ Ambas llamadas devuelven un valor. Solo la segunda cambia también algo fuera de
 
 **Lee más:**
 
-- [Efecto secundario (informática)](https://en.wikipedia.org/wiki/Side_effect_(computer_science)) (Wikipedia)
+- [Efecto secundario (informática)](https://es.wikipedia.org/wiki/Efecto_secundario_(inform%C3%A1tica)) (Wikipedia)
 - [Transparencia referencial](04-evaluacion-y-demanda.md#transparencia-referencial) en "Evaluación y demanda"
 
 **En este repositorio:**
@@ -76,9 +76,9 @@ Los lenguajes funcionales puros tienen una respuesta ingeniosa a los efectos sec
 
 **Lee más:**
 
-- [Mónada (programación funcional)](https://en.wikipedia.org/wiki/Monad_(functional_programming)) (Wikipedia)
-- [Sistema de efectos](https://en.wikipedia.org/wiki/Effect_system) (Wikipedia)
-- [Haskell](https://en.wikipedia.org/wiki/Haskell) (Wikipedia)
+- [Mónada (programación funcional)](https://es.wikipedia.org/wiki/M%C3%B3nada_(programaci%C3%B3n_funcional)) (Wikipedia)
+- [Sistema de efectos](https://es.wikipedia.org/wiki/Sistema_de_efectos) (Wikipedia)
+- [Haskell](https://es.wikipedia.org/wiki/Haskell) (Wikipedia)
 
 **En este repositorio:**
 
@@ -114,8 +114,8 @@ El `return` normal de `save` y `process` nunca se ejecuta. La excepción sale de
 
 **Lee más:**
 
-- [Manejo de excepciones](https://en.wikipedia.org/wiki/Exception_handling) (Wikipedia)
-- [Sistema de fallo rápido](https://en.wikipedia.org/wiki/Fail-fast_system) (Wikipedia)
+- [Manejo de excepciones](https://es.wikipedia.org/wiki/Manejo_de_excepciones) (Wikipedia)
+- [Sistema de fallo rápido](https://en.wikipedia.org/wiki/Fail-fast_system) (Wikipedia, en inglés)
 
 **En este repositorio:**
 
@@ -144,7 +144,7 @@ El estado es un solo número pequeño. Quien llama solo aprende qué rama tomar,
 
 **Lee más:**
 
-- [Estado de salida](https://en.wikipedia.org/wiki/Exit_status) (Wikipedia)
+- [Estado de salida](https://es.wikipedia.org/wiki/Estado_de_salida) (Wikipedia)
 
 **En este repositorio:**
 
@@ -164,8 +164,8 @@ Una restricción de integridad es una regla que la propia base de datos hace cum
 
 **Lee más:**
 
-- [Restricción de integridad](https://en.wikipedia.org/wiki/Integrity_constraint) (Wikipedia)
-- [Restricción de comprobación](https://en.wikipedia.org/wiki/Check_constraint) (Wikipedia)
+- [Restricción de integridad](https://en.wikipedia.org/wiki/Integrity_constraint) (Wikipedia, en inglés)
+- [Restricción de comprobación](https://en.wikipedia.org/wiki/Check_constraint) (Wikipedia, en inglés)
 
 **En este repositorio:**
 
@@ -202,8 +202,8 @@ La búsqueda recuerda las elecciones que aún tienen alternativas sin probar. Cu
 
 **Lee más:**
 
-- [Retroceso](https://en.wikipedia.org/wiki/Backtracking) (Wikipedia)
-- [Expresión regular](https://en.wikipedia.org/wiki/Regular_expression) (Wikipedia)
+- [Retroceso](https://es.wikipedia.org/wiki/Vuelta_atr%C3%A1s) (Wikipedia)
+- [Expresión regular](https://es.wikipedia.org/wiki/Expresi%C3%B3n_regular) (Wikipedia)
 
 **En este repositorio:**
 
@@ -238,8 +238,8 @@ Compara este dibujo con el retroceso simple. En ese caso, la búsqueda probaría
 
 **Lee más:**
 
-- [Corte (programación lógica)](https://en.wikipedia.org/wiki/Cut_(logic_programming)) (Wikipedia)
-- [Prolog](https://en.wikipedia.org/wiki/Prolog) (Wikipedia)
+- [Corte (programación lógica)](https://en.wikipedia.org/wiki/Cut_(logic_programming)) (Wikipedia, en inglés)
+- [Prolog](https://es.wikipedia.org/wiki/Prolog) (Wikipedia)
 
 **En este repositorio:**
 
@@ -284,9 +284,9 @@ sequenceDiagram
 
 **Lee más:**
 
-- [Transacción de base de datos](https://en.wikipedia.org/wiki/Database_transaction) (Wikipedia)
-- [ACID](https://en.wikipedia.org/wiki/ACID) (Wikipedia)
-- [Confirmación (gestión de datos)](https://en.wikipedia.org/wiki/Commit_(data_management)) (Wikipedia)
+- [Transacción de base de datos](https://es.wikipedia.org/wiki/Transacci%C3%B3n_(inform%C3%A1tica)) (Wikipedia)
+- [ACID](https://es.wikipedia.org/wiki/ACID) (Wikipedia)
+- [Confirmación (gestión de datos)](https://en.wikipedia.org/wiki/Commit_(data_management)) (Wikipedia, en inglés)
 
 **En este repositorio:**
 
@@ -319,9 +319,9 @@ Para una operación `f` sobre un estado `s`, la idempotencia significa `f(f(s)) 
 
 **Lee más:**
 
-- [Idempotencia](https://en.wikipedia.org/wiki/Idempotence) (Wikipedia)
-- [Idempotente](https://developer.mozilla.org/en-US/docs/Glossary/Idempotent) (glosario de MDN)
-- [RFC 9110, sección 9.2.2: métodos idempotentes](https://www.rfc-editor.org/rfc/rfc9110)
+- [Idempotencia](https://es.wikipedia.org/wiki/Idempotencia) (Wikipedia)
+- [Idempotente](https://developer.mozilla.org/en-US/docs/Glossary/Idempotent) (glosario de MDN, en inglés)
+- [RFC 9110, sección 9.2.2: métodos idempotentes](https://www.rfc-editor.org/rfc/rfc9110) (en inglés)
 
 **En este repositorio:**
 
@@ -338,8 +338,8 @@ Un código es seguro entre hilos (*thread-safe*) si se comporta bien cuando vari
 
 **Lee más:**
 
-- [Seguridad entre hilos](https://en.wikipedia.org/wiki/Thread_safety) (Wikipedia)
-- [Condición de carrera](https://en.wikipedia.org/wiki/Race_condition) (Wikipedia)
+- [Seguridad entre hilos](https://es.wikipedia.org/wiki/Seguridad_en_hilos) (Wikipedia)
+- [Condición de carrera](https://es.wikipedia.org/wiki/Condici%C3%B3n_de_carrera) (Wikipedia)
 
 **En este repositorio:**
 

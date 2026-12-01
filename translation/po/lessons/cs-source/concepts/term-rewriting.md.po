@@ -40,7 +40,7 @@ msgstr "[Reescritura](⟦DEST_0001⟧) (Wikipedia)"
 #: lessons/cs-source/concepts/term-rewriting.md:14
 msgctxt "s-9dfa78c99b2e-0006"
 msgid "[Confluence (abstract rewriting)](⟦DEST_0001⟧)) (Wikipedia)"
-msgstr "[Confluencia (reescritura abstracta)](⟦DEST_0001⟧)) (Wikipedia)"
+msgstr "[Confluencia (reescritura abstracta)](⟦DEST_0001⟧)) (Wikipedia, en inglés)"
 
 #: lessons/cs-source/concepts/term-rewriting.md:15
 msgctxt "s-80033d693d30-0007"

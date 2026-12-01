@@ -35,9 +35,9 @@ msgstr "**Lee más:**"
 #: lessons/cs-source/concepts/integrity-constraint.md:13
 msgctxt "s-f9f7247942fc-0005"
 msgid "[Integrity constraint](⟦DEST_0001⟧) (Wikipedia)"
-msgstr "[Restricción de integridad](⟦DEST_0001⟧) (Wikipedia)"
+msgstr "[Restricción de integridad](⟦DEST_0001⟧) (Wikipedia, en inglés)"
 
 #: lessons/cs-source/concepts/integrity-constraint.md:14
 msgctxt "s-16f878a0e3a5-0006"
 msgid "[Check constraint](⟦DEST_0001⟧) (Wikipedia)"
-msgstr "[Restricción de comprobación](⟦DEST_0001⟧) (Wikipedia)"
+msgstr "[Restricción de comprobación](⟦DEST_0001⟧) (Wikipedia, en inglés)"

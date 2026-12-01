@@ -24,6 +24,6 @@ Para una operación `f` sobre un estado `s`, la idempotencia significa `f(f(s)) 
 
 **Lee más:**
 
-- [Idempotencia](https://en.wikipedia.org/wiki/Idempotence) (Wikipedia)
-- [Idempotente](https://developer.mozilla.org/en-US/docs/Glossary/Idempotent) (glosario de MDN)
-- [RFC 9110, sección 9.2.2: métodos idempotentes](https://www.rfc-editor.org/rfc/rfc9110)
+- [Idempotencia](https://es.wikipedia.org/wiki/Idempotencia) (Wikipedia)
+- [Idempotente](https://developer.mozilla.org/en-US/docs/Glossary/Idempotent) (glosario de MDN, en inglés)
+- [RFC 9110, sección 9.2.2: métodos idempotentes](https://www.rfc-editor.org/rfc/rfc9110) (en inglés)

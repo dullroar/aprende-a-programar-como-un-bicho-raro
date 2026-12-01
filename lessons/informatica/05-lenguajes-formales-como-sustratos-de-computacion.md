@@ -23,9 +23,9 @@ En 1956 Noam Chomsky ordenó los lenguajes formales en cuatro clases según su p
 
 **Lee más:**
 
-- [Jerarquía de Chomsky](https://en.wikipedia.org/wiki/Chomsky_hierarchy) (Wikipedia)
-- [Lenguaje formal](https://en.wikipedia.org/wiki/Formal_language) (Wikipedia)
-- [Autómata con pila](https://en.wikipedia.org/wiki/Pushdown_automaton) (Wikipedia)
+- [Jerarquía de Chomsky](https://es.wikipedia.org/wiki/Jerarqu%C3%ADa_de_Chomsky) (Wikipedia)
+- [Lenguaje formal](https://es.wikipedia.org/wiki/Lenguaje_formal) (Wikipedia)
+- [Autómata con pila](https://es.wikipedia.org/wiki/Aut%C3%B3mata_con_pila) (Wikipedia)
 
 **En este repositorio:**
 
@@ -42,10 +42,10 @@ Una expresión regular es un patrón compacto para un conjunto de cadenas de tex
 
 **Lee más:**
 
-- [Expresión regular](https://en.wikipedia.org/wiki/Regular_expression) (Wikipedia)
-- [Construcción de Thompson](https://en.wikipedia.org/wiki/Thompson%27s_construction) (Wikipedia)
-- [Estrella de Kleene](https://en.wikipedia.org/wiki/Kleene_star) (Wikipedia)
-- [Expresiones regulares](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions) (MDN), una guía práctica de la notación
+- [Expresión regular](https://es.wikipedia.org/wiki/Expresi%C3%B3n_regular) (Wikipedia)
+- [Construcción de Thompson](https://es.wikipedia.org/wiki/Algoritmo_de_Thompson) (Wikipedia)
+- [Estrella de Kleene](https://es.wikipedia.org/wiki/Clausura_de_Kleene) (Wikipedia)
+- [Expresiones regulares](https://developer.mozilla.org/es/docs/Web/JavaScript/Guide/Regular_expressions) (MDN), una guía práctica de la notación
 
 **En este repositorio:**
 
@@ -71,9 +71,9 @@ El análisis sintáctico convierte texto en una estructura según una gramática
 
 **Lee más:**
 
-- [Análisis sintáctico](https://en.wikipedia.org/wiki/Parsing) (Wikipedia)
-- [Analizador sintáctico de descenso recursivo](https://en.wikipedia.org/wiki/Recursive_descent_parser) (Wikipedia)
-- [RFC 8259: el formato JSON](https://www.rfc-editor.org/rfc/rfc8259), una gramática breve y precisa
+- [Análisis sintáctico](https://en.wikipedia.org/wiki/Parsing) (Wikipedia, en inglés)
+- [Analizador sintáctico de descenso recursivo](https://en.wikipedia.org/wiki/Recursive_descent_parser) (Wikipedia, en inglés)
+- [RFC 8259: el formato JSON](https://www.rfc-editor.org/rfc/rfc8259) (en inglés), una gramática breve y precisa
 
 **En este repositorio:**
 
@@ -93,8 +93,8 @@ Reescribir significa reemplazar partes de una estructura según unas reglas, una
 
 **Lee más:**
 
-- [Reescritura](https://en.wikipedia.org/wiki/Rewriting) (Wikipedia)
-- [Confluencia (reescritura abstracta)](https://en.wikipedia.org/wiki/Confluence_(abstract_rewriting)) (Wikipedia)
+- [Reescritura](https://es.wikipedia.org/wiki/Reescritura) (Wikipedia)
+- [Confluencia (reescritura abstracta)](https://en.wikipedia.org/wiki/Confluence_(abstract_rewriting)) (Wikipedia, en inglés)
 - [Algoritmos de Markov](02-que-cuenta-como-maquina.md#algoritmos-de-markov) en "¿Qué cuenta como una máquina?"
 
 **En este repositorio:**
@@ -127,9 +127,9 @@ La flecha importante es la que vuelve atrás. El expansor no se limita a imprimi
 
 **Lee más:**
 
-- [Macro (informática)](https://en.wikipedia.org/wiki/Macro_(computer_science)) (Wikipedia)
-- [M4 (lenguaje de programación)](https://en.wikipedia.org/wiki/M4_(computer_language)) (Wikipedia)
-- [Macro higiénica](https://en.wikipedia.org/wiki/Hygienic_macro) (Wikipedia)
+- [Macro (informática)](https://es.wikipedia.org/wiki/Macro) (Wikipedia)
+- [M4 (lenguaje de programación)](https://es.wikipedia.org/wiki/M4_(lenguaje_de_programaci%C3%B3n)) (Wikipedia)
+- [Macro higiénica](https://en.wikipedia.org/wiki/Hygienic_macro) (Wikipedia, en inglés)
 
 **En este repositorio:**
 
@@ -148,8 +148,8 @@ La programación declarativa dice *qué* quieres, no *cómo* obtenerlo. SQL, HTM
 
 **Lee más:**
 
-- [Programación declarativa](https://en.wikipedia.org/wiki/Declarative_programming) (Wikipedia)
-- [Regla de la menor potencia](https://en.wikipedia.org/wiki/Rule_of_least_power) (Wikipedia)
+- [Programación declarativa](https://es.wikipedia.org/wiki/Programaci%C3%B3n_declarativa) (Wikipedia)
+- [Regla de la menor potencia](https://en.wikipedia.org/wiki/Rule_of_least_power) (Wikipedia, en inglés)
 
 **En este repositorio:**
 
@@ -171,8 +171,8 @@ Un lenguaje específico de dominio (DSL) es un lenguaje pequeño para una clase 
 
 **Lee más:**
 
-- [Lenguaje específico de dominio](https://en.wikipedia.org/wiki/Domain-specific_language) (Wikipedia)
-- [Efecto de plataforma interna](https://en.wikipedia.org/wiki/Inner-platform_effect) (Wikipedia)
+- [Lenguaje específico de dominio](https://es.wikipedia.org/wiki/Lenguaje_espec%C3%ADfico_de_dominio) (Wikipedia)
+- [Efecto de plataforma interna](https://es.wikipedia.org/wiki/Efecto_inner-platform) (Wikipedia)
 
 **En este repositorio:**
 
@@ -196,10 +196,10 @@ Un lenguaje de marcado es texto con anotaciones que describen su estructura: HTM
 
 **Lee más:**
 
-- [Lenguaje de marcado](https://en.wikipedia.org/wiki/Markup_language) (Wikipedia)
-- [XAML](https://en.wikipedia.org/wiki/XAML) (Wikipedia)
-- [Ataque de entidad externa XML](https://en.wikipedia.org/wiki/XML_external_entity_attack) (Wikipedia)
-- [Guía rápida de deserialización](https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html) (OWASP), sobre cómo cargar datos con seguridad
+- [Lenguaje de marcado](https://es.wikipedia.org/wiki/Lenguaje_de_marcado) (Wikipedia)
+- [XAML](https://es.wikipedia.org/wiki/XAML) (Wikipedia)
+- [Ataque de entidad externa XML](https://en.wikipedia.org/wiki/XML_external_entity_attack) (Wikipedia, en inglés)
+- [Guía rápida de deserialización](https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html) (OWASP, en inglés), sobre cómo cargar datos con seguridad
 
 **En este repositorio:**
 
@@ -231,9 +231,9 @@ La herramienta compara las fechas de los archivos siguiendo las flechas. `source
 
 **Lee más:**
 
-- [Automatización de la compilación](https://en.wikipedia.org/wiki/Build_automation) (Wikipedia)
-- [Make (programa)](https://en.wikipedia.org/wiki/Make_(software)) (Wikipedia)
-- [Compilaciones reproducibles](https://en.wikipedia.org/wiki/Reproducible_builds) (Wikipedia), la idea detrás de la compilación determinista de este libro
+- [Automatización de la compilación](https://en.wikipedia.org/wiki/Build_automation) (Wikipedia, en inglés)
+- [Make (programa)](https://es.wikipedia.org/wiki/Make) (Wikipedia)
+- [Compilaciones reproducibles](https://en.wikipedia.org/wiki/Reproducible_builds) (Wikipedia, en inglés), la idea detrás de la compilación determinista de este libro
 
 **En este repositorio:**
 
@@ -251,9 +251,9 @@ La seguridad basada en teoría de lenguajes (LangSec) es una forma de pensar en 
 
 **Lee más:**
 
-- [Seguridad basada en teoría de lenguajes](https://en.wikipedia.org/wiki/Language-theoretic_security) (Wikipedia)
-- [Principio de robustez](https://en.wikipedia.org/wiki/Robustness_principle) (Wikipedia)
-- [RFC 9413: Cómo mantener protocolos robustos](https://www.rfc-editor.org/rfc/rfc9413), la visión moderna del principio según el IETF
+- [Seguridad basada en teoría de lenguajes](https://en.wikipedia.org/wiki/Language-theoretic_security) (Wikipedia, en inglés)
+- [Principio de robustez](https://es.wikipedia.org/wiki/Principio_de_robustez) (Wikipedia)
+- [RFC 9413: Cómo mantener protocolos robustos](https://www.rfc-editor.org/rfc/rfc9413) (en inglés), la visión moderna del principio según el IETF
 
 **En este repositorio:**
 
@@ -271,8 +271,8 @@ La seguridad basada en teoría de lenguajes (LangSec) es una forma de pensar en 
 
 **Lee más:**
 
-- [Máquina rara](https://en.wikipedia.org/wiki/Weird_machine) (Wikipedia)
-- [Programación orientada al retorno](https://en.wikipedia.org/wiki/Return-oriented_programming) (Wikipedia)
+- [Máquina rara](https://en.wikipedia.org/wiki/Weird_machine) (Wikipedia, en inglés)
+- [Programación orientada al retorno](https://es.wikipedia.org/wiki/Programaci%C3%B3n_orientada_al_retorno) (Wikipedia)
 - [Seguridad basada en teoría de lenguajes](05-lenguajes-formales-como-sustratos-de-computacion.md#seguridad-basada-en-teoría-de-lenguajes)
 
 **En este repositorio:**
@@ -319,10 +319,10 @@ Este libro usa las ideas donde una entrada les da algo concreto a lo que aferrar
 
 **Lee más:**
 
-- [Teoría de categorías](https://en.wikipedia.org/wiki/Category_theory) (Wikipedia)
-- [Categoría (matemáticas)](https://en.wikipedia.org/wiki/Category_(mathematics)) (Wikipedia)
-- [Composición de funciones](https://en.wikipedia.org/wiki/Function_composition) (Wikipedia)
-- [Isomorfismo](https://en.wikipedia.org/wiki/Isomorphism) (Wikipedia)
+- [Teoría de categorías](https://es.wikipedia.org/wiki/Teor%C3%ADa_de_categor%C3%ADas) (Wikipedia)
+- [Categoría (matemáticas)](https://es.wikipedia.org/wiki/Categor%C3%ADa_(matem%C3%A1ticas)) (Wikipedia)
+- [Composición de funciones](https://es.wikipedia.org/wiki/Funci%C3%B3n_compuesta) (Wikipedia)
+- [Isomorfismo](https://es.wikipedia.org/wiki/Isomorfismo) (Wikipedia)
 
 **En este repositorio:**
 
@@ -343,8 +343,8 @@ Varias entradas son intérpretes a pequeña escala. En [`tar-gnu`](../../src/tar
 
 **Lee más:**
 
-- [Intérprete (informática)](https://en.wikipedia.org/wiki/Interpreter_(computing)) (Wikipedia)
-- [Máquina virtual](https://en.wikipedia.org/wiki/Virtual_machine) (Wikipedia)
+- [Intérprete (informática)](https://es.wikipedia.org/wiki/Int%C3%A9rprete_(inform%C3%A1tica)) (Wikipedia)
+- [Máquina virtual](https://es.wikipedia.org/wiki/M%C3%A1quina_virtual) (Wikipedia)
 
 **En este repositorio:**
 

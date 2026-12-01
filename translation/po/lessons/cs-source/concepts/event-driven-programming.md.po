@@ -50,9 +50,9 @@ msgstr "[Programación dirigida por eventos](⟦DEST_0001⟧) (Wikipedia)"
 #: lessons/cs-source/concepts/event-driven-programming.md:18
 msgctxt "s-41625fa0909e-0008"
 msgid "[The event loop](⟦DEST_0001⟧) (MDN)"
-msgstr "[El bucle de eventos](⟦DEST_0001⟧) (MDN)"
+msgstr "[El bucle de eventos](⟦DEST_0001⟧) (MDN, en inglés)"
 
 #: lessons/cs-source/concepts/event-driven-programming.md:19
 msgctxt "s-9339f2ec19ad-0009"
 msgid "[Events: EventEmitter](⟦DEST_0001⟧) (Node.js documentation)"
-msgstr "[Eventos: EventEmitter](⟦DEST_0001⟧) (documentación de Node.js)"
+msgstr "[Eventos: EventEmitter](⟦DEST_0001⟧) (documentación de Node.js, en inglés)"

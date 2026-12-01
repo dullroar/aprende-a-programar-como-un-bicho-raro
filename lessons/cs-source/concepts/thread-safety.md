@@ -10,5 +10,5 @@ Un código es seguro entre hilos (*thread-safe*) si se comporta bien cuando vari
 
 **Lee más:**
 
-- [Seguridad entre hilos](https://en.wikipedia.org/wiki/Thread_safety) (Wikipedia)
-- [Condición de carrera](https://en.wikipedia.org/wiki/Race_condition) (Wikipedia)
+- [Seguridad entre hilos](https://es.wikipedia.org/wiki/Seguridad_en_hilos) (Wikipedia)
+- [Condición de carrera](https://es.wikipedia.org/wiki/Condici%C3%B3n_de_carrera) (Wikipedia)

@@ -28,7 +28,7 @@ La búsqueda de un nombre empieza en el ámbito más interno y sigue hacia afuer
 
 **Lee más:**
 
-- [Ámbito (programación informática)](https://en.wikipedia.org/wiki/Scope_(computer_programming)) (Wikipedia)
-- [Enlace de nombres](https://en.wikipedia.org/wiki/Name_binding) (Wikipedia)
-- [Clausura (programación informática)](https://en.wikipedia.org/wiki/Closure_(computer_programming)) (Wikipedia)
-- [Ámbito](https://developer.mozilla.org/en-US/docs/Glossary/Scope) (glosario de MDN)
+- [Ámbito (programación informática)](https://es.wikipedia.org/wiki/%C3%81mbito_(programaci%C3%B3n)) (Wikipedia)
+- [Enlace de nombres](https://es.wikipedia.org/wiki/Vinculaci%C3%B3n_de_nombres) (Wikipedia)
+- [Clausura (programación informática)](https://es.wikipedia.org/wiki/Clausura_(inform%C3%A1tica)) (Wikipedia)
+- [Ámbito](https://developer.mozilla.org/es/docs/Glossary/Scope) (glosario de MDN)

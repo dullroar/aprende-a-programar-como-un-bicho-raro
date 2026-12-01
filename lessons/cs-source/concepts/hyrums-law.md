@@ -10,5 +10,5 @@ La ley de Hyrum dice que, si una interfaz tiene suficientes usuarios, alguien de
 
 **Lee más:**
 
-- [Ley de Hyrum](https://en.wikipedia.org/wiki/Hyrum%27s_law) (Wikipedia)
-- [Compatibilidad con versiones anteriores](https://en.wikipedia.org/wiki/Backward_compatibility) (Wikipedia)
+- [Ley de Hyrum](https://en.wikipedia.org/wiki/Hyrum%27s_law) (Wikipedia, en inglés)
+- [Compatibilidad con versiones anteriores](https://es.wikipedia.org/wiki/Retrocompatibilidad) (Wikipedia)

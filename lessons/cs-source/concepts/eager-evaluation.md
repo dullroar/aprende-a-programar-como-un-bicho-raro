@@ -10,5 +10,5 @@ La evaluación inmediata calcula un valor en cuanto el código lo pide. Es la op
 
 **Lee más:**
 
-- [Evaluación inmediata](https://en.wikipedia.org/wiki/Eager_evaluation) (Wikipedia)
+- [Evaluación inmediata](https://en.wikipedia.org/wiki/Eager_evaluation) (Wikipedia, en inglés)
 - [[lazy-evaluation]], la idea opuesta

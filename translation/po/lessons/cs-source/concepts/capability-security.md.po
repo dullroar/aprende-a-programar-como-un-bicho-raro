@@ -40,7 +40,7 @@ msgstr "**Lee más:**"
 #: lessons/cs-source/concepts/capability-security.md:15
 msgctxt "s-470f32e3527a-0006"
 msgid "[Capability-based security](⟦DEST_0001⟧) (Wikipedia)"
-msgstr "[Seguridad basada en capacidades](⟦DEST_0001⟧) (Wikipedia)"
+msgstr "[Seguridad basada en capacidades](⟦DEST_0001⟧) (Wikipedia, en inglés)"
 
 #: lessons/cs-source/concepts/capability-security.md:16
 msgctxt "s-94e2057f181f-0007"
@@ -50,4 +50,4 @@ msgstr "[Principio de mínimo privilegio](⟦DEST_0001⟧) (Wikipedia)"
 #: lessons/cs-source/concepts/capability-security.md:17
 msgctxt "s-45332ffc59b2-0008"
 msgid "[Confused deputy problem](⟦DEST_0001⟧) (Wikipedia)"
-msgstr "[Problema del delegado confundido](⟦DEST_0001⟧) (Wikipedia)"
+msgstr "[Problema del delegado confundido](⟦DEST_0001⟧) (Wikipedia, en inglés)"

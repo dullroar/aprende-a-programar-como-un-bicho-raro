@@ -23,9 +23,9 @@ El estado es todo lo que un programa recuerda entre un paso y otro. Sin él, no 
 
 **Lee más:**
 
-- [Estado (informática)](https://en.wikipedia.org/wiki/State_(computer_science)) (Wikipedia)
-- [Sistema de archivos](https://en.wikipedia.org/wiki/File_system) (Wikipedia), donde la entrada de Make guarda su estado
-- [Variable global](https://en.wikipedia.org/wiki/Global_variable) (Wikipedia)
+- [Estado (informática)](https://es.wikipedia.org/wiki/Estado_(inform%C3%A1tica)) (Wikipedia)
+- [Sistema de archivos](https://es.wikipedia.org/wiki/Sistema_de_archivos) (Wikipedia), donde la entrada de Make guarda su estado
+- [Variable global](https://es.wikipedia.org/wiki/Variable_global) (Wikipedia)
 
 **En este repositorio:**
 
@@ -79,9 +79,9 @@ Cada llamada activa tiene su propio marco y el marco más reciente queda arriba.
 
 **Lee más:**
 
-- [Pila de llamadas](https://en.wikipedia.org/wiki/Call_stack) (Wikipedia)
-- [Desbordamiento de búfer en la pila](https://en.wikipedia.org/wiki/Stack_buffer_overflow) (Wikipedia)
-- [Llamada de cola](https://en.wikipedia.org/wiki/Tail_call) (Wikipedia)
+- [Pila de llamadas](https://es.wikipedia.org/wiki/Pila_de_llamadas) (Wikipedia)
+- [Desbordamiento de búfer en la pila](https://es.wikipedia.org/wiki/Desbordamiento_de_pila) (Wikipedia)
+- [Llamada de cola](https://en.wikipedia.org/wiki/Tail_call) (Wikipedia, en inglés)
 
 **En este repositorio:**
 
@@ -122,8 +122,8 @@ Solo puedes acceder a la cima. Apilar agrega un elemento en la cima y desapilar 
 
 **Lee más:**
 
-- [Pila (tipo abstracto de datos)](https://en.wikipedia.org/wiki/Stack_(abstract_data_type)) (Wikipedia)
-- [Autómata de pila](https://en.wikipedia.org/wiki/Pushdown_automaton) (Wikipedia)
+- [Pila (tipo abstracto de datos)](https://es.wikipedia.org/wiki/Pila_(inform%C3%A1tica)) (Wikipedia)
+- [Autómata de pila](https://es.wikipedia.org/wiki/Aut%C3%B3mata_con_pila) (Wikipedia)
 
 **En este repositorio:**
 
@@ -160,10 +160,10 @@ La búsqueda de un nombre empieza en el ámbito más interno y sigue hacia afuer
 
 **Lee más:**
 
-- [Ámbito (programación informática)](https://en.wikipedia.org/wiki/Scope_(computer_programming)) (Wikipedia)
-- [Enlace de nombres](https://en.wikipedia.org/wiki/Name_binding) (Wikipedia)
-- [Clausura (programación informática)](https://en.wikipedia.org/wiki/Closure_(computer_programming)) (Wikipedia)
-- [Ámbito](https://developer.mozilla.org/en-US/docs/Glossary/Scope) (glosario de MDN)
+- [Ámbito (programación informática)](https://es.wikipedia.org/wiki/%C3%81mbito_(programaci%C3%B3n)) (Wikipedia)
+- [Enlace de nombres](https://es.wikipedia.org/wiki/Vinculaci%C3%B3n_de_nombres) (Wikipedia)
+- [Clausura (programación informática)](https://es.wikipedia.org/wiki/Clausura_(inform%C3%A1tica)) (Wikipedia)
+- [Ámbito](https://developer.mozilla.org/es/docs/Glossary/Scope) (glosario de MDN)
 
 **En este repositorio:**
 
@@ -212,9 +212,9 @@ El entorno vive mientras se pueda acceder a la función. Cuando nada apunta a la
 
 **Lee más:**
 
-- [Clausura (programación)](https://en.wikipedia.org/wiki/Closure_(computer_programming)) (Wikipedia)
-- [Ámbito (informática)](https://en.wikipedia.org/wiki/Scope_(computer_science)) (Wikipedia)
-- [Clausuras](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures) (MDN)
+- [Clausura (programación)](https://es.wikipedia.org/wiki/Clausura_(inform%C3%A1tica)) (Wikipedia)
+- [Ámbito (informática)](https://es.wikipedia.org/wiki/%C3%81mbito_(programaci%C3%B3n)) (Wikipedia)
+- [Clausuras](https://developer.mozilla.org/es/docs/Web/JavaScript/Guide/Closures) (MDN)
 
 **En este repositorio:**
 
@@ -235,9 +235,9 @@ Un lenguaje es *homoicónico* cuando sus programas se escriben en sus propias es
 
 **Lee más:**
 
-- [Homoiconicidad](https://en.wikipedia.org/wiki/Homoiconicity) (Wikipedia)
-- [Lisp (lenguaje de programación)](https://en.wikipedia.org/wiki/Lisp_(programming_language)) (Wikipedia)
-- [Metaprogramación](https://en.wikipedia.org/wiki/Metaprogramming) (Wikipedia)
+- [Homoiconicidad](https://es.wikipedia.org/wiki/Homoiconicidad) (Wikipedia)
+- [Lisp (lenguaje de programación)](https://es.wikipedia.org/wiki/Lisp) (Wikipedia)
+- [Metaprogramación](https://es.wikipedia.org/wiki/Metaprogramaci%C3%B3n) (Wikipedia)
 
 **En este repositorio:**
 
@@ -258,9 +258,9 @@ La *reflexión* permite que un programa examine o cambie su propia estructura mi
 
 **Lee más:**
 
-- [Programación reflexiva](https://en.wikipedia.org/wiki/Reflective_programming) (Wikipedia)
-- [Metaprogramación](https://en.wikipedia.org/wiki/Metaprogramming) (Wikipedia)
-- [Metaobjeto](https://en.wikipedia.org/wiki/Metaobject) (Wikipedia)
+- [Programación reflexiva](https://es.wikipedia.org/wiki/Reflexi%C3%B3n_(inform%C3%A1tica)) (Wikipedia)
+- [Metaprogramación](https://es.wikipedia.org/wiki/Metaprogramaci%C3%B3n) (Wikipedia)
+- [Metaobjeto](https://en.wikipedia.org/wiki/Metaobject) (Wikipedia, en inglés)
 
 **En este repositorio:**
 
@@ -297,9 +297,9 @@ Aquí cada flecha va de una entrada de datos al elemento que se construye a part
 
 **Lee más:**
 
-- [Grafo de dependencias](https://en.wikipedia.org/wiki/Dependency_graph) (Wikipedia)
-- [Grafo dirigido acíclico](https://en.wikipedia.org/wiki/Directed_acyclic_graph) (Wikipedia)
-- [Ordenación topológica](https://en.wikipedia.org/wiki/Topological_sorting) (Wikipedia)
+- [Grafo de dependencias](https://en.wikipedia.org/wiki/Dependency_graph) (Wikipedia, en inglés)
+- [Grafo dirigido acíclico](https://es.wikipedia.org/wiki/Grafo_ac%C3%ADclico_dirigido) (Wikipedia)
+- [Ordenación topológica](https://es.wikipedia.org/wiki/Ordenamiento_topol%C3%B3gico) (Wikipedia)
 
 **En este repositorio:**
 
@@ -328,8 +328,8 @@ El código anfitrión ejecuta un solo `INSERT` y no tiene bucle. El disparador p
 
 **Lee más:**
 
-- [Disparador de base de datos](https://en.wikipedia.org/wiki/Database_trigger) (Wikipedia)
-- [SQLite](https://en.wikipedia.org/wiki/SQLite) (Wikipedia)
+- [Disparador de base de datos](https://es.wikipedia.org/wiki/Trigger_(base_de_datos)) (Wikipedia)
+- [SQLite](https://es.wikipedia.org/wiki/SQLite) (Wikipedia)
 
 **En este repositorio:**
 
@@ -383,12 +383,12 @@ Las cuatro tarjetas representan promesas distintas y ninguna implica otra. Que l
 
 **Lee más:**
 
-- [Serialización](https://en.wikipedia.org/wiki/Serialization) (Wikipedia)
-- [Pickle (Python)](https://en.wikipedia.org/wiki/Pickle_(Python)) (Wikipedia)
-- [Tar (informática)](https://en.wikipedia.org/wiki/Tar_(computing)) (Wikipedia)
-- [Deserialización de datos no confiables](https://owasp.org/www-community/vulnerabilities/Deserialization_of_untrusted_data) (OWASP)
-- [Guía rápida de deserialización](https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html) (OWASP)
-- [`JSON`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON) (MDN)
+- [Serialización](https://es.wikipedia.org/wiki/Serializaci%C3%B3n) (Wikipedia)
+- [Pickle (Python)](https://en.wikipedia.org/wiki/Pickle_(Python)) (Wikipedia, en inglés)
+- [Tar (informática)](https://es.wikipedia.org/wiki/Tar) (Wikipedia)
+- [Deserialización de datos no confiables](https://owasp.org/www-community/vulnerabilities/Deserialization_of_untrusted_data) (OWASP, en inglés)
+- [Guía rápida de deserialización](https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html) (OWASP, en inglés)
+- [`JSON`](https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/JSON) (MDN)
 
 **En este repositorio:**
 

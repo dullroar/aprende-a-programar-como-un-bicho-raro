@@ -25,5 +25,5 @@ Compara este dibujo con el retroceso simple. En ese caso, la búsqueda probaría
 
 **Lee más:**
 
-- [Corte (programación lógica)](https://en.wikipedia.org/wiki/Cut_(logic_programming)) (Wikipedia)
-- [Prolog](https://en.wikipedia.org/wiki/Prolog) (Wikipedia)
+- [Corte (programación lógica)](https://en.wikipedia.org/wiki/Cut_(logic_programming)) (Wikipedia, en inglés)
+- [Prolog](https://es.wikipedia.org/wiki/Prolog) (Wikipedia)

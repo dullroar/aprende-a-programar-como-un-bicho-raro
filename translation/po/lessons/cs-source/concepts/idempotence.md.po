@@ -115,9 +115,9 @@ msgstr "[Idempotencia](⟦DEST_0001⟧) (Wikipedia)"
 #: lessons/cs-source/concepts/idempotence.md:28
 msgctxt "s-279cde591c17-0021"
 msgid "[Idempotent](⟦DEST_0001⟧) (MDN glossary)"
-msgstr "[Idempotente](⟦DEST_0001⟧) (glosario de MDN)"
+msgstr "[Idempotente](⟦DEST_0001⟧) (glosario de MDN, en inglés)"
 
 #: lessons/cs-source/concepts/idempotence.md:29
 msgctxt "s-8943eb3b67e5-0022"
 msgid "[RFC 9110, section 9.2.2: idempotent methods](⟦DEST_0001⟧)"
-msgstr "[RFC 9110, sección 9.2.2: métodos idempotentes](⟦DEST_0001⟧)"
+msgstr "[RFC 9110, sección 9.2.2: métodos idempotentes](⟦DEST_0001⟧) (en inglés)"

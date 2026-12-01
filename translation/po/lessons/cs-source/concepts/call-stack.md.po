@@ -155,4 +155,4 @@ msgstr "[Desbordamiento de búfer en la pila](⟦DEST_0001⟧) (Wikipedia)"
 #: lessons/cs-source/concepts/call-stack.md:32
 msgctxt "s-ba85517b22b7-0018"
 msgid "[Tail call](⟦DEST_0001⟧) (Wikipedia)"
-msgstr "[Llamada de cola](⟦DEST_0001⟧) (Wikipedia)"
+msgstr "[Llamada de cola](⟦DEST_0001⟧) (Wikipedia, en inglés)"

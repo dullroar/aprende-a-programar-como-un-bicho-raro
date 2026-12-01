@@ -10,6 +10,6 @@ La complejidad temporal describe cómo crece el tiempo de ejecución con el tama
 
 **Lee más:**
 
-- [Complejidad temporal](https://en.wikipedia.org/wiki/Time_complexity) (Wikipedia)
-- [Notación de O grande](https://en.wikipedia.org/wiki/Big_O_notation) (Wikipedia)
-- [Teoría de la complejidad computacional](https://en.wikipedia.org/wiki/Computational_complexity_theory) (Wikipedia)
+- [Complejidad temporal](https://es.wikipedia.org/wiki/Complejidad_temporal) (Wikipedia)
+- [Notación de O grande](https://es.wikipedia.org/wiki/Cota_superior_asint%C3%B3tica) (Wikipedia)
+- [Teoría de la complejidad computacional](https://es.wikipedia.org/wiki/Teor%C3%ADa_de_la_complejidad_computacional) (Wikipedia)

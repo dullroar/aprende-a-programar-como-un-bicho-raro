@@ -105,7 +105,7 @@ msgstr "**Lee más:**"
 #: lessons/cs-source/concepts/markov-algorithm.md:29
 msgctxt "s-14277998b740-0019"
 msgid "[Markov algorithm](⟦DEST_0001⟧) (Wikipedia)"
-msgstr "[Algoritmo de Markov](⟦DEST_0001⟧) (Wikipedia)"
+msgstr "[Algoritmo de Markov](⟦DEST_0001⟧) (Wikipedia, en inglés)"
 
 #: lessons/cs-source/concepts/markov-algorithm.md:30
 msgctxt "s-da24de2a2f3c-0020"

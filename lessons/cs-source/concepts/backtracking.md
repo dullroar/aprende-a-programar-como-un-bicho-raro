@@ -23,5 +23,5 @@ La búsqueda recuerda las elecciones que aún tienen alternativas sin probar. Cu
 
 **Lee más:**
 
-- [Retroceso](https://en.wikipedia.org/wiki/Backtracking) (Wikipedia)
-- [Expresión regular](https://en.wikipedia.org/wiki/Regular_expression) (Wikipedia)
+- [Retroceso](https://es.wikipedia.org/wiki/Vuelta_atr%C3%A1s) (Wikipedia)
+- [Expresión regular](https://es.wikipedia.org/wiki/Expresi%C3%B3n_regular) (Wikipedia)

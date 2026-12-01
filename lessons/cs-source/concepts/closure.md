@@ -36,6 +36,6 @@ El entorno vive mientras se pueda acceder a la función. Cuando nada apunta a la
 
 **Lee más:**
 
-- [Clausura (programación)](https://en.wikipedia.org/wiki/Closure_(computer_programming)) (Wikipedia)
-- [Ámbito (informática)](https://en.wikipedia.org/wiki/Scope_(computer_science)) (Wikipedia)
-- [Clausuras](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures) (MDN)
+- [Clausura (programación)](https://es.wikipedia.org/wiki/Clausura_(inform%C3%A1tica)) (Wikipedia)
+- [Ámbito (informática)](https://es.wikipedia.org/wiki/%C3%81mbito_(programaci%C3%B3n)) (Wikipedia)
+- [Clausuras](https://developer.mozilla.org/es/docs/Web/JavaScript/Guide/Closures) (MDN)

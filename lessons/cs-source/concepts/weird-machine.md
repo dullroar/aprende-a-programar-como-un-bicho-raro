@@ -10,6 +10,6 @@ order: 110
 
 **Lee más:**
 
-- [Máquina rara](https://en.wikipedia.org/wiki/Weird_machine) (Wikipedia)
-- [Programación orientada al retorno](https://en.wikipedia.org/wiki/Return-oriented_programming) (Wikipedia)
+- [Máquina rara](https://en.wikipedia.org/wiki/Weird_machine) (Wikipedia, en inglés)
+- [Programación orientada al retorno](https://es.wikipedia.org/wiki/Programaci%C3%B3n_orientada_al_retorno) (Wikipedia)
 - [[langsec]]

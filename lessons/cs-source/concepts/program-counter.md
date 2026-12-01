@@ -10,5 +10,5 @@ El contador de programa es un registro que guarda la dirección de la siguiente 
 
 **Lee más:**
 
-- [Contador de programa](https://en.wikipedia.org/wiki/Program_counter) (Wikipedia)
-- [Intérprete (informática)](https://en.wikipedia.org/wiki/Interpreter_(computing)) (Wikipedia)
+- [Contador de programa](https://es.wikipedia.org/wiki/Contador_de_programa) (Wikipedia)
+- [Intérprete (informática)](https://es.wikipedia.org/wiki/Int%C3%A9rprete_(inform%C3%A1tica)) (Wikipedia)

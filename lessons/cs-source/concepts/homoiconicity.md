@@ -10,6 +10,6 @@ Un lenguaje es *homoicónico* cuando sus programas se escriben en sus propias es
 
 **Lee más:**
 
-- [Homoiconicidad](https://en.wikipedia.org/wiki/Homoiconicity) (Wikipedia)
-- [Lisp (lenguaje de programación)](https://en.wikipedia.org/wiki/Lisp_(programming_language)) (Wikipedia)
-- [Metaprogramación](https://en.wikipedia.org/wiki/Metaprogramming) (Wikipedia)
+- [Homoiconicidad](https://es.wikipedia.org/wiki/Homoiconicidad) (Wikipedia)
+- [Lisp (lenguaje de programación)](https://es.wikipedia.org/wiki/Lisp) (Wikipedia)
+- [Metaprogramación](https://es.wikipedia.org/wiki/Metaprogramaci%C3%B3n) (Wikipedia)

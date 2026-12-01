@@ -27,6 +27,6 @@ Al descender, cada llamada pasa una instancia más pequeña del problema a la si
 
 **Lee más:**
 
-- [Recursión (informática)](https://en.wikipedia.org/wiki/Recursion_(computer_science)) (Wikipedia)
-- [Llamada de cola](https://en.wikipedia.org/wiki/Tail_call) (Wikipedia)
-- [Recursión](https://developer.mozilla.org/en-US/docs/Glossary/Recursion) (glosario de MDN)
+- [Recursión (informática)](https://es.wikipedia.org/wiki/Recursi%C3%B3n_(ciencias_de_computaci%C3%B3n)) (Wikipedia)
+- [Llamada de cola](https://en.wikipedia.org/wiki/Tail_call) (Wikipedia, en inglés)
+- [Recursión](https://developer.mozilla.org/es/docs/Glossary/Recursion) (glosario de MDN)

@@ -35,7 +35,7 @@ msgstr "**Lee más:**"
 #: lessons/cs-source/concepts/transition-system.md:13
 msgctxt "s-1bb721e4edad-0005"
 msgid "[Transition system](⟦DEST_0001⟧) (Wikipedia)"
-msgstr "[Sistema de transición](⟦DEST_0001⟧) (Wikipedia)"
+msgstr "[Sistema de transición](⟦DEST_0001⟧) (Wikipedia, en inglés)"
 
 #: lessons/cs-source/concepts/transition-system.md:14
 msgctxt "s-71525bc24710-0006"

@@ -10,6 +10,6 @@ Los estándares usan tres palabras distintas para decir "el estándar no lo dice
 
 **Lee más:**
 
-- [Comportamiento indefinido](https://en.wikipedia.org/wiki/Undefined_behavior) (Wikipedia)
-- [Comportamiento no especificado](https://en.wikipedia.org/wiki/Unspecified_behavior) (Wikipedia)
-- [AddressSanitizer](https://en.wikipedia.org/wiki/AddressSanitizer) (Wikipedia)
+- [Comportamiento indefinido](https://es.wikipedia.org/wiki/Comportamiento_indefinido) (Wikipedia)
+- [Comportamiento no especificado](https://en.wikipedia.org/wiki/Unspecified_behavior) (Wikipedia, en inglés)
+- [AddressSanitizer](https://en.wikipedia.org/wiki/AddressSanitizer) (Wikipedia, en inglés)

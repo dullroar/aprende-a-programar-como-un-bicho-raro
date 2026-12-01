@@ -10,5 +10,5 @@ El software es portable si se ejecuta bien en más de un entorno: otro sistema o
 
 **Lee más:**
 
-- [Portabilidad del software](https://en.wikipedia.org/wiki/Software_portability) (Wikipedia)
-- [POSIX](https://en.wikipedia.org/wiki/POSIX) (Wikipedia)
+- [Portabilidad del software](https://es.wikipedia.org/wiki/Portabilidad) (Wikipedia)
+- [POSIX](https://es.wikipedia.org/wiki/POSIX) (Wikipedia)

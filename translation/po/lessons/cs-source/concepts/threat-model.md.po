@@ -50,14 +50,14 @@ msgstr "**Lee más:**"
 #: lessons/cs-source/concepts/threat-model.md:18
 msgctxt "s-ad11846434b0-0008"
 msgid "[Threat model](⟦DEST_0001⟧) (Wikipedia)"
-msgstr "[Modelo de amenazas](⟦DEST_0001⟧) (Wikipedia)"
+msgstr "[Modelo de amenazas](⟦DEST_0001⟧) (Wikipedia, en inglés)"
 
 #: lessons/cs-source/concepts/threat-model.md:19
 msgctxt "s-2641c79823e9-0009"
 msgid "[RFC 3552, section 3: the Internet threat model](⟦DEST_0001⟧), a short, practical example from the IETF"
-msgstr "[RFC 3552, sección 3: el modelo de amenazas de Internet](⟦DEST_0001⟧), un ejemplo breve y práctico del IETF"
+msgstr "[RFC 3552, sección 3: el modelo de amenazas de Internet](⟦DEST_0001⟧) (en inglés), un ejemplo breve y práctico del IETF"
 
 #: lessons/cs-source/concepts/threat-model.md:20
 msgctxt "s-2e94e353236d-0010"
 msgid "[Threat modeling](⟦DEST_0001⟧) (OWASP), a step-by-step guide"
-msgstr "[Modelado de amenazas](⟦DEST_0001⟧) (OWASP), una guía paso a paso"
+msgstr "[Modelado de amenazas](⟦DEST_0001⟧) (OWASP, en inglés), una guía paso a paso"

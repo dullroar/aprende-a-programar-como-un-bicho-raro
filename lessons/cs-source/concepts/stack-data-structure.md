@@ -32,5 +32,5 @@ Solo puedes acceder a la cima. Apilar agrega un elemento en la cima y desapilar 
 
 **Lee más:**
 
-- [Pila (tipo abstracto de datos)](https://en.wikipedia.org/wiki/Stack_(abstract_data_type)) (Wikipedia)
-- [Autómata de pila](https://en.wikipedia.org/wiki/Pushdown_automaton) (Wikipedia)
+- [Pila (tipo abstracto de datos)](https://es.wikipedia.org/wiki/Pila_(inform%C3%A1tica)) (Wikipedia)
+- [Autómata de pila](https://es.wikipedia.org/wiki/Aut%C3%B3mata_con_pila) (Wikipedia)

@@ -161,4 +161,4 @@ msgstr "[Máquina de registros](⟦DEST_0001⟧) (Wikipedia)"
 #: lessons/cs-source/concepts/register-machine.md:33
 msgctxt "s-f8bd79f6cbc7-0020"
 msgid "[Counter machine](⟦DEST_0001⟧) (Wikipedia)"
-msgstr "[Máquina de contadores](⟦DEST_0001⟧) (Wikipedia)"
+msgstr "[Máquina de contadores](⟦DEST_0001⟧) (Wikipedia, en inglés)"

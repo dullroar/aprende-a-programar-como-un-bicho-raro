@@ -45,4 +45,4 @@ msgstr "[Semántica operacional](⟦DEST_0001⟧) (Wikipedia)"
 #: lessons/cs-source/concepts/operational-semantics.md:16
 msgctxt "s-1bb721e4edad-0007"
 msgid "[Transition system](⟦DEST_0001⟧) (Wikipedia)"
-msgstr "[Sistema de transiciones](⟦DEST_0001⟧) (Wikipedia)"
+msgstr "[Sistema de transiciones](⟦DEST_0001⟧) (Wikipedia, en inglés)"

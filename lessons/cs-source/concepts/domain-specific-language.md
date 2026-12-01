@@ -10,5 +10,5 @@ Un lenguaje específico de dominio (DSL) es un lenguaje pequeño para una clase 
 
 **Lee más:**
 
-- [Lenguaje específico de dominio](https://en.wikipedia.org/wiki/Domain-specific_language) (Wikipedia)
-- [Efecto de plataforma interna](https://en.wikipedia.org/wiki/Inner-platform_effect) (Wikipedia)
+- [Lenguaje específico de dominio](https://es.wikipedia.org/wiki/Lenguaje_espec%C3%ADfico_de_dominio) (Wikipedia)
+- [Efecto de plataforma interna](https://es.wikipedia.org/wiki/Efecto_inner-platform) (Wikipedia)

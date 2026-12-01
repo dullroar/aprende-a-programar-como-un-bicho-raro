@@ -127,7 +127,7 @@ msgstr "**Lee más:**"
 #: lessons/cs-source/concepts/dependency-graph.md:27
 msgctxt "s-1f0bdaffb263-0013"
 msgid "[Dependency graph](⟦DEST_0001⟧) (Wikipedia)"
-msgstr "[Grafo de dependencias](⟦DEST_0001⟧) (Wikipedia)"
+msgstr "[Grafo de dependencias](⟦DEST_0001⟧) (Wikipedia, en inglés)"
 
 #: lessons/cs-source/concepts/dependency-graph.md:28
 msgctxt "s-dfc50f1112d1-0014"

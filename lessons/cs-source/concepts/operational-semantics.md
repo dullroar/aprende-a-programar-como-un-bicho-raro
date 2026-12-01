@@ -12,5 +12,5 @@ Puedes describir así cada entrada que nombra su máquina. Tres lo hacen en su p
 
 **Lee más:**
 
-- [Semántica operacional](https://en.wikipedia.org/wiki/Operational_semantics) (Wikipedia)
-- [Sistema de transiciones](https://en.wikipedia.org/wiki/Transition_system) (Wikipedia)
+- [Semántica operacional](https://es.wikipedia.org/wiki/Sem%C3%A1ntica_operacional) (Wikipedia)
+- [Sistema de transiciones](https://en.wikipedia.org/wiki/Transition_system) (Wikipedia, en inglés)

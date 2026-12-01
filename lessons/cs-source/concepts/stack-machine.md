@@ -32,6 +32,6 @@ Lee el dibujo de arriba abajo. `ADD` no dice dónde están sus entradas: desapil
 
 **Lee más:**
 
-- [Máquina de pila](https://en.wikipedia.org/wiki/Stack_machine) (Wikipedia)
-- [Notación polaca inversa](https://en.wikipedia.org/wiki/Reverse_Polish_notation) (Wikipedia)
-- [Forth (lenguaje de programación)](https://en.wikipedia.org/wiki/Forth_(programming_language)) (Wikipedia)
+- [Máquina de pila](https://es.wikipedia.org/wiki/M%C3%A1quina_de_pila) (Wikipedia)
+- [Notación polaca inversa](https://es.wikipedia.org/wiki/Notaci%C3%B3n_polaca_inversa) (Wikipedia)
+- [Forth (lenguaje de programación)](https://es.wikipedia.org/wiki/Forth) (Wikipedia)

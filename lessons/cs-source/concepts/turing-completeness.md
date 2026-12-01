@@ -10,6 +10,6 @@ Un sistema es Turing completo si puede simular cualquier máquina de Turing (con
 
 **Lee más:**
 
-- [Completitud de Turing](https://en.wikipedia.org/wiki/Turing_completeness) (Wikipedia)
-- [Teorema de Rice](https://en.wikipedia.org/wiki/Rice%27s_theorem) (Wikipedia)
-- [Regla del menor poder](https://en.wikipedia.org/wiki/Rule_of_least_power) (Wikipedia)
+- [Completitud de Turing](https://es.wikipedia.org/wiki/Turing_completo) (Wikipedia)
+- [Teorema de Rice](https://es.wikipedia.org/wiki/Teorema_de_Rice) (Wikipedia)
+- [Regla del menor poder](https://en.wikipedia.org/wiki/Rule_of_least_power) (Wikipedia, en inglés)

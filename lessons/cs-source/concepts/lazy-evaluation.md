@@ -30,6 +30,6 @@ Un thunk promete calcular un valor. La demanda de una celda ejecuta una vez su t
 
 **Lee más:**
 
-- [Evaluación perezosa](https://en.wikipedia.org/wiki/Lazy_evaluation) (Wikipedia)
-- [Thunk](https://en.wikipedia.org/wiki/Thunk) (Wikipedia)
-- [Reducción de grafos](https://en.wikipedia.org/wiki/Graph_reduction) (Wikipedia)
+- [Evaluación perezosa](https://es.wikipedia.org/wiki/Evaluaci%C3%B3n_perezosa) (Wikipedia)
+- [Thunk](https://en.wikipedia.org/wiki/Thunk) (Wikipedia, en inglés)
+- [Reducción de grafos](https://es.wikipedia.org/wiki/Reducci%C3%B3n_de_grafos) (Wikipedia)

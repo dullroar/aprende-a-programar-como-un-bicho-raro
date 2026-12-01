@@ -35,7 +35,7 @@ msgstr "**Lee más:**"
 #: lessons/cs-source/concepts/trojan-source.md:14
 msgctxt "s-ab16267ce76d-0005"
 msgid "[Trojan Source](⟦DEST_0001⟧) (Wikipedia)"
-msgstr "[Trojan Source](⟦DEST_0001⟧) (Wikipedia)"
+msgstr "[Trojan Source](⟦DEST_0001⟧) (Wikipedia, en inglés)"
 
 #: lessons/cs-source/concepts/trojan-source.md:15
 msgctxt "s-b412d72bed5e-0006"
@@ -45,4 +45,4 @@ msgstr "[Texto bidireccional](⟦DEST_0001⟧) (Wikipedia)"
 #: lessons/cs-source/concepts/trojan-source.md:16
 msgctxt "s-352bbd5768f2-0007"
 msgid "[RFC 3629: UTF-8](⟦DEST_0001⟧), the encoding that carries all of this text"
-msgstr "[RFC 3629: UTF-8](⟦DEST_0001⟧), la codificación que transporta todo este texto"
+msgstr "[RFC 3629: UTF-8](⟦DEST_0001⟧) (en inglés), la codificación que transporta todo este texto"

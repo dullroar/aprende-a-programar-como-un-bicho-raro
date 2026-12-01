@@ -35,7 +35,7 @@ msgstr "**Lee más:**"
 #: lessons/cs-source/concepts/hyrums-law.md:13
 msgctxt "s-39468cee818e-0005"
 msgid "[Hyrum's law](⟦DEST_0001⟧) (Wikipedia)"
-msgstr "[Ley de Hyrum](⟦DEST_0001⟧) (Wikipedia)"
+msgstr "[Ley de Hyrum](⟦DEST_0001⟧) (Wikipedia, en inglés)"
 
 #: lessons/cs-source/concepts/hyrums-law.md:14
 msgctxt "s-9e4da5ad4e28-0006"

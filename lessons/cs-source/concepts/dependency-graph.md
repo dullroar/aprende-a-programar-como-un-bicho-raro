@@ -24,6 +24,6 @@ Aquí cada flecha va de una entrada de datos al elemento que se construye a part
 
 **Lee más:**
 
-- [Grafo de dependencias](https://en.wikipedia.org/wiki/Dependency_graph) (Wikipedia)
-- [Grafo dirigido acíclico](https://en.wikipedia.org/wiki/Directed_acyclic_graph) (Wikipedia)
-- [Ordenación topológica](https://en.wikipedia.org/wiki/Topological_sorting) (Wikipedia)
+- [Grafo de dependencias](https://en.wikipedia.org/wiki/Dependency_graph) (Wikipedia, en inglés)
+- [Grafo dirigido acíclico](https://es.wikipedia.org/wiki/Grafo_ac%C3%ADclico_dirigido) (Wikipedia)
+- [Ordenación topológica](https://es.wikipedia.org/wiki/Ordenamiento_topol%C3%B3gico) (Wikipedia)
