@@ -57,3 +57,9 @@
   text: "En este libro, un *bug* es un bicho. El bicho raro eres tú."
   decision: d08-bicho-house-word
   reason: The text uses "bicho" for "bug" and never says so. The owner approved one sentence that introduces the house word.
+- id: categories-english-regex
+  file: lessons/languages/regex.md
+  after: s-fe6aad18e1d3-0034
+  text: "Esta entrada imprime las categorías en inglés."
+  decision: d11-frozen-categories
+  reason: The PCRE2 entry is a frozen family and prints the English card categories. The pattern above shows them as they are. Decision D11 asks for one note in each chapter.

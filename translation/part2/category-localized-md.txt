@@ -30,3 +30,6 @@ src/regex-perl/README.md
 src/regex-sed/README.md
 src/tar-gnu/README.md
 lessons/study-guides/languages/make-and-cmake.md
+lessons/languages/awk.md
+lessons/patterns.md
+lessons/answers-key.md

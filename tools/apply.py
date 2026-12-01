@@ -157,7 +157,7 @@ CATEGORY_PROSE_FILES = os.path.join("translation", "part2", "category-localized-
 # (?<=Debugging Learning)(?=\)): the last word of the four-word list `$(word n,Meetings Coding Debugging Learning)` (make-gnu)
 # (?<=Meetings) ... (?=Meetings): the tape `MeetingsCodingDebuggingLearningMeetings` of regex-pcre2grep glues the words
 _AFTER_EN = "".join("|(?<=%s)" % w for w in categories.EN)
-_WORD_RE = re.compile(r"(?:(?<![\w(])|(?<=xxx)%s)(%s)(?:(?=tc_tab)|(?![\w)])|(?<=Debugging Learning)(?=\))|(?=%s))"
+_WORD_RE = re.compile(r"(?:(?<![\w(])|(?<=xxx)%s)(%s)(?:(?=tc_tab)|(?![\w)])|(?<=Debugging Learning)(?=\))|(?<=Learning, Meetings)(?=\))|(?=%s))"
                       % (_AFTER_EN, "|".join(categories.EN), "|".join(categories.EN)))
 # a regex alternation of the four words, `(Meetings|Coding|Debugging|Learning)`, bare or with the Markdown-escaped pipe `\|`
 _ALT_RE = re.compile(r"\((%s)\)" % r"\\?\|".join(categories.EN))
@@ -190,6 +190,9 @@ def localize_category_words(text):
         elif fence is not None and mermaid and (s.startswith("accDescr:") or s.startswith('state "')):
             # Mermaid display text only (an accDescr sentence or a state label); node IDs and syntax never match a whole word.
             line = _WORD_RE.sub(lambda m: categories.EN_TO_ES[m.group(1)], line)
+        elif fence is not None and mermaid and '"' in line:
+            # a node or edge label: only the text inside double quotes changes; IDs and syntax stay
+            line = re.sub(r'"[^"]*"', lambda q: _WORD_RE.sub(lambda m: categories.EN_TO_ES[m.group(1)], q.group(0)), line)
         elif fence is None:
             # a bold-only word (| **Debugging** | ...) is a concept-table row label, not a card category: it stays
             parts = re.split(r"(\]\([^)]*\)|https?://\S+|\*\*(?:%s)\*\*)" % "|".join(categories.EN), line)
@@ -202,7 +205,14 @@ def localize_category_words(text):
 
 
 CATEGORY_FILES = os.path.join("translation", "part2", "category-localized-md.txt")
-ROW_RE = re.compile(r"^(%s)(?=\t)" % "|".join(categories.EN))
+# a row: optional indent, the word, then a TAB or two or more spaces and a number (a space-padded sample row of an answer key)
+ROW_RE = re.compile(r"^(\s*)(%s)(?=\t| {2,}\d)( *)" % "|".join(categories.EN))
+
+
+def _row_sub(m):
+    """Spanish word for the English one. The spacing stays as it was: check I13 compares fence blocks except for the words."""
+    return m.group(1) + categories.EN_TO_ES[m.group(2)] + m.group(3)
+
 # the four words in order, space-separated, inside a quoted string (a copied split("Meetings Coding Debugging Learning", ...))
 LIST_RE = re.compile(r'(?<=")%s(?=")|(?<=\{)%s(?=\})' % (" ".join(categories.EN), " ".join(categories.EN)))
 
@@ -243,7 +253,7 @@ def localize_category_rows(text):
         elif fence is not None and s.startswith(fence):
             fence = None
         elif fence is not None:
-            line = ROW_RE.sub(lambda m: categories.EN_TO_ES[m.group(1)], line)
+            line = ROW_RE.sub(_row_sub, line)
             line = LIST_RE.sub(lambda m: " ".join(categories.ES), line)
             line = QUOTED_LIST_RE.sub(lambda m: " ".join('"%s"' % w for w in categories.ES), line)
             line = TRACE_RE.sub(lambda m: categories.EN_TO_ES[m.group(1)], line)

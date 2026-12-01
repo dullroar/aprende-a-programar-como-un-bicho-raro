@@ -14,12 +14,12 @@ En este libro, un *bug* es un bicho. El bicho raro eres tú.
 
 ## Qué hace el reto
 
-Empieza con un total de cero. Crea tarjetas de horas ficticias de 10 a 19 horas enteras y alterna entre Meetings, Coding, Debugging y Learning. Suma las horas y conserva la primera tarjeta que hace que el total pase de 40. Un total de exactamente 40 continúa. Eso da de 3 a 5 tarjetas y un total final de 41 a 59. Guarda las tarjetas localmente como registros **DEMO ONLY** y muestra el resultado mediante la interfaz disponible. La imagen muestra la versión habitual de esa tarea en SQLite. Cada programa decide cuándo persistir las filas.
+Empieza con un total de cero. Crea tarjetas de horas ficticias de 10 a 19 horas enteras y alterna entre Reuniones, Programación, Depuración y Aprendizaje. Suma las horas y conserva la primera tarjeta que hace que el total pase de 40. Un total de exactamente 40 continúa. Eso da de 3 a 5 tarjetas y un total final de 41 a 59. Guarda las tarjetas localmente como registros **DEMO ONLY** y muestra el resultado mediante la interfaz disponible. La imagen muestra la versión habitual de esa tarea en SQLite. Cada programa decide cuándo persistir las filas.
 
 ```mermaid
 flowchart TD
     accTitle: Qué hace el reto
-    accDescr: Un diagrama de flujo de la tarea compartida. Inicia una ejecución de DEMO ONLY. Genera una tarjeta ficticia de 10 a 19 horas, con una categoría que alterna entre Meetings, Coding, Debugging y Learning. Conserva la tarjeta y suma sus horas al total acumulado. Si el total no pasa de 40, genera otra tarjeta. Si el total pasa de 40, termina de guardar las tarjetas conservadas como registros DEMO ONLY en SQLite local y muestra el resultado.
+    accDescr: Un diagrama de flujo de la tarea compartida. Inicia una ejecución de DEMO ONLY. Genera una tarjeta ficticia de 10 a 19 horas, con una categoría que alterna entre Reuniones, Programación, Depuración y Aprendizaje. Conserva la tarjeta y suma sus horas al total acumulado. Si el total no pasa de 40, genera otra tarjeta. Si el total pasa de 40, termina de guardar las tarjetas conservadas como registros DEMO ONLY en SQLite local y muestra el resultado.
     A["Inicia una ejecución de DEMO ONLY"] --> B["Genera una tarjeta ficticia: de 10 a 19 horas, siguiente categoría"]
     B --> C["Conserva la tarjeta y suma sus horas al total acumulado"]
     C --> D{{"¿El total pasa de 40?"}}

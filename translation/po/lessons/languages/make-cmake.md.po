@@ -140,7 +140,7 @@ msgstr "**Solo UTC**, porque ⟦CODE_0001⟧ es binario y Make no puede leerlo."
 #: lessons/languages/make-cmake.md:53
 msgctxt "s-50514259c62f-0026"
 msgid "**⟦DNT_0001⟧** means reasoning about expansion phases, restarts and file state at once."
-msgstr "**⟦DNT_0001⟧** significa razonar a la vez sobre las fases de expansión, los reinicios y el estado de los archivos."
+msgstr "**⟦DNT_0001⟧ significa** razonar a la vez sobre las fases de expansión, los reinicios y el estado de los archivos."
 
 #: lessons/languages/make-cmake.md:55
 msgctxt "s-bade763c0ade-0027"

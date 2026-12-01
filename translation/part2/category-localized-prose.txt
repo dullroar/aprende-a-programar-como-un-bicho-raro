@@ -25,3 +25,11 @@ src/regex-perl/README.md
 src/regex-sed/README.md
 src/tar-gnu/README.md
 lessons/languages/make-cmake.md
+CHALLENGE.md
+README.md
+lessons/intro.md
+lessons/languages/apl.md
+lessons/languages/awk.md
+lessons/languages/m4.md
+lessons/patterns.md
+lessons/answers-key.md

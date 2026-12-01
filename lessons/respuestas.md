@@ -14,9 +14,9 @@ La salida es aleatoria, así que los números aquí son *ejemplos*. Lo que está
 Ejemplo de salida de `src/cobol-weird`:
 
 ```text
-Meetings   15   15
-Coding     19   34
-Debugging  12   46      <- crossing card: the total before it was 34, which is <= 40
+Reuniones   15   15
+Programación     19   34
+Depuración  12   46      <- crossing card: the total before it was 34, which is <= 40
 # committed total=46 entries=3 DEMO ONLY
 ```
 
@@ -58,7 +58,7 @@ timecards.cob:158: error: 'NEXT-CARD' is not an alterable paragraph
    timecards: cyclic evaluation in fixIO
    ```
 
-   Sin intercalar, construir la lista de acciones compara `before` con un patrón. Esto necesita `cards`, que `fixIO` aún no ha producido. (Solo se imprime la primera fila, `Meetings 10 10`, antes de detectar el bucle). `case` debe estar *dentro* de la acción diferida.
+   Sin intercalar, construir la lista de acciones compara `before` con un patrón. Esto necesita `cards`, que `fixIO` aún no ha producido. (Solo se imprime la primera fila, `Reuniones 10 10`, antes de detectar el bucle). `case` debe estar *dentro* de la acción diferida.
 
 ## B3. Forth: mueve el ancla
 
@@ -90,8 +90,8 @@ La prueba de parada debe ir **primero** en la condición porque un `MATCHES` fal
 1. `4↓` descarta solo el encabezado y *tres* líneas de genes. Por eso el cuerpo del hijo conserva el gen `T←H` del padre (el cuarto). Cada hijo reinicia su total acumulado con solo sus propias horas y `Alive←40≥T` siempre es 1. El programa recurre hasta agotar el tiempo:
 
    ```text
-   Meetings    18    18    ...
-   Coding    17    17    ...        <- total equals hours on every row
+   Reuniones    18    18    ...
+   Programación    17    17    ...        <- total equals hours on every row
    ...
    TIMEOUT after 40s          (exit 124)
    ```
@@ -148,7 +148,7 @@ grep -c 'tot:' trace.txt                  # e.g. 48 for a three-card run
 grep -E 'tot:#{41}' trace.txt | tail -1   # the final state: 41+ tally marks
 ```
 
-- El estado ocupa una línea, por ejemplo `run:... k:### rng:0110101000001111 cats:Coding,... tot: n: c:Meetings`; `tot:` crece con marcas de conteo (`#`). En la ejecución de verificación hay unas 16 líneas por tarjeta, pero **varía** debido al rechazo.
+- El estado ocupa una línea, por ejemplo `run:... k:### rng:0110101000001111 cats:Programación,... tot: n: c:Reuniones`; `tot:` crece con marcas de conteo (`#`). En la ejecución de verificación hay unas 16 líneas por tarjeta, pero **varía** debido al rechazo.
 - [L29](../src/regex-sed/timecards.sed#L29), `/ rng:1(01|1)/b draw`, vuelve a sortear cuando el nibble de 4 bits es de 10 a 15. `1(01|1)` coincide con `101x` (10, 11) y `11xx` (12-15): son los valores que no puede usar un sorteo de 10 a 19 horas. Un sorteo rechazado repite los pasos del registro de desplazamiento. Por eso el número de líneas por tarjeta no es constante.
 
 ## B10. Lisp: cambia la combinación de métodos
@@ -156,7 +156,7 @@ grep -E 'tot:#{41}' trace.txt | tail -1   # the final state: 41+ tally marks
 1. Con `progn` en ambos lugares, cada ejecución reparte **las cinco tarjetas**, porque `progn` llama a todos los métodos aplicables e ignora sus valores de retorno:
 
    ```text
-   Meetings	13	78	2026-W47	DEMO ONLY
+   Reuniones	13	78	2026-W47	DEMO ONLY
    # committed total=78 entries=5 DEMO ONLY
    # PUNCH had 0 OR methods and 5 ran: the class precedence list is the loop, and OR is the stop rule
    ```
@@ -180,9 +180,9 @@ grep -E 'tot:#{41}' trace.txt | tail -1   # the final state: 41+ tally marks
 1. Misma semilla, mismas tarjetas:
 
    ```text
-   Meetings	19	19
-   Coding	13	32
-   Debugging	16	48
+   Reuniones	19	19
+   Programación	13	32
+   Depuración	16	48
    ```
 
    Solo puede diferir el identificador de ejecución (`1794869456-12345`: el reloj y la semilla). El generador es la fórmula de Park-Miller y nada más aporta aleatoriedad. `ifdef([tc_seed], [], ...)` ([L34](../src/m4/timecards.m4#L34)) crea una semilla aleatoria solo si aún no has definido una.
@@ -200,7 +200,7 @@ grep -E 'tot:#{41}' trace.txt | tail -1   # the final state: 41+ tally marks
 1. Con `recursive_triggers = OFF`, el primer `INSERT` activa el disparador una vez; el disparador inserta la tarjeta 2. **Esa** inserción no vuelve a activar el disparador, porque un disparador no se activa a sí mismo salvo que la recursión esté habilitada. Por eso se imprime la tarjeta 1 (mediante `tcl('born', ...)` en el disparador). La tarjeta 2 está en la base de datos, pero nunca se imprimió:
 
    ```text
-   Meetings	17	17	2026-W47	DEMO ONLY
+   Reuniones	17	17	2026-W47	DEMO ONLY
    # committed total=31 entries=2 DEMO ONLY
    ```
 
@@ -208,11 +208,11 @@ grep -E 'tot:#{41}' trace.txt | tail -1   # the final state: 41+ tally marks
 2. El texto de la fila `hours` es el programa Tcl para los dados. Con `expr {10}` cada tarjeta tiene 10 horas:
 
    ```text
-   Meetings	10	10
-   Coding	10	20
-   Debugging	10	30
-   Learning	10	40
-   Meetings	10	50
+   Reuniones	10	10
+   Programación	10	20
+   Depuración	10	30
+   Aprendizaje	10	40
+   Reuniones	10	50
    # committed total=50 entries=5 DEMO ONLY
    ```
 
@@ -226,13 +226,13 @@ El archivo de dígitos es `1 2` seguido de un salto de línea. Con `RS="[0-9]"` 
 1. Los dados 1 y 2 dan 11 y 12 horas:
 
    ```text
-   Meetings	11	11	2026-W47	DEMO ONLY
-   Coding	12	23	2026-W47	DEMO ONLY
+   Reuniones	11	11	2026-W47	DEMO ONLY
+   Programación	12	23	2026-W47	DEMO ONLY
    # committed total=23 entries=2 DEMO ONLY
    ```
 
    La regla 1 omite el tercer registro: `RT == "" { next }`.
-2. Sin la guarda, el tercer registro se reparte como los demás y `10 + RT` con un `RT` vacío es `10 + 0`: una tarjeta fantasma, `Debugging 10 33`, `entries=3`. También es un INSERT real.
+2. Sin la guarda, el tercer registro se reparte como los demás y `10 + RT` con un `RT` vacío es `10 + 0`: una tarjeta fantasma, `Depuración 10 33`, `entries=3`. También es un INSERT real.
 3. mawk no tiene `RT`. La variable nunca recibe un valor, así que `RT == ""` es verdadero para **cada** registro. La regla 1 los omite todos, `t` nunca crece y `t > 40` nunca se activa:
 
    ```text
@@ -249,15 +249,15 @@ El `mktemp` falso produce los dados. El recorrido lee el último carácter de ca
 1. `xxxxxS` está en el grupo 9, así que cada tarjeta tiene 19 horas:
 
    ```text
-   Meetings	19	19	2026-W47	DEMO ONLY
-   Coding	19	38	2026-W47	DEMO ONLY
-   Debugging	19	57	2026-W47	DEMO ONLY
+   Reuniones	19	19	2026-W47	DEMO ONLY
+   Programación	19	38	2026-W47	DEMO ONLY
+   Depuración	19	57	2026-W47	DEMO ONLY
    # committed total=57 entries=3 DEMO ONLY
    ```
 
    El primer total, 19, es la secuencia de dígitos 1 ... 9, 0 ... 9: la ruta tiene un directorio llamado `0` y el último dígito es 9. Después de la tercera tarjeta, la ruta tiene cinco de ellos. Por eso el dígito de las decenas es 5 y se activa la regla de parada.
-2. `xxxxxY` termina en `Y`, que no es uno de los 60 caracteres válidos. Por eso el recorrido prueba el carácter anterior. Ese es `x`, en el grupo `stuvwx`: 13 horas. Los totales son 13, 26, 39 y 52. La regla de parada dice "más de 40" y 39 no cumple esa condición, así que se crea una cuarta tarjeta. Las categorías son `Meetings`, `Coding`, `Debugging`, `Learning`.
-3. `xxxxYZ`: se descarta `Z` y también `Y`, que lo precede. La última rama de la tabla es la predeterminada: 10 horas. Los totales son 10, 20, 30, 40 y 50. La regla de parada es "cinco directorios llamados `0`, o cuatro de ellos y un último dígito distinto de `0`". Con 40, la ruta tiene cuatro de ellos y el último dígito es `0`, así que continúa. La quinta tarjeta es `Meetings` otra vez.
+2. `xxxxxY` termina en `Y`, que no es uno de los 60 caracteres válidos. Por eso el recorrido prueba el carácter anterior. Ese es `x`, en el grupo `stuvwx`: 13 horas. Los totales son 13, 26, 39 y 52. La regla de parada dice "más de 40" y 39 no cumple esa condición, así que se crea una cuarta tarjeta. Las categorías son `Reuniones`, `Programación`, `Depuración`, `Aprendizaje`.
+3. `xxxxYZ`: se descarta `Z` y también `Y`, que lo precede. La última rama de la tabla es la predeterminada: 10 horas. Los totales son 10, 20, 30, 40 y 50. La regla de parada es "cinco directorios llamados `0`, o cuatro de ellos y un último dígito distinto de `0`". Con 40, la ruta tiene cuatro de ellos y el último dígito es `0`, así que continúa. La quinta tarjeta es `Reuniones` otra vez.
 
 ## B15. GNU find: mueve la regla de parada y lee el perfil
 
@@ -272,14 +272,14 @@ El `mktemp` falso produce los dados. El recorrido lee el último carácter de ca
 
 ## B17. tar, más raro: predice el reloj
 
-1. Con 45 tics la máquina alcanza 45 horas de trabajo, pero la tercera tarjeta necesita el tic 46. Imprime las dos tarjetas cerradas (`Meetings 12 12`, `Coding 17 29`), informa `the clock ran out` y sale con 3. Con 46 tics termina: tres tarjetas, total 46, salida 0.
+1. Con 45 tics la máquina alcanza 45 horas de trabajo, pero la tercera tarjeta necesita el tic 46. Imprime las dos tarjetas cerradas (`Reuniones 12 12`, `Programación 17 29`), informa `the clock ran out` y sale con 3. Con 46 tics termina: tres tarjetas, total 46, salida 0.
 2. `--ticks 92 --interval 2`: 92 registros, una retrollamada (*callback*) cada dos registros, así que hay 46 retrollamadas y la ejecución termina. `--ticks 91`: 45 retrollamadas y se atasca. `TAR_CHECKPOINT` es el número de registro, así que el último valor de la ejecución terminada es 92 y `fsm.tick` lo muestra. La máquina ha contado 46 horas. El script de comprobación lo expresa así: último `TAR_CHECKPOINT` = tics x K.
 3. 260 bloques con `-b 4` son 65 registros, así que hay `floor(65 / 1) = 65` tics. Las mismas tres tarjetas, un total de 46 y 65 - 46 = 19 tics inactivos. La cinta tiene 65 × 2,048 = 133,120 bytes.
 4. La carga útil son ceros y los únicos otros bytes son los de la cabecera del miembro (un nombre y algunos números; 74 bytes distintos de cero en la ejecución de prueba). Nada lee el contenido por su significado. Solo cuenta el tamaño, porque decide cuántos registros escribe tar.
 
 ## B18. ed: mueve la regla de parada y rompe la limpieza
 
-1. `DICE="0 0 0 0 0"`: cinco tarjetas de 10 horas, totales 10, 20, 30, 40, 50. La ejecución continúa en 40, porque 40 no es más de 40. La quinta tarjeta recibe la categoría de la línea 5, `Meetings` (la lista de categorías es Meetings, Coding, Debugging, Learning, Meetings). `DICE="9 9 9 9 9"`: tres tarjetas de 19 horas, 19, 38, 57.
+1. `DICE="0 0 0 0 0"`: cinco tarjetas de 10 horas, totales 10, 20, 30, 40, 50. La ejecución continúa en 40, porque 40 no es más de 40. La quinta tarjeta recibe la categoría de la línea 5, `Reuniones` (la lista de categorías es Reuniones, Programación, Depuración, Aprendizaje, Reuniones). `DICE="9 9 9 9 9"`: tres tarjetas de 19 horas, 19, 38, 57.
 2. `DICE="3 3 3 3 3"` son 13 horas por tarjeta. Con `x\{41,\}`: 13, 26, 39, 52, cuatro tarjetas. Con `x\{31,\}`: 13, 26, 39, tres tarjetas, porque 39 es más de 30 y la barra se convierte en un signo de exclamación. `check-demo.sh out.txt 30` pasa la prueba. La regla de parada es la expresión regular sobre las marcas.
 3. La salida tiene una quinta línea, `Dead 0 52`. En la tarjeta 4 el total es 52, así que la línea del libro de registro tiene un `!`. La tarjeta 5 se une a ella, la regla Dead reescribe la línea unida como `Dead 0!` más las marcas y las reglas decimales imprimen el total. Con la limpieza activa `g/^Dead /d` la elimina. **Características:** el paso 1 es la tabla de reescritura y el direccionamiento (una cantidad distinta de marcas); el paso 2 es un intervalo de expresión regular; el paso 3 es `g` con `d`.
 
@@ -287,7 +287,7 @@ El `mktemp` falso produce los dados. El recorrido lee el último carácter de ca
 
 1. `DICE="1 1 1 1 1"` son once horas por tarjeta: totales 11, 22, 33, 44. Después de la tarjeta 4 la marca está en la fila 44 de la cinta, cuya instrucción es el comentario. Por eso termina la ejecución. Cuatro tarjetas.
 2. Al cambiar las filas de 41 a 45 de `"` a `@a`, la fila 44 ahora continúa. La quinta tarjeta lleva el total a 55, que es la fila 55: sigue siendo un comentario. Cinco tarjetas: 11, 22, 33, 44, 55. `check-demo.sh out.txt 45` pasa la prueba. Una edición de datos movió la regla de parada.
-3. Sin el `|@n` final el programa termina después de una tarjeta: `Meetings 15 15` para `DICE="5 5 5 5 5"`. Nada inicia el programa de nuevo.
+3. Sin el `|@n` final el programa termina después de una tarjeta: `Reuniones 15 15` para `DICE="5 5 5 5 5"`. Nada inicia el programa de nuevo.
 4. El bucle es `@n`, el último comando de la línea del programa. El registro `n` contiene el texto de la línea de la cinta, menos el total. Se detiene en la primera fila cuyo texto es `"` (la fila correspondiente a 41). El límite de 40 no está en ninguna parte del programa: es la frontera en la cinta.
 
 ## B20. JavaScript: lee las cláusulas, mueve el límite y haz fallar la comprobación de estructura
