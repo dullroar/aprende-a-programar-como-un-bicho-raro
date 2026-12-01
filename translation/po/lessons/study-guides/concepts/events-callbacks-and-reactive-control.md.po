@@ -41,7 +41,7 @@ msgstr ""
 "2. Explicar la diferencia entre un ⟦CODE_0001⟧ síncrono y una llamada que entrega el paso siguiente al bucle de eventos, y qué hace cada uno a la pila de llamadas.\n"
 "3. Hacer la traza de ⟦CODE_0002⟧ a lo largo de tres tarjetas y nombrar los turnos y la profundidad de anidamiento.\n"
 "4. Explicar la reentrada: qué pasa cuando una retrollamada (*callback*) dispara aquello que la llamó, y cómo lo evitan o lo limitan las entradas.\n"
-"5. Distinguir un evento real de uno que lo imita (el bucle propio de una ventana, un disparador o un callout).\n"
+"5. Distinguir un evento real de uno que lo imita (el bucle propio de una ventana, un disparador o un *callout* (llamada de salida)).\n"
 "6. Etiquetar afirmaciones como garantizado, permitido por la implementación o aprovechado por accidente."
 
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:16
@@ -57,7 +57,7 @@ msgstr "Antes de empezar"
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:20
 msgctxt "s-217394c322d9-0007"
 msgid "**Safety model.** The cards are fictional **⟦DNT_0001⟧** data. Programs can write to local scratch files or databases and can start processes or timers. Read the source first and run it in the sandbox first (⟦CODE_0002⟧). Work on copies ([Running things safely](⟦DEST_0003⟧)). A deliberately removed turn boundary can crash a run: use a scratch data folder."
-msgstr "**Modelo de seguridad.** Las tarjetas son datos ficticios marcados con **⟦DNT_0001⟧**. Los programas pueden escribir en archivos o bases de datos locales de prueba y pueden iniciar procesos o temporizadores. Lee primero el código fuente y ejecútalo antes en un entorno aislado (*sandbox*) (⟦CODE_0002⟧). Trabaja con copias ([Ejecutar cosas con seguridad](⟦DEST_0003⟧)). Un límite de turno quitado a propósito puede hacer fallar una ejecución: usa una carpeta de datos de prueba."
+msgstr "**Modelo de seguridad.** Las tarjetas son datos ficticios marcados con **⟦DNT_0001⟧**. Los programas pueden escribir en archivos o bases de datos locales de prueba y pueden iniciar procesos o temporizadores. Lee primero el código fuente y ejecútalo antes en un entorno aislado (*sandbox*) (⟦CODE_0002⟧). Trabaja con copias ([Ejecutar con seguridad](⟦DEST_0003⟧)). Un límite de turno quitado a propósito puede hacer fallar una ejecución: usa una carpeta de datos de prueba."
 
 #. I12: sentence of 32 words (limit 29): Antes de cada ejecución, escribe el
 #. *ord...
@@ -285,12 +285,12 @@ msgstr "⟦SEP_0002⟧ Dimensión ⟦SEP_0003⟧ Un bucle ⟦SEP_0004⟧ ⟦CODE
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:117
 msgctxt "s-736663870e5a-0051"
 msgid "⟦SEP_0001⟧ **Representation** ⟦SEP_0002⟧ A statement ⟦SEP_0003⟧ Listeners registered on an emitter ⟦SEP_0004⟧ PCRE2 callouts, tar checkpoints, SQLite triggers ⟦SEP_0005⟧"
-msgstr "⟦SEP_0001⟧ **Representación** ⟦SEP_0002⟧ Una sentencia ⟦SEP_0003⟧ Escuchadores de eventos registrados en un emisor ⟦SEP_0004⟧ Callouts de PCRE2, puntos de control de tar, disparadores de SQLite ⟦SEP_0005⟧"
+msgstr "⟦SEP_0001⟧ **Representación** ⟦SEP_0002⟧ Una sentencia ⟦SEP_0003⟧ Escuchadores de eventos registrados en un emisor ⟦SEP_0004⟧ *Callouts* de PCRE2, puntos de control de tar, disparadores de SQLite ⟦SEP_0005⟧"
 
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:118
 msgctxt "s-ec5437e5f628-0052"
 msgid "⟦SEP_0003⟧ **Observability** ⟦SEP_0004⟧ Step the loop ⟦SEP_0005⟧ Log every ⟦CODE_0001⟧: the whole program is its event trace ⟦SEP_0006⟧ Callouts: print in the dispatcher. tar: the tick count. Triggers: the ⟦CODE_0002⟧ log. ⟦SEP_0007⟧"
-msgstr "⟦SEP_0003⟧ **Observabilidad** ⟦SEP_0004⟧ Avanza el bucle paso a paso ⟦SEP_0005⟧ Registra cada ⟦CODE_0001⟧: el programa entero es su traza de eventos ⟦SEP_0006⟧ Callouts: imprime en el despachador. tar: la cuenta de ticks. Disparadores: el registro de ⟦CODE_0002⟧. ⟦SEP_0007⟧"
+msgstr "⟦SEP_0003⟧ **Observabilidad** ⟦SEP_0004⟧ Avanza el bucle paso a paso ⟦SEP_0005⟧ Registra cada ⟦CODE_0001⟧: el programa entero es su traza de eventos ⟦SEP_0006⟧ *Callouts*: imprime en el despachador. tar: la cuenta de ticks. Disparadores: el registro de ⟦CODE_0002⟧. ⟦SEP_0007⟧"
 
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:119
 msgctxt "s-ecfd18770473-0053"
@@ -305,17 +305,17 @@ msgstr "⟦SEP_0003⟧ **⟦DNT_0001⟧** ⟦SEP_0004⟧ Una traza de pila ⟦SE
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:121
 msgctxt "s-feb7bd214eb8-0055"
 msgid "⟦SEP_0003⟧ **Portability** ⟦SEP_0004⟧ Any language ⟦SEP_0005⟧ Node's ⟦CODE_0001⟧ semantics (listener order, synchronous ⟦CODE_0002⟧) ⟦SEP_0006⟧ GNU tar's checkpoints, PCRE2's callouts ⟦SEP_0007⟧"
-msgstr "⟦SEP_0003⟧ **Portabilidad** ⟦SEP_0004⟧ Cualquier lenguaje ⟦SEP_0005⟧ La semántica de ⟦CODE_0001⟧ de Node (orden de los escuchadores de eventos, ⟦CODE_0002⟧ síncrono) ⟦SEP_0006⟧ Los puntos de control de GNU tar, los callouts de PCRE2 ⟦SEP_0007⟧"
+msgstr "⟦SEP_0003⟧ **Portabilidad** ⟦SEP_0004⟧ Cualquier lenguaje ⟦SEP_0005⟧ La semántica de ⟦CODE_0001⟧ de Node (orden de los escuchadores de eventos, ⟦CODE_0002⟧ síncrono) ⟦SEP_0006⟧ Los puntos de control de GNU tar, los *callouts* de PCRE2 ⟦SEP_0007⟧"
 
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:122
 msgctxt "s-c4c2834b86a5-0056"
 msgid "⟦SEP_0001⟧ **Cost** ⟦SEP_0002⟧ Normal ⟦SEP_0003⟧ A hop per card, a flat stack ⟦SEP_0004⟧ Per-tick process starts, per-callout calls ⟦SEP_0005⟧"
-msgstr "⟦SEP_0001⟧ **Costo** ⟦SEP_0002⟧ Normal ⟦SEP_0003⟧ Un salto por tarjeta, una pila plana ⟦SEP_0004⟧ Inicio de procesos por tick, llamadas por callout ⟦SEP_0005⟧"
+msgstr "⟦SEP_0001⟧ **Costo** ⟦SEP_0002⟧ Normal ⟦SEP_0003⟧ Un salto por tarjeta, una pila plana ⟦SEP_0004⟧ Inicio de procesos por tick, llamadas por *callout* ⟦SEP_0005⟧"
 
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:124
 msgctxt "s-dc9dd4be5f89-0057"
 msgid "**Who owns the next turn.** In ⟦CODE_0001⟧, the *runtime* owns it: after ⟦CODE_0002⟧, the event loop decides when the next ⟦CODE_0003⟧ runs, and anything else on the loop (timers, I/O) may run first. In ⟦CODE_0004⟧, *tar* owns it: it calls the tick once per record, and the program cannot stop it. In PCRE2, the *engine* owns it: it calls a callout when the pattern reaches that point. In each, the program is a set of callbacks and the environment holds the loop."
-msgstr "**Quién es dueño del turno siguiente.** En ⟦CODE_0001⟧, lo es el *entorno de ejecución*: después de ⟦CODE_0002⟧, el bucle de eventos decide cuándo se ejecuta el siguiente ⟦CODE_0003⟧. Cualquier otra cosa del bucle (temporizadores, E/S) puede ejecutarse antes. En ⟦CODE_0004⟧, lo es *tar*: llama al tick una vez por registro, y el programa no puede detenerlo. En PCRE2, lo es el *motor*: llama a un callout cuando el patrón llega a ese punto. En cada caso, el programa es un conjunto de retrollamadas y el entorno sostiene el bucle."
+msgstr "**Quién es dueño del turno siguiente.** En ⟦CODE_0001⟧, lo es el *entorno de ejecución*: después de ⟦CODE_0002⟧, el bucle de eventos decide cuándo se ejecuta el siguiente ⟦CODE_0003⟧. Cualquier otra cosa del bucle (temporizadores, E/S) puede ejecutarse antes. En ⟦CODE_0004⟧, lo es *tar*: llama al tick una vez por registro, y el programa no puede detenerlo. En PCRE2, lo es el *motor*: llama a un *callout* cuando el patrón llega a ese punto. En cada caso, el programa es un conjunto de retrollamadas y el entorno sostiene el bucle."
 
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:126
 msgctxt "s-716cae37520b-0058"
@@ -400,7 +400,7 @@ msgstr "⟦SEP_0001⟧ SQLite limita la recursión de los disparadores (1000 por
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:147
 msgctxt "s-63f7a8025013-0074"
 msgid "⟦SEP_0001⟧ A PCRE2 callout's return value: 0 continue, positive fail the path, negative abort ⟦SEP_0002⟧ **guaranteed** ⟦SEP_0003⟧ Documented API. ⟦SEP_0004⟧"
-msgstr "⟦SEP_0001⟧ El valor de retorno de un callout de PCRE2: 0 continúa, positivo hace fallar el camino, negativo aborta ⟦SEP_0002⟧ **garantizado** ⟦SEP_0003⟧ API documentada. ⟦SEP_0004⟧"
+msgstr "⟦SEP_0001⟧ El valor de retorno de un *callout* de PCRE2: 0 continúa, positivo hace fallar el camino, negativo aborta ⟦SEP_0002⟧ **garantizado** ⟦SEP_0003⟧ API documentada. ⟦SEP_0004⟧"
 
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:149
 msgctxt "s-87d9e31bff8d-0075"
@@ -450,7 +450,7 @@ msgstr "**La guía de JavaScript.** [JavaScript](⟦DEST_0001⟧) traza los tres
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:161
 msgctxt "s-14611bca4960-0084"
 msgid "**Callbacks that the engine owns.** [Regex engines and sed](⟦DEST_0001⟧) (PCRE2 callouts) and [tar](⟦DEST_0002⟧) (checkpoints) are synchronous callbacks from a host, not an event loop."
-msgstr "**Retrollamadas que posee el motor.** [Motores de expresiones regulares y sed](⟦DEST_0001⟧) (callouts de PCRE2) y [tar](⟦DEST_0002⟧) (puntos de control) son retrollamadas síncronas de un anfitrión, no un bucle de eventos."
+msgstr "**Retrollamadas que posee el motor.** [Motores de expresiones regulares y sed](⟦DEST_0001⟧) (*callouts* de PCRE2) y [tar](⟦DEST_0002⟧) (puntos de control) son retrollamadas síncronas de un anfitrión, no un bucle de eventos."
 
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:162
 msgctxt "s-6178aac34c5d-0085"

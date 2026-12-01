@@ -17,7 +17,7 @@ Cuando termines, deberías poder:
 
 ## Antes de empezar
 
-**Modelo de seguridad.** Las tarjetas son datos ficticios marcados con **DEMO ONLY**. Los programas pueden escribir en archivos o bases de datos locales de prueba y pueden iniciar procesos. Lee primero el código fuente y ejecútalo antes en un entorno aislado (*sandbox*) que limita el acceso al sistema anfitrión, por ejemplo `sandbox/container/run-image.sh src/awk-weird`. Trabaja con copias ([Ejecutar cosas con seguridad](../../exercises.md#ejecutar-con-seguridad)). Nunca ejecutes un experimento descontrolado fuera de un límite de tiempo: usa `SANDBOX_TIMEOUT=30`, y no ejecutes `awk-weird` con mawk en `/dev/urandom`.
+**Modelo de seguridad.** Las tarjetas son datos ficticios marcados con **DEMO ONLY**. Los programas pueden escribir en archivos o bases de datos locales de prueba y pueden iniciar procesos. Lee primero el código fuente y ejecútalo antes en un entorno aislado (*sandbox*) que limita el acceso al sistema anfitrión, por ejemplo `sandbox/container/run-image.sh src/awk-weird`. Trabaja con copias ([Ejecutar con seguridad](../../exercises.md#ejecutar-con-seguridad)). Nunca ejecutes un experimento descontrolado fuera de un límite de tiempo: usa `SANDBOX_TIMEOUT=30`, y no ejecutes `awk-weird` con mawk en `/dev/urandom`.
 
 **Regla de predicción.** Por cada afirmación que hagas, escribe la evidencia que demostraría que es *falsa*. Una afirmación sin esa evidencia es una esperanza.
 
@@ -100,7 +100,7 @@ Una versión anterior de `tcl-weird` dependía del orden de evaluación de SQLit
 | Ejercicio | Predice primero | Qué muestra la evidencia |
 | --- | --- | --- |
 | [B13. AWK: el RT que falta](../../exercises.md#b13-awk-el-rt-que-falta-verificado) | Ejecuta con mawk sobre un archivo finito. | Cero tarjetas, estado de salida 0: un fallo silencioso de código que "parece portable". `RT` es permitido por la implementación. |
-| [B4. Make: quita la operación nula y anula el reloj](../../exercises.md#b4-make-quita-la-operación-sin-efecto-y-sobrescribe-el-reloj-verificado), paso 2 | `make NOW=1700000000`: ¿qué semana ISO? | `2023-W46`, que coincide con `date -u`. Un reloj que se puede fijar se puede probar. |
+| [B4. Make: quita la operación sin efecto y sobrescribe el reloj](../../exercises.md#b4-make-quita-la-operación-sin-efecto-y-sobrescribe-el-reloj-verificado), paso 2 | `make NOW=1700000000`: ¿qué semana ISO? | `2023-W46`, que coincide con `date -u`. Un reloj que se puede fijar se puede probar. |
 | [B20. JavaScript](../../exercises.md#b20-javascript-lee-las-cláusulas-mueve-el-límite-y-haz-fallar-la-comprobación-de-estructura-verificado), paso 4 | `NOW=2026-12-31` y `NOW=2024-12-30`: ¿qué semana? | `2026-W53` y `2025-W01`. El año ISO puede diferir del año del calendario cerca de Año Nuevo. |
 | [B15. GNU find: mueve la regla de parada, lee el perfil](../../exercises.md#b15-gnu-find-mueve-la-regla-de-parada-lee-el-perfil-verificado) | `FIND_D=rates`: ¿qué imprime find? | Una tasa de éxito real para cada prueba; la estimación del propio find está muy lejos. La estimación de un optimizador no es el comportamiento. |
 | [B17. tar, más raro: predice el reloj](../../exercises.md#b17-tar-más-raro-predice-el-reloj-verificado) | Predice los tics de `--interval 2`. | `floor(records / K)`. Una regla medida en GNU tar y luego predicha por una simulación. |
@@ -136,7 +136,7 @@ Una versión anterior de `tcl-weird` dependía del orden de evaluación de SQLit
 - **Guías de lenguaje.** [COBOL](../lenguajes/cobol.md), [Make y CMake](../lenguajes/make-y-cmake.md), [Motores de regex y sed](../lenguajes/motores-de-regex-y-sed.md), [m4](../lenguajes/m4.md), [tar](../lenguajes/tar.md) y [ed y Ex](../lenguajes/ed-y-ex.md) dan la evidencia detrás de cada etiqueta.
 - **Lectura segura.** [Lectura de programas adversariales](lectura-de-programas-adversariales.md): una función ausente que falla en silencio también es una cuestión de seguridad.
 - **Efectos.** [Efectos, errores y confirmación](efectos-errores-y-confirmacion.md) pregunta qué semántica de fallo se promete.
-- **La comparación.** [Diseño comparado de máquinas](diseno-comparativo-de-maquinas.md) enumera cada entrada con su etiqueta.
+- **La comparación.** [Diseño comparativo de máquinas](diseno-comparativo-de-maquinas.md) enumera cada entrada con su etiqueta.
 - **En el libro.** [Abstracciones con fugas](../../informatica/08-fugas-de-abstraccion-y-dependencia-de-la-implementacion.md#abstracciones-con-fugas), [Comportamiento indefinido, no especificado y definido por la implementación](../../informatica/08-fugas-de-abstraccion-y-dependencia-de-la-implementacion.md#comportamiento-indefinido-no-especificado-y-definido-por-la-implementación), [Portabilidad](../../informatica/08-fugas-de-abstraccion-y-dependencia-de-la-implementacion.md#portabilidad), [Ley de Hyrum](../../informatica/08-fugas-de-abstraccion-y-dependencia-de-la-implementacion.md#ley-de-hyrum) y [Reproducibilidad y compilaciones deterministas](../../informatica/08-fugas-de-abstraccion-y-dependencia-de-la-implementacion.md#reproducibilidad-y-compilaciones-deterministas).
 
 ## Autoevaluación
@@ -146,7 +146,7 @@ Responde cada pregunta con tus propias palabras antes de leer el texto en cursiv
 1. **Traza.** `m4 -Dtc_seed=230` y `SEED=1105 node ...` dan las horas 15, 19, 12. ¿Se deduce que los dos programas comparten un generador? *(No. Ambos usan una recurrencia de Park-Miller, pero con multiplicadores distintos y distinta extracción de dígitos. Las semillas se encontraron por separado. Una salida igual con una semilla es una coincidencia de la búsqueda.)*
 2. **Explica.** ¿Por qué es mejor un fallo de portabilidad ruidoso que uno silencioso, y cuál da mawk con `awk-weird`? *(Un fallo ruidoso te detiene antes de que confíes en un resultado equivocado. mawk da uno silencioso: cero tarjetas, estado de salida 0.)*
 3. **Transfiere.** Dependes de `date +%G-W%V` en un script. ¿Qué etiqueta le das a esa dependencia y qué dejarías por escrito? *(Permitido por la implementación: GNU `date` y los compatibles. Escribe la herramienta, la versión mínima y qué hace el año ISO cerca de Año Nuevo.)*
-4. **Evidencia.** Un README dice: "GNU tar cuenta 21 tics al crear un archivo de 21 bloques." Diseña una prueba que pueda fallar. ¿Qué etiqueta se aplica a la afirmación? *(Crea archivos de varios tamaños, factores de bloqueo e intervalos y compara la cuenta de tics de tar con `floor(ceil(blocks / b) / K)`. El control negativo es listar el archivo, que da otra cuenta. La afirmación tiene la etiqueta permitido por la implementación, y el comportamiento al listar es conocimiento aprovechado por accidente.)*
+4. **Evidencia.** Un README dice: "GNU tar cuenta 21 tics al crear un archivo de 21 bloques." Diseña una prueba que pueda fallar. ¿Qué etiqueta se aplica a la afirmación? *(Crea archivos de varios tamaños, factores de bloqueo e intervalos y compara la cuenta de tics de tar con `floor(ceil(blocks / b) / K)`. El control negativo es listar el archivo, que da otra cuenta. La afirmación tiene la etiqueta permitido por la implementación, y el comportamiento al listar se aprovecha por accidente.)*
 
 ## Lecturas adicionales
 

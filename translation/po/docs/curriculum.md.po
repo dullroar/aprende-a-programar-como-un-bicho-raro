@@ -25,7 +25,7 @@ msgstr "Este programa convierte el repositorio en un semestre. Enseña informát
 #: docs/curriculum.md:7
 msgctxt "s-db7746125d62-0003"
 msgid "**WEIRD** stands for **Weird Execution, Indirect Results and Data**. The W is recursive. The five letters also give the course its five phases."
-msgstr "**{{acronym.word}}** significa **Bicho raro, Impulso, Camino indirecto, Huellas y Octetos**. La {{phase.1.letter}} es recursiva. Es la de {{phase.1.name}}: el bicho aparece hasta en su propio nombre. Las cinco letras también dan al curso sus cinco fases."
+msgstr "**{{acronym.word}}** significa **Bicho raro, Impulso, Camino indirecto, Huellas y Octetos**. La {{phase.1.letter}} es recursiva. Es la de {{phase.1.name}}. Las cinco letras también dan al curso sus cinco fases."
 
 #: docs/curriculum.md:9
 msgctxt "s-6f7e69bb1fdd-0004"
@@ -332,7 +332,7 @@ msgstr "⟦SEP_0005⟧ 1 ⟦SEP_0006⟧ ¿Qué puede causar un programa antes de
 #: docs/curriculum.md:101
 msgctxt "s-cd4548953f10-0060"
 msgid "⟦SEP_0004⟧ 2 ⟦SEP_0005⟧ What counts as a machine? COBOL: a jump is the loop. ⟦SEP_0006⟧ [Ch 5](⟦DEST_0001⟧), **[COBOL guide](⟦DEST_0002⟧)** ⟦SEP_0007⟧ [B1](⟦DEST_0003⟧) ⟦SEP_0008⟧"
-msgstr "⟦SEP_0004⟧ 2 ⟦SEP_0005⟧ ¿Qué cuenta como una máquina? COBOL: un salto es el bucle. ⟦SEP_0006⟧ [Cap. 5](⟦DEST_0001⟧), **[guía de COBOL](⟦DEST_0002⟧)** ⟦SEP_0007⟧ [B1](⟦DEST_0003⟧) ⟦SEP_0008⟧"
+msgstr "⟦SEP_0004⟧ 2 ⟦SEP_0005⟧ ¿Qué cuenta como máquina? COBOL: un salto es el bucle. ⟦SEP_0006⟧ [Cap. 5](⟦DEST_0001⟧), **[guía de COBOL](⟦DEST_0002⟧)** ⟦SEP_0007⟧ [B1](⟦DEST_0003⟧) ⟦SEP_0008⟧"
 
 #: docs/curriculum.md:102
 msgctxt "s-60bc9c7bfd36-0061"
@@ -642,7 +642,7 @@ msgstr "⟦SEP_0001⟧ Parte ⟦SEP_0002⟧ Cuándo ⟦SEP_0003⟧ Peso ⟦SEP_0
 #: docs/curriculum.md:179
 msgctxt "s-04c90b721e60-0122"
 msgid "⟦SEP_0001⟧ Prediction log: one prediction, one run and one evidence answer each week ⟦SEP_0002⟧ Weeks 1 to 15 ⟦SEP_0003⟧ 30% ⟦SEP_0004⟧"
-msgstr "⟦SEP_0001⟧ Bitácora de predicciones: una predicción, una ejecución y una respuesta con evidencia cada semana ⟦SEP_0002⟧ Semanas de 1 a 15 ⟦SEP_0003⟧ 30 % ⟦SEP_0004⟧"
+msgstr "⟦SEP_0001⟧ Bitácora de predicciones: una predicción, una ejecución y una respuesta con evidencia cada semana ⟦SEP_0002⟧ Semanas 1 a 15 ⟦SEP_0003⟧ 30 % ⟦SEP_0004⟧"
 
 #: docs/curriculum.md:180
 msgctxt "s-d91cc2e2d067-0123"

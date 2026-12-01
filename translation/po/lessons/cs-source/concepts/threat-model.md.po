@@ -25,7 +25,7 @@ msgstr "**Úsalo cuando:** vayas a ejecutar, instalar o revisar código que no e
 #: lessons/cs-source/concepts/threat-model.md:9
 msgctxt "s-c1195cafa3ef-0003"
 msgid "**Avoid it when:** you treat it as a document you write once. A threat model that nobody updates describes a system that no longer exists."
-msgstr "**Evítalo cuando:** lo trates como un documento que se escribe una sola vez. Un modelo de amenazas que nadie actualiza describe un sistema que ya no existe."
+msgstr "**Error común:** tratarlo como un documento que se escribe una sola vez. Un modelo de amenazas que nadie actualiza describe un sistema que ya no existe."
 
 #: lessons/cs-source/concepts/threat-model.md:11
 msgctxt "s-231da72d75c6-0004"

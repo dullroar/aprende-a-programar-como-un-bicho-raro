@@ -62,7 +62,7 @@ msgstr "**Modelo de seguridad.** Cada entrada escribe datos ficticios marcados c
 #: lessons/study-guides/languages/tcl.md:27
 msgctxt "s-15b340297cc1-0008"
 msgid "Edit only copies ([Running things safely](⟦DEST_0001⟧)). When you edit ⟦CODE_0002⟧, you are editing a Tcl program *inside a SQL string inside a Tcl script*, so braces nest and nothing is substituted until the text is run."
-msgstr "Edita solo copias ([Ejecutar cosas de forma segura](⟦DEST_0001⟧)). Cuando editas ⟦CODE_0002⟧, editas un programa en Tcl *dentro de una cadena de texto SQL dentro de un script de Tcl*. Por eso las llaves se anidan y nada se sustituye hasta que se ejecuta el texto."
+msgstr "Edita solo copias ([Ejecutar con seguridad](⟦DEST_0001⟧)). Cuando editas ⟦CODE_0002⟧, editas un programa en Tcl *dentro de una cadena de texto SQL dentro de un script de Tcl*. Por eso las llaves se anidan y nada se sustituye hasta que se ejecuta el texto."
 
 #: lessons/study-guides/languages/tcl.md:29
 msgctxt "s-3fdfd0afe51a-0009"

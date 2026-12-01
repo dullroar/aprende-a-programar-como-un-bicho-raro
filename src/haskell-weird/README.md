@@ -9,7 +9,7 @@ evaluation: lazy
 assurance: implementation-permitted
 pairs-with: haskell
 machine: "Un reductor de grafos perezoso"
-state: "Thunks: qué partes de una lista se han demandado"
+state: "*Thunks* (cómputos diferidos): qué partes de una lista se han demandado"
 tags: [control-flow, evaluation-strategy, lazy-evaluation, monad-and-effect-systems, referential-transparency, side-effect, state]
 ---
 # Haskell bajo los efectos de las drogas

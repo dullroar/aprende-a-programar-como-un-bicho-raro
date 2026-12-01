@@ -7,7 +7,7 @@ Todas las soluciones siguientes se ejecutaron con las entradas reales:
 - Ejercicios de Docker mediante [`tools/verify-exercises.sh`](tools/verify-exercises.sh) (cada modificación se hace en una *copia* de la entrada);
 - Ejercicios de Windows Sandbox, un entorno aislado (*sandbox*) que limita el acceso al sistema anfitrión, mediante [`tools/verify-windows.ps1`](tools/verify-windows.ps1) en Windows 11 Pro.
 
-La salida es aleatoria, así que los números aquí son *ejemplos*. Lo que está garantizado es la **propiedad** que cada ejercicio te pide observar. Variables de carpeta: `WORK=$(mktemp -d)` y `cp -r src/<entry> "$WORK/"` antes de editar.
+La salida es aleatoria, así que los números aquí son *ejemplos*. Lo que está garantizado es la **propiedad** que cada ejercicio te pide observar. Variables de carpeta: `WORK=$(mktemp -d)` y `cp -r src/<entrada> "$WORK/"` antes de editar.
 
 ## A1. Lee las filas
 
@@ -67,7 +67,7 @@ timecards.cob:158: error: 'NEXT-CARD' is not an alterable paragraph
 - **(c)** `41 <` a `51 <`: `check-demo.sh out.txt 50` pasa (se detiene cuando el total llega a 51).
 - **¿Por qué solo (b)?** La posición de análisis es un contador de programa: el punto al que vuelve determina qué tokens forman el cuerpo del bucle. El estado debe permanecer *fuera* del cuerpo (antes del ancla).
 
-## B4. Make: elimina la operación nula y reemplaza el reloj
+## B4. Make: quita la operación sin efecto y sobrescribe el reloj
 
 1. Sin `@:`, la receta `$(if ...,$(file >$@,...))` se expande a nada. Por eso Make no ejecuta ningún comando y **no considera reconstruido el makefile**. Nunca se reinicia, así que no se incluye ninguna tarjeta:
 
@@ -137,8 +137,8 @@ La semilla 42 da `16 11 11 15 11`. Un `System.Random` con una semilla fija es un
   ```
 
   Por eso la entrada .NET debe *devolver true*, mientras que las entradas de Perl y PCRE2 pueden devolver false después de escribir todo. Su salida es un efecto secundario; la salida de `regex-dotnet` son las capturas.
-- **pcre2grep:** `pcre2grep` inicia un programa de callout con `fork` y `execv`, que no busca en `PATH`. Un `sqlite3` sin más no logra iniciarse. El motor lo trata igual que un callout que devolvió un valor distinto de cero: una rama vetada. La ejecución no imprime **nada**, sale con 0 y no escribe filas.
-- **Contraste (tres frases):** En Perl, las variables `local` se deshacen durante el retroceso, pero los `print` y `INSERT` ya ocurrieron, así que el trabajo sobrevive a una coincidencia fallida. En la entrada C de PCRE2, el estado vive en una estructura del anfitrión y el callout de finalización cierra el TSV antes del fallo deliberado. En la entrada .NET, el anfitrión no dispone de las capturas de una coincidencia fallida, así que su informe tiene cero filas de tarjetas.
+- **pcre2grep:** `pcre2grep` inicia un programa de *callout* (llamada de salida) con `fork` y `execv`, que no busca en `PATH`. Un `sqlite3` sin más no logra iniciarse. El motor lo trata igual que un *callout* que devolvió un valor distinto de cero: una rama vetada. La ejecución no imprime **nada**, sale con 0 y no escribe filas.
+- **Contraste (tres frases):** En Perl, las variables `local` se deshacen durante el retroceso, pero los `print` y `INSERT` ya ocurrieron, así que el trabajo sobrevive a una coincidencia fallida. En la entrada C de PCRE2, el estado vive en una estructura del anfitrión y el *callout* de finalización cierra el TSV antes del fallo deliberado. En la entrada .NET, el anfitrión no dispone de las capturas de una coincidencia fallida, así que su informe tiene cero filas de tarjetas.
 
 ## B9. sed: observa un cálculo
 
@@ -242,7 +242,7 @@ El archivo de dígitos es `1 2` seguido de un salto de línea. Con `RS="[0-9]"` 
    Sin error, salida 0. En `/dev/urandom` el mismo programa nunca se detiene y mawk lee hasta quedarse sin memoria (verificado con un límite de 400 MB). Un programa que *parece* portable y no calcula nada sin avisar es peor que uno que falla. `RT` es una extensión de gawk (**permitido por la implementación**) fuera de POSIX.
 4. `t > 80 { exit }`: la ejecución se detiene en la primera tarjeta que lleva el total a más de 80 y `check-demo.sh out.txt 80` pasa. El patrón *es* la regla de parada: `check.sh` hace el mismo cambio en un flujo de 5 para demostrarlo (tres tarjetas pasan a ser seis).
 
-## B14. find: carga los dados
+## B14. find: manipula los dados
 
 El `mktemp` falso produce los dados. El recorrido lee el último carácter de cada nombre de seis caracteres, con el patrón `-path '*/[!/][!/][!/][!/][!/][STUVWX]/?'`.
 
@@ -281,7 +281,7 @@ El `mktemp` falso produce los dados. El recorrido lee el último carácter de ca
 
 1. `DICE="0 0 0 0 0"`: cinco tarjetas de 10 horas, totales 10, 20, 30, 40, 50. La ejecución continúa en 40, porque 40 no es más de 40. La quinta tarjeta recibe la categoría de la línea 5, `Reuniones` (la lista de categorías es Reuniones, Programación, Depuración, Aprendizaje, Reuniones). `DICE="9 9 9 9 9"`: tres tarjetas de 19 horas, 19, 38, 57.
 2. `DICE="3 3 3 3 3"` son 13 horas por tarjeta. Con `x\{41,\}`: 13, 26, 39, 52, cuatro tarjetas. Con `x\{31,\}`: 13, 26, 39, tres tarjetas, porque 39 es más de 30 y la barra se convierte en un signo de exclamación. `check-demo.sh out.txt 30` pasa la prueba. La regla de parada es la expresión regular sobre las marcas.
-3. La salida tiene una quinta línea, `Dead 0 52`. En la tarjeta 4 el total es 52, así que la línea del libro de registro tiene un `!`. La tarjeta 5 se une a ella, la regla Dead reescribe la línea unida como `Dead 0!` más las marcas y las reglas decimales imprimen el total. Con la limpieza activa `g/^Dead /d` la elimina. **Características:** el paso 1 es la tabla de reescritura y el direccionamiento (una cantidad distinta de marcas); el paso 2 es un intervalo de expresión regular; el paso 3 es `g` con `d`.
+3. La salida tiene una quinta línea, `Dead 0 52`. En la tarjeta 4 el total es 52, así que la línea del libro mayor tiene un `!`. La tarjeta 5 se une a ella, la regla Dead reescribe la línea unida como `Dead 0!` más las marcas y las reglas decimales imprimen el total. Con la limpieza activa `g/^Dead /d` la elimina. **Características:** el paso 1 es la tabla de reescritura y el direccionamiento (una cantidad distinta de marcas); el paso 2 es un intervalo de expresión regular; el paso 3 es `g` con `d`.
 
 ## B19. Ex: mueve el límite en la cinta y corta el bucle
 
@@ -426,7 +426,7 @@ main = do
 ```bash
 lessons/tools/run-in-sandbox.sh lessons/solutions runghc f-takewhile.hs
 # takeWhile: [15,26,38]          <- el total que cruza el tope, 49, se descarta
-# span: [15,26,38,49]            <- kept
+# span: [15,26,38,49]            <- se conserva
 ```
 
 Control negativo: cambia el límite a `<= 50` y `takeWhile` devuelve los cuatro totales. **Etiqueta: garantizado**, porque ambas funciones están especificadas por el `Prelude` de Haskell y tu prueba no depende de la implementación.

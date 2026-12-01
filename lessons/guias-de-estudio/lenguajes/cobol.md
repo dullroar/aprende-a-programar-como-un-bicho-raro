@@ -25,7 +25,7 @@ sandbox/container/run-image.sh src/cobol
 sandbox/container/run-image.sh src/cobol-weird
 ```
 
-Trabaja en una copia cuando un ejercicio te pida editar (consulta [Ejecutar cosas de forma segura](../../exercises.md#ejecutar-con-seguridad)). La salida es aleatoria, así que tus números serán distintos de todos los que se imprimen aquí. Las propiedades no cambiarán.
+Trabaja en una copia cuando un ejercicio te pida editar (consulta [Ejecutar con seguridad](../../exercises.md#ejecutar-con-seguridad)). La salida es aleatoria, así que tus números serán distintos de todos los que se imprimen aquí. Las propiedades no cambiarán.
 
 **Regla de predicción.** Antes de cada ejecución, anota qué estado va a cambiar, qué sentencia se ejecutará a continuación y qué salida demostraría que te equivocaste. El script de comprobación te dice si obtuviste un resultado. Solo la predicción te dice si entendiste.
 
@@ -57,7 +57,7 @@ Nombra la máquina antes de leer el código. Los dos programas responden las mis
 
 **Dónde vive el estado.** En `cobol`, el total acumulado `WS-TOTAL` y el conteo `WS-ENTRIES` son campos comunes, y la categoría se calcula a partir del conteo: `MOD(WS-ENTRIES, 4) + 1` ([L106](../../../src/cobol/timecards.cob#L106)). En `cobol-weird`, "qué categoría toca después" no está en ninguna variable. Existe solo como el destino actual del `GO TO` dentro de `NEXT-CARD`. Un segundo número, `WS-HEADROOM`, empieza en 59 y sigue la pista de `59 + total` ([L44](../../../src/cobol-weird/timecards.cob#L44)).
 
-**Qué hace avanzar el paso siguiente.** En `cobol`, la sentencia `PERFORM` decide, al comprobar la condición antes de cada pasada. En `cobol-weird`, cada párrafo de categoría ejecuta `ALTER NEXT-CARD TO PROCEED TO <next category>` ([L157](../../../src/cobol-weird/timecards.cob#L157), [L162](../../../src/cobol-weird/timecards.cob#L162), [L167](../../../src/cobol-weird/timecards.cob#L167), [L172](../../../src/cobol-weird/timecards.cob#L172)), así que el *mismo* `GO TO` lleva a otro destino en la vuelta siguiente.
+**Qué hace avanzar el paso siguiente.** En `cobol`, la sentencia `PERFORM` decide, al comprobar la condición antes de cada pasada. En `cobol-weird`, cada párrafo de categoría ejecuta `ALTER NEXT-CARD TO PROCEED TO <categoría siguiente>` ([L157](../../../src/cobol-weird/timecards.cob#L157), [L162](../../../src/cobol-weird/timecards.cob#L162), [L167](../../../src/cobol-weird/timecards.cob#L167), [L172](../../../src/cobol-weird/timecards.cob#L172)), así que el *mismo* `GO TO` lleva a otro destino en la vuelta siguiente.
 
 **Qué lo detiene.** En `cobol`, la declaración de datos `88 OVER-FORTY VALUE 41 THRU 99` sobre `WS-TOTAL` ([L41-42](../../../src/cobol/timecards.cob#L41-L42)). En `cobol-weird`, un desbordamiento: `ADD WS-HOURS TO WS-HEADROOM ON SIZE ERROR ...` ([L196-199](../../../src/cobol-weird/timecards.cob#L196-L199)). `59 + total` cabe en dos dígitos mientras el total no pase de 40. La primera tarjeta que lo deja en 100 o más es un error de tamaño, y el manejador reescribe `NEXT-CARD` por última vez, a `FINISH-RUN`.
 
@@ -74,7 +74,7 @@ flowchart TD
     C --> D["Muestra la fila con DISPLAY y escribe la línea INSERT con WRITE"]
     D --> B
     B -->|Sí| E["COMMIT-SCRIPT: ejecuta sqlite3"]
-    E --> F["DISPLAY summary, STOP RUN"]
+    E --> F["DISPLAY del resumen, STOP RUN"]
 ```
 
 El primer diagrama es un bucle convencional. La prueba es un nodo real y el ciclo es una arista real. El nodo de prueba le hace una pregunta a los datos.

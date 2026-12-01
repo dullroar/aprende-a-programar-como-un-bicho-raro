@@ -314,7 +314,7 @@ terms:
     gloss: first-use
     def: "Un cálculo suspendido que se evalúa cuando se fuerza."
     literal: true
-    note: "No settled Spanish term; keep and gloss."
+    note: "No settled Spanish term; keep the word in italics. First use in each chapter, lesson and guide: *thunk* (cómputo diferido). In a heading: italics, no gloss. In a diagram label (no Markdown): Crear thunks (cómputos diferidos)."
   - id: short-circuit
     en: short-circuit evaluation
     es: evaluación de cortocircuito
@@ -830,7 +830,7 @@ terms:
     en: callout (PCRE2)
     es: callout
     literal: true
-    note: "PCRE2 term of art; keep and gloss once."
+    note: "PCRE2 term of art; keep the word in italics. First use in each chapter, lesson and guide: *callout* (llamada de salida). In a heading: italics, no gloss. In a diagram description (accDescr): plain word, no marks."
   - id: veto
     en: veto
     es: vetar

@@ -65,7 +65,7 @@ msgstr "**Modelo de seguridad.** Cada entrada escribe datos ficticios de **⟦DN
 #: lessons/study-guides/languages/forth.md:28
 msgctxt "s-c9166f841101-0009"
 msgid "Edit only copies ([Running things safely](⟦DEST_0001⟧)). Set ⟦CODE_0002⟧ for exercises where the loop might continue indefinitely. A run that exceeds that limit prints ⟦CODE_0003⟧."
-msgstr "Edita solo copias ([Cómo ejecutar los ejemplos de forma segura](⟦DEST_0001⟧)). Define ⟦CODE_0002⟧ en los ejercicios donde el bucle pueda continuar indefinidamente. Una ejecución que supere ese límite imprime ⟦CODE_0003⟧."
+msgstr "Edita solo copias ([Ejecutar con seguridad](⟦DEST_0001⟧)). Define ⟦CODE_0002⟧ en los ejercicios donde el bucle pueda continuar indefinidamente. Una ejecución que supere ese límite imprime ⟦CODE_0003⟧."
 
 #: lessons/study-guides/languages/forth.md:30
 msgctxt "s-d251b908eab7-0010"
@@ -515,7 +515,7 @@ msgstr "**Relectura del texto.** [m4](⟦DEST_0001⟧) vuelve a leer sus propias
 #: lessons/study-guides/languages/forth.md:166
 msgctxt "s-1b49da4f2ddd-0099"
 msgid "**Concept guides.** [Reading adversarial programs](⟦DEST_0001⟧) and [Comparative machine design](⟦DEST_0002⟧)."
-msgstr "**Guías de concepto.** [Cómo leer programas adversariales](⟦DEST_0001⟧) y [Diseño comparado de máquinas](⟦DEST_0002⟧)."
+msgstr "**Guías de concepto.** [Cómo leer programas adversariales](⟦DEST_0001⟧) y [Diseño comparativo de máquinas](⟦DEST_0002⟧)."
 
 #: lessons/study-guides/languages/forth.md:167
 msgctxt "s-5bf371937bbc-0100"
@@ -542,7 +542,7 @@ msgid ""
 msgstr ""
 "**Traza.** En el programa raro, las horas son 11, 11, 11, 11. Da la pila ⟦CODE_0001⟧ después de ⟦CODE_0002⟧ por cuarta vez y la bandera de ⟦CODE_0003⟧. ¿El programa saca una quinta tarjeta? *(Pila ⟦CODE_0004⟧. La bandera es ⟦CODE_0005⟧, porque 44 no es menor que 41. No saca una quinta tarjeta. Los totales son 11, 22, 33, 44, y la cuarta tarjeta es aquella con la que el total pasa del límite.)*\n"
 "2. **Explica.** ¿Por qué el ancla se mantiene en la pila de retorno mientras se ejecuta ⟦CODE_0006⟧, y no en la pila de datos? *(⟦CODE_0007⟧ cambia la profundidad de la pila de datos: consume el número de tarjeta y el total, y los reemplaza. Dejar el ancla en la pila de retorno la aparta del camino, y ⟦CODE_0008⟧ la recupera con ⟦CODE_0009⟧.)*\n"
-"3. **Transfiere.** El contador de programa de la máquina rara (*weird machine*: la máquina que el programa raro forma con sus propias piezas) es ⟦CODE_0010⟧. Nombra el contador de programa (o lo más parecido a uno) de la entrada rara de COBOL y de la de Make. *(COBOL: el destino actual de ⟦CODE_0012⟧ en ⟦CODE_0011⟧, más el paso normal de un párrafo al siguiente. Make: el conjunto de archivos ⟦CODE_0013⟧ que existen, que decide si Make se reinicia. La guía de concepto sobre estado y control desarrolla ambos.)*\n"
+"3. **Transfiere.** El contador de programa de la máquina rara (*weird machine*: un cómputo no previsto que surge de las piezas de un programa) es ⟦CODE_0010⟧. Nombra el contador de programa (o lo más parecido a uno) de la entrada rara de COBOL y de la de Make. *(COBOL: el destino actual de ⟦CODE_0012⟧ en ⟦CODE_0011⟧, más el paso normal de un párrafo al siguiente. Make: el conjunto de archivos ⟦CODE_0013⟧ que existen, que decide si Make se reinicia. La guía de concepto sobre estado y control desarrolla ambos.)*\n"
 "4. **Evidencia.** Un revisor dice: \"Solo la posición del ancla determina si el bucle se detiene\". Diseña una prueba que pueda fallar. Compara dos ediciones. Predice cuál impide que el bucle se detenga. *(Mueve ⟦CODE_0014⟧ después de ⟦CODE_0015⟧: el estado se reinicia en cada pasada y el bucle no se detiene. Mueve ⟦CODE_0016⟧ a una línea propia anterior: sigue superando la comprobación. Ejecuta ambas con ⟦CODE_0017⟧.)*"
 
 #: lessons/study-guides/languages/forth.md:178

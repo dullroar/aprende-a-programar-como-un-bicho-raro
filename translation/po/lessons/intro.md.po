@@ -125,7 +125,7 @@ msgstr "⟦SEP_0002⟧ [Regex de .NET](⟦DEST_0001⟧) ⟦SEP_0003⟧ La regla 
 #: lessons/intro.md:37
 msgctxt "s-9aeaff761642-0023"
 msgid "⟦SEP_0002⟧ [PCRE2 in C](⟦DEST_0001⟧) ⟦SEP_0003⟧ The numeric stop rule still applies. Callouts write TSV during the match and close the file before deliberate match failure. ⟦SEP_0004⟧"
-msgstr "⟦SEP_0002⟧ [PCRE2 en C](⟦DEST_0001⟧) ⟦SEP_0003⟧ La regla de parada numérica sigue vigente. Los callouts escriben TSV durante la coincidencia y cierran el archivo antes del fallo deliberado de la coincidencia. ⟦SEP_0004⟧"
+msgstr "⟦SEP_0002⟧ [PCRE2 en C](⟦DEST_0001⟧) ⟦SEP_0003⟧ La regla de parada numérica sigue vigente. Los *callouts* (llamadas de salida) escriben TSV durante la coincidencia y cierran el archivo antes del fallo deliberado de la coincidencia. ⟦SEP_0004⟧"
 
 #: lessons/intro.md:38
 msgctxt "s-0cf7546baf47-0024"
@@ -240,7 +240,7 @@ msgstr "⟦SEP_0001⟧ **garantizado** ⟦SEP_0002⟧ Una especificación con no
 #: lessons/intro.md:78
 msgctxt "s-f99805d2bb1a-0046"
 msgid "⟦SEP_0003⟧ **implementation-permitted** ⟦SEP_0004⟧ Works because of a particular compiler, runtime, platform or version. ⟦SEP_0005⟧ GnuCOBOL still runs ⟦CODE_0001⟧. ⟦CODE_0002⟧ callout scripts need a special build. ⟦SEP_0006⟧"
-msgstr "⟦SEP_0003⟧ **permitido por la implementación** ⟦SEP_0004⟧ Funciona por un compilador, un entorno de ejecución, una plataforma o una versión concretos. ⟦SEP_0005⟧ GnuCOBOL sigue ejecutando ⟦CODE_0001⟧. Los scripts de callout de ⟦CODE_0002⟧ necesitan una compilación especial. ⟦SEP_0006⟧"
+msgstr "⟦SEP_0003⟧ **permitido por la implementación** ⟦SEP_0004⟧ Funciona por un compilador, un entorno de ejecución, una plataforma o una versión concretos. ⟦SEP_0005⟧ GnuCOBOL sigue ejecutando ⟦CODE_0001⟧. Los scripts de *callout* de ⟦CODE_0002⟧ necesitan una compilación especial. ⟦SEP_0006⟧"
 
 #: lessons/intro.md:79
 msgctxt "s-a90ae70ac013-0047"
@@ -290,17 +290,17 @@ msgstr "Tres puertas de entrada"
 #: lessons/intro.md:97
 msgctxt "s-8e4223f3c87a-0056"
 msgid "**By computer science concept**, if you want the theory first: [cs/](⟦DEST_0001⟧). Each idea gets a short explanation of why it exists, why people use it, when it fits and when it does not, with links to Wikipedia and other long-lived, freely reusable sources."
-msgstr "**Por concepto de informática**, si quieres ver primero la teoría: [informática](⟦DEST_0001⟧). Cada idea incluye una explicación breve de por qué existe, por qué la usa la gente, cuándo encaja y cuándo no, con enlaces a Wikipedia y a otras fuentes duraderas de libre reutilización."
+msgstr "**Por concepto de informática**, si quieres ver primero la teoría: consulta [la sección de informática](⟦DEST_0001⟧). Cada idea incluye una explicación breve de por qué existe, por qué la usa la gente, cuándo encaja y cuándo no, con enlaces a Wikipedia y a otras fuentes duraderas de libre reutilización."
 
 #: lessons/intro.md:98
 msgctxt "s-2842e4581322-0057"
 msgid "**By language**, if you want to deepen the one you use: [languages/](⟦DEST_0001⟧)."
-msgstr "**Por lenguaje**, si quieres profundizar en el que usas: [lenguajes](⟦DEST_0001⟧)."
+msgstr "**Por lenguaje**, si quieres profundizar en el que usas: consulta [la sección de lenguajes](⟦DEST_0001⟧)."
 
 #: lessons/intro.md:99
 msgctxt "s-1372b23798db-0058"
 msgid "**By mechanism**, if you want to explore an unfamiliar way of computing: [patterns](⟦DEST_0001⟧). A reader who arrives for C# may meet Haskell's laziness and realize both raise the same question: *when does the computation actually run?* One who arrives for COBOL's ⟦CODE_0002⟧ meets Make's restart machinery and CMake's regex registers, which are other ways of keeping control state outside ordinary variables. That cross-pollination is the point."
-msgstr "**Por mecanismo**, si quieres explorar una forma poco familiar de computar: [patrones](⟦DEST_0001⟧). Un lector que llega por C# puede encontrarse con la evaluación perezosa de Haskell y darse cuenta de que ambos lenguajes plantean la misma pregunta: *¿cuándo se ejecuta realmente el cálculo?* Quien llega por ⟦CODE_0002⟧, de COBOL, se encuentra con la maquinaria de reinicio de Make y los registros de expresiones regulares de CMake, que son otras formas de mantener el estado de control fuera de las variables ordinarias. Esa polinización cruzada es la idea central."
+msgstr "**Por mecanismo**, si quieres explorar una forma poco familiar de computar: consulta [la sección de patrones](⟦DEST_0001⟧). Un lector que llega por C# puede encontrarse con la evaluación perezosa de Haskell y darse cuenta de que ambos lenguajes plantean la misma pregunta: *¿cuándo se ejecuta realmente el cálculo?* Quien llega por ⟦CODE_0002⟧, de COBOL, se encuentra con la maquinaria de reinicio de Make y los registros de expresiones regulares de CMake, que son otras formas de mantener el estado de control fuera de las variables ordinarias. Esa polinización cruzada es la idea central."
 
 #: lessons/intro.md:101
 msgctxt "s-25fdaa8c461a-0059"

@@ -24,7 +24,7 @@ sandbox/container/run-image.sh src/lisp
 sandbox/container/run-image.sh src/lisp-weird
 ```
 
-Edita solo copias ([Ejecutar cosas de forma segura](../../exercises.md#ejecutar-con-seguridad)). Tus números serán distintos de los que se imprimen aquí; la estructura no.
+Edita solo copias ([Ejecutar con seguridad](../../exercises.md#ejecutar-con-seguridad)). Tus números serán distintos de los que se imprimen aquí; la estructura no.
 
 **Regla de predicción.** Antes de cada ejecución, anota qué métodos se ejecutarán, en qué orden y qué devuelve el método que detiene la cadena.
 

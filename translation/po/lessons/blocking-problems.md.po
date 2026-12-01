@@ -110,12 +110,12 @@ msgstr "⟦SEP_0002⟧ ⟦CODE_0001⟧ ⟦SEP_0003⟧ sí ⟦SEP_0004⟧ sí ⟦
 #: lessons/blocking-problems.md:31
 msgctxt "s-bd7c594cc71c-0020"
 msgid "⟦SEP_0002⟧ ⟦CODE_0001⟧ ⟦SEP_0003⟧ yes ⟦SEP_0004⟧ TSV file ⟦SEP_0005⟧ terminal pulse ⟦SEP_0006⟧ no ⟦SEP_0007⟧ one match, returns false ⟦SEP_0008⟧"
-msgstr "⟦SEP_0002⟧ ⟦CODE_0001⟧ ⟦SEP_0003⟧ sí ⟦SEP_0004⟧ archivo TSV ⟦SEP_0005⟧ terminal pulse ⟦SEP_0006⟧ no ⟦SEP_0007⟧ una coincidencia, devuelve false ⟦SEP_0008⟧"
+msgstr "⟦SEP_0002⟧ ⟦CODE_0001⟧ ⟦SEP_0003⟧ sí ⟦SEP_0004⟧ archivo TSV ⟦SEP_0005⟧ pulso en la terminal ⟦SEP_0006⟧ no ⟦SEP_0007⟧ una coincidencia, devuelve false ⟦SEP_0008⟧"
 
 #: lessons/blocking-problems.md:32
 msgctxt "s-37ae5ee77ee0-0021"
 msgid "⟦SEP_0002⟧ ⟦CODE_0001⟧ ⟦SEP_0003⟧ yes ⟦SEP_0004⟧ yes (no transaction) ⟦SEP_0005⟧ terminal pulse ⟦SEP_0006⟧ no ⟦SEP_0007⟧ returns false; host not nothing ⟦SEP_0008⟧"
-msgstr "⟦SEP_0002⟧ ⟦CODE_0001⟧ ⟦SEP_0003⟧ sí ⟦SEP_0004⟧ sí (sin transacción) ⟦SEP_0005⟧ terminal pulse ⟦SEP_0006⟧ no ⟦SEP_0007⟧ devuelve false; el anfitrión no es nothing ⟦SEP_0008⟧"
+msgstr "⟦SEP_0002⟧ ⟦CODE_0001⟧ ⟦SEP_0003⟧ sí ⟦SEP_0004⟧ sí (sin transacción) ⟦SEP_0005⟧ pulso en la terminal ⟦SEP_0006⟧ no ⟦SEP_0007⟧ devuelve false; el anfitrión no hace nada con ello ⟦SEP_0008⟧"
 
 #: lessons/blocking-problems.md:33
 msgctxt "s-b59a1fcb26f2-0022"
@@ -125,7 +125,7 @@ msgstr "⟦SEP_0002⟧ ⟦CODE_0001⟧ ⟦SEP_0003⟧ **no** (el anfitrión da l
 #: lessons/blocking-problems.md:34
 msgctxt "s-2759f0141078-0023"
 msgid "⟦SEP_0002⟧ ⟦CODE_0001⟧ ⟦SEP_0003⟧ toy LFSR ⟦SEP_0004⟧ yes ⟦SEP_0005⟧ terminal pulse ⟦SEP_0006⟧ no ⟦SEP_0007⟧ exit 1 on purpose ⟦SEP_0008⟧"
-msgstr "⟦SEP_0002⟧ ⟦CODE_0001⟧ ⟦SEP_0003⟧ LFSR de juguete ⟦SEP_0004⟧ sí ⟦SEP_0005⟧ pulso de la terminal ⟦SEP_0006⟧ no ⟦SEP_0007⟧ sale con 1 a propósito ⟦SEP_0008⟧"
+msgstr "⟦SEP_0002⟧ ⟦CODE_0001⟧ ⟦SEP_0003⟧ LFSR de juguete ⟦SEP_0004⟧ sí ⟦SEP_0005⟧ pulso en la terminal ⟦SEP_0006⟧ no ⟦SEP_0007⟧ sale con 1 a propósito ⟦SEP_0008⟧"
 
 #: lessons/blocking-problems.md:35
 msgctxt "s-0cc9ecc97414-0024"
@@ -290,7 +290,7 @@ msgstr "**El anfitrión sigue informando**, con ⟦CODE_0001⟧ sobre las captur
 #: lessons/blocking-problems.md:79
 msgctxt "s-d2c77905029c-0056"
 msgid "State cannot live in the pattern; the total lives in SQLite and callouts reread it."
-msgstr "El estado no puede vivir en el patrón; el total vive en SQLite y los callouts lo vuelven a leer."
+msgstr "El estado no puede vivir en el patrón; el total vive en SQLite y los *callouts* (llamadas de salida) lo vuelven a leer."
 
 #: lessons/blocking-problems.md:80
 msgctxt "s-89a9e1d76b57-0057"
@@ -300,7 +300,7 @@ msgstr "Sin transacción: cada función auxiliar confirma de inmediato, así que
 #: lessons/blocking-problems.md:81
 msgctxt "s-c7c6f2550aae-0058"
 msgid "Callouts need absolute program paths."
-msgstr "Los callouts necesitan rutas absolutas de programas."
+msgstr "Los *callouts* necesitan rutas absolutas de programas."
 
 #: lessons/blocking-problems.md:82
 msgctxt "s-4eb6105036fe-0059"
@@ -380,7 +380,7 @@ msgstr "Solo UTC; el calendario es válido hasta 2134."
 #: lessons/blocking-problems.md:104
 msgctxt "s-0e2490c8d2a8-0074"
 msgid "A crashed run leaves ⟦CODE_0001⟧ behind and the next ⟦CODE_0002⟧ refuses until ⟦CODE_0003⟧."
-msgstr "Una ejecución que falla deja ⟦CODE_0001⟧ y la siguiente ⟦CODE_0002⟧ se niega a continuar hasta que ⟦CODE_0003⟧."
+msgstr "Una ejecución que falla deja ⟦CODE_0001⟧ y el siguiente ⟦CODE_0002⟧ se niega a continuar hasta que se ejecute ⟦CODE_0003⟧."
 
 #: lessons/blocking-problems.md:105
 msgctxt "s-4d6c3845a08a-0075"

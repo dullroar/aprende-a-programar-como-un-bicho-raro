@@ -10,14 +10,14 @@ Cuando termines, deberías poder:
 2. Explicar la diferencia entre un `emit()` síncrono y una llamada que entrega el paso siguiente al bucle de eventos, y qué hace cada uno a la pila de llamadas.
 3. Hacer la traza de `javascript-events` a lo largo de tres tarjetas y nombrar los turnos y la profundidad de anidamiento.
 4. Explicar la reentrada: qué pasa cuando una retrollamada (*callback*) dispara aquello que la llamó, y cómo lo evitan o lo limitan las entradas.
-5. Distinguir un evento real de uno que lo imita (el bucle propio de una ventana, un disparador o un callout).
+5. Distinguir un evento real de uno que lo imita (el bucle propio de una ventana, un disparador o un *callout* (llamada de salida)).
 6. Etiquetar afirmaciones como garantizado, permitido por la implementación o aprovechado por accidente.
 
 **Límites del alcance.** La guía usa el `EventEmitter` de Node.js como ejemplo principal y lo compara con otros mecanismos de retrollamadas de las entradas. No enseña marcos de trabajo de GUI, async/await ni bibliotecas reactivas. Su capítulo de origen es [Eventos, retrollamadas y flujo de control reactivo](../../informatica/10-eventos-retrollamadas-y-flujo-de-control-reactivo.md).
 
 ## Antes de empezar
 
-**Modelo de seguridad.** Las tarjetas son datos ficticios marcados con **DEMO ONLY**. Los programas pueden escribir en archivos o bases de datos locales de prueba y pueden iniciar procesos o temporizadores. Lee primero el código fuente y ejecútalo antes en un entorno aislado (*sandbox*) (`sandbox/container/run-image.sh src/javascript-events`). Trabaja con copias ([Ejecutar cosas con seguridad](../../exercises.md#ejecutar-con-seguridad)). Un límite de turno quitado a propósito puede hacer fallar una ejecución: usa una carpeta de datos de prueba.
+**Modelo de seguridad.** Las tarjetas son datos ficticios marcados con **DEMO ONLY**. Los programas pueden escribir en archivos o bases de datos locales de prueba y pueden iniciar procesos o temporizadores. Lee primero el código fuente y ejecútalo antes en un entorno aislado (*sandbox*) (`sandbox/container/run-image.sh src/javascript-events`). Trabaja con copias ([Ejecutar con seguridad](../../exercises.md#ejecutar-con-seguridad)). Un límite de turno quitado a propósito puede hacer fallar una ejecución: usa una carpeta de datos de prueba.
 
 **Regla de predicción.** Antes de cada ejecución, escribe el *orden* de los eventos. Marca qué flechas son llamadas simples (la pila crece) y cuáles son saltos a un turno posterior (la pila se desenrolla). En este tema el orden es el programa.
 
@@ -114,14 +114,14 @@ emit generate
 
 | Dimensión | Un bucle | `javascript-events` | Otras entradas con retrollamadas |
 | --- | --- | --- | --- |
-| **Representación** | Una sentencia | Escuchadores de eventos registrados en un emisor | Callouts de PCRE2, puntos de control de tar, disparadores de SQLite |
-| **Observabilidad** | Avanza el bucle paso a paso | Registra cada `emit`: el programa entero es su traza de eventos | Callouts: imprime en el despachador. tar: la cuenta de ticks. Disparadores: el registro de `born`. |
+| **Representación** | Una sentencia | Escuchadores de eventos registrados en un emisor | *Callouts* de PCRE2, puntos de control de tar, disparadores de SQLite |
+| **Observabilidad** | Avanza el bucle paso a paso | Registra cada `emit`: el programa entero es su traza de eventos | *Callouts*: imprime en el despachador. tar: la cuenta de ticks. Disparadores: el registro de `born`. |
 | **Pruebas** | Llamar a la función | Inyectar un `world`: un `rng` falso, un `schedule` síncrono, un `out` que registra | `check.sh` con una simulación (tar), mutación (banderas de PCRE2) |
 | **Depuración** | Una traza de pila | Una excepción lanzada viaja *hacia arriba* por `emit` hasta quien la llamó, que puede ser una retrollamada programada que nadie espera | Los errores mezclan la pila del anfitrión con la del motor |
-| **Portabilidad** | Cualquier lenguaje | La semántica de `EventEmitter` de Node (orden de los escuchadores de eventos, `emit` síncrono) | Los puntos de control de GNU tar, los callouts de PCRE2 |
-| **Costo** | Normal | Un salto por tarjeta, una pila plana | Inicio de procesos por tick, llamadas por callout |
+| **Portabilidad** | Cualquier lenguaje | La semántica de `EventEmitter` de Node (orden de los escuchadores de eventos, `emit` síncrono) | Los puntos de control de GNU tar, los *callouts* de PCRE2 |
+| **Costo** | Normal | Un salto por tarjeta, una pila plana | Inicio de procesos por tick, llamadas por *callout* |
 
-**Quién es dueño del turno siguiente.** En `javascript-events`, lo es el *entorno de ejecución*: después de `setImmediate`, el bucle de eventos decide cuándo se ejecuta el siguiente `generate`. Cualquier otra cosa del bucle (temporizadores, E/S) puede ejecutarse antes. En `tar-gnu-weird`, lo es *tar*: llama al tick una vez por registro, y el programa no puede detenerlo. En PCRE2, lo es el *motor*: llama a un callout cuando el patrón llega a ese punto. En cada caso, el programa es un conjunto de retrollamadas y el entorno sostiene el bucle.
+**Quién es dueño del turno siguiente.** En `javascript-events`, lo es el *entorno de ejecución*: después de `setImmediate`, el bucle de eventos decide cuándo se ejecuta el siguiente `generate`. Cualquier otra cosa del bucle (temporizadores, E/S) puede ejecutarse antes. En `tar-gnu-weird`, lo es *tar*: llama al tick una vez por registro, y el programa no puede detenerlo. En PCRE2, lo es el *motor*: llama a un *callout* cuando el patrón llega a ese punto. En cada caso, el programa es un conjunto de retrollamadas y el entorno sostiene el bucle.
 
 ## Qué demuestran los ejercicios
 
@@ -144,7 +144,7 @@ emit generate
 | `node:sqlite` es síncrono | **permitido por la implementación** | Una propiedad del módulo integrado. La garantía de `card-saved` depende de ella. |
 | tar ejecuta una retrollamada por registro escrito e ignora su estado de salida | **permitido por la implementación** (la retrollamada) y **aprovechado por accidente** (el estado de salida) | Opción documentada de GNU; el comportamiento del estado de salida se observó. |
 | SQLite limita la recursión de los disparadores (1000 por defecto) | **garantizado** | El reto necesita de 3 a 5. |
-| El valor de retorno de un callout de PCRE2: 0 continúa, positivo hace fallar el camino, negativo aborta | **garantizado** | API documentada. |
+| El valor de retorno de un *callout* de PCRE2: 0 continúa, positivo hace fallar el camino, negativo aborta | **garantizado** | API documentada. |
 
 **Costos que hay que declarar.**
 
@@ -158,7 +158,7 @@ emit generate
 ## Conexiones a lo largo del repositorio
 
 - **La guía de JavaScript.** [JavaScript](../lenguajes/javascript.md) traza los tres estilos. Esta guía generaliza B22.
-- **Retrollamadas que posee el motor.** [Motores de expresiones regulares y sed](../lenguajes/motores-de-regex-y-sed.md) (callouts de PCRE2) y [tar](../lenguajes/tar.md) (puntos de control) son retrollamadas síncronas de un anfitrión, no un bucle de eventos.
+- **Retrollamadas que posee el motor.** [Motores de expresiones regulares y sed](../lenguajes/motores-de-regex-y-sed.md) (*callouts* de PCRE2) y [tar](../lenguajes/tar.md) (puntos de control) son retrollamadas síncronas de un anfitrión, no un bucle de eventos.
 - **Disparadores como reentrada.** [Tcl](../lenguajes/tcl.md) usa un disparador recursivo como bucle.
 - **Afinidad de hilo.** [C#, LINQ, XAML y adaptaciones](../lenguajes/csharp-linq-xaml-y-adaptaciones.md) trata el despachador de WPF y el hilo STA.
 - **Demanda y estado.** [Evaluación, demanda y pereza](evaluacion-demanda-y-pereza.md) es la versión por demanda de esta pregunta, y [Estado y control más allá de las variables](estado-y-control-mas-alla-de-las-variables.md) pregunta dónde se guarda cada paso.

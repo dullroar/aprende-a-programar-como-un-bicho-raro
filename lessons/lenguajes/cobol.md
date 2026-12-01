@@ -115,7 +115,7 @@ flowchart TD
     C --> D["Muestra la fila con DISPLAY y escribe la línea INSERT con WRITE"]
     D --> B
     B -->|Sí| E["COMMIT-SCRIPT: ejecuta sqlite3"]
-    E --> F["DISPLAY summary, STOP RUN"]
+    E --> F["DISPLAY del resumen, STOP RUN"]
 ```
 
 **Qué muestra:** un bucle estructurado convencional. `PERFORM DRAW-CARD UNTIL OVER-FORTY` evalúa la condición antes de cada pasada, así que la prueba es un nodo real y el ciclo es una arista real.

@@ -85,7 +85,7 @@ msgstr "Qué te llevas:"
 #: lessons/patterns.md:23
 msgctxt "s-b67a0ca2a79d-0015"
 msgid "**Declarative does not mean inert.** Any notation that lets you name a function and its arguments is one step from being a program (⟦CODE_0001⟧, callouts, ⟦CODE_0002⟧)."
-msgstr "**Declarativo no significa inerte.** Una notación que te deja nombrar una función y sus argumentos está a un paso de ser un programa (⟦CODE_0001⟧, callouts, ⟦CODE_0002⟧)."
+msgstr "**Declarativo no significa inerte.** Una notación que te deja nombrar una función y sus argumentos está a un paso de ser un programa (⟦CODE_0001⟧, *callouts* (llamadas de salida), ⟦CODE_0002⟧)."
 
 #: lessons/patterns.md:24
 msgctxt "s-bd2d51a96817-0016"
@@ -410,7 +410,7 @@ msgstr "capturar o cambiar el estado de la búsqueda"
 #: lessons/patterns.md:154
 msgctxt "s-bb359551a115-0080"
 msgid "callout writes a SQLite row, or prints"
-msgstr "el callout escribe una fila de SQLite o imprime"
+msgstr "el *callout* escribe una fila de SQLite o imprime"
 
 #: lessons/patterns.md:155
 msgctxt "s-ce3a733603af-0081"
@@ -440,7 +440,7 @@ msgstr "(*COMMIT)(*FAIL) poda los reintentos y no devuelve ninguna coincidencia,
 #: lessons/patterns.md:162
 msgctxt "s-a97cd8378488-0086"
 msgid "The engine can abandon a branch and rewind its own state. A row that a callout already committed, or a line that it already printed, stays. How much *engine* state rewinds depends on the engine: Perl's ⟦CODE_0001⟧ variables unwind, PCRE2's external C struct does not, and .NET discards a failed ⟦CODE_0002⟧'s captures. The ⟦CODE_0003⟧ pair exists only in the engines that support it."
-msgstr "El motor puede abandonar una rama y rebobinar su propio estado. Una fila que un callout ya confirmó, o una línea que ya imprimió, se queda. Cuánto estado del *motor* se rebobina depende del motor: las variables ⟦CODE_0001⟧ de Perl se deshacen, la estructura C externa de PCRE2 no, y .NET descarta las capturas de un ⟦CODE_0002⟧ fallido. El par ⟦CODE_0003⟧ existe solo en los motores que lo admiten."
+msgstr "El motor puede abandonar una rama y rebobinar su propio estado. Una fila que un *callout* ya confirmó, o una línea que ya imprimió, se queda. Cuánto estado del *motor* se rebobina depende del motor: las variables ⟦CODE_0001⟧ de Perl se deshacen, la estructura C externa de PCRE2 no, y .NET descarta las capturas de un ⟦CODE_0002⟧ fallido. El par ⟦CODE_0003⟧ existe solo en los motores que lo admiten."
 
 #: lessons/patterns.md:164
 msgctxt "s-b154a4fab71d-0087"

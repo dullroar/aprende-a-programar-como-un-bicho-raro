@@ -57,7 +57,7 @@ Una expresión regular es un patrón compacto para un conjunto de cadenas de tex
 | [`ed-weird`](../../src/ed-weird/README.md) | ed, SQLite | demuestra | Que un editor de líneas es una máquina de reescritura: las líneas son los datos, las direcciones son el programa y una sustitución fallida dentro de un comando global es un "si". |
 | [`find-gnu`](../../src/find-gnu/README.md) | find, SQLite | demuestra | Que los extras de GNU para find (profundidad de ruta, marcas de tiempo de los archivos, expresiones regulares y un perfilador integrado) pueden reemplazar una tabla entera de ramas, y que el optimizador de find no tiene nada que reordenar cuando cada rama termina en un efecto secundario. |
 | [`regex-dotnet`](../../src/regex-dotnet/README.md) | C#, Expresiones regulares | demuestra | Que una expresión regular puede usar una pila para contar. |
-| [`regex-pcre2`](../../src/regex-pcre2/README.md) | C, PCRE2, Expresiones regulares | demuestra | Que los callouts de regex pueden servir como un conjunto diminuto de instrucciones. |
+| [`regex-pcre2`](../../src/regex-pcre2/README.md) | C, PCRE2, Expresiones regulares | demuestra | Que los *callouts* (llamadas de salida) de regex pueden servir como un conjunto diminuto de instrucciones. |
 | [`regex-pcre2grep`](../../src/regex-pcre2grep/README.md) | PCRE2, Expresiones regulares | demuestra | Que los códigos de salida de un programa pueden dirigir el flujo de control. |
 | [`regex-perl`](../../src/regex-perl/README.md) | Perl, Expresiones regulares | demuestra | Que Perl puede ejecutar código durante una coincidencia de una expresión regular. |
 | [`regex-sed`](../../src/regex-sed/README.md) | GNU sed, Expresiones regulares | demuestra | Que un programa puede ser una línea de texto que las sustituciones reescriben hasta que ninguna se aplique: un algoritmo de Markov, con una expresión regular de retroceso catastrófico como reloj. |
@@ -95,7 +95,7 @@ Reescribir significa reemplazar partes de una estructura según unas reglas, una
 
 - [Reescritura](https://es.wikipedia.org/wiki/Reescritura) (Wikipedia)
 - [Confluencia (reescritura abstracta)](https://en.wikipedia.org/wiki/Confluence_(abstract_rewriting)) (Wikipedia, en inglés)
-- [Algoritmos de Markov](02-que-cuenta-como-maquina.md#algoritmos-de-markov) en "¿Qué cuenta como una máquina?"
+- [Algoritmos de Markov](02-que-cuenta-como-maquina.md#algoritmos-de-markov) en "¿Qué cuenta como máquina?"
 
 **En este repositorio:**
 
@@ -157,7 +157,7 @@ La programación declarativa dice *qué* quieres, no *cómo* obtenerlo. SQL, HTM
 | --- | --- | --- | --- |
 | [`awk`](../../src/awk/README.md) | AWK | demuestra | Que AWK portable puede construir registros a partir de campos y enviar su salida por una tubería, con arreglos y variables locales de parámetro para el estado. |
 | [`awk-weird`](../../src/awk-weird/README.md) | AWK | demuestra | Que una expresión regular como separador de registros convierte un flujo de bytes aleatorios en dados, y que el bucle principal implícito de awk más un patrón es un programa completo. |
-| [`cobol`](../../src/cobol/README.md) | COBOL | demuestra | Que una regla de parada se puede declarar como datos, y que la imagen de un número puede encargarse de tu redondeo. |
+| [`cobol`](../../src/cobol/README.md) | COBOL | demuestra | Que una regla de parada se puede declarar como datos, y que la cláusula PICTURE de un número puede encargarse de tu redondeo. |
 | [`LinqChallenge2`](../../src/LinqChallenge2/README.md) | C#, LINQ | demuestra | Que la sintaxis de consulta de C# puede expresar el cálculo y ordenar sus efectos. |
 | [`make-gnu`](../../src/make-gnu/README.md) | GNU Make | demuestra | Que GNU Make puede hacer aritmética y bucles con su propia sintaxis, sin un intérprete de comandos para ninguno de los dos. Un intérprete de comandos es el programa que recibe y ejecuta los comandos que escribes. |
 | [`xaml`](../../src/xaml/README.md) | XAML, C# | demuestra | Que un analizador sintáctico de marcado puede ejecutar un programa mientras describe una interfaz de usuario. |
@@ -184,7 +184,7 @@ Un lenguaje específico de dominio (DSL) es un lenguaje pequeño para una clase 
 | [`find-posix`](../../src/find-posix/README.md) | find, SQLite | demuestra | Que un recorrido de directorios puede ser un bucle y un programa: find cava el árbol que está recorriendo, y la ruta al directorio actual es toda la máquina. |
 | [`LinqChallenge2`](../../src/LinqChallenge2/README.md) | C#, LINQ | demuestra | Que la sintaxis de consulta de C# puede expresar el cálculo y ordenar sus efectos. |
 | [`lisp`](../../src/lisp/README.md) | Common Lisp | demuestra | Que `LOOP` de Common Lisp puede expresar un algoritmo completo como cláusulas para contar, tomar valores, sumar, recolectar y parar. |
-| [`regex-pcre2`](../../src/regex-pcre2/README.md) | C, PCRE2, Expresiones regulares | demuestra | Que los callouts de regex pueden servir como un conjunto diminuto de instrucciones. |
+| [`regex-pcre2`](../../src/regex-pcre2/README.md) | C, PCRE2, Expresiones regulares | demuestra | Que los *callouts* (llamadas de salida) de regex pueden servir como un conjunto diminuto de instrucciones. |
 | [`tar-gnu`](../../src/tar-gnu/README.md) | GNU tar, SQLite | demuestra | Que un archivo tar puede ser un programa serializado: tar lee los miembros en orden y solo el comando que indica el operador les da un efecto. |
 
 ## Lenguajes de marcado
@@ -336,7 +336,7 @@ Este libro usa las ideas donde una entrada les da algo concreto a lo que aferrar
 
 Un **intérprete** lee un programa como datos y hace lo que este indica, paso a paso. Una **máquina virtual** es un intérprete para un conjunto pequeño y fijo de instrucciones. Ambos se valen del mismo truco: una *representación* (texto, registros o bytes) junto con un *programa que le da comportamiento*. Quita el intérprete y solo quedan los datos.
 
-Varias entradas son intérpretes a pequeña escala. En [`tar-gnu`](../../src/tar-gnu/README.md), el programa está formado por los miembros de un archivo tar. Un despachador de unas 80 líneas da sentido a cuatro tipos de registro. Comprueba cada registro contra una gramática estricta y rechaza los que no reconoce. En [`tcl-weird`](../../src/tcl-weird/README.md), el código fuente Tcl se guarda en filas de SQLite. Una versión redefinida del comando `unknown` lo recupera y lo ejecuta. En [`xaml`](../../src/xaml/README.md), el analizador sintáctico que carga el documento es el intérprete que lo ejecuta. En [`regex-pcre2`](../../src/regex-pcre2/README.md), las cadenas de texto de los callouts son códigos de operación y una función de C sin cuerpo actúa como despachador. En [`ex-weird`](../../src/ex-weird/README.md), Ex es el intérprete y un registro de texto es el programa. El propio programa lo reescribe y lo vuelve a ejecutar. En cada caso, hazte la misma pregunta. ¿Cuál es la representación, cuál es el intérprete y quién decidió ejecutar la primera con el segundo?
+Varias entradas son intérpretes a pequeña escala. En [`tar-gnu`](../../src/tar-gnu/README.md), el programa está formado por los miembros de un archivo tar. Un despachador de unas 80 líneas da sentido a cuatro tipos de registro. Comprueba cada registro contra una gramática estricta y rechaza los que no reconoce. En [`tcl-weird`](../../src/tcl-weird/README.md), el código fuente Tcl se guarda en filas de SQLite. Una versión redefinida del comando `unknown` lo recupera y lo ejecuta. En [`xaml`](../../src/xaml/README.md), el analizador sintáctico que carga el documento es el intérprete que lo ejecuta. En [`regex-pcre2`](../../src/regex-pcre2/README.md), las cadenas de texto de los *callouts* (llamadas de salida) son códigos de operación y una función de C sin cuerpo actúa como despachador. En [`ex-weird`](../../src/ex-weird/README.md), Ex es el intérprete y un registro de texto es el programa. El propio programa lo reescribe y lo vuelve a ejecutar. En cada caso, hazte la misma pregunta. ¿Cuál es la representación, cuál es el intérprete y quién decidió ejecutar la primera con el segundo?
 
 - **Úsalos cuando:** sea más fácil modificar un programa como datos que como código o quieras que otros escriban en un lenguaje pequeño y seguro.
 - **Evítalos cuando:** los datos vengan de alguien en quien no confías y el intérprete sea de propósito general. Una gramática estricta y un conjunto fijo de instrucciones impiden que un formato de datos se convierta en una vía de entrada.
@@ -351,7 +351,7 @@ Varias entradas son intérpretes a pequeña escala. En [`tar-gnu`](../../src/tar
 | Entrada | Lenguaje | Cómo se relaciona | Qué enseña |
 | --- | --- | --- | --- |
 | [`ex-weird`](../../src/ex-weird/README.md) | Ex, SQLite | demuestra | Que los registros de un editor pueden contener un programa: una línea de texto se copia en un registro y se ejecuta con @, y las marcas y las direcciones de línea del propio editor hacen la aritmética. |
-| [`regex-pcre2`](../../src/regex-pcre2/README.md) | C, PCRE2, Expresiones regulares | demuestra | Que los callouts de regex pueden servir como un conjunto diminuto de instrucciones. |
+| [`regex-pcre2`](../../src/regex-pcre2/README.md) | C, PCRE2, Expresiones regulares | demuestra | Que los *callouts* (llamadas de salida) de regex pueden servir como un conjunto diminuto de instrucciones. |
 | [`tar-gnu`](../../src/tar-gnu/README.md) | GNU tar, SQLite | demuestra | Que un archivo tar puede ser un programa serializado: tar lee los miembros en orden y solo el comando que indica el operador les da un efecto. |
 | [`tcl-weird`](../../src/tcl-weird/README.md) | Tcl, SQLite | demuestra | Que el código Tcl se compone solo de cadenas de texto. Por eso puede residir en una base de datos, recuperarse, definirse y ejecutarse bajo demanda. Los disparadores de SQLite determinan el flujo de control. |
 | [`xaml`](../../src/xaml/README.md) | XAML, C# | demuestra | Que un analizador sintáctico de marcado puede ejecutar un programa mientras describe una interfaz de usuario. |

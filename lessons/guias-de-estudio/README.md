@@ -2,7 +2,7 @@
 
 *Trazas, predicciones y evidencia para lectores avanzados de* ¡Aprende a programar como un bicho raro!
 
-**BICHO** significa **Bicho raro, Impulso, Camino indirecto, Huellas y Octetos**. La B es recursiva. El resto te da algo que trazar: qué se ejecuta, dónde aparece el resultado y qué trata el programa como datos sin que nadie lo note.
+**BICHO** significa **Bicho raro, Impulso, Camino indirecto, Huellas y Octetos**. La B es recursiva. Es la de Bicho raro. El resto te da algo que trazar: qué se ejecuta, dónde aparece el resultado y qué trata el programa como datos sin que nadie lo note.
 
 Muchos capítulos de lenguajes emparejan un programa idiomático con uno raro. Estas guías dan el paso siguiente. Para cada familia de lenguajes y cada idea, una guía te pide **identificar la máquina, trazar una ejecución fija, predecir antes de ejecutar y probar la afirmación con evidencia**. Las escribimos para un lector avanzado de licenciatura o de posgrado. No enseñan qué es un bucle. Enseñan por qué *esta* máquina parecida a un bucle tiene consecuencias particulares.
 
@@ -42,7 +42,7 @@ Cada guía tiene las mismas once secciones, así que encuentras cada cosa siempr
 | [m4](lenguajes/m4.md) | `m4` | ¿Qué deciden las comillas, el orden de expansión y el reescaneo? |
 | [Tcl](lenguajes/tcl.md) | `tcl`, `tcl-weird` | Si el código es solo una cadena de texto, ¿quién puede escribirlo y qué motor se ejecuta después? |
 | [ed y Ex](lenguajes/ed-y-ex.md) | `ed-weird`, `ex-weird` | Cuando el programa es un búfer que se edita, ¿cuáles son las direcciones, los registros y el contador de programa? |
-| [tar](lenguajes/tar.md) | `tar-gnu`, `tar-gnu-weird` | Un archivo comprimido es un dato. ¿Qué le da un efecto y qué hace seguro leerlo? |
+| [tar](lenguajes/tar.md) | `tar-gnu`, `tar-gnu-weird` | Un archivo tar es un dato. ¿Qué le da un efecto y qué hace seguro leerlo? |
 
 ## Guías de conceptos
 

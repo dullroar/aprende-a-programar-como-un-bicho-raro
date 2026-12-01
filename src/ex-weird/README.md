@@ -84,7 +84,7 @@ Lee [`timecards.ex`](timecards.ex) de principio a fin. Sus comentarios dicen qu�
 
 ### La cinta
 
-Debajo de las cinco tarjetas el programa añade una cinta de sesenta líneas. Cada línea es `total instruction`:
+Debajo de las cinco tarjetas el programa añade una cinta de sesenta líneas. Cada línea es `total instrucción`:
 
 ```text
 0 @a

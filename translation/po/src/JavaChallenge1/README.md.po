@@ -225,7 +225,7 @@ msgstr "**Qué muestra:** el ⟦CODE_0001⟧ literal de tres cláusulas. La cond
 #: src/JavaChallenge1/README.md:95
 msgctxt "s-ea999f2d056b-0041"
 msgid "**Why this mechanism matters:** this entry keeps control flow in the ⟦CODE_0001⟧ and puts a framework's blocking call (a modal dialog with its own event handling) inside the condition. The dashed thread is the original's deliberately awkward background save."
-msgstr "**Por qué importa este mecanismo:** esta entrada mantiene el flujo de control en el ⟦CODE_0001⟧ y coloca la llamada bloqueante de un framework (un diálogo modal con su propio manejo de eventos) dentro de la condición. La arista punteada lleva al hilo del guardado en segundo plano del original, torpe a propósito."
+msgstr "**Por qué importa este mecanismo:** esta entrada mantiene el flujo de control en el ⟦CODE_0001⟧ y coloca la llamada bloqueante de un marco de trabajo (un diálogo modal con su propio manejo de eventos) dentro de la condición. La arista punteada lleva al hilo del guardado en segundo plano del original, torpe a propósito."
 
 #: src/JavaChallenge1/README.md:97
 msgctxt "s-7f97d965b4c0-0042"

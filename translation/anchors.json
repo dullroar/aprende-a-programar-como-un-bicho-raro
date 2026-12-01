@@ -765,8 +765,8 @@
     {
      "en": "B4. Make: remove the no-op, and override the clock",
      "en_id": "b4-make-remove-the-no-op-and-override-the-clock",
-     "es": "B4. Make: elimina la operación nula y reemplaza el reloj",
-     "es_id": "b4-make-elimina-la-operación-nula-y-reemplaza-el-reloj",
+     "es": "B4. Make: quita la operación sin efecto y sobrescribe el reloj",
+     "es_id": "b4-make-quita-la-operación-sin-efecto-y-sobrescribe-el-reloj",
      "level": 2,
      "line": 70
     },
@@ -845,8 +845,8 @@
     {
      "en": "B14. find: rig the dice",
      "en_id": "b14-find-rig-the-dice",
-     "es": "B14. find: carga los dados",
-     "es_id": "b14-find-carga-los-dados",
+     "es": "B14. find: manipula los dados",
+     "es_id": "b14-find-manipula-los-dados",
      "level": 2,
      "line": 245
     },
@@ -995,7 +995,7 @@
     "b11-m4-quote-the-recursion": "b11-m4-entrecomilla-la-recursión",
     "b12-tcl-edit-the-program-in-the-database": "b12-tcl-edita-el-programa-en-la-base-de-datos",
     "b13-awk-the-missing-rt": "b13-awk-el-rt-que-falta",
-    "b14-find-rig-the-dice": "b14-find-carga-los-dados",
+    "b14-find-rig-the-dice": "b14-find-manipula-los-dados",
     "b15-gnu-find-move-the-stop-rule-read-the-profile": "b15-gnu-find-mueve-la-regla-de-parada-y-lee-el-perfil",
     "b16-tar-read-the-program-then-run-it": "b16-tar-lee-el-programa-y-luego-ejecútalo",
     "b17-tar-weirder-predict-the-clock": "b17-tar-más-raro-predice-el-reloj",
@@ -1006,7 +1006,7 @@
     "b21-javascript-weirder-move-the-stop-rule-in-a-closure-and-watch-the-demand": "b21-javascript-más-raro-mueve-la-regla-de-parada-en-una-clausura-y-observa-la-demanda",
     "b22-javascript-event-driven-predict-the-trace-then-remove-the-boundary": "b22-javascript-dirigido-por-eventos-predice-la-traza-y-luego-quita-el-límite",
     "b3-forth-move-the-anchor": "b3-forth-mueve-el-ancla",
-    "b4-make-remove-the-no-op-and-override-the-clock": "b4-make-elimina-la-operación-nula-y-reemplaza-el-reloj",
+    "b4-make-remove-the-no-op-and-override-the-clock": "b4-make-quita-la-operación-sin-efecto-y-sobrescribe-el-reloj",
     "b5-cmake-mutate-the-literal": "b5-cmake-modifica-el-literal",
     "b6-apl-the-off-by-one-rewrite": "b6-apl-la-reescritura-con-error-de-uno",
     "b7-linq-enumerate-twice": "b7-linq-enumera-dos-veces",
@@ -5699,7 +5699,7 @@
     {
      "en": "PCRE2: callouts as an instruction set",
      "en_id": "pcre2-callouts-as-an-instruction-set",
-     "es": "PCRE2: los callouts como conjunto de instrucciones",
+     "es": "PCRE2: los *callouts* como conjunto de instrucciones",
      "es_id": "pcre2-los-callouts-como-conjunto-de-instrucciones",
      "level": 2,
      "line": 57
@@ -8520,7 +8520,7 @@
     {
      "en": "PCRE2: the callout conversation",
      "en_id": "pcre2-the-callout-conversation",
-     "es": "PCRE2: la conversación de callouts",
+     "es": "PCRE2: la conversación de *callouts*",
      "es_id": "pcre2-la-conversación-de-callouts",
      "level": 3,
      "line": 129
@@ -11961,7 +11961,7 @@
     {
      "en": "Regex challenge, Track 2: PCRE2 callouts as a tiny DSL",
      "en_id": "regex-challenge-track-2-pcre2-callouts-as-a-tiny-dsl",
-     "es": "Reto de regex, ruta 2: callouts de PCRE2 como un DSL minúsculo",
+     "es": "Reto de regex, ruta 2: *callouts* de PCRE2 como un DSL minúsculo",
      "es_id": "reto-de-regex-ruta-2-callouts-de-pcre2-como-un-dsl-minúsculo",
      "level": 1,
      "line": 15

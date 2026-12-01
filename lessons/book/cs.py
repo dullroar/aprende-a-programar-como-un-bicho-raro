@@ -670,7 +670,7 @@ def generate_cs(model):
         chapters.append(f"- [{title}]({posixpath.basename(P('cs/' + fn))})" + "".join(f"\n  - {item}" for item in ids))
     idx = table(heads("concept", "chapter", "used_by"), [
         (L.concept(cid), model.chapters[model.chapter_files[c["chapter"]][:-3]]["title"], ", ".join(users_of(model, cid)))
-        for cid, c in sorted(model.concepts.items(), key=lambda kv: kv[1]["title"].casefold())])
+        for cid, c in sorted(model.concepts.items(), key=lambda kv: fold(kv[1]["title"]))])   # Spanish collation (CR-21)
     opener = [BANNER, "# " + W["opener_title"], expand(model.index),
               f"## {W['opener_chapters']}\n\n" + "\n".join(chapters), f"## {W['opener_index']}\n\n" + idx]
     out["cs/README.md"] = "\n\n".join(opener) + "\n"  # en-key: generated files are keyed by their English path
@@ -768,7 +768,7 @@ def generate_index(model):
         pages = sorted({model.entries[d]["lesson"].partition("#")[0] for d in es})
         langs.append((name, fill("index_language_line", name=name, entries=dirs(es),
                                  pages=", ".join(f"[{lesson_title(p)}]({p})" for p in pages))))
-    entries = [(d, f"- {L.entry(d)}: {model.lang_names(e)}; {e['kind']}; "
+    entries = [(d, f"- {L.entry(d)}: {model.lang_names(e)}; {KIND_LABELS[e['kind']]}; "
                    + L.role(e["loop-by"], model.roles[e["loop-by"]]["title"]))
                for d, e in model.entries.items()]
     roles = [(r["title"], f"- {L.role(rid)}: " + dirs(d for d, e in model.entries.items() if e["loop-by"] == rid))

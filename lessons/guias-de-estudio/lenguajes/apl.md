@@ -25,7 +25,7 @@ sandbox/container/run-image.sh src/apl
 sandbox/container/run-image.sh src/apl-weird
 ```
 
-Edita solo copias ([Ejecutar cosas de forma segura](../../exercises.md#ejecutar-con-seguridad)). Un programa automodificable con un error puede recurrir sin detenerse: fija `SANDBOX_TIMEOUT=40` para cualquier cambio en `apl-weird`.
+Edita solo copias ([Ejecutar con seguridad](../../exercises.md#ejecutar-con-seguridad)). Un programa automodificable con un error puede recurrir sin detenerse: fija `SANDBOX_TIMEOUT=40` para cualquier cambio en `apl-weird`.
 
 **Regla de predicción.** Antes de cada ejecución, anota qué arreglos o qué texto de función generada esperas, e indica qué salida refutaría tu predicción.
 
@@ -61,7 +61,7 @@ APL expresa el límite en una sola comparación, `40≥`, "¿el total es como m�
 
 ```mermaid
 flowchart TD
-    accTitle: apl: dibuja todo primero y luego deja que los arreglos decidan dónde parar
+    accTitle: apl: saca todo primero y luego deja que los arreglos decidan dónde parar
     accDescr: Un diagrama de flujo de los datos a través de operaciones sobre arreglos completos. Se sortean cinco horas aleatorias de 10 a 19 de una sola vez. Una suma acumulada da el total después de cada tarjeta. Al comparar los totales con 40 se obtienen unos y ceros. Al sumar los unos y añadir uno se cuenta cuántas tarjetas se conservan. Al tomar esa cantidad de tarjetas de las horas sorteadas se obtienen las horas conservadas. De ellas se derivan los totales acumulados y los nombres de las categorías, remodelados a la misma longitud. Después, una función aplicada a cada número de fila guarda cada fila y muestra cada fila.
     A["Drawn: cinco horas aleatorias, de 10 a 19, sorteadas a la vez"] --> B["Suma acumulada de Drawn: el total después de cada tarjeta"]
     B --> C["Compara con 40: 1 donde el total no pasa de 40, 0 en caso contrario"]

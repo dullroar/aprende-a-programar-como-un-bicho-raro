@@ -23,7 +23,7 @@ Cuando termines, deberías poder:
 sandbox/container/run-image.sh src/tar-gnu
 ```
 
-Los ejecutores admitidos son `sandbox/container/run-image.sh <folder>`, `sandbox/run.sh <folder>` y `lessons/tools/run-in-sandbox.sh [-e NAME=VALUE] <folder> <command...>`; en Windows, `sandbox\windows\run.ps1`. Consulta [Ejecutar cosas con seguridad](../../exercises.md#ejecutar-con-seguridad).
+Los ejecutores admitidos son `sandbox/container/run-image.sh <folder>`, `sandbox/run.sh <folder>` y `lessons/tools/run-in-sandbox.sh [-e NAME=VALUE] <folder> <command...>`; en Windows, `sandbox\windows\run.ps1`. Consulta [Ejecutar con seguridad](../../exercises.md#ejecutar-con-seguridad).
 
 Trabaja con una copia en cualquier experimento. La salida es aleatoria, así que compara propiedades, no números.
 
@@ -105,8 +105,8 @@ Lee el programa raro junto a su hermano ordinario. La diferencia muestra exactam
 | Ejercicio | Predice primero | Qué muestra la evidencia |
 | --- | --- | --- |
 | [B16. tar: lee el programa y luego ejecútalo](../../exercises.md#b16-tar-lee-el-programa-y-luego-ejecútalo-verificado) | Añade un miembro que no esté en el conjunto de instrucciones. ¿Cuáles son los estados de salida y aparece un archivo `pwned`? | El inspector lo rechaza (`REFUSE (unknown record type)`, estado de salida 4), el intérprete no ejecuta nada y no aparece ningún archivo. Leer y ejecutar fueron actos distintos, y la frontera de confianza fue la decisión del operador. |
-| [B13. AWK: la RT que falta](../../exercises.md#b13-awk-el-rt-que-falta-verificado) | Ejecuta el programa sin modificar con `mawk` sobre un archivo finito. | `# committed total=0 entries=0`, sin error, estado de salida 0. mawk no tiene `RT`, así que omite cada registro. El código "de apariencia portátil" puede fallar *en silencio* en la implementación equivocada. |
-| [B14. find: trucar los dados](../../exercises.md#b14-find-manipula-los-dados-verificado) | Pon un `mktemp` falso primero en `PATH`. ¿Qué cambia? | Los dados están trucados: con el nombre `xxxxxS`, cada tarjeta tiene 19 horas. Un programa que encuentra sus herramientas mediante `PATH` toma lo primero que haya ahí. |
+| [B13. AWK: la RT que falta](../../exercises.md#b13-awk-el-rt-que-falta-verificado) | Ejecuta el programa sin modificar con `mawk` sobre un archivo finito. | `# committed total=0 entries=0`, sin error, estado de salida 0. mawk no tiene `RT`, así que omite cada registro. El código "que parece portable" puede fallar *en silencio* en la implementación equivocada. |
+| [B14. find: manipula los dados](../../exercises.md#b14-find-manipula-los-dados-verificado) | Pon un `mktemp` falso primero en `PATH`. ¿Qué cambia? | Los dados están trucados: con el nombre `xxxxxS`, cada tarjeta tiene 19 horas. Un programa que encuentra sus herramientas mediante `PATH` toma lo primero que haya ahí. |
 | [F2. Trojan Source](../../exercises.md#f2-trojan-source-oculta-un-carácter-y-luego-encuéntralo-verificado) | Un espacio de ancho cero después de `admin`: ¿qué imprime `node`? | `false`. La cadena de texto tiene un carácter que no puedes ver. El escaneo lo encuentra y los bytes lo muestran. |
 | [F. Demostrar una afirmación de un README](../../exercises.md#f-demuestra-una-afirmación-del-readme-verificada) | ¿Qué prueba fallaría si la afirmación fuera falsa? | Una afirmación es evidencia solo si tiene un control negativo. |
 
@@ -127,7 +127,7 @@ Lee el programa raro junto a su hermano ordinario. La diferencia muestra exactam
 - **La revisión de código no escala a lo ilegible.** El programa de `regex-perl` es una sola línea muy larga. El entorno aislado existe porque "leer cada línea primero" no basta ([Entorno aislado](../../informatica/01-lectura-de-un-programa-adversarial.md#entorno-aislado)).
 - **Los caracteres invisibles derrotan a la lectura.** [Trojan Source](../../informatica/01-lectura-de-un-programa-adversarial.md#trojan-source-caracteres-que-no-puedes-ver) es la razón por la que el repositorio los busca.
 - **Un lector hostil también es un riesgo.** Una herramienta que analiza un formato de archivo es un intérprete de ese formato. Trátala como tal.
-- **Dónde este hábito es legítimo en todas partes.** Es el hábito ordinario de revisión aplicado a deserializadores, plantillas, cargadores de complementos y `eval`.
+- **Dónde es legítimo este hábito: en todas partes.** Es el hábito ordinario de revisión aplicado a deserializadores, plantillas, cargadores de complementos y `eval`.
 
 ## Conexiones a lo largo del repositorio
 
@@ -135,8 +135,8 @@ Lee el programa raro junto a su hermano ordinario. La diferencia muestra exactam
 - **Autoridad desde el comando.** [tar](../lenguajes/tar.md) es el ejemplo más limpio del repositorio.
 - **Código en una tabla.** [Tcl](../lenguajes/tcl.md) y [APL](../lenguajes/apl.md) guardan ambos el código como texto.
 - **Código en un patrón.** [Motores de regex y sed](../lenguajes/motores-de-regex-y-sed.md) ejecuta Perl y C dentro de una coincidencia, e incluye el riesgo de `/dev/fd/3`.
-- **Estado, control y comparación.** [Estado y control más allá de las variables](estado-y-control-mas-alla-de-las-variables.md), [Efectos, errores y confirmación](efectos-errores-y-confirmacion.md) y [Diseño comparado de máquinas](diseno-comparativo-de-maquinas.md).
-- **En el libro.** [Cómo leer un programa adversarial](../../informatica/01-lectura-de-un-programa-adversarial.md), incluidos [Ejecución arbitraria de código](../../informatica/01-lectura-de-un-programa-adversarial.md#ejecución-de-código-arbitrario), [Principio de mínimo privilegio](../../informatica/01-lectura-de-un-programa-adversarial.md#principio-de-mínimo-privilegio) y [Capacidad y autoridad](../../informatica/01-lectura-de-un-programa-adversarial.md#capacidad-y-autoridad).
+- **Estado, control y comparación.** [Estado y control más allá de las variables](estado-y-control-mas-alla-de-las-variables.md), [Efectos, errores y confirmación](efectos-errores-y-confirmacion.md) y [Diseño comparativo de máquinas](diseno-comparativo-de-maquinas.md).
+- **En el libro.** [Cómo leer un programa adversarial](../../informatica/01-lectura-de-un-programa-adversarial.md), incluidos [Ejecución de código arbitrario](../../informatica/01-lectura-de-un-programa-adversarial.md#ejecución-de-código-arbitrario), [Principio de mínimo privilegio](../../informatica/01-lectura-de-un-programa-adversarial.md#principio-de-mínimo-privilegio) y [Capacidad y autoridad](../../informatica/01-lectura-de-un-programa-adversarial.md#capacidad-y-autoridad).
 
 ## Autoevaluación
 
@@ -149,7 +149,7 @@ Responde cada pregunta con tus propias palabras antes de leer el texto en cursiv
 
 ## Lecturas adicionales
 
-- [Ejecución arbitraria de código](https://es.wikipedia.org/wiki/Ejecuci%C3%B3n_arbitraria_de_c%C3%B3digo) (Wikipedia): el problema general del que se defiende este hábito de lectura.
+- [Ejecución de código arbitrario](https://es.wikipedia.org/wiki/Ejecuci%C3%B3n_arbitraria_de_c%C3%B3digo) (Wikipedia): el problema general del que se defiende este hábito de lectura.
 - [Inyección de código](https://owasp.org/www-community/attacks/Code_Injection) (OWASP, en inglés): cómo el texto se convierte en código, con defensas.
 - [Modelo de amenazas](https://en.wikipedia.org/wiki/Threat_model) (Wikipedia, en inglés): qué escribir antes de decidir en qué confiar.
 - [RFC 3552, sección 3: el modelo de amenazas de Internet](https://www.rfc-editor.org/rfc/rfc3552) (IETF, en inglés): un ejemplo breve y práctico del mundo de los estándares.

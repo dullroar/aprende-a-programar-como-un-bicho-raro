@@ -30,7 +30,7 @@ msgstr "**Úsala cuando:** diseñes una interfaz que ejecute algo en nombre de o
 #: lessons/cs-source/concepts/capability-security.md:11
 msgctxt "s-8e8bdc561ba2-0004"
 msgid "**Avoid it when:** you treat \"it is only data\" as a reason to stop thinking. Data is inert only until a consumer with authority acts on it."
-msgstr "**Evítala cuando:** tomes \"solo son datos\" como motivo para dejar de pensar. Los datos son inertes hasta que un consumidor con autoridad actúa sobre ellos."
+msgstr "**Cuidado:** no tomes \"solo son datos\" como motivo para dejar de pensar. Los datos son inertes hasta que un consumidor con autoridad actúa sobre ellos."
 
 #: lessons/cs-source/concepts/capability-security.md:13
 msgctxt "s-250de292f56f-0005"

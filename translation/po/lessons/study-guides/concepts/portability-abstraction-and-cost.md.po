@@ -57,7 +57,7 @@ msgstr "Antes de empezar"
 #: lessons/study-guides/concepts/portability-abstraction-and-cost.md:20
 msgctxt "s-a1a18110a7af-0007"
 msgid "**Safety model.** The cards are fictional **⟦DNT_0001⟧** data. Programs can write to local scratch files or databases and can start processes. Read the source first and run it in the sandbox first, for example ⟦CODE_0002⟧. Work on copies ([Running things safely](⟦DEST_0003⟧)). Never run a runaway experiment outside a timeout: use ⟦CODE_0004⟧, and do not run ⟦CODE_0005⟧ under mawk on ⟦CODE_0006⟧."
-msgstr "**Modelo de seguridad.** Las tarjetas son datos ficticios marcados con **⟦DNT_0001⟧**. Los programas pueden escribir en archivos o bases de datos locales de prueba y pueden iniciar procesos. Lee primero el código fuente y ejecútalo antes en un entorno aislado (*sandbox*) que limita el acceso al sistema anfitrión, por ejemplo ⟦CODE_0002⟧. Trabaja con copias ([Ejecutar cosas con seguridad](⟦DEST_0003⟧)). Nunca ejecutes un experimento descontrolado fuera de un límite de tiempo: usa ⟦CODE_0004⟧, y no ejecutes ⟦CODE_0005⟧ con mawk en ⟦CODE_0006⟧."
+msgstr "**Modelo de seguridad.** Las tarjetas son datos ficticios marcados con **⟦DNT_0001⟧**. Los programas pueden escribir en archivos o bases de datos locales de prueba y pueden iniciar procesos. Lee primero el código fuente y ejecútalo antes en un entorno aislado (*sandbox*) que limita el acceso al sistema anfitrión, por ejemplo ⟦CODE_0002⟧. Trabaja con copias ([Ejecutar con seguridad](⟦DEST_0003⟧)). Nunca ejecutes un experimento descontrolado fuera de un límite de tiempo: usa ⟦CODE_0004⟧, y no ejecutes ⟦CODE_0005⟧ con mawk en ⟦CODE_0006⟧."
 
 #: lessons/study-guides/concepts/portability-abstraction-and-cost.md:22
 msgctxt "s-08bf2d3ee10f-0008"
@@ -312,7 +312,7 @@ msgstr "⟦SEP_0003⟧ [B13. AWK: el RT que falta](⟦DEST_0001⟧) ⟦SEP_0004�
 #: lessons/study-guides/concepts/portability-abstraction-and-cost.md:103
 msgctxt "s-c90578e45a9a-0058"
 msgid "⟦SEP_0005⟧ [B4. Make: remove the no-op, and override the clock](⟦DEST_0001⟧), step 2 ⟦SEP_0006⟧ ⟦CODE_0002⟧: which ISO week? ⟦SEP_0007⟧ ⟦CODE_0003⟧, which agrees with ⟦CODE_0004⟧. A clock that can be fixed can be tested. ⟦SEP_0008⟧"
-msgstr "⟦SEP_0005⟧ [B4. Make: quita la operación nula y anula el reloj](⟦DEST_0001⟧), paso 2 ⟦SEP_0006⟧ ⟦CODE_0002⟧: ¿qué semana ISO? ⟦SEP_0007⟧ ⟦CODE_0003⟧, que coincide con ⟦CODE_0004⟧. Un reloj que se puede fijar se puede probar. ⟦SEP_0008⟧"
+msgstr "⟦SEP_0005⟧ [B4. Make: quita la operación sin efecto y sobrescribe el reloj](⟦DEST_0001⟧), paso 2 ⟦SEP_0006⟧ ⟦CODE_0002⟧: ¿qué semana ISO? ⟦SEP_0007⟧ ⟦CODE_0003⟧, que coincide con ⟦CODE_0004⟧. Un reloj que se puede fijar se puede probar. ⟦SEP_0008⟧"
 
 #: lessons/study-guides/concepts/portability-abstraction-and-cost.md:104
 msgctxt "s-71cfa0a783a3-0059"
@@ -457,7 +457,7 @@ msgstr "**Efectos.** [Efectos, errores y confirmación](⟦DEST_0001⟧) pregunt
 #: lessons/study-guides/concepts/portability-abstraction-and-cost.md:139
 msgctxt "s-25693566f8a1-0087"
 msgid "**The comparison.** [Comparative machine design](⟦DEST_0001⟧) lists every entry with its label."
-msgstr "**La comparación.** [Diseño comparado de máquinas](⟦DEST_0001⟧) enumera cada entrada con su etiqueta."
+msgstr "**La comparación.** [Diseño comparativo de máquinas](⟦DEST_0001⟧) enumera cada entrada con su etiqueta."
 
 #: lessons/study-guides/concepts/portability-abstraction-and-cost.md:140
 msgctxt "s-26f7a9ff97c4-0088"
@@ -485,7 +485,7 @@ msgstr ""
 "**Traza.** ⟦CODE_0001⟧ y ⟦CODE_0002⟧ dan las horas 15, 19, 12. ¿Se deduce que los dos programas comparten un generador? *(No. Ambos usan una recurrencia de Park-Miller, pero con multiplicadores distintos y distinta extracción de dígitos. Las semillas se encontraron por separado. Una salida igual con una semilla es una coincidencia de la búsqueda.)*\n"
 "2. **Explica.** ¿Por qué es mejor un fallo de portabilidad ruidoso que uno silencioso, y cuál da mawk con ⟦CODE_0003⟧? *(Un fallo ruidoso te detiene antes de que confíes en un resultado equivocado. mawk da uno silencioso: cero tarjetas, estado de salida 0.)*\n"
 "3. **Transfiere.** Dependes de ⟦CODE_0004⟧ en un script. ¿Qué etiqueta le das a esa dependencia y qué dejarías por escrito? *(Permitido por la implementación: GNU ⟦CODE_0005⟧ y los compatibles. Escribe la herramienta, la versión mínima y qué hace el año ISO cerca de Año Nuevo.)*\n"
-"4. **Evidencia.** Un README dice: \"GNU tar cuenta 21 tics al crear un archivo de 21 bloques.\" Diseña una prueba que pueda fallar. ¿Qué etiqueta se aplica a la afirmación? *(Crea archivos de varios tamaños, factores de bloqueo e intervalos y compara la cuenta de tics de tar con ⟦CODE_0006⟧. El control negativo es listar el archivo, que da otra cuenta. La afirmación tiene la etiqueta permitido por la implementación, y el comportamiento al listar es conocimiento aprovechado por accidente.)*"
+"4. **Evidencia.** Un README dice: \"GNU tar cuenta 21 tics al crear un archivo de 21 bloques.\" Diseña una prueba que pueda fallar. ¿Qué etiqueta se aplica a la afirmación? *(Crea archivos de varios tamaños, factores de bloqueo e intervalos y compara la cuenta de tics de tar con ⟦CODE_0006⟧. El control negativo es listar el archivo, que da otra cuenta. La afirmación tiene la etiqueta permitido por la implementación, y el comportamiento al listar se aprovecha por accidente.)*"
 
 #: lessons/study-guides/concepts/portability-abstraction-and-cost.md:151
 msgctxt "s-4082f515b2f4-0092"

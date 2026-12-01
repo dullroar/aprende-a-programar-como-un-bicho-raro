@@ -6,7 +6,7 @@ Una notación se crea para un trabajo. Una expresión regular busca texto, un Ma
 
 Cuando termines, deberías poder:
 
-1. Ubicar una notación en la jerarquía de Chomsky. Decir qué poder extra convierte un buscador en una computadora: una pila, un contador, bloques de código, callouts, un bucle de reescritura o un reinicio.
+1. Ubicar una notación en la jerarquía de Chomsky. Decir qué poder extra convierte un buscador en una computadora: una pila, un contador, bloques de código, *callouts* (llamadas de salida), un bucle de reescritura o un reinicio.
 2. Explicar por qué una coincidencia de una expresión regular siempre termina y un bucle de sustituciones puede no terminar. Explicar por qué eso importa para lo que pueden afirmar las entradas.
 3. Describir el *sustrato* de cada entrada: cuál es su alfabeto, cuáles son sus reglas y qué hace de memoria.
 4. Explicar "máquina rara" (*weird machine*) y "seguridad basada en teoría de lenguajes" con un ejemplo de las entradas. Decir qué debería hacer quien defiende.
@@ -17,7 +17,7 @@ Cuando termines, deberías poder:
 
 ## Antes de empezar
 
-**Modelo de seguridad.** Las tarjetas son datos ficticios marcados con **DEMO ONLY**. Aquí una notación puede causar efectos mediante Perl en un patrón, C en un callout, Tcl leído de una tabla o métodos de .NET invocados por XAML. Lee primero el código fuente y ejecútalo antes en un entorno aislado (*sandbox*) que limita el acceso al sistema anfitrión, por ejemplo `sandbox/container/run-image.sh src/regex-sed`. Trabaja con copias y ejecuta cualquier experimento con sed o con una expresión regular en una carpeta temporal ([Ejecutar cosas con seguridad](../../exercises.md#ejecutar-con-seguridad)).
+**Modelo de seguridad.** Las tarjetas son datos ficticios marcados con **DEMO ONLY**. Aquí una notación puede causar efectos mediante Perl en un patrón, C en un *callout*, Tcl leído de una tabla o métodos de .NET invocados por XAML. Lee primero el código fuente y ejecútalo antes en un entorno aislado (*sandbox*) que limita el acceso al sistema anfitrión, por ejemplo `sandbox/container/run-image.sh src/regex-sed`. Trabaja con copias y ejecuta cualquier experimento con sed o con una expresión regular en una carpeta temporal ([Ejecutar con seguridad](../../exercises.md#ejecutar-con-seguridad)).
 
 **Regla de predicción.** Antes de cada ejecución, escribe qué puede *representar* la notación y qué no. Después mira si el programa chocó con ese límite.
 
@@ -49,7 +49,7 @@ Para cada entrada, pregunta qué hace cada papel.
 
 **Qué lo detiene.** Un patrón que falla (`(?!)`) o que deja de coincidir (`/ tot:#{41}/`). Una regla que no escribe nada (Make). Un literal de cierta longitud (CMake). Un suministro finito (cuatro nombres, cinco dados).
 
-**Qué confirma.** El patrón de .NET debe devolver una coincidencia exitosa para que su anfitrión obtenga las capturas de las tarjetas para el TSV. Los callouts de PCRE2 escriben el TSV durante la coincidencia y los bloques de código de Perl escriben en SQLite. Esos efectos sobreviven a una coincidencia final fallida.
+**Qué confirma.** El patrón de .NET debe devolver una coincidencia exitosa para que su anfitrión obtenga las capturas de las tarjetas para el TSV. Los *callouts* de PCRE2 escriben el TSV durante la coincidencia y los bloques de código de Perl escriben en SQLite. Esos efectos sobreviven a una coincidencia final fallida.
 
 ## Traza una ejecución
 
@@ -58,7 +58,7 @@ Así se ven tres tarjetas, de 15, 19 y 12 horas, en cuatro sustratos. Cada una s
 | Sustrato | Representación del total después de la tarjeta 2 | Prueba de parada en la tarjeta 3 | Qué hace el motor al final |
 | --- | --- | --- | --- |
 | Regex de .NET | 7 fichas restantes en la pila del presupuesto `b` y 34 en la pila del total `s` | `(?(b)...\|(?!))`: `b` queda vacía tras la tarjeta 3, así que `(?!)` hace fallar la pasada | la coincidencia *tiene éxito*; el anfitrión lee las capturas |
-| Callouts de PCRE2 | `total=34` en una estructura de C | el callout `gate` devuelve 1 para `total=46` | `(*COMMIT)` y luego `(*FAIL)`: la coincidencia devuelve "sin coincidencia" después de todo el trabajo |
+| *Callouts* de PCRE2 | `total=34` en una estructura de C | el *callout* `gate` devuelve 1 para `total=46` | `(*COMMIT)` y luego `(*FAIL)`: la coincidencia devuelve "sin coincidencia" después de todo el trabajo |
 | sed | `tot:` seguido de 34 marcas `#` en una línea | `/ tot:#{41}/` coincide (43 marcas en la ejecución basada en semilla) | `b done`; sed termina con estado 1 a propósito |
 | CMake | `M1`: 15 `x`, `M5`: 19 `x` | `NOT` (46 `x` coinciden con el literal de 41 `x`) | el bucle termina, pero la coincidencia principal ya se ejecutó |
 
@@ -76,7 +76,7 @@ Lee la segunda fila: un patrón de PCRE2 que "falla" es el *éxito* del programa
 | **Observabilidad** | Coincidencia, compilación, renderizado | El estado está en capturas, marcas o archivos: `TRACE=1` en sed imprime toda la máquina |
 | **Pruebas** | Probar con entradas de datos | Una segunda implementación lo predice (la simulación con awk de tar) o una mutación demuestra que la regla es real (el literal de 41 `x` cambiado a 51) |
 | **Depuración** | Los diagnósticos propios de la herramienta | Una operación nula silenciosa: un `s` fallido, una coincidencia fallida, una receta que se expande a nada |
-| **Portabilidad** | Una notación estándar | Una extensión de un motor: los callouts de PCRE2, el `(?{ })` de Perl, los intervalos `T` y `-E` de GNU sed, el `RT` de gawk |
+| **Portabilidad** | Una notación estándar | Una extensión de un motor: los *callouts* de PCRE2, el `(?{ })` de Perl, los intervalos `T` y `-E` de GNU sed, el `RT` de gawk |
 | **Costo** | Normal | El retroceso puede ser catastrófico; la entrada de sed lo usa como reloj |
 
 **Una coincidencia frente a un bucle de sustituciones.** Una sola coincidencia de regex, con una entrada de datos fija y sin ganchos de código, siempre termina: el motor prueba un número acotado de caminos. Las entradas que usan *búsqueda con retroceso* están explorando y abandonan ramas. Un programa de sed que reescribe una cadena de texto una y otra vez es un modelo distinto: un sistema de reescritura. Un bucle de sustituciones puede ejecutarse para siempre. Por eso la regla de parada de la entrada de sed debe ser real. Por eso los scripts de ed y Ex mantienen una cota (cinco dados, una cinta de 60 líneas).
@@ -98,8 +98,8 @@ Lee la segunda fila: un patrón de PCRE2 que "falla" es el *éxito* del programa
 | --- | --- | --- |
 | Los grupos de equilibrio de .NET sacan de una pila de capturas y meten en otra | **garantizado** | Comportamiento documentado de las regex de .NET. Una pila lleva al motor más allá de los lenguajes regulares. |
 | Un `Match` fallido de .NET no expone capturas | **garantizado** | Verificado en B8. |
-| Los callouts de PCRE2 llaman al código del anfitrión, y un valor de retorno positivo hace fallar el camino | **garantizado** | API documentada. |
-| Los callouts solo se visitan si el optimizador no los omite | **permitido por la implementación** | La entrada fija banderas y evita el JIT; no probó qué omitiría el optimizador sin ellas. |
+| Los *callouts* de PCRE2 llaman al código del anfitrión, y un valor de retorno positivo hace fallar el camino | **garantizado** | API documentada. |
+| Los *callouts* solo se visitan si el optimizador no los omite | **permitido por la implementación** | La entrada fija banderas y evita el JIT; no probó qué omitiría el optimizador sin ellas. |
 | Los bloques de código de Perl se ejecutan durante una coincidencia, y `local` se deshace con el retroceso | **garantizado** | Perl documentado. |
 | Un `MATCHES` fallido vacía los registros de CMake | **permitido por la implementación** | Observado, no prometido con esas palabras. |
 | CMake evalúa los dos operandos de `AND` | **aprovechado por accidente** | Observado, y necesario para registrar la última tarjeta. |
@@ -127,7 +127,7 @@ Lee la segunda fila: un patrón de PCRE2 que "falla" es el *éxito* del programa
 Responde cada pregunta con tus propias palabras antes de leer el texto en cursiva. Di qué evidencia respaldaría cada respuesta.
 
 1. **Traza.** En la entrada de .NET los sorteos son 15, 19, 12 y 17. Indica las fichas del presupuesto que quedan tras cada pasada y di qué pasada termina el bucle. *(26, luego 7 y luego 0. Después de la tercera pasada `b` está vacía, así que la pasada siguiente toma `(?!)` y el bucle termina. El cuarto sorteo se ignora.)*
-2. **Explica.** ¿Por qué el patrón de PCRE2 termina en `(*COMMIT)` y `(*FAIL)`, y qué hace cada uno? *(`(*COMMIT)` impide que el motor reintente bucles más cortos, así que el callout `commit` se ejecuta una vez. `(*FAIL)` hace que toda la coincidencia pierda cuando el trabajo ya está hecho, que es la jugada característica.)*
+2. **Explica.** ¿Por qué el patrón de PCRE2 termina en `(*COMMIT)` y `(*FAIL)`, y qué hace cada uno? *(`(*COMMIT)` impide que el motor reintente bucles más cortos, así que el *callout* `commit` se ejecuta una vez. `(*FAIL)` hace que toda la coincidencia pierda cuando el trabajo ya está hecho, que es la jugada característica.)*
 3. **Transfiere.** Nombra un lenguaje de entrada de datos de un sistema que uses que sea más potente de lo que parece y di cómo aplicarías la regla del menor poder. *(Por ejemplo un lenguaje de plantillas, una fórmula de hoja de cálculo o un formato de configuración con `include`. Reemplázalo por un formato declarado más débil o analízalo con una gramática estricta antes de actuar.)*
 4. **Evidencia.** Un revisor dice: "El patrón de .NET no puede escribir una fila por sí mismo." Diseña una prueba que pueda fallar. *(Verifica que `Program.cs` tenga exactamente un `Regex.Match` y ningún `MatchEvaluator` ni `Replace`. Verifica que toda escritura de archivos esté en el código del anfitrión después de la coincidencia, que es lo que hace el `check.sh` de la entrada. El control negativo es una copia con un `MatchEvaluator`, que la verificación debe rechazar.)*
 

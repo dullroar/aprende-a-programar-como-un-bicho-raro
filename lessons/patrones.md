@@ -20,7 +20,7 @@ Un lenguaje formal es una notación con reglas estrictas que una máquina puede 
 
 Qué te llevas:
 
-- **Declarativo no significa inerte.** Una notación que te deja nombrar una función y sus argumentos está a un paso de ser un programa (`ObjectDataProvider`, callouts, `include`).
+- **Declarativo no significa inerte.** Una notación que te deja nombrar una función y sus argumentos está a un paso de ser un programa (`ObjectDataProvider`, *callouts* (llamadas de salida), `include`).
 - **La forma más barata de averiguar qué puede hacer de verdad una notación es darle un trabajo para el que no fue diseñada**, y luego documentar dónde falla: los [problemas de bloqueo](problemas-bloqueantes.md).
 - **Los precipicios de rendimiento son semántica.** El pulso de sed *usa* el retroceso catastrófico como reloj; en producción, esa misma propiedad es un bicho de denegación de servicio.
 
@@ -110,7 +110,7 @@ Cada pista guarda "lo que pasa después" en un lugar que no es un contador de bu
 | Una fila de SQLite (los registros de la máquina) y el número de registros que tar ha escrito | [tar](lenguajes/tar.md#el-archivo-es-el-reloj): [`tar-gnu-weird`](../src/tar-gnu-weird/README.md) |
 | Campos de una estructura anónima | [csharp-linq-xaml](lenguajes/csharp-linq-xaml.md#las-adaptaciones-de-una-sola-sentencia-mismo-truco-distinta-maquinaria): [`GoChallenge1`](../src/GoChallenge1/README.md) |
 | Las partes sin evaluar de las listas, leídas bajo demanda | [haskell](lenguajes/haskell.md): [`haskell`](../src/haskell/README.md) |
-| Thunks: qué partes de una lista se han demandado | [haskell](lenguajes/haskell.md#la-es-perezosa-como-flujo-de-control): [`haskell-weird`](../src/haskell-weird/README.md) |
+| *Thunks* (cómputos diferidos): qué partes de una lista se han demandado | [haskell](lenguajes/haskell.md#la-es-perezosa-como-flujo-de-control): [`haskell-weird`](../src/haskell-weird/README.md) |
 | Campos de una clase anónima | [csharp-linq-xaml](lenguajes/csharp-linq-xaml.md#las-adaptaciones-de-una-sola-sentencia-mismo-truco-distinta-maquinaria): [`JavaChallenge1`](../src/JavaChallenge1/README.md) |
 | Propiedades de un objeto literal | [javascript](lenguajes/javascript.md#el-for-sin-cuerpo-en-node): [`javascript`](../src/javascript/README.md) |
 | El total acumulado y el número de tarjetas, guardados en un objeto que solo tocan los escuchadores de eventos | [javascript](lenguajes/javascript.md#escuchadores-de-eventos-hasta-el-fondo): [`javascript-events`](../src/javascript-events/README.md) |
@@ -120,7 +120,7 @@ Cada pista guarda "lo que pasa después" en un lugar que no es un contador de bu
 | Una suma acumulada hasta el día actual recalculada en cada `where`, y la base de datos; sin variable acumuladora | [csharp-linq-xaml](lenguajes/csharp-linq-xaml.md#la-ejecución-diferida-y-el-truco-de-convertir-void-en-valor): [`LinqChallenge2`](../src/LinqChallenge2/README.md) |
 | El flujo de entrada de datos: todo el texto de macros sin leer | [m4](lenguajes/m4.md#un-bucle-hecho-de-reescaneo): [`m4`](../src/m4/README.md) |
 | Una struct de C que nunca retrocede | [regex](lenguajes/regex.md#pcre2-los-callouts-como-conjunto-de-instrucciones): [`regex-pcre2`](../src/regex-pcre2/README.md) |
-| Filas de SQLite y el código de salida de cada callout | [regex](lenguajes/regex.md#pcre2grep-estados-de-salida-como-flujo-de-control): [`regex-pcre2grep`](../src/regex-pcre2grep/README.md) |
+| Filas de SQLite y el código de salida de cada *callout* | [regex](lenguajes/regex.md#pcre2grep-estados-de-salida-como-flujo-de-control): [`regex-pcre2grep`](../src/regex-pcre2grep/README.md) |
 | Variables `local` que se deshacen (los efectos no) | [regex](lenguajes/regex.md#perl-código-dentro-de-la-coincidencia): [`regex-perl`](../src/regex-perl/README.md) |
 | La ruta desde el directorio de inicio hasta el directorio que se visita | [find](lenguajes/find.md): [`find-posix`](../src/find-posix/README.md) |
 | Atributos de un objeto de estado que se pasa a la lambda | [csharp-linq-xaml](lenguajes/csharp-linq-xaml.md#las-adaptaciones-de-una-sola-sentencia-mismo-truco-distinta-maquinaria): [`PythonChallenge1`](../src/PythonChallenge1/README.md) |
@@ -151,7 +151,7 @@ sequenceDiagram
     participant W as Mundo externo
     E->>E: probar una opción
     E->>E: capturar o cambiar el estado de la búsqueda
-    E->>W: el callout escribe una fila de SQLite o imprime
+    E->>W: el *callout* escribe una fila de SQLite o imprime
     Note over W: la fila y la impresión ya están confirmadas
     E->>E: fallo
     Note over E: el estado de la búsqueda se rebobina o la coincidencia falla
@@ -159,7 +159,7 @@ sequenceDiagram
     Note over E,W: (*COMMIT)(*FAIL) poda los reintentos y no devuelve ninguna coincidencia, donde se admite (no en .NET)
 ```
 
-El motor puede abandonar una rama y rebobinar su propio estado. Una fila que un callout ya confirmó, o una línea que ya imprimió, se queda. Cuánto estado del *motor* se rebobina depende del motor: las variables `local` de Perl se deshacen, la estructura C externa de PCRE2 no, y .NET descarta las capturas de un `Match` fallido. El par `(*COMMIT)(*FAIL)` existe solo en los motores que lo admiten.
+El motor puede abandonar una rama y rebobinar su propio estado. Una fila que un *callout* ya confirmó, o una línea que ya imprimió, se queda. Cuánto estado del *motor* se rebobina depende del motor: las variables `local` de Perl se deshacen, la estructura C externa de PCRE2 no, y .NET descarta las capturas de un `Match` fallido. El par `(*COMMIT)(*FAIL)` existe solo en los motores que lo admiten.
 
 ### Efectos secundarios en canalizaciones
 

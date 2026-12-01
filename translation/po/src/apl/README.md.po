@@ -70,7 +70,7 @@ msgstr "Flujo del programa"
 #: src/apl/README.md:47
 msgctxt "s-a83c6392727a-0012"
 msgid "apl: draw everything first, then let arrays decide where to stop"
-msgstr "apl: dibuja todo primero y luego deja que los arreglos decidan dónde parar"
+msgstr "apl: saca todo primero y luego deja que los arreglos decidan dónde parar"
 
 #: src/apl/README.md:48
 msgctxt "s-b1873a15d380-0013"

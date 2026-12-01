@@ -25,7 +25,7 @@ msgstr "Un reductor de grafos perezoso"
 #: src/haskell-weird/README.md:12
 msgctxt "s-1e75e0504f92-0003"
 msgid "Thunks: which parts of a list have been demanded"
-msgstr "Thunks: qué partes de una lista se han demandado"
+msgstr "*Thunks* (cómputos diferidos): qué partes de una lista se han demandado"
 
 #: src/haskell-weird/README.md:15
 msgctxt "s-fa69ba6cd976-0004"

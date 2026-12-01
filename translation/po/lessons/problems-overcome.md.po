@@ -125,7 +125,7 @@ msgstr "⟦SEP_0004⟧ **Regex de Perl** ⟦SEP_0005⟧ Las sentencias no pueden
 #: lessons/problems-overcome.md:34
 msgctxt "s-31439a71f61f-0023"
 msgid "⟦SEP_0002⟧ **pcre2grep** ⟦SEP_0003⟧ No variables in the pattern, and callouts do not search ⟦CODE_0001⟧ ⟦SEP_0004⟧ State lives in SQLite; absolute program paths ⟦SEP_0005⟧ Externalize state ⟦SEP_0006⟧"
-msgstr "⟦SEP_0002⟧ **pcre2grep** ⟦SEP_0003⟧ No hay variables en el patrón y los callouts no buscan ⟦CODE_0001⟧ ⟦SEP_0004⟧ El estado vive en SQLite; rutas absolutas a los programas ⟦SEP_0005⟧ Externaliza el estado ⟦SEP_0006⟧"
+msgstr "⟦SEP_0002⟧ **pcre2grep** ⟦SEP_0003⟧ No hay variables en el patrón y los *callouts* (llamadas de salida) no buscan ⟦CODE_0001⟧ ⟦SEP_0004⟧ El estado vive en SQLite; rutas absolutas a los programas ⟦SEP_0005⟧ Externaliza el estado ⟦SEP_0006⟧"
 
 #: lessons/problems-overcome.md:35
 msgctxt "s-de6737a1821a-0024"
@@ -375,7 +375,7 @@ msgstr "⟦SEP_0003⟧ **CMake** ⟦SEP_0004⟧ Sin cuantificador ⟦CODE_0001�
 #: lessons/problems-overcome.md:96
 msgctxt "s-6b8136a68527-0073"
 msgid "⟦SEP_0004⟧ **PCRE2** ⟦SEP_0005⟧ The optimizer might skip callouts; the JIT does not support them ⟦SEP_0006⟧ ⟦CODE_0001⟧, ⟦CODE_0002⟧, ⟦CODE_0003⟧; no JIT ⟦SEP_0007⟧ Know what the optimizer may elide ⟦SEP_0008⟧"
-msgstr "⟦SEP_0004⟧ **PCRE2** ⟦SEP_0005⟧ El optimizador puede omitir los callouts; el JIT no los admite ⟦SEP_0006⟧ ⟦CODE_0001⟧, ⟦CODE_0002⟧, ⟦CODE_0003⟧; sin JIT ⟦SEP_0007⟧ Conoce lo que el optimizador puede omitir ⟦SEP_0008⟧"
+msgstr "⟦SEP_0004⟧ **PCRE2** ⟦SEP_0005⟧ El optimizador puede omitir los *callouts*; el JIT no los admite ⟦SEP_0006⟧ ⟦CODE_0001⟧, ⟦CODE_0002⟧, ⟦CODE_0003⟧; sin JIT ⟦SEP_0007⟧ Conoce lo que el optimizador puede omitir ⟦SEP_0008⟧"
 
 #: lessons/problems-overcome.md:97
 msgctxt "s-88954dd6247a-0074"
@@ -480,7 +480,7 @@ msgstr "⟦SEP_0001⟧ Enfoque ⟦SEP_0002⟧ El obstáculo ⟦SEP_0003⟧ Cómo
 #: lessons/problems-overcome.md:121
 msgctxt "s-67af0c3feb15-0094"
 msgid "⟦SEP_0003⟧ **PCRE2** ⟦SEP_0004⟧ A callout error could be mistaken for \"no match\" ⟦SEP_0005⟧ Return ⟦CODE_0001⟧, not ⟦CODE_0002⟧ ⟦SEP_0006⟧ Make failure distinguishable from success-by-failure ⟦SEP_0007⟧"
-msgstr "⟦SEP_0003⟧ **PCRE2** ⟦SEP_0004⟧ Un error de callout podría confundirse con \"sin coincidencia\" ⟦SEP_0005⟧ Devuelve ⟦CODE_0001⟧, no ⟦CODE_0002⟧ ⟦SEP_0006⟧ Haz que un fallo se distinga del éxito por fallo ⟦SEP_0007⟧"
+msgstr "⟦SEP_0003⟧ **PCRE2** ⟦SEP_0004⟧ Un error de *callout* podría confundirse con \"sin coincidencia\" ⟦SEP_0005⟧ Devuelve ⟦CODE_0001⟧, no ⟦CODE_0002⟧ ⟦SEP_0006⟧ Haz que un fallo se distinga del éxito por fallo ⟦SEP_0007⟧"
 
 #: lessons/problems-overcome.md:122
 msgctxt "s-e3e911435d3e-0095"

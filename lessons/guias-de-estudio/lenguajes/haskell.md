@@ -25,7 +25,7 @@ sandbox/container/run-image.sh src/haskell
 sandbox/container/run-image.sh src/haskell-weird
 ```
 
-Trabaja sobre una copia para cualquier edición ([Ejecutar cosas de forma segura](../../exercises.md#ejecutar-con-seguridad)). La salida es aleatoria, así que compara propiedades, no números.
+Trabaja sobre una copia para cualquier edición ([Ejecutar con seguridad](../../exercises.md#ejecutar-con-seguridad)). La salida es aleatoria, así que compara propiedades, no números.
 
 **Regla de predicción.** Antes de cada ejecución, anota (a) qué celdas de la lista se forzarán, (b) qué efectos se dispararán y (c) qué salida demostraría que te equivocas.
 
@@ -34,8 +34,8 @@ Trabaja sobre una copia para cualquier edición ([Ejecutar cosas de forma segura
 | Término | Significado aquí |
 | --- | --- |
 | Perezoso / no estricto | Un valor se calcula solo cuando algo lo demanda. |
-| Thunk | Un cálculo suspendido que ocupa el lugar de un valor hasta que se fuerza. |
-| Forzar | Evaluar un thunk hasta donde lo necesite el código que lo demanda (normalmente hasta su constructor más externo). |
+| *Thunk* (cómputo diferido) | Un cálculo suspendido que ocupa el lugar de un valor hasta que se fuerza. |
+| Forzar | Evaluar un *thunk* hasta donde lo necesite el código que lo demanda (normalmente hasta su constructor más externo). |
 | `fix` | `fix f = f (fix f)`: da a una función su propio resultado, así que un valor puede definirse en términos de sí mismo. |
 | `unsafeInterleaveIO` | Aplaza una acción de IO hasta que se demanda su *resultado*. |
 
@@ -229,7 +229,7 @@ Responde cada pregunta con tus propias palabras antes de leer el texto en cursiv
 
 ## Lecturas adicionales
 
-- [Evaluación perezosa](https://es.wikipedia.org/wiki/Evaluaci%C3%B3n_perezosa) (Wikipedia): llamada por necesidad, thunks y compartición, con el vocabulario que se usa aquí.
+- [Evaluación perezosa](https://es.wikipedia.org/wiki/Evaluaci%C3%B3n_perezosa) (Wikipedia): llamada por necesidad, *thunks* y compartición, con el vocabulario que se usa aquí.
 - [Transparencia referencial](https://es.wikipedia.org/wiki/Transparencia_referencial) (Wikipedia): la propiedad que `unsafeInterleaveIO` deja de respetar.
 - [Evaluación y demanda](../../informatica/04-evaluacion-y-demanda.md) (este libro): las mismas ideas en Haskell, LINQ, APL y JavaScript, con la tabla de la estrategia de cada entrada.
 - [Mónadas y sistemas de efectos](../../informatica/07-efectos-errores-y-confirmacion.md#mónadas-y-sistemas-de-efectos) (este libro): la forma habitual y segura en que Haskell mantiene en orden los efectos, y que `unsafeInterleaveIO` rodea a propósito.

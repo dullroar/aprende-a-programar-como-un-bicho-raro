@@ -10,7 +10,7 @@ Este panorama compara cinco motores. El ejemplo de Perl examina el mecanismo en 
 
 **Al terminar esta lección, podrás:**
 
-- Nombrar la característica que convierte cada uno de los cinco motores en una computadora (bloques de código, callouts, estados de salida, grupos de equilibrio, la reescritura de sed).
+- Nombrar la característica que convierte cada uno de los cinco motores en una computadora (bloques de código, *callouts* (llamadas de salida), estados de salida, grupos de equilibrio, la reescritura de sed).
 - Explicar por qué la coincidencia "miente": el retroceso deshace el estado de `local`, pero no deshace la entrada ni la salida.
 - Explicar por qué un patrón que ejecuta código nunca debe venir de un desconocido, y por qué el retroceso catastrófico es el riesgo en producción (ReDoS).
 
@@ -19,8 +19,8 @@ Este panorama compara cinco motores. El ejemplo de Perl examina el mecanismo en 
 | Motor | El programa es... | Lo especial | Dónde |
 | --- | --- | --- | --- |
 | **Perl** | una coincidencia de `=~` | Los bloques de código `(?{ })` se ejecutan durante la coincidencia; `(??{ })` devuelve un *patrón* y `local` se deshace con el retroceso | [`timecards.pl` L7](../../src/regex-perl/timecards.pl#L7) |
-| **PCRE2** | una llamada a `pcre2_match` | Las cadenas de texto de callout `(?C"book")` son códigos de operación para un despachador sin cuerpo en C | [`timecards.c` L24-26](../../src/regex-pcre2/timecards.c#L24-L26) |
-| **pcre2grep** | una línea de comando, sin código personalizado | Los scripts de callout nombran programas para ejecutar y sus **estados de salida dirigen la coincidencia** | [`timecards.sh` L14-20](../../src/regex-pcre2grep/timecards.sh#L14-L20) |
+| **PCRE2** | una llamada a `pcre2_match` | Las cadenas de texto de *callout* `(?C"book")` son códigos de operación para un despachador sin cuerpo en C | [`timecards.c` L24-26](../../src/regex-pcre2/timecards.c#L24-L26) |
+| **pcre2grep** | una línea de comando, sin código personalizado | Los scripts de *callout* nombran programas para ejecutar y sus **estados de salida dirigen la coincidencia** | [`timecards.sh` L14-20](../../src/regex-pcre2grep/timecards.sh#L14-L20) |
 | **.NET** | solo un patrón de grupos de equilibrio | Las *pilas* de capturas crean un contador | [`Program.cs` L13](../../src/regex-dotnet/Program.cs#L13) |
 | **GNU sed** | una línea de texto, reescrita | Un [algoritmo de Markov](../../src/regex-sed/README.md#algoritmos-de-markov-calcular-con-buscar-y-reemplazar): buscar y reemplazar como computadora | [`timecards.sed`](../../src/regex-sed/timecards.sed) |
 
@@ -50,11 +50,11 @@ La única sentencia del archivo es un solo `=~`. La inicialización de la semill
 ### Aprende y rompe
 
 - El retroceso es un procedimiento de búsqueda, y una rama que falla aporta información. El estado que se deshace (`local`) y el que no (entrada/salida) se comportan de forma distinta. Esa diferencia es todo el truco. Consulta [patrones](../patrones.md#retroceso-efectos-secundarios-y-manejo-de-errores).
-- **Producción**: es difícil probar o depurar código en patrones. En Perl, los bloques de código regex se ejecutan con las reglas `strict` del archivo y solo pueden `local` variables de paquete.
+- **Producción**: es difícil probar o depurar código en patrones. En Perl, los bloques de código regex se ejecutan con las reglas `strict` del archivo y solo pueden aplicar `local` a variables de paquete.
 
-Etiquetas: la documentación de regex de Perl establece como comportamiento **garantizado** `(?{ })`, `(??{ })` y el deshacimiento de `local`.
+Etiquetas: la documentación de regex de Perl establece como comportamiento **garantizado** `(?{ })`, `(??{ })` y la restauración de los valores de `local`.
 
-## PCRE2: los callouts como conjunto de instrucciones
+## PCRE2: los *callouts* como conjunto de instrucciones
 
 El patrón completo ([`timecards.c` L24-26](../../src/regex-pcre2/timecards.c#L24-L26)):
 
@@ -62,23 +62,23 @@ El patrón completo ([`timecards.c` L24-26](../../src/regex-pcre2/timecards.c#L2
 ^(?C"init")(?:(?C"gate")(Meetings|Coding|Debugging|Learning)(?C"book"))*(*COMMIT)(?C"commit")(*FAIL)
 ```
 
-(Además, un fragmento final que marca el pulso.) El anfitrión en C lo compila, registra un despachador, llama a `pcre2_match` una vez e imprime el archivo. La cadena de texto del callout es un código de operación: `init`, `gate` (devuelve 1 cuando el total pasa de 40 para que falle la rama y termine el bucle), `book`, `commit`. **PCRE2 aporta la iteración, el recorrido de las categorías y el retroceso.**
+(Además, un fragmento final que marca el pulso.) El anfitrión en C lo compila, registra un despachador, llama a `pcre2_match` una vez e imprime el archivo. La cadena de texto del *callout* es un código de operación: `init`, `gate` (devuelve 1 cuando el total pasa de 40 para que falle la rama y termine el bucle), `book`, `commit`. **PCRE2 aporta la iteración, el recorrido de las categorías y el retroceso.**
 
 Esta entrada imprime las categorías en inglés.
 
-- **La salvedad sobre el optimizador es la lección.** Los callouts solo tienen sentido si el motor los visita. El programa se compila con `PCRE2_NO_AUTO_POSSESS | PCRE2_NO_START_OPTIMIZE | PCRE2_NO_DOTSTAR_ANCHOR` ([L84-86](../../src/regex-pcre2/timecards.c#L84-L86)) y evita el JIT, que no admite callouts. Esto es **permitido por la implementación**, y el README no probó qué omitiría el optimizador si se quitaran las banderas.
+- **La salvedad sobre el optimizador es la lección.** Los *callouts* solo tienen sentido si el motor los visita. El programa se compila con `PCRE2_NO_AUTO_POSSESS | PCRE2_NO_START_OPTIMIZE | PCRE2_NO_DOTSTAR_ANCHOR` ([L84-86](../../src/regex-pcre2/timecards.c#L84-L86)) y evita el JIT, que no admite *callouts*. Esto es **permitido por la implementación**, y el README no probó qué omitiría el optimizador si se quitaran las banderas.
 - **El estado en una estructura de C no se rebobina durante el retroceso**, a diferencia de `local` de Perl. Eso le conviene a este programa: nunca se deshace nada.
-- **Un retorno negativo de un callout aborta la coincidencia** con el código del callout. A propósito no usa `-1`, que significa "sin coincidencia" y se confundiría con el resultado esperado.
+- **Un retorno negativo de un *callout* aborta la coincidencia** con el código del *callout*. A propósito no usa `-1`, que significa "sin coincidencia" y se confundiría con el resultado esperado.
 
 ## pcre2grep: estados de salida como flujo de control
 
-El "anfitrión" es un `pcre2grep` estándar y una línea de comandos. Las cadenas de texto de los callouts nombran programas; **sus estados de salida dirigen la coincidencia**. La regla de parada es un `INSERT INTO stop_rule SELECT (...)<=40` en una tabla con `CHECK(ok=1)`, por lo que la violación de la restricción de SQLite termina el bucle.
+El "anfitrión" es un `pcre2grep` estándar y una línea de comandos. Las cadenas de texto de los *callouts* nombran programas; **sus estados de salida dirigen la coincidencia**. La regla de parada es un `INSERT INTO stop_rule SELECT (...)<=40` en una tabla con `CHECK(ok=1)`, por lo que la violación de la restricción de SQLite termina el bucle.
 
-- **Los callouts necesitan rutas absolutas.** `pcre2grep` usa `fork` y `execv`, que no buscan en `PATH`. Un `true` o `sleep` sin ruta falla en silencio como callout y no se distingue de una rama vetada.
-- **Sin estado en el patrón.** El total acumulado reside en SQLite y cada callout lo vuelve a leer.
+- **Los *callouts* necesitan rutas absolutas.** `pcre2grep` usa `fork` y `execv`, que no buscan en `PATH`. Un `true` o `sleep` sin ruta falla en silencio como *callout* y no se distingue de una rama vetada.
+- **Sin estado en el patrón.** El total acumulado reside en SQLite y cada *callout* lo vuelve a leer.
 - **Cada escritura se confirma por separado.** Los programas auxiliares ejecutan comandos independientes de SQLite en modo de confirmación automática. El `(*COMMIT)` de la expresión regular poda rutas de retroceso. El fallo final de coincidencia deja intactas las escrituras anteriores en la base de datos.
-- **El `pcre2grep` propio de Ubuntu se compila sin scripts de callout.** Se necesita una compilación del proyecto original (la imagen del entorno aislado fija la versión 10.49). Un caso de manual **permitido por la implementación**.
-- **Seguridad**: los callouts que ejecutan programas son una función de ejecución de comandos. `check.sh` solo permite `/usr/bin/sqlite3`, `/usr/bin/test` y `/bin/sleep`.
+- **El `pcre2grep` propio de Ubuntu se compila sin scripts de *callout*.** Se necesita una compilación del proyecto original (la imagen del entorno aislado fija la versión 10.49). Un caso de manual **permitido por la implementación**.
+- **Seguridad**: los *callouts* que ejecutan programas son una función de ejecución de comandos. `check.sh` solo permite `/usr/bin/sqlite3`, `/usr/bin/test` y `/bin/sleep`.
 
 ## .NET: grupos de equilibrio
 
@@ -112,14 +112,14 @@ El README tiene una traza de once pasos de una iteración, y `TRACE=1 ./timecard
 
 ## ¿En qué circunstancias esta idea terrible se volvería razonable?
 
-Nunca como diseño de una aplicación. Pero los callouts y los bloques de código son legítimos en *herramientas*: tokenizadores, analizadores léxicos, motores de coincidencia instrumentados, depuradores de patrones y herramientas didácticas. Comprender los precipicios de rendimiento del retroceso es la habilidad práctica que protege los sistemas de producción contra ReDoS. El pulso de sed aprovecha esos precipicios como reloj.
+Nunca como diseño de una aplicación. Pero los *callouts* y los bloques de código son legítimos en *herramientas*: tokenizadores, analizadores léxicos, motores de coincidencia instrumentados, depuradores de patrones y herramientas didácticas. Comprender los precipicios de rendimiento del retroceso es la habilidad práctica que protege los sistemas de producción contra ReDoS. El pulso de sed aprovecha esos precipicios como reloj.
 
 ## Peculiaridades
 
 - Los bloques de código de regex en Perl necesitan variables de paquete; `strict` y `local` interactúan.
 - Se necesita `no warnings 'regexp'` de Perl para silenciar la advertencia "null iteration" (iteración nula) en un cuerpo de bucle dinámico.
-- PCRE2 JIT no admite callouts; las banderas pueden cambiar si se activan los callouts.
-- Los callouts de pcre2grep fallan en silencio si la ruta del programa no es absoluta.
+- PCRE2 JIT no admite *callouts*; las banderas pueden cambiar si se activan los *callouts*.
+- Los *callouts* de pcre2grep fallan en silencio si la ruta del programa no es absoluta.
 - En .NET, `Match` no expone capturas en caso de fallo.
 - La expresión regular de CMake es la más débil de todas (sin repetición contada, anticipación ni referencias inversas); consulta [Make y CMake](make-cmake.md#cmake).
 - sed: funciones exclusivas de GNU; el comando `w` y el modificador `e` pueden ejecutar o escribir cualquier cosa. `check.sh` los rechaza (un grep, no un entorno aislado).
@@ -159,11 +159,11 @@ Desde [`regex-pcre2`](../../src/regex-pcre2/README.md) ([sección original](../.
 
 ```mermaid
 sequenceDiagram
-    accTitle: regex-pcre2: el motor llama de vuelta a C en cada callout
+    accTitle: regex-pcre2: el motor llama de vuelta a C en cada *callout*
     accDescr: Un diagrama de secuencia. El anfitrión en C compila el patrón y llama a pcre2_match una sola vez. El motor llega a un callout init y el anfitrión abre el archivo temporal y escribe el encabezado. Para cada categoría, el motor llega a un callout gate, que devuelve 0 mientras el total no pase de 40. El motor busca la coincidencia del siguiente nombre de categoría en la cadena de entrada y luego llega a un callout book, donde el anfitrión sortea las horas y escribe el registro. Cuando el callout gate devuelve 1, porque el total pasa de 40, esa pasada falla y el bucle con asterisco termina. El verbo commit prohíbe reintentar con menos pasadas y un callout commit escribe el resumen y cierra el archivo. Un verbo fail final hace que la búsqueda no encuentre coincidencia y el anfitrión imprime el archivo.
     participant H as Anfitrión en C
     participant E as Motor PCRE2
-    participant K as Función de callout
+    participant K as Función de *callout*
     H->>E: pcre2_match, una vez
     E->>K: init: abre el archivo y escribe el encabezado
     loop para cada categoría en el sujeto
@@ -178,9 +178,9 @@ sequenceDiagram
     H->>H: imprime el archivo
 ```
 
-**Qué muestra:** el anfitrión en C no tiene bucle. Llama a `pcre2_match` una sola vez y el motor vuelve a llamar al anfitrión en cada callout. El nombre del callout es un código de operación. El valor de retorno es la decisión: `0` significa continuar y `1` significa hacer fallar esta rama.
+**Qué muestra:** el anfitrión en C no tiene bucle. Llama a `pcre2_match` una sola vez y el motor vuelve a llamar al anfitrión en cada *callout*. El nombre del *callout* es un código de operación. El valor de retorno es la decisión: `0` significa continuar y `1` significa hacer fallar esta rama.
 
-**Por qué importa este mecanismo:** la regla de parada es un callout que devuelve `1`, así que el cuantificador `*` termina por retroceso. `(*COMMIT)` hace que `commit` se ejecute exactamente una vez, y `(*FAIL)` hace que toda la coincidencia falle. Los callouts son llamadas síncronas del motor, no eventos en cola.
+**Por qué importa este mecanismo:** la regla de parada es un *callout* que devuelve `1`, así que el cuantificador `*` termina por retroceso. `(*COMMIT)` hace que `commit` se ejecute exactamente una vez, y `(*FAIL)` hace que toda la coincidencia falle. Los *callouts* son llamadas síncronas del motor, no eventos en cola.
 
 ### Flujo del programa de `regex-pcre2grep`
 
@@ -188,21 +188,21 @@ Desde [`regex-pcre2grep`](../../src/regex-pcre2grep/README.md) ([sección origin
 
 ```mermaid
 flowchart TD
-    accTitle: regex-pcre2grep: cada callout ejecuta sqlite3 y su código de salida es la decisión
+    accTitle: regex-pcre2grep: cada *callout* ejecuta sqlite3 y su código de salida es la decisión
     accDescr: Un diagrama de flujo. pcre2grep busca una coincidencia de un patrón en una cinta de una línea. Un callout de inicialización ejecuta sqlite3 para crear las tablas e iniciar una ejecución. Un cuantificador voraz repite una pasada. En cada pasada, un callout de compuerta inserta en una tabla un valor que indica si el total no pasa de 40, y la tabla tiene una restricción que exige que ese valor sea verdadero. Si lo es, sqlite3 termina con 0 y la pasada continúa. Si no lo es, la restricción falla, sqlite3 termina con un código distinto de cero y la rama se veta, así que el bucle termina. La alternancia de categorías coincide con el siguiente nombre de la cinta, y un callout de libro ejecuta sqlite3 para insertar e imprimir la fila. Después del bucle se ejecutan un verbo commit, un callout de resumen y el pulse opcional, y un verbo fail final hace que la coincidencia devuelva falso.
-    A["pcre2grep compara un patrón con una cinta de una línea"] --> B["Callout de inicialización: sqlite3 crea las tablas, inicia la ejecución e imprime el encabezado"]
+    A["pcre2grep compara un patrón con una cinta de una línea"] --> B["*Callout* de inicialización: sqlite3 crea las tablas, inicia la ejecución e imprime el encabezado"]
     B --> C["El cuantificador voraz inicia una pasada"]
-    C --> D["Callout de compuerta: sqlite3 inserta un total <= 40 en una columna con CHECK ok = 1"]
+    C --> D["*Callout* de compuerta: sqlite3 inserta un total <= 40 en una columna con CHECK ok = 1"]
     D --> E{{"Código de salida de sqlite3"}}
     E -->|"0: la fila se acepta"| F["La alternancia coincide con el siguiente nombre de categoría en la cinta"]
     F --> G["Llamada del libro: sqlite3 sortea las horas, inserta la fila y la imprime"]
     G --> C
     E -->|"distinto de cero: la restricción falló y la rama queda vetada"| H["El cuantificador se detiene, COMMIT prohíbe reintentar"]
-    H --> I["Callout de resumen y después el pulso si test -t 1 tiene éxito"]
+    H --> I["*Callout* de resumen y después el pulso si test -t 1 tiene éxito"]
     I --> J["FAIL: la coincidencia devuelve false después de todo el trabajo"]
 ```
 
-**Qué muestra:** una cadena de texto de callout que empieza con una ruta ejecuta un programa. El estado de salida 0 permite que la coincidencia continúe, y cualquier otro estado hace fallar esa rama. Así, cada decisión del programa es un estado de salida de `sqlite3`. Una violación de restricción (el total pasa de 40) es la regla de parada.
+**Qué muestra:** una cadena de texto de *callout* que empieza con una ruta ejecuta un programa. El estado de salida 0 permite que la coincidencia continúe, y cualquier otro estado hace fallar esa rama. Así, cada decisión del programa es un estado de salida de `sqlite3`. Una violación de restricción (el total pasa de 40) es la regla de parada.
 
 **Por qué importa este mecanismo:** `pcre2grep` no es un entorno de ejecución de un lenguaje, pero tiene un límite de proceso dentro del comparador. El motor le hace una pregunta a un programa externo y retrocede según la respuesta. Compara [`regex-pcre2`](../../src/regex-pcre2/README.md), donde la pregunta es una llamada a una función en el mismo proceso.
 

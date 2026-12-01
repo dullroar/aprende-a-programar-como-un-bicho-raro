@@ -234,85 +234,85 @@ Tres índices, todos construidos con los metadatos al comienzo del README de cad
 
 **A**
 
-- [`apl`](../src/apl/README.md): APL; idiomatic; [Operaciones sobre arreglos completos en lugar de pasos](informatica/09-casos-de-estudio-comparativos.md#operaciones-sobre-arreglos-completos-en-lugar-de-pasos)
-- [`apl-weird`](../src/apl-weird/README.md): APL; weird; [Flujo de control que se reescribe a sí mismo](informatica/09-casos-de-estudio-comparativos.md#flujo-de-control-que-se-reescribe-a-sí-mismo)
-- [`awk`](../src/awk/README.md): AWK; idiomatic; [La entrada de datos es el bucle](informatica/09-casos-de-estudio-comparativos.md#la-entrada-de-datos-es-el-bucle)
-- [`awk-weird`](../src/awk-weird/README.md): AWK; weird; [La entrada de datos es el bucle](informatica/09-casos-de-estudio-comparativos.md#la-entrada-de-datos-es-el-bucle)
+- [`apl`](../src/apl/README.md): APL; idiomático; [Operaciones sobre arreglos completos en lugar de pasos](informatica/09-casos-de-estudio-comparativos.md#operaciones-sobre-arreglos-completos-en-lugar-de-pasos)
+- [`apl-weird`](../src/apl-weird/README.md): APL; raro; [Flujo de control que se reescribe a sí mismo](informatica/09-casos-de-estudio-comparativos.md#flujo-de-control-que-se-reescribe-a-sí-mismo)
+- [`awk`](../src/awk/README.md): AWK; idiomático; [La entrada de datos es el bucle](informatica/09-casos-de-estudio-comparativos.md#la-entrada-de-datos-es-el-bucle)
+- [`awk-weird`](../src/awk-weird/README.md): AWK; raro; [La entrada de datos es el bucle](informatica/09-casos-de-estudio-comparativos.md#la-entrada-de-datos-es-el-bucle)
 
 **C**
 
-- [`cmake`](../src/cmake/README.md): CMake; weird; [Un bucle ordinario, usado en un lugar inusual](informatica/09-casos-de-estudio-comparativos.md#un-bucle-ordinario-usado-en-un-lugar-inusual)
-- [`cobol`](../src/cobol/README.md): COBOL; idiomatic; [Un bucle ordinario, usado en un lugar inusual](informatica/09-casos-de-estudio-comparativos.md#un-bucle-ordinario-usado-en-un-lugar-inusual)
-- [`cobol-weird`](../src/cobol-weird/README.md): COBOL; weird; [Flujo de control que se reescribe a sí mismo](informatica/09-casos-de-estudio-comparativos.md#flujo-de-control-que-se-reescribe-a-sí-mismo)
+- [`cmake`](../src/cmake/README.md): CMake; raro; [Un bucle ordinario, usado en un lugar inusual](informatica/09-casos-de-estudio-comparativos.md#un-bucle-ordinario-usado-en-un-lugar-inusual)
+- [`cobol`](../src/cobol/README.md): COBOL; idiomático; [Un bucle ordinario, usado en un lugar inusual](informatica/09-casos-de-estudio-comparativos.md#un-bucle-ordinario-usado-en-un-lugar-inusual)
+- [`cobol-weird`](../src/cobol-weird/README.md): COBOL; raro; [Flujo de control que se reescribe a sí mismo](informatica/09-casos-de-estudio-comparativos.md#flujo-de-control-que-se-reescribe-a-sí-mismo)
 
 **E**
 
-- [`ed-weird`](../src/ed-weird/README.md): ed, SQLite; weird; [Texto que se reescribe y se vuelve a leer](informatica/09-casos-de-estudio-comparativos.md#texto-que-se-reescribe-y-se-vuelve-a-leer)
-- [`ex-weird`](../src/ex-weird/README.md): Ex, SQLite; weird; [Flujo de control que se reescribe a sí mismo](informatica/09-casos-de-estudio-comparativos.md#flujo-de-control-que-se-reescribe-a-sí-mismo)
+- [`ed-weird`](../src/ed-weird/README.md): ed, SQLite; raro; [Texto que se reescribe y se vuelve a leer](informatica/09-casos-de-estudio-comparativos.md#texto-que-se-reescribe-y-se-vuelve-a-leer)
+- [`ex-weird`](../src/ex-weird/README.md): Ex, SQLite; raro; [Flujo de control que se reescribe a sí mismo](informatica/09-casos-de-estudio-comparativos.md#flujo-de-control-que-se-reescribe-a-sí-mismo)
 
 **F**
 
-- [`find-gnu`](../src/find-gnu/README.md): find, SQLite; weird; [Flujo de control que se reescribe a sí mismo](informatica/09-casos-de-estudio-comparativos.md#flujo-de-control-que-se-reescribe-a-sí-mismo)
-- [`find-posix`](../src/find-posix/README.md): find, SQLite; weird; [Flujo de control que se reescribe a sí mismo](informatica/09-casos-de-estudio-comparativos.md#flujo-de-control-que-se-reescribe-a-sí-mismo)
-- [`forth`](../src/forth/README.md): Forth; idiomatic; [Un bucle ordinario, usado en un lugar inusual](informatica/09-casos-de-estudio-comparativos.md#un-bucle-ordinario-usado-en-un-lugar-inusual)
-- [`forth-weird`](../src/forth-weird/README.md): Forth; weird; [Flujo de control que se reescribe a sí mismo](informatica/09-casos-de-estudio-comparativos.md#flujo-de-control-que-se-reescribe-a-sí-mismo)
+- [`find-gnu`](../src/find-gnu/README.md): find, SQLite; raro; [Flujo de control que se reescribe a sí mismo](informatica/09-casos-de-estudio-comparativos.md#flujo-de-control-que-se-reescribe-a-sí-mismo)
+- [`find-posix`](../src/find-posix/README.md): find, SQLite; raro; [Flujo de control que se reescribe a sí mismo](informatica/09-casos-de-estudio-comparativos.md#flujo-de-control-que-se-reescribe-a-sí-mismo)
+- [`forth`](../src/forth/README.md): Forth; idiomático; [Un bucle ordinario, usado en un lugar inusual](informatica/09-casos-de-estudio-comparativos.md#un-bucle-ordinario-usado-en-un-lugar-inusual)
+- [`forth-weird`](../src/forth-weird/README.md): Forth; raro; [Flujo de control que se reescribe a sí mismo](informatica/09-casos-de-estudio-comparativos.md#flujo-de-control-que-se-reescribe-a-sí-mismo)
 
 **G**
 
-- [`GoChallenge1`](../src/GoChallenge1/README.md): Go; port; [Un bucle ordinario, usado en un lugar inusual](informatica/09-casos-de-estudio-comparativos.md#un-bucle-ordinario-usado-en-un-lugar-inusual)
+- [`GoChallenge1`](../src/GoChallenge1/README.md): Go; adaptación; [Un bucle ordinario, usado en un lugar inusual](informatica/09-casos-de-estudio-comparativos.md#un-bucle-ordinario-usado-en-un-lugar-inusual)
 
 **H**
 
-- [`haskell`](../src/haskell/README.md): Haskell; idiomatic; [Una secuencia perezosa que alguien sigue pidiendo](informatica/09-casos-de-estudio-comparativos.md#una-secuencia-perezosa-que-alguien-sigue-pidiendo)
-- [`haskell-weird`](../src/haskell-weird/README.md): Haskell; weird; [Una secuencia perezosa que alguien sigue pidiendo](informatica/09-casos-de-estudio-comparativos.md#una-secuencia-perezosa-que-alguien-sigue-pidiendo)
+- [`haskell`](../src/haskell/README.md): Haskell; idiomático; [Una secuencia perezosa que alguien sigue pidiendo](informatica/09-casos-de-estudio-comparativos.md#una-secuencia-perezosa-que-alguien-sigue-pidiendo)
+- [`haskell-weird`](../src/haskell-weird/README.md): Haskell; raro; [Una secuencia perezosa que alguien sigue pidiendo](informatica/09-casos-de-estudio-comparativos.md#una-secuencia-perezosa-que-alguien-sigue-pidiendo)
 
 **J**
 
-- [`JavaChallenge1`](../src/JavaChallenge1/README.md): Java; port; [Un bucle ordinario, usado en un lugar inusual](informatica/09-casos-de-estudio-comparativos.md#un-bucle-ordinario-usado-en-un-lugar-inusual)
-- [`javascript`](../src/javascript/README.md): JavaScript, SQLite; port; [Un bucle ordinario, usado en un lugar inusual](informatica/09-casos-de-estudio-comparativos.md#un-bucle-ordinario-usado-en-un-lugar-inusual)
-- [`javascript-events`](../src/javascript-events/README.md): JavaScript, SQLite; weird; [Despacho y disparadores: la regla activa el siguiente paso](informatica/09-casos-de-estudio-comparativos.md#despacho-y-disparadores-la-regla-activa-el-siguiente-paso)
-- [`javascript-weird`](../src/javascript-weird/README.md): JavaScript, SQLite; weird; [Una secuencia perezosa que alguien sigue pidiendo](informatica/09-casos-de-estudio-comparativos.md#una-secuencia-perezosa-que-alguien-sigue-pidiendo)
+- [`JavaChallenge1`](../src/JavaChallenge1/README.md): Java; adaptación; [Un bucle ordinario, usado en un lugar inusual](informatica/09-casos-de-estudio-comparativos.md#un-bucle-ordinario-usado-en-un-lugar-inusual)
+- [`javascript`](../src/javascript/README.md): JavaScript, SQLite; adaptación; [Un bucle ordinario, usado en un lugar inusual](informatica/09-casos-de-estudio-comparativos.md#un-bucle-ordinario-usado-en-un-lugar-inusual)
+- [`javascript-events`](../src/javascript-events/README.md): JavaScript, SQLite; raro; [Despacho y disparadores: la regla activa el siguiente paso](informatica/09-casos-de-estudio-comparativos.md#despacho-y-disparadores-la-regla-activa-el-siguiente-paso)
+- [`javascript-weird`](../src/javascript-weird/README.md): JavaScript, SQLite; raro; [Una secuencia perezosa que alguien sigue pidiendo](informatica/09-casos-de-estudio-comparativos.md#una-secuencia-perezosa-que-alguien-sigue-pidiendo)
 
 **K**
 
-- [`KotlinChallenge1`](../src/KotlinChallenge1/README.md): Kotlin; port; [Una secuencia perezosa que alguien sigue pidiendo](informatica/09-casos-de-estudio-comparativos.md#una-secuencia-perezosa-que-alguien-sigue-pidiendo)
+- [`KotlinChallenge1`](../src/KotlinChallenge1/README.md): Kotlin; adaptación; [Una secuencia perezosa que alguien sigue pidiendo](informatica/09-casos-de-estudio-comparativos.md#una-secuencia-perezosa-que-alguien-sigue-pidiendo)
 
 **L**
 
-- [`LinqChallenge1`](../src/LinqChallenge1/README.md): C#, LINQ; weird; [Una secuencia perezosa que alguien sigue pidiendo](informatica/09-casos-de-estudio-comparativos.md#una-secuencia-perezosa-que-alguien-sigue-pidiendo)
-- [`LinqChallenge2`](../src/LinqChallenge2/README.md): C#, LINQ; weird; [Una secuencia perezosa que alguien sigue pidiendo](informatica/09-casos-de-estudio-comparativos.md#una-secuencia-perezosa-que-alguien-sigue-pidiendo)
-- [`lisp`](../src/lisp/README.md): Common Lisp; idiomatic; [Un bucle ordinario, usado en un lugar inusual](informatica/09-casos-de-estudio-comparativos.md#un-bucle-ordinario-usado-en-un-lugar-inusual)
-- [`lisp-weird`](../src/lisp-weird/README.md): Common Lisp; weird; [Despacho y disparadores: la regla activa el siguiente paso](informatica/09-casos-de-estudio-comparativos.md#despacho-y-disparadores-la-regla-activa-el-siguiente-paso)
+- [`LinqChallenge1`](../src/LinqChallenge1/README.md): C#, LINQ; raro; [Una secuencia perezosa que alguien sigue pidiendo](informatica/09-casos-de-estudio-comparativos.md#una-secuencia-perezosa-que-alguien-sigue-pidiendo)
+- [`LinqChallenge2`](../src/LinqChallenge2/README.md): C#, LINQ; raro; [Una secuencia perezosa que alguien sigue pidiendo](informatica/09-casos-de-estudio-comparativos.md#una-secuencia-perezosa-que-alguien-sigue-pidiendo)
+- [`lisp`](../src/lisp/README.md): Common Lisp; idiomático; [Un bucle ordinario, usado en un lugar inusual](informatica/09-casos-de-estudio-comparativos.md#un-bucle-ordinario-usado-en-un-lugar-inusual)
+- [`lisp-weird`](../src/lisp-weird/README.md): Common Lisp; raro; [Despacho y disparadores: la regla activa el siguiente paso](informatica/09-casos-de-estudio-comparativos.md#despacho-y-disparadores-la-regla-activa-el-siguiente-paso)
 
 **M**
 
-- [`m4`](../src/m4/README.md): m4; weird; [Texto que se reescribe y se vuelve a leer](informatica/09-casos-de-estudio-comparativos.md#texto-que-se-reescribe-y-se-vuelve-a-leer)
-- [`make-gnu`](../src/make-gnu/README.md): GNU Make; weird; [Texto que se reescribe y se vuelve a leer](informatica/09-casos-de-estudio-comparativos.md#texto-que-se-reescribe-y-se-vuelve-a-leer)
-- [`ModernChallenge1`](../src/ModernChallenge1/README.md): C#; weird; [Un bucle ordinario, usado en un lugar inusual](informatica/09-casos-de-estudio-comparativos.md#un-bucle-ordinario-usado-en-un-lugar-inusual)
+- [`m4`](../src/m4/README.md): m4; raro; [Texto que se reescribe y se vuelve a leer](informatica/09-casos-de-estudio-comparativos.md#texto-que-se-reescribe-y-se-vuelve-a-leer)
+- [`make-gnu`](../src/make-gnu/README.md): GNU Make; raro; [Texto que se reescribe y se vuelve a leer](informatica/09-casos-de-estudio-comparativos.md#texto-que-se-reescribe-y-se-vuelve-a-leer)
+- [`ModernChallenge1`](../src/ModernChallenge1/README.md): C#; raro; [Un bucle ordinario, usado en un lugar inusual](informatica/09-casos-de-estudio-comparativos.md#un-bucle-ordinario-usado-en-un-lugar-inusual)
 
 **P**
 
-- [`PythonChallenge1`](../src/PythonChallenge1/README.md): Python; port; [Una secuencia perezosa que alguien sigue pidiendo](informatica/09-casos-de-estudio-comparativos.md#una-secuencia-perezosa-que-alguien-sigue-pidiendo)
+- [`PythonChallenge1`](../src/PythonChallenge1/README.md): Python; adaptación; [Una secuencia perezosa que alguien sigue pidiendo](informatica/09-casos-de-estudio-comparativos.md#una-secuencia-perezosa-que-alguien-sigue-pidiendo)
 
 **R**
 
-- [`regex-dotnet`](../src/regex-dotnet/README.md): C#, Expresiones regulares; weird; [Búsqueda con regex que devuelve capturas](informatica/09-casos-de-estudio-comparativos.md#búsqueda-con-regex-que-devuelve-capturas)
-- [`regex-pcre2`](../src/regex-pcre2/README.md): C, PCRE2, Expresiones regulares; weird; [Búsqueda con regex, efectos secundarios y fallo deliberado](informatica/09-casos-de-estudio-comparativos.md#búsqueda-con-regex-efectos-secundarios-y-fallo-deliberado)
-- [`regex-pcre2grep`](../src/regex-pcre2grep/README.md): PCRE2, Expresiones regulares; weird; [Búsqueda con regex, efectos secundarios y fallo deliberado](informatica/09-casos-de-estudio-comparativos.md#búsqueda-con-regex-efectos-secundarios-y-fallo-deliberado)
-- [`regex-perl`](../src/regex-perl/README.md): Perl, Expresiones regulares; weird; [Búsqueda con regex, efectos secundarios y fallo deliberado](informatica/09-casos-de-estudio-comparativos.md#búsqueda-con-regex-efectos-secundarios-y-fallo-deliberado)
-- [`regex-sed`](../src/regex-sed/README.md): GNU sed, Expresiones regulares; weird; [Texto que se reescribe y se vuelve a leer](informatica/09-casos-de-estudio-comparativos.md#texto-que-se-reescribe-y-se-vuelve-a-leer)
-- [`RustChallenge1`](../src/RustChallenge1/README.md): Rust; port; [Una secuencia perezosa que alguien sigue pidiendo](informatica/09-casos-de-estudio-comparativos.md#una-secuencia-perezosa-que-alguien-sigue-pidiendo)
+- [`regex-dotnet`](../src/regex-dotnet/README.md): C#, Expresiones regulares; raro; [Búsqueda con regex que devuelve capturas](informatica/09-casos-de-estudio-comparativos.md#búsqueda-con-regex-que-devuelve-capturas)
+- [`regex-pcre2`](../src/regex-pcre2/README.md): C, PCRE2, Expresiones regulares; raro; [Búsqueda con regex, efectos secundarios y fallo deliberado](informatica/09-casos-de-estudio-comparativos.md#búsqueda-con-regex-efectos-secundarios-y-fallo-deliberado)
+- [`regex-pcre2grep`](../src/regex-pcre2grep/README.md): PCRE2, Expresiones regulares; raro; [Búsqueda con regex, efectos secundarios y fallo deliberado](informatica/09-casos-de-estudio-comparativos.md#búsqueda-con-regex-efectos-secundarios-y-fallo-deliberado)
+- [`regex-perl`](../src/regex-perl/README.md): Perl, Expresiones regulares; raro; [Búsqueda con regex, efectos secundarios y fallo deliberado](informatica/09-casos-de-estudio-comparativos.md#búsqueda-con-regex-efectos-secundarios-y-fallo-deliberado)
+- [`regex-sed`](../src/regex-sed/README.md): GNU sed, Expresiones regulares; raro; [Texto que se reescribe y se vuelve a leer](informatica/09-casos-de-estudio-comparativos.md#texto-que-se-reescribe-y-se-vuelve-a-leer)
+- [`RustChallenge1`](../src/RustChallenge1/README.md): Rust; adaptación; [Una secuencia perezosa que alguien sigue pidiendo](informatica/09-casos-de-estudio-comparativos.md#una-secuencia-perezosa-que-alguien-sigue-pidiendo)
 
 **T**
 
-- [`tar-gnu`](../src/tar-gnu/README.md): GNU tar, SQLite; idiomatic; [El orden del documento es el programa](informatica/09-casos-de-estudio-comparativos.md#el-orden-del-documento-es-el-programa)
-- [`tar-gnu-weird`](../src/tar-gnu-weird/README.md): GNU tar, SQLite; weird; [Despacho y disparadores: la regla activa el siguiente paso](informatica/09-casos-de-estudio-comparativos.md#despacho-y-disparadores-la-regla-activa-el-siguiente-paso)
-- [`tcl`](../src/tcl/README.md): Tcl; idiomatic; [Un bucle ordinario, usado en un lugar inusual](informatica/09-casos-de-estudio-comparativos.md#un-bucle-ordinario-usado-en-un-lugar-inusual)
-- [`tcl-weird`](../src/tcl-weird/README.md): Tcl, SQLite; weird; [Despacho y disparadores: la regla activa el siguiente paso](informatica/09-casos-de-estudio-comparativos.md#despacho-y-disparadores-la-regla-activa-el-siguiente-paso)
+- [`tar-gnu`](../src/tar-gnu/README.md): GNU tar, SQLite; idiomático; [El orden del documento es el programa](informatica/09-casos-de-estudio-comparativos.md#el-orden-del-documento-es-el-programa)
+- [`tar-gnu-weird`](../src/tar-gnu-weird/README.md): GNU tar, SQLite; raro; [Despacho y disparadores: la regla activa el siguiente paso](informatica/09-casos-de-estudio-comparativos.md#despacho-y-disparadores-la-regla-activa-el-siguiente-paso)
+- [`tcl`](../src/tcl/README.md): Tcl; idiomático; [Un bucle ordinario, usado en un lugar inusual](informatica/09-casos-de-estudio-comparativos.md#un-bucle-ordinario-usado-en-un-lugar-inusual)
+- [`tcl-weird`](../src/tcl-weird/README.md): Tcl, SQLite; raro; [Despacho y disparadores: la regla activa el siguiente paso](informatica/09-casos-de-estudio-comparativos.md#despacho-y-disparadores-la-regla-activa-el-siguiente-paso)
 
 **X**
 
-- [`xaml`](../src/xaml/README.md): XAML, C#; weird; [El orden del documento es el programa](informatica/09-casos-de-estudio-comparativos.md#el-orden-del-documento-es-el-programa)
+- [`xaml`](../src/xaml/README.md): XAML, C#; raro; [El orden del documento es el programa](informatica/09-casos-de-estudio-comparativos.md#el-orden-del-documento-es-el-programa)
 
 </div>
 

@@ -1,6 +1,6 @@
 ---
 id: v02-cold-read-fixes
-status: pending
+status: done
 depends_on: [v01-cold-read]
 touches:
   - "**"
@@ -21,9 +21,9 @@ touches:
 lane: none
 gate: test -s plans/v4-es-2/records/v02-fixes.md && grep -q '^open-high: 0$' plans/v4-es-2/records/v02-fixes.md && grep -q '^hashes-equal: yes$' plans/v4-es-2/records/v02-fixes.md && python3 -I tools/edition_checks.py && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: claude sonnet
+claimed_at: "2026-12-01T16:31:01Z"
+evidence: gate passed 2026-12-01 (driver-verified)
 ---
 # Fix the accepted findings of the cold read and rebuild
 
@@ -82,4 +82,4 @@ This step is large. Work in this order: the high findings, the medium findings o
 
 ## Resume notes
 
-(none)
+The step is done. The 12 findings that stay `left` and the items for the native reader are in `plans/v4-es-2/records/v02-fixes.md`. The step b02 (third page check) must look again at: the diagram label "Crear thunks (diferidos)", the callout and thunk glosses, and the guide page that quotes `regex-pcre2`.

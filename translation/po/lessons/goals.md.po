@@ -60,7 +60,7 @@ msgstr "Tres hábitos que puedes llevarte de ahí:"
 #: lessons/goals.md:66
 msgctxt "s-202b8d2ecfe2-0010"
 msgid "**Ask where the work is allowed to happen.** The rule was one statement, so the loop's clauses, a LINQ pipeline, a parser, an iterator and a regex engine's backtracking all became places for work. Which parts of your usual stack are \"just the way it's done\" and which are actually required?"
-msgstr "**Pregunta dónde se permite que ocurra el trabajo.** La regla era una sola sentencia, así que las cláusulas del bucle, una canalización LINQ, un analizador sintáctico, un iterador y el retroceso de un motor de expresiones regulares se convirtieron en lugares donde hacer el trabajo. ¿Qué partes de tu pila habitual son \"así se hace y punto\" y cuáles son realmente obligatorias?"
+msgstr "**Pregunta dónde se permite que ocurra el trabajo.** La regla era una sola sentencia, así que las cláusulas del bucle, una canalización LINQ, un analizador sintáctico, un iterador y el retroceso de un motor de expresiones regulares se convirtieron en lugares donde hacer el trabajo. ¿Qué partes de tu pila de herramientas habitual son \"así se hace y punto\" y cuáles son realmente obligatorias?"
 
 #: lessons/goals.md:67
 msgctxt "s-d830db2cbdbf-0011"
@@ -125,7 +125,7 @@ msgstr "⟦SEP_0001⟧ Common Lisp ⟦SEP_0002⟧ El lector, las macros y el sis
 #: lessons/goals.md:84
 msgctxt "s-fbf2081a0f15-0023"
 msgid "⟦SEP_0001⟧ Forth ⟦SEP_0002⟧ Tiny, total control: you can reach the interpreter's own parse position ⟦SEP_0003⟧ No guard rails: stack effects are by convention only ⟦SEP_0004⟧"
-msgstr "⟦SEP_0001⟧ Forth ⟦SEP_0002⟧ Minúsculo y con control total: puedes acceder a la posición de análisis del propio intérprete ⟦SEP_0003⟧ Sin barandillas de protección: los efectos sobre la pila existen solo por convención ⟦SEP_0004⟧"
+msgstr "⟦SEP_0001⟧ Forth ⟦SEP_0002⟧ Minúsculo y con control total: puedes acceder a la posición de análisis del propio intérprete ⟦SEP_0003⟧ Sin red de seguridad: los efectos sobre la pila existen solo por convención ⟦SEP_0004⟧"
 
 #: lessons/goals.md:85
 msgctxt "s-af2d90c79c76-0024"
@@ -140,12 +140,12 @@ msgstr "⟦SEP_0001⟧ Haskell ⟦SEP_0002⟧ La evaluación perezosa convierte 
 #: lessons/goals.md:87
 msgctxt "s-7efa4aaf6bdd-0026"
 msgid "⟦SEP_0001⟧ m4 ⟦SEP_0002⟧ Quoting gives lazy evaluation in a language with nothing else; ideal for generating text ⟦SEP_0003⟧ Everything is global text: no scope, no types and one missing bracket is infinite recursion ⟦SEP_0004⟧"
-msgstr "⟦SEP_0001⟧ m4 ⟦SEP_0002⟧ Las comillas dan evaluación perezosa en un lenguaje que no tiene nada más; son ideales para generar texto ⟦SEP_0003⟧ Todo es texto global: no hay ámbito ni tipos, y un solo paréntesis que falte causa recursión infinita ⟦SEP_0004⟧"
+msgstr "⟦SEP_0001⟧ m4 ⟦SEP_0002⟧ Las comillas dan evaluación perezosa en un lenguaje que no tiene nada más; son ideales para generar texto ⟦SEP_0003⟧ Todo es texto global: no hay ámbito ni tipos, y un solo corchete de cita que falte causa recursión infinita ⟦SEP_0004⟧"
 
 #: lessons/goals.md:88
 msgctxt "s-5fe04a8e9019-0027"
 msgid "⟦SEP_0001⟧ Regex engines ⟦SEP_0002⟧ Backtracking is a general search; callouts and code blocks make it a program ⟦SEP_0003⟧ Performance cliffs; engine differences; failure discards captures (in .NET) ⟦SEP_0004⟧"
-msgstr "⟦SEP_0001⟧ Motores de expresiones regulares ⟦SEP_0002⟧ El retroceso es una búsqueda general; los callouts y los bloques de código lo convierten en un programa ⟦SEP_0003⟧ Precipicios de rendimiento; diferencias entre motores; el fallo descarta las capturas (en .NET) ⟦SEP_0004⟧"
+msgstr "⟦SEP_0001⟧ Motores de expresiones regulares ⟦SEP_0002⟧ El retroceso es una búsqueda general; los *callouts* (llamadas de salida) y los bloques de código lo convierten en un programa ⟦SEP_0003⟧ Precipicios de rendimiento; diferencias entre motores; el fallo descarta las capturas (en .NET) ⟦SEP_0004⟧"
 
 #: lessons/goals.md:89
 msgctxt "s-131fead3b057-0028"

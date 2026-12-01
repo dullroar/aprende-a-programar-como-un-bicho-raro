@@ -6,7 +6,7 @@ Para una lectura avanzada con trazas y experimentos, consulta la [guía de estud
 
 Si un lenguaje no tiene variables o si no se te permite usarlas, ¿dónde puede guardar un programa lo que recuerda? Este capítulo reúne las respuestas. Una pila de marcas. Una línea de texto que las sustituciones reescriben. Qué archivos existen en el disco. Las capturas que deja una expresión regular. El texto fuente de las funciones. Una tabla temporal de procedimientos. La profundidad de recursión de un disparador. Un montón de caracteres `x`.
 
-Ninguno de estos mecanismos parece un "estado" como lo parece una variable, pero todos lo son. En los conceptos que siguen verás dónde puede esconderse: en la pila de llamadas, en la pila como estructura de datos, en el ámbito y en la vinculación. También en las clausuras (*closure*, una función junto con su entorno), en el código como datos, en la reflexión, en los grafos de dependencias y en los disparadores de bases de datos. También en la serialización: cómo escribir un programa o un estado como bytes y qué hace falta para volver a leerlo y ejecutarlo. El primer concepto es el propio estado. La lección es un hábito: para cada programa, pregunta *¿dónde vive?* Encontrarás una tabla con las respuestas de las entradas en [Por objetivo](../objetivos.md).
+Ninguno de estos mecanismos parece un "estado" como lo parece una variable, pero todos lo son. En los conceptos que siguen verás dónde puede esconderse: en la pila de llamadas, en la pila como estructura de datos, en el ámbito y en el enlace de nombres. También en las clausuras (*closure*, una función junto con su entorno), en el código como datos, en la reflexión, en los grafos de dependencias y en los disparadores de bases de datos. También en la serialización: cómo escribir un programa o un estado como bytes y qué hace falta para volver a leerlo y ejecutarlo. El primer concepto es el propio estado. La lección es un hábito: para cada programa, pregunta *¿dónde vive?* Encontrarás una tabla con las respuestas de las entradas en [Por objetivo](../objetivos.md).
 
 **Al terminar este capítulo, podrás:**
 
@@ -46,7 +46,7 @@ El estado es todo lo que un programa recuerda entre un paso y otro. Sin él, no 
 | [`m4`](../../src/m4/README.md) | m4 | demuestra | Que un procesador de macros es un lenguaje de programación: no tiene sentencia de bucle ni variable, solo texto que se analiza de nuevo. |
 | [`make-gnu`](../../src/make-gnu/README.md) | GNU Make | demuestra | Que GNU Make puede hacer aritmética y bucles con su propia sintaxis, sin un intérprete de comandos para ninguno de los dos. Un intérprete de comandos es el programa que recibe y ejecuta los comandos que escribes. |
 | [`regex-dotnet`](../../src/regex-dotnet/README.md) | C#, Expresiones regulares | demuestra | Que una expresión regular puede usar una pila para contar. |
-| [`regex-pcre2`](../../src/regex-pcre2/README.md) | C, PCRE2, Expresiones regulares | demuestra | Que los callouts de regex pueden servir como un conjunto diminuto de instrucciones. |
+| [`regex-pcre2`](../../src/regex-pcre2/README.md) | C, PCRE2, Expresiones regulares | demuestra | Que los *callouts* (llamadas de salida) de regex pueden servir como un conjunto diminuto de instrucciones. |
 | [`regex-perl`](../../src/regex-perl/README.md) | Perl, Expresiones regulares | demuestra | Que Perl puede ejecutar código durante una coincidencia de una expresión regular. |
 | [`regex-sed`](../../src/regex-sed/README.md) | GNU sed, Expresiones regulares | demuestra | Que un programa puede ser una línea de texto que las sustituciones reescriben hasta que ninguna se aplique: un algoritmo de Markov, con una expresión regular de retroceso catastrófico como reloj. |
 | [`tar-gnu-weird`](../../src/tar-gnu-weird/README.md) | GNU tar, SQLite | demuestra | Que la disposición física de un archivo puede marcar el ritmo de un programa: los puntos de control de tar son un reloj y cada pulso hace avanzar un paso a una máquina de estados. |
@@ -182,7 +182,7 @@ La búsqueda de un nombre empieza en el ámbito más interno y sigue hacia afuer
 Una **clausura** (*closure*) es una función junto con las variables que tenía a su alrededor al crearse. Esas variables son su **entorno léxico**: los nombres que estaban en el ámbito donde se escribió la función. La función las mantiene vivas después de que termina el código que las creó. Por eso una función puede recordar un conteo, un total o una semilla entre llamadas y nada más puede acceder a esos datos.
 
 ```js
-const counter = () => { let n = 0; return () => ++n; };   // `n` sigue vivo dentro de la función devuelta
+const counter = () => { let n = 0; return () => ++n; };   // n sigue vivo dentro de la función devuelta
 const next = counter(); next(); next();                   // 1, then 2
 ```
 
@@ -290,7 +290,7 @@ flowchart LR
     class cat changed
 ```
 
-Aquí cada flecha va de una entrada de datos al elemento que se construye a partir de ella. Así los cambios viajan por las flechas. (Algunos libros dibujan la flecha al revés, de un elemento al que necesita. Los hechos son los mismos). Solo cambió `categories`, así que solo hay que rehacer lo que depende de ese nodo. `raw cards` conserva su resultado anterior. El grafo dice qué se *debe* recalcular, pero no cuándo llegan los valores. Para eso, consulta [Programación por flujo de datos](04-evaluacion-y-demanda.md#programación-por-flujo-de-datos).
+Aquí cada flecha va de una entrada de datos al elemento que se construye a partir de ella. Así los cambios viajan por las flechas. (Algunos libros dibujan la flecha al revés, de un elemento al que necesita. Los hechos son los mismos). Solo cambió `categories` (categorías), así que solo hay que rehacer lo que depende de ese nodo. `raw cards` (tarjetas sin procesar) conserva su resultado anterior. El grafo dice qué se *debe* recalcular, pero no cuándo llegan los valores. Para eso, consulta [Programación por flujo de datos](04-evaluacion-y-demanda.md#programación-por-flujo-de-datos).
 
 - **Úsalo cuando:** el problema tenga la forma "A debe ir antes de B".
 - **Evítalo cuando:** las dependencias formen un ciclo o el grafo deje algunas implícitas. Una dependencia oculta da resultados incorrectos en las compilaciones incrementales.

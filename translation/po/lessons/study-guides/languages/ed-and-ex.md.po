@@ -47,7 +47,7 @@ msgstr ""
 #: lessons/study-guides/languages/ed-and-ex.md:16
 msgctxt "s-e90e857f583d-0005"
 msgid "**Scope limits.** You need to read basic ⟦CODE_0001⟧ commands: ⟦CODE_0002⟧, ⟦CODE_0003⟧, ⟦CODE_0004⟧, ⟦CODE_0005⟧, ⟦CODE_0006⟧, ⟦CODE_0007⟧, ⟦CODE_0008⟧. The guide does not teach every Ex command, the SQL or Vim. It uses POSIX ⟦CODE_0009⟧ and ⟦CODE_0010⟧ as shipped in the sandbox (nvi for Ex; Vim in Ex mode works with different flags). The book's page is [ed and Ex](⟦DEST_0011⟧). For ideas, see [Computation versus orchestration](⟦DEST_0012⟧), [Capability and authority](⟦DEST_0013⟧) and [Representing state](⟦DEST_0014⟧)."
-msgstr "**Límites del alcance.** Necesitas leer comandos básicos de ⟦CODE_0001⟧: ⟦CODE_0002⟧, ⟦CODE_0003⟧, ⟦CODE_0004⟧, ⟦CODE_0005⟧, ⟦CODE_0006⟧, ⟦CODE_0007⟧, ⟦CODE_0008⟧. La guía no enseña todos los comandos de Ex, ni el SQL ni Vim. Usa ⟦CODE_0009⟧ y ⟦CODE_0010⟧ de POSIX tal como se entregan en el entorno aislado (*sandbox*). Ese entorno limita el acceso al sistema anfitrión. Para Ex se usa nvi (Vim en modo Ex funciona con otras banderas). La página del libro es [ed y Ex](⟦DEST_0011⟧). Para las ideas, consulta [Cómputo frente a orquestación](⟦DEST_0012⟧), [Capacidad y autoridad](⟦DEST_0013⟧) y [Representar el estado](⟦DEST_0014⟧)."
+msgstr "**Límites del alcance.** Necesitas leer comandos básicos de ⟦CODE_0001⟧: ⟦CODE_0002⟧, ⟦CODE_0003⟧, ⟦CODE_0004⟧, ⟦CODE_0005⟧, ⟦CODE_0006⟧, ⟦CODE_0007⟧, ⟦CODE_0008⟧. La guía no enseña todos los comandos de Ex, ni el SQL ni Vim. Usa ⟦CODE_0009⟧ y ⟦CODE_0010⟧ de POSIX tal como se entregan en el entorno aislado (*sandbox*). Ese entorno limita el acceso al sistema anfitrión. Para Ex se usa nvi (Vim en modo Ex funciona con otras banderas). La página del libro es [ed y Ex](⟦DEST_0011⟧). Para las ideas, consulta [Cálculo frente a orquestación](⟦DEST_0012⟧), [Capacidad y autoridad](⟦DEST_0013⟧) y [Cómo representar el estado](⟦DEST_0014⟧)."
 
 #: lessons/study-guides/languages/ed-and-ex.md:18
 msgctxt "s-d5bfdd7d989d-0006"
@@ -62,7 +62,7 @@ msgstr "**Modelo de seguridad.** Cada entrada escribe datos ficticios marcados c
 #: lessons/study-guides/languages/ed-and-ex.md:27
 msgctxt "s-bc874dbd3bba-0008"
 msgid "Edit only copies ([Running things safely](⟦DEST_0001⟧)). Both launchers accept ⟦CODE_0002⟧: five digits, each card's hours being 10 plus its digit. Use ⟦CODE_0003⟧ for hours 15, 19, 12, 10, 10."
-msgstr "Edita solo copias ([Ejecutar cosas de forma segura](⟦DEST_0001⟧)). Ambos lanzadores aceptan ⟦CODE_0002⟧: cinco dígitos, y las horas de cada tarjeta son 10 más su dígito. Usa ⟦CODE_0003⟧ para las horas 15, 19, 12, 10, 10."
+msgstr "Edita solo copias ([Ejecutar con seguridad](⟦DEST_0001⟧)). Ambos lanzadores aceptan ⟦CODE_0002⟧: cinco dígitos, y las horas de cada tarjeta son 10 más su dígito. Usa ⟦CODE_0003⟧ para las horas 15, 19, 12, 10, 10."
 
 #: lessons/study-guides/languages/ed-and-ex.md:29
 msgctxt "s-7c6471d2ef84-0009"
@@ -127,7 +127,7 @@ msgstr "La máquina que hay que identificar"
 #: lessons/study-guides/languages/ed-and-ex.md:49
 msgctxt "s-8b5ecc27f451-0021"
 msgid "The launcher draws five digits, loads the editor and afterwards stores the rows in SQLite. It is orchestration, not computing: \"every card, total and stop decision is made by ed\" (or Ex). See [Computation versus orchestration](⟦DEST_0001⟧)."
-msgstr "El lanzador sortea cinco dígitos, carga el editor y después guarda las filas en SQLite. Es orquestación, no cómputo: \"ed toma cada decisión sobre las tarjetas, el total y la parada\" (o Ex). Consulta [Cómputo frente a orquestación](⟦DEST_0001⟧)."
+msgstr "El lanzador sortea cinco dígitos, carga el editor y después guarda las filas en SQLite. Es orquestación, no cómputo: \"ed toma cada decisión sobre las tarjetas, el total y la parada\" (o Ex). Consulta [Cálculo frente a orquestación](⟦DEST_0001⟧)."
 
 #: lessons/study-guides/languages/ed-and-ex.md:51
 msgctxt "s-133352fe0b5f-0022"
@@ -655,4 +655,4 @@ msgstr "[Algoritmo de Markov](⟦DEST_0001⟧) (Wikipedia, en inglés): el model
 #: lessons/study-guides/languages/ed-and-ex.md:236
 msgctxt "s-3f0e7c450718-0125"
 msgid "[Computation versus orchestration](⟦DEST_0001⟧) (this book): where the line between editor and launcher falls."
-msgstr "[Cómputo frente a orquestación](⟦DEST_0001⟧) (este libro): dónde cae la línea entre el editor y el lanzador."
+msgstr "[Cálculo frente a orquestación](⟦DEST_0001⟧) (este libro): dónde cae la línea entre el editor y el lanzador."

@@ -25,7 +25,7 @@ sandbox/container/run-image.sh src/javascript-weird
 sandbox/container/run-image.sh src/javascript-events
 ```
 
-Edita solo copias ([Ejecutar cosas de forma segura](../../exercises.md#ejecutar-con-seguridad)). Las tres entradas aceptan `SEED` (un entero) para repetir una ejecución y `NOW=YYYY-MM-DD` para fijar la fecha. Esta guía usa `SEED=1105`, que da las horas 15, 19 y 12 en las tres.
+Edita solo copias ([Ejecutar con seguridad](../../exercises.md#ejecutar-con-seguridad)). Las tres entradas aceptan `SEED` (un entero) para repetir una ejecución y `NOW=YYYY-MM-DD` para fijar la fecha. Esta guía usa `SEED=1105`, que da las horas 15, 19 y 12 en las tres.
 
 **Regla de predicción.** Antes de cada ejecución, anota el orden en que ocurren las cosas. En esta familia, el *orden* es toda la lección.
 
@@ -123,7 +123,7 @@ sequenceDiagram
         alt el total es 40 o menos
             E->>Q: setImmediate: generar después
         else el total pasa de 40
-            E->>D: finished, nested: COMMIT, close
+            E->>D: finished, anidado: COMMIT, cierre
         end
     end
 ```

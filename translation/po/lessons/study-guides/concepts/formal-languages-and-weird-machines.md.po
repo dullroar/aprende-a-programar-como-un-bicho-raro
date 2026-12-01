@@ -37,7 +37,7 @@ msgid ""
 "5. Say what each machine cannot do, with evidence: the old four-name ceiling, the missing counted repetition, the failed .NET ⟦CODE_0001⟧ that exposes nothing.\n"
 "6. Label claims as guaranteed, implementation-permitted or accidentally exploited."
 msgstr ""
-"Ubicar una notación en la jerarquía de Chomsky. Decir qué poder extra convierte un buscador en una computadora: una pila, un contador, bloques de código, callouts, un bucle de reescritura o un reinicio.\n"
+"Ubicar una notación en la jerarquía de Chomsky. Decir qué poder extra convierte un buscador en una computadora: una pila, un contador, bloques de código, *callouts* (llamadas de salida), un bucle de reescritura o un reinicio.\n"
 "2. Explicar por qué una coincidencia de una expresión regular siempre termina y un bucle de sustituciones puede no terminar. Explicar por qué eso importa para lo que pueden afirmar las entradas.\n"
 "3. Describir el *sustrato* de cada entrada: cuál es su alfabeto, cuáles son sus reglas y qué hace de memoria.\n"
 "4. Explicar \"máquina rara\" (*weird machine*) y \"seguridad basada en teoría de lenguajes\" con un ejemplo de las entradas. Decir qué debería hacer quien defiende.\n"
@@ -57,7 +57,7 @@ msgstr "Antes de empezar"
 #: lessons/study-guides/concepts/formal-languages-and-weird-machines.md:20
 msgctxt "s-6726a7a6cc18-0007"
 msgid "**Safety model.** The cards are fictional **⟦DNT_0001⟧** data. Here a notation can cause effects through Perl in a pattern, C in a callout, Tcl read from a table or .NET methods invoked by XAML. Read the source first and run it in the sandbox first, for example ⟦CODE_0002⟧. Work on copies, and run any sed or regex experiment in a scratch folder ([Running things safely](⟦DEST_0003⟧))."
-msgstr "**Modelo de seguridad.** Las tarjetas son datos ficticios marcados con **⟦DNT_0001⟧**. Aquí una notación puede causar efectos mediante Perl en un patrón, C en un callout, Tcl leído de una tabla o métodos de .NET invocados por XAML. Lee primero el código fuente y ejecútalo antes en un entorno aislado (*sandbox*) que limita el acceso al sistema anfitrión, por ejemplo ⟦CODE_0002⟧. Trabaja con copias y ejecuta cualquier experimento con sed o con una expresión regular en una carpeta temporal ([Ejecutar cosas con seguridad](⟦DEST_0003⟧))."
+msgstr "**Modelo de seguridad.** Las tarjetas son datos ficticios marcados con **⟦DNT_0001⟧**. Aquí una notación puede causar efectos mediante Perl en un patrón, C en un *callout*, Tcl leído de una tabla o métodos de .NET invocados por XAML. Lee primero el código fuente y ejecútalo antes en un entorno aislado (*sandbox*) que limita el acceso al sistema anfitrión, por ejemplo ⟦CODE_0002⟧. Trabaja con copias y ejecuta cualquier experimento con sed o con una expresión regular en una carpeta temporal ([Ejecutar con seguridad](⟦DEST_0003⟧))."
 
 #: lessons/study-guides/concepts/formal-languages-and-weird-machines.md:22
 msgctxt "s-54ffc0fd6c0a-0008"
@@ -147,7 +147,7 @@ msgstr "**Qué lo detiene.** Un patrón que falla (⟦CODE_0001⟧) o que deja d
 #: lessons/study-guides/concepts/formal-languages-and-weird-machines.md:52
 msgctxt "s-2a25ca148ce8-0025"
 msgid "**What commits.** The .NET pattern must return a successful match for its host to get card captures for the TSV. The PCRE2 callouts write the TSV during the match, and the Perl code blocks write to SQLite. Those effects survive a failed final match."
-msgstr "**Qué confirma.** El patrón de .NET debe devolver una coincidencia exitosa para que su anfitrión obtenga las capturas de las tarjetas para el TSV. Los callouts de PCRE2 escriben el TSV durante la coincidencia y los bloques de código de Perl escriben en SQLite. Esos efectos sobreviven a una coincidencia final fallida."
+msgstr "**Qué confirma.** El patrón de .NET debe devolver una coincidencia exitosa para que su anfitrión obtenga las capturas de las tarjetas para el TSV. Los *callouts* de PCRE2 escriben el TSV durante la coincidencia y los bloques de código de Perl escriben en SQLite. Esos efectos sobreviven a una coincidencia final fallida."
 
 #: lessons/study-guides/concepts/formal-languages-and-weird-machines.md:54
 msgctxt "s-67a72cdadc6f-0026"
@@ -172,7 +172,7 @@ msgstr "⟦SEP_0006⟧ Regex de .NET ⟦SEP_0007⟧ 7 fichas restantes en la pil
 #: lessons/study-guides/concepts/formal-languages-and-weird-machines.md:61
 msgctxt "s-05b9552c508b-0030"
 msgid "⟦SEP_0006⟧ PCRE2 callouts ⟦SEP_0007⟧ ⟦CODE_0001⟧ in a C struct ⟦SEP_0008⟧ the ⟦CODE_0002⟧ callout returns 1 for ⟦CODE_0003⟧ ⟦SEP_0009⟧ ⟦CODE_0004⟧, then ⟦CODE_0005⟧: the match returns \"no match\" after all the work ⟦SEP_0010⟧"
-msgstr "⟦SEP_0006⟧ Callouts de PCRE2 ⟦SEP_0007⟧ ⟦CODE_0001⟧ en una estructura de C ⟦SEP_0008⟧ el callout ⟦CODE_0002⟧ devuelve 1 para ⟦CODE_0003⟧ ⟦SEP_0009⟧ ⟦CODE_0004⟧ y luego ⟦CODE_0005⟧: la coincidencia devuelve \"sin coincidencia\" después de todo el trabajo ⟦SEP_0010⟧"
+msgstr "⟦SEP_0006⟧ *Callouts* de PCRE2 ⟦SEP_0007⟧ ⟦CODE_0001⟧ en una estructura de C ⟦SEP_0008⟧ el *callout* ⟦CODE_0002⟧ devuelve 1 para ⟦CODE_0003⟧ ⟦SEP_0009⟧ ⟦CODE_0004⟧ y luego ⟦CODE_0005⟧: la coincidencia devuelve \"sin coincidencia\" después de todo el trabajo ⟦SEP_0010⟧"
 
 #: lessons/study-guides/concepts/formal-languages-and-weird-machines.md:62
 msgctxt "s-ba723eff821e-0031"
@@ -232,7 +232,7 @@ msgstr "⟦SEP_0003⟧ **⟦DNT_0001⟧** ⟦SEP_0004⟧ Los diagnósticos propi
 #: lessons/study-guides/concepts/formal-languages-and-weird-machines.md:79
 msgctxt "s-5dd2072bc9fa-0042"
 msgid "⟦SEP_0005⟧ **Portability** ⟦SEP_0006⟧ A standard notation ⟦SEP_0007⟧ An engine's extension: PCRE2 callouts, Perl ⟦CODE_0001⟧, GNU sed's ⟦CODE_0002⟧ and ⟦CODE_0003⟧ intervals, gawk's ⟦CODE_0004⟧ ⟦SEP_0008⟧"
-msgstr "⟦SEP_0005⟧ **Portabilidad** ⟦SEP_0006⟧ Una notación estándar ⟦SEP_0007⟧ Una extensión de un motor: los callouts de PCRE2, el ⟦CODE_0001⟧ de Perl, los intervalos ⟦CODE_0002⟧ y ⟦CODE_0003⟧ de GNU sed, el ⟦CODE_0004⟧ de gawk ⟦SEP_0008⟧"
+msgstr "⟦SEP_0005⟧ **Portabilidad** ⟦SEP_0006⟧ Una notación estándar ⟦SEP_0007⟧ Una extensión de un motor: los *callouts* de PCRE2, el ⟦CODE_0001⟧ de Perl, los intervalos ⟦CODE_0002⟧ y ⟦CODE_0003⟧ de GNU sed, el ⟦CODE_0004⟧ de gawk ⟦SEP_0008⟧"
 
 #: lessons/study-guides/concepts/formal-languages-and-weird-machines.md:80
 msgctxt "s-0fd1a5bcd22d-0043"
@@ -307,12 +307,12 @@ msgstr "⟦SEP_0002⟧ Un ⟦CODE_0001⟧ fallido de .NET no expone capturas ⟦
 #: lessons/study-guides/concepts/formal-languages-and-weird-machines.md:101
 msgctxt "s-a0c4cdc0c2cc-0057"
 msgid "⟦SEP_0001⟧ PCRE2 callouts call host code, and a positive return fails the path ⟦SEP_0002⟧ **guaranteed** ⟦SEP_0003⟧ Documented API. ⟦SEP_0004⟧"
-msgstr "⟦SEP_0001⟧ Los callouts de PCRE2 llaman al código del anfitrión, y un valor de retorno positivo hace fallar el camino ⟦SEP_0002⟧ **garantizado** ⟦SEP_0003⟧ API documentada. ⟦SEP_0004⟧"
+msgstr "⟦SEP_0001⟧ Los *callouts* de PCRE2 llaman al código del anfitrión, y un valor de retorno positivo hace fallar el camino ⟦SEP_0002⟧ **garantizado** ⟦SEP_0003⟧ API documentada. ⟦SEP_0004⟧"
 
 #: lessons/study-guides/concepts/formal-languages-and-weird-machines.md:102
 msgctxt "s-503abdf8c13a-0058"
 msgid "⟦SEP_0001⟧ Callouts are only visited if the optimizer does not skip them ⟦SEP_0002⟧ **implementation-permitted** ⟦SEP_0003⟧ The entry sets flags and avoids the JIT; it did not test what the optimizer would elide without them. ⟦SEP_0004⟧"
-msgstr "⟦SEP_0001⟧ Los callouts solo se visitan si el optimizador no los omite ⟦SEP_0002⟧ **permitido por la implementación** ⟦SEP_0003⟧ La entrada fija banderas y evita el JIT; no probó qué omitiría el optimizador sin ellas. ⟦SEP_0004⟧"
+msgstr "⟦SEP_0001⟧ Los *callouts* solo se visitan si el optimizador no los omite ⟦SEP_0002⟧ **permitido por la implementación** ⟦SEP_0003⟧ La entrada fija banderas y evita el JIT; no probó qué omitiría el optimizador sin ellas. ⟦SEP_0004⟧"
 
 #: lessons/study-guides/concepts/formal-languages-and-weird-machines.md:103
 msgctxt "s-c62233f98889-0059"
@@ -418,7 +418,7 @@ msgid ""
 "4. **Evidence.** A reviewer says, \"The .NET pattern itself cannot write a row.\" Design a test that could fail. *(Check that ⟦CODE_0009⟧ has exactly one ⟦CODE_0010⟧, no ⟦CODE_0011⟧ or ⟦CODE_0012⟧ and that every file write is in host code after the match, which the entry's ⟦CODE_0013⟧ does. The negative control is a copy with a ⟦CODE_0014⟧, which the check must reject.)*"
 msgstr ""
 "**Traza.** En la entrada de .NET los sorteos son 15, 19, 12 y 17. Indica las fichas del presupuesto que quedan tras cada pasada y di qué pasada termina el bucle. *(26, luego 7 y luego 0. Después de la tercera pasada ⟦CODE_0001⟧ está vacía, así que la pasada siguiente toma ⟦CODE_0002⟧ y el bucle termina. El cuarto sorteo se ignora.)*\n"
-"2. **Explica.** ¿Por qué el patrón de PCRE2 termina en ⟦CODE_0003⟧ y ⟦CODE_0004⟧, y qué hace cada uno? *(⟦CODE_0005⟧ impide que el motor reintente bucles más cortos, así que el callout ⟦CODE_0006⟧ se ejecuta una vez. ⟦CODE_0007⟧ hace que toda la coincidencia pierda cuando el trabajo ya está hecho, que es la jugada característica.)*\n"
+"2. **Explica.** ¿Por qué el patrón de PCRE2 termina en ⟦CODE_0003⟧ y ⟦CODE_0004⟧, y qué hace cada uno? *(⟦CODE_0005⟧ impide que el motor reintente bucles más cortos, así que el *callout* ⟦CODE_0006⟧ se ejecuta una vez. ⟦CODE_0007⟧ hace que toda la coincidencia pierda cuando el trabajo ya está hecho, que es la jugada característica.)*\n"
 "3. **Transfiere.** Nombra un lenguaje de entrada de datos de un sistema que uses que sea más potente de lo que parece y di cómo aplicarías la regla del menor poder. *(Por ejemplo un lenguaje de plantillas, una fórmula de hoja de cálculo o un formato de configuración con ⟦CODE_0008⟧. Reemplázalo por un formato declarado más débil o analízalo con una gramática estricta antes de actuar.)*\n"
 "4. **Evidencia.** Un revisor dice: \"El patrón de .NET no puede escribir una fila por sí mismo.\" Diseña una prueba que pueda fallar. *(Verifica que ⟦CODE_0009⟧ tenga exactamente un ⟦CODE_0010⟧ y ningún ⟦CODE_0011⟧ ni ⟦CODE_0012⟧. Verifica que toda escritura de archivos esté en el código del anfitrión después de la coincidencia, que es lo que hace el ⟦CODE_0013⟧ de la entrada. El control negativo es una copia con un ⟦CODE_0014⟧, que la verificación debe rechazar.)*"
 

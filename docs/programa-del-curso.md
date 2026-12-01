@@ -4,7 +4,7 @@ Un curso de 16 semanas basado en *¡Aprende a programar como un bicho raro!*
 
 Este programa convierte el repositorio en un semestre. Enseña informática mediante un recorrido por lenguajes e implementaciones. La mayoría son antiguos, extraños o ambas cosas. Las ideas son el tema. Los lenguajes son la evidencia.
 
-**BICHO** significa **Bicho raro, Impulso, Camino indirecto, Huellas y Octetos**. La B es recursiva. Es la de Bicho raro: el bicho aparece hasta en su propio nombre. Las cinco letras también dan al curso sus cinco fases.
+**BICHO** significa **Bicho raro, Impulso, Camino indirecto, Huellas y Octetos**. La B es recursiva. Es la de Bicho raro. Las cinco letras también dan al curso sus cinco fases.
 
 ## Para quién es este curso
 
@@ -98,7 +98,7 @@ Los enlaces llevan a los capítulos del libro, a las guías de estudio y a los e
 | --- | --- | --- | --- |
 | | **B: Bicho raro** | | |
 | 1 | ¿Qué puede causar un programa antes de que yo lo ejecute? | [Cap. 4](../lessons/informatica/01-lectura-de-un-programa-adversarial.md), **[guía](../lessons/guias-de-estudio/conceptos/lectura-de-programas-adversariales.md)** | [A1](../lessons/exercises.md#a1-lee-las-filas-verificado), [F2](../lessons/exercises.md#f2-trojan-source-oculta-un-carácter-y-luego-encuéntralo-verificado) |
-| 2 | ¿Qué cuenta como una máquina? COBOL: un salto es el bucle. | [Cap. 5](../lessons/informatica/02-que-cuenta-como-maquina.md), **[guía de COBOL](../lessons/guias-de-estudio/lenguajes/cobol.md)** | [B1](../lessons/exercises.md#b1-cobol-predice-y-luego-rompe-alter-verificado) |
+| 2 | ¿Qué cuenta como máquina? COBOL: un salto es el bucle. | [Cap. 5](../lessons/informatica/02-que-cuenta-como-maquina.md), **[guía de COBOL](../lessons/guias-de-estudio/lenguajes/cobol.md)** | [B1](../lessons/exercises.md#b1-cobol-predice-y-luego-rompe-alter-verificado) |
 | | **I: Impulso** | | |
 | 3 | ¿Dónde está el contador de programa? Forth: la posición de lectura del intérprete. | [Cap. 6](../lessons/informatica/03-flujo-de-control-y-continuaciones.md), **[guía de Forth](../lessons/guias-de-estudio/lenguajes/forth.md)** | [B3](../lessons/exercises.md#b3-forth-mueve-el-ancla-verificado) |
 | 4 | ¿Quién elige el siguiente paso? Make y CMake: un grafo de dependencias. | **[guía de Make y CMake](../lessons/guias-de-estudio/lenguajes/make-y-cmake.md)** | [B4](../lessons/exercises.md#b4-make-quita-la-operación-sin-efecto-y-sobrescribe-el-reloj-verificado), [B5](../lessons/exercises.md#b5-cmake-muta-el-literal-verificado) |
@@ -178,7 +178,7 @@ La seguridad no es una unidad aparte. Recorre todo el curso. Cada fila de abajo 
 
 | Parte | Cuándo | Peso |
 | --- | --- | --- |
-| Bitácora de predicciones: una predicción, una ejecución y una respuesta con evidencia cada semana | Semanas de 1 a 15 | 30 % |
+| Bitácora de predicciones: una predicción, una ejecución y una respuesta con evidencia cada semana | Semanas 1 a 15 | 30 % |
 | Examen parcial: haz la traza y la predicción de una entrada que no has visto, y luego prueba la predicción | Semana 8 | 20 % |
 | Proyecto final: adapta el reto a un lenguaje nuevo o demuestra una afirmación del README con una prueba que pueda fallar | Semana 16 | 40 % |
 | Revisión por pares: lee el proyecto final de un compañero como un adversario e informa qué puede causar | Semana 16 | 10 % |

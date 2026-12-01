@@ -35,7 +35,7 @@ msgstr "Pedir el mismo prefijo puede implicar distinto trabajo"
 #: lessons/cs-source/chapters/04-evaluation-and-demand.md:13
 msgctxt "s-64adb74aef64-0005"
 msgid "Three lanes show a consumer that asks for only the first two elements of a sequence of five. In the eager lane, all five values 1 to 5 are computed first, the consumer takes 1 and 2, and 3 to 5 were computed but unused. In the lazy by-need lane, thunks are built, 1 is demanded, evaluated and cached, 2 is demanded, evaluated and cached, and 3 to 5 are never evaluated. In the deferred pipeline lane, the pipeline is defined and no work happens, then enumerating computes and yields 1 and 2, and enumerating again may repeat the work because deferred is not automatically memoized."
-msgstr "Tres filas muestran a un consumidor que pide solo los dos primeros elementos de una secuencia de cinco. En la fila de evaluación inmediata, primero se calculan los cinco valores, del 1 al 5. El consumidor toma 1 y 2. Los valores del 3 al 5 se calcularon y quedaron sin usar. En la fila de evaluación perezosa por necesidad se crean thunks, cálculos suspendidos que se evalúan cuando se fuerzan. El consumidor pide el valor 1, que se evalúa y se guarda. Luego pide el 2, que también se evalúa y se guarda. Los valores del 3 al 5 nunca se evalúan. En la fila de la canalización diferida, al definirla no se hace ningún cálculo. Al enumerarla, se calculan y se entregan los valores 1 y 2. Enumerarla de nuevo puede repetir el trabajo porque la ejecución diferida no memoiza resultados automáticamente."
+msgstr "Tres filas muestran a un consumidor que pide solo los dos primeros elementos de una secuencia de cinco. En la fila de evaluación inmediata, primero se calculan los cinco valores, del 1 al 5. El consumidor toma 1 y 2. Los valores del 3 al 5 se calcularon y quedaron sin usar. En la fila de evaluación perezosa por necesidad se crean *thunks* (cómputos diferidos), cálculos suspendidos que se evalúan cuando se fuerzan. El consumidor pide el valor 1, que se evalúa y se guarda. Luego pide el 2, que también se evalúa y se guarda. Los valores del 3 al 5 nunca se evalúan. En la fila de la canalización diferida, al definirla no se hace ningún cálculo. Al enumerarla, se calculan y se entregan los valores 1 y 2. Enumerarla de nuevo puede repetir el trabajo porque la ejecución diferida no memoiza resultados automáticamente."
 
 #: lessons/cs-source/chapters/04-evaluation-and-demand.md:14
 msgctxt "s-16e1ca99c424-0006"
@@ -65,7 +65,7 @@ msgstr "Perezosa, por necesidad"
 #: lessons/cs-source/chapters/04-evaluation-and-demand.md:18
 msgctxt "s-78a7eb2da4ae-0011"
 msgid "build thunks"
-msgstr "Crear thunks"
+msgstr "Crear thunks (diferidos)"
 
 #: lessons/cs-source/chapters/04-evaluation-and-demand.md:18
 msgctxt "s-815702da00ff-0012"

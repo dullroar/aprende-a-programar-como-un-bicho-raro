@@ -70,6 +70,8 @@ CHECKS = [
     ("E12", "No English thousands comma in prose"),
     ("E13", "No English comment line in example code"),
     ("E14", "Every local Markdown link has a target"),
+    ("E15", "A quote of the frozen family regex-pcre2 agrees with its source"),
+    ("E16", "No English question in a plain text block"),
 ]
 
 
@@ -581,6 +583,48 @@ def check_e14(ctx, out):
         for n, target in _md_links(prose):
             if not _link_exists(ctx, rel, target):
                 fail(out, "E14", rel, n, "link has no target file: %s" % target)
+
+
+PCRE2_SOURCE = "src/regex-pcre2/timecards.c"
+SPANISH_TAPE = "ReunionesProgramaciónDepuraciónAprendizajeReuniones"       # the tape of pcre2grep, a localized family
+CODE_SPAN = re.compile(r"(?<!`)(`+)(?!`)(.+?)(?<!`)\1(?!`)")
+
+
+def check_e15(ctx, out):
+    """Step v02 (cold read CR-02, CR-03): a line that quotes the frozen family regex-pcre2 agrees with its source.
+    A pattern with a callout is a part of the C source. The Spanish tape of pcre2grep is not the subject of PCRE2."""
+    if not ctx.exists(PCRE2_SOURCE):
+        return
+    source = ctx.read(PCRE2_SOURCE).replace('\\"', '"')
+    joined = re.sub(r'"\s*\n\s*"', "", source)
+    for rel in ctx.corpus():
+        if rel.startswith("lessons/cs-source/"):
+            continue
+        for n, line in enumerate(ctx.read(rel).splitlines(), 1):
+            for m in CODE_SPAN.finditer(line):
+                span = m.group(2)
+                if '(?C"' in span and span not in source and span not in joined:
+                    fail(out, "E15", rel, n, "pattern with a callout is not in %s: %s" % (PCRE2_SOURCE, span[:60]))
+            if SPANISH_TAPE in line:
+                for sentence in re.split(r"(?<=[.;:])\s", line):
+                    if SPANISH_TAPE in sentence and "PCRE2" in sentence:
+                        fail(out, "E15", rel, n, "the Spanish tape is the tape of pcre2grep, not the subject of PCRE2")
+
+
+ENGLISH_QUESTION = re.compile(r"^\s*(Where|What|Which|How|Who|When|Why|Is|Are|Does|Do|Can|Should) [^¿]*\?\s*$")
+
+
+def check_e16(ctx, out):
+    """Step v02 (second page check, N1): a line of a plain text block that is an English question. The worksheet of the
+    study guides printed seven of them. The text of a block that the book wrote is Spanish (translation/fence-comments.json)."""
+    for rel in ctx.corpus():
+        _, blocks = scan(ctx.read(rel))
+        for info, body in blocks:
+            if info not in ("", "text"):
+                continue
+            for n, line in body:
+                if ENGLISH_QUESTION.match(line):
+                    fail(out, "E16", rel, n, "English question in a text block: %s" % line.strip()[:70])
 
 
 FUNCS = {cid: globals()["check_" + cid.lower()] for cid, _ in CHECKS}

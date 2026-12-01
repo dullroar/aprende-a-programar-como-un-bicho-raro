@@ -134,7 +134,7 @@ msgstr "**¿Por qué solo (b)?** La posición de análisis es un contador de pro
 #: lessons/answers-key.md:70
 msgctxt "s-f163fae749c3-0024"
 msgid "B4. Make: remove the no-op, and override the clock"
-msgstr "B4. Make: elimina la operación nula y reemplaza el reloj"
+msgstr "B4. Make: quita la operación sin efecto y sobrescribe el reloj"
 
 #: lessons/answers-key.md:72
 msgctxt "s-17d81dca9bed-0025"
@@ -247,12 +247,12 @@ msgstr "Por eso la entrada .NET debe *devolver true*, mientras que las entradas 
 #: lessons/answers-key.md:140
 msgctxt "s-4e44eacad9ef-0045"
 msgid "**pcre2grep:** ⟦CODE_0001⟧ starts a callout program with ⟦CODE_0002⟧ and ⟦CODE_0003⟧, which does not search ⟦CODE_0004⟧. A bare ⟦CODE_0005⟧ fails to start, which the engine treats exactly like a callout that returned non-zero, i.e. a vetoed branch. The run prints **nothing**, exits 0 and writes no rows."
-msgstr "**pcre2grep:** ⟦CODE_0001⟧ inicia un programa de callout con ⟦CODE_0002⟧ y ⟦CODE_0003⟧, que no busca en ⟦CODE_0004⟧. Un ⟦CODE_0005⟧ sin más no logra iniciarse. El motor lo trata igual que un callout que devolvió un valor distinto de cero: una rama vetada. La ejecución no imprime **nada**, sale con 0 y no escribe filas."
+msgstr "**pcre2grep:** ⟦CODE_0001⟧ inicia un programa de *callout* (llamada de salida) con ⟦CODE_0002⟧ y ⟦CODE_0003⟧, que no busca en ⟦CODE_0004⟧. Un ⟦CODE_0005⟧ sin más no logra iniciarse. El motor lo trata igual que un *callout* que devolvió un valor distinto de cero: una rama vetada. La ejecución no imprime **nada**, sale con 0 y no escribe filas."
 
 #: lessons/answers-key.md:141
 msgctxt "s-42f68bb80625-0046"
 msgid "**Contrast (three sentences):** In Perl, ⟦CODE_0001⟧ variables unwind on backtracking but ⟦CODE_0002⟧s and ⟦CODE_0003⟧s already happened, so the work survives a failed match. In the C PCRE2 entry, state lives in a host struct and the completion callout closes the TSV before deliberate failure. In the .NET entry, failed-match captures are unavailable to the host, so its report has zero card rows."
-msgstr "**Contraste (tres frases):** En Perl, las variables ⟦CODE_0001⟧ se deshacen durante el retroceso, pero los ⟦CODE_0002⟧ y ⟦CODE_0003⟧ ya ocurrieron, así que el trabajo sobrevive a una coincidencia fallida. En la entrada C de PCRE2, el estado vive en una estructura del anfitrión y el callout de finalización cierra el TSV antes del fallo deliberado. En la entrada .NET, el anfitrión no dispone de las capturas de una coincidencia fallida, así que su informe tiene cero filas de tarjetas."
+msgstr "**Contraste (tres frases):** En Perl, las variables ⟦CODE_0001⟧ se deshacen durante el retroceso, pero los ⟦CODE_0002⟧ y ⟦CODE_0003⟧ ya ocurrieron, así que el trabajo sobrevive a una coincidencia fallida. En la entrada C de PCRE2, el estado vive en una estructura del anfitrión y el *callout* de finalización cierra el TSV antes del fallo deliberado. En la entrada .NET, el anfitrión no dispone de las capturas de una coincidencia fallida, así que su informe tiene cero filas de tarjetas."
 
 #: lessons/answers-key.md:143
 msgctxt "s-daac4fb9908d-0047"
@@ -397,7 +397,7 @@ msgstr ""
 #: lessons/answers-key.md:245
 msgctxt "s-c04578a1f4cb-0069"
 msgid "B14. find: rig the dice"
-msgstr "B14. find: carga los dados"
+msgstr "B14. find: manipula los dados"
 
 #: lessons/answers-key.md:247
 msgctxt "s-0e0af817f5ba-0070"
@@ -482,7 +482,7 @@ msgid ""
 msgstr ""
 "⟦CODE_0001⟧: cinco tarjetas de 10 horas, totales 10, 20, 30, 40, 50. La ejecución continúa en 40, porque 40 no es más de 40. La quinta tarjeta recibe la categoría de la línea 5, ⟦CODE_0002⟧ (la lista de categorías es ⟦DNT_0003⟧, ⟦DNT_0004⟧, ⟦DNT_0005⟧, ⟦DNT_0006⟧, ⟦DNT_0007⟧). ⟦CODE_0008⟧: tres tarjetas de 19 horas, 19, 38, 57.\n"
 "2. ⟦CODE_0009⟧ son 13 horas por tarjeta. Con ⟦CODE_0010⟧: 13, 26, 39, 52, cuatro tarjetas. Con ⟦CODE_0011⟧: 13, 26, 39, tres tarjetas, porque 39 es más de 30 y la barra se convierte en un signo de exclamación. ⟦CODE_0012⟧ pasa la prueba. La regla de parada es la expresión regular sobre las marcas.\n"
-"3. La salida tiene una quinta línea, ⟦CODE_0013⟧. En la tarjeta 4 el total es 52, así que la línea del libro de registro tiene un ⟦CODE_0014⟧. La tarjeta 5 se une a ella, la regla Dead reescribe la línea unida como ⟦CODE_0015⟧ más las marcas y las reglas decimales imprimen el total. Con la limpieza activa ⟦CODE_0016⟧ la elimina. **Características:** el paso 1 es la tabla de reescritura y el direccionamiento (una cantidad distinta de marcas); el paso 2 es un intervalo de expresión regular; el paso 3 es ⟦CODE_0017⟧ con ⟦CODE_0018⟧."
+"3. La salida tiene una quinta línea, ⟦CODE_0013⟧. En la tarjeta 4 el total es 52, así que la línea del libro mayor tiene un ⟦CODE_0014⟧. La tarjeta 5 se une a ella, la regla Dead reescribe la línea unida como ⟦CODE_0015⟧ más las marcas y las reglas decimales imprimen el total. Con la limpieza activa ⟦CODE_0016⟧ la elimina. **Características:** el paso 1 es la tabla de reescritura y el direccionamiento (una cantidad distinta de marcas); el paso 2 es un intervalo de expresión regular; el paso 3 es ⟦CODE_0017⟧ con ⟦CODE_0018⟧."
 
 #: lessons/answers-key.md:286
 msgctxt "s-49c5349ef8b3-0081"

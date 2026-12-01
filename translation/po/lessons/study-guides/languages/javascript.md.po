@@ -62,7 +62,7 @@ msgstr "**Modelo de seguridad.** Cada entrada escribe datos ficticios marcados c
 #: lessons/study-guides/languages/javascript.md:28
 msgctxt "s-e010782e3c63-0008"
 msgid "Edit only copies ([Running things safely](⟦DEST_0001⟧)). All three entries accept ⟦CODE_0002⟧ (an integer) to replay a run, and ⟦CODE_0003⟧ to fix the date. This guide uses ⟦CODE_0004⟧, which gives hours 15, 19, 12 in all three."
-msgstr "Edita solo copias ([Ejecutar cosas de forma segura](⟦DEST_0001⟧)). Las tres entradas aceptan ⟦CODE_0002⟧ (un entero) para repetir una ejecución y ⟦CODE_0003⟧ para fijar la fecha. Esta guía usa ⟦CODE_0004⟧, que da las horas 15, 19 y 12 en las tres."
+msgstr "Edita solo copias ([Ejecutar con seguridad](⟦DEST_0001⟧)). Las tres entradas aceptan ⟦CODE_0002⟧ (un entero) para repetir una ejecución y ⟦CODE_0003⟧ para fijar la fecha. Esta guía usa ⟦CODE_0004⟧, que da las horas 15, 19 y 12 en las tres."
 
 #: lessons/study-guides/languages/javascript.md:30
 msgctxt "s-da7e9736fff6-0009"
@@ -392,7 +392,7 @@ msgstr "el total pasa de 40"
 #: lessons/study-guides/languages/javascript.md:126
 msgctxt "s-c4a25438da1b-0074"
 msgid "finished, nested: COMMIT, close"
-msgstr "finished, nested: COMMIT, close"
+msgstr "finished, anidado: COMMIT, cierre"
 
 #: lessons/study-guides/languages/javascript.md:131
 msgctxt "s-00a534687250-0075"

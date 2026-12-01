@@ -35,7 +35,7 @@ No hay bucle. Hay una secuencia que alguien sigue pidiendo, y el programa se det
 | Entrada | Lenguaje | La máquina | Dónde vive el estado | Evaluación | Garantía |
 | --- | --- | --- | --- | --- | --- |
 | [`haskell`](../../src/haskell/README.md) | Haskell | Ordinario: una lista perezosa que un solo `span` lee hasta que la prueba falla | Las partes sin evaluar de las listas, leídas bajo demanda | perezosa | garantizado |
-| [`haskell-weird`](../../src/haskell-weird/README.md) | Haskell | Un reductor de grafos perezoso | Thunks: qué partes de una lista se han demandado | perezosa | permitido por la implementación |
+| [`haskell-weird`](../../src/haskell-weird/README.md) | Haskell | Un reductor de grafos perezoso | *Thunks* (cómputos diferidos): qué partes de una lista se han demandado | perezosa | permitido por la implementación |
 | [`javascript-weird`](../../src/javascript-weird/README.md) | JavaScript, SQLite | Una máquina de estados basada en una clausura, avanzada por un iterador perezoso | Variables capturadas por clausuras: el número del generador; de la máquina, la cantidad de tarjetas, el total y la bandera de parada | perezosa | garantizado |
 | [`KotlinChallenge1`](../../src/KotlinChallenge1/README.md) | Kotlin | Una secuencia perezosa de la que el `for` vacío demanda (pull) un valor a la vez | Propiedades de una expresión de objeto, la semilla de la secuencia | perezosa | garantizado |
 | [`LinqChallenge1`](../../src/LinqChallenge1/README.md) | C#, LINQ | Una cadena perezosa de etapas de LINQ que un único `Aggregate` final demanda | Dentro de los enumeradores de las etapas y en la base de datos | diferida | garantizado |
@@ -83,14 +83,14 @@ El programa cambia adónde va a continuación. [`cobol-weird`](../../src/cobol-w
 
 ## Búsqueda con regex, efectos secundarios y fallo deliberado
 
-[`regex-perl`](../../src/regex-perl/README.md), [`regex-pcre2`](../../src/regex-pcre2/README.md) y [`regex-pcre2grep`](../../src/regex-pcre2grep/README.md) usan una sola coincidencia para activar retrollamadas (*callbacks*) o código incrustado. Las acciones construyen el resultado fuera del motor de coincidencias. Cada patrón acaba forzando que la coincidencia falle, y las escrituras ya hechas pueden sobrevivir a ese fallo. Las variables locales de Perl se deshacen con el retroceso, mientras que los callouts de PCRE2 guardan su estado en el anfitrión de C o en ayudantes externos.
+[`regex-perl`](../../src/regex-perl/README.md), [`regex-pcre2`](../../src/regex-pcre2/README.md) y [`regex-pcre2grep`](../../src/regex-pcre2grep/README.md) usan una sola coincidencia para activar retrollamadas (*callbacks*) o código incrustado. Las acciones construyen el resultado fuera del motor de coincidencias. Cada patrón acaba forzando que la coincidencia falle, y las escrituras ya hechas pueden sobrevivir a ese fallo. Las variables locales de Perl se deshacen con el retroceso, mientras que los *callouts* (llamadas de salida) de PCRE2 guardan su estado en el anfitrión de C o en ayudantes externos.
 
 **Entradas:**
 
 | Entrada | Lenguaje | La máquina | Dónde vive el estado | Evaluación | Garantía |
 | --- | --- | --- | --- | --- | --- |
 | [`regex-pcre2`](../../src/regex-pcre2/README.md) | C, PCRE2, Expresiones regulares | Una búsqueda con retroceso y ganchos | Una struct de C que nunca retrocede | búsqueda | permitido por la implementación |
-| [`regex-pcre2grep`](../../src/regex-pcre2grep/README.md) | PCRE2, Expresiones regulares | Una búsqueda con retroceso que ejecuta un programa por cada callout | Filas de SQLite y el código de salida de cada callout | búsqueda | permitido por la implementación |
+| [`regex-pcre2grep`](../../src/regex-pcre2grep/README.md) | PCRE2, Expresiones regulares | Una búsqueda con retroceso que ejecuta un programa por cada *callout* (llamada de salida) | Filas de SQLite y el código de salida de cada *callout* | búsqueda | permitido por la implementación |
 | [`regex-perl`](../../src/regex-perl/README.md) | Perl, Expresiones regulares | Una búsqueda con retroceso y ganchos | Variables `local` que se deshacen (los efectos no) | búsqueda | permitido por la implementación |
 
 ## Búsqueda con regex que devuelve capturas

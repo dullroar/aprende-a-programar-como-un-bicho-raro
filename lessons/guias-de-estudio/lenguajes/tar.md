@@ -2,7 +2,7 @@
 
 ## Para qué sirve esta guía
 
-Esta guía examina dos programas que usan `tar` de GNU como máquina. En [`src/tar-gnu`](../../../src/tar-gnu/README.md), un archivo es un programa serializado. La opción `tar --to-command` procesa sus miembros en orden. En [`src/tar-gnu-weird`](../../../src/tar-gnu-weird/README.md), el tamaño del archivo marca el reloj. Cada punto de control avanza una hora una máquina de estados. **¿Qué da efecto al archivo y qué lo hace seguro de leer?**
+Esta guía examina dos programas que usan `tar` de GNU como máquina. En [`src/tar-gnu`](../../../src/tar-gnu/README.md), un archivo es un programa serializado. La opción `tar --to-command` procesa sus miembros en orden. En [`src/tar-gnu-weird`](../../../src/tar-gnu-weird/README.md), el tamaño del archivo marca el reloj. Cada punto de control hace avanzar una hora a una máquina de estados. **¿Qué da efecto al archivo y qué lo hace seguro de leer?**
 
 Al terminar, deberías poder:
 
@@ -24,7 +24,7 @@ sandbox/container/run-image.sh src/tar-gnu
 sandbox/container/run-image.sh src/tar-gnu-weird
 ```
 
-Edita solo copias ([Ejecutar cosas de forma segura](../../exercises.md#ejecutar-con-seguridad)). Puedes escribir un archivo con las horas que elijas: `sh build-archive.sh --seed 7 --hours "15 19 12 10 10" program.tar`. La entrada rara acepta `--seed N`; la semilla 1105 da las horas 15, 19, 12.
+Edita solo copias ([Ejecutar con seguridad](../../exercises.md#ejecutar-con-seguridad)). Puedes escribir un archivo con las horas que elijas: `sh build-archive.sh --seed 7 --hours "15 19 12 10 10" program.tar`. La entrada rara acepta `--seed N`; la semilla 1105 da las horas 15, 19, 12.
 
 **Regla de predicción.** Antes de cada ejecución, anota qué miembros se leerán, cuáles se ejecutarán y cuántos pulsos recibirá el reloj.
 
@@ -209,7 +209,7 @@ La respuesta de una línea de B16 es la lección. El *inspector* analizó el pro
 ## Conexiones a lo largo del repositorio
 
 - **El orden del documento como programa.** `tar-gnu` es el ejemplo del repositorio de datos que se leen en orden y a los que el lector da sentido. [XAML en la guía de C#](csharp-linq-xaml-y-adaptaciones.md) es la misma preocupación en un archivo de marcado: un analizador sintáctico que ejecuta lo que analiza. La guía de concepto [Lectura de programas adversariales](../conceptos/lectura-de-programas-adversariales.md) usa ambos.
-- **Una retrollamada invertida.** `tar-gnu-weird` es un programa al que llama su entorno, como los callouts de PCRE2 en [Motores de regex y sed](motores-de-regex-y-sed.md) y los escuchadores de eventos de [JavaScript](javascript.md). La guía de concepto [Eventos, retrollamadas y control reactivo](../conceptos/eventos-retrollamadas-y-control-reactivo.md) compara quién es dueño del turno siguiente.
+- **Una retrollamada invertida.** `tar-gnu-weird` es un programa llamado por su entorno, como los *callouts* (llamadas de salida) de PCRE2 en [Motores de regex y sed](motores-de-regex-y-sed.md) y los escuchadores de eventos de [JavaScript](javascript.md). La guía de concepto [Eventos, retrollamadas y control reactivo](../conceptos/eventos-retrollamadas-y-control-reactivo.md) compara quién es dueño del turno siguiente.
 - **Una máquina de estados en una fila.** [Tcl](tcl.md) también guarda su estado en filas de una tabla. La guía de concepto [Estado y control más allá de las variables](../conceptos/estado-y-control-mas-alla-de-las-variables.md) las compara.
 - **La predicción como prueba.** `check.sh` contiene una segunda implementación de la máquina y compara las dos. La guía de concepto [Portabilidad, abstracción y costo](../conceptos/portabilidad-abstraccion-y-costo.md) lo usa para preguntar qué demuestra una observación.
 - **En el libro.** [tar](../../lenguajes/tar.md), [Serialización, deserialización y pickling de objetos](../../informatica/06-estado-mas-alla-de-las-variables.md#serialización-deserialización-y-pickling-de-objetos), [Relojes lógicos y orden de los eventos](../../informatica/03-flujo-de-control-y-continuaciones.md#relojes-lógicos-y-orden-de-los-eventos) y [Capacidad y autoridad](../../informatica/01-lectura-de-un-programa-adversarial.md#capacidad-y-autoridad).

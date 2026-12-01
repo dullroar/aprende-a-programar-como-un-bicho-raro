@@ -36,7 +36,7 @@ En lo que las entradas no se ponen de acuerdo es en el *cómo*. El README de cad
 | [Cadena de métodos LINQ](../src/LinqChallenge1/README.md) y [sintaxis de consulta LINQ](../src/LinqChallenge2/README.md) | Cinco días fijos de 8 horas terminan en 40.0 horas. Estas demostraciones enseñan la ejecución diferida con una semana laboral fija. |
 | [XAML](../src/xaml/README.md) | Cuatro pasadas copiadas pueden repartir como máximo cuatro tarjetas. Con cuatro decenas se llegaría a 40 sin una quinta pasada disponible. En el entorno de ejecución .NET incluido, la semilla 42 produce 16, 11, 11 y 15, para un total de 53. La variante estricta guarda XML; las otras variantes usan SQLite. |
 | [Regex de .NET](../src/regex-dotnet/README.md) | La regla de parada numérica sigue vigente. El anfitrión agrega un informe TSV a partir de las capturas de la coincidencia exitosa y lo imprime. |
-| [PCRE2 en C](../src/regex-pcre2/README.md) | La regla de parada numérica sigue vigente. Los callouts escriben TSV durante la coincidencia y cierran el archivo antes del fallo deliberado de la coincidencia. |
+| [PCRE2 en C](../src/regex-pcre2/README.md) | La regla de parada numérica sigue vigente. Los *callouts* (llamadas de salida) escriben TSV durante la coincidencia y cierran el archivo antes del fallo deliberado de la coincidencia. |
 | [pcre2grep estándar](../src/regex-pcre2grep/README.md) | La regla de parada numérica sigue vigente. Las invocaciones separadas de `sqlite3` guardan tarjetas mientras avanza la coincidencia. El `(*COMMIT)` de la regex poda los reintentos, y las escrituras anteriores sobreviven a la coincidencia final fallida. |
 
 El [verificador de salida compartido](tools/check-demo.sh) prueba la regla de parada numérica en un informe, incluido el requisito de continuar cuando el total es exactamente 40. Para ver si un informe coincide con el estado duradero, revisa también la base de datos o el archivo correspondiente.
@@ -77,7 +77,7 @@ Los programadores con experiencia a veces confunden "llevo veinte años haciendo
 | Etiqueta | Significado | Ejemplo |
 | --- | --- | --- |
 | **garantizado** | Una especificación con nombre o una API documentada promete el comportamiento dentro de su ámbito. | La API de expresiones regulares de .NET documenta las operaciones de extracción (*pop*) de los grupos de equilibrio. Esa promesa se aplica al motor de expresiones regulares de .NET. |
-| **permitido por la implementación** | Funciona por un compilador, un entorno de ejecución, una plataforma o una versión concretos. | GnuCOBOL sigue ejecutando `ALTER`. Los scripts de callout de `pcre2grep` necesitan una compilación especial. |
+| **permitido por la implementación** | Funciona por un compilador, un entorno de ejecución, una plataforma o una versión concretos. | GnuCOBOL sigue ejecutando `ALTER`. Los scripts de *callout* de `pcre2grep` necesitan una compilación especial. |
 | **aprovechado por accidente** | Una prueba puede mostrar que funciona, pero la implementación no promete nada sobre ese comportamiento. | Un `find` en preorden puede descender a un directorio recién creado por su propio `-exec`. POSIX deja sin especificar si el recorrido incluye los archivos recién agregados. |
 
 El grado de garantía de una entrada tiene una sola etiqueta: la del comportamiento más débil que necesita su truco. Una operación documentada puede estar justo al lado de una suposición no documentada en el mismo programa.
@@ -96,9 +96,9 @@ Empareja cada programa raro con la versión pequeña e idiomática del mismo com
 
 ## Tres puertas de entrada
 
-- **Por concepto de informática**, si quieres ver primero la teoría: [informática](informatica/README.md). Cada idea incluye una explicación breve de por qué existe, por qué la usa la gente, cuándo encaja y cuándo no, con enlaces a Wikipedia y a otras fuentes duraderas de libre reutilización.
-- **Por lenguaje**, si quieres profundizar en el que usas: [lenguajes](lenguajes/README.md).
-- **Por mecanismo**, si quieres explorar una forma poco familiar de computar: [patrones](patrones.md). Un lector que llega por C# puede encontrarse con la evaluación perezosa de Haskell y darse cuenta de que ambos lenguajes plantean la misma pregunta: *¿cuándo se ejecuta realmente el cálculo?* Quien llega por `ALTER`, de COBOL, se encuentra con la maquinaria de reinicio de Make y los registros de expresiones regulares de CMake, que son otras formas de mantener el estado de control fuera de las variables ordinarias. Esa polinización cruzada es la idea central.
+- **Por concepto de informática**, si quieres ver primero la teoría: consulta [la sección de informática](informatica/README.md). Cada idea incluye una explicación breve de por qué existe, por qué la usa la gente, cuándo encaja y cuándo no, con enlaces a Wikipedia y a otras fuentes duraderas de libre reutilización.
+- **Por lenguaje**, si quieres profundizar en el que usas: consulta [la sección de lenguajes](lenguajes/README.md).
+- **Por mecanismo**, si quieres explorar una forma poco familiar de computar: consulta [la sección de patrones](patrones.md). Un lector que llega por C# puede encontrarse con la evaluación perezosa de Haskell y darse cuenta de que ambos lenguajes plantean la misma pregunta: *¿cuándo se ejecuta realmente el cálculo?* Quien llega por `ALTER`, de COBOL, se encuentra con la maquinaria de reinicio de Make y los registros de expresiones regulares de CMake, que son otras formas de mantener el estado de control fuera de las variables ordinarias. Esa polinización cruzada es la idea central.
 
 Luego consulta los [objetivos](objetivos.md), lo que se [superó](problemas-superados.md), lo que sigue [bloqueado](problemas-bloqueantes.md) y los [ejercicios](exercises.md).
 
