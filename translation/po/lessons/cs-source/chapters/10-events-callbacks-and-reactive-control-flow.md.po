@@ -268,9 +268,9 @@ msgid "**Does it end?** A chain of events that never stops is a loop that nobody
 msgstr "**¿Termina?** Una cadena de eventos que nunca se detiene es un bucle que nadie ve. El programa debe tener un escuchador de eventos que *no* anuncie el siguiente paso. También debe revertir lo que no se confirmó, cerrar la base de datos, retirar los escuchadores y detener los temporizadores. En ⟦MACRO_0001⟧ esa función corresponde a ⟦CODE_0002⟧ (o a ⟦CODE_0003⟧). Luego ⟦CODE_0004⟧ retira todo."
 
 #: lessons/cs-source/chapters/10-events-callbacks-and-reactive-control-flow.md:92
-msgctxt "s-3028fd2f5512-0052"
-msgid "A listener cannot pause in the middle and be resumed, so a chain of listeners is not a ⟦MACRO_0001⟧. Each listener runs to its end and returns, and the next one starts fresh. State has to live outside them. The same is true for a ⟦MACRO_0002⟧ used as a callback: it keeps variables, but not a *place* to resume."
-msgstr "Un escuchador de eventos no puede pausarse a mitad de camino y reanudarse después. Por eso una cadena de escuchadores no es una ⟦MACRO_0001⟧. Cada escuchador se ejecuta hasta el final y retorna. El siguiente empieza de cero. El estado debe quedar fuera de los escuchadores. Lo mismo ocurre con un ⟦MACRO_0002⟧ que se usa como retrollamada: conserva variables, pero no conserva un *punto* para reanudar la ejecución."
+msgctxt "s-1be6bb6b8e51-0052"
+msgid "A listener cannot pause in the middle and be resumed, so a chain of listeners is not a coroutine (see ⟦MACRO_0001⟧). Each listener runs to its end and returns, and the next one starts fresh. State has to live outside them. The same is true for a closure (see ⟦MACRO_0002⟧) used as a callback: it keeps variables, but not a *place* to resume."
+msgstr "Un escuchador de eventos no puede pausarse a mitad de camino y reanudarse después. Por eso una cadena de escuchadores no es una corrutina (mira ⟦MACRO_0001⟧). Cada escuchador se ejecuta hasta el final y retorna. El siguiente empieza de cero. El estado debe quedar fuera de los escuchadores. Lo mismo ocurre con una clausura (mira ⟦MACRO_0002⟧) que se usa como retrollamada: conserva variables, pero no conserva un *punto* para reanudar la ejecución."
 
 #: lessons/cs-source/chapters/10-events-callbacks-and-reactive-control-flow.md:94
 msgctxt "s-1a44cd6ae5c8-0053"
