@@ -1,6 +1,6 @@
 ---
 id: c08-terms
-status: in_progress
+status: done
 depends_on: [c07-lesson-headings]
 touches:
   - lessons/**
@@ -26,9 +26,9 @@ touches:
 lane: none
 gate: python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: claude sonnet
+claimed_at: "2026-12-01T04:02:05Z"
+evidence: gate passed 2026-12-01 (driver-verified)
 ---
 # One term for one thing across the corpus
 
