@@ -1,5 +1,5 @@
 ---
-gist: "Read me when: verify --fast reports I3, I7, I11, I12, I24 or I25, or you add a glossary term, an identifier rule or a style rule."
+gist: "Read me when: verify --fast reports I3, I7, I11, I12, I24 or I25, or you add a glossary term, an identifier rule or a style rule, or an edition check (E01 to E14) fails."
 ---
 
 # Glossary and style lints
@@ -33,3 +33,25 @@ gist: "Read me when: verify --fast reports I3, I7, I11, I12, I24 or I25, or you 
 - A waiver is only an exception-register row that names the segment and the invariant.
 - After you touch `tools/invariants.py`, run `python3 -I tools/test_invariants.py`.
 - Add a plan 10.2 negative case as a Fixture in `tools/negative.py`. Mutate the finished file with `after=` when the target is a protected token, because the PO layer restores code from the English mask. A fixture that returns no problems means the gate is disarmed. Fix the gate, never the fixture.
+
+## Edition checks (plan v4-es-2)
+
+- Command: `python3 -I tools/edition_checks.py`. Options: `--list`, `--only E01,E05`, `--summary` (counts only). Each failure prints `ID path:line message`. Exit 0 only when every selected check passes.
+- Tests: `python3 -I tools/test_edition_checks.py`. Each check has a `pass` and a `fail` fixture in `tools/fixtures/edition/<ID>/`.
+- The checks:
+  - E01 English locale string in a Spanish file.
+  - E02 README link with no target, or to an English artifact.
+  - E03 English PDF or EPUB tracked in the root.
+  - E04 Introduction step names and the "Cómo ... cada programa" heading against the lessons.
+  - E05 One form for each recurring `##` heading of `lessons/lenguajes/`.
+  - E06 Banned form of `translation/edition-terms.yaml`.
+  - E07 Subtitle of decision D7.
+  - E08 English title in the three preliminary pages; `¡` and `!` on the book title.
+  - E09 English card category (`Meetings`, `Coding`, `Debugging`, `Learning`). An output line of a frozen family goes in `translation/category-english-allow.txt` as `path:line-text`.
+  - E10 Mermaid edge label `yes`, `sí`, `no`, `true` or `false`. A literal code value needs a row with a reason in `E10_LITERAL_ALLOW` of the tool.
+  - E11 Link to English Wikipedia or MDN `en-US` without "en inglés".
+  - E12 English thousands comma in prose.
+  - E13 English comment line in example code. An exception needs a row with a reason in `E13_ALLOW` of the tool.
+  - E14 Local Markdown link with no target file.
+- Use `--only` with the ids of your step before each commit. The baseline of 2026-11-30 is in `plans/v4-es-2/records/r02-baseline.md`.
+- The tool is not in `scripts/verify_fast.sh` yet. Step c21 adds it when all 14 checks pass.

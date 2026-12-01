@@ -1,6 +1,6 @@
 ---
 id: r02-edition-checks
-status: pending
+status: done
 depends_on: [r01-rules]
 touches:
   - tools/edition_checks.py
@@ -15,9 +15,9 @@ touches:
 lane: none
 gate: python3 -I tools/test_edition_checks.py && python3 -I tools/edition_checks.py --list | grep -c '^E' | grep -qx 14 && test -s plans/v4-es-2/records/r02-baseline.md && python3 scripts/build_indexes.py --check && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: claude sonnet
+claimed_at: "2026-12-01T01:54:14Z"
+evidence: gate passed 2026-12-01 (driver-verified)
 ---
 # Add tools/edition_checks.py: deterministic checks for the systemic findings
 

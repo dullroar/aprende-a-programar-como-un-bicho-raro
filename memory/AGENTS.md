@@ -26,7 +26,7 @@ Read the list. Open only the files whose "Read me when" line matches your task.
 * [english-tree-import.md](./english-tree-import.md)
   Read me when: you import or compare the pinned English tree, or you need a command that touches the English clone.
 * [glossary-and-style-lints.md](./glossary-and-style-lints.md)
-  Read me when: verify --fast reports I3, I7, I11, I12, I24 or I25, or you add a glossary term, an identifier rule or a style rule.
+  Read me when: verify --fast reports I3, I7, I11, I12, I24 or I25, or you add a glossary term, an identifier rule or a style rule, or an edition check (E01 to E14) fails.
 * [inventory-and-verify-gates.md](./inventory-and-verify-gates.md)
   Read me when: you add a directory or file, localize a tooling file, or verify.py or inventory.py fails before a commit.
 * [lock-code-and-pyc.md](./lock-code-and-pyc.md)

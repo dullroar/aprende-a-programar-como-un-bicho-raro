@@ -1,0 +1,4 @@
+schema: 1
+paths:
+  "lessons/intro.md": "lessons/introduccion.md"
+  "lessons/languages/awk.md": "lessons/lenguajes/awk.md"
