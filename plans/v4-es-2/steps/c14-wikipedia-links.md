@@ -64,15 +64,38 @@ If you cannot finish, write "Resume notes" below. Keep the status `in_progress`.
 
 ## Resume notes
 
-Status: blocked (2026-12-01).
+### 2026-12-01 (second attempt, with network)
 
-Reason: the agent session denied network access. A test request to the public MediaWiki API (`action=query&prop=langlinks&lllang=es`) was refused by the permission layer. `translation/wikipedia-es-map.yaml` needs that API.
+Status of the work: the tool, the map, the Spanish links and the "en inglés" marks are done for every file in `touches`. One part is not done, because it needs files outside `touches`.
 
-Decision D5 is `yes` (`d05-es-wikipedia: yes` in `records/d01-decisions.md`), so the full step applies.
+Done (commits on this branch):
 
-What the operator must do:
-1. Write `tools/wikipedia_map.py` (`--build`, `--apply`, `--check`) and `tools/test_wikipedia_map.py`, or let the next agent write them. They need no network.
-2. Run `python3 tools/wikipedia_map.py --build` once with network access. It writes `translation/wikipedia-es-map.yaml`.
-3. Restart the step. The agent then reviews the map, applies it, checks the 14 MDN links, adds `en inglés` to the RFC, Node.js, OWASP and GNU labels, adds `es.wikipedia.org` to `lessons/book/link-hosts.txt` and regenerates `lessons/informatica/`.
+- `tools/wikipedia_map.py` with `--build`, `--review`, `--apply`, `--check`. `tools/test_wikipedia_map.py` has 27 tests. None needs the network.
+- `translation/wikipedia-es-map.yaml`: 193 English Wikipedia URLs and 14 English MDN URLs. Wikipedia: 141 have a Spanish page, 52 have none. MDN: 11 have a Spanish page, 3 have none (`Glossary/Idempotent`, `JavaScript/Event_loop`, `Reference/Global_Objects/Iterator`). Every URL has `es` and `checked`. Every `none` has a `reason`.
+- `lessons/book/link-hosts.txt` lists `es.wikipedia.org` (and `translation/tooling-allowlist.txt` lists the file, check I13).
+- Concepts, chapters, `docs/plan-de-estudios.md` and the language pages: Spanish URL where one exists. Label says "(Wikipedia, en inglés)", "(MDN, en inglés)", "(documentación de Node.js, en inglés)", "(OWASP, en inglés)" or "(en inglés)" where none exists. `lessons/informatica/` is regenerated.
 
-No file was changed in this attempt.
+Review of the map (quality rule):
+
+- A Spanish article counts only if the language link exists. The tool never guesses a title.
+- The first sentence (API extract) of all 146 mapped Spanish articles was read. No page was a disambiguation page or a redirect to a section.
+- Kept English by decision of the review (`keep_none: true` in the map, `--build` never rebuilds them): `Hyrum's_law` (the language link goes to the general article "API"), `Pickle_(Python)` (goes to the general "Serialización"), `Tail_call` (goes to a section of "Recursión"), `Integrity_constraint` (goes to the wider "Integridad de datos"), `Thunk` (the Spanish article is about a call into code of another platform, not delayed computation).
+- Rejected by the tool: `Tcl` (the Spanish page "TCL" is a disambiguation page).
+- 25 sample pairs read in detail, all the same concept as the English page: ACID, Backtracking (Vuelta atrás), Callback (Retrollamada), Call stack (Pila de llamadas), Closure (Clausura), Coroutine (Corrutina), Database transaction (Transacción), Declarative programming, Event-driven programming, Exception handling (Manejo de excepciones), Formal language, Halting problem (Problema de la parada), Homoiconicity, Idempotence, Lazy evaluation (Evaluación perezosa), Monad (Mónada), Principle of least privilege, Race condition, Referential transparency, Return-oriented programming, Rice's theorem, Short-circuit evaluation, Stack machine (Máquina de pila), Turing machine, Undefined behavior. Notes: "Control flow" maps to "Estructuras de control" and "Stack buffer overflow" to "Desbordamiento de pila" (the Spanish text is weaker, the concept is the same); "Invariant (computer science)" maps to the general "Invariante".
+
+Tool changes (rule 13) and why:
+
+- `tools/apply.py`: `apply_text` runs `wikipedia_map.rewrite_urls` after the other passes, for a PO that is not an identity PO. Reason: the URL of a link is a masked `DEST` placeholder, so it cannot be written in a `msgstr` (check I2).
+- `tools/invariants.py`: `check_files` applies the same pass to the English text before it compares link destinations (I4) and protected tokens (I2). Reason: the Spanish file now has a Spanish URL where the English has an English URL.
+- `translation/tooling-allowlist.txt`: `lessons/book/link-hosts.txt` (check I13). The file changes by the owner decision D5.
+- No check was relaxed or disabled.
+
+NOT done, needs a change of `touches` (the manager decides):
+
+- The study guides `lessons/guias-de-estudio/**` (17 files, 63 links) are not in `touches`. They hold the 63 links that make `edition_checks.py --only E11` fail now. Their PO files are in `translation/po/lessons/study-guides/` (in `touches`), but the working files are not. Because `apply.py` now rewrites the URLs, those 17 guide files are no longer equal to their PO applied (check I16, I4, I2) until they are regenerated.
+- To finish: add `lessons/guias-de-estudio/**` to `touches` and run, from the worktree root with the project virtualenv first on PATH:
+  `python3 tools/wikipedia_map.py --apply --write --exclude src/ --exclude lessons/book`
+  `env BOOK_LANG=es python3 lessons/book/build.py --generate`
+  Then reword one sentence: in `translation/po/lessons/study-guides/languages/apl.md.po`, segment `s-f942b38a6bcd-0111`, change "y qué efecto tiene eso en el costo del trabajo que no se usa." to "y cómo afecta eso al costo del trabajo que no se usa." (the added "en inglés" made the sentence 30 words, limit 29, check I12). Run `python3 tools/wikipedia_map.py --apply --write --exclude src/ --exclude lessons/book` again after the edit. Then `python3 -I tools/verify.py --fast` and the gate.
+- Files outside `touches` that also hold a link to an English-only page without "en inglés" (not required by E11): the three READMEs `src/apl/README.md`, `src/apl-weird/README.md`, `src/javascript-events/README.md` (GNU and Node.js links) and `lessons/book/editorial-audit.md` (one Node.js link). Left unchanged.
+- `verify.py --fast` needs the Mermaid CLI for pages with diagrams. In a linked worktree, link `lessons/book/diagrams/node_modules` to the one of the main checkout (add it to `.git/info/exclude`, never commit it).
