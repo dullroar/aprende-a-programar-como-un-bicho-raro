@@ -1,6 +1,6 @@
 ---
 id: k04-edition-code-patches
-status: pending
+status: done
 depends_on: [c11-exercises-verify]
 touches:
   - tools/**
@@ -15,9 +15,9 @@ touches:
 lane: none
 gate: python3 -I tools/test_lock_code.py && python3 -I tools/lock_code.py --verify && grep -q 'Reuniones' lessons/tools/check-demo.sh && grep -q 'Reuniones' lessons/tools/verify-exercises.sh && bash lessons/tools/verify-exercises.sh A1 && test -s memory/edition-code-patches.md && test -s plans/v4-es-2/records/k04-edition-code-patches.md && python3 scripts/build_indexes.py --check && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: claude sonnet
+claimed_at: "2026-12-01T14:20:57Z"
+evidence: gate passed 2026-12-01 (driver-verified)
 ---
 # Let the code lock accept a declared patch of a locked file (first use: the exercise verifier)
 

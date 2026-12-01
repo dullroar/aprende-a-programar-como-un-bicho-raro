@@ -390,6 +390,85 @@ class LocalizedTests(unittest.TestCase):
         self.assertEqual(lc.localizing_paths(self.e.es), set())
 
 
+PATCH_TEXT = (
+    "diff --git a/src/forth/timecards.fs b/src/forth/timecards.fs\n"
+    "--- a/src/forth/timecards.fs\n+++ b/src/forth/timecards.fs\n"
+    "@@ -1 +1,2 @@\n-: total 40 > ;\n+: total 40 > ;\n+\\ edition line\n"
+)
+PATCHED_FS = ": total 40 > ;\n\\ edition line\n"
+REGISTRY = (
+    "# test\n- file: src/forth/timecards.fs\n  patch: translation/edition-code-patches/p.patch\n"
+    '  decision: "test"\n  reason: "A test."\n'
+)
+
+
+class EditionPatchTests(unittest.TestCase):
+    def setUp(self):
+        self.e = Env()
+        self.addCleanup(self.e.close)
+        shutil.copytree(HERE, os.path.join(self.e.es, "tools"),
+                        ignore=shutil.ignore_patterns("__pycache__", "test_*"))
+        run("--write", "--root", self.e.es)
+        write(self.e.es, lc.PATCHES, REGISTRY)
+        write(self.e.es, "translation/edition-code-patches/p.patch", PATCH_TEXT)
+        run("--install-hook", "--root", self.e.es)
+        git(self.e.es, "add", "-A")
+        git(self.e.es, "commit", "-q", "-m", "setup")
+
+    def verify(self):
+        return run("--verify", "--root", self.e.es)
+
+    def test_exact_patch_passes(self):
+        write(self.e.es, "src/forth/timecards.fs", PATCHED_FS)
+        rc, out, _ = self.verify()
+        self.assertEqual(rc, 0, out)
+
+    def test_unpatched_listed_file_fails(self):
+        rc, out, _ = self.verify()
+        self.assertEqual(rc, 1)
+        self.assertIn("CHANGED  src/forth/timecards.fs", out)   # the English file is not the patched file
+
+    def test_one_more_changed_byte_fails(self):
+        write(self.e.es, "src/forth/timecards.fs", PATCHED_FS.replace("edition", "editiom"))
+        rc, out, _ = self.verify()
+        self.assertEqual(rc, 1)
+        self.assertIn("CHANGED  src/forth/timecards.fs", out)
+
+    def test_patch_that_does_not_apply_fails(self):
+        write(self.e.es, "src/forth/timecards.fs", PATCHED_FS)
+        write(self.e.es, "translation/edition-code-patches/p.patch", PATCH_TEXT.replace("-: total 40 > ;", "-: total 50 > ;"))
+        rc, out, _ = self.verify()
+        self.assertEqual(rc, 1)
+        self.assertIn("PATCH-FAILS  src/forth/timecards.fs", out)
+        self.assertIn("refresh the patch", out)
+
+    def test_changed_file_that_is_not_listed_fails(self):       # negative: as before
+        write(self.e.es, "src/forth/timecards.fs", PATCHED_FS)
+        write(self.e.es, "LICENSE", "MIT License\nCopyright (c) English Authoz\n")
+        rc, out, _ = self.verify()
+        self.assertEqual(rc, 1)
+        self.assertIn("CHANGED  LICENSE", out)
+        self.assertNotIn("CHANGED  src/forth/timecards.fs", out)
+
+    def test_hook_accepts_exact_patch_and_rejects_another_edit(self):
+        write(self.e.es, "src/forth/timecards.fs", PATCHED_FS)
+        git(self.e.es, "add", "-A")
+        r = git(self.e.es, "commit", "-q", "-m", "patched", check=False)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        write(self.e.es, "src/forth/timecards.fs", PATCHED_FS + "x\n")
+        git(self.e.es, "add", "-A")
+        r = git(self.e.es, "commit", "-q", "-m", "more", check=False)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("CHANGED  src/forth/timecards.fs", r.stderr)
+
+    def test_strict_applier_has_no_fuzz(self):
+        data = b"a\nb\nc\n"
+        good = "+++ b/f\n@@ -2 +2 @@\n-b\n+B\n"
+        self.assertEqual(lc.apply_patch_strict(data, good, "f"), b"a\nB\nc\n")
+        with self.assertRaises(lc.LockError):
+            lc.apply_patch_strict(data, good.replace("@@ -2", "@@ -1"), "f")   # wrong line: no shifting
+
+
 class RealRepoTests(unittest.TestCase):
     def test_real_manifest_is_wellformed_and_covers_key_files(self):
         with open(os.path.join(REAL_ROOT, lc.MANIFEST), encoding="utf-8") as fh:
