@@ -291,9 +291,9 @@ ES_SECTIONS = ["Para qué sirve esta guía", "Antes de empezar", "El reto compar
                "Traza una ejecución", "Compara los diseños ordinarios y los raros", "Qué demuestran los ejercicios",
                "Modos de fallo, costos y límites", "Conexiones a lo largo del repositorio", "Autoevaluación", "Lecturas adicionales"]
 ES_SHARED = ("La [especificación del reto](../../introduccion.md#qué-hace-el-reto) pide tarjetas con una categoría y de 10 a 19 horas enteras. "
-             "Las categorías se repiten en ciclo: `Meetings`, `Coding`, `Debugging` y `Learning`. Suma las horas de cada tarjeta al total "
+             "Las categorías se repiten en ciclo: `Reuniones`, `Programación`, `Depuración` y `Aprendizaje`. Suma las horas de cada tarjeta al total "
              "acumulado. Detente cuando el total pasa de 40. Conserva la **primera tarjeta con la que el total pasa de 40**. Un total de "
-             "exactamente 40 continúa. Cuatro tarjetas de 10 horas necesitan una quinta tarjeta, de la categoría `Meetings`. Las "
+             "exactamente 40 continúa. Cuatro tarjetas de 10 horas necesitan una quinta tarjeta, de la categoría `Reuniones`. Las "
              "ejecuciones conformes tienen de 3 a 5 tarjetas y un total de 41 a 59 horas.")
 ES_FIVE = ["Qué se repite.", "Dónde vive el estado.", "Qué hace avanzar el paso siguiente.", "Qué lo detiene.", "Qué confirma."]
 ES_FOUR = ["Traza.", "Explica.", "Transfiere.", "Evidencia."]
@@ -361,8 +361,8 @@ class SpanishContract(unittest.TestCase):
             self.assertIn(must, sg.SHARED_CHALLENGE.lower())
         for banned in ("hasta 40", "a partir de 40", "40 o más", "al menos 40", "alcanza 40", "llega a 40", "desafío", "ficha"):
             self.assertNotIn(banned, sg.SHARED_CHALLENGE)
-        for category in ("Meetings", "Coding", "Debugging", "Learning"):
-            self.assertIn(f"`{category}`", sg.SHARED_CHALLENGE)    # the four categories are data: always in code font, never translated
+        for category in ("Reuniones", "Programación", "Depuración", "Aprendizaje"):
+            self.assertIn(f"`{category}`", sg.SHARED_CHALLENGE)    # the four categories are data: always in code font (the Spanish names; see translation/glossary.es.yaml)
 
     def intro_with(self, heading):
         """Write the scratch intro with this challenge heading, at the Spanish name and at the name this checkout's layout reads."""
@@ -432,7 +432,7 @@ class SpanishContract(unittest.TestCase):
 
     def test_the_shared_paragraph_must_use_the_frozen_wording(self):
         for old, new in (("pasa de 40. Conserva", "llega a 40. Conserva"), ("Detente cuando", "Para cuando"),
-                         ("un total de 41 a 59 horas", "un total de 41 a 60 horas"), ("`Debugging`", "Debugging")):
+                         ("un total de 41 a 59 horas", "un total de 41 a 60 horas"), ("`Depuración`", "Depuración")):
             with self.subTest(old):
                 self.broken(old, new, "must start with the standard paragraph")
 

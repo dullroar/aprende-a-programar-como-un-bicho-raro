@@ -373,7 +373,7 @@ class MutationsEs(Mutations, unittest.TestCase):
 
     def test_spanish_words_are_the_agreed_ones(self):
         # Contract for the translation tasks: these exact words, not the English ones.
-        self.assertEqual(self.w.aside, "Bicho raro, Interpreta, Camino indirecto, Hallazgos y Octetos")
+        self.assertEqual(self.w.aside, "Bicho raro, Impulso, Camino indirecto, Huellas y Octetos")
         self.assertEqual(self.w.challenge_heading, "Qué hace el reto")
         self.assertEqual(set(self.w.labels), {"garantizado", "permitido por la implementación", "aprovechado por accidente"})
         self.assertNotIn(ENGLISH["count"], SAMPLES["es"]["count"])

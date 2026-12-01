@@ -1,6 +1,6 @@
 ---
 id: k06-ci-green
-status: pending
+status: done
 depends_on: [z00-reader-package]
 touches:
   - tools/**
@@ -17,9 +17,9 @@ touches:
 lane: none
 gate: test -s plans/v4-es-2/records/k06-ci-green.md && grep -q '^workflow-commands-pass: yes$' plans/v4-es-2/records/k06-ci-green.md && grep -Eq '^pdfs-rebuilt: (yes|no)$' plans/v4-es-2/records/k06-ci-green.md && BOOK_LANG=es PYTHONDONTWRITEBYTECODE=1 python3 -B lessons/book/test_cs.py && python3 -I tools/test_lock_code.py && python3 -I tools/lock_code.py --verify && python3 -I tools/edition_checks.py && python3 -I tools/verify.py --fast && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: claude sonnet
+claimed_at: "2026-12-01T17:30:58Z"
+evidence: gate passed 2026-12-01 (driver-verified)
 ---
 # Make the checks of the pull request pass
 
