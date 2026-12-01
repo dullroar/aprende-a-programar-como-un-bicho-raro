@@ -72,6 +72,25 @@ Recorded by Claude from Jim's answers in the session.
 4. **Part III (translation guide and upstream package):** start it. Note: the plan's entry gate names the outside adversarial review (the Jury) as evidence. That review has not happened yet; Jim waives that part of the gate for starting the drafting work. Nothing is published, pushed or sent to the upstream maintainers by the loop. The approval of both guides stays a separate checkpoint.
 5. **Tag a third release candidate** (`v4-es.0-rc3`, local, not pushed) when the six families and the recall test are done and the release check passes.
 
+## 2026-11-30 Twelve decisions of plan v4-es-2 (step r01-rules)
+
+The owner approved the 12 decisions of `plans/v4-es-2/records/d01-decisions.md` on 2026-11-30. Step r01-rules writes them into the style guide, the glossary and `translation/edition-terms.yaml`.
+
+1. D1: acronym "Bicho raro, Impulso, Camino indirecto, Huellas y Octetos"; the aside is "Mentira, claro.".
+2. D2: keep the marker `DEMO ONLY` and gloss it once in each document as "solo demostración".
+3. D3: the term for callback is "retrollamada", with "(*callback*)" on first use in each chapter. This replaces decision C of 2026-11-20.
+4. D4: the course document is "Programa del curso". File names change with it.
+5. D5: links go to `es.wikipedia.org` when a Spanish article exists. The new host needs the owner's approval; it is given.
+6. D6: the credit sentence to the English source on the copyright page of all three documents.
+7. D7: one subtitle: "Programas que no deberías escribir. Características de los lenguajes que sí deberías entender."
+8. D8: "bicho" is the house word for "bug". The introduction says so once.
+9. D9: "informática" names the discipline. "Cómputo" stays for the act of computing.
+10. D10: all five humor changes (a to e) are accepted. The rows are in `translation/humor-register.jsonl`.
+11. D11: card categories are Spanish in prose. A frozen family keeps the English output, with one note in each chapter.
+12. D12: rename the three student-visible files, and move the scaffolding under `translation/`.
+
+**Difference from older rules.** The edition principle (section "Principio de la edición" of `translation/house-style.es.md`) wins over rule 12 ("Sin deriva") and rule 13 where they conflict. Two differences: the categories in prose (D11) and the added sentence about "bicho" in the introduction (D8). Number rule: five digits or more use a non-breaking space (`65 535`); four digits have no separator.
+
 ## 2026-11-30 CI check "PDF release gate" made able to run (step k01-ci-pdf-gate)
 
 The workflow now installs `requirements-es.txt` (PyYAML), sets `BOOK_LANG=es` and runs on pushes to `loop/es-v4`. No check was removed. Jim authorized this change for this step only.

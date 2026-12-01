@@ -23,3 +23,7 @@ gist: "Read me when: you translate card counts, hours ranges, sandbox wording, r
 - A generated block marker names its page by the English key. The entries' `lesson:` names it in the layout here. Compare through `cs.E()` (`cs.on_page`), never `==`.
 - In `lessons/book/test_cs.py`, give a test its own README text in a scratch copy. Run `python3 -I tools/scratch_proof.py --tests` after every `lessons/book` test change.
 - A test in `lessons/book` that reads a real file finds it with `catalog.checkout().path(english_path)`, never a literal path.
+- Edition principle: the edition names its English source, then reads as a book by a Spanish-speaking author. English stays only where required. It wins over rules 12 and 13 of `translation/house-style.es.md`. Never change a fact, add a guarantee or change code.
+- Card categories: write the four words in Spanish in prose. A frozen family prints English, so keep its output and add the note once in each chapter. Never translate program output.
+- Numbers: five digits or more use a non-breaking space (`65 535`). Four digits have no separator (`2048`).
+- The decisions of plan v4-es-2 are in `translation/decisions.md`. The banned forms are in `translation/edition-terms.yaml`.
