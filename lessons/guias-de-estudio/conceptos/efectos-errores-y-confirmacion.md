@@ -95,7 +95,7 @@ La traza decisiva aquí es la de un *fallo*. Para cada entrada, la tabla da el f
 | `tcl-weird`, recursión desactivada (B12) | el segundo disparador nunca se activa | la tarjeta 2 se insertó y se contó | se imprimió una fila, `entries=2` |
 | `tar-gnu-weird`, reloj demasiado corto (B17) | la tercera tarjeta nunca se cierra | dos tarjetas | `the clock ran out`, estado de salida 3 |
 | `cobol-weird`, error de tamaño | la suma que desborda deja el campo | la tarjeta se registra primero | el manejador reconecta `NEXT-CARD`: un *error como regla de parada* |
-| `javascript-events`, un escuchador de eventos lanza una excepción | una inserción sin confirmar: `ROLLBACK` una vez | filas ya impresas | `timecards: <message>` y estado de salida 1 |
+| `javascript-events`, un oyente de eventos (*listener*) lanza una excepción | una inserción sin confirmar: `ROLLBACK` una vez | filas ya impresas | `timecards: <message>` y estado de salida 1 |
 
 **Cómo leer la tabla.** Las inserciones de SQLite, las impresiones en Perl y las escrituras de archivos en los *callouts* de C sobreviven al fallo final de la coincidencia. En .NET el motor solo devuelve el estado de la coincidencia. Una coincidencia fallida no deja capturas de tarjetas al anfitrión, aunque este aún escribe su encabezado de informe y su resumen. En el experimento de ruta relativa de pcre2grep, el proceso auxiliar inicial no logra iniciarse, así que no hay filas ni salida.
 

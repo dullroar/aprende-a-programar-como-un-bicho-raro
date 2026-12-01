@@ -18,7 +18,7 @@ El reto permite una sola sentencia. Estas filas tratan de encajar un programa co
 | **Python** | Sin bucles `;` ni expresiones de sentencia | `iter(<lambda>, False)` más tuplas y `[-1]` | Expresiones que hacen el papel de sentencias |
 | **Kotlin** | Sin `for(;;)` | `generateSequence`, que termina en null | Una secuencia es un bucle |
 | **JavaScript** (`javascript`) | Después de `let i = ...` en un encabezado `for`, una coma inicia el siguiente *declarador*; no es el operador coma, así que el inicializador no puede ejecutar además sentencias | El objeto de estado pasa por una función flecha que lo termina con el operador coma | Reconoce qué coma tienes |
-| **JavaScript** (`javascript-events`) | `emit()` ejecuta sus escuchadores de eventos (*listeners*, funciones que reaccionan a un evento) antes de retornar, así que una cadena de eventos es una recursión con un nivel más por cada tarjeta, y un throw en un escuchador de eventos llega a quien hizo la llamada | `setImmediate` entre tarjetas, así que la pila se desenrolla, y un `try` en cada escuchador de eventos que convierte un throw en un evento `failed` | Identifica qué llamadas retornan antes de que empiece la siguiente |
+| **JavaScript** (`javascript-events`) | `emit()` ejecuta sus oyentes de eventos (*listeners*, funciones que reaccionan a un evento) antes de retornar, así que una cadena de eventos es una recursión con un nivel más por cada tarjeta, y un throw en un oyente de eventos llega a quien hizo la llamada | `setImmediate` entre tarjetas, así que la pila se desenrolla, y un `try` en cada oyente de eventos que convierte un throw en un evento `failed` | Identifica qué llamadas retornan antes de que empiece la siguiente |
 
 ## ¿Sin variables? Busca otro lugar donde guardar el estado
 

@@ -170,7 +170,7 @@ msgstr "⟦SEP_0003⟧ **Una clausura que es la máquina de estados** ⟦SEP_000
 #: lessons/patterns.md:44
 msgctxt "s-85fd3a95faf3-0032"
 msgid "⟦SEP_0005⟧ **A chain of listeners** ⟦SEP_0006⟧ [JavaScript events](⟦DEST_0001⟧) ⟦CODE_0002⟧ ⟦SEP_0007⟧ Each listener does one step and emits the event that the next one waits for. ⟦CODE_0003⟧ is a call on the current stack, and ⟦CODE_0004⟧ gives the event loop a turn between cards ⟦SEP_0008⟧"
-msgstr "⟦SEP_0005⟧ **Una cadena de escuchadores de eventos** ⟦SEP_0006⟧ [Eventos de JavaScript](⟦DEST_0001⟧) ⟦CODE_0002⟧ ⟦SEP_0007⟧ Cada escuchador hace un paso y emite el evento que espera el siguiente. ⟦CODE_0003⟧ es una llamada sobre la pila actual, y ⟦CODE_0004⟧ da un turno al bucle de eventos entre tarjetas ⟦SEP_0008⟧"
+msgstr "⟦SEP_0005⟧ **Una cadena de oyentes de eventos (*listener*)** ⟦SEP_0006⟧ [Eventos de JavaScript](⟦DEST_0001⟧) ⟦CODE_0002⟧ ⟦SEP_0007⟧ Cada oyente hace un paso y emite el evento que espera el siguiente. ⟦CODE_0003⟧ es una llamada sobre la pila actual, y ⟦CODE_0004⟧ da un turno al bucle de eventos entre tarjetas ⟦SEP_0008⟧"
 
 #: lessons/patterns.md:45
 msgctxt "s-9ddfc02ad341-0033"

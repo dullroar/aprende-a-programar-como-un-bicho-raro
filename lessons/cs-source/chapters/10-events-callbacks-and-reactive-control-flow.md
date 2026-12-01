@@ -5,7 +5,7 @@ Para una ruta de lectura avanzada con trazas y experimentos, consulta la [guía 
 
 Cada entrada de este libro responde una pregunta: **¿quién decide qué se ejecuta después?** En un bucle `for`, el bucle decide. En una canalización con evaluación perezosa, decide quien pide el siguiente valor. En este capítulo decide otra cosa: un *evento*, un aviso de que ocurrió algo. Un programa registra funciones pequeñas y otra parte del sistema las llama cuando ocurre algo. El programa no dice cuándo.
 
-Eso suena a una ventana con botones, pero es una forma general de organizar el flujo de control. Este libro la muestra con ejemplos pequeños y sin trucos ocultos. [[entry:javascript-events]] usa solo diez escuchadores de eventos en un emisor. Un escuchador es una función que se registra para un evento y el emisor anuncia el evento. No hay ninguna sentencia de bucle. Los demás capítulos muestran cómo un contador, una demanda o una reescritura decide qué código se ejecuta. Este muestra qué cambia cuando la que decide es una *notificación*.
+Eso suena a una ventana con botones, pero es una forma general de organizar el flujo de control. Este libro la muestra con ejemplos pequeños y sin trucos ocultos. [[entry:javascript-events]] usa solo diez oyentes de eventos (*listener*) en un emisor. Un oyente es una función que se registra para un evento y el emisor anuncia el evento. No hay ninguna sentencia de bucle. Los demás capítulos muestran cómo un contador, una demanda o una reescritura decide qué código se ejecuta. Este muestra qué cambia cuando la que decide es una *notificación*.
 
 **Al terminar este capítulo, podrás:**
 
@@ -27,14 +27,14 @@ Hay dos formas de saber que algo ocurrió: **sondeo** y **notificación**. El so
 
 | | Un bucle | Un emisor síncrono | Eventos programados |
 |---|---|---|---|
-| Ejemplo | [[entry:javascript]] | Los mismos escuchadores de eventos, con `emit('generate')` en lugar de `later('generate')` | [[entry:javascript-events]] |
-| Quién inicia la siguiente tarjeta | La sentencia `for` | El último escuchador de eventos, que llama a `emit` | El último escuchador de eventos, que se lo pide al bucle de eventos |
+| Ejemplo | [[entry:javascript]] | Los mismos oyentes de eventos, con `emit('generate')` en lugar de `later('generate')` | [[entry:javascript-events]] |
+| Quién inicia la siguiente tarjeta | La sentencia `for` | El último oyente de eventos, que llama a `emit` | El último oyente de eventos, que se lo pide al bucle de eventos |
 | La pila de llamadas (que guarda las llamadas activas) entre dos tarjetas | Vacía | **Crece** unos cuantos marcos por cada tarjeta | Vacía |
 | Una ejecución de un millón de tarjetas | Sin problemas | `RangeError: Maximum call stack size exceeded` | Sin problemas |
-| Un escuchador de eventos que lanza una excepción | No aplica | La excepción sube a quien llamó a `emit` y pasa por todas las tarjetas anteriores | La excepción llega a la retrollamada programada, así que cada escuchador captura la suya |
-| Qué más se puede ejecutar entre dos tarjetas | Nada | Nada | Cualquier tarea del bucle de eventos: temporizadores, entrada y salida (I/O) u otros escuchadores de eventos |
+| Un oyente de eventos que lanza una excepción | No aplica | La excepción sube a quien llamó a `emit` y pasa por todas las tarjetas anteriores | La excepción llega a la retrollamada programada, así que cada oyente captura la suya |
+| Qué más se puede ejecutar entre dos tarjetas | Nada | Nada | Cualquier tarea del bucle de eventos: temporizadores, entrada y salida (I/O) u otros oyentes de eventos |
 
-La columna del medio tiene trampa. *Parece* un caso de eventos, pero se comporta como una recursión. En Node, `EventEmitter.emit()` llama a todos los escuchadores del evento en el orden en que se registraron **antes de retornar**. Si un escuchador de eventos vuelve a emitir, la pila crece. El bucle de eventos no interviene en absoluto. Solo una llamada a algo como `setImmediate()` le deja el siguiente paso al bucle de eventos. Primero se vacía la pila.
+La columna del medio tiene trampa. *Parece* un caso de eventos, pero se comporta como una recursión. En Node, `EventEmitter.emit()` llama a todos los oyentes del evento en el orden en que se registraron **antes de retornar**. Si un oyente de eventos vuelve a emitir, la pila crece. El bucle de eventos no interviene en absoluto. Solo una llamada a algo como `setImmediate()` le deja el siguiente paso al bucle de eventos. Primero se vacía la pila.
 
 ## Lee una traza
 
@@ -55,11 +55,11 @@ El anidamiento muestra la pila de llamadas. Dentro de un turno, los eventos son 
 ```mermaid
 sequenceDiagram
     accTitle: Un turno de eventos programados. emit anida llamadas y el bucle de eventos separa los turnos
-    accDescr: Diagrama de secuencia. El bucle de eventos inicia un turno al llamar al escuchador de eventos de generate. Ese escuchador emite card-created, así que el emisor llama al escuchador de card-created dentro de la llamada en curso. Ese escuchador emite card-saved y el emisor llama al escuchador de card-saved dentro de esa llamada. Los escuchadores retornan en orden inverso y así se vacía la pila. El último escuchador le pidió al bucle de eventos el siguiente turno con setImmediate. El bucle de eventos solo inicia ese turno cuando la pila está vacía.
+    accDescr: Diagrama de secuencia. El bucle de eventos inicia un turno al llamar al oyente de eventos de generate. Ese oyente emite card-created, así que el emisor llama al oyente de card-created dentro de la llamada en curso. Ese oyente emite card-saved y el emisor llama al oyente de card-saved dentro de esa llamada. Los oyentes retornan en orden inverso y así se vacía la pila. El último oyente le pidió al bucle de eventos el siguiente turno con setImmediate. El bucle de eventos solo inicia ese turno cuando la pila está vacía.
     participant L as Bucle de eventos
-    participant G as Escuchador de eventos de generate
-    participant C as Escuchador de eventos de card-created
-    participant S as Escuchador de eventos de card-saved
+    participant G as Oyente de eventos de generate
+    participant C as Oyente de eventos de card-created
+    participant S as Oyente de eventos de card-saved
     L->>G: Empieza un turno
     G->>C: emit card-created: llamada anidada
     C->>S: emit card-saved: otra llamada anidada
@@ -74,22 +74,22 @@ sequenceDiagram
 
 Las fuentes son la [documentación de `events`](https://nodejs.org/api/events.html) de Node.js (en inglés) y su guía sobre el [bucle de eventos, los temporizadores y `process.nextTick()`](https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick) (en inglés).
 
-- **`emit()` es síncrono.** Los escuchadores de eventos se ejecutan en el orden en que se registraron, antes de que `emit` retorne. La documentación lo promete. No ocurre por accidente.
-- **El nombre `error` es especial.** Si no hay un escuchador de eventos, `emit('error', e)` *lanza* `e`. Si no hay un escuchador para cualquier otro nombre, no pasa nada.
-- **Cada `emit` usa una copia de la lista de escuchadores de eventos.** Si un escuchador quita o agrega escuchadores, cambia lo que hará el *siguiente* emit. La emisión en curso no cambia.
+- **`emit()` es síncrono.** Los oyentes de eventos se ejecutan en el orden en que se registraron, antes de que `emit` retorne. La documentación lo promete. No ocurre por accidente.
+- **El nombre `error` es especial.** Si no hay un oyente de eventos, `emit('error', e)` *lanza* `e`. Si no hay un oyente para cualquier otro nombre, no pasa nada.
+- **Cada `emit` usa una copia de la lista de oyentes de eventos.** Si un oyente quita o agrega oyentes, cambia lo que hará el *siguiente* emit. La emisión en curso no cambia.
 - **Los temporizadores, los trabajos inmediatos y las microtareas tienen un orden** que quizá no esperas. Cuando termina el código actual, Node ejecuta las retrollamadas de `process.nextTick` y luego las de las promesas (microtareas). Ese es el orden en un módulo de CommonJS. En un módulo ES, las retrollamadas de las promesas se ejecutan primero. Después, Node recorre el bucle de eventos: primero los temporizadores vencidos, luego las retrollamadas de entrada y salida, después las de `setImmediate` y así sucesivamente. Si el módulo principal llama a `setTimeout(fn, 0)` y `setImmediate(fn)`, *no hay garantía* de cuál se ejecuta primero: depende de cuánto tardó en arrancar el proceso. Dentro de una retrollamada de entrada y salida, `setImmediate` siempre se ejecuta primero. Este comportamiento depende de la implementación. Es del tipo que describe [[hyrums-law]]. Por eso [[entry:javascript-events]] usa solo `setImmediate` y nunca depende del orden entre los dos.
-- **Un `try` alrededor de `emit` no captura el fallo de un escuchador de eventos `async`.** El escuchador devuelve una promesa y `emit` ya retornó. La opción `captureRejections` convierte ese rechazo en un evento `error`.
-- **Alguien debe hacerse cargo de los escuchadores de eventos.** Un escuchador que nadie retira puede mantener vivo un objeto entero. Node avisa cuando un evento tiene más de diez escuchadores, porque eso suele indicar una fuga. Un temporizador o un trabajo inmediato pendiente puede impedir que el proceso termine. Al terminar, [[entry:javascript-events]] retira todos los escuchadores. Su laboratorio comprueba que no quede ningún temporizador ni trabajo inmediato.
+- **Un `try` alrededor de `emit` no captura el fallo de un oyente de eventos `async`.** El oyente devuelve una promesa y `emit` ya retornó. La opción `captureRejections` convierte ese rechazo en un evento `error`.
+- **Alguien debe hacerse cargo de los oyentes de eventos.** Un oyente que nadie retira puede mantener vivo un objeto entero. Node avisa cuando un evento tiene más de diez oyentes, porque eso suele indicar una fuga. Un temporizador o un trabajo inmediato pendiente puede impedir que el proceso termine. Al terminar, [[entry:javascript-events]] retira todos los oyentes. Su laboratorio comprueba que no quede ningún temporizador ni trabajo inmediato.
 
 ## Máquinas de estados, reentrada y finalización
 
-Un programa de escuchadores de eventos es un [[transition-system]]: tiene un estado y los eventos provocan transiciones. [[entry:javascript-events]] guarda su estado en un solo objeto al que solo acceden los escuchadores. Cada escuchador es una transición. Dos preguntas permiten saber si un programa así está bien construido.
+Un programa de oyentes de eventos es un [[transition-system]]: tiene un estado y los eventos provocan transiciones. [[entry:javascript-events]] guarda su estado en un solo objeto al que solo acceden los oyentes. Cada oyente es una transición. Dos preguntas permiten saber si un programa así está bien construido.
 
-**¿Se puede volver a llamar a un escuchador de eventos mientras aún se ejecuta?** Eso es la *reentrada*. Un `emit` síncrono lo permite: un escuchador emite un evento y el escuchador de ese evento vuelve a emitir el primero. Eso es justo lo que ocurre en la columna síncrona de arriba. La pila paga el precio. La versión programada no admite esa reentrada porque la siguiente tarjeta se procesa en otro turno.
+**¿Se puede volver a llamar a un oyente de eventos mientras aún se ejecuta?** Eso es la *reentrada*. Un `emit` síncrono lo permite: un oyente emite un evento y el oyente de ese evento vuelve a emitir el primero. Eso es justo lo que ocurre en la columna síncrona de arriba. La pila paga el precio. La versión programada no admite esa reentrada porque la siguiente tarjeta se procesa en otro turno.
 
-**¿Termina?** Una cadena de eventos que nunca se detiene es un bucle que nadie ve. El programa debe tener un escuchador de eventos que *no* anuncie el siguiente paso. También debe revertir lo que no se confirmó, cerrar la base de datos, retirar los escuchadores y detener los temporizadores. En [[entry:javascript-events]] esa función corresponde a `finished` (o a `failed`). Luego `done` retira todo.
+**¿Termina?** Una cadena de eventos que nunca se detiene es un bucle que nadie ve. El programa debe tener un oyente de eventos que *no* anuncie el siguiente paso. También debe revertir lo que no se confirmó, cerrar la base de datos, retirar los oyentes y detener los temporizadores. En [[entry:javascript-events]] esa función corresponde a `finished` (o a `failed`). Luego `done` retira todo.
 
-Un escuchador de eventos no puede pausarse a mitad de camino y reanudarse después. Por eso una cadena de escuchadores no es una corrutina (mira [[coroutine]]). Cada escuchador se ejecuta hasta el final y retorna. El siguiente empieza de cero. El estado debe quedar fuera de los escuchadores. Lo mismo ocurre con una clausura (mira [[closure]]) que se usa como retrollamada: conserva variables, pero no conserva un *punto* para reanudar la ejecución.
+Un oyente de eventos no puede pausarse a mitad de camino y reanudarse después. Por eso una cadena de oyentes no es una corrutina (mira [[coroutine]]). Cada oyente se ejecuta hasta el final y retorna. El siguiente empieza de cero. El estado debe quedar fuera de los oyentes. Lo mismo ocurre con una clausura (mira [[closure]]) que se usa como retrollamada: conserva variables, pero no conserva un *punto* para reanudar la ejecución.
 
 ## Contrapresión y cuándo conviene evitar los eventos
 
@@ -113,7 +113,7 @@ Decirle al consumidor "ocurrió algo" no le dice al productor que baje el ritmo.
 
 Los eventos tampoco convienen cuando:
 
-- hay exactamente un escuchador de eventos y siempre es el mismo. Una llamada a una función dice lo mismo y es más corta. Un depurador permite recorrerla paso a paso;
+- hay exactamente un oyente de eventos y siempre es el mismo. Una llamada a una función dice lo mismo y es más corta. Un depurador permite recorrerla paso a paso;
 - el orden debe ser evidente. Con eventos, el orden está en los nombres y en la secuencia de registro;
 - necesitas que te devuelvan un resultado. Un evento anuncia algo y no responde.
 
@@ -123,7 +123,7 @@ No toda retrollamada es un evento ni toda ventana se rige por eventos. La tabla 
 
 | Entrada | Qué tiene | ¿El programa se rige por eventos? |
 |---|---|---|
-| [[entry:javascript-events]] | Diez escuchadores de eventos en un emisor, `setImmediate` entre tarjetas y un temporizador para el pulso | **Sí.** Los escuchadores de eventos son el programa |
+| [[entry:javascript-events]] | Diez oyentes de eventos en un emisor, `setImmediate` entre tarjetas y un temporizador para el pulso | **Sí.** Los oyentes de eventos son el programa |
 | [[entry:javascript]] | Una sentencia `for` y luego una retrollamada de `setInterval` para el pulso | Solo el pulso. Un bucle procesa las tarjetas |
 | [[entry:javascript-weird]] | Una canalización por demanda y luego el mismo temporizador | Solo el pulso. Las tarjetas se obtienen bajo demanda |
 | [[entry:tar-gnu-weird]] | tar ejecuta un comando en cada punto de control | **Sí.** Una retrollamada externa hace que una máquina de estados avance un paso. No hay bucle en el programa |

@@ -113,7 +113,7 @@ La hoja de trabajo, completada para entradas representativas. El testigo habitua
 | `cmake` | un `while()` sin cuerpo | `CMAKE_MATCH_1`..`5` | la condición, expandida de nuevo |
 | `haskell-weird` | una lista perezosa de celdas con efectos | el total de cada tarjeta, leído de la tarjeta anterior | la demanda de `span` |
 | `javascript-weird` | tres clausuras | variables que ellas capturan | llamadas a `next()` |
-| `javascript-events` | escuchadores de eventos en un emisor | el objeto `s` y los registros | eventos, un turno por tarjeta |
+| `javascript-events` | oyentes de eventos (*listener*) en un emisor | el objeto `s` y los registros | eventos, un turno por tarjeta |
 | `lisp-weird` | cinco clases, un método cada una | el objeto `ledger`, la cadena de clases | métodos que ejecuta `or` |
 | `tcl-weird` | filas de texto de Tcl, un disparador | filas de tabla | el disparador que se activa a sí mismo |
 | `apl-weird` | funciones escritas en tiempo de ejecución | líneas "gene" del código fuente | llamadas a lo largo de una cadena |
@@ -134,7 +134,7 @@ La hoja de trabajo, completada para entradas representativas. El testigo habitua
 | `cmake` | la evaluación siguiente de `while()` | una coincidencia de 41 `x` | `sqlite3` | ejecución de prueba que imprime los registros |
 | `haskell-weird` | forzar una celda | el predicado de `span` | `COMMIT` y luego `hClose` | ejecución de prueba con una lista de horas con un error al final |
 | `javascript-weird` | la petición del consumidor | asignación de `over` | `save` por petición | script de prueba que cuenta las peticiones (4 para 3 tarjetas) |
-| `javascript-events` | `emit` y `setImmediate` | `total > limit` en un escuchador de eventos | `COMMIT` en `finished` | script de prueba que registra cada emisión y cada turno |
+| `javascript-events` | `emit` y `setImmediate` | `total > limit` en un oyente de eventos | `COMMIT` en `finished` | script de prueba que registra cada emisión y cada turno |
 | `lisp-weird` | el siguiente método aplicable | `or` se detiene en true | un método `:around`, un `sqlite3` | ejecución de prueba que imprime el valor de retorno de cada método |
 | `tcl-weird` | el final de la inserción del disparador | `WHERE NEW.running_total <= 40` | un `db transaction` | ejecución de prueba que registra `hours` y `born` |
 | `apl-weird` | `⎕FX` y `⍎` | compresión `Alive/` | `COMMIT` tras la cadena | `⎕CR` de `Card2` que muestra los genes `T←46` |

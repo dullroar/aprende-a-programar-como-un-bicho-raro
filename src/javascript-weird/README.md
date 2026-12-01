@@ -92,7 +92,7 @@ sequenceDiagram
 
 **Qué muestra:** la demanda fluye *hacia arriba* por la canalización y las tarjetas fluyen *hacia abajo*. No se saca nada hasta que `toArray()` lo pide, y cada petición hace pasar una tarjeta por todo el recorrido: sacada, sellada, guardada. El bucle es el consumidor que vuelve a pedir. Una clausura es una función que conserva las variables del lugar donde se creó. Las tres clausuras (`cards`, `machine`, `hoursFrom`) forman aquí una sola columna, porque cada una es llamada por la anterior.
 
-**Por qué importa este mecanismo:** el estado vive en clausuras: el número del generador y el conteo, el total y la bandera de parada de la máquina. Nada más puede acceder a él. La regla de parada es una variable capturada, `over`, que se asigna en la misma llamada que crea la tarjeta que cruza. Compara [`javascript`](../javascript/README.md), donde una sentencia `for` impulsa el mismo trabajo, y [`javascript-events`](../javascript-events/README.md), donde lo hacen los escuchadores de eventos.
+**Por qué importa este mecanismo:** el estado vive en clausuras: el número del generador y el conteo, el total y la bandera de parada de la máquina. Nada más puede acceder a él. La regla de parada es una variable capturada, `over`, que se asigna en la misma llamada que crea la tarjeta que cruza. Compara [`javascript`](../javascript/README.md), donde una sentencia `for` impulsa el mismo trabajo, y [`javascript-events`](../javascript-events/README.md), donde lo hacen los oyentes de eventos.
 
 ## Cómo funciona el truco
 

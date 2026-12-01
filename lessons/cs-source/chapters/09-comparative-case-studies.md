@@ -32,7 +32,7 @@ Haz estas dos preguntas sobre cualquier entrada y las raras dejarán de parecer 
 | [[entry:tcl-weird]] | Filas de SQL que contienen el código fuente almacenado | La búsqueda de un comando desconocido por parte del intérprete y los disparadores |
 | [[entry:javascript]] | Propiedades de un objeto literal en un `for` sin cuerpo | La sentencia `for`: inicializador, condición e iterador |
 | [[entry:javascript-weird]] | Variables capturadas por clausuras (*closure*, funciones junto con su entorno léxico) | La demanda del consumidor sobre un iterador: cada `next()` ejecuta un paso |
-| [[entry:javascript-events]] | Un objeto al que solo acceden los escuchadores de eventos de un `EventEmitter` | Un evento y luego el planificador: cada escuchador de eventos emite el siguiente evento y `setImmediate` da un turno al bucle de eventos entre tarjetas |
+| [[entry:javascript-events]] | Un objeto al que solo acceden los oyentes de eventos (*listener*) de un `EventEmitter` | Un evento y luego el planificador: cada oyente de eventos emite el siguiente evento y `setImmediate` da un turno al bucle de eventos entre tarjetas |
 
 ## Cómo se escribe un programa, se vuelve a leer y se ejecuta
 

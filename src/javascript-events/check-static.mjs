@@ -1,5 +1,5 @@
 // Demuestra las restricciones de esta entrada solo con el texto fuente: ninguna sentencia de bucle, ningún eval ni código dinámico, ninguna red,
-// ningún módulo de procesos ni vm, el arranque es UN solo emit, cada evento del contrato tiene un escuchador, y la única vía a la siguiente
+// ningún módulo de procesos ni vm, el arranque es UN solo emit, cada evento del contrato tiene un oyente, y la única vía a la siguiente
 // tarjeta pasa por el planificador (nunca un emit que se llame a sí mismo).
 // Usage: node check-static.mjs timecards.mjs
 import { readFileSync } from 'node:fs';
@@ -45,7 +45,7 @@ const starts = raw.split('\n').filter(l => /^if \(.*\) program\(realWorld\(\)\)\
 if (starts.length !== 1) fail("the file must end with exactly one line: if (<is this the main file>) program(realWorld()).emit('start');");
 if (count(raw.replace(/\/\/.*$/gm, ''), /emit\('start'\)/g) !== 1) fail("emit('start') must appear exactly once");
 
-// Cada evento del contrato tiene un escuchador, y no se escucha nada más.
+// Cada evento del contrato tiene un oyente, y no se escucha nada más.
 const names = [...raw.replace(/\/\/.*$/gm, '').matchAll(/\bon\('([a-z-]+)'/g)].map(m => m[1]).sort();
 const want = ['card-created', 'card-saved', 'done', 'error', 'failed', 'finished', 'frame', 'generate', 'start', 'total-updated'];
 if (JSON.stringify(names) !== JSON.stringify(want)) fail(`the listeners must be exactly ${want.join(', ')}; found ${names.join(', ')}`);

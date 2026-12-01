@@ -27,7 +27,7 @@ flowchart TD
     D -->|Sí| E["Termina de guardar los registros de DEMO ONLY en SQLite local y luego muestra el resultado"]
 ```
 
-En lo que las entradas no se ponen de acuerdo es en el *cómo*. El README de cada entrada tiene una sección **Flujo del programa** con su propia imagen, y el libro la muestra en la página de la lección del lenguaje de esa entrada, bajo **Cómo se ejecuta cada programa**. Esas imágenes no son todas diagramas de flujo, porque las máquinas no son todas iguales. Un programa COBOL con un `GO TO` reescrito es un estado que cambia. Un programa Haskell es una demanda que tira del resultado. Un programa m4 es texto que se lee de nuevo. Un programa Node construido con escuchadores de eventos es una conversación. Si una imagen pudiera pegarse sin cambios en diez entradas, no enseñaría nada.
+En lo que las entradas no se ponen de acuerdo es en el *cómo*. El README de cada entrada tiene una sección **Flujo del programa** con su propia imagen, y el libro la muestra en la página de la lección del lenguaje de esa entrada, bajo **Cómo se ejecuta cada programa**. Esas imágenes no son todas diagramas de flujo, porque las máquinas no son todas iguales. Un programa COBOL con un `GO TO` reescrito es un estado que cambia. Un programa Haskell es una demanda que tira del resultado. Un programa m4 es texto que se lee de nuevo. Un programa Node construido con oyentes de eventos (*listener*) es una conversación. Si una imagen pudiera pegarse sin cambios en diez entradas, no enseñaría nada.
 
 ### Dónde difieren las entradas
 

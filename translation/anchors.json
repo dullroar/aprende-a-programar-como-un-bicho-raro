@@ -5082,8 +5082,8 @@
     {
      "en": "Listeners all the way down",
      "en_id": "listeners-all-the-way-down",
-     "es": "Escuchadores de eventos hasta el fondo",
-     "es_id": "escuchadores-de-eventos-hasta-el-fondo",
+     "es": "Oyentes de eventos hasta el fondo",
+     "es_id": "oyentes-de-eventos-hasta-el-fondo",
      "level": 2,
      "line": 109
     },
@@ -5182,7 +5182,7 @@
     "how-the-hell-does-that-work-1": "cómo-demonios-funciona-eso-1",
     "how-the-hell-does-that-work-2": "cómo-demonios-funciona-eso-2",
     "javascript": "javascript",
-    "listeners-all-the-way-down": "escuchadores-de-eventos-hasta-el-fondo",
+    "listeners-all-the-way-down": "oyentes-de-eventos-hasta-el-fondo",
     "now-break-it-yourself": "ahora-rómpelo-tú",
     "now-break-it-yourself-1": "ahora-rómpelo-tú-1",
     "now-break-it-yourself-2": "ahora-rómpelo-tú-2",
@@ -11004,8 +11004,8 @@
     {
      "en": "JavaScript, event-driven: one line of work, an entire program in the listeners",
      "en_id": "javascript-event-driven-one-line-of-work-an-entire-program-in-the-listeners",
-     "es": "JavaScript, orientado a eventos: una línea de trabajo, un programa entero en los escuchadores de eventos",
-     "es_id": "javascript-orientado-a-eventos-una-línea-de-trabajo-un-programa-entero-en-los-escuchadores-de-eventos",
+     "es": "JavaScript, orientado a eventos: una línea de trabajo, un programa entero en los oyentes de eventos",
+     "es_id": "javascript-orientado-a-eventos-una-línea-de-trabajo-un-programa-entero-en-los-oyentes-de-eventos",
      "level": 1,
      "line": 16
     },
@@ -11068,8 +11068,8 @@
     {
      "en": "When a listener throws",
      "en_id": "when-a-listener-throws",
-     "es": "Cuando un escuchador de eventos lanza una excepción",
-     "es_id": "cuando-un-escuchador-de-eventos-lanza-una-excepción",
+     "es": "Cuando un oyente de eventos lanza una excepción",
+     "es_id": "cuando-un-oyente-de-eventos-lanza-una-excepción",
      "level": 3,
      "line": 143
     },
@@ -11133,7 +11133,7 @@
    "map": {
     "gotchas-worth-knowing": "trampas-que-conviene-conocer",
     "how-the-stunt-works": "cómo-funciona-el-truco",
-    "javascript-event-driven-one-line-of-work-an-entire-program-in-the-listeners": "javascript-orientado-a-eventos-una-línea-de-trabajo-un-programa-entero-en-los-escuchadores-de-eventos",
+    "javascript-event-driven-one-line-of-work-an-entire-program-in-the-listeners": "javascript-orientado-a-eventos-una-línea-de-trabajo-un-programa-entero-en-los-oyentes-de-eventos",
     "no-leftovers": "sin-restos",
     "program-flow": "flujo-del-programa",
     "run-it": "ejecútalo",
@@ -11143,7 +11143,7 @@
     "the-world-is-an-argument": "el-mundo-es-un-argumento",
     "two-kinds-of-then": "dos-tipos-de-luego",
     "what-checksh-enforces": "qué-impone-checksh",
-    "when-a-listener-throws": "cuando-un-escuchador-de-eventos-lanza-una-excepción",
+    "when-a-listener-throws": "cuando-un-oyente-de-eventos-lanza-una-excepción",
     "when-you-should-not-do-this": "cuándo-no-debes-hacer-esto",
     "where-does-the-program-live-and-what-makes-the-next-step-run": "dónde-vive-el-programa-y-qué-hace-que-se-ejecute-el-siguiente-paso",
     "why-this-is-weird": "por-qué-es-raro"

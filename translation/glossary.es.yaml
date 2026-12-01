@@ -263,9 +263,11 @@ terms:
     banned: [emisor de eventos]
   - id: listener
     en: listener
-    es: escuchador de eventos
-    banned: [oyente, oyentes]
-    note: "Decision C: not 'oyente'. Keep API names such as `addEventListener` literal."
+    es: oyente de eventos
+    gloss: first-use
+    banned: [escuchador, escuchadores, escuchadora, escuchadoras]
+    short_forms: [oyente, oyentes]
+    note: "Decision of plan bow-es, step c02-polish-2 (2026-12-01) replaces decision C of 2026-11-20: the term is 'oyente' ('oyente de eventos' where the sentence needs it), with '(*listener*)' at the first use in each chapter, lesson and guide. 'Escuchador' is banned (check E06). Keep API names such as `addEventListener` literal."
   - id: event-loop
     en: event loop
     es: bucle de eventos

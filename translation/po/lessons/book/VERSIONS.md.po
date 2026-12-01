@@ -115,7 +115,7 @@ msgstr "**Veintitrés figuras de concepto más.** Cada una de estas secciones de
 #: lessons/book/VERSIONS.md:32
 msgctxt "s-081508dae7e9-0021"
 msgid "**New entry:** [⟦CODE_0001⟧](⟦DEST_0002⟧): ten listeners on one ⟦CODE_0003⟧ are the whole program, and ⟦CODE_0004⟧ gives the event loop a turn between cards."
-msgstr "**Entrada nueva:** [⟦CODE_0001⟧](⟦DEST_0002⟧): diez escuchadores de eventos sobre un mismo ⟦CODE_0003⟧ son el programa entero, y ⟦CODE_0004⟧ da un turno al bucle de eventos entre tarjeta y tarjeta."
+msgstr "**Entrada nueva:** [⟦CODE_0001⟧](⟦DEST_0002⟧): diez oyentes de eventos sobre un mismo ⟦CODE_0003⟧ son el programa entero, y ⟦CODE_0004⟧ da un turno al bucle de eventos entre tarjeta y tarjeta."
 
 #: lessons/book/VERSIONS.md:33
 msgctxt "s-700c5b749813-0022"

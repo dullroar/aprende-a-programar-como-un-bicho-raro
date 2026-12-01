@@ -386,7 +386,7 @@ Criterios de aceptación:
 
 ### B22. JavaScript, dirigido por eventos: predice la traza y luego elimina el límite (verificado)
 
-**Lección:** [JavaScript](lenguajes/javascript.md#escuchadores-de-eventos-hasta-el-fondo). **Capítulo:** [Eventos, retrollamadas y flujo de control reactivo](informatica/10-eventos-retrollamadas-y-flujo-de-control-reactivo.md). **Entrada:** una copia de `src/javascript-events`.
+**Lección:** [JavaScript](lenguajes/javascript.md#oyentes-de-eventos-hasta-el-fondo). **Capítulo:** [Eventos, retrollamadas y flujo de control reactivo](informatica/10-eventos-retrollamadas-y-flujo-de-control-reactivo.md). **Entrada:** una copia de `src/javascript-events`.
 
 1. Ejecuta el laboratorio de eventos en la copia sin modificar: `node --test check.mjs`. ¿Cuántas pruebas pasan?
 2. **Predice** el orden de las tres líneas que imprime esto y luego ejecútalo:
@@ -412,7 +412,7 @@ Criterios de aceptación:
    e.emit('start');
    console.log('main is done');"
    ```
-4. En la copia, quita el límite de planificación: en el escuchador de eventos `total-updated`, reemplaza `later('generate')` por `events.emit('generate')`. Ejecuta el laboratorio de nuevo y `node check-static.mjs timecards.mjs`. Luego haz una ejecución muy larga:
+4. En la copia, quita el límite de planificación: en el oyente de eventos `total-updated`, reemplaza `later('generate')` por `events.emit('generate')`. Ejecuta el laboratorio de nuevo y `node check-static.mjs timecards.mjs`. Luego haz una ejecución muy larga:
 
    ```bash
    XDG_DATA_HOME=$(mktemp -d) node --input-type=module -e "
@@ -425,7 +425,7 @@ Criterios de aceptación:
 Criterios de aceptación:
 
 - Paso 1: pasan las 14 pruebas.
-- Paso 2: `listener`, `after emit`, `immediate`. `emit()` llama al escuchador de eventos antes de devolver el control. `setImmediate()` solo pregunta, y la función se ejecuta después de que termine el código actual.
+- Paso 2: `listener`, `after emit`, `immediate`. `emit()` llama al oyente de eventos antes de devolver el control. `setImmediate()` solo pregunta, y la función se ejecuta después de que termine el código actual.
 - Paso 3: `>start <start main is done`, luego tres turnos. Cada uno de los dos primeros es `>generate >card-created >card-saved >total-updated <total-updated <card-saved <card-created <generate`. El tercero tiene `>finished >done <done <finished` dentro del `total-updated` más interno, porque 57 horas pasa de 40. `<start` y `main is done` vienen antes del primer `>generate`: `emit('start')` retornó antes de que existiera cualquier tarjeta.
 - Paso 4: con el límite eliminado, una ejecución normal sigue funcionando (las tarjetas son las mismas), porque 40 horas solo llegan a unas pocas tarjetas de profundidad. El laboratorio **no** pasa: 12 pruebas pasan y 2 fallan, la de los eventos que se anidan dentro de un turno y la de una pila plana de más de 2000 tarjetas. `check-static.mjs` falla con un mensaje sobre `generate`. La ejecución muy larga imprime `timecards: Maximum call stack size exceeded` una vez y el estado de salida es 1: cada tarjeta añadió unos cuantos niveles a la pila. Con el límite restablecido y `limit: 30_000` se ejecuta con unas 2000 tarjetas y no imprime nada, con estado 0.
 

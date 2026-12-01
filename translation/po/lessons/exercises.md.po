@@ -1094,7 +1094,7 @@ msgstr "**Predice** la traza de una ejecución en la que las tres tarjetas tiene
 #: lessons/exercises.md:415
 msgctxt "s-1e4fb07edb92-0188"
 msgid "In the copy, remove the scheduling boundary: in the ⟦CODE_0001⟧ listener, replace ⟦CODE_0002⟧ with ⟦CODE_0003⟧. Run the lab again, and ⟦CODE_0004⟧. Then run a very long run:"
-msgstr "En la copia, quita el límite de planificación: en el escuchador de eventos ⟦CODE_0001⟧, reemplaza ⟦CODE_0002⟧ por ⟦CODE_0003⟧. Ejecuta el laboratorio de nuevo y ⟦CODE_0004⟧. Luego haz una ejecución muy larga:"
+msgstr "En la copia, quita el límite de planificación: en el oyente de eventos ⟦CODE_0001⟧, reemplaza ⟦CODE_0002⟧ por ⟦CODE_0003⟧. Ejecuta el laboratorio de nuevo y ⟦CODE_0004⟧. Luego haz una ejecución muy larga:"
 
 #: lessons/exercises.md:423
 msgctxt "s-25a6d88c8d4f-0189"
@@ -1114,7 +1114,7 @@ msgstr "Paso 1: pasan las 14 pruebas."
 #: lessons/exercises.md:428
 msgctxt "s-d3add27dbd3c-0192"
 msgid "Step 2: ⟦CODE_0001⟧, ⟦CODE_0002⟧, ⟦CODE_0003⟧. ⟦CODE_0004⟧ calls the listener before it returns. ⟦CODE_0005⟧ only asks, and the function runs after the current code has finished."
-msgstr "Paso 2: ⟦CODE_0001⟧, ⟦CODE_0002⟧, ⟦CODE_0003⟧. ⟦CODE_0004⟧ llama al escuchador de eventos antes de devolver el control. ⟦CODE_0005⟧ solo pregunta, y la función se ejecuta después de que termine el código actual."
+msgstr "Paso 2: ⟦CODE_0001⟧, ⟦CODE_0002⟧, ⟦CODE_0003⟧. ⟦CODE_0004⟧ llama al oyente de eventos antes de devolver el control. ⟦CODE_0005⟧ solo pregunta, y la función se ejecuta después de que termine el código actual."
 
 #: lessons/exercises.md:429
 msgctxt "s-d8e92930325f-0193"

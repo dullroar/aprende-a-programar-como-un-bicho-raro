@@ -272,7 +272,7 @@ msgstr ""
 "⟦CODE_0001⟧, que se asigna en la misma llamada que crea la tarjeta que "
 "cruza. Compara [⟦CODE_0002⟧](⟦DEST_0003⟧), donde una sentencia ⟦CODE_0004⟧ "
 "impulsa el mismo trabajo, y [⟦CODE_0005⟧](⟦DEST_0006⟧), donde lo hacen los "
-"escuchadores de eventos."
+"oyentes de eventos."
 
 #: src/javascript-weird/README.md:97
 msgctxt "s-7f97d965b4c0-0033"
