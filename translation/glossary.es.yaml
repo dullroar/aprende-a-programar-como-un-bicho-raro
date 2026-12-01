@@ -247,11 +247,11 @@ terms:
     es: método
   - id: callback
     en: callback
-    es: función de devolución de llamada
+    es: retrollamada
     gloss: first-use
     def: "Una función que entregas a otra para que la llame; puede correr de inmediato o más tarde."
-    banned: [retrollamada, retrollamadas, llamada de vuelta, "callback"]
-    note: "Decision C (2026-11-20): retire 'retrollamada'. First use per file: función de devolución de llamada (*callback*); then repeat the full term where the referent could be unclear. A callback can be synchronous: never define it by an event or a delay. Keep API names such as `addEventListener` literal."
+    banned: [función de devolución de llamada, funciones de devolución de llamada, llamada de vuelta, "callback"]
+    note: "Decision d03-callback (plan v4-es-2, 2026-11-30) replaces decision C of 2026-11-20: the term is 'retrollamada', with '(*callback*)' on first use in each chapter. A callback can be synchronous: never define it by an event or a delay. Keep API names such as `addEventListener` literal."
   - id: event
     en: event
     es: evento
@@ -277,7 +277,7 @@ terms:
   - id: reentrancy
     en: reentrancy
     es: reentrada
-    def: "Una función de devolución de llamada que corre mientras lo que la disparó sigue en curso."
+    def: "Una retrollamada que corre mientras lo que la disparó sigue en curso."
   - id: backpressure
     en: backpressure
     es: contrapresión
@@ -726,6 +726,7 @@ terms:
   - id: timecard
     en: timecard
     es: tarjeta de horas
+    banned: [tarjeta de tiempo]
   - id: hours
     en: hours
     es: horas
@@ -908,12 +909,13 @@ terms:
     note: "Never drop a warning."
   - id: do-this-in-production
     en: Do this in production and you're fired
-    es: Haz esto en producción y estás despedido
-    note: "Playful recurring heading; transcreate by effect and record in humor-register.jsonl."
+    es: Haz esto en producción y te despiden
+    banned: [Haz esto en producción y estás despedido]
+    note: "Playful recurring heading; transcreate by effect and record in humor-register.jsonl. Decision d10-humor (b), 2026-11-30."
   - id: bug
     en: bug
     es: bicho
-    note: "Pun with 'bicho raro' (Spain). In technical prose use 'error' unless the pun is intended."
+    note: "Decision d08-bicho-house-word: yes (2026-11-30). 'bicho' is the house word for 'bug'. The introduction says it once: 'En este libro, un *bug* es un bicho. El bicho raro eres tú.' Use 'error' for an error message or an error value."
   - id: debugging
     en: debugging
     es: depuración
@@ -984,6 +986,57 @@ terms:
     es: adaptación
     banned: [portación]
     note: "Decision C: promoted from path_words into the prose glossary."
+  # Plan v4-es-2, step r01 (decisions of 2026-11-30). The machine-readable list is translation/edition-terms.yaml.
+  - id: course-log
+    en: the course log (predictions file)
+    es: bitácora de predicciones
+    banned: [registro de predicciones, archivo de registro]
+    note: "Plan v4-es-2, finding F09."
+  - id: answer-key
+    en: answer key
+    es: solucionario
+    banned: [clave de respuestas]
+    note: "Plan v4-es-2. The style guide still says 'clave de respuestas' in older text; the new term wins."
+  - id: real-timekeeping-system
+    en: real timekeeping system
+    es: sistema real de registro de horas
+    banned: [sistema real de control horario]
+    note: "Plan v4-es-2."
+  - id: computer-science
+    en: computer science (the discipline)
+    es: informática
+    banned: [ciencias de la computación]
+    note: "Decision d09-discipline: 'informática' for the discipline. 'Cómputo' stays for the act of computing."
+  - id: goals-chapter
+    en: goals (the chapter)
+    es: objetivos
+    banned: [metas]
+    note: "Plan v4-es-2. Matches the path word 'objetivos'."
+  - id: quirks-heading
+    en: Quirks (heading)
+    es: Peculiaridades
+    banned: [Rarezas]
+    note: "Plan v4-es-2. 'Particularidades' is also banned as this heading; the scope rule is in edition-terms.yaml."
+  - id: cs-behind-page-heading
+    en: Computer science behind this page (heading)
+    es: La informática detrás de esta página
+    banned: [Las ciencias de la computación detrás de esta página, La ciencia de la computación detrás de esta página, La informática detrás de esta página web]
+    note: "Plan v4-es-2. Uses the D9 word 'informática'."
+  - id: how-each-program-runs-heading
+    en: How each program runs (heading)
+    es: Cómo se ejecuta cada programa
+    banned: [Cómo corre cada programa]
+    note: "Plan v4-es-2."
+  - id: read-more-lead-in
+    en: "Read more:"
+    es: "Lee más:"
+    banned: ["Más información:"]
+    note: "Plan v4-es-2. Lead-in of a link line."
+  - id: locally
+    en: locally
+    es: localmente
+    banned: [en local]
+    note: "Plan v4-es-2."
 
 # ---------------------------------------------------------------------------
 # Path words (plan 5.6, P3B-002). Spanish words that appear ONLY in student-facing file and folder names
