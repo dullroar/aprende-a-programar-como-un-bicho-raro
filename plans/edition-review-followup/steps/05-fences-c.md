@@ -1,6 +1,6 @@
 ---
 id: 05-fences-c
-status: pending
+status: done
 depends_on: [04-fences-b]
 touches:
   - "translation/fence-comments.json"
@@ -13,9 +13,9 @@ touches:
   - "plans/edition-review-followup/steps/05-fences-c.md"
 lane: none
 gate: python3 plans/edition-review-followup/check_batch.py c && ! grep -Fq '# run the demo' src/javascript-events/README.md && ! grep -Fq '# the plain, CI-style output' src/javascript-events/README.md && python3 -I tools/test_fence_comments.py && python3 -I tools/edition_checks.py && python3 -I tools/verify.py --fast --since f780ee9b && git diff --check
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: claude sonnet
+claimed_at: "2026-12-02T20:16:38Z"
+evidence: gate passed 2026-12-02 (driver-verified)
 ---
 
 # Translate teaching comments in README batch C
