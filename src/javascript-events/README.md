@@ -48,9 +48,9 @@ Necesitas **Node.js 24 o posterior**: ya incluye `node:sqlite`. `node:events` ta
 
 ```bash
 cd src/javascript-events
-node timecards.mjs                       # run the demo (SEED=42 replays one exact run)
-node --test check.mjs                    # the event lab: 14 tests that prove what this page says
-./check.sh                               # everything below (needs sqlite3 and GNU date, and `script` for the terminal tests)
+node timecards.mjs                       # ejecuta la demostración (SEED=42 repite una ejecución exacta)
+node --test check.mjs                    # el laboratorio de eventos: 14 pruebas que demuestran lo que dice esta página
+./check.sh                               # todo lo de abajo (necesita sqlite3, GNU date y `script` para las pruebas de terminal)
 ```
 
 Los registros van a `$XDG_DATA_HOME/JavaScriptEvents/demo-timecards.db` (por defecto, `~/.local/share/JavaScriptEvents/`).
@@ -60,8 +60,8 @@ Los registros van a `$XDG_DATA_HOME/JavaScriptEvents/demo-timecards.db` (por def
 Requisito previo: Docker, configurado una sola vez como se describe en [`SANDBOX-SETUP.md`](../../SANDBOX-SETUP.md#docker).
 
 ```bash
-sandbox/container/run-image.sh src/javascript-events          # the plain, CI-style output
-sandbox/container/run-image.sh --tty src/javascript-events    # with a terminal: watch the DEMO ONLY line pulse
+sandbox/container/run-image.sh src/javascript-events          # la salida simple, al estilo de CI
+sandbox/container/run-image.sh --tty src/javascript-events    # con un terminal: mira cómo palpita la línea DEMO ONLY
 ```
 
 Compila el [`Dockerfile`](Dockerfile) de esta carpeta y ejecuta el resultado sin red, con un sistema de archivos de solo lectura y el usuario `nobody`.

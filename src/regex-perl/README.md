@@ -24,7 +24,7 @@ Necesitas Perl 5 y la herramienta de línea de comandos `sqlite3` (`sudo apt ins
 
 ```bash
 cd src/regex-perl
-perl timecards.pl          # run the demo
+perl timecards.pl          # ejecuta la demostración
 ./check.sh                 # 25 runs, asserts the rules below
 ```
 

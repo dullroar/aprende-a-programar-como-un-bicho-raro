@@ -41,10 +41,10 @@ Necesitas **Node.js 24 o una versión posterior**. El programa usa `node:sqlite`
 
 ```bash
 cd src/javascript
-node timecards.mjs                       # run the demo
-SEED=42 node timecards.mjs               # replay one exact run
-NOW=2026-12-31 node timecards.mjs        # pretend it is another day (for the ISO week)
-PULSE_CYCLES=1 node timecards.mjs        # on a terminal: a shorter pulse (default 3 cycles of 1.2 seconds)
+node timecards.mjs                       # ejecuta la demostración
+SEED=42 node timecards.mjs               # repite una ejecución exacta
+NOW=2026-12-31 node timecards.mjs        # finge que es otro día (para la semana ISO)
+PULSE_CYCLES=1 node timecards.mjs        # en un terminal: un pulso más corto (por defecto, 3 ciclos de 1,2 segundos)
 ./check.sh                               # cada regla de abajo (necesita sqlite3, GNU date y `script` para las pruebas de terminal)
 ```
 
@@ -55,8 +55,8 @@ Los registros se guardan en `$XDG_DATA_HOME/JavaScript/demo-timecards.db` (por d
 Requisito previo: Docker, configurado una sola vez como se describe en [`SANDBOX-SETUP.md`](../../SANDBOX-SETUP.md#docker).
 
 ```bash
-sandbox/container/run-image.sh src/javascript          # the plain, CI-style output
-sandbox/container/run-image.sh --tty src/javascript    # with a terminal: watch the DEMO ONLY line pulse
+sandbox/container/run-image.sh src/javascript          # la salida simple, al estilo de CI
+sandbox/container/run-image.sh --tty src/javascript    # con un terminal: mira cómo palpita la línea DEMO ONLY
 ```
 
 Construye el [`Dockerfile`](Dockerfile) de esta carpeta y ejecuta el resultado sin red, con un sistema de archivos de solo lectura y con el usuario `nobody`. La imagen contiene Node 24 (una compilación fijada del proyecto original) y sqlite3 sobre un Ubuntu mínimo.
