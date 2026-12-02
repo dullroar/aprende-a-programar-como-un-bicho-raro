@@ -1,6 +1,6 @@
 ---
 id: 09-branch
-status: pending
+status: done
 depends_on: []
 touches:
   - "plans/edition-review-followup/records/branch.md"
@@ -8,9 +8,9 @@ touches:
 lane: none
 gate: test -s plans/edition-review-followup/records/branch.md && grep -Fq 'pdf-release-gate.yml' plans/edition-review-followup/records/branch.md && grep -Fq 'context.yml' plans/edition-review-followup/records/branch.md && grep -iq 'rollback' plans/edition-review-followup/records/branch.md && git diff --check
 tier: light
-claimed_by: ""
-claimed_at: ""
-evidence: "records/branch.md written 2026-12-02. Remote HEAD read with git ls-remote: loop/es-v4, no main on remote. gh queries were denied, so protection, PR bases and required checks are marked unverified with commands. Gate passed."
+claimed_by: claude sonnet
+claimed_at: "2026-12-02T20:09:48Z"
+evidence: gate passed 2026-12-02 (driver-verified)
 ---
 
 # Give the owner an actionable default-branch decision
