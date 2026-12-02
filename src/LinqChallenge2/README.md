@@ -33,7 +33,7 @@ dotnet run
 Mismo comportamiento que la variante A: aparece una ventana con aspecto de terminal, palpita tres veces y se cierra sola; el proceso termina por sí mismo. Los registros se guardan en `%LOCALAPPDATA%\LinqChallenge2\timecards.db`.
 
 ```powershell
-.\check.ps1    # build, structural check (genuine query syntax at every layer), one end-to-end run
+.\check.ps1    # compila, comprobación estructural (sintaxis de consulta genuina en cada capa), una ejecución completa
 ```
 
 ## Ejecútalo en Windows Sandbox
@@ -72,9 +72,9 @@ La sintaxis de consultas de C# es azúcar sintáctico (una forma más amable de 
 **Los dos lugares donde la sintaxis de consulta lleva de verdad el viaje de ida y vuelta de EF Core:**
 
 ```csharp
-from day in WorkWeek                                   // FROM the real five-row work week
+from day in WorkWeek                                   // FROM sobre la semana laboral real de cinco filas
 where (from d in WorkWeek.Take(Array.IndexOf(WorkWeek, day) + 1) select d.Hours).Sum() <= MaxWeeklyHours
-let tracked = /* ctx.Timecards.Add(...), wrapped to return the entity */
+let tracked = /* ctx.Timecards.Add(...), envuelto para devolver la entidad */
 select tracked
 ```
 

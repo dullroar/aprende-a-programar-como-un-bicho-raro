@@ -29,7 +29,7 @@ Necesitas GNU APL (`apl`, de [gnu.org/software/apl](https://www.gnu.org/software
 ```bash
 cd src/apl-weird
 apl --script -f timecards.apl
-./check.sh                  # set APL=/path/to/apl if it is not on your PATH
+./check.sh                  # define APL=/ruta/a/apl si no está en tu PATH
 ```
 
 Los registros van a `$XDG_DATA_HOME/AplWeird/demo-timecards.db` (por defecto `~/.local/share/AplWeird/`). Una ejecución se ve así:

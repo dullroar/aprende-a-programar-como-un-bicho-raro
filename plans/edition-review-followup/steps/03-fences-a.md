@@ -29,4 +29,4 @@ Write `records/fences-a.tsv` using the three-column format in the plan. Check th
 
 ## Resume notes
 
-(none)
+Done. The gate passes. Six comments changed in four READMEs (LinqChallenge1, LinqChallenge2, apl, apl-weird). The record is `records/fences-a.tsv`. The gate needs the Mermaid CLI: run `npm ci --prefix lessons/book/diagrams` in a fresh worktree first.
