@@ -23,6 +23,6 @@ msgid "Links in each concept go to Wikipedia first. Other links go only to sourc
 msgstr "Los primeros enlaces de cada concepto llevan a Wikipedia. Los demás solo llevan a fuentes antiguas, estables y de libre reutilización, como los RFC del IETF, OWASP y MDN. Si quieres contribuir al libro, etiqueta tu propia entrada. Consulta [⟦CODE_0001⟧](⟦DEST_0002⟧)."
 
 #: lessons/cs-source/index.md:7
-msgctxt "s-191aab0505ca-0003"
-msgid "The next two parts read the same material from other directions: [By language](⟦DEST_0001⟧) follows each language in turn, and [By solution patterns](⟦DEST_0002⟧) follows the mechanisms."
+msgctxt "s-8f95a6377c0e-0003"
+msgid "The next two parts read the same material from other directions: [By language](⟦DEST_0001⟧) follows each language in turn, and [By solution pattern](⟦DEST_0002⟧) follows the mechanisms."
 msgstr "Las dos partes siguientes examinan el mismo material desde otras perspectivas. [Por lenguaje](⟦DEST_0001⟧) recorre los lenguajes uno por uno. [Por patrón de solución](⟦DEST_0002⟧) recorre los mecanismos."

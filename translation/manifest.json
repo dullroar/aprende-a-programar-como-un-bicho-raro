@@ -13,7 +13,7 @@
   ".github/workflows/pdf-release-gate.yml": {
    "class": "tooling",
    "es_path": ".github/workflows/pdf-release-gate.yml",
-   "sha256": "aee6ef1c7ee150a8c7a789ac92ff86cc7bb5fb5cd71b0d766c748ba4bede3c8a"
+   "sha256": "97536ffa61ee4234ff303ed198f63ea2bc1ef10cc30d898bccd3ebc32b7a8132"
   },
   ".github/workflows/sandbox-gate.yml": {
    "class": "tooling",
@@ -133,22 +133,22 @@
   "learn-programming-the-weird-way-study-guides.epub": {
    "class": "archival",
    "es_path": "learn-programming-the-weird-way-study-guides.epub",
-   "sha256": "eac42edfb7a1c750db09e104877847136a290d7623f9a41307ef65a8746eff6a"
+   "sha256": "3c3f4b2c2d775a5e8565342562a5cf0a892db0e1598f554e7d5cee5ed0916b9f"
   },
   "learn-programming-the-weird-way-study-guides.pdf": {
    "class": "archival",
    "es_path": "learn-programming-the-weird-way-study-guides.pdf",
-   "sha256": "72926fd8b67776daa6b4157a2ed75f82adebb2f6c4c7afb7abe297812bcf7848"
+   "sha256": "ae5d7f8f29cae9af3b5c7deff212da279ced9c6edcc9a76e81dcb62b7af42b2e"
   },
   "learn-programming-the-weird-way.epub": {
    "class": "archival",
    "es_path": "learn-programming-the-weird-way.epub",
-   "sha256": "93d152f9804d771dfffcd1d4d72f771df9f8d8bfc442b937499ab7a5d8af7dda"
+   "sha256": "58e79c84aa211ae4153d57c60ffc26c1936ab2870bdbf4130991d7384d1d712b"
   },
   "learn-programming-the-weird-way.pdf": {
    "class": "archival",
    "es_path": "learn-programming-the-weird-way.pdf",
-   "sha256": "02346ddb2d006470bb361e59f9a9c3aa9789498598e9c338c14e15e3112ae7ae"
+   "sha256": "a6f5c8be16c7f9661e8f9f851bafbe43039ca3a2eb6ba44bc3ac01448efc1e7a"
   },
   "lessons/.gitattributes": {
    "class": "frozen",
@@ -183,7 +183,7 @@
   "lessons/book/VERSIONS.md": {
    "class": "authored",
    "es_path": "lessons/book/VERSIONS.md",
-   "sha256": "adafc053fd63edfcf12a520c58e119c77151bc0383d0ecb426b4bbb0b442078a"
+   "sha256": "8d3035f505e4b7fe533ef5a2be00aa18ec305fbd2214903ee01c15cfe70db512"
   },
   "lessons/book/book.css": {
    "class": "tooling",
@@ -283,7 +283,7 @@
   "lessons/book/requirements-pdf-lint.txt": {
    "class": "tooling",
    "es_path": "lessons/book/requirements-pdf-lint.txt",
-   "sha256": "b15726a5237f5b326a0f7998438c3bd1aa100e634ec1508b952c9347f67261f2"
+   "sha256": "86607995e2148ee95bfdc3d631ace63e2701f99e1399c622948a1542f5b497d1"
   },
   "lessons/book/study_guides.py": {
    "class": "tooling",
@@ -298,7 +298,7 @@
   "lessons/book/test_cs.py": {
    "class": "tooling",
    "es_path": "lessons/book/test_cs.py",
-   "sha256": "b3c3d5ac278966d80ba0db234698be52d4df3f257f10b0482351f55b571996c3"
+   "sha256": "474d29181332008ee4cf8f72bbd85858cd96fb0757d65cdeb527c2f74cecb172"
   },
   "lessons/book/test_curriculum.py": {
    "class": "tooling",
@@ -838,7 +838,7 @@
   "lessons/cs-source/index.md": {
    "class": "authored",
    "es_path": "lessons/cs-source/index.md",
-   "sha256": "34e1d6b3d04b5ff1fb2347180cca235fc1c4750a8b56ccbd3b8987941d6551a9"
+   "sha256": "4fc38cfd9670ac5f553b5d5574a0d62688328de2234e7442af778dc1ff191260"
   },
   "lessons/cs-source/languages.txt": {
    "class": "frozen",
@@ -948,7 +948,7 @@
   "lessons/cs/README.md": {
    "class": "generated",
    "es_path": "lessons/informatica/README.md",
-   "sha256": "d187194943a2af46818c7413a2958904412e2debbd1309649361b49c8d69e181"
+   "sha256": "12c03da61987008d4900ac658042f4153edc1f5e3fd0c988934606e9a167cd12"
   },
   "lessons/curriculum/build.py": {
    "class": "tooling",
@@ -1133,7 +1133,7 @@
   "lessons/study-guides/concepts/comparative-machine-design.md": {
    "class": "authored",
    "es_path": "lessons/guias-de-estudio/conceptos/diseno-comparativo-de-maquinas.md",
-   "sha256": "9b93fdaa59adb3f1fcf6dd3d536ad840ae38199af7555f5db148a13ab642bf29"
+   "sha256": "267c28e3b9fb86e5af97582a72a5654d68f22980cd0fb57c1bdd296c16dc56d9"
   },
   "lessons/study-guides/concepts/effects-errors-and-commitment.md": {
    "class": "authored",
@@ -1228,7 +1228,7 @@
   "lessons/study-guides/languages/regex-engines-and-sed.md": {
    "class": "authored",
    "es_path": "lessons/guias-de-estudio/lenguajes/motores-de-regex-y-sed.md",
-   "sha256": "fe5d239ce865b529d98c527518dfff8982515f22f2e6396b1cfc73b38bd0c54e"
+   "sha256": "4c87e5f78b1ca79c5f6ebb5962946bb9d02d468d6e2ccad71cfc8787fe64d9e5"
   },
   "lessons/study-guides/languages/tar.md": {
    "class": "authored",
@@ -1663,12 +1663,12 @@
   "src/RustChallenge1/Cargo.lock": {
    "class": "frozen",
    "es_path": "src/RustChallenge1/Cargo.lock",
-   "sha256": "7a0d89803a20e01eb5845d5c602be6d3ac2b71358d16436e22244ecf076a6a06"
+   "sha256": "fcdf75a50c791faa574aaa7a6cd317ed2f86fbde513354defc547770f50ccab4"
   },
   "src/RustChallenge1/Cargo.toml": {
    "class": "frozen",
    "es_path": "src/RustChallenge1/Cargo.toml",
-   "sha256": "98cac19da0bab14b818aa5a3bc6f12e4eea4cbf24dfb0e329ab1e974e1f4c6c6"
+   "sha256": "9e62ce270ac3c251fa8b9d99365d7c85a2633a12d142a920ccfda8be58a30195"
   },
   "src/RustChallenge1/Dockerfile": {
    "class": "frozen",
@@ -1783,7 +1783,7 @@
   "src/cmake/README.md": {
    "class": "authored",
    "es_path": "src/cmake/README.md",
-   "sha256": "d652e116076811e317b67891c18ec4488b15b0fff773eff9e4428dfc89329720"
+   "sha256": "f645e9915e019716325acfd5cdb17e1bfa053461fad86181985cbf60769151eb"
   },
   "src/cmake/check.sh": {
    "class": "frozen",

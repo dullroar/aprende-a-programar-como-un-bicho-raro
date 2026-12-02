@@ -45,8 +45,8 @@ msgstr ""
 "6. Etiquetar cada afirmación con una de estas tres etiquetas: garantizado, permitido por la implementación o aprovechado por accidente."
 
 #: lessons/study-guides/concepts/comparative-machine-design.md:16
-msgctxt "s-5923d7822338-0005"
-msgid "**Scope limits.** The guide compares; it does not re-teach each entry. It uses facts checked in the language guides and the concept guides. Its sources are [Comparative case studies](⟦DEST_0001⟧) and [Solution patterns](⟦DEST_0002⟧)."
+msgctxt "s-5d96f70090b7-0005"
+msgid "**Scope limits.** The guide compares; it does not re-teach each entry. It uses facts checked in the language guides and the concept guides. Its sources are [Comparative case studies](⟦DEST_0001⟧) and [By solution pattern](⟦DEST_0002⟧)."
 msgstr "**Límites del alcance.** La guía compara, pero no vuelve a enseñar cada entrada. Usa hechos comprobados en las guías de lenguaje y en las guías de concepto. Sus fuentes son [Casos de estudio comparativos](⟦DEST_0001⟧) y [Por patrón de solución](⟦DEST_0002⟧)."
 
 #: lessons/study-guides/concepts/comparative-machine-design.md:18
@@ -730,8 +730,8 @@ msgid "**What is promised.** [Portability, abstraction and cost](⟦DEST_0001⟧
 msgstr "**Qué se promete.** [Portabilidad, abstracción y costo](⟦DEST_0001⟧) desarrolla las etiquetas."
 
 #: lessons/study-guides/concepts/comparative-machine-design.md:214
-msgctxt "s-5f1f4b91fa68-0142"
-msgid "**In the book.** [Comparative case studies](⟦DEST_0001⟧), including the table of every entry at a glance, and [Solution patterns](⟦DEST_0002⟧), in particular [Control state outside variables](⟦DEST_0003⟧) and [Programs stored as data](⟦DEST_0004⟧)."
+msgctxt "s-2ab3d6eb64d9-0142"
+msgid "**In the book.** [Comparative case studies](⟦DEST_0001⟧), including the table of every entry at a glance, and [By solution pattern](⟦DEST_0002⟧), in particular [Control state outside variables](⟦DEST_0003⟧) and [Programs stored as data](⟦DEST_0004⟧)."
 msgstr "**En el libro.** [Casos de estudio comparativos](⟦DEST_0001⟧), con la tabla de todas las entradas de un vistazo, y [Por patrón de solución](⟦DEST_0002⟧), en particular [Estado de control fuera de las variables](⟦DEST_0003⟧) y [Programas guardados como datos](⟦DEST_0004⟧)."
 
 #: lessons/study-guides/concepts/comparative-machine-design.md:216
@@ -768,8 +768,8 @@ msgid "[Comparative case studies](⟦DEST_0001⟧) (this book): the role tables 
 msgstr "[Casos de estudio comparativos](⟦DEST_0001⟧) (este libro): las tablas de papeles y la tabla de todas las entradas de un vistazo."
 
 #: lessons/study-guides/concepts/comparative-machine-design.md:228
-msgctxt "s-992dd171fe76-0148"
-msgid "[Solution patterns](⟦DEST_0001⟧) (this book): mechanisms grouped across languages."
+msgctxt "s-519ea6bab027-0148"
+msgid "[By solution pattern](⟦DEST_0001⟧) (this book): mechanisms grouped across languages."
 msgstr "[Por patrón de solución](⟦DEST_0001⟧) (este libro): mecanismos agrupados entre lenguajes."
 
 #: lessons/study-guides/concepts/comparative-machine-design.md:229
