@@ -10,7 +10,7 @@ gate: test -s plans/edition-review-followup/records/close.md && grep -Eq '^open-
 agent: codex
 claimed_by: ""
 claimed_at: ""
-evidence: "2026-12-02: the exact gate again exited 1 at the zero-blocker check. Step 15 and the second build are pending."
+evidence: "2026-12-02: verified all six source repairs at plan commit 0d9c956e. The exact gate exited 1 at the zero-blocker check. The second build is pending."
 ---
 
 # Independently check review coverage, publications and case-study claims
@@ -44,3 +44,5 @@ Plan commit `38c221ea` assigned all six repairs to step 15. At `d169ea4f`, steps
 The transcript check and all six hash checks passed separately for the first build. After step 15 supplies the repairs and step 13 supplies the second build, check each repair against its source, verify the new publications and rerun the exact gate. The instructor response remains an open owner item.
 
 At `71699886`, `git diff --name-only 3cc81d77 HEAD` lists only the plan, the closing record and three step files. The six findings still apply. The local repair branch points to `38c221ea`. The repair record is absent, and both dependencies still show `pending`. The exact gate exited 1 at the zero-blocker check. Separate checks passed for the transcript and all six first-build hashes. Resume when this branch contains the step 15 repairs and the step 13 rebuild from those repairs.
+
+On 2026-12-02 the plan branch and the step 13 branch both pointed to `0d9c956e`. Step 15 is done there. Step 13 is pending. The second check in the closing record verifies each repair from the plan tree. The closing worktree at `e36b4a4a` still lacks that commit. Its exact gate exited 1 at the zero-blocker check. The transcript, four README batches and six first-build hashes passed separately. Resume after the driver supplies the repaired revision and step 13 records its second build. Check the build source, both build passes and the six root products. Then run the exact closing gate on that revision.

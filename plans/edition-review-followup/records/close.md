@@ -1,8 +1,8 @@
 # Independent check of the December review
 
-Checked on 2026-12-02 at Spanish commit `3cc81d77`.
+First review on 2026-12-02 at Spanish commit `3cc81d77`. The last section records the second check.
 
-open-blockers: 6
+open-blockers: 1
 
 ## The eight findings
 
@@ -52,3 +52,18 @@ Used `git rev-list --count 62eb8dfc`, `git log --format=%cs 62eb8dfc` and the le
 ## Check after the plan update
 
 Plan commit `38c221ea` assigns findings 1 through 6 to step 15 and a second build to step 13. Both steps are pending at `d169ea4f`. Run `git diff --name-only 3cc81d77 d169ea4f` to compare this revision with the first review. Only plan and review files changed. All six findings remain open. The transcript and six file hashes still match the first build. The closing gate exited 1 at the zero-blocker check on 2026-12-02.
+
+## Second check of the six repairs
+
+On 2026-12-02 the plan branch contained the repairs at `0d9c956e`. The closing worktree was at `e36b4a4a`. The checks below used Git objects from the plan commit.
+
+| Finding | Independent check at `0d9c956e` | Result |
+| --- | --- | --- |
+| 1. Callback definition | Compared the three assigned texts with `59517caa`. Only Events README lines 147 and 197 changed. Both now let the receiving code decide when to call the function. The two PO entries agree. A Git search found neither old phrase in the README, its PO, the lessons or the docs. A byte comparison of the repaired README transcript with `records/events.stdout` matched all 245 bytes. | Fixed. The dispatch record quotes both changes for the instructor. |
+| 2. Segment count | Grouped the 10,172 ledger rows by file and segment ID. This gave 9,039 units and 1,133 repeats. Of 8,519 ID strings, 191 occur in multiple files. At the latest timestamp for each unit, 8,343 had status `accepted` and 696 had status `needs-revision`. No unit had conflicting statuses at that timestamp. | Fixed in the register and the study. |
+| 3. Batch outcome | Compared both documents with the initial results and resubmission sections of the batch decision record. The first run had 17 empty replies out of 56 and about 300 dropped findings. All 17 retries returned text. The ingest dropped zero new findings and recall reached 70–100%. | Fixed in both documents. |
+| 4. Cost | Checked the driver and release records for iteration 274. They report the same USD 112.6405 checkpoint, rounded to USD 112.64 in the release report. Summed the four S4 rows by column and got USD 0.9722 and 131 seconds. The two recall reports give USD 1.87 and USD 3.53. | Fixed. The study counts the checkpoint once, keeps the run costs separate and leaves the full bill unknown. |
+| 5. Branch change | Compared actions 1–4 in the runbook with the two workflow files. The runbook puts the trigger changes in the candidate, creates `main` at that SHA, and requires successful runs of both workflows with that `headSha` before the switch. It keeps the old ref and its protection for rollback. | Fixed in the procedure. The owner controls execution. |
+| 6. Invitation link | Listed the hosted links in the form and invitation with `git grep`. The form uses `blob/HEAD/AYUDANOS-A-MEJORAR.md`. The invitation names the existing issue template. Checked the 35 local link targets in the revised study and the five in the invitation against the plan tree, including directories. All resolve. | Fixed in the source. The hosted form requires both files on the default branch. |
+
+**Open blocker.** Step 13 still has status `pending` at `0d9c956e`. A Git diff from `e36b4a4a` to that commit shows no change to the six publications, the hash manifest or the build record. The four batch checks, transcript check and six first-build hashes passed in the closing worktree. The exact closing gate exited 1 at the zero-blocker check. Resume on the revision that includes the repairs and the second build. Verify the six publications against that build before closing.
