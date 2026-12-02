@@ -54,7 +54,7 @@ msgstr "La [entrada convencional](⟦DEST_0001⟧) es una sentencia ⟦CODE_0002
 #: src/javascript-events/README.md:29
 msgctxt "s-4883b94e20ab-0008"
 msgid "Everything else is a *listener*: a small function that Node calls when an event arrives. The ⟦CODE_0001⟧ listener opens the database. The ⟦CODE_0002⟧ listener makes a card. The ⟦CODE_0003⟧ listener saves it. And so on, until the ⟦CODE_0004⟧ listener closes the program. The program is the set of listeners, and the loop is the way the events chain."
-msgstr "Todo lo demás es un oyente de eventos (*listener*): una función pequeña que Node llama cuando llega un evento. El oyente de eventos ⟦CODE_0001⟧ abre la base de datos. El oyente de eventos ⟦CODE_0002⟧ crea una tarjeta. El oyente de eventos ⟦CODE_0003⟧ la guarda. Y así sigue hasta que el oyente de eventos ⟦CODE_0004⟧ cierra el programa. El programa es el conjunto de oyentes de eventos y el bucle es la forma en que los eventos se encadenan."
+msgstr "Todo lo demás es un oyente de eventos (*listener*): una función pequeña que Node llama cuando llega un evento. El oyente ⟦CODE_0001⟧ abre la base de datos. El oyente ⟦CODE_0002⟧ crea una tarjeta. El oyente ⟦CODE_0003⟧ la guarda. Y así sigue hasta que el oyente ⟦CODE_0004⟧ cierra el programa. El programa es el conjunto de oyentes y el bucle es la forma en que los eventos se encadenan."
 
 #: src/javascript-events/README.md:43
 msgctxt "s-fc7dd6d05193-0009"
@@ -194,7 +194,7 @@ msgstr "finished, anidado: COMMIT, cierre"
 #: src/javascript-events/README.md:96
 msgctxt "s-5245c74e0c8d-0036"
 msgid "**What this shows:** two kinds of arrow. An ⟦CODE_0001⟧ is a call: the listener runs *inside* it, on top of the caller, and ⟦CODE_0002⟧ returns only when the listener has. The ⟦CODE_0003⟧ arrows are requests: the next ⟦CODE_0004⟧ waits in the event loop's queue until the stack is empty. Each card is one turn of the loop, and four emits nest inside that turn. A throw in any listener emits ⟦CODE_0005⟧, which rolls back, reports once and removes every listener."
-msgstr "**Qué muestra:** dos tipos de flecha. Un ⟦CODE_0001⟧ es una llamada: el oyente de eventos se ejecuta *dentro* de ella, encima del llamador, y ⟦CODE_0002⟧ solo regresa cuando el oyente de eventos termina. Las flechas ⟦CODE_0003⟧ son solicitudes: el siguiente ⟦CODE_0004⟧ espera en la cola del bucle de eventos hasta que la pila quede vacía. Cada tarjeta es un turno del bucle y cuatro emisiones se anidan dentro de ese turno. Una excepción lanzada en cualquier oyente de eventos emite ⟦CODE_0005⟧, que revierte, informa una sola vez y elimina todos los oyentes de eventos."
+msgstr "**Qué muestra:** dos tipos de flecha. Un ⟦CODE_0001⟧ es una llamada: el oyente se ejecuta *dentro* de ella, encima del llamador, y ⟦CODE_0002⟧ solo regresa cuando el oyente termina. Las flechas ⟦CODE_0003⟧ son solicitudes: el siguiente ⟦CODE_0004⟧ espera en la cola del bucle de eventos hasta que la pila quede vacía. Cada tarjeta es un turno del bucle y cuatro emisiones se anidan dentro de ese turno. Una excepción lanzada en cualquier oyente emite ⟦CODE_0005⟧, que revierte, informa una sola vez y elimina todos los oyentes."
 
 #: src/javascript-events/README.md:98
 msgctxt "s-68e7ada7520c-0037"

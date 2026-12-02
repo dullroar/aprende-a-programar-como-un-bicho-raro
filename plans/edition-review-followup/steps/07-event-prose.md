@@ -1,6 +1,6 @@
 ---
 id: 07-event-prose
-status: pending
+status: done
 depends_on: [02-js-code, 06-fences-d]
 touches:
   - "src/javascript-events/README.md"
@@ -16,9 +16,9 @@ touches:
   - "plans/edition-review-followup/steps/07-event-prose.md"
 lane: none
 gate: python3 plans/edition-review-followup/check_transcript.py && python3 -I tools/edition_blocks.py --check && python3 -I tools/edition_checks.py && python3 -I tools/verify.py --fast --since f780ee9b && git diff --check
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: claude sonnet
+claimed_at: "2026-12-02T20:26:41Z"
+evidence: gate passed 2026-12-02 (driver-verified)
 ---
 
 # Make the Events explanation read naturally and check the transcript
@@ -31,4 +31,10 @@ Write `records/events.md` with the exact reproduction command, input values, too
 
 ## Resume notes
 
-(none)
+Done on 2026-12-02. Docker ran from an operator-launched session.
+
+- Sandbox run: seed 42, `NOW=2026-11-18`, empty data directory, no terminal, lockdown flags of `run-image.sh`. The README transcript already matched the stdout byte for byte. Saved as `records/events.stdout`.
+- Prose edited through the PO. A Spanish note beside the transcript is the edition block `events-transcript-note`.
+- Record: `records/events.md`.
+- Gate: `python3 plans/edition-review-followup/check_transcript.py && python3 -I tools/edition_blocks.py --check && python3 -I tools/edition_checks.py && python3 -I tools/verify.py --fast --since f780ee9b && git diff --check`. Result: pass.
+- Lesson sync: the "Qué muestra" copy in `lessons/lenguajes/javascript.md` (generated `program-flow` block) was regenerated with `BOOK_LANG=es python3 lessons/book/build.py --generate`. One line changed. The *listener* gloss was already at first use (line 3). The study guide holds no copy of the changed paragraphs, so it is unchanged. The chapter and concept guide are unchanged; findings are in `records/events.md`.

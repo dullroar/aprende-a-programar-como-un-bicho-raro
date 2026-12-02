@@ -102,3 +102,9 @@
   text: "<section class=\"otheredition\" lang=\"en\">\n<p><strong>Prefer to read in English?</strong> This course document is the Spanish edition of the <a href=\"https://github.com/dullroar/learn-programming-the-weird-way/blob/HEAD/curriculum.pdf\"><em>Learn Programming the Weird Way!</em> curriculum</a></p>\n</section>"
   decision: d01-course
   reason: The edition prints the English paragraph of decision D1, not the Spanish paragraph of the English source.
+- id: events-transcript-note
+  file: src/javascript-events/README.md
+  after: s-4883b94e20ab-0008
+  text: "**Nota sobre la salida de abajo.** El programa imprime los nombres de categoría ya localizados (`Reuniones`, `Programación`, `Depuración`), pero deja en inglés las líneas de estado (`DEMO ONLY`, `committed`, `Total simulated hours` y `Saved locally`). Es la salida real del programa: esta edición no la traduce."
+  decision: edition-review-followup-07
+  reason: The transcript mixes localized category names with English status lines, and a short note explains why.
