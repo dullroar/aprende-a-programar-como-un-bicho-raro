@@ -1,6 +1,6 @@
 ---
 id: 15-repairs
-status: pending
+status: done
 depends_on: [12b-deps-repin]
 touches:
   - "src/javascript-events/README.md"
@@ -18,9 +18,9 @@ touches:
   - "plans/edition-review-followup/steps/15-repairs.md"
 lane: none
 gate: test -s plans/edition-review-followup/records/repairs.md && test "$(grep -Ec '^\| R[1-6] \|' plans/edition-review-followup/records/repairs.md)" -eq 6 && ! grep -Eq 'para que la (invoque|llame) después' src/javascript-events/README.md && ! grep -Fq 'blob/main/' .github/ISSUE_TEMPLATE/revision-del-texto.yml && python3 plans/edition-review-followup/check_transcript.py && python3 -I tools/edition_checks.py && python3 -I tools/verify.py --fast --since f780ee9b && python3 scripts/secret_guard.py --tracked && git diff --check
-claimed_by: ""
-claimed_at: ""
-evidence: "2026-12-02: all six claims checked and correct; fixed. See records/repairs.md. Gate parts run: check_transcript ok, edition_checks E01-E20 ok, verify --fast --since f780ee9b ok (48 checks; needed npm ci in lessons/book/diagrams for the Mermaid CLI), secret_guard 0 findings, git diff --check clean."
+claimed_by: claude sonnet
+claimed_at: "2026-12-02T22:32:05Z"
+evidence: gate passed 2026-12-02 (driver-verified)
 ---
 
 # Repair the six defects that the independent check found
