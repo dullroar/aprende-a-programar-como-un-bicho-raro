@@ -1,6 +1,6 @@
 ---
 id: 12b-deps-repin
-status: pending
+status: done
 depends_on: [12c-invitation]
 touches:
   - "lessons/**"
@@ -25,9 +25,9 @@ touches:
 lane: none
 gate: test -s plans/edition-review-followup/records/deps.md && grep -Eq '^new-pin:[ ][0-9a-f]{40}$' plans/edition-review-followup/records/deps.md && grep -q '^fuzzy-left:[ ]0$' plans/edition-review-followup/records/deps.md && grep -Fq 'Pillow' plans/edition-review-followup/records/deps.md && grep -Fq 'rand' plans/edition-review-followup/records/deps.md && grep -Fq 'glib' plans/edition-review-followup/records/deps.md && python3 -I tools/edition_checks.py && python3 -I tools/humor_register.py --check && python3 -I tools/lock_code.py --verify && python3 tools/pathmap.py --check && python3 scripts/build_indexes.py --check && python3 plans/edition-review-followup/check_transcript.py && python3 -I tools/verify.py --fast --since f780ee9b && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: claude
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: claude sonnet
+claimed_at: "2026-12-02T22:05:15Z"
+evidence: gate passed 2026-12-02 (driver-verified)
 ---
 
 # Take the dependency fixes from the English book by moving the pin
