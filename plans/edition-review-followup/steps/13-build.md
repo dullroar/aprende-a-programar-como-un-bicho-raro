@@ -1,7 +1,7 @@
 ---
 id: 13-build
-status: done
-depends_on: [12b-deps-repin, 12c-invitation]
+status: pending
+depends_on: [12b-deps-repin, 12c-invitation, 15-repairs]
 touches:
   - "aprende-a-programar-como-un-bicho-raro.pdf"
   - "aprende-a-programar-como-un-bicho-raro.epub"
@@ -14,9 +14,9 @@ touches:
   - "plans/edition-review-followup/steps/13-build.md"
 lane: none
 gate: test "$(wc -l < plans/edition-review-followup/records/artifacts.sha256)" -eq 6 && diff -u <(git ls-files -- ':(top,glob)*.pdf' ':(top,glob)*.epub' | LC_ALL=C sort) <(cut -c67- plans/edition-review-followup/records/artifacts.sha256 | LC_ALL=C sort) && sha256sum -c plans/edition-review-followup/records/artifacts.sha256 && grep -Eq '^two-builds-match:[ ]yes$' plans/edition-review-followup/records/build.md && python3 -I tools/edition_checks.py && python3 -I tools/verify.py --fast --since f780ee9b && git diff --check
-claimed_by: claude sonnet
-claimed_at: "2026-12-02T22:13:46Z"
-evidence: gate passed 2026-12-02 (driver-verified)
+claimed_by: ""
+claimed_at: ""
+evidence: ""
 ---
 
 # Verify and rebuild the three local publications
@@ -28,6 +28,8 @@ Record exact commands, versions, both build results, PDF lint results and a visu
 ## Notes from the plan manager (2026-12-02)
 
 The owner sent the instructor assignment on 2026-12-02. The response may take days or longer. The owner decided that the plan continues without it. This build therefore runs after step `12b-deps-repin` and before steps 11 and 12. Say in `records/build.md` that the build precedes the instructor review. If step 12 later changes text, the plan manager schedules a new build.
+
+- Second run (2026-12-02): the first build passed, then the closing check found six defects. Step `15-repairs` changed the Events README and its copies. Build again from the repaired text, with two fresh scratch directories, and replace `records/build.md` and `records/artifacts.sha256`. Keep one line in the record that says this is the second build and why.
 
 ## Resume notes
 
