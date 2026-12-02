@@ -10,7 +10,7 @@ lane: none
 gate: test -s CASE-STUDY.md && grep -Fq '(CASE-STUDY.md)' GUIA-DEL-REPO.md && grep -Fq 'translation/' CASE-STUDY.md && grep -Fq 'plans/' CASE-STUDY.md && python3 scripts/secret_guard.py --tracked && git diff --check
 claimed_by: ""
 claimed_at: ""
-evidence: ""
+evidence: "2026-12-02: wrote CASE-STUDY.md, linked from GUIA-DEL-REPO.md. secret_guard --tracked: 0 findings."
 ---
 
 # Write the production case study
