@@ -10,7 +10,7 @@ gate: test -s plans/edition-review-followup/records/branch.md && grep -Fq 'pdf-r
 tier: light
 claimed_by: ""
 claimed_at: ""
-evidence: ""
+evidence: "records/branch.md written 2026-12-02. Remote HEAD read with git ls-remote: loop/es-v4, no main on remote. gh queries were denied, so protection, PR bases and required checks are marked unverified with commands. Gate passed."
 ---
 
 # Give the owner an actionable default-branch decision
