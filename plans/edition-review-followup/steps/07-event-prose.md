@@ -1,6 +1,6 @@
 ---
 id: 07-event-prose
-status: pending
+status: blocked
 depends_on: [02-js-code, 06-fences-d]
 touches:
   - "src/javascript-events/README.md"
