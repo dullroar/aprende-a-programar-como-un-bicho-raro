@@ -30,10 +30,14 @@ Start point: `f780ee9b`. The book metadata says v6. Use the English commit in `t
 | [10](steps/10-reader-packet.md) | Revision-specific chapter and guide assignment | 07 |
 | [11](steps/11-instructor.md) | Sanitized response from a native CS instructor | 10, operator |
 | [12](steps/12-resolve-feedback.md) | Local fixes and a disposition for each instructor finding | 11 |
-| [13](steps/13-build.md) | Two matching builds of the three publications | 12 |
+| [12c](steps/12c-invitation.md) | Open invitation to review, `AYUDANOS-A-MEJORAR.md`, with an issue form (owner decision, 2026-12-02) | 10 |
+| [12b](steps/12b-deps-repin.md) | Dependabot fixes taken from the English book by moving the pin (owner decision, 2026-12-02) | 12c, English change merged |
+| [13](steps/13-build.md) | Two matching builds of the three publications | 12b, 12c |
 | [14](steps/14-close.md) | Independent check of review coverage and case-study claims | 08, 09, 13 |
 
 The JS source step precedes the batches because the driver treats their source globs as overlapping. The shared comment dictionary applies to every translated fence. Only one README batch may write it at a time. All four use the rules below. Historical research can overlap the edits. The final review uses Codex on the standard Sonnet run. If a substitute writes the edits, select a different reviewer before launch. Writing steps use the runner's selected agent. Step 14 explicitly selects Codex for an independent review of Sonnet's work. The operator step uses the driver's human gate. `loop.yaml` selects Sonnet for both Claude tiers and limits retries.
+
+Change of 2026-12-02: the owner sent the instructor assignment and decided that the plan continues without the response. Steps 11 and 12 stay pending and run when it arrives. The build and the closing check run first. If step 12 changes text, the publications are built again.
 
 ## Working rules
 
