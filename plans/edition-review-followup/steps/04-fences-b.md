@@ -1,6 +1,6 @@
 ---
 id: 04-fences-b
-status: pending
+status: blocked
 depends_on: [03-fences-a]
 touches:
   - "translation/fence-comments.json"
