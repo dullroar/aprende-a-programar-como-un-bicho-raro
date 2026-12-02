@@ -1,6 +1,6 @@
 ---
 id: 14-close
-status: pending
+status: blocked
 depends_on: [08-case-study, 09-branch, 13-build]
 touches:
   - "plans/edition-review-followup/records/close.md"
@@ -10,7 +10,7 @@ gate: test -s plans/edition-review-followup/records/close.md && grep -Eq '^open-
 agent: codex
 claimed_by: ""
 claimed_at: ""
-evidence: ""
+evidence: "2026-12-02: the exact gate exited 1 at the zero-blocker check. See records/close.md for six repairs."
 ---
 
 # Independently check review coverage, publications and case-study claims
@@ -27,4 +27,15 @@ Trace the case study's measurements and failure examples back to source. Recompu
 
 ## Resume notes
 
-(none)
+Reviewed Spanish commit `3cc81d77`. The [closing record](../records/close.md) covers all eight findings, the invitation, the alert rows and the six publications. The four batch checks passed. The fresh Events lab, oracle, fixed-input capture, transcript check, edition checks and six file hashes passed.
+
+The exact gate above exited 1 on 2026-12-02. The record has six open blockers. Their repairs require files outside this step:
+
+1. Step 07 corrects the definition of a callback in two README PO entries.
+2. Steps 01 and 08 count segment occurrences by file and ID.
+3. Steps 01 and 08 distinguish the first batch results from the successful retries.
+4. Steps 01 and 08 report the scoped cost figures already in Git.
+5. Step 09 puts the workflow change on the candidate and verifies both checks at that commit.
+6. Step 12c corrects the form link that depends on a missing remote branch.
+
+The plan manager assigns the repairs. On resume, inspect the repair commits, check any affected publications, update the evidence and rerun the exact gate. The pending instructor response is a separate owner item.
