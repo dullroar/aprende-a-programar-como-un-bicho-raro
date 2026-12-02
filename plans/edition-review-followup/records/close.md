@@ -47,4 +47,8 @@ Used `git rev-list --count 62eb8dfc`, `git log --format=%cs 62eb8dfc` and the le
 ## Open owner items
 
 - instructor review: pending. The owner sent the assignment on 2026-12-02. Record the actual revision and findings in step 11 when a reply arrives. Step 12 records a disposition for each finding. Rebuild the publications if a repair changes their text.
-- The owner controls branch migration, protection, publication and the two Dependabot PRs. Recheck alert status after the fixed files reach the default branch. The plan manager must assign the six repairs above before another closing check.
+- The owner controls branch migration, protection, publication and the two Dependabot PRs. Recheck alert status after the fixed files reach the default branch.
+
+## Check after the plan update
+
+Plan commit `38c221ea` assigns findings 1 through 6 to step 15 and a second build to step 13. Both steps are pending at `d169ea4f`. Run `git diff --name-only 3cc81d77 d169ea4f` to compare this revision with the first review. Only plan and review files changed. All six findings remain open. The transcript and six file hashes still match the first build. The closing gate exited 1 at the zero-blocker check on 2026-12-02.

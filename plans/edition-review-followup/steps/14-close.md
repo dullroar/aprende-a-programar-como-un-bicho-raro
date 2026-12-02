@@ -1,6 +1,6 @@
 ---
 id: 14-close
-status: pending
+status: blocked
 depends_on: [08-case-study, 09-branch, 13-build, 15-repairs]
 touches:
   - "plans/edition-review-followup/records/close.md"
@@ -10,7 +10,7 @@ gate: test -s plans/edition-review-followup/records/close.md && grep -Eq '^open-
 agent: codex
 claimed_by: ""
 claimed_at: ""
-evidence: "2026-12-02: the exact gate exited 1 at the zero-blocker check. See records/close.md for six repairs."
+evidence: "2026-12-02: the exact gate again exited 1 at the zero-blocker check. Step 15 and the second build are pending."
 ---
 
 # Independently check review coverage, publications and case-study claims
@@ -39,4 +39,6 @@ The exact gate above exited 1 on 2026-12-02. The record has six open blockers. T
 5. Step 09 puts the workflow change on the candidate and verifies both checks at that commit.
 6. Step 12c corrects the form link that depends on a missing remote branch.
 
-The plan manager assigns the repairs. On resume, inspect the repair commits, check any affected publications, update the evidence and rerun the exact gate. The pending instructor response is a separate owner item.
+Plan commit `38c221ea` assigned all six repairs to step 15. At `d169ea4f`, steps 15 and 13 both have status `pending`. The repair record is absent. The Events README still has both timing conditions at lines 147 and 197. The issue form still links to `blob/main/` at line 9.
+
+The transcript check and all six hash checks passed separately for the first build. After step 15 supplies the repairs and step 13 supplies the second build, check each repair against its source, verify the new publications and rerun the exact gate. The instructor response remains an open owner item.
