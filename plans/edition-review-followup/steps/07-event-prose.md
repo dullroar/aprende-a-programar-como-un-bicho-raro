@@ -37,4 +37,4 @@ Done on 2026-12-02. Docker ran from an operator-launched session.
 - Prose edited through the PO. A Spanish note beside the transcript is the edition block `events-transcript-note`.
 - Record: `records/events.md`.
 - Gate: `python3 plans/edition-review-followup/check_transcript.py && python3 -I tools/edition_blocks.py --check && python3 -I tools/edition_checks.py && python3 -I tools/verify.py --fast --since f780ee9b && git diff --check`. Result: pass.
-- Open item: the lesson `lessons/lenguajes/javascript.md` copy of the "Qué muestra" paragraph needs its PO, which is outside `touches`.
+- Lesson sync: the "Qué muestra" copy in `lessons/lenguajes/javascript.md` (generated `program-flow` block) was regenerated with `BOOK_LANG=es python3 lessons/book/build.py --generate`. One line changed. The *listener* gloss was already at first use (line 3). The study guide holds no copy of the changed paragraphs, so it is unchanged. The chapter and concept guide are unchanged; findings are in `records/events.md`.
