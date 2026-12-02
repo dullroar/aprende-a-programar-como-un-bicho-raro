@@ -1,6 +1,6 @@
 ---
 id: 10-reader-packet
-status: pending
+status: done
 depends_on: [07-event-prose]
 touches:
   - "review/editors/eventos-v6.md"
@@ -8,9 +8,9 @@ touches:
 lane: none
 gate: test -s review/editors/eventos-v6.md && grep -Fq 'P28' review/editors/eventos-v6.md && grep -Fq 'P12' review/editors/eventos-v6.md && grep -Fq 'P25' review/editors/eventos-v6.md && git diff --check
 tier: light
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: claude sonnet
+claimed_at: "2026-12-02T20:27:18Z"
+evidence: gate passed 2026-12-02 (driver-verified)
 ---
 
 # Prepare one instructor assignment for the event chapter and guide
