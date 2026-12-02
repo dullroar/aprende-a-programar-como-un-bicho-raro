@@ -1,6 +1,6 @@
 ---
 id: 12b-deps-repin
-status: blocked
+status: pending
 depends_on: [12c-invitation]
 touches:
   - "lessons/**"
