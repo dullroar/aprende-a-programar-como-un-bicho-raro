@@ -76,4 +76,6 @@ Written 2026-12-02.
 
 ## Resume notes
 
-(none)
+All work of the step is done. The record is `records/deps.md`.
+
+One gate part could not pass in my sandbox: `python3 -I tools/verify.py --fast --since f780ee9b` reports I23 ("Mermaid CLI is not installed") on every file with a diagram. The sandbox has no `mmdc` and no Chromium. Every other finding was fixed (two waiver ids re-keyed). Run the gate where `mmdc` is on `PATH` (see `plans/v4-es-2/records/c11-verify.md`). Also update the Python environment to Pillow 13.0.0.

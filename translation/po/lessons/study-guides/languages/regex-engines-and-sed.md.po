@@ -495,7 +495,7 @@ msgid "⟦SEP_0003⟧ Pass 3: ⟦DNT_0001⟧ ⟦SEP_0004⟧ 7, then 0 ⟦SEP_000
 msgstr "⟦SEP_0003⟧ Pasada 3: ⟦DNT_0001⟧ ⟦SEP_0004⟧ 7, luego 0 ⟦SEP_0005⟧ 46 ⟦SEP_0006⟧ 12 letras: las primeras 7 retiran un token y las últimas 5 no retiran nada, porque la condición ⟦CODE_0002⟧ encuentra la pila vacía ⟦SEP_0007⟧"
 
 #: lessons/study-guides/languages/regex-engines-and-sed.md:170
-msgctxt "s-39fde1b99a24-0095"
+msgctxt "s-9705ec9770ab-0095"
 msgid "⟦SEP_0005⟧ Pass 4 test ⟦SEP_0006⟧ 0 ⟦SEP_0007⟧ 46 ⟦SEP_0008⟧ ⟦CODE_0001⟧ finds ⟦CODE_0002⟧ empty and takes ⟦CODE_0003⟧, which fails the pass. The ⟦CODE_0004⟧ ends and the match *succeeds* ⟦SEP_0009⟧"
 msgstr "⟦SEP_0005⟧ Prueba de la pasada 4 ⟦SEP_0006⟧ 0 ⟦SEP_0007⟧ 46 ⟦SEP_0008⟧ ⟦CODE_0001⟧ encuentra ⟦CODE_0002⟧ vacío y toma ⟦CODE_0003⟧, lo que hace fallar la pasada. El ⟦CODE_0004⟧ termina y la coincidencia *tiene éxito* ⟦SEP_0009⟧"
 
