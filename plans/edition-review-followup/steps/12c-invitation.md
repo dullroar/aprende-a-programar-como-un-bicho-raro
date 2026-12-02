@@ -21,7 +21,7 @@ lane: none
 gate: test -s AYUDANOS-A-MEJORAR.md && grep -Fq '(AYUDANOS-A-MEJORAR.md)' README.md && grep -Fq '(AYUDANOS-A-MEJORAR.md)' GUIA-DEL-REPO.md && test -n "$(git ls-files -- ':(top,glob).github/ISSUE_TEMPLATE/*.yml')" && grep -Fq 'review/editors/pendientes.md' AYUDANOS-A-MEJORAR.md && grep -Fq 'review/inbox/' AYUDANOS-A-MEJORAR.md && test -s plans/edition-review-followup/records/invitation.md && python3 -I tools/test_edition_checks.py && python3 -I tools/edition_checks.py && python3 -I tools/lock_code.py --verify && python3 -I tools/verify.py --fast --since f780ee9b && python3 scripts/check_context.py && python3 scripts/secret_guard.py --tracked && git diff --check
 claimed_by: ""
 claimed_at: ""
-evidence: ""
+evidence: "2026-12-02: gate passes. See plans/edition-review-followup/records/invitation.md (E20 and its tests, edition_checks, lock_code, verify --fast --since f780ee9b, check_context, secret_guard)."
 ---
 
 # Write an open invitation to review the Spanish edition

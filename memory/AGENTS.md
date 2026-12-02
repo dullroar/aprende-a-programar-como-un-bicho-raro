@@ -41,6 +41,8 @@ Read the list. Open only the files whose "Read me when" line matches your task.
   Read me when: you translate or change a Mermaid diagram, label or accDescr, or lint I21, I23 or the 8.4 pt label floor fails.
 * [old-loop-queue-and-tools.md](./old-loop-queue-and-tools.md)
   Read me when: you edit a queue task, pick the next task, test the driver, or you need the project virtualenv and dependency rules of the old loop.
+* [open-invitation-to-review.md](./open-invitation-to-review.md)
+  Read me when: you change review/editors/pendientes.md, you handle a review from the web (an issue or a pull request), or edit AYUDANOS-A-MEJORAR.md.
 * [po-edits-and-waivers.md](./po-edits-and-waivers.md)
   Read me when: you must change a PO entry by hand, waive a lint finding (I3, I7, I9, I10, I12, I25), or regenerate an applied file from its PO.
 * [review-jury-and-canaries.md](./review-jury-and-canaries.md)

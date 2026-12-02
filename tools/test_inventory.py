@@ -72,6 +72,10 @@ class ClassifyTests(unittest.TestCase):
             ".gitignore": "owned",
             "translation/SYNTHESIZED-TRANSLATION-PLAN-es-bicho-raro.md": "owned",
             "translation/ralph-kit-es/PROMPT.md": "owned",
+            "CASE-STUDY.md": "owned",
+            "AYUDANOS-A-MEJORAR.md": "owned",
+            ".github/ISSUE_TEMPLATE/revision-del-texto.yml": "owned",
+            "review/inbox/README.md": "owned",
         }
         for path, want in cases.items():
             with self.subTest(path=path):

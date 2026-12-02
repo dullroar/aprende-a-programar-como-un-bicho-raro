@@ -43,6 +43,8 @@ OWNED_FILES = {".gitignore", "requirements-es.txt", "lessons/book/book.es.css",
                "AGENTS.md", "CLAUDE.md", "controls.toml", "GUIA-DEL-REPO.md",
                ".secret-guard-allow", ".github/workflows/context.yml",
                "CASE-STUDY.md",  # the production case study: written in English by the edition, no English source
+               "AYUDANOS-A-MEJORAR.md",  # the open invitation to review: written in Spanish by the edition, no English source
+               ".github/ISSUE_TEMPLATE/revision-del-texto.yml",  # the Spanish issue form of that invitation
                "TRADUCTORIO.md", "TRANSLATING.md",  # the guide pair stays in the root: CONTRIBUTING.md links to it
                "docs/prit.md"}  # the /prit document: a repository document that the installer puts in docs/
 OWNED_GLOBS = ()

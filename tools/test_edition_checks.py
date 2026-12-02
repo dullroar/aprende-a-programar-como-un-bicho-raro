@@ -5,6 +5,7 @@ Each check has one passing fixture and one failing fixture under tools/fixtures/
 Run: python3 -I tools/test_edition_checks.py"""
 import os
 import sys
+import tempfile
 import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -17,6 +18,106 @@ FIX = os.path.join(HERE, "fixtures", "edition")
 def run(cid, kind):
     root = os.path.join(FIX, cid, kind)
     return [f for f in edition_checks.run_checks(root, {cid}) if f[0] == cid]
+
+
+# Checks whose tests build a tree in a temporary folder and not under tools/fixtures/edition.
+TEMP_TREE_CHECKS = {"E20"}
+
+
+def FIXTURE_CHECKS():
+    return [c for c in edition_checks.CHECKS if c[0] not in TEMP_TREE_CHECKS]
+
+
+QUESTIONS = """# Preguntas
+
+## A. Primer grupo
+
+### P01. Uno
+
+### P02. Dos
+
+## B. Segundo grupo
+
+### P03. Tres
+
+## Sin preguntas
+
+Texto.
+"""
+GOOD_INDEX = ["- A. Primer grupo: P01 a P02", "- B. Segundo grupo: P03 a P03"]
+
+
+def invitation(index, links="[las preguntas](review/editors/pendientes.md)"):
+    return "# Ayúdanos a mejorar\n\n%s\n" % links + "\n".join(
+        [edition_checks.E20_BEGIN] + index + [edition_checks.E20_END]) + "\n"
+
+
+def e20_tree(root, index, links="[las preguntas](review/editors/pendientes.md)", backlinks=True):
+    files = {
+        "AYUDANOS-A-MEJORAR.md": invitation(index, links),
+        "review/editors/pendientes.md": QUESTIONS,
+        "README.md": "[Ayúdanos](AYUDANOS-A-MEJORAR.md)\n" if backlinks else "Sin enlace.\n",
+        "GUIA-DEL-REPO.md": "[Ayúdanos](AYUDANOS-A-MEJORAR.md)\n",
+    }
+    for rel, text in files.items():
+        path = os.path.join(root, rel)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(text)
+    return root
+
+
+class InvitationIndexTest(unittest.TestCase):
+    def check(self, *args, **kwargs):
+        with tempfile.TemporaryDirectory() as tmp:
+            e20_tree(tmp, *args, **kwargs)
+            return [f for f in edition_checks.run_checks(tmp, {"E20"}) if f[0] == "E20"]
+
+    def test_expected_index_has_one_line_for_each_group_with_questions(self):
+        self.assertEqual(edition_checks.e20_expected_index(QUESTIONS), GOOD_INDEX)
+
+    def test_index_that_equals_the_groups_passes(self):
+        self.assertEqual(self.check(GOOD_INDEX), [])
+
+    def test_index_that_lacks_a_group_fails(self):
+        failures = self.check(GOOD_INDEX[:1])
+        self.assertEqual(len(failures), 1)
+        self.assertIn("lacks the line", failures[0][3])
+        self.assertIn("Segundo grupo", failures[0][3])
+
+    def test_index_with_a_wrong_range_fails(self):
+        failures = self.check(["- A. Primer grupo: P01 a P03", GOOD_INDEX[1]])
+        self.assertEqual(len(failures), 2)
+
+    def test_index_in_the_wrong_order_fails(self):
+        failures = self.check(list(reversed(GOOD_INDEX)))
+        self.assertEqual(len(failures), 1)
+        self.assertIn("order", failures[0][3])
+
+    def test_a_link_without_a_target_fails(self):
+        failures = self.check(GOOD_INDEX, links="[las preguntas](review/editors/pendientes.md) [x](no-existe.md)")
+        self.assertEqual(len(failures), 1)
+        self.assertIn("no-existe.md", failures[0][3])
+
+    def test_a_missing_link_to_the_question_list_fails(self):
+        self.assertEqual(len(self.check(GOOD_INDEX, links="Sin enlace.")), 1)
+
+    def test_a_readme_without_the_link_fails(self):
+        failures = self.check(GOOD_INDEX, backlinks=False)
+        self.assertEqual([f[1] for f in failures], ["README.md"])
+
+    def test_missing_markers_fail(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            e20_tree(tmp, GOOD_INDEX)
+            with open(os.path.join(tmp, "AYUDANOS-A-MEJORAR.md"), "w", encoding="utf-8") as fh:
+                fh.write("# Ayúdanos\n\n[las preguntas](review/editors/pendientes.md)\n")
+            failures = edition_checks.run_checks(tmp, {"E20"})
+        self.assertEqual(len(failures), 1)
+        self.assertIn("markers", failures[0][3])
+
+    def test_no_invitation_means_no_check(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertEqual(edition_checks.run_checks(tmp, {"E20"}), [])
 
 
 class EditionChecksTest(unittest.TestCase):
@@ -70,23 +171,23 @@ class EditionChecksTest(unittest.TestCase):
         self.assertEqual(run("E19", "pass"), [])
         self.assertEqual([f[2] for f in run("E19", "fail")], [3, 6])
 
-    def test_list_has_19_checks(self):
+    def test_list_has_20_checks(self):
         ids = [cid for cid, _ in edition_checks.CHECKS]
-        self.assertEqual(ids, ["E%02d" % n for n in range(1, 20)])
+        self.assertEqual(ids, ["E%02d" % n for n in range(1, 21)])
         self.assertEqual(set(ids), set(edition_checks.FUNCS))
 
     def test_fixtures_exist(self):
-        for cid, _ in edition_checks.CHECKS:
+        for cid, _ in FIXTURE_CHECKS():
             for kind in ("pass", "fail"):
                 self.assertTrue(os.path.isdir(os.path.join(FIX, cid, kind)), "%s/%s" % (cid, kind))
 
     def test_pass_fixtures_pass(self):
-        for cid, _ in edition_checks.CHECKS:
+        for cid, _ in FIXTURE_CHECKS():
             with self.subTest(check=cid):
                 self.assertEqual(run(cid, "pass"), [])
 
     def test_fail_fixtures_fail(self):
-        for cid, _ in edition_checks.CHECKS:
+        for cid, _ in FIXTURE_CHECKS():
             with self.subTest(check=cid):
                 self.assertTrue(run(cid, "fail"), "%s: the failing fixture did not fail" % cid)
 
