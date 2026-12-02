@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Gracias por leer. Una sola frase basta. Esta edición la hicieron modelos de lenguaje y ninguna persona nativa la ha revisado todavía. Lee [`AYUDANOS-A-MEJORAR.md`](https://github.com/dullroar/aprende-a-programar-como-un-bicho-raro/blob/main/AYUDANOS-A-MEJORAR.md) antes de empezar. No escribas datos personales aquí.
+        Gracias por leer. Una sola frase basta. Esta edición la hicieron modelos de lenguaje y ninguna persona nativa la ha revisado todavía. Lee [`AYUDANOS-A-MEJORAR.md`](https://github.com/dullroar/aprende-a-programar-como-un-bicho-raro/blob/HEAD/AYUDANOS-A-MEJORAR.md) antes de empezar. No escribas datos personales aquí.
   - type: input
     id: lugar
     attributes:
