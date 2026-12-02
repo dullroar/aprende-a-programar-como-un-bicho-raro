@@ -52,7 +52,7 @@ SEED=42 sh timecards.sh             # replay one exact program (the seed is stor
 sh build-archive.sh --seed 7 --hours "12 14 19 10 10" program.tar   # write an archive with chosen hours
 sh inspect.sh program.tar           # READ the program. Runs nothing from it.
 sh interpret.sh --execute program.tar   # RUN the program. The flag is required.
-./check.sh                          # every rule below
+./check.sh                          # cada regla de abajo
 ```
 
 Los registros se guardan en `$XDG_DATA_HOME/TarGnu/demo-timecards.db` (por omisión, `~/.local/share/TarGnu/`). El archivo queda a su lado como `program.tar` para que puedas abrirlo.

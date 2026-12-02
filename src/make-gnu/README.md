@@ -80,7 +80,7 @@ flowchart TD
 | Glow | solo en una terminal: 25 objetivos *phony*, uno por fotograma. Cada uno imprime un banner de 256 colores **DEMO ONLY** en un tono de gris más brillante, luego más tenue y luego lo borra (unos 1,5 s). La pregunta "¿stdout es una terminal?" es `$(realpath /proc/self/fd/1)` con valor `/dev/pts/N` | no (los fotogramas se pausan con `sleep 0.06`) |
 | Ventana emergente | `make pop` ejecuta `wt.exe` (Windows Terminal) para abrir una ventana que ejecuta la demostración; la ventana se cierra sola cuando `make` termina | **sí** (`wt.exe`) |
 | Persistencia | `$(file)` escribe un script `.sql` y luego `sqlite3 db < script` | **sí** |
-| Cómo viaja el dato | `mkdir -p`, `rm -f` y `:` (ver abajo) | **sí** |
+| Plomería | `mkdir -p`, `rm -f` y `:` (ver abajo) | **sí** |
 
 SQLite también comprueba la regla de parada: la última sentencia inserta `total <= 40` en una tabla cuya única columna tiene
 `CHECK(ok=1)`, así que el error de restricción con nombre en stderr es la regla de parada que se anuncia a sí misma, como en las otras entradas.
@@ -123,8 +123,8 @@ Siguen más pruebas. El calendario hecho solo con Make se compara con `date -u` 
 ## Ejecútalo
 
 ```bash
-make          # one run (glows if stdout is a terminal, silent in a pipe)
-make pop      # same, in a new Windows Terminal window that closes itself
+make          # una ejecución (brilla si stdout es un terminal, queda en silencio en una tubería)
+make pop      # igual, en una ventana nueva de Windows Terminal que se cierra sola
 make check    # ./check.sh
 make clean    # remove leftover state after an interrupted run
 ```

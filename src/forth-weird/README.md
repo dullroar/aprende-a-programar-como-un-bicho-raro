@@ -35,7 +35,7 @@ Necesitas Gforth (`gforth`, versión 0.7.3 o posterior) y `sqlite3`.
 ```bash
 cd src/forth-weird
 gforth timecards.fs
-./check.sh                  # set GFORTH=/path/to/gforth if it is not on your PATH
+./check.sh                  # define GFORTH=/ruta/a/gforth si no está en tu PATH
 ```
 
 Los registros se guardan en `$XDG_DATA_HOME/ForthWeird/demo-timecards.db` (por defecto, `~/.local/share/ForthWeird/`). Una ejecución se ve así:

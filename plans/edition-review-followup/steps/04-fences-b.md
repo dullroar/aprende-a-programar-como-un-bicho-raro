@@ -1,6 +1,6 @@
 ---
 id: 04-fences-b
-status: pending
+status: done
 depends_on: [03-fences-a]
 touches:
   - "translation/fence-comments.json"
@@ -13,9 +13,9 @@ touches:
   - "plans/edition-review-followup/steps/04-fences-b.md"
 lane: none
 gate: python3 plans/edition-review-followup/check_batch.py b && python3 -I tools/test_fence_comments.py && python3 -I tools/edition_checks.py && python3 -I tools/verify.py --fast --since f780ee9b && git diff --check
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: claude sonnet
+claimed_at: "2026-12-02T20:14:06Z"
+evidence: gate passed 2026-12-02 (driver-verified)
 ---
 
 # Translate teaching comments in README batch B
@@ -28,4 +28,10 @@ Write `records/fences-b.tsv` using the three-column format in the plan. Check th
 
 ## Resume notes
 
-(none)
+Work is done and committed. The full gate passes (checked after the merge that classed `CASE-STUDY.md` as an edition-owned file).
+
+- `check_batch.py b`, `test_fence_comments.py`, `edition_checks.py`, `verify.py --fast --since f780ee9b` and `git diff --check` all pass.
+- The Mermaid CLI was missing at first. `npm ci --prefix lessons/book/diagrams` fixed it (the folder is untracked).
+- New keys also matched other pages. Regenerated with `tools/apply.py --write`: `src/forth`, `src/javascript`, `src/tar-gnu`, `src/tar-gnu-weird`, `src/make-gnu`. Added two longer keys so the `javascript` and `tar-gnu-weird` comments are translated whole.
+- Fixed an old glossary error in `translation/po/src/make-gnu/README.md.po`: "Plumbing" now reads "Plomería".
+- Output notes such as `# committed total=...` and `# no loop word anywhere` are printed by the programs. They stay literal.

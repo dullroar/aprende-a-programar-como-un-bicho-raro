@@ -27,7 +27,7 @@ Necesitas cualquier `awk` compatible con POSIX, `sqlite3` y los habituales `date
 ```bash
 cd src/awk
 awk -f timecards.awk
-./check.sh                    # runs the check under every awk it finds; AWKS='gawk|mawk' ./check.sh to choose
+./check.sh                    # ejecuta la comprobación con cada awk que encuentra; AWKS='gawk|mawk' ./check.sh para elegir
 ```
 
 Los registros van a `$XDG_DATA_HOME/Awk/demo-timecards.db` (por defecto `~/.local/share/Awk/`). Una ejecución se ve así:

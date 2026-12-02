@@ -29,8 +29,8 @@ Necesitas GnuCOBOL (`cobc`, versión 3.1 o posterior; `sudo apt install gnucobol
 
 ```bash
 cd src/cobol-weird
-cobc -xj timecards.cob      # compile and run; leaves a ./timecards binary (git-ignored)
-./check.sh                  # set COBC=/path/to/cobc if it is not on your PATH
+cobc -xj timecards.cob      # compila y ejecuta; deja un binario ./timecards (ignorado por Git)
+./check.sh                  # define COBC=/ruta/a/cobc si no está en tu PATH
 ```
 
 Los registros van a `$XDG_DATA_HOME/CobolWeird/demo-timecards.db` (por defecto, `~/.local/share/CobolWeird/`). Una ejecución se ve así:

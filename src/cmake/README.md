@@ -22,9 +22,9 @@ tags: [build-automation, control-flow, domain-specific-language, hyrums-law, reg
 ## Ejecútalo
 
 ```bash
-cmake -P timecards.cmake            # one run (glows if stdout is a terminal, silent in a pipe)
-cmake -DPOP=1 -P timecards.cmake    # same, in a new Windows Terminal window that closes itself
-./check.sh                          # needs cmake 3.19+ on PATH (`uv tool install cmake` works without root)
+cmake -P timecards.cmake            # una ejecución (brilla si stdout es un terminal, queda en silencio en una tubería)
+cmake -DPOP=1 -P timecards.cmake    # igual, en una ventana nueva de Windows Terminal que se cierra sola
+./check.sh                          # necesita cmake 3.19+ en el PATH (`uv tool install cmake` funciona sin root)
 ```
 
 ```

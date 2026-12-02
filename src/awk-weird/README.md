@@ -35,9 +35,9 @@ Necesitas **GNU awk** (`gawk`, probado con 5.2.1) y `sqlite3`.
 
 ```bash
 cd src/awk-weird
-gawk -f timecards.awk                 # the dice come from /dev/urandom
-gawk -f timecards.awk digits.txt      # ...or from any file: the digits in it ARE the dice
-./check.sh                            # set GAWK=/path/to/gawk if it is not on your PATH
+gawk -f timecards.awk                 # los dados salen de /dev/urandom
+gawk -f timecards.awk digits.txt      # ...o de cualquier archivo: los dígitos que contiene SON los dados
+./check.sh                            # define GAWK=/ruta/a/gawk si no está en tu PATH
 ```
 
 Los registros van a `$XDG_DATA_HOME/AwkWeird/demo-timecards.db` (por defecto `~/.local/share/AwkWeird/`). Una ejecución se ve así:
@@ -82,8 +82,8 @@ Lee las reglas en orden: awk ejecuta **cada regla cuyo patrón coincide, para ca
 ### 2. Un registro es una tarjeta
 
 ```awk
-{ t += h = 10 + RT }                                  # rule 2: the die, and the running total
-{ $0 = C[n++ % 4 + 1] "," h "," t "," week }          # rule 3: the card, as a comma record
+{ t += h = 10 + RT }                                  # regla 2: el dado y el total acumulado
+{ $0 = C[n++ % 4 + 1] "," h "," t "," week }          # regla 3: la tarjeta, como registro separado por comas
 ```
 
 Una asignación es una expresión, así que `t += h = 10 + RT` asigna `h` y lo suma a `t` en una sola sentencia (ambos empiezan como "", que vale 0, así que no necesitan inicialización). Asignar a `$0` hace que awk **vuelva a dividir** el registro en campos con `FS`, que `BEGIN` fijó en una coma: `$1` es la categoría, `$2` las horas, `$3` el total y `$4` la semana.

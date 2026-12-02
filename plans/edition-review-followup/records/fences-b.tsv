@@ -1,0 +1,10 @@
+src/awk-weird/README.md	changed	Run fence (lines 38-40) and awk fence (lines 85-86) comments are now Spanish. The demo output lines 46-51 stay literal; the last one is printed by timecards.awk.
+src/awk/README.md	changed	Run fence line 30 comment is now Spanish; the AWKS='gawk|mawk' command stays literal. The output note at line 41 stays literal; timecards.awk prints it.
+src/cmake/README.md	changed	Run fence lines 25-27 comments are now Spanish; commands and options are unchanged. The output note at line 37 stays literal; timecards.cmake prints it and check.sh matches it.
+src/cobol-weird/README.md	changed	Run fence lines 32-33 comments are now Spanish. The output note at line 44 stays literal; timecards.cob prints it with DISPLAY.
+src/cobol/README.md	changed	Run fence lines 29-30 comments are now Spanish. The output note at line 42 stays literal; timecards.cob prints it with DISPLAY.
+src/ed-weird/README.md	changed	Run fence lines 39-42 comments are now Spanish; the DICE value, printf and ed command stay literal.
+src/ex-weird/README.md	changed	Run fence lines 39-43 comments are now Spanish; the DICE value, EX=nex, printf and ex options stay literal.
+src/find-gnu/README.md	changed	Run fence lines 39-43 comments are now Spanish; the FIND_O and FIND_D settings stay literal. Output lines 25-29 are real output and stay literal.
+src/find-posix/README.md	changed	Run fence lines 43-45 comments are now Spanish; commands stay literal. Output lines 27-31 are real output and stay literal.
+src/forth-weird/README.md	changed	Run fence line 38 comment is now Spanish. The output note at line 49 stays literal; timecards.fs prints it and check.sh matches it.

@@ -40,9 +40,9 @@ Necesitas un intérprete de comandos (*shell*) POSIX, es decir, el programa que 
 
 ```bash
 cd src/find-posix
-./timecards.sh      # run the demo
-./check.sh          # random runs, forced dice and the rules below, on every find it can see
-python3 build-line.py   # print the find line (check.sh compares it with timecards.sh)
+./timecards.sh      # ejecuta la demostración
+./check.sh          # ejecuciones aleatorias, dados forzados y las reglas de abajo, con cada find que encuentra
+python3 build-line.py   # imprime la línea de find (check.sh la compara con timecards.sh)
 ```
 
 Los registros van a `$XDG_DATA_HOME/FindPosix/demo-timecards.db` (por defecto `~/.local/share/FindPosix/`). `check.sh` prueba GNU find, bfs y busybox find, los que tengas instalados. Para elegir los tuyos: `FINDS="gnu=/usr/bin/find busybox=/usr/bin/busybox" ./check.sh`.
