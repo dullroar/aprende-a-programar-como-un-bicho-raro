@@ -1,6 +1,6 @@
 ---
 id: 03-fences-a
-status: pending
+status: done
 depends_on: [02-js-code]
 touches:
   - "README.md"
@@ -14,9 +14,9 @@ touches:
   - "plans/edition-review-followup/steps/03-fences-a.md"
 lane: none
 gate: python3 plans/edition-review-followup/check_batch.py a && python3 -I tools/test_fence_comments.py && python3 -I tools/edition_checks.py && python3 -I tools/verify.py --fast --since f780ee9b && git diff --check
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: claude sonnet
+claimed_at: "2026-12-02T20:08:54Z"
+evidence: gate passed 2026-12-02 (driver-verified)
 ---
 
 # Translate teaching comments in README batch A
