@@ -1,7 +1,7 @@
 ---
 id: 13-build
 status: pending
-depends_on: [12-resolve-feedback]
+depends_on: [12b-deps-repin, 12c-invitation]
 touches:
   - "aprende-a-programar-como-un-bicho-raro.pdf"
   - "aprende-a-programar-como-un-bicho-raro.epub"
@@ -24,6 +24,10 @@ evidence: ""
 Use the current `.github/workflows/pdf-release-gate.yml` commands locally. Set `BOOK_LANG=es`. Run the three source checks, editorial tests, Mermaid render check and PDF lint fixtures. Build the book, guides and course with each builder's `--release --artifacts-dir` in two distinct, empty scratch directories. Both passes must produce three PDFs and three EPUBs. Compare each pair by SHA-256 before copying the products to the root. Use the current `lessons/programa-del-curso/build.py` path. Keep edition metadata, identifiers and version consistent with the current v6 edition.
 
 Record exact commands, versions, both build results, PDF lint results and a visual check of the changed chapter, guide and transcript in `records/build.md`. Write `two-builds-match: yes` only after all six pairs match. Write the six root file hashes in standard sha256sum format to `records/artifacts.sha256`. If a generated Markdown source is stale, identify the owning content step and repair the cause before retrying. Do not upload or tag a release.
+
+## Notes from the plan manager (2026-12-02)
+
+The owner sent the instructor assignment on 2026-12-02. The response may take days or longer. The owner decided that the plan continues without it. This build therefore runs after step `12b-deps-repin` and before steps 11 and 12. Say in `records/build.md` that the build precedes the instructor review. If step 12 later changes text, the plan manager schedules a new build.
 
 ## Resume notes
 
