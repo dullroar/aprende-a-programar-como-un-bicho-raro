@@ -1,6 +1,6 @@
 ---
 id: 14-close
-status: pending
+status: blocked
 depends_on: [08-case-study, 09-branch, 13-build, 15-repairs]
 touches:
   - "plans/edition-review-followup/records/close.md"
