@@ -1,6 +1,6 @@
 ---
 id: 07-event-prose
-status: pending
+status: done
 depends_on: [02-js-code, 06-fences-d]
 touches:
   - "src/javascript-events/README.md"
@@ -16,9 +16,9 @@ touches:
   - "plans/edition-review-followup/steps/07-event-prose.md"
 lane: none
 gate: python3 plans/edition-review-followup/check_transcript.py && python3 -I tools/edition_blocks.py --check && python3 -I tools/edition_checks.py && python3 -I tools/verify.py --fast --since f780ee9b && git diff --check
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: claude sonnet
+claimed_at: "2026-12-02T20:26:41Z"
+evidence: gate passed 2026-12-02 (driver-verified)
 ---
 
 # Make the Events explanation read naturally and check the transcript
