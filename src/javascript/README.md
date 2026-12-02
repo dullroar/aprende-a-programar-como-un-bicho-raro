@@ -45,7 +45,7 @@ node timecards.mjs                       # run the demo
 SEED=42 node timecards.mjs               # replay one exact run
 NOW=2026-12-31 node timecards.mjs        # pretend it is another day (for the ISO week)
 PULSE_CYCLES=1 node timecards.mjs        # on a terminal: a shorter pulse (default 3 cycles of 1.2 seconds)
-./check.sh                               # every rule below (needs sqlite3 and GNU date, and `script` for the terminal tests)
+./check.sh                               # cada regla de abajo (necesita sqlite3, GNU date y `script` para las pruebas de terminal)
 ```
 
 Los registros se guardan en `$XDG_DATA_HOME/JavaScript/demo-timecards.db` (por defecto, `~/.local/share/JavaScript/`).

@@ -368,7 +368,7 @@ msgid ""
 "⟦SEP_0004⟧ Plumbing ⟦SEP_0005⟧ ⟦CODE_0001⟧, ⟦CODE_0002⟧, and ⟦CODE_0003⟧ "
 "(see below) ⟦SEP_0006⟧ **yes** ⟦SEP_0007⟧"
 msgstr ""
-"⟦SEP_0004⟧ Cómo viaja el dato ⟦SEP_0005⟧ ⟦CODE_0001⟧, ⟦CODE_0002⟧ y "
+"⟦SEP_0004⟧ Plomería ⟦SEP_0005⟧ ⟦CODE_0001⟧, ⟦CODE_0002⟧ y "
 "⟦CODE_0003⟧ (ver abajo) ⟦SEP_0006⟧ **sí** ⟦SEP_0007⟧"
 
 #: src/make-gnu/README.md:85

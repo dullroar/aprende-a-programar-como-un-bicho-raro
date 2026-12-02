@@ -36,11 +36,11 @@ Necesitas un **Ex**: **nvi** (un ex/vi POSIX de 4.4BSD; se probó la versión 1.
 
 ```bash
 cd src/ex-weird
-sh timecards.sh                          # run the demo (the launcher finds out which ex you have)
-DICE="7 3 9 0 5" sh timecards.sh         # force the five dice (digits 0-9; the hours are 10 plus the digit)
-EX=nex sh timecards.sh                   # pick the editor: nex is nvi's ex
-printf '7\n3\n9\n0\n5\n' > /tmp/dice.txt; ex -s -u NONE /tmp/dice.txt < timecards.ex      # only the program; with nvi: ex -s
-./check.sh                               # every rule below, against the ex you have
+sh timecards.sh                          # ejecuta la demostración (el lanzador detecta qué ex tienes)
+DICE="7 3 9 0 5" sh timecards.sh         # fuerza los cinco dados (dígitos 0-9; las horas son 10 más el dígito)
+EX=nex sh timecards.sh                   # elige el editor: nex es el ex de nvi
+printf '7\n3\n9\n0\n5\n' > /tmp/dice.txt; ex -s -u NONE /tmp/dice.txt < timecards.ex      # solo el programa; con nvi: ex -s
+./check.sh                               # cada regla de abajo, contra el ex que tengas
 ```
 
 Los registros van a `$XDG_DATA_HOME/ExWeird/demo-timecards.db` (por defecto, `~/.local/share/ExWeird/`).
