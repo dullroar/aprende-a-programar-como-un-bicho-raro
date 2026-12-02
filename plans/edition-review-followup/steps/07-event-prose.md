@@ -30,15 +30,10 @@ Write `records/events.md` with the exact reproduction command, input values, too
 
 ## Resume notes
 
-Status: blocked. No README, PO or record file was changed.
+Done on 2026-12-02. Docker ran from an operator-launched session.
 
-Reason: the Bash tool denied every `docker` command in this run ("don't ask mode"). The test of `docker image ls` was denied. Other simple commands (`git status`, `python3 -I tools/edition_blocks.py --check`) ran. The step needs a sandbox run, so it cannot finish. The sandbox rule forbids running the example on the host with `node`, so no workaround was tried.
-
-Findings for the next run:
-- `sandbox/container/run-image.sh` builds `cc-entry-javascript-events:local` and runs it with `--network none`, `--read-only`, `--cap-drop ALL`, `--user 65534:65534`, `--pids-limit 256`, `--memory 2g`, `--cpus 2`. It forwards no host variables. `entrypoint.sh` runs `$CC_RUN` through `sh -c`, with stdout and stderr merged, and adds `=== RUN`, `=== EXIT` and `=== INSPECT` lines.
-- `timecards.mjs` reads `SEED` (line 49) and `NOW` (line 50, `YYYY-MM-DD`, read as 12:00 UTC). Use `SEED=42` and a date in ISO week 47 of 2026, for example `NOW=2026-11-18`.
-- Plan: build the image with the same flags, then run the same `docker run` lockdown with `-e SEED=42 -e NOW=2026-11-18 -e CC_RUN='node /app/timecards.mjs 2>/dev/null'` and no `-t`. Cut the harness lines so that only the program stdout stays in `records/events.stdout`. The gate compares it to the README fence plus one final newline.
-- Prose edits are not started. Start at the paragraph after `program(realWorld()).emit('start')` (README line 29) and the "Qué muestra" paragraph (line 96). Use the PO workflow in `memory/po-edits-and-waivers.md`. Add the Spanish note beside the transcript as an edition block (`memory/edition-only-blocks.md`), anchored after the segment that holds the transcript fence.
-- Check the lesson `lessons/lenguajes/javascript.md` and the guide for the same glosses.
-
-Operator action: allow `docker` commands for this step, or run the sandbox capture by hand. Then rerun the step.
+- Sandbox run: seed 42, `NOW=2026-11-18`, empty data directory, no terminal, lockdown flags of `run-image.sh`. The README transcript already matched the stdout byte for byte. Saved as `records/events.stdout`.
+- Prose edited through the PO. A Spanish note beside the transcript is the edition block `events-transcript-note`.
+- Record: `records/events.md`.
+- Gate: `python3 plans/edition-review-followup/check_transcript.py && python3 -I tools/edition_blocks.py --check && python3 -I tools/edition_checks.py && python3 -I tools/verify.py --fast --since f780ee9b && git diff --check`. Result: pass.
+- Open item: the lesson `lessons/lenguajes/javascript.md` copy of the "Qué muestra" paragraph needs its PO, which is outside `touches`.

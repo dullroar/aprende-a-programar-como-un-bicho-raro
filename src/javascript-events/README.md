@@ -26,7 +26,9 @@ La [entrada convencional](../javascript/README.md) es una sentencia `for` con cu
 program(realWorld()).emit('start');
 ```
 
-Todo lo demás es un oyente de eventos (*listener*): una función pequeña que Node llama cuando llega un evento. El oyente de eventos `start` abre la base de datos. El oyente de eventos `generate` crea una tarjeta. El oyente de eventos `card-created` la guarda. Y así sigue hasta que el oyente de eventos `finished` cierra el programa. El programa es el conjunto de oyentes de eventos y el bucle es la forma en que los eventos se encadenan.
+Todo lo demás es un oyente de eventos (*listener*): una función pequeña que Node llama cuando llega un evento. El oyente `start` abre la base de datos. El oyente `generate` crea una tarjeta. El oyente `card-created` la guarda. Y así sigue hasta que el oyente `finished` cierra el programa. El programa es el conjunto de oyentes y el bucle es la forma en que los eventos se encadenan.
+
+**Nota sobre la salida de abajo.** El programa imprime los nombres de categoría ya localizados (`Reuniones`, `Programación`, `Depuración`), pero deja en inglés las líneas de estado (`DEMO ONLY`, `committed`, `Total simulated hours` y `Saved locally`). Es la salida real del programa: esta edición no la traduce.
 
 ```text
 $ node timecards.mjs
@@ -93,7 +95,7 @@ sequenceDiagram
     end
 ```
 
-**Qué muestra:** dos tipos de flecha. Un `emit` es una llamada: el oyente de eventos se ejecuta *dentro* de ella, encima del llamador, y `emit` solo regresa cuando el oyente de eventos termina. Las flechas `setImmediate` son solicitudes: el siguiente `generate` espera en la cola del bucle de eventos hasta que la pila quede vacía. Cada tarjeta es un turno del bucle y cuatro emisiones se anidan dentro de ese turno. Una excepción lanzada en cualquier oyente de eventos emite `failed`, que revierte, informa una sola vez y elimina todos los oyentes de eventos.
+**Qué muestra:** dos tipos de flecha. Un `emit` es una llamada: el oyente se ejecuta *dentro* de ella, encima del llamador, y `emit` solo regresa cuando el oyente termina. Las flechas `setImmediate` son solicitudes: el siguiente `generate` espera en la cola del bucle de eventos hasta que la pila quede vacía. Cada tarjeta es un turno del bucle y cuatro emisiones se anidan dentro de ese turno. Una excepción lanzada en cualquier oyente emite `failed`, que revierte, informa una sola vez y elimina todos los oyentes.
 
 **Por qué importa este mecanismo:** el programa no tiene sentencias de bucle ni recursión. El ciclo es "total-updated le pide al bucle de eventos otro generate". Sin ese límite, los mismos eventos se anidarían un nivel más por cada tarjeta. La escritura en la base de datos termina dentro de `card-created`, antes de que el total cambie en `card-saved`.
 
