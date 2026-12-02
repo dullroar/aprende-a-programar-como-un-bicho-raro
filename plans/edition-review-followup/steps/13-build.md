@@ -1,6 +1,6 @@
 ---
 id: 13-build
-status: pending
+status: done
 depends_on: [12b-deps-repin, 12c-invitation, 15-repairs]
 touches:
   - "aprende-a-programar-como-un-bicho-raro.pdf"
@@ -14,9 +14,9 @@ touches:
   - "plans/edition-review-followup/steps/13-build.md"
 lane: none
 gate: test "$(wc -l < plans/edition-review-followup/records/artifacts.sha256)" -eq 6 && diff -u <(git ls-files -- ':(top,glob)*.pdf' ':(top,glob)*.epub' | LC_ALL=C sort) <(cut -c67- plans/edition-review-followup/records/artifacts.sha256 | LC_ALL=C sort) && sha256sum -c plans/edition-review-followup/records/artifacts.sha256 && grep -Eq '^two-builds-match:[ ]yes$' plans/edition-review-followup/records/build.md && python3 -I tools/edition_checks.py && python3 -I tools/verify.py --fast --since f780ee9b && git diff --check
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: claude sonnet
+claimed_at: "2026-12-02T22:41:37Z"
+evidence: gate passed 2026-12-02 (driver-verified)
 ---
 
 # Verify and rebuild the three local publications
