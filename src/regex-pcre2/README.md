@@ -23,8 +23,8 @@ Una sola llamada a `pcre2_match` ejecuta toda la demostración de la tarjeta de 
 ```bash
 sudo apt install -y build-essential pkg-config libpcre2-dev
 cd src/regex-pcre2
-make run          # build and run the demo
-make check        # 25 runs, asserts the rules below
+make run          # compila y ejecuta la demostración
+make check        # 25 ejecuciones; verifica las reglas de abajo
 ```
 
 Los registros se añaden a `$XDG_DATA_HOME/RegexPCRE2/demo-timecards.tsv` (por defecto, `~/.local/share/RegexPCRE2/`). Elimina ese directorio para empezar de nuevo. Una ejecución se ve así:

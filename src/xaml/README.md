@@ -31,9 +31,9 @@ Necesitas Windows y el SDK de .NET 10.
 
 ```powershell
 cd src\xaml
-dotnet run -- strict.xaml     # only types that ship with .NET and WPF; saves an XML file
-dotnet run -- sqlite.xaml     # talks to SQLite directly from XAML
-dotnet run -- efcore.xaml     # EF Core: TimeCards.Add and SaveChanges, from XAML
+dotnet run -- strict.xaml     # solo tipos que vienen con .NET y WPF; guarda un archivo XML
+dotnet run -- sqlite.xaml     # habla con SQLite directamente desde XAML
+dotnet run -- efcore.xaml     # EF Core: TimeCards.Add y SaveChanges, desde XAML
 ```
 
 Los registros se guardan en `src\xaml\data`. Borra ese directorio para empezar de cero (la regla de parada cuenta las filas ya guardadas). La ventana dice **DEMO ONLY**: nada aquí interactúa con un sistema real de registro de horas.

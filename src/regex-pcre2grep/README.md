@@ -38,8 +38,8 @@ Luego:
 
 ```bash
 cd src/regex-pcre2grep
-PCRE2GREP=~/.local/bin/pcre2grep ./timecards.sh    # or put ~/.local/bin first on PATH
-PCRE2GREP=~/.local/bin/pcre2grep ./check.sh        # 25 runs, asserts the rules below
+PCRE2GREP=~/.local/bin/pcre2grep ./timecards.sh    # o pon ~/.local/bin al principio del PATH
+PCRE2GREP=~/.local/bin/pcre2grep ./check.sh        # 25 ejecuciones; verifica las reglas de abajo
 ```
 
 `timecards.sh` rechaza (termina con código de salida 2 y muestra un mensaje) un `pcre2grep` que no tiene scripts de *callout*, así que un binario equivocado no puede fallar en silencio. Los registros van a `$XDG_DATA_HOME/RegexPcre2grep/demo-timecards.db` (por defecto `~/.local/share/RegexPcre2grep/`). Elimina ese directorio para empezar de nuevo. Una ejecución se ve así, seguida de un pulso de tres segundos en una terminal real:

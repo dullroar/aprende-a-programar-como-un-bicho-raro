@@ -1,0 +1,10 @@
+src/regex-dotnet/README.md	changed	Run fence line 28 comment ("25 runs, asserts the rules below") is now Spanish; line 27 was already Spanish. No output lines in the fence.
+src/regex-pcre2/README.md	changed	Run fence lines 26-27 comments are now Spanish. No output lines in the fence.
+src/regex-pcre2grep/README.md	changed	Run fence lines 41-42 comments are now Spanish. Line 34 stays literal: it quotes the text that pcre2grep --help prints. The "# the match now returns false" text at line 105 is inside a pattern in a table, so it stays.
+src/regex-perl/README.md	changed	Run fence line 28 comment is now Spanish; line 27 was already Spanish.
+src/regex-sed/README.md	changed	Run fence lines 26-27 comments are now Spanish. Other # characters (tally marks, sed patterns, ret:row output with DEMO ONLY) are data or code and stay literal.
+src/tar-gnu-weird/README.md	changed	Run fence lines 44-46 comments are now Spanish; lines 43 and 47 were already Spanish. Commands and options are unchanged.
+src/tar-gnu/README.md	changed	Run fence lines 50-54 comments are now Spanish; line 55 was already Spanish. Commands, options and quoting are unchanged.
+src/tcl-weird/README.md	changed	Run fence lines 32-34 and container fence line 211 comments are now Spanish. Line 142 (;# seeds rand()) is Tcl source copied from the locked code, so it stays literal.
+src/tcl/README.md	changed	Run fence lines 29-32 and container fence line 125 comments are now Spanish. Commands and options are unchanged.
+src/xaml/README.md	changed	Run fence lines 34-36 comments are now Spanish. Commands are unchanged. No other fence has comments.

@@ -26,10 +26,10 @@ Necesitas Tcl 8.6 (`tclsh`) con el paquete Tcl `sqlite3` (Ubuntu: `tcl8.6` y `li
 
 ```bash
 cd src/tcl
-tclsh timecards.tcl                      # text
-tclsh timecards.tcl --gui                # also open a window; close it to finish
-tclsh timecards.tcl --gui --seconds 3    # ...or let it close itself after 3 seconds
-./check.sh                               # set TCLSH=/path/to/tclsh if it is not on your PATH
+tclsh timecards.tcl                      # salida de texto
+tclsh timecards.tcl --gui                # además abre una ventana; ciérrala para terminar
+tclsh timecards.tcl --gui --seconds 3    # ...o deja que se cierre sola a los 3 segundos
+./check.sh                               # define TCLSH=/ruta/a/tclsh si no está en tu PATH
 ```
 
 Los registros se guardan en `$XDG_DATA_HOME/Tcl/demo-timecards.db` (`~/.local/share/Tcl/` de forma predeterminada). Una ejecución se ve así:
@@ -122,7 +122,7 @@ Requisito previo: Docker, configurado una sola vez según [`SANDBOX-SETUP.md`](.
 
 ```bash
 sandbox/container/run-image.sh src/tcl
-sandbox/container/run-image.sh --out ./results src/tcl     # copies screenshot.png and the rows there (the folder must be writable by user nobody)
+sandbox/container/run-image.sh --out ./results src/tcl     # copia allí screenshot.png y las filas (la carpeta debe poder escribirla el usuario nobody)
 ```
 
 Construye la imagen con [`Dockerfile`](Dockerfile) de esta carpeta. Ejecuta `--gui` en una pantalla virtual (Xvfb) sin red, con un sistema de archivos de solo lectura y el usuario `nobody`. Toma una captura de la ventana e imprime la salida y una vista de solo lectura de las filas escritas. La imagen contiene Tcl/Tk, el paquete Tcl sqlite3 y sqlite3 sobre un Ubuntu mínimo.
