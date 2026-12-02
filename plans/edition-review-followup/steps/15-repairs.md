@@ -1,7 +1,7 @@
 ---
 id: 15-repairs
 status: pending
-depends_on: [13-build]
+depends_on: [12b-deps-repin]
 touches:
   - "src/javascript-events/README.md"
   - "translation/po/**/*.md.po"
