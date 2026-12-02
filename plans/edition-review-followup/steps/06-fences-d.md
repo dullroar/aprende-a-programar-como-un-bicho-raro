@@ -1,6 +1,6 @@
 ---
 id: 06-fences-d
-status: pending
+status: done
 depends_on: [05-fences-c]
 touches:
   - "translation/fence-comments.json"
@@ -13,9 +13,9 @@ touches:
   - "plans/edition-review-followup/steps/06-fences-d.md"
 lane: none
 gate: python3 plans/edition-review-followup/check_batch.py d && python3 -I tools/test_fence_comments.py && python3 -I tools/edition_checks.py && python3 -I tools/verify.py --fast --since f780ee9b && git diff --check
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: claude sonnet
+claimed_at: "2026-12-02T20:19:38Z"
+evidence: gate passed 2026-12-02 (driver-verified)
 ---
 
 # Translate teaching comments in README batch D
@@ -28,4 +28,6 @@ Write `records/fences-d.tsv` using the three-column format in the plan. Check th
 
 ## Resume notes
 
-(none)
+- Added 23 comment keys to `translation/fence-comments.json`. No other file holds these comments, so no lesson or guide changed.
+- The key `# text` maps to `# salida de texto`. The form `# texto` fails check E01, because it contains the English key.
+- Run `npm ci --prefix lessons/book/diagrams` once if `verify --fast` says the Mermaid CLI is missing. The folder is not tracked.

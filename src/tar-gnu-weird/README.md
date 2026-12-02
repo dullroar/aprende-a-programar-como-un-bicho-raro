@@ -41,9 +41,9 @@ Necesitas **GNU tar** (se probaron 1.34 y 1.35), un intérprete de comandos (*sh
 ```bash
 cd src/tar-gnu-weird
 sh timecards.sh                       # ejecuta la demostración (SEED=42 sh timecards.sh repite una ejecución exacta)
-sh run-clock.sh --ticks 30            # a shorter archive: the clock runs out before the run ends (exit 3)
-sh run-clock.sh --interval 2 --ticks 128    # tar ticks every 2nd record: 128 records, 64 ticks
-sh run-clock.sh --blocking 4 --ticks 260    # tar -b 4: 65 records, so 65 ticks
+sh run-clock.sh --ticks 30            # un archivo más corto: el reloj se agota antes de que termine la ejecución (salida 3)
+sh run-clock.sh --interval 2 --ticks 128    # tar da un pulso cada 2 registros: 128 registros, 64 pulsos
+sh run-clock.sh --blocking 4 --ticks 260    # tar -b 4: 65 registros, así que 65 pulsos
 ./check.sh                            # cada regla de abajo y las pruebas de predicción
 ```
 
