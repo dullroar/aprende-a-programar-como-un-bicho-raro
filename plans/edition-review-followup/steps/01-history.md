@@ -7,9 +7,9 @@ touches:
   - "plans/edition-review-followup/steps/01-history.md"
 lane: none
 gate: test -s plans/edition-review-followup/records/history.md && grep -Fq 'translation/' plans/edition-review-followup/records/history.md && grep -iq 'human hours' plans/edition-review-followup/records/history.md && grep -iq 'batch' plans/edition-review-followup/records/history.md && git diff --check
-claimed_by: ""
-claimed_at: ""
-evidence: "records/history.md written; ledger aggregated with a throwaway script; gate run below"
+claimed_by: claude sonnet
+claimed_at: "2026-12-02T20:07:29Z"
+evidence: gate passed 2026-12-02 (driver-verified)
 ---
 
 # Capture the production evidence while it is available
