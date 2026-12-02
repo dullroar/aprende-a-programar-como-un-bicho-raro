@@ -1,12 +1,13 @@
 ---
 id: 07-event-prose
-status: blocked
+status: pending
 depends_on: [02-js-code, 06-fences-d]
 touches:
   - "src/javascript-events/README.md"
   - "translation/po/src/javascript-events/README.md.po"
   - "translation/edition-blocks.yaml"
   - "lessons/lenguajes/javascript.md"
+  - "translation/po/lessons/languages/javascript.md.po"
   - "lessons/informatica/*.md"
   - "lessons/guias-de-estudio/lenguajes/javascript.md"
   - "translation/po/lessons/study-guides/languages/javascript.md.po"
