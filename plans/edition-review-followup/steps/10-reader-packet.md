@@ -1,6 +1,6 @@
 ---
 id: 10-reader-packet
-status: pending
+status: done
 depends_on: [07-event-prose]
 touches:
   - "review/editors/eventos-v6.md"
@@ -8,9 +8,9 @@ touches:
 lane: none
 gate: test -s review/editors/eventos-v6.md && grep -Fq 'P28' review/editors/eventos-v6.md && grep -Fq 'P12' review/editors/eventos-v6.md && grep -Fq 'P25' review/editors/eventos-v6.md && git diff --check
 tier: light
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: claude sonnet
+claimed_at: "2026-12-02T20:27:18Z"
+evidence: gate passed 2026-12-02 (driver-verified)
 ---
 
 # Prepare one instructor assignment for the event chapter and guide
@@ -21,4 +21,4 @@ If the owner already has feedback, request only missing coverage or evidence for
 
 ## Resume notes
 
-(none)
+Done on 2026-12-02. Added `review/editors/eventos-v6.md`. It pins the commit read (`59517caa`), links the chapter, the concept guide and the Events README, and asks about P12, P25, P28, glosses, accuracy, idiom and the transcript. The z01 send record does not exist yet, so the file says the owner records send and receipt.
