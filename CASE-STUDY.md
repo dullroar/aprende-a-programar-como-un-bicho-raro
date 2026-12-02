@@ -61,12 +61,17 @@ All rows come from the [history register](./plans/edition-review-followup/record
 | Commits | 584 | measured | Activity bound, not effort. |
 | Human hours | not known | unavailable | No timesheet is tracked. The owner can estimate. |
 | Segment ledger rows | 10172 | measured | [`translation/ledger/v4-es.0-rc1.jsonl`](./translation/ledger/v4-es.0-rc1.jsonl). |
-| Distinct segments | 8519 | measured | 1653 rows are repeat attempts. Count segments, not rows. |
-| Rows by status | 8398 `accepted`, 1774 `needs-revision` | measured | A retry is a new row with the same `segment_id`. |
+| Segment units | 9039 `(file, segment_id)` pairs | measured | The translator selects a PO by file and an entry by ID, so the pair is the unit. 1133 rows are repeat attempts. 8519 distinct ID strings exist, but 191 IDs occur in more than one file, so 8519 is not a count of segments. |
+| Rows by status | 8398 `accepted`, 1774 `needs-revision` | measured | All rows. A retry is a new row for the same unit. |
+| Latest row for each unit | 8343 `accepted`, 696 `needs-revision` | measured | Ledger states at the last row (latest `ts`). They are not evidence about the finished text. |
 | Rows by tier | T2 6239, T1 3534, T3 399 | measured | Same ledger. |
 | Tokens | input 6904, output 2040444 | measured for one label only | Only the `anthropic/sonnet` rows carry tokens. The input count is too small to be a billing count. Cache tokens are not recorded. |
-| Batch use | 1 batch, 56 requests, all status 200 | measured | The OpenAI review batch of 2026-11-24. 17 empty replies were sent again by hand as separate requests. (Source: [batch decision record](./translation/review-decisions-2026-11-24-openai-batch.md).) |
+| Batch use | 1 batch, 56 requests, all status 200 | measured | The OpenAI review batch of 2026-11-24. 17 empty replies were sent again by hand as separate requests. All 17 retries returned text. (Source: [batch decision record](./translation/review-decisions-2026-11-24-openai-batch.md).) |
 | Batch cost | not known | unavailable | Billing is private. The owner can read it from the provider page. |
+| Driver-reported spend | USD 112.6405 of a USD 150 budget, through iteration 274 | measured, partial | From [`loop/STATE.md`](./loop/STATE.md). The [release report](./translation/releases/v4-es.0-rc1-report.md) rounds the same figure to USD 112.64. Counted once. Codex session cost is not in it. |
+| Pilot iterations 416 to 419 | USD 0.9722 and 131 seconds, 4 iterations | measured, narrow scope | From [`translation/part2/pilot-measurements.md`](./translation/part2/pilot-measurements.md). Classification, checks and review only. No localization ran. Not a cost per family. |
+| Seeded-recall runs | USD 1.87 (pilot) and USD 3.53 (Part II) | measured, scoped | From [`translation/reviews/pilot-recall.md`](./translation/reviews/pilot-recall.md) and [`translation/reviews/part2-recall.md`](./translation/reviews/part2-recall.md). Each is one review run. They may overlap the two rows above. We do not add them. |
+| Full bill | not known | unknown | The figures above are not additive. The checkpoint ends at iteration 274 and has no Codex cost. Later Claude spend is in an untracked log. |
 | Subscription share | not known | unavailable | Needs plan price and usage share. |
 | Billed charges | not known | unavailable | The owner can give totals. |
 | Cost by executor | not known here | unavailable here | Needs the untracked usage log and `python3 tools/model_report.py` on the operator machine. ([`translation/routing.md`](./translation/routing.md)) |
@@ -81,7 +86,7 @@ The ledger records the label that each worker reported. It does not record the m
 - Do not add ledger rows and commit counts. They are two views of one activity.
 - Do not add gate counts from the stage reports to the ledger totals.
 - Compare totals only over the same scope. This case study covers the 13-day production window. The follow-up plan starts after that window, and no number here includes it.
-- The 8519 distinct segments and the 584 commits are not a cost. We have no dollar total, and we do not estimate one.
+- The 9039 segment units and the 584 commits are not a cost. The USD figures in the table have different scopes and may overlap. We do not add them. The full bill is unknown, and we do not estimate it.
 
 ## 5. Two failures
 
@@ -98,8 +103,9 @@ The ledger records the label that each worker reported. It does not record the m
 - **What happened.** 17 of 56 batch replies were empty. Hidden reasoning used the whole 6000-token output limit.
 - **Evidence.** [`translation/review-decisions-2026-11-24-openai-batch.md`](./translation/review-decisions-2026-11-24-openai-batch.md).
 - **What the gate showed.** The ingest tool counts an empty or cut reply as a failed request.
-- **Outcome.** The 17 requests were sent again with a 32000-token limit and low reasoning effort. All 17 then had text. About 300 findings were dropped because their quotes did not match one unit. Canary recall was 0 % for most replies, so the project rated that reviewer as unreliable (weight 0.25).
-- **Limit.** The result is about review work. It says nothing about translation quality.
+- **Outcome.** The 17 requests were sent again with a 32000-token limit and low reasoning effort. All 17 then had text, the ingest tool dropped none of the new findings, and canary recall rose to 70 % to 100 %.
+- **First run.** About 300 findings were dropped because their quotes did not match one unit. Canary recall was 0 % for most replies, so the project rated that run as unreliable (weight 0.25). The decision record does not say that the weight changed after the resubmission.
+- **Limit.** The weak result belongs to the first run only. The result is about review work. It says nothing about translation quality.
 
 ### Another finding: seeded defects
 
@@ -109,10 +115,10 @@ A third record shows what deterministic gates miss. The project made 20 broken c
 
 The records support two statements:
 
-- The local model did not complete plan steps (failure 1). The batch juror was weak at review (failure 2).
+- The local model did not complete plan steps (failure 1). The batch juror was weak in its first review run and recovered after the 17 empty requests were sent again (failure 2).
 - The ledger has `needs-revision` rates by label: `anthropic/sonnet` 632 of 3595, `openai/codex-agent` 211 of 2401, `anthropic/claude-sonnet-5-5` 507 of 2365 and `github-copilot/agent` 381 of 1475. These ratios mix tiers and dates. We do **not** claim that one model is better. A fair comparison needs the same segments, tier and checks. (Source: [history register](./plans/edition-review-followup/records/history.md).)
 
-The records do not show how many of the 1774 `needs-revision` rows ended unresolved. That count needs the latest row for each `segment_id`. It is an open question.
+Of 9039 segment units, the latest ledger row is `needs-revision` for 696 and `accepted` for 8343. These are ledger states. They do not show whether the finished text still has a defect in those 696 units. That is an open question.
 
 The old loop (`loop/ralph.sh`) is stopped at an owner checkpoint. The agent contract tells agents not to run or resume it. ([`AGENTS.md`](./AGENTS.md).) This case study does not say why it stopped beyond that record.
 
@@ -130,7 +136,7 @@ The old loop (`loop/ralph.sh`) is stopped at an owner checkpoint. The agent cont
 ### Costs we cannot reconstruct
 
 - Human hours. No timesheet exists.
-- Dollar cost of the batch, subscription share and billed charges. They are private or not tracked.
+- The full dollar bill. The batch cost, the subscription share, the Codex cost and the Claude spend after iteration 274 are private or not tracked here.
 - Cache token use, and the requested model per task.
 - Why there were no commits on 11-25 to 11-29.
 

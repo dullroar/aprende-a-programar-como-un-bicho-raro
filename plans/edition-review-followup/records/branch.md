@@ -71,15 +71,16 @@ Note: `context.yml` marks its `controls` job as advisory, not required.
 
 1. The owner records the answers in the table above.
 2. No open PR has `loop/es-v4` as its base, or the owner accepts that GitHub retargets it (see step 4).
-3. The candidate commit is chosen. Both workflows must pass on it.
+3. The candidate commit is chosen. The final candidate commit is the one that holds the workflow change (action 1). Both workflows must pass on that exact SHA before the default branch changes.
+4. The old ref `loop/es-v4` and its protection stay in place during the whole sequence. They are the rollback path until action 7.
 
 ## Ordered owner actions
 
 Each action is a remote change. Each needs its own owner decision. An agent does none of them.
 
-1. **Create `main` at the candidate commit.** Push the candidate commit to `refs/heads/main`. This is a new branch, so nothing is lost. Use `RALPH_PUSH=1` if the hook asks, and check that the hook allows the name `main`. If the hook refuses, the owner updates the hook by hand. Agents do not change it.
-2. **Update both workflow triggers in one PR that targets `loop/es-v4`.** Set `on.push.branches` to `[main]` in `context.yml` and `pdf-release-gate.yml`. Keep the `pull_request` and `workflow_dispatch` triggers. Keep the job names, so the check names stay the same.
-3. **Prove both workflows at the candidate commit.** Run `PDF release gate` by hand (`workflow_dispatch`) with the ref `main`, and let `context` run on the PR. Both must pass. Record the run links in this file.
+1. **Build the candidate commit with the workflow change in it.** Start from the chosen candidate. In a PR that targets `loop/es-v4`, set `on.push.branches` to `[main]` in `context.yml` and `pdf-release-gate.yml`. Keep the `pull_request` and `workflow_dispatch` triggers. Keep the job names, so the check names stay the same. Merge the PR. The new tip of `loop/es-v4` is the final candidate commit. Write its full SHA in this file. From now on, the candidate commit is this SHA and no other.
+2. **Create `main` at the final candidate commit.** Push that exact SHA to `refs/heads/main`. This is a new branch, so nothing is lost. Use `RALPH_PUSH=1` if the hook asks, and check that the hook allows the name `main`. If the hook refuses, the owner updates the hook by hand. Agents do not change it. Check that `git rev-parse origin/main` equals the SHA of step 1.
+3. **Prove both workflows at that SHA, before the switch.** The push in step 2 starts `context` and `PDF release gate` on `main`, because the workflow files now name `main`. Also run `PDF release gate` by hand (`workflow_dispatch`) with the ref `main`. For each run, read `headSha` (`gh run view RUN --json headSha`) and check that it equals the SHA of step 1. A run on another commit or on another PR is not proof. Both must pass. Record the run links and the SHA in this file. If one fails, do not go on: fix it in a new PR, and start again at step 1 with the new SHA.
 4. **Re-create protection for `main`.** Copy the ruleset of `loop/es-v4` to `main`. Keep every required check and the code-owner review. Do this before the default changes.
 5. **Change the default branch to `main`** (Settings, Branches, Default branch). GitHub retargets open PRs only when their base branch is deleted or renamed. For an open PR with base `loop/es-v4`, change its base by hand.
 6. **Handle the backup target.** `loop/push-backup.sh` stops on any branch other than `loop/es-v4`. Choose one:
@@ -103,7 +104,7 @@ After step 5, run these read-only checks:
 Each action has a way back:
 
 - Default branch: set it back to `loop/es-v4` in Settings. The branch still exists until step 7.
-- Workflow triggers: revert the PR of step 2. Or add `loop/es-v4` back to `on.push.branches`.
+- Workflow triggers: revert the PR of step 1. Or add `loop/es-v4` back to `on.push.branches`.
 - Protection: restore the saved copy of the old ruleset (save the JSON output of the ruleset command before step 4).
 - `main`: it is an added branch. Delete it only if no PR uses it. Deleting it needs its own owner action.
 - Backup target: restore the old script and hook text from Git history, and push `loop/es-v4` again.
