@@ -2,6 +2,8 @@
 
 Gracias por leer esto. Eres la primera persona que va a leer la edición completa. Esta página dice qué es el libro, qué leer primero, qué marcar y cuánto tiempo hace falta.
 
+Si no eres la persona a quien enviamos este paquete, también puedes ayudar: la invitación abierta está en [`AYUDANOS-A-MEJORAR.md`](../../AYUDANOS-A-MEJORAR.md).
+
 ## Qué es el libro
 
 *¡Aprende a programar como un bicho raro!* es la edición en español de *Learn Programming the Weird Way!*, de Jim Lehmer y Ken Astl. Enseña informática con programas que no deberías escribir: programas raros, torcidos y a veces peligrosos. Cada programa muestra una característica de un lenguaje que sí deberías entender. El humor es parte del método. Si un chiste no funciona, es un defecto, y queremos saberlo.

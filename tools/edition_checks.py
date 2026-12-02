@@ -88,6 +88,7 @@ CHECKS = [
     ("E17", "A link text that quotes a title is the exact title of its target"),
     ("E18", "The four paragraphs that point to the English original (decision D1 of plan bow-es), exact, and no Spanish pointer"),
     ("E19", "A numbered chapter reference with a link names the printed number of the linked chapter"),
+    ("E20", "The index of open questions in the invitation to review equals the groups of pendientes.md"),
 ]
 
 
@@ -854,6 +855,65 @@ def check_e19(ctx, out):
                 if numbers[full] != int(m.group(1)):
                     fail(out, "E19", rel, n, "chapter reference %s: %s prints as chapter %s"
                          % (m.group(0), full, numbers[full] if numbers[full] is not None else "no number"))
+
+
+# Plan edition-review-followup, step 12c. The open invitation to review keeps a short index of the open questions. The
+# index sits between two HTML comment markers. It has one line for each group of `review/editors/pendientes.md` that has
+# questions: "- <group heading>: P<first> a P<last>". The tool does not write it. It only compares.
+E20_INVITATION = "AYUDANOS-A-MEJORAR.md"
+E20_QUESTIONS = "review/editors/pendientes.md"
+E20_BEGIN = "<!-- INDICE-PENDIENTES:INICIO -->"
+E20_END = "<!-- INDICE-PENDIENTES:FIN -->"
+E20_BACKLINKS = ("README.md", "GUIA-DEL-REPO.md")
+
+
+def e20_expected_index(text):
+    """The index lines that the question list implies: one for each `##` heading that has `### P<n>.` questions."""
+    groups, current = [], None
+    for line in text.splitlines():
+        if line.startswith("## "):
+            current = [line[3:].strip(), []]
+            groups.append(current)
+        else:
+            m = re.match(r"^### P(\d+)\.", line)
+            if m and current is not None:
+                current[1].append(int(m.group(1)))
+    return ["- %s: P%02d a P%02d" % (head, min(nums), max(nums)) for head, nums in groups if nums]
+
+
+def check_e20(ctx, out):
+    """The index in the invitation equals the groups of pendientes.md, and the links of the invitation have targets."""
+    if not ctx.exists(E20_INVITATION):
+        return
+    text = ctx.read(E20_INVITATION)
+    lines = text.splitlines()
+    if E20_BEGIN not in lines or E20_END not in lines or lines.index(E20_BEGIN) > lines.index(E20_END):
+        fail(out, "E20", E20_INVITATION, 0, "the index markers %s and %s are missing or out of order" % (E20_BEGIN, E20_END))
+    elif not ctx.exists(E20_QUESTIONS):
+        fail(out, "E20", E20_INVITATION, 0, "the question list %s does not exist" % E20_QUESTIONS)
+    else:
+        start, end = lines.index(E20_BEGIN), lines.index(E20_END)
+        have = [ln.strip() for ln in lines[start + 1:end] if ln.strip()]
+        want = e20_expected_index(ctx.read(E20_QUESTIONS))
+        for missing in [w for w in want if w not in have]:
+            fail(out, "E20", E20_INVITATION, start + 1, "the index lacks the line: %s" % missing)
+        for extra in [h for h in have if h not in want]:
+            fail(out, "E20", E20_INVITATION, start + 1, "the index has a line that %s does not support: %s" % (E20_QUESTIONS, extra))
+        if not [w for w in want if w not in have] and not [h for h in have if h not in want] and have != want:
+            fail(out, "E20", E20_INVITATION, start + 1, "the index lines are not in the order of %s" % E20_QUESTIONS)
+    prose, _ = scan(text)
+    targets = set()
+    for n, target in _md_links(prose):
+        local = _local_target(target)
+        if local:
+            targets.add(local)
+            if not _link_exists(ctx, E20_INVITATION, target):
+                fail(out, "E20", E20_INVITATION, n, "link has no target file: %s" % target)
+    if E20_QUESTIONS not in targets:
+        fail(out, "E20", E20_INVITATION, 0, "no link to %s" % E20_QUESTIONS)
+    for rel in E20_BACKLINKS:
+        if ctx.exists(rel) and "(%s)" % E20_INVITATION not in ctx.read(rel):
+            fail(out, "E20", rel, 0, "no link to %s" % E20_INVITATION)
 
 
 FUNCS = {cid: globals()["check_" + cid.lower()] for cid, _ in CHECKS}

@@ -1,0 +1,53 @@
+name: Revisión del texto
+description: Dinos qué frase, término o paso del libro se puede mejorar.
+title: "Revisión: "
+labels: ["revision"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por leer. Una sola frase basta. Esta edición la hicieron modelos de lenguaje y ninguna persona nativa la ha revisado todavía. Lee [`AYUDANOS-A-MEJORAR.md`](https://github.com/dullroar/aprende-a-programar-como-un-bicho-raro/blob/main/AYUDANOS-A-MEJORAR.md) antes de empezar. No escribas datos personales aquí.
+  - type: input
+    id: lugar
+    attributes:
+      label: Documento y lugar
+      description: Cuál documento (libro, guías de estudio, programa del curso o un README) y la página o el título de la sección.
+      placeholder: "libro, página 173, capítulo 10"
+    validations:
+      required: true
+  - type: textarea
+    id: cita
+    attributes:
+      label: Cita exacta
+      description: La frase tal como aparece, copiada sin resumir.
+    validations:
+      required: true
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: Tipo de problema
+      options:
+        - 1. Suena traducido del inglés
+        - 2. Términos distintos para una misma cosa
+        - 3. Error técnico o paso que no se puede seguir
+        - 4. Chiste que no funciona
+        - 5. Inglés que no debería estar
+        - 6. El texto y la salida de un programa no coinciden
+        - Esto se lee bien (sin problema)
+    validations:
+      required: true
+  - type: textarea
+    id: propuesta
+    attributes:
+      label: Propuesta
+      description: Tu versión de la frase, o una palabra mejor. Si no hay cambio, escribe "sin cambio". Si no tienes propuesta, escribe "sin propuesta".
+    validations:
+      required: true
+  - type: input
+    id: pregunta
+    attributes:
+      label: Número de la pregunta (opcional)
+      description: Si respondes una pregunta de `review/editors/pendientes.md`, escribe su número.
+      placeholder: "P12"
+    validations:
+      required: false
