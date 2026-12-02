@@ -1,6 +1,6 @@
 ---
 id: 02-js-code
-status: pending
+status: done
 depends_on: []
 touches:
   - "src/javascript-events/timecards.mjs"
@@ -13,9 +13,9 @@ touches:
   - "plans/edition-review-followup/steps/02-js-code.md"
 lane: none
 gate: test -s plans/edition-review-followup/records/js-code.md && ! grep -Fq 'the one place where a step waits for a new turn' src/javascript-events/timecards.mjs && python3 -I tools/part2_inv.py --check && python3 -I tools/lock_code.py --verify && bash sandbox/run.sh src/javascript-events && python3 -I tools/oracle.py --entry src/javascript-events --english "$(python3 -c 'import json; print(json.load(open("translation/source.json"))["english_clone_path"])')"
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: claude sonnet
+claimed_at: "2026-12-02T20:07:32Z"
+evidence: gate passed 2026-12-02 (driver-verified)
 ---
 
 # Localize the remaining JS teaching comments and test the identifier boundary

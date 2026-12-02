@@ -18,6 +18,22 @@ msgctxt "L14"
 msgid "// DEMO ONLY: fictional time cards, saved to a scratch SQLite file. Nothing here touches real time reporting."
 msgstr "// DEMO ONLY: tarjetas de horas ficticias, guardadas en un archivo SQLite desechable. Nada de aquí toca el registro de horas real."
 
+msgctxt "L19"
+msgid "//   Any listener that throws --> failed"
+msgstr "//   Cualquier oyente que lance un error --> failed"
+
+msgctxt "L53"
+msgid "// Park-Miller: SEED=42 replays a run"
+msgstr "// Park-Miller: SEED=42 repite una ejecución"
+
+msgctxt "L78"
+msgid "/* it is already broken: say nothing more */"
+msgstr "/* ya está roto: no digas nada más */"
+
+msgctxt "L79"
+msgid "// the one place where a step waits for a new turn"
+msgstr "// el único lugar donde un paso espera a un turno nuevo"
+
 msgctxt "L21"
 msgid "// Two kinds of arrows. The plain arrows are emit(): Node calls every listener of that event, in the order they were"
 msgstr "// Dos clases de flechas. Las flechas normales son emit(): Node llama a todos los oyentes de ese evento, en el orden en que se"
