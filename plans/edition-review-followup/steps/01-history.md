@@ -1,6 +1,6 @@
 ---
 id: 01-history
-status: pending
+status: done
 depends_on: []
 touches:
   - "plans/edition-review-followup/records/history.md"
@@ -9,7 +9,7 @@ lane: none
 gate: test -s plans/edition-review-followup/records/history.md && grep -Fq 'translation/' plans/edition-review-followup/records/history.md && grep -iq 'human hours' plans/edition-review-followup/records/history.md && grep -iq 'batch' plans/edition-review-followup/records/history.md && git diff --check
 claimed_by: ""
 claimed_at: ""
-evidence: ""
+evidence: "records/history.md written; ledger aggregated with a throwaway script; gate run below"
 ---
 
 # Capture the production evidence while it is available
