@@ -28,4 +28,9 @@ Write `records/fences-c.tsv` using the three-column format in the plan. Check th
 
 ## Resume notes
 
-(none)
+Work is done. The full gate passed on 2026-12-02.
+
+- Added 18 comment keys to `translation/fence-comments.json`. One long key for `tar-gnu-weird` sits before `# run the demo`, so the short key does not cut it.
+- The same keys changed `src/regex-dotnet`, `src/regex-perl`, `src/regex-sed` and `src/tar-gnu-weird`. Regenerated with `tools/apply.py --write`.
+- The Mermaid CLI was missing. `npm ci --prefix lessons/book/diagrams` fixed it (untracked folder).
+- Output notes such as `# committed total=...` stay literal. The programs print them.

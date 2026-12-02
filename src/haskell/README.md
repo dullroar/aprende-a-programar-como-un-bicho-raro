@@ -28,7 +28,7 @@ Necesitas GHC (`runghc`) y `sqlite3`. Solo se usan paquetes que vienen con GHC (
 ```bash
 cd src/haskell
 runghc timecards.hs
-./check.sh                  # set RUNGHC=/path/to/runghc if it is not on your PATH
+./check.sh                  # define RUNGHC=/ruta/a/runghc si no está en tu PATH
 ```
 
 Los registros van a `$XDG_DATA_HOME/Haskell/demo-timecards.db` (por defecto `~/.local/share/Haskell/`). Una ejecución se ve así:

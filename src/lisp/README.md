@@ -27,9 +27,9 @@ Necesitas [SBCL](https://www.sbcl.org/) (probado con 2.2.9) y `sqlite3`. No nece
 
 ```bash
 cd src/lisp
-sbcl --script timecards.lisp                 # a normal run
-sbcl --script timecards.lisp 2026-01-01      # pin the date, so the ISO week is predictable
-./check.sh                                   # set SBCL=/path/to/sbcl if it is not on your PATH
+sbcl --script timecards.lisp                 # una ejecución normal
+sbcl --script timecards.lisp 2026-01-01      # fija la fecha, así la semana ISO es predecible
+./check.sh                                   # define SBCL=/ruta/a/sbcl si no está en tu PATH
 ```
 
 Los registros van a `$XDG_DATA_HOME/Lisp/demo-timecards.db` (por defecto `~/.local/share/Lisp/`). Una ejecución se ve así:

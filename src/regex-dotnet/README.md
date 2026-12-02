@@ -24,7 +24,7 @@ Necesitas el SDK de .NET 10 (multiplataforma; nada de esto es específico de Win
 
 ```bash
 cd src/regex-dotnet
-dotnet run -c Release       # run the demo
+dotnet run -c Release       # ejecuta la demostración
 ./check.sh                  # 25 runs, asserts the rules below
 ```
 

@@ -29,7 +29,7 @@ Necesitas [SBCL](https://www.sbcl.org/) (probado con 2.2.9) y `sqlite3`. No nece
 ```bash
 cd src/lisp-weird
 sbcl --script timecards.lisp
-./check.sh                  # set SBCL=/path/to/sbcl if it is not on your PATH
+./check.sh                  # define SBCL=/ruta/a/sbcl si no está en tu PATH
 ```
 
 Los registros van a `$XDG_DATA_HOME/LispWeird/demo-timecards.db` (por defecto, `~/.local/share/LispWeird/`). Una ejecución se ve así:

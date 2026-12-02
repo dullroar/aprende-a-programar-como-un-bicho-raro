@@ -126,7 +126,7 @@ Siguen más pruebas. El calendario hecho solo con Make se compara con `date -u` 
 make          # una ejecución (brilla si stdout es un terminal, queda en silencio en una tubería)
 make pop      # igual, en una ventana nueva de Windows Terminal que se cierra sola
 make check    # ./check.sh
-make clean    # remove leftover state after an interrupted run
+make clean    # borra el estado sobrante tras una ejecución interrumpida
 ```
 
 ---

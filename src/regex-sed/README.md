@@ -22,7 +22,7 @@ Necesitas GNU sed (el predeterminado de Ubuntu), `sqlite3` (`sudo apt install sq
 
 ```bash
 cd src/regex-sed
-./timecards.sh            # run the demo
+./timecards.sh            # ejecuta la demostración
 TRACE=1 ./timecards.sh    # also dump the program state (the line of text) to stderr at every step
 ./check.sh                # 25 runs plus static checks, asserts the rules below
 ```
