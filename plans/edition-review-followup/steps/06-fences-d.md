@@ -13,9 +13,9 @@ touches:
   - "plans/edition-review-followup/steps/06-fences-d.md"
 lane: none
 gate: python3 plans/edition-review-followup/check_batch.py d && python3 -I tools/test_fence_comments.py && python3 -I tools/edition_checks.py && python3 -I tools/verify.py --fast --since f780ee9b && git diff --check
-claimed_by: ""
-claimed_at: ""
-evidence: "Gate passed: check_batch d, test_fence_comments, edition_checks (E01-E19 ok), verify --fast (36 checks ok), git diff --check. Record: plans/edition-review-followup/records/fences-d.tsv"
+claimed_by: claude sonnet
+claimed_at: "2026-12-02T20:19:38Z"
+evidence: gate passed 2026-12-02 (driver-verified)
 ---
 
 # Translate teaching comments in README batch D
