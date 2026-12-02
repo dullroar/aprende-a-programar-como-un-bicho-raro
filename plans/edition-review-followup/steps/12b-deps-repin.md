@@ -24,7 +24,7 @@ touches:
   - "plans/edition-review-followup/steps/12b-deps-repin.md"
 lane: none
 gate: test -s plans/edition-review-followup/records/deps.md && grep -Eq '^new-pin:[ ][0-9a-f]{40}$' plans/edition-review-followup/records/deps.md && grep -q '^fuzzy-left:[ ]0$' plans/edition-review-followup/records/deps.md && grep -Fq 'Pillow' plans/edition-review-followup/records/deps.md && grep -Fq 'rand' plans/edition-review-followup/records/deps.md && grep -Fq 'glib' plans/edition-review-followup/records/deps.md && python3 -I tools/edition_checks.py && python3 -I tools/humor_register.py --check && python3 -I tools/lock_code.py --verify && python3 tools/pathmap.py --check && python3 scripts/build_indexes.py --check && python3 plans/edition-review-followup/check_transcript.py && python3 -I tools/verify.py --fast --since f780ee9b && python3 scripts/secret_guard.py --tracked && git diff --check
-agent: operator
+agent: claude
 claimed_by: ""
 claimed_at: ""
 evidence: ""
@@ -58,7 +58,21 @@ Alerts close on GitHub only when this branch reaches the default branch. Say tha
 
 ## Notes from the plan manager
 
-(The plan manager fills this in when the English change is merged.)
+Written 2026-12-02.
+
+- The English change is merged (English pull request 66). The new `master` commit is `29a2d0e50ee2ade69de06b8e319b7c73155e2c69`. The old pin is `17b5785d1d43c4e10f8ec55412597ecb57667e19`. The English book is still version 6.
+- The English clone is already checked out (detached) at the new commit. The tools read it themselves. Do not run `git -C` on the clone (the sandbox denies it). Use the inputs below.
+- Inputs: the folder `translation/work/upstream/` of this worktree (ignored by Git), and the same files at `/home/lehmer/repo-work/aprende-a-programar-como-un-bicho-raro/edition-review-followup/upstream/`: `changed-files.txt` (15 changed English files), `english.diff` (142 lines; without plans, PDF, EPUB and `Cargo.lock`), `tree-old/` and `tree-new/` (the complete English trees at the old and the new pin).
+- The 15 changed files have two origins:
+  - English pull request 65 (CI and small text): `.github/workflows/pdf-release-gate.yml` (runs the new outline tests), `lessons/book/test_cs.py`, `lessons/book/VERSIONS.md`, `lessons/cs-source/index.md`, `lessons/cs/README.md`, two study guides (`concepts/comparative-machine-design.md`, `languages/regex-engines-and-sed.md`), `src/cmake/README.md` (a stray backtick), and the four English PDF and EPUB files, which this edition does not keep.
+  - English pull request 66 (dependencies): `lessons/book/requirements-pdf-lint.txt`, `src/RustChallenge1/Cargo.toml`, `src/RustChallenge1/Cargo.lock`.
+- Dependency decisions of the English (all three fixed, none retained). Each was checked for a deliberate pin before the change:
+  - Pillow 12.2.0 to 13.0.0. Development-only, for the preview images of `lint_pdf.py`. The lint tests pass on both versions and the English CI built and linted the PDFs with 13.0.0.
+  - `rand` 0.8.5 to 0.8.6. One unseeded call in the Rust demo. Tests pass on Rust 1.75.
+  - `gtk4` 0.8.2 to 0.9.7, which moves `glib` 0.19.9 to 0.20.12. No source change. `rust-version` stays 1.75. The lock keeps older versions of six transitive crates so that the entry builds on 1.75. The demo was run in its container before and after: same window, same three rows.
+- `src/RustChallenge1` is a frozen family: import its two files as they are. The lock lists take the new hashes. `bash sandbox/run.sh src/RustChallenge1` does not cover this entry (it has no `check.sh`, in English too). Do not try to run the Rust container. Write in the record that the evidence for the Rust demo is the English run.
+- The workflow `.github/workflows/pdf-release-gate.yml` of this edition differs from the English on purpose (see `translation/tooling-allowlist.txt`). Keep the differences of the edition and take the new test lines if the tests exist here.
+- If the Python environment still has Pillow 12.2.0, the plan manager updates it after this step. Say so in the record. Do not run `pip`.
 
 ## Resume notes
 
