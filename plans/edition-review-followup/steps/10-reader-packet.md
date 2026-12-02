@@ -21,4 +21,4 @@ If the owner already has feedback, request only missing coverage or evidence for
 
 ## Resume notes
 
-(none)
+Done on 2026-12-02. Added `review/editors/eventos-v6.md`. It pins the commit read (`59517caa`), links the chapter, the concept guide and the Events README, and asks about P12, P25, P28, glosses, accuracy, idiom and the transcript. The z01 send record does not exist yet, so the file says the owner records send and receipt.
