@@ -33,4 +33,4 @@ The owner sent the instructor assignment on 2026-12-02. The response may take da
 
 ## Resume notes
 
-Done on 2026-12-02. See `records/build.md`. Both build passes match for all six files.
+Second build done on 2026-12-02, from the text repaired by step 15. See `records/build.md`. Both build passes match for all six files.
