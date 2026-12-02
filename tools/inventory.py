@@ -42,6 +42,7 @@ OWNED_PREFIXES = ("loop/", "translation/", "tools/", ".claude/", ".agents/",
 OWNED_FILES = {".gitignore", "requirements-es.txt", "lessons/book/book.es.css",
                "AGENTS.md", "CLAUDE.md", "controls.toml", "GUIA-DEL-REPO.md",
                ".secret-guard-allow", ".github/workflows/context.yml",
+               "CASE-STUDY.md",  # the production case study: written in English by the edition, no English source
                "TRADUCTORIO.md", "TRANSLATING.md",  # the guide pair stays in the root: CONTRIBUTING.md links to it
                "docs/prit.md"}  # the /prit document: a repository document that the installer puts in docs/
 OWNED_GLOBS = ()
