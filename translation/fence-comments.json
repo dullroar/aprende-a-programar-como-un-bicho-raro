@@ -1,4 +1,9 @@
 {
+  "# build, structural check, one end-to-end run against a throwaway DB": "# compila, comprobación estructural, una ejecución completa contra una base de datos desechable",
+  "# build, structural check (genuine query syntax at every layer), one end-to-end run": "# compila, comprobación estructural (sintaxis de consulta genuina en cada capa), una ejecución completa",
+  "// FROM the real five-row work week": "// FROM sobre la semana laboral real de cinco filas",
+  "/* ctx.Timecards.Add(...), wrapped to return the entity */": "/* ctx.Timecards.Add(...), envuelto para devolver la entidad */",
+  "# set APL=/path/to/apl if it is not on your PATH": "# define APL=/ruta/a/apl si no está en tu PATH",
   "-- Haskell: composition is a function, and the laws are things you can test.": "-- Haskell: la composición es una función, y las leyes se pueden probar.",
   "# Python: the same idea. compose(g, f)(x) is g(f(x)).": "# Python: la misma idea. compose(g, f)(x) es g(f(x)).",
   "# a scratch folder": "# una carpeta temporal",

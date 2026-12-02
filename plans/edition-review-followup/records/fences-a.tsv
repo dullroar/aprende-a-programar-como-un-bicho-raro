@@ -1,0 +1,11 @@
+README.md	already-Spanish	The only fence is the directory tree; its comments are already Spanish.
+src/GoChallenge1/README.md	already-Spanish	No English comment in any fence; the matches are Spanish headings.
+src/JavaChallenge1/README.md	already-Spanish	No English comment in any fence; the matches are Spanish headings.
+src/KotlinChallenge1/README.md	already-Spanish	No English comment in any fence; the matches are Spanish headings.
+src/LinqChallenge1/README.md	changed	The check.ps1 comment in the run fence is Spanish now. Dictionary entry added. No other copy of the line exists.
+src/LinqChallenge2/README.md	changed	The check.ps1 comment and two comments in the C# query fence (FROM and the wrapped Add) are Spanish now. The query code stays literal.
+src/ModernChallenge1/README.md	already-Spanish	No English comment in any fence; the matches are Spanish headings.
+src/PythonChallenge1/README.md	already-Spanish	No English comment in any fence; the matches are Spanish headings.
+src/RustChallenge1/README.md	already-Spanish	No English comment in any fence; the matches are Spanish headings.
+src/apl-weird/README.md	changed	The check.sh comment about APL is Spanish now. Retained: the text fence line "# the host wrote Card0 ..." is program output from timecards.apl, and check.sh greps it. Also retained: the DEMO ONLY and Card lines.
+src/apl/README.md	changed	The check.sh comment about APL is Spanish now. Retained: the "# DEMO ONLY run" and "# committed total" lines are program output.
