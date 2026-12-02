@@ -1,6 +1,6 @@
 ---
 id: 08-case-study
-status: pending
+status: done
 depends_on: [01-history]
 touches:
   - "CASE-STUDY.md"
@@ -8,9 +8,9 @@ touches:
   - "plans/edition-review-followup/steps/08-case-study.md"
 lane: none
 gate: test -s CASE-STUDY.md && grep -Fq '(CASE-STUDY.md)' GUIA-DEL-REPO.md && grep -Fq 'translation/' CASE-STUDY.md && grep -Fq 'plans/' CASE-STUDY.md && python3 scripts/secret_guard.py --tracked && git diff --check
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: claude sonnet
+claimed_at: "2026-12-02T20:08:38Z"
+evidence: gate passed 2026-12-02 (driver-verified)
 ---
 
 # Write the production case study
