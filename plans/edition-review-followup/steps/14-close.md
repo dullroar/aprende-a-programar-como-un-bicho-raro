@@ -42,3 +42,5 @@ The exact gate above exited 1 on 2026-12-02. The record has six open blockers. T
 Plan commit `38c221ea` assigned all six repairs to step 15. At `d169ea4f`, steps 15 and 13 both have status `pending`. The repair record is absent. The Events README still has both timing conditions at lines 147 and 197. The issue form still links to `blob/main/` at line 9.
 
 The transcript check and all six hash checks passed separately for the first build. After step 15 supplies the repairs and step 13 supplies the second build, check each repair against its source, verify the new publications and rerun the exact gate. The instructor response remains an open owner item.
+
+At `71699886`, `git diff --name-only 3cc81d77 HEAD` lists only the plan, the closing record and three step files. The six findings still apply. The local repair branch points to `38c221ea`. The repair record is absent, and both dependencies still show `pending`. The exact gate exited 1 at the zero-blocker check. Separate checks passed for the transcript and all six first-build hashes. Resume when this branch contains the step 15 repairs and the step 13 rebuild from those repairs.
