@@ -155,7 +155,7 @@ def catalog():
     add("phase-bare-letter-recursive", "e", "the curriculum says 'La W es recursiva'", "po", CURRICULUM, "I14",
         msgstr_edit("La {{phase.1.letter}} es recursiva. En la primera", "La W es recursiva. En la primera"))
     add("phase-label-letter", "e", "a diagram label keeps 'W: Raro' instead of the phase macros", "po", CURRICULUM, "I14",
-        msgstr_edit("{{phase.1.letter}}: {{phase.1.name}}, semanas 1 a 2", "W: {{phase.1.name}}, semanas 1 a 2"))
+        msgstr_edit("{{phase.1.letter}}: {{phase.1.name}}, sem. 1 a 2", "W: {{phase.1.name}}, sem. 1 a 2"))
     add("phase-start-label", "e", "the diagram start label says 'fase = W'", "po", CURRICULUM, "I14",
         msgstr_edit("Inicio: fase = {{phase.1.letter}}", "Inicio: fase = W"))
     add("phase-acronym-english", "e", "the curriculum introduction uses the English acronym", "po", CURRICULUM, "I14",
