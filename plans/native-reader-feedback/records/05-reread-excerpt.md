@@ -18,7 +18,7 @@ Este texto está en la página de tar del libro, en la sección "Por qué import
 
 ## 2. La definición en el capítulo de conceptos (ya aplicada)
 
-Este texto está al inicio de la sección "Retrollamadas" del capítulo sobre eventos. Aquí el término sigue siendo "retrollamada", con *callback* entre paréntesis. Hemos añadido tu idea de separar la palabra en *call* y *back*.
+Este texto está al inicio de la sección "Retrollamadas" del capítulo sobre eventos. Aquí el término sigue siendo "retrollamada", con *callback* entre paréntesis. Agregamos tu idea de separar la palabra en *call* y *back*.
 
 **Antes**
 
@@ -30,7 +30,7 @@ Este texto está al inicio de la sección "Retrollamadas" del capítulo sobre ev
 
 ## 3. Un párrafo del programa del curso (propuesta, aún no aplicada)
 
-Este texto está en la sección "El semestre como algoritmo". Probamos unir dos oraciones cortas con dos puntos, porque pensamos que así se lee como una sola idea. **Propuesta, aún no aplicada:** el libro todavía tiene el texto de la izquierda.
+Este texto está en la sección "El semestre como algoritmo". Probamos unir dos oraciones cortas con dos puntos, porque pensamos que así se lee como una sola idea. **Propuesta, aún no aplicada:** el libro todavía tiene el texto actual.
 
 **Texto actual**
 

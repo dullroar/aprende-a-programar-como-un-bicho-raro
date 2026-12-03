@@ -92,3 +92,9 @@ Re-ran after the fix: `tools/edition_checks.py` (E01 to E21 ok), `tools/test_edi
 - No second build of the study guides after the fix (one build only).
 - EPUB output was hashed, not opened.
 - The reader's marked PDFs and notes (step 04) are not in scope. Native reread result: pending.
+
+## Plan manager decisions (2026-12-03)
+
+- Duplicate gloss on the tar language page (book pages 328 and 331): accepted. The second gloss is in the generated copy of the tar-gnu-weird README, which must equal its source. The language page is a separate reading unit, and the README paragraph defines the term where it is used.
+- JavaScript diagram label before the first prose use (guides pages 117 and 123): accepted. A diagram label cannot carry a gloss.
+- The excerpt: "el texto de la izquierda" changed to "el texto actual" (the layout is not side by side), and "Hemos añadido" changed to "Agregamos" (es-419 prefers the simple past here).
