@@ -1,6 +1,6 @@
 ---
 id: 14-close
-status: pending
+status: done
 depends_on: [08-case-study, 09-branch, 13-build, 15-repairs]
 touches:
   - "plans/edition-review-followup/records/close.md"
@@ -8,9 +8,9 @@ touches:
 lane: none
 gate: test -s plans/edition-review-followup/records/close.md && grep -Eq '^open-blockers:[ ]0$' plans/edition-review-followup/records/close.md && python3 plans/edition-review-followup/check_transcript.py && sha256sum -c plans/edition-review-followup/records/artifacts.sha256 && python3 scripts/check_context.py && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: codex
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: codex cli-default
+claimed_at: "2026-12-03T13:29:15Z"
+evidence: gate passed 2026-12-03 (driver-verified)
 ---
 
 # Independently check review coverage, publications and case-study claims
@@ -28,4 +28,23 @@ Trace the case study's measurements and failure examples back to source. Recompu
 
 ## Resume notes
 
-(none)
+Closed on 2026-12-03 at reviewed revision `0bb79b81`. The notes below describe earlier attempts. The [final check](../records/close.md#final-check-after-the-second-build-2026-12-03) resolves the last build blocker. The exact `gate` above exited 0. The tracked secret scan reported zero findings and 13 unscanned files: 12 binaries and one ledger over 5 MiB. The instructor response remains with the owner in step 11.
+
+Reviewed Spanish commit `3cc81d77`. The [closing record](../records/close.md) covers all eight findings, the invitation, the alert rows and the six publications. The four batch checks passed. The fresh Events lab, oracle, fixed-input capture, transcript check, edition checks and six file hashes passed.
+
+The exact gate above exited 1 on 2026-12-02. The record has six open blockers. Their repairs require files outside this step:
+
+1. Step 07 corrects the definition of a callback in two README PO entries.
+2. Steps 01 and 08 count segment occurrences by file and ID.
+3. Steps 01 and 08 distinguish the first batch results from the successful retries.
+4. Steps 01 and 08 report the scoped cost figures already in Git.
+5. Step 09 puts the workflow change on the candidate and verifies both checks at that commit.
+6. Step 12c corrects the form link that depends on a missing remote branch.
+
+Plan commit `38c221ea` assigned all six repairs to step 15. At `d169ea4f`, steps 15 and 13 both have status `pending`. The repair record is absent. The Events README still has both timing conditions at lines 147 and 197. The issue form still links to `blob/main/` at line 9.
+
+The transcript check and all six hash checks passed separately for the first build. After step 15 supplies the repairs and step 13 supplies the second build, check each repair against its source, verify the new publications and rerun the exact gate. The instructor response remains an open owner item.
+
+At `71699886`, `git diff --name-only 3cc81d77 HEAD` lists only the plan, the closing record and three step files. The six findings still apply. The local repair branch points to `38c221ea`. The repair record is absent, and both dependencies still show `pending`. The exact gate exited 1 at the zero-blocker check. Separate checks passed for the transcript and all six first-build hashes. Resume when this branch contains the step 15 repairs and the step 13 rebuild from those repairs.
+
+On 2026-12-02 the plan branch and the step 13 branch both pointed to `0d9c956e`. Step 15 is done there. Step 13 is pending. The second check in the closing record verifies each repair from the plan tree. The closing worktree at `e36b4a4a` still lacks that commit. Its exact gate exited 1 at the zero-blocker check. The transcript, four README batches and six first-build hashes passed separately. Resume after the driver supplies the repaired revision and step 13 records its second build. Check the build source, both build passes and the six root products. Then run the exact closing gate on that revision.
