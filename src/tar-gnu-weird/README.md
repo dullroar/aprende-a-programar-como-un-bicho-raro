@@ -82,7 +82,7 @@ sequenceDiagram
 
 **Qué muestra:** el programa es una máquina de estados en una fila de SQLite y el punto de control de tar es su reloj. Cada pulso es una transacción. tar no se detiene cuando termina la máquina. Sigue dando pulsos y los pulsos extra solo cuentan como inactivos.
 
-**Por qué importa este mecanismo:** la disposición de un archivo funciona como fuente de eventos. El tamaño del archivo fija el número de pulsos. Si la disposición es demasiado corta, la máquina se atasca a mitad de una tarjeta. Los pulsos son llamadas a una retrollamada (*callback*), una función que tar ejecuta para el programa. El programa no espera esos eventos.
+**Por qué importa este mecanismo:** la disposición de un archivo funciona como fuente de eventos. El tamaño del archivo fija el número de pulsos. Si la disposición es demasiado corta, la máquina se atasca a mitad de una tarjeta. Los pulsos son llamadas a un *callback* (retrollamada): una función que le pasas a otro código para que la llame cuando corresponda. Aquí la llama tar. El programa no espera esos eventos.
 
 ## Cómo funciona el truco
 
@@ -113,7 +113,7 @@ Un pulso hace cuatro cosas en una transacción: (1) si `done`, cuenta un pulso i
 
 | Tarea | Quién la hace |
 |---|---|
-| El paso del tiempo y el bucle | **Los puntos de control de tar**: una retrollamada por registro escrito |
+| El paso del tiempo y el bucle | **Los puntos de control de tar**: un *callback* por registro escrito |
 | Qué hace un paso | `tick.sql`: una transacción |
 | Horas aleatorias | El generador de `fsm.seed`, un sorteo por tarjeta cerrada |
 | Regla de parada | `done`, que se activa en la transición que cierra la tarjeta con la que el total pasa del límite |
@@ -142,7 +142,7 @@ En [`tar-gnu`](../tar-gnu/README.md#es-solo-un-archivo-tar-serialización-deseri
 
 ## Por qué es raro
 
-Los puntos de control indican el avance. Nadie los diseñó para planificar la ejecución. Al usarlos para ello, tar se convierte en una fuente de eventos: **se invierte el flujo de control**. Lo habitual es que el programa llame a tar. Aquí tar llama al programa una vez por registro y el programa carece de un bucle propio. Es una retrollamada en un diseño dirigido por eventos y el reloj la hace avanzar.
+Los puntos de control indican el avance. Nadie los diseñó para planificar la ejecución. Al usarlos para ello, tar se convierte en una fuente de eventos: **se invierte el flujo de control**. Lo habitual es que el programa llame a tar. Aquí tar llama al programa una vez por registro y el programa carece de un bucle propio. Es un *callback* en un diseño dirigido por eventos y el reloj lo hace avanzar.
 
 ## Qué comprueba `check.sh`
 
@@ -155,7 +155,7 @@ Los puntos de control indican el avance. Nadie los diseñó para planificar la e
 - **Predicciones.** Se comparan 65 ejecuciones con la simulación (ver arriba), incluidos los atascos. También se comprueba el tamaño de la cinta.
 - **Los pulsos extra no cambian nada.** Un archivo de 600 registros da las mismas tarjetas que uno de 64.
 - **Qué cuenta un punto de control.** En modo de creación, `floor(ceil(blocks / b) / K)`, con tamaños dispares, miembros vacíos y cinco pares de `b` y `K`.
-- **Una retrollamada que falla.** En una copia de la entrada, la transición falla en cada pulso. tar termina de todos modos, no se escribe ninguna tarjeta, stderr recibe el error de SQL y la ejecución termina con estado 3.
+- **Un *callback* que falla.** En una copia de la entrada, la transición falla en cada pulso. tar termina de todos modos, no se escribe ninguna tarjeta, stderr recibe el error de SQL y la ejecución termina con estado 3.
 - **Un `TAR_CHECKPOINT` inválido.** Si el valor no es un número, se rechaza antes de abrir la base de datos.
 - **El esquema.** SQLite rechaza una fila ajena a la demostración, 9 horas y una quinta categoría.
 
@@ -163,10 +163,10 @@ Los puntos de control indican el avance. Nadie los diseñó para planificar la e
 
 - **Qué promete GNU tar y qué vimos.** El manual documenta `--checkpoint=N`, `--checkpoint-action=exec=COMMAND` y la variable `TAR_CHECKPOINT`. Es comportamiento **permitido por la implementación**: solo GNU, fuera de POSIX. El manual dice además que un punto de control cuenta *registros*. Medimos cuántos registros escribe un comando para un conjunto dado de miembros. Lo hicimos con GNU tar 1.34 (Ubuntu 22.04) y 1.35 (Ubuntu 24.04 y 26.04). Las cifras coincidieron en todos los casos.
 - **Un punto de control cuenta registros, no archivos.** Con `-b 1`, un registro tiene 512 bytes. El valor por omisión es `-b 20`. Así que un registro tiene 10 240 bytes y todo el archivo de demostración ocuparía tres registros. Por eso la entrada fija `-b 1`.
-- **`TAR_CHECKPOINT` cuenta registros y la máquina cuenta retrollamadas.** Con `--checkpoint=2`, la variable toma los valores 2, 4, 6 y así sucesivamente. La máquina sigue sumando una hora por llamada. Por eso la entrada cuenta llamadas y guarda la variable solo para registrar dónde se cerró cada tarjeta.
+- **`TAR_CHECKPOINT` cuenta registros y la máquina cuenta *callbacks*.** Con `--checkpoint=2`, la variable toma los valores 2, 4, 6 y así sucesivamente. La máquina sigue sumando una hora por llamada. Por eso la entrada cuenta llamadas y guarda la variable solo para registrar dónde se cerró cada tarjeta.
 - **El modo cambia el recuento.** Crear el mismo archivo de 21 bloques da 21 pulsos. Listarlo con `-t` da 10, porque tar omite los datos que no necesita leer. Extraerlo vuelve a dar 21. Aquí solo se usa el modo de creación, que tiene la regla más sencilla. Trata la cifra del listado como un dato **aprovechado por accidente**, no como una promesa.
-- **tar ignora el estado de salida de la retrollamada.** Un comando que termina con estado 7 deja el estado de tar en 0. Lo vimos en todas las versiones que probamos. La entrada no depende de eso. Como no se le puede pedir a tar que pare, la máquina hace que los pulsos extra sean inocuos. Si un pulso falla, la máquina simplemente no avanza.
-- **tar sigue después de que se cumple la regla de parada.** Tras la tarjeta que hace pasar el total del límite, tar sigue escribiendo todos sus registros y ejecuta la retrollamada para cada uno. Esos son los 18 pulsos inactivos del ejemplo. Por eso el diseño usa una bandera `done` y no intenta terminar tar.
+- **tar ignora el estado de salida del *callback*.** Un comando que termina con estado 7 deja el estado de tar en 0. Lo vimos en todas las versiones que probamos. La entrada no depende de eso. Como no se le puede pedir a tar que pare, la máquina hace que los pulsos extra sean inocuos. Si un pulso falla, la máquina simplemente no avanza.
+- **tar sigue después de que se cumple la regla de parada.** Tras la tarjeta que hace pasar el total del límite, tar sigue escribiendo todos sus registros y ejecuta el *callback* para cada uno. Esos son los 18 pulsos inactivos del ejemplo. Por eso el diseño usa una bandera `done` y no intenta terminar tar.
 - **Dónde se ve el fallo de un pulso.** Si `tick.sql` falla, el mensaje de SQLite llega a stderr, tar sigue y la ejecución termina con `the clock ran out` y estado de salida 3.
 - **tar no se llama de forma recursiva.** El comando del punto de control es `sh tick.sh` y ejecuta un `sqlite3`. Nunca inicia otro `tar`.
 - **Es lento a propósito.** Unos 64 pulsos y un inicio de `sqlite3` por pulso: unas décimas de segundo. No uses un punto de control para planificar tareas.

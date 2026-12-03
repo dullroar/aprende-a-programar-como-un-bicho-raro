@@ -143,11 +143,11 @@ No se saca nada hasta que algo lo pide. [`timecards.mjs`](timecards.mjs) constru
 
 | Forma | ¿Se detiene antes? | Qué muestra `check.mjs` | ¿Se usa aquí? |
 |---|---|---|---|
-| `reduce` con una bandera "done" | **No.** La retrollamada (*callback*), la función que pasas a otra para que esta la invoque, se ejecuta para cada elemento | Cinco elementos, cinco llamadas, aunque la respuesta quedó decidida después de tres | Solo después de que la lista esté completa |
+| `reduce` con una bandera "done" | **No.** El *callback* (retrollamada), una función que le pasas a otro código para que la llame cuando corresponda, se ejecuta para cada elemento | Cinco elementos, cinco llamadas, aunque la respuesta quedó decidida después de tres | Solo después de que la lista esté completa |
 | Un límite sorteado de antemano (`Array.from({ length: 5 }, machine)`) | Adivinando | Se piden cinco casillas y dos quedan vacías. El programa sortearía más de lo que usa | No |
 | `some` / `find` en el iterador | **Sí.** Preguntan solo mientras la respuesta es "no" | Tres extracciones para tres tarjetas | No (la máquina ya termina el flujo) |
 | La fuente dice `done` (un iterable personalizado) | **Sí**, y el consumidor no necesita saberlo | La máquina responde `undefined` después de la tarjeta que cruza el límite; nunca pide más horas | **Sí** |
-| `throw` desde la retrollamada (*callback*: una función que pasas a otra para que esta la llame después) | Sí, y es la herramienta equivocada | `reduce` termina con una excepción que algo debe capturar. Flujo de control por error | No |
+| `throw` desde el *callback* | Sí, y es la herramienta equivocada | `reduce` termina con una excepción que algo debe capturar. Flujo de control por error | No |
 
 ### ¿Dónde vive el programa y qué hace que se ejecute el paso siguiente?
 
@@ -192,7 +192,7 @@ La cuestión de **evaluación perezosa frente a evaluación inmediata** tiene la
 - **El generador no es un generador.** `cards` es un iterable escrito a mano: un objeto con un método `[Symbol.iterator]` y un método `next`. Un `function*` sería más corto, pero tiene dentro un contador de programa y ocultaría la clausura, las variables que una función conserva del ámbito donde se creó. Ambos están en el libro: este muestra el protocolo.
 - **Un iterador no se puede volver a recorrer.** `[...it]` dos veces da las tarjetas y después nada, como en la comprobación. Eso es lo contrario de un arreglo y de una consulta LINQ.
 - **`this` no está, a propósito.** Estaba en la entrada convencional solo para que `clearInterval(this)` pudiera detener el temporizador. Aquí lo hace una clausura sobre `id`: una función que conserva las variables del ámbito donde se creó.
-- **El temporizador de pulso es la única retrollamada (*callback*, una función que se pasa a otra para que esta la ejecute después) con estado propio.** Su `frame` y su `id` los captura la función del temporizador y nada más, y ese es justo el objetivo de esta entrada.
+- **El temporizador de pulso es el único *callback* con estado propio.** Su `frame` y su `id` los captura la función del temporizador y nada más, y ese es justo el objetivo de esta entrada.
 
 ---
 

@@ -130,8 +130,8 @@ El [README](../../src/javascript-events/README.md#cómo-funciona-el-truco) conti
 
 - **El flujo de control puede ser un conjunto de registros.** El orden del programa está en los nombres de los eventos y en lo que emite cada oyente de eventos.
 - **`emit()` síncrono no es el bucle de eventos.** Un emisor es una tabla de oyentes de eventos y una función que los llama. La cola y el bucle pertenecen a Node.
-- **Un turno es la unidad de planificación.** Todo lo que hay en un turno se ejecuta hasta terminar antes de que empiece otra cosa. Una retrollamada (*callback*) que tarda mucho bloquea el resto.
-- **Los errores suben por la pila de llamadas.** El `throw` de un oyente de eventos llega a quien llamó a `emit`. Si es una retrollamada programada, nadie lo captura. Por eso cada oyente de eventos necesita su propio `try`.
+- **Un turno es la unidad de planificación.** Todo lo que hay en un turno se ejecuta hasta terminar antes de que empiece otra cosa. Un *callback* (retrollamada) que tarda mucho bloquea el resto.
+- **Los errores suben por la pila de llamadas.** El `throw` de un oyente de eventos llega a quien llamó a `emit`. Si es un *callback* programado, nadie lo captura. Por eso cada oyente de eventos necesita su propio `try`.
 - **El nombre `error` es especial.** `emit('error', e)` sin un oyente de eventos lanza `e`.
 - **La limpieza forma parte del diseño.** Un oyente de eventos, temporizador o inmediato que queda pendiente mantiene vivo un proceso o provoca una fuga.
 
@@ -162,14 +162,14 @@ Desde [`javascript`](../../src/javascript/README.md) ([sección original](../../
 ```mermaid
 flowchart TD
     accTitle: javascript: una sentencia for en Node cuya condición imprime el resultado y el bucle de eventos mantiene vivo el pulso
-    accDescr: Un diagrama de flujo. El inicializador construye un literal de objeto con el generador de semilla, la base de datos SQLite y las categorías. La condición suma las horas con reduce y es verdadera mientras el total no pase de 40. Luego se ejecuta el cuerpo vacío y el iterador agrega horas aleatorias e inserta una tarjeta con el operador coma. Cuando la condición es falsa, una expresión con coma imprime el resultado, inicia un temporizador setInterval si la salida es una terminal y produce false. Así termina el for. Node todavía no termina, porque el temporizador sigue registrado. El bucle de eventos ejecuta la retrollamada del temporizador, que hace pulsar la línea DEMO ONLY y después borra el temporizador, así que Node termina.
+    accDescr: Un diagrama de flujo. El inicializador construye un literal de objeto con el generador de semilla, la base de datos SQLite y las categorías. La condición suma las horas con reduce y es verdadera mientras el total no pase de 40. Luego se ejecuta el cuerpo vacío y el iterador agrega horas aleatorias e inserta una tarjeta con el operador coma. Cuando la condición es falsa, una expresión con coma imprime el resultado, inicia un temporizador setInterval si la salida es una terminal y produce false. Así termina el for. Node todavía no termina, porque el temporizador sigue registrado. El bucle de eventos ejecuta el callback del temporizador, que hace pulsar la línea DEMO ONLY y después borra el temporizador, así que Node termina.
     A["Inicializador: un literal de objeto contiene la semilla, SQLite, las categorías y el estado"] --> B{{"Condición: ¿reduce sum <= 40?"}}
     B -->|Sí| C["Cuerpo vacío"]
     C --> D["Iterador, operador coma: agrega las horas, inserta la tarjeta"]
     D --> B
     B -->|No| E["Expresión con coma: console.log muestra el resultado, setInterval se llama si hay una terminal, valor false"]
     E --> F["El for termina; la pila de llamadas se vacía"]
-    F --> G["El bucle de eventos ejecuta la retrollamada del temporizador: pulsa la línea DEMO ONLY"]
+    F --> G["El bucle de eventos ejecuta el callback del temporizador: pulsa la línea DEMO ONLY"]
     G --> H["clearInterval: no queda nada y Node termina"]
 ```
 

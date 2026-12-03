@@ -307,7 +307,7 @@ msgstr "El anfitrión lee las capturas: las categorías, las horas y el tamaño 
 #: lessons/study-guides/languages/regex-engines-and-sed.md:104
 msgctxt "s-afbadd8653b6-0057"
 msgid "The .NET diagram has no callback at all. The only output is what the engine captured."
-msgstr "El diagrama de .NET no tiene ninguna retrollamada (*callback*). La única salida es lo que el motor capturó."
+msgstr "El diagrama de .NET no tiene ningún *callback* (retrollamada). La única salida es lo que el motor capturó."
 
 #: lessons/study-guides/languages/regex-engines-and-sed.md:110
 msgctxt "s-e277d3104f83-0058"

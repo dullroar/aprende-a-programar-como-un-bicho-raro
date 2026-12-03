@@ -101,7 +101,7 @@ flowchart TD
     G --> H["El anfitrión lee las capturas: las categorías, las horas y el tamaño de s"]
 ```
 
-El diagrama de .NET no tiene ninguna retrollamada (*callback*). La única salida es lo que el motor capturó.
+El diagrama de .NET no tiene ningún *callback* (retrollamada). La única salida es lo que el motor capturó.
 
 <!-- diagram-source: src/regex-sed/README.md#program-flow -->
 

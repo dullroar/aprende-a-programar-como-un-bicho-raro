@@ -395,12 +395,12 @@ msgstr "**⟦CODE_0001⟧ síncrono no es el bucle de eventos.** Un emisor es un
 #: lessons/languages/javascript.md:133
 msgctxt "s-c19946109f70-0077"
 msgid "**A turn is the unit of scheduling.** Everything on one turn runs to its end before anything else starts. A callback that runs long stalls the rest."
-msgstr "**Un turno es la unidad de planificación.** Todo lo que hay en un turno se ejecuta hasta terminar antes de que empiece otra cosa. Una retrollamada (*callback*) que tarda mucho bloquea el resto."
+msgstr "**Un turno es la unidad de planificación.** Todo lo que hay en un turno se ejecuta hasta terminar antes de que empiece otra cosa. Un *callback* (retrollamada) que tarda mucho bloquea el resto."
 
 #: lessons/languages/javascript.md:134
 msgctxt "s-13887f838274-0078"
 msgid "**Errors travel up the call stack.** A listener's ⟦CODE_0001⟧ goes to whoever called ⟦CODE_0002⟧. If that is a scheduled callback, nobody catches it, so each listener needs its own ⟦CODE_0003⟧."
-msgstr "**Los errores suben por la pila de llamadas.** El ⟦CODE_0001⟧ de un oyente de eventos llega a quien llamó a ⟦CODE_0002⟧. Si es una retrollamada programada, nadie lo captura. Por eso cada oyente de eventos necesita su propio ⟦CODE_0003⟧."
+msgstr "**Los errores suben por la pila de llamadas.** El ⟦CODE_0001⟧ de un oyente de eventos llega a quien llamó a ⟦CODE_0002⟧. Si es un *callback* programado, nadie lo captura. Por eso cada oyente de eventos necesita su propio ⟦CODE_0003⟧."
 
 #: lessons/languages/javascript.md:135
 msgctxt "s-b63667d895b3-0079"

@@ -310,7 +310,7 @@ msgstr "**Cada pulso inicia un proceso.** No uses un punto de control como progr
 #: lessons/languages/tar.md:101
 msgctxt "s-783ed4f01f7c-0060"
 msgid "**A failing callback is silent to tar.** Look for your own errors. The entry sends them to standard error and exits 3."
-msgstr "**Si falla una retrollamada, tar no lo anuncia.** Busca tus propios errores. La entrada los envía a la salida de error estándar y termina con 3."
+msgstr "**Si falla un *callback* (retrollamada), tar no lo anuncia.** Busca tus propios errores. La entrada los envía a la salida de error estándar y termina con 3."
 
 #: lessons/languages/tar.md:103
 msgctxt "s-bb6bd1a820a4-0061"

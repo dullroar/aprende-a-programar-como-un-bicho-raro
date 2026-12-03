@@ -733,7 +733,7 @@ msgstr "**El mismo techo de cuatro tarjetas, ya corregido.** Las entradas de reg
 #: lessons/study-guides/languages/csharp-linq-xaml-and-ports.md:237
 msgctxt "s-7447d1bdcda9-0141"
 msgid "**Threads and callbacks.** [Events, callbacks and reactive control](⟦DEST_0001⟧) compares who owns the next turn, which is what the dispatcher decides here."
-msgstr "**Hilos y retrollamadas.** [Guía de estudio de eventos, retrollamadas y control reactivo](⟦DEST_0001⟧) compara quién es dueño del turno siguiente, que es lo que decide aquí el despachador de WPF."
+msgstr "**Hilos y *callbacks* (retrollamadas).** [Guía de estudio de eventos, retrollamadas y control reactivo](⟦DEST_0001⟧) compara quién es dueño del turno siguiente, que es lo que decide aquí el despachador de WPF."
 
 #: lessons/study-guides/languages/csharp-linq-xaml-and-ports.md:238
 msgctxt "s-9b59af69709e-0142"

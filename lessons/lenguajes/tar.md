@@ -98,7 +98,7 @@ Etiquetas: `--checkpoint`, `--checkpoint-action=exec` y `TAR_CHECKPOINT` son ext
 
 - **Es un indicador de progreso.** Si alguien cambia el factor de bloqueo, tu calendario cambia con él.
 - **Cada pulso inicia un proceso.** No uses un punto de control como programador de tareas. Usa un programador de tareas.
-- **Si falla una retrollamada, tar no lo anuncia.** Busca tus propios errores. La entrada los envía a la salida de error estándar y termina con 3.
+- **Si falla un *callback* (retrollamada), tar no lo anuncia.** Busca tus propios errores. La entrada los envía a la salida de error estándar y termina con 3.
 
 Usos legítimos: barras de progreso para copias de seguridad largas y `--checkpoint-action=wait` para pausar una tarea para un proceso cooperante, como muestra el manual.
 
@@ -165,7 +165,7 @@ sequenceDiagram
 
 **Qué muestra:** el programa es una máquina de estados en una fila de SQLite y el punto de control de tar es su reloj. Cada pulso es una transacción. tar no se detiene cuando termina la máquina. Sigue dando pulsos y los pulsos extra solo cuentan como inactivos.
 
-**Por qué importa este mecanismo:** la disposición de un archivo funciona como fuente de eventos. El tamaño del archivo fija el número de pulsos. Si la disposición es demasiado corta, la máquina se atasca a mitad de una tarjeta. Los pulsos son llamadas a una retrollamada (*callback*), una función que tar ejecuta para el programa. El programa no espera esos eventos.
+**Por qué importa este mecanismo:** la disposición de un archivo funciona como fuente de eventos. El tamaño del archivo fija el número de pulsos. Si la disposición es demasiado corta, la máquina se atasca a mitad de una tarjeta. Los pulsos son llamadas a un *callback* (retrollamada): una función que le pasas a otro código para que la llame cuando corresponda. Aquí la llama tar. El programa no espera esos eventos.
 <!-- END GENERATED program-flow:languages/tar.md -->
 
 ## La informática detrás de esta página
