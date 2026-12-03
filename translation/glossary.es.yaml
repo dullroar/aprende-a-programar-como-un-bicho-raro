@@ -253,7 +253,7 @@ terms:
     def: "Una función que le pasas a otro código para que la llame cuando corresponda. Quien la llama decide cuándo y cuántas veces."
     banned: [función de devolución de llamada, funciones de devolución de llamada, llamada de vuelta, "callback"]
     # Decision D3b (plan native-reader-feedback, 2026-12-03): in the code-facing files the lead term is the masculine
-    # *callback* (first use "***callback*** (retrollamada)"). The bare word stays banned everywhere else. The globs use
+    # *callback* (first use "*callback* (retrollamada)"). The bare word stays banned everywhere else. The globs use
     # the Spanish working paths. Check E21 enforces the form in these files; I7 lifts the ban only here.
     scoped_forms:
       - form: callback

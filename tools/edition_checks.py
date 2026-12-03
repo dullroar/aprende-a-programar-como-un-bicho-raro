@@ -921,8 +921,9 @@ def check_e20(ctx, out):
 
 # Plan native-reader-feedback, step 04a (decision D3b). In the code-facing files (the globs of the `callback` entry of
 # translation/glossary.es.yaml, key `scoped_forms`) the lead term is the masculine *callback* in italics. The first use in
-# a file is "*callback* (retrollamada)" or "***callback*** (retrollamada)" (a plural is allowed). After that the file does
-# not use "retrollamada" in prose. A link text, a link destination, a URL, a code span and a code block are not prose.
+# a file is "*callback* (retrollamada)" or "***callback*** (retrollamada)" (a plural is allowed; the book uses the first form, because I11 counts the second as an extra bold span). After that the file does
+# not use "retrollamada" in prose. A link text, a link destination, a URL, a code span, a code block and a generated
+# block (it copies text of an entry README, which has its own check) are not prose.
 E21_FIRST = re.compile(r"\*{1,3}callbacks?\*{1,3} \(retrollamadas?\)")
 E21_CALLBACK = re.compile(r"(?<![\w`])callbacks?(?![\w`])", re.I)
 E21_ITALIC = re.compile(r"(?<![*\w])(\*{1,3})(?=\S)(.+?)(?<=\S)\1(?![*\w])")      # an emphasis span: *el callback* is fine
@@ -941,7 +942,7 @@ def e21_globs(ctx):
 
 
 def _e21_prose_lines(text):
-    """(line number, line) of the prose: no front matter, no code block, no code span, no link."""
+    """(line number, line) of the prose: no front matter, no code block, no code span, no link, no generated block."""
     prose, _ = scan(text)
     lines = text.splitlines()
     skip = 0
@@ -950,9 +951,14 @@ def _e21_prose_lines(text):
             if lines[i].strip() == "---":
                 skip = i + 1
                 break
-    out = []
+    out, generated = [], False
     for n, line in prose:
-        if n > skip:
+        # A generated block copies text of an entry README, which this check reads in its own file.
+        if line.lstrip().startswith("<!-- BEGIN GENERATED"):
+            generated = True
+        elif line.lstrip().startswith("<!-- END GENERATED"):
+            generated = False
+        elif n > skip and not generated:
             out.append((n, E21_LINK.sub(lambda m: " " * len(m.group(0)), line)))
     return out
 
