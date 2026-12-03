@@ -11,6 +11,7 @@
 #   banned    near-synonyms that must NOT be used for this concept (lint)
 #   counter   a prohibited counterexample (Spanish), for entries that touch semantics
 #   literal   true when the English token stays as is in code, enums, output or commands
+#   scoped_forms  list of {form, paths}: a rendering allowed (and not banned) only in files that match the globs (D3b)
 #   gloss     "first-use" (gloss once per chapter, keep the English in italics) or omitted
 #   note      free-form rationale
 #
@@ -249,9 +250,15 @@ terms:
     en: callback
     es: retrollamada
     gloss: first-use
-    def: "Una función que entregas a otra para que la llame; puede correr de inmediato o más tarde."
+    def: "Una función que le pasas a otro código para que la llame cuando corresponda. Quien la llama decide cuándo y cuántas veces."
     banned: [función de devolución de llamada, funciones de devolución de llamada, llamada de vuelta, "callback"]
-    note: "Decision d03-callback (plan v4-es-2, 2026-11-30) replaces decision C of 2026-11-20: the term is 'retrollamada', with '(*callback*)' on first use in each chapter. A callback can be synchronous: never define it by an event or a delay. Keep API names such as `addEventListener` literal."
+    # Decision D3b (plan native-reader-feedback, 2026-12-03): in the code-facing files the lead term is the masculine
+    # *callback* (first use "***callback*** (retrollamada)"). The bare word stays banned everywhere else. The globs use
+    # the Spanish working paths. Check E21 enforces the form in these files; I7 lifts the ban only here.
+    scoped_forms:
+      - form: callback
+        paths: ["src/*/README.md", "lessons/lenguajes/*.md", "lessons/guias-de-estudio/lenguajes/*.md"]
+    note: "Decision d03-callback (plan v4-es-2, 2026-11-30) replaces decision C of 2026-11-20: the term is 'retrollamada', with '(*callback*)' on first use in each chapter. Decision D3b (plan native-reader-feedback, 2026-12-03) is a scoped exception: in code-facing files (src/*/README.md, lessons/lenguajes/*.md, lessons/guias-de-estudio/lenguajes/*.md) the lead term is *callback* (masculine, italics) with '(retrollamada)' once, at first use. A callback can be synchronous: never define it by an event or a delay. Keep API names such as `addEventListener` literal."
   - id: event
     en: event
     es: evento

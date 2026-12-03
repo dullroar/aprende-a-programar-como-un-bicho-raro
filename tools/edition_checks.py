@@ -29,6 +29,8 @@ import yaml
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+import glossary_check  # noqa: E402
 
 CATEGORY_WORDS = ("Meetings", "Coding", "Debugging", "Learning")
 CATEGORY_ALLOW_FILE = "translation/category-english-allow.txt"
@@ -89,6 +91,7 @@ CHECKS = [
     ("E18", "The four paragraphs that point to the English original (decision D1 of plan bow-es), exact, and no Spanish pointer"),
     ("E19", "A numbered chapter reference with a link names the printed number of the linked chapter"),
     ("E20", "The index of open questions in the invitation to review equals the groups of pendientes.md"),
+    ("E21", "Code-facing files: *callback* in italics, first use glossed once as (retrollamada), no other retrollamada in prose"),
 ]
 
 
@@ -914,6 +917,72 @@ def check_e20(ctx, out):
     for rel in E20_BACKLINKS:
         if ctx.exists(rel) and "(%s)" % E20_INVITATION not in ctx.read(rel):
             fail(out, "E20", rel, 0, "no link to %s" % E20_INVITATION)
+
+
+# Plan native-reader-feedback, step 04a (decision D3b). In the code-facing files (the globs of the `callback` entry of
+# translation/glossary.es.yaml, key `scoped_forms`) the lead term is the masculine *callback* in italics. The first use in
+# a file is "*callback* (retrollamada)" or "***callback*** (retrollamada)" (a plural is allowed). After that the file does
+# not use "retrollamada" in prose. A link text, a link destination, a URL, a code span and a code block are not prose.
+E21_FIRST = re.compile(r"\*{1,3}callbacks?\*{1,3} \(retrollamadas?\)")
+E21_CALLBACK = re.compile(r"(?<![\w`])callbacks?(?![\w`])", re.I)
+E21_ITALIC = re.compile(r"(?<![*\w])(\*{1,3})(?=\S)(.+?)(?<=\S)\1(?![*\w])")      # an emphasis span: *el callback* is fine
+E21_RETRO = re.compile(r"(?<!\w)retrollamadas?(?!\w)", re.I)
+E21_LINK = re.compile(r"!?\[[^\]\n]*\]\([^)\n]*\)|!?\[[^\]\n]*\]\[[^\]\n]*\]|^ {0,3}\[[^\]\n]+\]:\s*\S+|<https?://[^>\s]+>|https?://[^\s)>\]]+", re.M)
+
+
+def e21_globs(ctx):
+    """The code-facing globs: the scoped forms of the glossary term `callback`."""
+    if not ctx.exists("translation/glossary.es.yaml"):
+        return []
+    for term in ctx.yaml("translation/glossary.es.yaml").get("terms", []) or []:
+        if isinstance(term, dict) and term.get("id") == "callback":
+            return [g for _, globs in glossary_check.scoped_forms(term) for g in globs]
+    return []
+
+
+def _e21_prose_lines(text):
+    """(line number, line) of the prose: no front matter, no code block, no code span, no link."""
+    prose, _ = scan(text)
+    lines = text.splitlines()
+    skip = 0
+    if lines and lines[0].strip() == "---":
+        for i in range(1, len(lines)):
+            if lines[i].strip() == "---":
+                skip = i + 1
+                break
+    out = []
+    for n, line in prose:
+        if n > skip:
+            out.append((n, E21_LINK.sub(lambda m: " " * len(m.group(0)), line)))
+    return out
+
+
+def check_e21(ctx, out):
+    globs = e21_globs(ctx)
+    if not globs:
+        return
+    for rel in ctx.corpus():
+        if not glossary_check.path_in_scope(rel, globs):
+            continue
+        seen_callback = seen_gloss = False
+        for n, line in _e21_prose_lines(ctx.read(rel)):
+            gloss = [m.span() for m in E21_FIRST.finditer(line)]
+            italic = [m.span() for m in E21_ITALIC.finditer(line)]
+            for m in E21_CALLBACK.finditer(line):
+                if not any(a <= m.start() < b for a, b in italic):
+                    fail(out, "E21", rel, n, "'%s' must be in italics (*callback*)" % m.group(0))
+                if not seen_callback:
+                    seen_callback = True
+                    if not any(a <= m.start() < b for a, b in gloss):
+                        fail(out, "E21", rel, n, "the first use of *callback* must carry the gloss: *callback* (retrollamada)")
+            for m in E21_RETRO.finditer(line):
+                if any(a <= m.start() < b for a, b in gloss):
+                    if seen_gloss:
+                        fail(out, "E21", rel, n, "second gloss '(retrollamada)': gloss the term once in each file")
+                    seen_gloss = True
+                else:
+                    fail(out, "E21", rel, n, "'%s' in prose: use *callback* (the gloss '(retrollamada)' is allowed once, at first use)"
+                         % m.group(0))
 
 
 FUNCS = {cid: globals()["check_" + cid.lower()] for cid, _ in CHECKS}

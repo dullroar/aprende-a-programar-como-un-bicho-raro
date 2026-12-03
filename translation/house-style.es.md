@@ -92,7 +92,16 @@ Estas reglas salen de `review-decisions-2026-11-20.md` y completan las reglas 1 
 
 ### 2.2 Términos de la revisión editorial
 
-Las decisiones de vocabulario de esa revisión (Parte C) viven en `glossary.es.yaml`. Las más visibles: *retrollamada* (*callback*; decisión d03 del plan v4-es-2, que sustituye a «función de devolución de llamada» y se glosa con «(*callback*)» en el primer uso de cada capítulo; «plomería» se admite como figura retórica por la decisión d10 c), *oyente de eventos* (*listener*; decisión del plan bow-es, paso c02, que sustituye a «escuchador», prohibido por la comprobación E06 y glosado una vez en cada capítulo, lección y guía), *evaluación inmediata* (se retira «calcular al escribir»), *ámbito* para el enlace de nombres y *alcance* para lo que cubre una guía, *commit de Git* frente a *confirmación de la transacción*, *intérprete de comandos* (*shell*) frente a *terminal*, y *adaptación* para *port*.
+Las decisiones de vocabulario de esa revisión (Parte C) viven en `glossary.es.yaml`. Las más visibles: *retrollamada* (*callback*; decisión d03 del plan v4-es-2, que sustituye a «función de devolución de llamada» y se glosa con «(*callback*)» en el primer uso de cada capítulo; «plomería» se admite como figura retórica por la decisión d10 c; la decisión D3b, de 2026-12-03, es una excepción acotada: en los archivos que miran al código, véase abajo, el término principal es *callback*, masculino y en cursiva), *oyente de eventos* (*listener*; decisión del plan bow-es, paso c02, que sustituye a «escuchador», prohibido por la comprobación E06 y glosado una vez en cada capítulo, lección y guía), *evaluación inmediata* (se retira «calcular al escribir»), *ámbito* para el enlace de nombres y *alcance* para lo que cubre una guía, *commit de Git* frente a *confirmación de la transacción*, *intérprete de comandos* (*shell*) frente a *terminal*, y *adaptación* para *port*.
+
+### 2.3 *callback* en los archivos que miran al código (decisión D3b)
+
+La decisión D3b, de 2026-12-03, acota la decisión d03 sin derogarla. Los archivos que miran al código son `src/*/README.md`, `lessons/lenguajes/*.md` y `lessons/guias-de-estudio/lenguajes/*.md`. En ellos, quien lee mira código, documentación de API y mensajes de error, y allí la palabra es la inglesa. Todos los demás archivos conservan la decisión d03 (*retrollamada*, con «(*callback*)» en el primer uso).
+
+- El término principal es *callback*, en cursiva y masculino: *el callback*, *los callbacks*, *un callback*. Los pronombres y los adjetivos concuerdan en masculino: «*el callback* que registraste; quien *lo* llama».
+- El primer uso en cada archivo es «***callback*** (retrollamada)». Después, solo *callback*. No se repite «retrollamada» en la prosa de ese archivo; sí puede aparecer en el texto de un enlace, en el título de un capítulo citado y en un nombre de archivo.
+- Una definición dice lo mismo en todos los archivos: «una función que le pasas a otro código para que la llame cuando corresponda; quien la llama decide cuándo y cuántas veces». No define el término por un retraso ni por un evento.
+- La comprobación E21 de `tools/edition_checks.py` aplica la forma. La invariante I7 levanta la prohibición de «callback» solo en esos archivos (clave `scoped_forms` de `glossary.es.yaml`).
 
 ## 3. Decisiones heredadas de la guía en inglés
 
@@ -114,7 +123,7 @@ Esta tabla traduce las reglas de `house-style.md` a su equivalente español. Don
 | Identificadores y rutas | Entre comillas invertidas | Igual, sin traducir |
 | Ejecutables | `awk`, `gawk`, `find`, `tar`, `ed`, `sed`, `busybox` en minúscula | Igual. Los lenguajes se escriben AWK, Make y Ex |
 | Contracciones | Fijas en encabezados humorísticos | No aplica. Transcrea el efecto |
-| «callback» | *callback* | *retrollamada*, con «(*callback*)» en el primer uso de cada capítulo (d03). Sin «función de devolución de llamada». Se admite «plomería» como figura retórica (d10 c) |
+| «callback» | *callback* | Fuera de los archivos que miran al código: *retrollamada*, con «(*callback*)» en el primer uso de cada capítulo (d03). Sin «función de devolución de llamada». Se admite «plomería» como figura retórica (d10 c). En los archivos que miran al código (D3b, véase 2.3): *callback* |
 | Disciplina | *computer science* | *informática* (d09). *Cómputo* es el acto de computar |
 | «bug» | *bug* | *bicho*, presentado una vez en la introducción (d08). Un mensaje o un valor de error es *error* |
 

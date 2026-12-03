@@ -1,0 +1,8 @@
+terms:
+  - id: callback
+    en: callback
+    es: retrollamada
+    banned: ["callback"]
+    scoped_forms:
+      - form: callback
+        paths: ["src/*/README.md", "lessons/lenguajes/*.md"]

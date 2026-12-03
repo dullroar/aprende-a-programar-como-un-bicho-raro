@@ -13,6 +13,36 @@ def good():
     return copy.deepcopy(gc.load(gc.DEFAULT_PATH))
 
 
+class ScopedFormsTests(unittest.TestCase):
+    def callback(self, data):
+        return next(t for t in data["terms"] if t["id"] == "callback")
+
+    def test_real_callback_entry_is_scoped_to_the_three_code_facing_globs(self):
+        forms = gc.scoped_forms(self.callback(good()))
+        self.assertEqual([f for f, _ in forms], ["callback"])
+        self.assertEqual(forms[0][1], ["src/*/README.md", "lessons/lenguajes/*.md",
+                                       "lessons/guias-de-estudio/lenguajes/*.md"])
+
+    def test_bare_callback_stays_banned_in_the_entry(self):
+        self.assertIn("callback", self.callback(good())["banned"])
+
+    def test_glob_scope(self):
+        globs = ["src/*/README.md", "lessons/lenguajes/*.md"]
+        self.assertTrue(gc.path_in_scope("src/javascript-events/README.md", globs))
+        self.assertTrue(gc.path_in_scope("lessons/lenguajes/tar.md", globs))
+        self.assertFalse(gc.path_in_scope("src/a/b/README.md", globs))
+        self.assertFalse(gc.path_in_scope("lessons/informatica/10-eventos.md", globs))
+        self.assertFalse(gc.path_in_scope("README.md", globs))
+        self.assertTrue(gc.path_in_scope("lessons/a/b/c.md", ["lessons/**"]))
+
+    def test_malformed_scoped_forms_are_reported(self):
+        for bad in ("callback", [], [{"form": "callback"}], [{"form": "callback", "paths": []}],
+                    [{"paths": ["x"]}], [{"form": "callback", "paths": [3]}]):
+            data = good()
+            self.callback(data)["scoped_forms"] = bad
+            self.assertTrue(any("scoped_forms" in p for p in gc.check(data)), bad)
+
+
 class RealGlossaryTests(unittest.TestCase):
     def test_real_glossary_is_clean(self):
         self.assertEqual(gc.check(good()), [])

@@ -171,9 +171,25 @@ class EditionChecksTest(unittest.TestCase):
         self.assertEqual(run("E19", "pass"), [])
         self.assertEqual([f[2] for f in run("E19", "fail")], [3, 6])
 
-    def test_list_has_20_checks(self):
+    def test_e21_callback_form_in_code_facing_files(self):
+        # Plan native-reader-feedback, step 04a (decision D3b). The pass fixture has the first-use gloss, then only
+        # *callback*; "retrollamada" stays only in link text, a code span and a code block; a file outside the glob is
+        # not checked. The fail fixture has a bare "callback" that is also the first use without the gloss (line 3),
+        # two "retrollamada" in prose (line 5, two findings) and a second gloss (line 7).
+        self.assertEqual(run("E21", "pass"), [])
+        self.assertEqual([f[2] for f in run("E21", "fail")], [3, 3, 5, 5, 7])
+        self.assertTrue(all(f[1] == "src/eventos/README.md" for f in run("E21", "fail")))
+
+    def test_e21_scope_comes_from_the_glossary(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            os.makedirs(os.path.join(tmp, "src", "x"))
+            with open(os.path.join(tmp, "src", "x", "README.md"), "w", encoding="utf-8") as fh:
+                fh.write("Una retrollamada sin gloss.\n")
+            self.assertEqual(edition_checks.run_checks(tmp, {"E21"}), [])      # no glossary, no scope
+
+    def test_list_has_21_checks(self):
         ids = [cid for cid, _ in edition_checks.CHECKS]
-        self.assertEqual(ids, ["E%02d" % n for n in range(1, 21)])
+        self.assertEqual(ids, ["E%02d" % n for n in range(1, 22)])
         self.assertEqual(set(ids), set(edition_checks.FUNCS))
 
     def test_fixtures_exist(self):

@@ -51,6 +51,7 @@ import catalog  # noqa: E402
 import categories  # noqa: E402
 import edition_blocks  # noqa: E402
 import enpath  # noqa: E402
+import glossary_check  # noqa: E402
 import fence_comments  # noqa: E402
 import mask  # noqa: E402
 import mermaid  # noqa: E402
@@ -114,6 +115,7 @@ class Context:
         self.dnt = list(dnt)
         self.terms = []                       # [(en regex, es text, banned list, id)]
         self.short_forms = {}                 # term id -> short forms that also satisfy "must be rendered"
+        self.scoped = {}                      # term id -> [(form, globs)]: a form allowed only in matching files (D3b)
         self.banned_phrases = []              # [(phrase, label)] extra banned phrases (frozen wording)
         self.load_glossary(glossary or {})
         self.cat = cat                        # target-language catalog (phases, acronym), or None
@@ -139,6 +141,8 @@ class Context:
             self.terms.append((rx, es, list(t.get("banned") or []), t.get("id")))
             # A short form (step k05, item 9) is another approved rendering that a decision allows in running prose
             # ('este programa' for 'programa del curso'). It counts only for I7 "must be rendered".
+            if glossary_check.scoped_forms(t):
+                self.scoped[t.get("id")] = glossary_check.scoped_forms(t)
             if t.get("short_forms"):
                 self.short_forms[t.get("id")] = [str(s).lower() for s in t["short_forms"]]
         frozen = data.get("frozen", {}) or {}
@@ -342,6 +346,23 @@ def has_catalog_lead_in(src, ctx):
                            for k in ctx.lang_cat.keys())
 
 
+_LAYER = []
+
+
+def _scope_paths(rel):
+    """The paths a scoped glossary form is matched against: the key as given and its Spanish name."""
+    if not _LAYER:
+        _LAYER.append(enpath.load(ROOT))
+    return {rel, _LAYER[0].spanish(rel)} if rel else set()
+
+
+def scoped_allowed(ctx, tid, rel):
+    """The forms of term `tid` that a scoped rule allows in the file `rel` (D3b: *callback* in code-facing files)."""
+    paths = _scope_paths(rel)
+    return [form for form, globs in ctx.scoped.get(tid, [])
+            if any(glossary_check.path_in_scope(p, globs) for p in paths)]
+
+
 def i7(src, target, ctx, rel=""):
     out = []
     src_words = prose(src.masked)
@@ -352,7 +373,10 @@ def i7(src, target, ctx, rel=""):
         src_words = LEAD_IN_RE.sub(" ", src_words, count=1)
         low = LEAD_IN_RE.sub(" ", low, count=1)
     for rx, es, banned, tid in ctx.terms:
+        allowed = scoped_allowed(ctx, tid, rel)       # a form that this file may use instead of the approved one
+        banned = [b for b in banned if b.lower() not in {a.lower() for a in allowed}]
         if rx is not None and rx.search(src_words) and not any(v in low for v in form_variants(es)) \
+                and not any(v in low for a in allowed for v in form_variants(a)) \
                 and not any(re.search(r"(?<!\w)%s(?!\w)" % re.escape(s), low) for s in ctx.short_forms.get(tid, [])):
             out.append(Finding("I7", "", "glossary term %s must be rendered '%s'" % (tid, es)))
         # A banned rendering is banned FOR its term: it counts only where the English uses that term

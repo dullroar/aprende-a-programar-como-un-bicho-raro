@@ -35,7 +35,7 @@ msgstr "Principio de la edición: la edición nombra su fuente en inglés y, des
 #: house-style.md:9
 msgctxt "s-4175a376d01e-0005"
 msgid "Keep the book's playful lesson headings and its occasional jokes. Use full forms such as \"cannot\" in body prose. Fixed humor headings and direct quotations can keep their contractions."
-msgstr "Usa un solo término para cada concepto: el del glosario, translation/glossary.es.yaml. Conserva los títulos juguetones de las lecciones y las bromas del libro. Transcrea el efecto del chiste, no las palabras."
+msgstr "Usa un solo término para cada concepto: el del glosario, translation/glossary.es.yaml. Conserva los títulos juguetones de las lecciones y las bromas del libro. Transcrea el efecto del chiste, no las palabras. En los README de las entradas y en las páginas y guías de lenguajes, escribe *callback* en cursiva y en masculino, y glósalo una sola vez con \"(retrollamada)\". En el resto del libro, escribe *retrollamada*."
 
 #: house-style.md:10
 msgctxt "s-8f3a8303583d-0006"

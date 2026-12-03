@@ -6,7 +6,7 @@ Usa esta guía para los README de las entradas, *¡Aprende a programar como un b
 
 - Dirígete al lector de tú. Usa "nosotros" para los mantenedores cuando importe quién hizo el trabajo.
 - Principio de la edición: la edición nombra su fuente en inglés y, después, se lee como si la hubiera escrito un autor de habla hispana. El inglés queda solo donde es obligatorio: los nombres de archivo como README.md, las palabras clave, los identificadores, la salida de los programas y los nombres de herramientas. Prefiere verbos activos, oraciones directas y ejemplos concretos. Define los términos y las siglas la primera vez que los uses.
-- Usa un solo término para cada concepto: el del glosario, translation/glossary.es.yaml. Conserva los títulos juguetones de las lecciones y las bromas del libro. Transcrea el efecto del chiste, no las palabras.
+- Usa un solo término para cada concepto: el del glosario, translation/glossary.es.yaml. Conserva los títulos juguetones de las lecciones y las bromas del libro. Transcrea el efecto del chiste, no las palabras. En los README de las entradas y en las páginas y guías de lenguajes, escribe *callback* en cursiva y en masculino, y glósalo una sola vez con "(retrollamada)". En el resto del libro, escribe *retrollamada*.
 - Escribe "repositorio" en el libro y en las guías de estudio. No uses "repo".
 
 ## Ortografía y puntuación

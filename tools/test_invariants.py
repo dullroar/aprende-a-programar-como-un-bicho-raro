@@ -308,6 +308,33 @@ class TestI7(Base):
     def test_banned_assurance_label(self):
         self.assertFires(self.run_seg("It is guaranteed.", "Es un comportamiento asegurado."), "I7")
 
+    # Decision D3b (plan native-reader-feedback): a scoped form is allowed, and its ban lifted, only in matching files.
+    SCOPED = {"terms": [{"id": "handler", "en": "handler", "es": "manejador", "banned": ["callback"],
+                         "scoped_forms": [{"form": "callback", "paths": ["src/*/README.md", "lessons/lenguajes/*.md"]}]}]}
+
+    def run_scoped(self, target, rel):
+        ctx = make_ctx(glossary=self.SCOPED)
+        return inv.check_segment(first("The handler runs."), target, ctx, rel)
+
+    def test_scoped_form_is_allowed_in_a_code_facing_file(self):
+        self.assertClean(self.run_scoped("El *callback* se ejecuta.", "src/a/README.md"))
+        self.assertClean(self.run_scoped("Los *callbacks* se ejecutan.", "lessons/lenguajes/js.md"))
+
+    def test_scoped_form_does_not_replace_the_term_elsewhere(self):
+        self.assertFires(self.run_scoped("El *callback* se ejecuta.", "lessons/informatica/10.md"), "I7")
+        self.assertFires(self.run_scoped("El *callback* se ejecuta.", "src/a/b/README.md"), "I7")
+
+    def test_scoped_form_does_not_lift_other_bans(self):
+        glossary = {"terms": [{"id": "handler", "en": "handler", "es": "manejador", "banned": ["callback", "gestor"],
+                               "scoped_forms": [{"form": "callback", "paths": ["src/*/README.md"]}]}]}
+        ctx = make_ctx(glossary=glossary)
+        self.assertFires(inv.check_segment(first("The handler runs."), "El gestor y el *callback* corren.", ctx,
+                                           "src/a/README.md"), "I7")
+
+    def test_banned_scoped_word_still_fires_outside_when_the_term_is_rendered(self):
+        self.assertFires(self.run_scoped("El manejador y el callback corren.", "lessons/informatica/10.md"), "I7")
+        self.assertClean(self.run_scoped("El manejador y el callback corren.", "src/a/README.md"))
+
     def test_assurance_ban_needs_the_english_label(self):
         self.assertClean(self.run_seg("It is safe here.", "Aquí es seguro."))
 

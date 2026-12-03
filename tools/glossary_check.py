@@ -3,7 +3,7 @@
 
 Checks: the file parses; every term has id/en/es; ids are unique; `banned` is a list of plain strings;
 no approved `es` rendering is banned for another term; the assurance labels and the frozen 40-rule
-wording are present and consistent; no literal phase letters appear in phase entries.
+wording are present and consistent; `scoped_forms` (a form allowed only in files that match globs) is well formed; no literal phase letters appear in phase entries.
 
 Path names (P3B-002): every word of a Spanish file or folder name in translation/path-names.es.yaml must be a
 word of a `terms` entry, of `path_words`, a function word or a proper name; a glossary-banned word fails.
@@ -36,6 +36,41 @@ def load(path):
         return yaml.safe_load(fh)
 
 
+def glob_regex(pattern):
+    """A regex for a path glob. `*` and `?` stay inside one path segment; `**` crosses segments."""
+    out, i = [], 0
+    while i < len(pattern):
+        if pattern.startswith("**", i):
+            out.append(".*")
+            i += 2
+        elif pattern[i] == "*":
+            out.append("[^/]*")
+            i += 1
+        elif pattern[i] == "?":
+            out.append("[^/]")
+            i += 1
+        else:
+            out.append(re.escape(pattern[i]))
+            i += 1
+    return re.compile("".join(out) + r"\Z")
+
+
+def path_in_scope(rel, globs):
+    """True when the repository-relative path matches one of the globs."""
+    rel = rel.replace(os.sep, "/")
+    return any(glob_regex(g).match(rel) for g in globs)
+
+
+def scoped_forms(term):
+    """The scoped forms of a glossary term: [(form, [globs])]. A scoped form is a rendering that is allowed (and
+    not banned) only in files that match the globs. Decision D3b: *callback* in the code-facing files."""
+    out = []
+    for row in term.get("scoped_forms") or []:
+        if isinstance(row, dict) and isinstance(row.get("form"), str) and isinstance(row.get("paths"), list):
+            out.append((row["form"], [g for g in row["paths"] if isinstance(g, str)]))
+    return out
+
+
 def check(data):
     """Return a list of problem strings (empty = OK)."""
     problems = []
@@ -65,6 +100,17 @@ def check(data):
             problems.append(f"{tid}: 'banned' must be a list of non-empty strings")
         elif isinstance(t.get("es"), str) and t["es"] in banned:
             problems.append(f"{tid}: approved term '{t['es']}' is also banned")
+        scoped = t.get("scoped_forms")
+        if scoped is not None:
+            if not isinstance(scoped, list) or not scoped:
+                problems.append(f"{tid}: 'scoped_forms' must be a non-empty list")
+            else:
+                for j, row in enumerate(scoped):
+                    ok = (isinstance(row, dict) and isinstance(row.get("form"), str) and row["form"]
+                          and isinstance(row.get("paths"), list) and row["paths"]
+                          and all(isinstance(g, str) and g for g in row["paths"]))
+                    if not ok:
+                        problems.append(f"{tid}: scoped_forms[{j}] needs a 'form' string and a non-empty 'paths' list of globs")
         if isinstance(t.get("es"), str):
             es_of.setdefault(t["es"], []).append(tid)
 
