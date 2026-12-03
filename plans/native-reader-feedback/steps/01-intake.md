@@ -1,6 +1,10 @@
 ---
 id: 01-intake
+<<<<<<< HEAD
 status: in_progress
+=======
+status: pending
+>>>>>>> origin/loop/es-v4
 depends_on: []
 touches:
   - plans/native-reader-feedback/records/01-intake.md
@@ -36,6 +40,7 @@ Set status to done after the gate passes. Record the command, result and date in
 
 ## Resume notes
 
+<<<<<<< HEAD
 The summary is recorded as G1, G2 and G3 in `records/01-intake.md`. The marked PDFs are pending. The count of received notes is 0.
 
 Next action: import the marked PDFs from `<repo-work>/native-reader-feedback/inbox/`. Then do these things in order:
@@ -46,3 +51,6 @@ Next action: import the marked PDFs from `<repo-work>/native-reader-feedback/inb
 4. Map each quote to the current source.
 5. Fill the three summary items (page, quote, type) where a note supplies them.
 6. Check that source-located plus unresolved equals received. Then write `intake-reconciled: yes` on its own line. Do not write it before that.
+=======
+The summary is available. The marked PDFs are pending.
+>>>>>>> origin/loop/es-v4
