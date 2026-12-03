@@ -21,7 +21,7 @@ All other files keep D3: the concept chapters (`lessons/informatica/`, `lessons/
 | Item | Rule |
 | --- | --- |
 | Lead term | *callback*, in italics, masculine: *el callback*, *los callbacks*, *un callback*. |
-| First use in each file | ***callback*** (retrollamada), followed by the short definition when the file explains the term. |
+| First use in each file | *callback* (retrollamada), in plain italics, followed by the short definition when the file explains the term. (Amended 2026-12-03 in step 04a: the first draft said bold italics, but invariant I11 counts bold italics as an extra bold span. Check E21 accepts both forms.) |
 | After the first use | *callback* only. Do not use "retrollamada" again in that file, except in a link text or a file name. |
 | Pronouns and agreement | Masculine: "*el callback* que registraste… lo llama…". Check each changed sentence for agreement. |
 | Literal tokens | Unchanged: `addEventListener`, `on`, `emit`, API names, code, output and file names. |
@@ -41,7 +41,7 @@ In a code-facing file, the gender changes: "un *callback* es una función que le
 
 Spanish:
 
-> Un ***callback*** (retrollamada) es una función que le pasas a otro código para que la llame cuando corresponda. Registrar un oyente con `on` solo guarda *el callback*. Quien lo llama es el `EventEmitter`, cada vez que se emite ese evento con `emit`.
+> Un *callback* (retrollamada) es una función que le pasas a otro código para que la llame cuando corresponda. Registrar un oyente con `on` solo guarda *el callback*. Quien lo llama es el `EventEmitter`, cada vez que se emite ese evento con `emit`.
 
 English back-translation:
 
