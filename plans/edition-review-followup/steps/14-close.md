@@ -8,9 +8,9 @@ touches:
 lane: none
 gate: test -s plans/edition-review-followup/records/close.md && grep -Eq '^open-blockers:[ ]0$' plans/edition-review-followup/records/close.md && python3 plans/edition-review-followup/check_transcript.py && sha256sum -c plans/edition-review-followup/records/artifacts.sha256 && python3 scripts/check_context.py && python3 scripts/secret_guard.py --tracked && git diff --check
 agent: codex
-claimed_by: ""
-claimed_at: ""
-evidence: "2026-12-03: The exact gate passed on the repaired tree with the second build. All six root hashes and the transcript match. See records/close.md."
+claimed_by: codex cli-default
+claimed_at: "2026-12-03T13:29:15Z"
+evidence: gate passed 2026-12-03 (driver-verified)
 ---
 
 # Independently check review coverage, publications and case-study claims
