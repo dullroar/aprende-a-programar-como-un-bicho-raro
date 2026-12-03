@@ -25,7 +25,7 @@ Cuando termines, deberías poder:
 
 | Término | Significado aquí |
 | --- | --- |
-| Retrollamada | Una función que entregas a otra parte para que se llame más tarde o desde otro lugar. |
+| Retrollamada | Una función que le pasas a otro código para que la llame cuando corresponda. Quien la llama decide cuándo y cuántas veces. |
 | Evento | Un aviso de que algo ocurrió. |
 | Emisor | Un objeto que llama a los oyentes de eventos (*listener*) registrados para un evento. |
 | Turno | Una pasada del bucle de eventos. El trabajo puesto en cola con `setImmediate` se ejecuta en un turno posterior. |

@@ -79,7 +79,7 @@ msgstr "⟦SEP_0001⟧ Término ⟦SEP_0002⟧ Significado aquí ⟦SEP_0003⟧"
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:28
 msgctxt "s-677ef956dae7-0011"
 msgid "⟦SEP_0001⟧ Callback ⟦SEP_0002⟧ A function you hand to someone else, to be called later or from elsewhere. ⟦SEP_0003⟧"
-msgstr "⟦SEP_0001⟧ Retrollamada ⟦SEP_0002⟧ Una función que entregas a otra parte para que se llame más tarde o desde otro lugar. ⟦SEP_0003⟧"
+msgstr "⟦SEP_0001⟧ Retrollamada ⟦SEP_0002⟧ Una función que le pasas a otro código para que la llame cuando corresponda. Quien la llama decide cuándo y cuántas veces. ⟦SEP_0003⟧"
 
 #: lessons/study-guides/concepts/events-callbacks-and-reactive-control.md:29
 msgctxt "s-510beaf63333-0012"

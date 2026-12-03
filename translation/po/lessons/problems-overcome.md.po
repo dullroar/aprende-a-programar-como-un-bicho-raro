@@ -160,7 +160,7 @@ msgstr "⟦SEP_0003⟧ ⟦CODE_0001⟧ ⟦SEP_0004⟧ Ex tampoco tiene aritméti
 #: lessons/problems-overcome.md:41
 msgctxt "s-0a18184074b5-0030"
 msgid "⟦SEP_0002⟧ ⟦CODE_0001⟧ ⟦SEP_0003⟧ A command that tar runs for each checkpoint has no memory between calls ⟦SEP_0004⟧ One SQLite row holds the registers, and one transaction is one transition ⟦SEP_0005⟧ Persist the machine's state outside the callback ⟦SEP_0006⟧"
-msgstr "⟦SEP_0002⟧ ⟦CODE_0001⟧ ⟦SEP_0003⟧ Un comando que tar ejecuta en cada punto de control no tiene memoria entre llamadas ⟦SEP_0004⟧ Una fila de SQLite guarda los registros y una transacción es una transición ⟦SEP_0005⟧ Guarda el estado de la máquina fuera de la retrollamada (*callback*), que es una función que pasas a otro programa para que la ejecute más tarde ⟦SEP_0006⟧"
+msgstr "⟦SEP_0002⟧ ⟦CODE_0001⟧ ⟦SEP_0003⟧ Un comando que tar ejecuta en cada punto de control no tiene memoria entre llamadas ⟦SEP_0004⟧ Una fila de SQLite guarda los registros y una transacción es una transición ⟦SEP_0005⟧ Guarda el estado de la máquina fuera de la retrollamada (*callback*), que es una función que le pasas a otro código para que la llame cuando corresponda ⟦SEP_0006⟧"
 
 #: lessons/problems-overcome.md:42
 msgctxt "s-f35b69b7c487-0031"

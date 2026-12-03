@@ -118,7 +118,7 @@ Los enlaces llevan a los capítulos del libro, a las guías de estudio y a los e
 | 15 | ¿Cuándo son los datos un programa? Tcl y tar. | Cap. 9, solo las secciones 9.11 y 9.12: [dónde vive el programa](../lessons/informatica/09-casos-de-estudio-comparativos.md#dónde-vive-el-programa-y-qué-hace-que-se-ejecute-el-siguiente-paso) y [ponerlo por escrito](../lessons/informatica/09-casos-de-estudio-comparativos.md#cómo-se-escribe-un-programa-se-vuelve-a-leer-y-se-ejecuta), **[guía de Tcl](../lessons/guias-de-estudio/lenguajes/tcl.md)**, [guía de tar](../lessons/guias-de-estudio/lenguajes/tar.md) | [B12](../lessons/exercises.md#b12-tcl-edita-el-programa-en-la-base-de-datos-verificado), [B16](../lessons/exercises.md#b16-tar-lee-el-programa-y-luego-ejecútalo-verificado) |
 | 16 | ¿Puede un desconocido reproducir tu afirmación? Proyecto final. | **[guía comparativa](../lessons/guias-de-estudio/conceptos/diseno-comparativo-de-maquinas.md)** | [D](../lessons/exercises.md#d-adapta-el-reto-verificado-respuesta-de-referencia-en-awk) o [F1](../lessons/exercises.md#f1-prueba-una-afirmación-de-tu-elección), a elección |
 
-Una clausura (*closure*) es una función que conserva las variables del lugar donde se creó. Una retrollamada (*callback*) es una función que otro componente invoca cuando corresponde, por ejemplo al emitir un evento.
+Una clausura (*closure*) es una función que conserva las variables del lugar donde se creó. Una retrollamada (*callback*) es una función que le pasas a otro código para que la llame cuando corresponda. Quien la llama decide cuándo y cuántas veces.
 
 ## Lenguajes antiguos, problemas reales
 

@@ -15,7 +15,7 @@ msgstr "Retrollamadas"
 #: lessons/cs-source/concepts/callback.md:6
 msgctxt "s-2b1120b091c8-0001"
 msgid "A **callback** is code that you give to someone else, to be called later. The caller decides when, and you decide what. It exists because a library or an engine often knows *when* something happens (a record was written, a match reached a point, a timer expired) and cannot know *what* you want to do about it. Callbacks are how a tool lets you in."
-msgstr "Una **retrollamada** (*callback*) es código que entregas a otro componente para que lo llame después. Quien llama decide cuándo y tú decides qué hacer. Existe porque una biblioteca o un motor suele saber *cuándo* pasa algo (se escribió un registro, una coincidencia llegó a un punto o venció un temporizador). Ese componente no puede saber *qué* quieres hacer al respecto. Las retrollamadas son la puerta que te abre la herramienta."
+msgstr "Una **retrollamada** (*callback*) es una función que le pasas a otro código para que la llame cuando corresponda. Quien la llama decide cuándo y cuántas veces; tú decides qué hacer. El nombre inglés junta *call* (llamar) y *back* (de vuelta). Tú entregas la función y el otro código te la llama de vuelta, enseguida o más tarde, una vez o muchas. Existe porque una biblioteca o un motor suele saber *cuándo* pasa algo (se escribió un registro, una coincidencia llegó a un punto o venció un temporizador). Ese componente no puede saber *qué* quieres hacer al respecto. Las retrollamadas son la puerta que te abre la herramienta."
 
 #: lessons/cs-source/concepts/callback.md:8
 msgctxt "s-f6b37ac39e46-0002"

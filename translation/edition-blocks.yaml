@@ -78,7 +78,7 @@
 - id: course-plan-definitions
   file: docs/curriculum.md
   after: s-81a51588d581-0078
-  text: "Una clausura (*closure*) es una función que conserva las variables del lugar donde se creó. Una retrollamada (*callback*) es una función que otro componente invoca cuando corresponde, por ejemplo al emitir un evento."
+  text: "Una clausura (*closure*) es una función que conserva las variables del lugar donde se creó. Una retrollamada (*callback*) es una función que le pasas a otro código para que la llame cuando corresponda. Quien la llama decide cuándo y cuántas veces."
   decision: c15-course-plan
   reason: The two definitions leave the table cells of weeks 9 and 10 and stand in one sentence under the table.
 # The paragraph that points to the other edition (decision D1 of plan bow-es). The English source prints a Spanish paragraph
