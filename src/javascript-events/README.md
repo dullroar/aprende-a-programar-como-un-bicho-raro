@@ -26,7 +26,9 @@ La [entrada convencional](../javascript/README.md) es una sentencia `for` con cu
 program(realWorld()).emit('start');
 ```
 
-Todo lo demás es un oyente de eventos (*listener*): una función pequeña que Node llama cuando llega un evento. El oyente de eventos `start` abre la base de datos. El oyente de eventos `generate` crea una tarjeta. El oyente de eventos `card-created` la guarda. Y así sigue hasta que el oyente de eventos `finished` cierra el programa. El programa es el conjunto de oyentes de eventos y el bucle es la forma en que los eventos se encadenan.
+Todo lo demás es un oyente de eventos (*listener*): una función pequeña que Node llama cuando llega un evento. El oyente `start` abre la base de datos. El oyente `generate` crea una tarjeta. El oyente `card-created` la guarda. Y así sigue hasta que el oyente `finished` cierra el programa. El programa es el conjunto de oyentes y el bucle es la forma en que los eventos se encadenan.
+
+**Nota sobre la salida de abajo.** El programa imprime los nombres de categoría ya localizados (`Reuniones`, `Programación`, `Depuración`), pero deja en inglés las líneas de estado (`DEMO ONLY`, `committed`, `Total simulated hours` y `Saved locally`). Es la salida real del programa: esta edición no la traduce.
 
 ```text
 $ node timecards.mjs
@@ -48,9 +50,9 @@ Necesitas **Node.js 24 o posterior**: ya incluye `node:sqlite`. `node:events` ta
 
 ```bash
 cd src/javascript-events
-node timecards.mjs                       # run the demo (SEED=42 replays one exact run)
-node --test check.mjs                    # the event lab: 14 tests that prove what this page says
-./check.sh                               # everything below (needs sqlite3 and GNU date, and `script` for the terminal tests)
+node timecards.mjs                       # ejecuta la demostración (SEED=42 repite una ejecución exacta)
+node --test check.mjs                    # el laboratorio de eventos: 14 pruebas que demuestran lo que dice esta página
+./check.sh                               # todo lo de abajo (necesita sqlite3, GNU date y `script` para las pruebas de terminal)
 ```
 
 Los registros van a `$XDG_DATA_HOME/JavaScriptEvents/demo-timecards.db` (por defecto, `~/.local/share/JavaScriptEvents/`).
@@ -60,8 +62,8 @@ Los registros van a `$XDG_DATA_HOME/JavaScriptEvents/demo-timecards.db` (por def
 Requisito previo: Docker, configurado una sola vez como se describe en [`SANDBOX-SETUP.md`](../../SANDBOX-SETUP.md#docker).
 
 ```bash
-sandbox/container/run-image.sh src/javascript-events          # the plain, CI-style output
-sandbox/container/run-image.sh --tty src/javascript-events    # with a terminal: watch the DEMO ONLY line pulse
+sandbox/container/run-image.sh src/javascript-events          # la salida simple, al estilo de CI
+sandbox/container/run-image.sh --tty src/javascript-events    # con un terminal: mira cómo palpita la línea DEMO ONLY
 ```
 
 Compila el [`Dockerfile`](Dockerfile) de esta carpeta y ejecuta el resultado sin red, con un sistema de archivos de solo lectura y el usuario `nobody`.
@@ -93,7 +95,7 @@ sequenceDiagram
     end
 ```
 
-**Qué muestra:** dos tipos de flecha. Un `emit` es una llamada: el oyente de eventos se ejecuta *dentro* de ella, encima del llamador, y `emit` solo regresa cuando el oyente de eventos termina. Las flechas `setImmediate` son solicitudes: el siguiente `generate` espera en la cola del bucle de eventos hasta que la pila quede vacía. Cada tarjeta es un turno del bucle y cuatro emisiones se anidan dentro de ese turno. Una excepción lanzada en cualquier oyente de eventos emite `failed`, que revierte, informa una sola vez y elimina todos los oyentes de eventos.
+**Qué muestra:** dos tipos de flecha. Un `emit` es una llamada: el oyente se ejecuta *dentro* de ella, encima del llamador, y `emit` solo regresa cuando el oyente termina. Las flechas `setImmediate` son solicitudes: el siguiente `generate` espera en la cola del bucle de eventos hasta que la pila quede vacía. Cada tarjeta es un turno del bucle y cuatro emisiones se anidan dentro de ese turno. Una excepción lanzada en cualquier oyente emite `failed`, que revierte, informa una sola vez y elimina todos los oyentes.
 
 **Por qué importa este mecanismo:** el programa no tiene sentencias de bucle ni recursión. El ciclo es "total-updated le pide al bucle de eventos otro generate". Sin ese límite, los mismos eventos se anidarían un nivel más por cada tarjeta. La escritura en la base de datos termina dentro de `card-created`, antes de que el total cambie en `card-saved`.
 
@@ -142,7 +144,7 @@ El `>` es "llamadas, dentro". Un turno es todo lo que ocurre entre dos regresos 
 
 ### Cuando un oyente de eventos lanza una excepción
 
-Un oyente de eventos que lanza una excepción la envía *hacia arriba*, a través de `emit()`, hasta quien lo llamó. Aquí sería una retrollamada (*callback*): una función que se entrega a otro código para que la invoque después. Nadie la espera, así que la excepción terminaría el proceso. Por eso cada oyente de eventos va envuelto: el envoltorio captura la excepción y emite `failed`. El oyente de eventos de `failed` revierte la transacción, cierra la base de datos, detiene el temporizador, imprime **un** mensaje y elimina **todos** los oyentes de eventos, incluido él mismo. Un segundo fallo no encuentra a nadie a quien avisar, así que un fallo se informa exactamente una vez.
+Un oyente de eventos que lanza una excepción la envía *hacia arriba*, a través de `emit()`, hasta quien lo llamó. Aquí sería una retrollamada (*callback*): una función que se entrega a otro código, que decide cuándo la llama. Nadie la espera, así que la excepción terminaría el proceso. Por eso cada oyente de eventos va envuelto: el envoltorio captura la excepción y emite `failed`. El oyente de eventos de `failed` revierte la transacción, cierra la base de datos, detiene el temporizador, imprime **un** mensaje y elimina **todos** los oyentes de eventos, incluido él mismo. Un segundo fallo no encuentra a nadie a quien avisar, así que un fallo se informa exactamente una vez.
 
 Node trata el nombre de evento `error` de forma especial: `emit('error', e)` sin ningún oyente de eventos *lanza* `e`. Este programa registra un oyente de eventos que convierte un `error` suelto en `failed`, así que solo tiene una forma de fallar. Después de que el programa elimina todos los oyentes de eventos, un `error` que nadie escucha lanza de nuevo, y el laboratorio también lo comprueba.
 
@@ -192,7 +194,7 @@ Un `EventEmitter` sirve para un programa que *reacciona*: un servidor oye una pe
 
 - **Cuando una llamada a función simple dice lo mismo.** `card-created` tiene exactamente un oyente de eventos, y siempre es el mismo. Reemplaza el evento por una llamada y el programa queda más corto y un depurador puede recorrerlo paso a paso. Un evento se justifica cuando *más de una* parte puede tener interés, o cuando el emisor no debe saber quién escucha.
 - **Cuando necesitas que el orden sea evidente.** El orden del trabajo vive en los nombres de los eventos y en el orden en que se registraron los oyentes de eventos. Un lector debe buscar cada `emit` para saber qué sigue a qué.
-- **Cuando los errores importan.** Un error lanzado en un oyente de eventos llega a quien llama a `emit()`. Ese llamador puede ser una retrollamada (*callback*, una función que pasas a otro código para que la llame después) que nadie espera. Para evitarlo, este programa necesita un envoltorio alrededor de cada oyente de eventos.
+- **Cuando los errores importan.** Un error lanzado en un oyente de eventos llega a quien llama a `emit()`. Ese llamador puede ser una retrollamada (*callback*, una función que pasas a otro código, que decide cuándo la llama) que nadie espera. Para evitarlo, este programa necesita un envoltorio alrededor de cada oyente de eventos.
 - **Cuando el productor es más rápido que el consumidor.** Los eventos no tienen contrapresión: un emisor sigue emitiendo. Este programa es seguro porque cada tarjeta espera a la anterior. Una fuente de eventos real necesita una cola con límite o un *stream*.
 - **Cuando los oyentes de eventos pueden agregar o quitar oyentes de eventos.** Los oyentes de eventos que cambian quién escucha, en medio de un `emit`, hacen que el orden sea difícil de predecir. Este programa quita sus oyentes de eventos solo al final de todo.
 

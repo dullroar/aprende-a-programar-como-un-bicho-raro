@@ -59,6 +59,7 @@ jobs:
           python lessons/book/test_repo_identity.py
           python lessons/book/test_outline.py
           python lessons/book/test_chapter_references.py
+          python lessons/book/test_diagrams.py
 
       - name: Run the full Mermaid render gate
         run: python lessons/book/build.py --check-diagrams

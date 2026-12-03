@@ -24,8 +24,8 @@ Necesitas Perl 5 y la herramienta de línea de comandos `sqlite3` (`sudo apt ins
 
 ```bash
 cd src/regex-perl
-perl timecards.pl          # run the demo
-./check.sh                 # 25 runs, asserts the rules below
+perl timecards.pl          # ejecuta la demostración
+./check.sh                 # 25 ejecuciones; verifica las reglas de abajo
 ```
 
 Los registros van a `$XDG_DATA_HOME/RegexPerl/demo-timecards.db` (valor predeterminado: `~/.local/share/RegexPerl/`). Elimina ese directorio para empezar de nuevo. Una ejecución se ve así, seguida de un pulso de tres segundos en una terminal real:

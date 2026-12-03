@@ -50,9 +50,9 @@ Necesitas **Node.js 24 o más reciente**: incluye `node:sqlite` y los métodos a
 
 ```bash
 cd src/javascript-weird
-node timecards.mjs                       # run the demo (SEED=42 replays one exact run)
-node --expose-gc --test check.mjs        # the closure lab: 12 tests that prove what this page says
-./check.sh                               # everything below (needs sqlite3 and GNU date, and `script` for the terminal tests)
+node timecards.mjs                       # ejecuta la demostración (SEED=42 repite una ejecución exacta)
+node --expose-gc --test check.mjs        # el laboratorio de clausuras: 12 pruebas que demuestran lo que dice esta página
+./check.sh                               # todo lo de abajo (necesita sqlite3, GNU date y `script` para las pruebas de terminal)
 ```
 
 Los registros van a `$XDG_DATA_HOME/JavaScriptWeird/demo-timecards.db` (por defecto `~/.local/share/JavaScriptWeird/`).
@@ -62,8 +62,8 @@ Los registros van a `$XDG_DATA_HOME/JavaScriptWeird/demo-timecards.db` (por defe
 Requisito previo: Docker, configurado una sola vez como se describe en [`SANDBOX-SETUP.md`](../../SANDBOX-SETUP.md#docker).
 
 ```bash
-sandbox/container/run-image.sh src/javascript-weird          # the plain, CI-style output
-sandbox/container/run-image.sh --tty src/javascript-weird    # with a terminal: watch the DEMO ONLY line pulse
+sandbox/container/run-image.sh src/javascript-weird          # la salida simple, al estilo de CI
+sandbox/container/run-image.sh --tty src/javascript-weird    # con un terminal: mira cómo palpita la línea DEMO ONLY
 ```
 
 Compila el [`Dockerfile`](Dockerfile) de esta carpeta y ejecuta el resultado sin red, con un sistema de archivos de solo lectura y con el usuario `nobody`.

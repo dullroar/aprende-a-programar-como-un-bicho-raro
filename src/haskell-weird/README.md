@@ -29,7 +29,7 @@ Necesitas GHC (`runghc`) y `sqlite3`. Solo se usan paquetes que vienen con GHC.
 ```bash
 cd src/haskell-weird
 runghc timecards.hs
-./check.sh                  # set RUNGHC=/path/to/runghc if it is not on your PATH
+./check.sh                  # define RUNGHC=/ruta/a/runghc si no está en tu PATH
 ```
 
 Los registros se escriben en `$XDG_DATA_HOME/HaskellWeird/demo-timecards.db` (valor por defecto: `~/.local/share/HaskellWeird/`). Una ejecución tiene este aspecto:

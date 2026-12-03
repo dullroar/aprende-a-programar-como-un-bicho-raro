@@ -36,10 +36,10 @@ Necesitas **GNU ed** (se probó la versión 1.20.1), un intérprete de comandos 
 
 ```bash
 cd src/ed-weird
-sh timecards.sh                          # run the demo
-DICE="7 3 9 0 5" sh timecards.sh         # force the five dice (digits 0-9; the hours are 10 plus the digit)
-printf '7\n3\n9\n0\n5\n' > /tmp/dice.txt; ed -s /tmp/dice.txt < timecards.ed    # run only the ed program
-./check.sh                               # every rule below
+sh timecards.sh                          # ejecuta la demostración
+DICE="7 3 9 0 5" sh timecards.sh         # fuerza los cinco dados (dígitos 0-9; las horas son 10 más el dígito)
+printf '7\n3\n9\n0\n5\n' > /tmp/dice.txt; ed -s /tmp/dice.txt < timecards.ed    # ejecuta solo el programa ed
+./check.sh                               # cada regla de abajo
 ```
 
 Los registros van a `$XDG_DATA_HOME/EdWeird/demo-timecards.db` (por defecto, `~/.local/share/EdWeird/`).

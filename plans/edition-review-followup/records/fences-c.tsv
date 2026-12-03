@@ -1,0 +1,10 @@
+src/forth/README.md	already-Spanish	Run fence line 30 comment is already Spanish (batch B mapping). The output note at line 40 stays literal; the program prints it.
+src/haskell-weird/README.md	changed	Run fence line 32 comment (RUNGHC path) is now Spanish. The output notes at lines 43-44 stay literal; timecards.hs prints them.
+src/haskell/README.md	changed	Run fence line 31 comment (RUNGHC path) is now Spanish. The output notes at lines 42-43 stay literal; timecards.hs prints them.
+src/javascript-events/README.md	changed	Run fence lines 51-53 and container fence lines 63-64 comments are now Spanish, including "# run the demo" and "# the plain, CI-style output". The transcript at lines 32-40 stays literal; step 07 owns it.
+src/javascript-weird/README.md	changed	Run fence lines 53-55 and container fence lines 65-66 comments are now Spanish. The output note at line 39 stays literal.
+src/javascript/README.md	changed	Run fence lines 44-47 and container fence lines 58-59 comments are now Spanish; line 48 was already Spanish. The output note at line 30 stays literal.
+src/lisp-weird/README.md	changed	Run fence line 32 comment (SBCL path) is now Spanish. The output note at line 42 stays literal.
+src/lisp/README.md	changed	Run fence lines 30-32 comments are now Spanish. The output notes at lines 42-43 stay literal; timecards.lisp prints them.
+src/m4/README.md	changed	Run fence lines 30-31 comments are now Spanish. The output notes at lines 41-42 stay literal; timecards.m4 prints them.
+src/make-gnu/README.md	changed	Line 129 comment of the make targets fence is now Spanish; the other target comments were already Spanish. The output notes at lines 31-32 stay literal; the Makefile prints them. Mapping also regenerated src/regex-dotnet, src/regex-perl, src/regex-sed and src/tar-gnu-weird (same comment keys).

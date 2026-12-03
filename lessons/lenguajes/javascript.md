@@ -206,7 +206,7 @@ sequenceDiagram
     end
 ```
 
-**Qué muestra:** dos tipos de flecha. Un `emit` es una llamada: el oyente de eventos se ejecuta *dentro* de ella, encima del llamador, y `emit` solo regresa cuando el oyente de eventos termina. Las flechas `setImmediate` son solicitudes: el siguiente `generate` espera en la cola del bucle de eventos hasta que la pila quede vacía. Cada tarjeta es un turno del bucle y cuatro emisiones se anidan dentro de ese turno. Una excepción lanzada en cualquier oyente de eventos emite `failed`, que revierte, informa una sola vez y elimina todos los oyentes de eventos.
+**Qué muestra:** dos tipos de flecha. Un `emit` es una llamada: el oyente se ejecuta *dentro* de ella, encima del llamador, y `emit` solo regresa cuando el oyente termina. Las flechas `setImmediate` son solicitudes: el siguiente `generate` espera en la cola del bucle de eventos hasta que la pila quede vacía. Cada tarjeta es un turno del bucle y cuatro emisiones se anidan dentro de ese turno. Una excepción lanzada en cualquier oyente emite `failed`, que revierte, informa una sola vez y elimina todos los oyentes.
 
 **Por qué importa este mecanismo:** el programa no tiene sentencias de bucle ni recursión. El ciclo es "total-updated le pide al bucle de eventos otro generate". Sin ese límite, los mismos eventos se anidarían un nivel más por cada tarjeta. La escritura en la base de datos termina dentro de `card-created`, antes de que el total cambie en `card-saved`.
 

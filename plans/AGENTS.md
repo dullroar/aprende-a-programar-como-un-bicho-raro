@@ -19,6 +19,8 @@ Read the list. Open only the plans whose "Read me when" line matches your task.
 
 <!-- BEGIN GENERATED INDEX -->
 
+* [edition-review-followup/plan.md](./edition-review-followup/plan.md)
+  Read me when: you act on the December v6 review of Spanish terminology, README comments, JavaScript Events, native review, branch naming and the production case study.
 * [for-each-plan/plan.md](./for-each-plan/plan.md)
   Read me when: you want to see the format of a plan. (Template only. Copy this folder to start a plan.)
 * [v4-es-2/plan.md](./v4-es-2/plan.md)

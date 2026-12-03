@@ -27,7 +27,7 @@ Necesitas GNU APL (`apl`, compilado desde [gnu.org/software/apl](https://www.gnu
 ```bash
 cd src/apl
 apl --script -f timecards.apl
-./check.sh                  # set APL=/path/to/apl if it is not on your PATH
+./check.sh                  # define APL=/ruta/a/apl si no está en tu PATH
 ```
 
 Los registros van a `$XDG_DATA_HOME/Apl/demo-timecards.db` (por defecto `~/.local/share/Apl/`). Una ejecución se ve así:

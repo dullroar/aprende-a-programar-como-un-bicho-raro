@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url';
 //   start --(setImmediate)--> generate --> card-created --> card-saved --> total-updated --+--> finished
 //                                 ^                                                        |
 //                                 +-------------------(setImmediate)----------------------+
-//   Any listener that throws --> failed
+//   Cualquier oyente que lance un error --> failed
 //
 // Dos clases de flechas. Las flechas normales son emit(): Node llama a todos los oyentes de ese evento, en el orden en que se
 // registraron, ANTES de que emit() devuelva el control. La pila de llamadas crece unos cuantos marcos y vuelve a deshacerse. Las flechas de setImmediate
@@ -50,7 +50,7 @@ export const realWorld = () => {
   const now = process.env.NOW ? new Date(`${process.env.NOW}T12:00:00Z`) : new Date();
   return {
     seed, limit: LIMIT, user: userInfo().username, week: isoWeek(now),
-    rng: (r => () => (r = r * 48271 % 2147483647))(seed),           // Park-Miller: SEED=42 replays a run
+    rng: (r => () => (r = r * 48271 % 2147483647))(seed),           // Park-Miller: SEED=42 repite una ejecución
     schedule: setImmediate,
     open: () => {
       const dir = join(process.env.XDG_DATA_HOME ?? join(homedir(), '.local', 'share'), 'JavaScriptEvents');
@@ -75,8 +75,8 @@ export const program = world => {
   const on = (name, listener) => events.on(name, (...args) => {
     try { listener(...args); } catch (e) { events.emit('failed', e); }
   });
-  const attempt = undo => { try { undo(); } catch { /* it is already broken: say nothing more */ } };
-  const later = name => schedule(() => events.emit(name));       // the one place where a step waits for a new turn
+  const attempt = undo => { try { undo(); } catch { /* ya está roto: no digas nada más */ } };
+  const later = name => schedule(() => events.emit(name));       // el único lugar donde un paso espera a un turno nuevo
 
   // 1. start: abre la base de datos y empieza la transacción, y luego pide la primera tarjeta EN UN TURNO POSTERIOR.
   on('start', () => {

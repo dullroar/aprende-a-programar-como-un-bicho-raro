@@ -35,7 +35,7 @@ dotnet run
 Aparece una ventana pequeña con estilo de terminal, palpita tres veces y se cierra sola; después, el proceso termina por su cuenta. Los registros se guardan en `%LOCALAPPDATA%\LinqChallenge1\timecards.db`; elimina ese archivo para empezar de cero. Las filas de cada ejecución se etiquetan con un `RunId` nuevo, así que el informe de la ventana siempre muestra solo las 40.0h de esa ejecución. El archivo conserva el historial de todas las ejecuciones, como las demás entradas de este repositorio.
 
 ```powershell
-.\check.ps1    # build, structural check, one end-to-end run against a throwaway DB
+.\check.ps1    # compila, comprobación estructural, una ejecución completa contra una base de datos desechable
 ```
 
 ## Ejecútalo en Windows Sandbox

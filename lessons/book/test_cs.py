@@ -91,7 +91,7 @@ class TestRepositoryAsItIs(Base):
             self.assertIn(f"src/{d}/README.md", files["cs/09-comparative-case-studies.md"], d)
             with open(os.path.join(cs.LESSONS, cs.P("languages"), "README.md"), encoding="utf-8") as f:
                 self.assertIn(f"`{d}`", f.read(), f"{d} is missing from the By language page")
-            self.assertIn(f"src/{d}/README.md", cs.generate_blocks(cs.Model(), "patterns.md"), f"{d} is missing from the By solution patterns page")
+            self.assertIn(f"src/{d}/README.md", cs.generate_blocks(cs.Model(), "patterns.md"), f"{d} is missing from the By solution pattern page")
 
     def test_teaches_line_matches_the_frontmatter_for_every_entry(self):
         m = cs.Model()

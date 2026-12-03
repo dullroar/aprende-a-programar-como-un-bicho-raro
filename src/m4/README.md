@@ -27,8 +27,8 @@ Necesitas GNU m4 (probado con 1.4.19) y `sqlite3`. El intérprete de comandos es
 ```bash
 cd src/m4
 m4 timecards.m4
-m4 -Dtc_seed=12345 -Dtc_week=2026-W01 timecards.m4    # a pinned, reproducible run
-./check.sh                                              # set M4=/path/to/m4 if it is not on your PATH
+m4 -Dtc_seed=12345 -Dtc_week=2026-W01 timecards.m4    # una ejecución fija y reproducible
+./check.sh                                              # define M4=/ruta/a/m4 si no está en tu PATH
 ```
 
 Los registros van a `$XDG_DATA_HOME/M4/demo-timecards.db` (por defecto `~/.local/share/M4/`). Una ejecución se ve así:

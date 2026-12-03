@@ -36,11 +36,11 @@ Necesitas **GNU find** (se probó la versión 4.9; hasta donde sabemos, el find 
 
 ```bash
 cd src/find-gnu
-./timecards.sh                      # run the demo
-FIND_O=0 ./timecards.sh             # pick the optimizer level, -O0 to -O3 (default 3)
-FIND_D=rates ./timecards.sh         # also print find's own profile of the program (stderr)
-./check.sh                          # random runs at every -O level, forced dice, the rules below
-python3 build-line.py               # print the find line (check.sh compares it with timecards.sh)
+./timecards.sh                      # ejecuta la demostración
+FIND_O=0 ./timecards.sh             # elige el nivel del optimizador, de -O0 a -O3 (por defecto, 3)
+FIND_D=rates ./timecards.sh         # imprime también el perfil que find hace del programa (stderr)
+./check.sh                          # ejecuciones aleatorias en cada nivel -O, dados forzados, las reglas de abajo
+python3 build-line.py               # imprime la línea de find (check.sh la compara con timecards.sh)
 ```
 
 Los registros van a `$XDG_DATA_HOME/FindGnu/demo-timecards.db` (por defecto, `~/.local/share/FindGnu/`).

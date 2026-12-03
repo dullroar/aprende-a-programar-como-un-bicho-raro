@@ -24,8 +24,8 @@ Necesitas el SDK de .NET 10 (multiplataforma; nada de esto es específico de Win
 
 ```bash
 cd src/regex-dotnet
-dotnet run -c Release       # run the demo
-./check.sh                  # 25 runs, asserts the rules below
+dotnet run -c Release       # ejecuta la demostración
+./check.sh                  # 25 ejecuciones; verifica las reglas de abajo
 ```
 
 Los registros se añaden a `$XDG_DATA_HOME/RegexDotnet/demo-timecards.tsv` (por defecto `~/.local/share/RegexDotnet/`). Elimina ese directorio para empezar de nuevo. Una ejecución se ve así:
