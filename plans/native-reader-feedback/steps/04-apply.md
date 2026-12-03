@@ -1,11 +1,7 @@
 ---
 id: 04-apply
 status: pending
-<<<<<<< HEAD
 depends_on: [03-decide, 04a-term-rule]
-=======
-depends_on: [03-decide]
->>>>>>> origin/loop/es-v4
 touches:
   - docs/**
   - lessons/**

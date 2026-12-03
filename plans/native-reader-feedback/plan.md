@@ -40,22 +40,16 @@ The summary gives three tasks (G1, G2, G3).
 | --- | --- | --- | --- |
 | [01-intake](steps/01-intake.md) | Operator, then editor | Recover the six-type PDF notes and map them to the source. | Marked PDFs for final intake |
 | [02-pilot](steps/02-pilot.md) | Editor | Draft side-by-side examples for term choice, first-use teaching and rhythm. | The reader's summary |
-<<<<<<< HEAD
 | [03a-term-rule](steps/03a-term-rule.md) | Owner | Decide the callback rule for code-facing text (done: English first, D3b). | 02 |
 | [04a-term-rule](steps/04a-term-rule.md) | Editor | Apply D3b, fix the callback definition, update glossary, style guides and checks. | 03a |
-=======
->>>>>>> origin/loop/es-v4
 | [03-decide](steps/03-decide.md) | Owner | Decide the term rule and dispose of the notes. | 01, 02 |
 | [04-apply](steps/04-apply.md) | Editor | Apply the approved changes in the source and regenerate derived text. | 03 |
 | [05-verify](steps/05-verify.md) | Editor and owner | Rebuild, check the changed passages and record the native reread. | 04 |
 
 ## Parallelism
 
-<<<<<<< HEAD
 Steps 03a and 04a do not wait for the marked PDFs. Step 04 starts after 04a, so that the note edits use the new rule.
 
-=======
->>>>>>> origin/loop/es-v4
 Steps 01 and 02 have separate records. They can run at the same time. Apply approved edits in sequence because several notes can point to the same PO entry.
 
 ## Risks
