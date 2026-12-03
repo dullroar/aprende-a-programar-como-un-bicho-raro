@@ -165,7 +165,7 @@ sequenceDiagram
 
 **Qué muestra:** el programa es una máquina de estados en una fila de SQLite y el punto de control de tar es su reloj. Cada pulso es una transacción. tar no se detiene cuando termina la máquina. Sigue dando pulsos y los pulsos extra solo cuentan como inactivos.
 
-**Por qué importa este mecanismo:** la disposición de un archivo funciona como fuente de eventos. El tamaño del archivo fija el número de pulsos. Si la disposición es demasiado corta, la máquina se atasca a mitad de una tarjeta. Los pulsos son llamadas a un *callback* (retrollamada): una función que le pasas a otro código para que la llame cuando corresponda. Aquí la llama tar. El programa no espera esos eventos.
+**Por qué importa este mecanismo:** la disposición de un archivo funciona como fuente de eventos. El tamaño del archivo fija el número de pulsos. Si la disposición es demasiado corta, la máquina se atasca a mitad de una tarjeta. Los pulsos son llamadas a un *callback* (retrollamada): una función que le pasas a otro código para que la llame cuando corresponda. Aquí ese otro código es tar. El programa no espera esos eventos.
 <!-- END GENERATED program-flow:languages/tar.md -->
 
 ## La informática detrás de esta página

@@ -169,7 +169,7 @@ msgstr "**Qué muestra:** el programa es una máquina de estados en una fila de 
 #: src/tar-gnu-weird/README.md:85
 msgctxt "s-410c77e6c11f-0031"
 msgid "**Why this mechanism matters:** this is an event source made from a file's layout. The number of ticks is set by the archive size, so a layout that is too short stalls the machine in the middle of a card. The ticks are callbacks that tar runs for the program. They are not events that the program waits for."
-msgstr "**Por qué importa este mecanismo:** la disposición de un archivo funciona como fuente de eventos. El tamaño del archivo fija el número de pulsos. Si la disposición es demasiado corta, la máquina se atasca a mitad de una tarjeta. Los pulsos son llamadas a un *callback* (retrollamada): una función que le pasas a otro código para que la llame cuando corresponda. Aquí la llama tar. El programa no espera esos eventos."
+msgstr "**Por qué importa este mecanismo:** la disposición de un archivo funciona como fuente de eventos. El tamaño del archivo fija el número de pulsos. Si la disposición es demasiado corta, la máquina se atasca a mitad de una tarjeta. Los pulsos son llamadas a un *callback* (retrollamada): una función que le pasas a otro código para que la llame cuando corresponda. Aquí ese otro código es tar. El programa no espera esos eventos."
 
 #: src/tar-gnu-weird/README.md:87
 msgctxt "s-7f97d965b4c0-0032"

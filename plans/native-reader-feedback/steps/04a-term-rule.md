@@ -1,6 +1,6 @@
 ---
 id: 04a-term-rule
-status: in_progress
+status: done
 depends_on: [03a-term-rule]
 touches:
   - src/*/README.md
@@ -21,7 +21,7 @@ lane: none
 gate: test -s plans/native-reader-feedback/records/04a-term-rule.md && python3 -I tools/edition_checks.py && python3 -I tools/test_edition_checks.py && python3 -I tools/test_invariants.py && python3 -I tools/test_glossary_check.py && python3 -I tools/verify.py --fast --since 9e29d9ee && python3 -I tools/lock_code.py --verify && python3 scripts/secret_guard.py --tracked && git diff --check
 claimed_by: ""
 claimed_at: ""
-evidence: ""
+evidence: "2026-12-03: the exact gate command of this file (PATH with the repository .venv/bin; node_modules of the main checkout linked at lessons/book/diagrams/node_modules) exited 0: edition checks E01-E21, test_edition_checks, test_invariants, test_glossary_check, verify --fast --since 9e29d9ee including I23, lock_code --verify, secret_guard --tracked, git diff --check."
 ---
 
 # Apply the callback rule D3b and fix the callback definition
@@ -51,4 +51,4 @@ Set `status: done`. Fill `evidence` with the gate command, the result and the da
 
 ## Resume notes
 
-All edits, tools, fixtures and the record are committed. Only the gate is open: `tools/verify.py --fast` reports I23 (Mermaid CLI missing in this worktree) and nothing else. Run the gate where `npm ci` was done in `lessons/book/diagrams`, then set `status: done` with evidence. Details: `records/04a-term-rule.md`, section Resume notes.
+(none: step done)

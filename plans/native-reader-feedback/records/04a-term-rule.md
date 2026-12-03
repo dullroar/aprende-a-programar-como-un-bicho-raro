@@ -4,7 +4,7 @@ Date: 2026-12-03. Editor: Claude. Rule source: `records/03a-term-rule.md` (appro
 
 ## Result
 
-All content, rule and tool changes are done and committed. The step gate cannot pass in this worktree, because the Mermaid CLI is missing here (see "Gate"). The status stays `in_progress`.
+All content, rule and tool changes are done and committed. The gate passes (see "Final gate"). The first run in this worktree failed only on I23, because the Mermaid CLI was missing here.
 
 ## Rule files
 
@@ -94,6 +94,14 @@ Only the first-use gloss "*callback* (retrollamada)" (one per file) and link tex
 
 These tests fail in this worktree for reasons that do not come from this step: `test_negative` and `test_breakage_pilot` (their control run fails on I23; one copy is stale for the phase label), `test_code_inventory` (the `src/RustChallenge1/Cargo.lock` hash differs from the inventory; `lock_code --verify` passes).
 
-## Resume notes
+## Follow-up edits (coordinator, 2026-12-03)
 
-Run the gate in a checkout that has `npm ci` done in `lessons/book/diagrams` and a Chromium. Check these points in the render output: the four diagrams whose label or accDescr now says "callback" (`src/javascript/README.md`, `lessons/lenguajes/javascript.md`, `lessons/guias-de-estudio/lenguajes/javascript.md`), and the label font floor (I23). If the whole gate passes, set `status: done` and fill `evidence` with the command, the result and the date. Ask R1 in the short reread (step 05) whether the code-facing form is easier to follow.
+- `src/tar-gnu-weird/README.md` and its copy in `lessons/lenguajes/tar.md`: "Aquí la llama tar." became "Aquí ese otro código es tar." (the full sentence: "Los pulsos son llamadas a un *callback* (retrollamada): una función que le pasas a otro código para que la llame cuando corresponda. Aquí ese otro código es tar.").
+- The bold lead "**Hilos y *callbacks* (retrollamadas).**" is in the C# guide (`lessons/guias-de-estudio/lenguajes/csharp-linq-xaml-y-adaptaciones.md`), not the tar guide. The gloss stays in the lead. That bullet is the only prose use of the term in the file, so a gloss in running prose would need a new sentence that the English source does not have.
+- The first-use form is plain italics `*callback* (retrollamada)` because of I11 (the owner was informed by the plan manager).
+- The diagram labels were verified by the I23 render in the gate run with `node_modules` linked in.
+- `test_negative` also fails on the unchanged base (pre-existing).
+
+## Final gate
+
+Run with the main checkout's `node_modules` linked at `lessons/book/diagrams/node_modules` (untracked, ignored). Result in `evidence` of the step file.
