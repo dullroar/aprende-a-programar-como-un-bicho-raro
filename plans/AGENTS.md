@@ -23,6 +23,8 @@ Read the list. Open only the plans whose "Read me when" line matches your task.
   Read me when: you act on the December v6 review of Spanish terminology, README comments, JavaScript Events, native review, branch naming and the production case study.
 * [for-each-plan/plan.md](./for-each-plan/plan.md)
   Read me when: you want to see the format of a plan. (Template only. Copy this folder to start a plan.)
+* [native-reader-feedback/plan.md](./native-reader-feedback/plan.md)
+  Read me when: you need to apply the first native reader's feedback from the marked Spanish PDFs.
 * [v4-es-2/plan.md](./v4-es-2/plan.md)
   Read me when: you fix the Spanish edition after the review of 2026-11-30: native voice, one term for one thing, text that agrees with the programs, humor, the upstream credit, a rebuild of the three PDFs, a cold read and the hand-off to a native reader. It replaces v4-es-1b.
 
