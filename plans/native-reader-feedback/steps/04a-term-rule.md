@@ -1,6 +1,6 @@
 ---
 id: 04a-term-rule
-status: pending
+status: in_progress
 depends_on: [03a-term-rule]
 touches:
   - src/*/README.md
@@ -51,4 +51,4 @@ Set `status: done`. Fill `evidence` with the gate command, the result and the da
 
 ## Resume notes
 
-(none)
+All edits, tools, fixtures and the record are committed. Only the gate is open: `tools/verify.py --fast` reports I23 (Mermaid CLI missing in this worktree) and nothing else. Run the gate where `npm ci` was done in `lessons/book/diagrams`, then set `status: done` with evidence. Details: `records/04a-term-rule.md`, section Resume notes.
