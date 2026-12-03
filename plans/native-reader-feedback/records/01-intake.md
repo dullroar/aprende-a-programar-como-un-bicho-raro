@@ -10,15 +10,15 @@ The record of the send (`plans/v4-es-2/records/z01-sent.md`) does not exist in t
 
 The package text in `review/editors/README.md` lists three PDFs with 420, 245 and 12 pages. These page counts equal the second build of the edition review follow-up (`plans/edition-review-followup/records/build.md`). The six files in the repository root at commit `5d9bda9cc7e37bdb09cbe7abdf4337a1dedda097` match `plans/edition-review-followup/records/artifacts.sha256`. I checked this with `sha256sum -c`.
 
-The earlier build of v4-es-2 (step c24) has a 416-page book PDF. R1 may have received it instead. The record cannot say.
+The earlier build of v4-es-2 (step c24) has a 416-page book PDF. R1 did not receive it.
 
 | Document | Pages in the package text | SHA-256 of the follow-up build | Status |
 | --- | ---: | --- | --- |
-| Book PDF | 420 | `fae7ec5c80165f25dde376252dcdfe4585fbd7b168a21ed6aa703eac7b636eb6` | not verified as sent |
-| Study guides PDF | 245 | `ed58ed430340cc77090f20b27f989fff3dedc33cba8eafec6ff1a25ebae73515` | not verified as sent |
-| Course PDF | 12 | `75edc32cd3bc08172065645e195bb397a1c43d4da59a1eac92182c3dad36a513` | not verified as sent |
+| Book PDF | 420 | `fae7ec5c80165f25dde376252dcdfe4585fbd7b168a21ed6aa703eac7b636eb6` | confirmed as sent (owner, 2026-12-03) |
+| Study guides PDF | 245 | `ed58ed430340cc77090f20b27f989fff3dedc33cba8eafec6ff1a25ebae73515` | confirmed as sent (owner, 2026-12-03) |
+| Course PDF | 12 | `75edc32cd3bc08172065645e195bb397a1c43d4da59a1eac92182c3dad36a513` | confirmed as sent (owner, 2026-12-03) |
 
-Candidate build commit: `5d9bda9c` (not verified). The owner must confirm the files and the date of the send. If R1 read another build, the page numbers of the notes refer to that build.
+Build commit: `5d9bda9c`. The owner confirmed on 2026-12-03 that R1 received this build (the 420-page book). Use its page numbers for the notes.
 
 Received file hashes: none. No marked PDF has arrived.
 

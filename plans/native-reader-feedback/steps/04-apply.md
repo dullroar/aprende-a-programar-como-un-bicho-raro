@@ -1,7 +1,7 @@
 ---
 id: 04-apply
 status: pending
-depends_on: [03-decide]
+depends_on: [03-decide, 04a-term-rule]
 touches:
   - docs/**
   - lessons/**
