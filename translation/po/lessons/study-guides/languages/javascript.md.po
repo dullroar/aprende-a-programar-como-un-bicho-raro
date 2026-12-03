@@ -593,7 +593,7 @@ msgstr "⟦SEP_0001⟧ Una clausura mantiene vivas y privadas las variables que 
 #: lessons/study-guides/languages/javascript.md:227
 msgctxt "s-a3159d34d11f-0113"
 msgid "⟦SEP_0002⟧ On the dense hours array, the reducer visits every card on each call ⟦SEP_0003⟧ **guaranteed** ⟦SEP_0004⟧ ⟦CODE_0001⟧ runs the callback for every present element unless evaluation throws. The plain entry calls it during every condition check. The weird entry folds once after collection. ⟦SEP_0005⟧"
-msgstr "⟦SEP_0002⟧ En el arreglo denso de horas, el reductor visita cada tarjeta en cada llamada ⟦SEP_0003⟧ **garantizado** ⟦SEP_0004⟧ ⟦CODE_0001⟧ ejecuta el *callback* (retrollamada) para cada elemento presente, salvo que la evaluación lance una excepción. La entrada simple la llama en cada comprobación de la condición. La entrada rara pliega una sola vez después de reunir las tarjetas. ⟦SEP_0005⟧"
+msgstr "⟦SEP_0002⟧ En el arreglo denso de horas, el reductor visita cada tarjeta en cada llamada ⟦SEP_0003⟧ **garantizado** ⟦SEP_0004⟧ ⟦CODE_0001⟧ ejecuta el *callback* (retrollamada) para cada elemento presente, salvo que la evaluación lance una excepción. La entrada simple lo llama en cada comprobación de la condición. La entrada rara pliega una sola vez después de reunir las tarjetas. ⟦SEP_0005⟧"
 
 #: lessons/study-guides/languages/javascript.md:228
 msgctxt "s-6e5a8b0eeb7f-0114"

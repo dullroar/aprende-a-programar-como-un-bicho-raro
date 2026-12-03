@@ -224,7 +224,7 @@ El paso 4 de B22 es el fallo más instructivo de esta familia. El programa es *c
 | Comportamiento | Etiqueta | Por qué |
 | --- | --- | --- |
 | Una clausura mantiene vivas y privadas las variables que captura | **garantizado** | Semántica del lenguaje. |
-| En el arreglo denso de horas, el reductor visita cada tarjeta en cada llamada | **garantizado** | `Array.prototype.reduce` ejecuta el *callback* (retrollamada) para cada elemento presente, salvo que la evaluación lance una excepción. La entrada simple la llama en cada comprobación de la condición. La entrada rara pliega una sola vez después de reunir las tarjetas. |
+| En el arreglo denso de horas, el reductor visita cada tarjeta en cada llamada | **garantizado** | `Array.prototype.reduce` ejecuta el *callback* (retrollamada) para cada elemento presente, salvo que la evaluación lance una excepción. La entrada simple lo llama en cada comprobación de la condición. La entrada rara pliega una sola vez después de reunir las tarjetas. |
 | `emit()` llama a los oyentes de eventos de forma síncrona, en el orden de registro, antes de regresar | **garantizado** | Comportamiento documentado de Node.js (consulta [`emitter.emit`](https://nodejs.org/api/events.html) (en inglés)). |
 | `emit('error', e)` sin un oyente de eventos de `error` lanza `e` | **garantizado** | Documentado. El programa registra un oyente de eventos de `error` para convertir un error perdido en `failed`. |
 | `setImmediate` ejecuta su *callback* cuando termina el código actual y antes de los temporizadores de una fase posterior | **garantizado** | Planificación documentada de Node.js. |
