@@ -1,6 +1,6 @@
 ---
 id: 14-close
-status: pending
+status: done
 depends_on: [08-case-study, 09-branch, 13-build, 15-repairs]
 touches:
   - "plans/edition-review-followup/records/close.md"
@@ -10,7 +10,7 @@ gate: test -s plans/edition-review-followup/records/close.md && grep -Eq '^open-
 agent: codex
 claimed_by: ""
 claimed_at: ""
-evidence: "2026-12-02: verified all six source repairs at plan commit 0d9c956e. The exact gate exited 1 at the zero-blocker check. The second build is pending."
+evidence: "2026-12-03: The exact gate passed on the repaired tree with the second build. All six root hashes and the transcript match. See records/close.md."
 ---
 
 # Independently check review coverage, publications and case-study claims
@@ -27,6 +27,8 @@ Trace the case study's measurements and failure examples back to source. Recompu
 - Second check (2026-12-02): your first check found six defects and recorded them in `records/close.md` (commit `c9c97ac4` on this step branch). Step `15-repairs` repaired them and recorded each in `records/repairs.md`. Step 13 built the publications again. Check each repair against the files with your own commands, not from the repair record. Then repeat the checks that the repairs can affect (the transcript, the artifacts, the case-study numbers, the links). Update `records/close.md`: keep the history of the six findings and give each its result.
 
 ## Resume notes
+
+Closed on 2026-12-03 at reviewed revision `0bb79b81`. The notes below describe earlier attempts. The [final check](../records/close.md#final-check-after-the-second-build-2026-12-03) resolves the last build blocker. The exact `gate` above exited 0. The tracked secret scan reported zero findings and 13 unscanned files: 12 binaries and one ledger over 5 MiB. The instructor response remains with the owner in step 11.
 
 Reviewed Spanish commit `3cc81d77`. The [closing record](../records/close.md) covers all eight findings, the invitation, the alert rows and the six publications. The four batch checks passed. The fresh Events lab, oracle, fixed-input capture, transcript check, edition checks and six file hashes passed.
 

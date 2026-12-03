@@ -2,7 +2,7 @@
 
 First review on 2026-12-02 at Spanish commit `3cc81d77`. The last section records the second check.
 
-open-blockers: 1
+open-blockers: 0
 
 ## The eight findings
 
@@ -66,4 +66,11 @@ On 2026-12-02 the plan branch contained the repairs at `0d9c956e`. The closing w
 | 5. Branch change | Compared actions 1–4 in the runbook with the two workflow files. The runbook puts the trigger changes in the candidate, creates `main` at that SHA, and requires successful runs of both workflows with that `headSha` before the switch. It keeps the old ref and its protection for rollback. | Fixed in the procedure. The owner controls execution. |
 | 6. Invitation link | Listed the hosted links in the form and invitation with `git grep`. The form uses `blob/HEAD/AYUDANOS-A-MEJORAR.md`. The invitation names the existing issue template. Checked the 35 local link targets in the revised study and the five in the invitation against the plan tree, including directories. All resolve. | Fixed in the source. The hosted form requires both files on the default branch. |
 
-**Open blocker.** Step 13 still has status `pending` at `0d9c956e`. A Git diff from `e36b4a4a` to that commit shows no change to the six publications, the hash manifest or the build record. The four batch checks, transcript check and six first-build hashes passed in the closing worktree. The exact closing gate exited 1 at the zero-blocker check. Resume on the revision that includes the repairs and the second build. Verify the six publications against that build before closing.
+**Blocker at that revision.** Step 13 was still pending at `0d9c956e`. The closing gate exited 1 at the zero-blocker check. The six first-build hashes alone did not prove a build from the repaired text.
+
+## Final check after the second build (2026-12-03)
+
+- **Build source and passes.** `git rev-parse 5c1ab9ff^` identifies `0d9c956e`, the merge of the six repairs, as the parent of the second build record. Steps 15 and 13 are both done at the reviewed revision, `0bb79b81`. The [build record](build.md) reports equal SHA-256 hashes for all six products in passes `run2-a` and `run2-b`. The step 13 driver log confirms six root hash checks and 48 fast checks. The two scratch folders are no longer present, so this review did not rehash them.
+- **Root products.** Compared the manifest names with the tracked root PDFs and EPUBs. All six occur exactly once. `sha256sum -c plans/edition-review-followup/records/artifacts.sha256` passed for each file. The second manifest changes row order, not file hashes. `git diff --exit-code 3cc81d77 HEAD -- lessons docs "*.epub" "*.pdf"` found no change. The two corrected definitions are in the entry README and its PO, not in the lesson text. `pdftotext` still shows `# committed total=46 entries=3 DEMO ONLY` on book page 393 and guide page 43.
+- **Repairs and coverage.** The six results in the table above still apply. A fresh count of ledger rows by file and ID gave 9,039 units and 1,133 repeats. Their latest states were 8,343 accepted and 696 for revision. The four S4 cost rows sum to USD 0.9722 and 131 seconds. The batch source distinguishes the 17 empty replies from the 17 successful retries. All 35 local link targets in the study and all five in the invitation resolve. The form uses `blob/HEAD/`. All four README batch checks, the byte-for-byte transcript check and edition checks E01 through E20 passed.
+- **Owner follow-up.** Steps 11 and 12 remain pending by owner decision. No instructor response or branch change is part of this result. Rebuild if instructor feedback changes publication text.
