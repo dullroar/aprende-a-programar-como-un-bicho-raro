@@ -13,7 +13,7 @@ Use the first human review of the Latin American Spanish edition to make the tec
 - Every PDF note has a disposition and a source location, or a reason that the location could not be verified. The record states which documents and sections the reader covered.
 - The owner has decided how to handle English terms in prose. The decision includes a Spanish example and its English back-translation.
 - The accepted fixes pass the edition, fast and code lock checks. The changed passages are checked in the rebuilt PDFs. The closeout records the result of a short native reread or its status.
-- After the reader finishes and the feedback is applied, check the three copyright pages against D6. Add the approved human-review wording if it is due. Record the scope of the reading in the closeout.
+- After the reader finishes and the feedback is applied, check the three copyright pages against D6. Add the approved human-review wording and the named credit to Ivan Gennaro (approved by Jim on 2026-12-03; see plan.md). Record the scope of the reading in the closeout.
 
 ## Scope
 

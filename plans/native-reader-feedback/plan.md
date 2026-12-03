@@ -6,9 +6,17 @@ gist: "Read me when: you need to apply the first native reader's feedback from t
 
 ## Acknowledgment
 
-Thank you to the first native reader (reader ID **R1** in the records) for giving the Spanish edition its first human review and for explaining what makes technical Spanish easier and more enjoyable to read. The reader's example of how a reader can unpack *callback* gives us a concrete way to test a first-use explanation.
+Thank you, Ivan Gennaro, for giving the Spanish edition its first human review and for explaining what makes technical Spanish easier and more enjoyable to read. Your example of how a reader can unpack *callback* gives us a concrete way to test a first-use explanation.
 
-This repository is public. Keep the reader's name, incoming notes, PDF annotation metadata and private messages in the operator's scratch area (`~/repo-work/aprende-a-programar-como-un-bicho-raro/native-reader-feedback/`). Use the reader ID R1 in the tracked review records. Jim confirms the wording and permission for any public named credit before it goes into the repository.
+**Named credit (Jim approved on 2026-12-03).** Ivan Gennaro gets named credit in the edition. Spell the name exactly as here. The credit goes on the copyright page of the three documents, next to the D6 text, after the feedback is applied (step 04). Proposed wording, for Jim to confirm in step 03:
+
+> Gracias a Ivan Gennaro por la primera revisión de un lector nativo.
+>
+> (Thanks to Ivan Gennaro for the first review by a native reader.)
+
+The credit must describe only what the reader actually read. If the reading covered only part of the edition, say so in the wording.
+
+**Review records.** In the tracked records, use the reader ID **R1** for the notes. Keep the original PDFs, PDF annotation metadata and private messages in the operator's scratch area (`<repo-work>/native-reader-feedback/`). Do not copy contact details or private messages into the repository.
 
 ## The reader's summary
 

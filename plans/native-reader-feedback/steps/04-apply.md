@@ -26,7 +26,7 @@ evidence: ""
 
 - Follow the v4-es-2 section “How to change Spanish text”. Edit the PO msgstr or the declared authored input as applicable. Regenerate derived Markdown. If a heading changes, run the existing anchor and link workflow. Preserve literal tokens, output, quantities, warnings and the behavior the prose describes.
 - For a policy change, record the approved rule in translation/decisions.md. Update the affected glossary or house-style rules and the matching public guide. If a term is listed in translation/edition-terms.yaml, update its rule and any check that enforces the former choice. Run the affected tool tests if a check changes. Keep the edits limited to the approved term and prose context.
-- Apply the approved human-review credit wording under D6 when its conditions are met. Use the source that drives the three copyright pages. Apply confirmed edition defects and log English-source defects with the existing source-issues workflow.
+- Apply the approved human-review credit wording under D6 and the named credit to Ivan Gennaro with the wording approved in step 03 (see plan.md, "Named credit"). Use the source that drives the three copyright pages. Apply confirmed edition defects and log English-source defects with the existing source-issues workflow.
 - Record each applied ID, its path or segment and its commit. For a rule applied at several sites, list the files and count the changes. Record the result of the term checks and any scoped waiver.
 
 ## Done when
