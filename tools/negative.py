@@ -384,13 +384,31 @@ def curriculum_module():
     return test_curriculum
 
 
+def english_book_build(book):
+    """`book` (a fresh load of lessons/book/build.py) with the chapter order and the unnumbered files of the pinned English clone.
+
+    The pinned English curriculum links English file names. The build reads this edition's chapters.txt and Spanish names,
+    so without this its printed numbers would not know the English files (chapter None)."""
+    with open(os.path.join(clone(), "lessons", "book", "chapters.txt"), encoding="utf-8") as f:
+        order = [l.strip() for l in f if l.strip() and not l.startswith("#")]
+    numbers = book.printed_numbers
+    book.unnumbered = lambda: book.UNNUMBERED_EN
+    book.printed_numbers = lambda given=None: numbers(given if given is not None else order)
+    return book
+
+
 def curriculum_problems(edit=None, lang="en"):
     """curriculum.build.check_curriculum on the pinned English curriculum (lang en) or on the synthetic Spanish one (es)."""
     tc = curriculum_module()
     with language(lang, tc.cb):
         if lang == "en":
             text = clone_text("docs/curriculum.md")
-            return tc.cb.check_curriculum(edit(text) if edit else text, clone())
+            real_loader = tc.cb.load_book_build
+            tc.cb.load_book_build = lambda: english_book_build(real_loader())
+            try:
+                return tc.cb.check_curriculum(edit(text) if edit else text, clone())
+            finally:
+                tc.cb.load_book_build = real_loader
         return tc.cb.check_curriculum(tc.spanish_curriculum(**(edit or {})))
 
 
