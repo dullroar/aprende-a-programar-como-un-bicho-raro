@@ -1,6 +1,6 @@
 ---
 id: 02-pilot
-status: pending
+status: done
 depends_on: []
 touches:
   - plans/native-reader-feedback/records/02-pilot.md
@@ -9,7 +9,7 @@ lane: none
 gate: "test -s plans/native-reader-feedback/records/02-pilot.md && grep -q '^pilot-ready: yes$' plans/native-reader-feedback/records/02-pilot.md && git diff --check"
 claimed_by: ""
 claimed_at: ""
-evidence: ""
+evidence: "Gate command: test -s plans/native-reader-feedback/records/02-pilot.md && grep -q '^pilot-ready: yes$' plans/native-reader-feedback/records/02-pilot.md && git diff --check . Result: exit 0 (pass). Date: 2026-12-03."
 ---
 
 # Test the term rule, the first-use explanation and the prose rhythm
@@ -32,4 +32,4 @@ Set status to done after the gate passes. Record the command, result and date in
 
 ## Resume notes
 
-(none)
+Done. The record `records/02-pilot.md` is ready for step 03 (owner decision). The short reread with R1 still needs the questions at the end of the record.
