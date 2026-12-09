@@ -26,4 +26,4 @@ evidence: ""
 
 ## Resume notes
 
-(none)
+Work done: new job `plan-preflight` in `.github/workflows/context.yml` and new `docs/plan-preflight.md`. `docs/README.md` does not exist, so no link. `scripts/build_indexes.py` changed no index and no line endings.
