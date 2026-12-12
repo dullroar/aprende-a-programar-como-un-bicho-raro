@@ -28,3 +28,10 @@
   reason: "The exercise verifier must accept the Spanish category names that the localized families print."
   english_sha256: 11bade076c3692c469159f22b3ffbc83a21f0b63878512d7f8d5dca3aa359819
   patched_sha256: 24734b0468ef0d44590cf62d07dd33c796518e6b645f958db2f3c6ccb361c50e
+
+- file: lessons/book/diagrams/package-lock.json
+  patch: translation/edition-code-patches/diagrams-dompurify-3.5.1.patch
+  decision: "https://github.com/dullroar/learn-programming-the-weird-way/pull/69"
+  reason: "Backport the English diagram build dependency update. Remove the patch when the edition pin includes it."
+  english_sha256: e1df1a85f116412eee22a344fee87b691fa21356a9cc2deee4e3c4e4fe55944e
+  patched_sha256: 72aca5a1cb645f5c50e6e5981d778e0e663c10a04fd8bba97b3ace0f1b90e984
