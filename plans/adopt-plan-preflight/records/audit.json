@@ -1,0 +1,10 @@
+{
+  "base_sha": "a6d26ae40513eb8cfe0956fc8a73c6884fd530c9",
+  "checker_before": null,
+  "pin": "11adb408ed5b43cc79aca476c6a4cdb1eac663c9",
+  "project_check": "scripts/check_context.py",
+  "workflows": [
+    ".github/workflows/context.yml",
+    ".github/workflows/pdf-release-gate.yml"
+  ]
+}

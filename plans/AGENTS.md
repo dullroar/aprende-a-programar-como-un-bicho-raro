@@ -19,6 +19,8 @@ Read the list. Open only the plans whose "Read me when" line matches your task.
 
 <!-- BEGIN GENERATED INDEX -->
 
+* [adopt-plan-preflight/plan.md](./adopt-plan-preflight/plan.md)
+  Read me when: you adopt the plan preflight checker in this repository.
 * [edition-review-followup/plan.md](./edition-review-followup/plan.md)
   Read me when: you act on the December v6 review of Spanish terminology, README comments, JavaScript Events, native review, branch naming and the production case study.
 * [for-each-plan/plan.md](./for-each-plan/plan.md)
