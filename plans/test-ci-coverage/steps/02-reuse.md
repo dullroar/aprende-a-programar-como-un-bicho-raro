@@ -12,6 +12,7 @@ touches:
   - "tools/test_invariants.py"
   - "tools/test_verify.py"
   - "tools/test_inventory.py"
+  - "AGENTS.md"
 lane: none
 gate: "test -s plans/test-ci-coverage/records/assertions.md && test -s plans/test-ci-coverage/records/reuse.md && python3 scripts/plan_preflight.py --all"
 requirements: [R2]
@@ -27,3 +28,12 @@ Record each duplicate group in `records/assertions.md`. Columns are old test ID 
 Keep I13 byte checks, clone-backed comparisons, and full and fast verification modes. Map PDF, diagrams, links, PO and terminology checks to their release commands. Preserve sandbox negative probes and exercise isolates. Keep separate Linux, Windows and PDF paths and keep the DOMPurify edition patch until the English pin includes the same upstream version.
 
 Record timings and the reason for any no-change decision. Use fixed scratch mutations to prove that removing or breaking the retained high-value assertions that cover removed work still fails for the intended reason. Preserve the pipeline contract and measure the whole gate again. Limit workflow implementation to routing changes that keep that contract and record a scoped amendment first if the current step paths do not include it.
+
+## Baseline repair
+
+The existing clone-backed release check treats the contributor guide
+`docs/plan-preflight.md` as a translated book input. Classify that exact
+guide as edition-owned, as already done for `docs/prit.md`. Cover the
+classification and keep other book paths in the translation checks. Record
+any other baseline failures independently. Keep the full gate and its
+success criteria.
