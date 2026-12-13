@@ -9,6 +9,7 @@ import sys
 import tempfile
 import unittest
 from contextlib import redirect_stdout
+from unittest.mock import Mock
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -100,6 +101,33 @@ class RoutingTests(unittest.TestCase):
 
 
 class AllowlistTests(unittest.TestCase):
+    def test_reuses_each_lookup_only_within_the_call_and_retains_missing(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "a.py")
+            with open(path, "wb") as f:
+                f.write(b"same")
+            def local(rel):
+                if rel == "missing.py":
+                    return None
+                with open(path, "rb") as f:
+                    return f.read()
+            en = Mock(side_effect=lambda rel: b"same" if rel == "a.py" else None)
+            es = Mock(side_effect=local)
+            rels = ["a.py", "a.py", "missing.py", "missing.py"]
+            findings = verify.check_tooling(rels, en, es, {"a.py", "missing.py"})
+            self.assertEqual(sum("tooling file is missing" in p for p in findings), 2)
+            self.assertEqual(sum("identical to English" in p for p in findings), 1)
+            self.assertEqual(en.call_count, 2)
+            self.assertEqual(es.call_count, 2)
+            st = os.stat(path)
+            with open(path, "wb") as f:
+                f.write(b"diff")
+            os.utime(path, ns=(st.st_atime_ns, st.st_mtime_ns))
+            findings = verify.check_tooling(["a.py"], en, es, {"a.py"})
+            self.assertEqual(findings, [])
+            self.assertEqual(en.call_count, 3)
+            self.assertEqual(es.call_count, 3)
+
     def test_parse(self):
         self.assertEqual(verify.parse_allowlist("# c\n\na.py  # why\n  b.yaml\n"), {"a.py", "b.yaml"})
 

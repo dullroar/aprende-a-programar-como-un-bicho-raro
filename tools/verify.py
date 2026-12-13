@@ -33,6 +33,7 @@ import subprocess
 import sys
 import time
 from collections import namedtuple
+from functools import cache
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -276,6 +277,7 @@ def authored_problems(rel, es_text, ctx, root=ROOT, cfg=None):
 
 def check_tooling(rels, en_of, es_of, allowlist):
     """I13 tooling report. `en_of(rel)` and `es_of(rel)` return bytes or None."""
+    en_of, es_of = cache(en_of), cache(es_of)
     out = []
     for rel in rels:
         es, en = es_of(rel), en_of(rel)

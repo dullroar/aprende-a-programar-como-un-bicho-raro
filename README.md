@@ -158,4 +158,6 @@ LICENSE                       # la licencia
 
 Las adaptaciones de Ken en COBOL, Java, Kotlin, Python y Go también viven aquí, integradas con todo el crédito intacto en el README de cada una.
 
+Some ideas here were taken from [Ponytail](https://github.com/DietrichGebert/ponytail) with great gratitude.
+
 ¿Listo para explorar cualquiera de ellos como lección? Empieza en [Aprende a programar como un bicho raro](lessons/README.md).

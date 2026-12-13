@@ -1,0 +1,16 @@
+# Reuse and focused evidence
+
+The lock now constructs effective entries and patch diagnostics together. It parses the localizing scope once and calls `patched_expectations` once per tree check. The helper first reads the localized manifest as before. The public two-argument `effective_entries` wrapper, independent raw frozen-manifest reload in `patched_expectations`, standalone/staged APIs and clone/no-clone branches remain. No longer-lived cache was added. `verify.check_tooling` caches each English and Spanish byte lookup, including missing results, only until that call returns. Tests repeat checks after same-size, preserved-mtime edits and check missing paths, patch failure, one validation per run and malformed localized-manifest precedence.
+
+Fresh-checkout audit-hook probe, same method as [baseline](baseline.md): empty fast run config reads 3 to 2, frozen manifest loads 3 to 2, localizing scope/inventory reads 3 to 1, patch validations 2 to 1, and Git show calls 6 to 3. Raw-manifest reload and separate verifier configuration load remain to preserve authority and independent callers. `enpath` and edition-authored existing process-global cache behavior was not changed.
+
+Three alternating same-worktree paired measurements, with the old functions loaded from `736bad725affb5404a8cf53d54e26e4032c3c6a9` and the same current root and input, measured seconds:
+
+| Scope | Before | After | Result |
+| --- | --- | --- | --- |
+| Allowlisted tooling, 30 rows | 0.2071 / 0.1946 / 0.1969 | 0.0656 / 0.0732 / 0.0699 | 88 English and 88 local callbacks become 30 each. Zero findings in both runs. |
+| Tree lock | 0.0887 / 0.0842 / 0.0835 | 0.0346 / 0.0326 / 0.0383 | Zero findings both. |
+
+The shared rendered HTML checker now uses a single `Counter` over the unchanged ID regex for link membership, predicted IDs and sorted duplicate diagnostics. `DocumentIds.test_ids_are_scanned_once_and_all_findings_are_reported` verifies one ID scan and checks missing, mismatched and duplicate output and exit status. `test_unique_ids_and_resolved_links_pass` covers success. Existing foreign-link tests remain. This applies to book, study-guide and curriculum checks. An isolated paired profile of one frozen real HTML output (5,137,147 bytes, 1,039 IDs) reported 1,041 full ID scans before and one after, with identical ID sets and duplicate diagnostics. One timing sample under concurrent diagnostics was 72.990350 seconds before and 0.049291 seconds after. See the verification record for end-to-end timings. The baseline cold book source check, including 79 actual browser renders, passed in 197.06 seconds.
+
+The exact edition-owned additions `docs/plan-preflight.md` and `tests/test_plan_preflight.py` repair baseline #16 classification. Other `docs/` and `tests/` paths retain their existing classes, verified by a focused inventory test. The 56-test `test_anchors.py` run had 55 successes, including the two baseline classification failures, and one error because the fresh checkout lacked its ignored `translation/work/` temporary parent. Inventory 20, verifier 37, lock 48 and book repository-links 27 tests passed locally. The verification record covers the later full release, pinned render and hosted checks. Raw timing and probe logs live outside Git in the execution scratch directory.

@@ -54,6 +54,12 @@ def write(root, rel, text="x"):
 
 
 class ClassifyTests(unittest.TestCase):
+    def test_edition_preflight_files_are_owned_but_neighbours_are_not(self):
+        self.assertEqual(inv.classify("docs/plan-preflight.md"), ["owned"])
+        self.assertEqual(inv.classify("tests/test_plan_preflight.py"), ["owned"])
+        self.assertEqual(inv.classify("docs/curriculum.md"), ["authored"])
+        self.assertEqual(inv.classify("tests/other.py"), ["frozen"])
+
     def test_each_class(self):
         cases = {
             "src/awk/README.md": "authored",

@@ -9,6 +9,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -427,6 +428,35 @@ class EditionPatchTests(unittest.TestCase):
 
     def verify(self):
         return run("--verify", "--root", self.e.es)
+
+    def test_tree_checks_patch_once_and_refreshes_between_calls(self):
+        rel = "src/forth/timecards.fs"
+        write(self.e.es, rel, PATCHED_FS)
+        entries = lc.load_manifest(self.e.es)
+        with patch.object(lc, "patched_expectations", wraps=lc.patched_expectations) as patched:
+            self.assertEqual(lc.tree_problems(self.e.es, entries), [])
+            self.assertEqual(patched.call_count, 1)
+            path = os.path.join(self.e.es, rel)
+            st = os.stat(path)
+            write(self.e.es, rel, PATCHED_FS.replace("edition", "editiom"))
+            os.utime(path, ns=(st.st_atime_ns, st.st_mtime_ns))
+            self.assertIn("CHANGED  " + rel, lc.tree_problems(self.e.es, entries))
+            self.assertEqual(patched.call_count, 2)
+            write(self.e.es, rel, PATCHED_FS)
+            patch_path = os.path.join(self.e.es, "translation/edition-code-patches/p.patch")
+            st = os.stat(patch_path)
+            write(self.e.es, "translation/edition-code-patches/p.patch", PATCH_TEXT.replace("-: total 40 > ;", "-: total 50 > ;"))
+            os.utime(patch_path, ns=(st.st_atime_ns, st.st_mtime_ns))
+            self.assertTrue(any(p.startswith("PATCH-FAILS  " + rel) for p in lc.tree_problems(self.e.es, entries)))
+            self.assertEqual(patched.call_count, 3)
+
+    def test_invalid_localized_manifest_is_checked_before_patches(self):
+        entries = lc.load_manifest(self.e.es)
+        write(self.e.es, lc.LOCALIZED, "malformed\n")
+        with patch.object(lc, "patched_expectations", wraps=lc.patched_expectations) as patched:
+            with self.assertRaisesRegex(lc.LockError, "manifest line 1 is malformed"):
+                lc.tree_problems(self.e.es, entries)
+            patched.assert_not_called()
 
     def test_exact_patch_passes(self):
         write(self.e.es, "src/forth/timecards.fs", PATCHED_FS)

@@ -34,6 +34,7 @@ table of contents). The PDF and EPUB are written to the repo root as <book stem>
 learn-programming-the-weird-way in English).
 """
 import calendar, json, os, re, shutil, subprocess, sys, time
+from collections import Counter
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cs, diagrams, repo_links
 from html import escape as html_escape
@@ -559,7 +560,7 @@ def build_documents(texts, stem, metadata, front, html_name, md_stem, checking, 
 def check(html_path):
     with open(html_path, encoding="utf-8") as f:
         html = f.read()
-    ids = set(re.findall(r'\bid="([^"]+)"', html))
+    ids = Counter(re.findall(r'\bid="([^"]+)"', html))
     bad = sorted({h for h in re.findall(r'href="#([^"]+)"', html) if h not in ids})
     for b in bad:
         print("BROKEN internal link: #" + b)
@@ -568,7 +569,7 @@ def check(html_path):
     wrong = sorted({i for m in ID_MAPS.values() for i in m.values() if i not in ids})
     for w in wrong:
         print("ID MISMATCH: expected pandoc to produce #" + w)
-    dup = sorted({i for i in re.findall(r'\bid="([^"]+)"', html) if re.findall(r'\bid="([^"]+)"', html).count(i) > 1})
+    dup = sorted(i for i, count in ids.items() if count > 1)
     for d in dup:
         print("DUPLICATE id in the book: #" + d)
     foreign = repo_links.foreign_repo_links(html)     # a link into another edition's repository (a Spanish book pointing at the English repo)
