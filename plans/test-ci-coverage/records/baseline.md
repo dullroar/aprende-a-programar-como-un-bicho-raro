@@ -60,20 +60,35 @@ separate boundary and keep the exact local release result visible.
 
 ## Focused read and parse profile
 
-| Safe scope | Calls and reads | Observed wall time |
+| Command or function | Reads and calls | Wall time |
 | --- | --- | ---: |
-| `verify.run_fast([], root)`, cold path-layer cache | `inventory.read_config` 3; `lock_code.load_manifest` 3; `localizing_paths` 3; `patched_expectations` and patch registry parse 2; `load_localized` 1; path-layer load 4 but map/layout/dirs each parsed once; 6 `git show`, 1 `git ls-files` | 0.170 s |
-| `inventory.build_inventory(root)`, cold path-layer cache | `enpath.load` 225 calls via 224 `full_path` calls, but map/layout/dirs each parsed once under existing cache; 1 `git ls-files` | 0.191 s |
-| `Env.tooling_problems` for 44 allowlisted paths | 88 `verify.english_bytes` / Git show and 88 working byte reads; 1 config read | 0.169 s |
+| `verify.run_fast([], root)`, cold path layer | 3 config reads, 3 frozen-manifest loads, 3 localizing-scope scans, 2 patch validations, 1 localized-manifest load, 4 path-layer calls, 6 Git blob reads and 1 Git path listing | 0.170 s |
+| `inventory.build_inventory(root)`, cold path layer | 225 calls to `enpath.load`. The path map and layout each parse once under the existing cache. One Git path listing. | 0.191 s |
+| `Env.tooling_problems`, 30 allowlist rows | 88 English blob lookups, 88 working byte lookups, and one configuration read | 0.169 s |
 
-The fast lock's checkout open counts include 3 `loop/CONFIG.yaml`, 3 frozen manifests, 3 code-inventory JSONL reads, 2 patch registries, 1 localized manifest and 1 path map. `tree_problems` computes patched expectations during `effective_entries`, then computes them again for diagnostics. `patched_expectations` deliberately rereads the raw frozen manifest even if the input entries have already been overridden. The patch registry requires clone-backed strict application and hash checks when a clone is available; otherwise the recorded patched hash is used. Preserve the same raw manifest authority, `PATCH-*` diagnostics, and missing clone distinctions.
+`tree_problems` validates patches once to construct effective entries and
+again to collect diagnostics. The raw frozen manifest is the authority
+for the declared English patch hash. With a clone, the checker applies
+the patch strictly to the pinned blob and checks both hashes. Without a
+clone, it compares the working file to the recorded patched hash.
 
-`check_tooling` first checks requested paths, then revisits the allowlist; callbacks currently refetch English blobs and local bytes on each encounter. A local per-call cache for each callback, including missing results, can remove duplicate fetches while keeping all findings and order. Do not reuse across independent verification invocations.
+`check_tooling` checks the requested paths and then checks for obsolete
+allowlist rows. Both paths reread bytes. Each diagnostic has its own
+purpose. The CLI lock, the I13 finding adapter and verifier release
+negatives exercise distinct boundaries even when they use a similar
+frozen-byte mutation.
 
-The lock change can compute `patched_expectations(root, entries)` once per `tree_problems` call, pass that result to an optional argument on `effective_entries`, and reuse its diagnostics. Leave default `effective_entries`, staged checks, writer and standalone CLI behavior intact. Compare clean, missing, malformed and stale patch/frozen state, clone-backed and no-clone behavior; prove same-process later calls observe candidate-byte changes and manifest/registry edits.
+The focused probes also observed existing process-wide cache limits.
+A second path-layer lookup retained a changed mapping in the same
+process. The authored-file registry retained a same-size edit with its
+original modification time. The candidate reused data within a single
+lock or tooling check and added no process-wide cache.
 
-Existing cache risks are separate from these proposals. Synthetic temp-root checks showed `enpath.load(root, 'spanish')` continues to return an old mapping after the map changes until `_CACHE` is cleared. `edition_authored.load` also retains an old parsed record after a same-size registry edit with restored `st_mtime_ns`. These are pre-existing module-wide caches, not evidence that the proposed lock/tooling snapshots are stale. Do not widen R2 silently; document scope and prove the affected new snapshots are isolated.
-
-Assertion overlap does not establish redundant tests: `LockTests.test_one_byte_change_in_frozen_file_fails` and `test_single_byte_flip_even_same_length_fails` exercise the lock CLI plus English-clone boundary; `TestI13.test_protected_files_clean_then_changed` exercises `invariants.protected_files` and its I13 finding conversion; `negative.py` cases `frozen-byte-flipped` and `frozen-file-deleted` exercise `verify.check_lock` via the release negative-fixture harness. `LockTests.test_tampered_manifest_fails_against_english_clone`, `test_manifest_missing_a_frozen_file_fails`, and `test_unreachable_clone_fails_not_passes` cover other boundaries. `EditionPatchTests.test_no_clone_*` and clone hash/strict applier tests own the fallback and strict patch contract. Keep all of them; no removed assertion is supported by current evidence.
-
-Full release requires clone-backed lock and checks distinct from fast mode; `--release --no-gates` returns incomplete exit 3. `inventory --check` relies on its output file and can skip English tree comparison when the clone is not reachable, while lock CLI full verification fails on unreachable clone. DOMPurify patch remains a separate edition contract. Use the actual workflow and source to inventory full PDF, PO, terminology, link and manual sandbox boundaries.
+The local test inventory includes 60 tool modules with 1,647 method IDs,
+12 plan unittest cases, and the 10 modules in the Spanish publication
+workflow with 296 method IDs. The comparison checks method IDs and
+existing publication skips and reasons. Independent execution of the
+original standalone tool modules found path and anchor failures from
+the preflight classification. Browser processes also failed to launch
+inside the process sandbox. Native render checks use the pinned browser
+in the offline scratch environment.
