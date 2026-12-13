@@ -1,13 +1,13 @@
 ---
 id: 01-baseline
-status: pending
+status: done
 depends_on: []
 touches:
   - "plans/test-ci-coverage/records/baseline.md"
 lane: none
 gate: "test -s plans/test-ci-coverage/records/baseline.md && python3 scripts/plan_preflight.py --all"
 requirements: [R1]
-evidence: ""
+evidence: "Exact baseline checkout and branch rules, context and PDF job inventory, three local fast and clone-backed lock measurements, focused read counts, and diagnosed existing local release failure. Full paired and exact method inventory follow with the verification record."
 ---
 
 # Measure the complete current gate
