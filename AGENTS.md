@@ -15,6 +15,12 @@ The layout follows `repo-template`. The work runs on the Ralph runner.
 8. **Route work by cost.** Send each piece of work to the cheapest executor that can do it. The gate decides if the work is done.
 9. **Read the templates before a structure change.** Before changing this repository's structure, read `repo-template` and `ralph-looper` (https://github.com/dullroar/repo-template and https://github.com/dullroar/ralph-looper) and account for their contracts.
 
+<!-- BEGIN SHARED IMPLEMENTATION RULE -->
+## Implementation rule
+
+Before planning or changing code, confirm the need and trace the callers and data. Choose a solution in this order: existing repository code, standard library or platform features, installed dependencies, then a small complete implementation. Justify each new dependency, abstraction or option with a current requirement. Remove obsolete code when the contract permits it. Preserve security, accessibility, validation, error handling, correctness and effective tests.
+<!-- END SHARED IMPLEMENTATION RULE -->
+
 ## Authorization limits
 
 These limits come from section 11.8 of `translation/SYNTHESIZED-TRANSLATION-PLAN-es-bicho-raro.md`. The limits are the same.
@@ -110,3 +116,15 @@ Run the smallest check that proves your change.
 - Fast check of the edition: `scripts/verify_fast.sh` (it runs `python3 -I tools/verify.py --fast`).
 - Tool tests: `python3 -m unittest discover -s tools -p 'test_*.py'`.
 - Indexes: `python3 scripts/build_indexes.py --check`.
+
+### Test setup and assertion ownership
+
+- Load and validate shared immutable inputs once per run or isolated worker. Each test keeps its own mutable files, state and environment. Do not reuse a run-local snapshot in a later invocation.
+- Check the existing assertion owner before adding a test. Keep independent inputs, failures and execution boundaries. Before retiring an assertion, map it to a retained owner and update links from every covered requirement and gate.
+- Keep I13 byte checks, clone-backed and missing-clone cases, fast and full verification, and separate PDF, diagram, link, PO, terminology and sandbox evidence.
+
+### Local and hosted verification
+
+Run `python3 -I tools/verify.py --release` for the full edition gate with its pinned English clone and build dependencies available. `--release --no-gates` is incomplete (exit 3), not a release pass. The release invokes tool tests, negative fixtures, source and diagram checks, PDF fixtures and two builds of each publication. See `tools/baseline.py` and [the PDF workflow](.github/workflows/pdf-release-gate.yml) for the exact commands and dependencies. Run plan preflight with `python3 scripts/plan_preflight.py --all` and the context checks described in `scripts/check_context.py`.
+
+Record `git rev-parse HEAD`, working-tree status, commands, results and skip reasons. For a PR, compare its exact head with the hosted run head and checkout, verify required job conclusions and recheck after the head changes. Missing, stale, skipped, neutral or failed evidence is not success; a skipped prerequisite is not a pass. The [sandbox workflow](.github/workflows/sandbox-gate.yml) is dispatch-only and separate; retain its Linux and Windows evidence independently of the PDF release gate.
