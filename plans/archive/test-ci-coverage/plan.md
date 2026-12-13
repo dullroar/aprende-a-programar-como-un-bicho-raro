@@ -10,9 +10,9 @@ Reduce repeated parsing, fixture construction and equivalent assertions where th
 
 Default branch `loop/es-v4`. These entries come from the tracked tree. Confirm branch protection, exact checks, timings and the complete local inventory in step 01.
 
-- [.github/workflows/context.yml](../../.github/workflows/context.yml) runs on pull_request, push with jobs controls, plan-preflight, secret-guard. Entry points include `python3 scripts/plan_preflight.py --all`, `python3 scripts/secret_guard.py --tracked`, `python3 scripts/secret_guard.py --range "$BASE_SHA..$HEAD_SHA"`.
-- [.github/workflows/pdf-release-gate.yml](../../.github/workflows/pdf-release-gate.yml) runs on pull_request, push, workflow_dispatch with jobs pdf-release.
-- [.github/workflows/sandbox-gate.yml](../../.github/workflows/sandbox-gate.yml) runs on workflow_dispatch with jobs Scope check, Linux sandbox, Windows runner.
+- [.github/workflows/context.yml](../../../.github/workflows/context.yml) runs on pull_request, push with jobs controls, plan-preflight, secret-guard. Entry points include `python3 scripts/plan_preflight.py --all`, `python3 scripts/secret_guard.py --tracked`, `python3 scripts/secret_guard.py --range "$BASE_SHA..$HEAD_SHA"`.
+- [.github/workflows/pdf-release-gate.yml](../../../.github/workflows/pdf-release-gate.yml) runs on pull_request, push, workflow_dispatch with jobs pdf-release.
+- [.github/workflows/sandbox-gate.yml](../../../.github/workflows/sandbox-gate.yml) runs on workflow_dispatch with jobs Scope check, Linux sandbox, Windows runner.
 
 Start with `tools/verify.py`, `tools/inventory.py` and `tools/lock_code.py`. Count re-reads of the source and edition configuration, path and source maps, patch registry, and frozen and localized lock manifests. Share parsed metadata for the lifetime of a verify run. Test stale English pins, changed candidate bytes and missing-clone mode. Compare overlapping lock and invariant probes in `tools/test_lock_code.py`, `tools/test_invariants.py` and the negative fixtures.
 
