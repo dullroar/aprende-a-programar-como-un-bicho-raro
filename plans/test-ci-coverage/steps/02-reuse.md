@@ -13,6 +13,8 @@ touches:
   - "tools/test_verify.py"
   - "tools/test_inventory.py"
   - "AGENTS.md"
+  - "lessons/book/build.py"
+  - "lessons/book/test_repo_links.py"
 lane: none
 gate: "test -s plans/test-ci-coverage/records/assertions.md && test -s plans/test-ci-coverage/records/reuse.md && python3 scripts/plan_preflight.py --all"
 requirements: [R2]
@@ -33,7 +35,16 @@ Record timings and the reason for any no-change decision. Use fixed scratch muta
 
 The existing clone-backed release check treats the contributor guide
 `docs/plan-preflight.md` as a translated book input. Classify that exact
-guide as edition-owned, as already done for `docs/prit.md`. Cover the
-classification and keep other book paths in the translation checks. Record
+guide and the corresponding `tests/test_plan_preflight.py` as edition-owned,
+as already done for `docs/prit.md`. Cover the classification and keep other book paths in the translation checks. Record
 any other baseline failures independently. Keep the full gate and its
 success criteria.
+
+## Rendered document ID inventory
+
+The shared HTML checker scans the complete HTML again for every candidate
+ID. Count the IDs in one pass and use that inventory for missing-link,
+predicted-ID and duplicate-ID checks. Preserve the pattern, ordering,
+diagnostics and error exit. Verify the single scan, failing duplicates
+and other link diagnostics through the existing editorial suite. The
+book, study guides and curriculum all call this checker.
