@@ -149,15 +149,20 @@ def localized_problems(root: str, entries: dict[str, str], localized: dict[str, 
     return out
 
 
-def effective_entries(root: str, entries: dict[str, str]) -> dict[str, str]:
-    """English hashes, overridden by the localized source of record for localizing families (I13, I27, I32)."""
+def _effective_entries_and_patch_problems(root: str, entries: dict[str, str]) -> tuple[dict[str, str], list[str]]:
     ok = localizing_paths(root)
     eff = dict(entries)
     for path, h in load_localized(root).items():
         if path in ok and path in eff:
             eff[path] = h
-    eff.update(patched_expectations(root, entries)[0])
-    return eff
+    patched, problems = patched_expectations(root, entries, localizing=ok)
+    eff.update(patched)
+    return eff, problems
+
+
+def effective_entries(root: str, entries: dict[str, str]) -> dict[str, str]:
+    """English hashes, overridden by the localized source of record for localizing families (I13, I27, I32)."""
+    return _effective_entries_and_patch_problems(root, entries)[0]
 
 
 # ---------------------------------------------------------------- declared edition patches
@@ -270,7 +275,7 @@ def english_blob(cfg: dict, path: str) -> bytes:
     return r.stdout
 
 
-def patched_expectations(root: str, entries: dict[str, str]) -> tuple[dict[str, str], list[str]]:
+def patched_expectations(root: str, entries: dict[str, str], *, localizing: set[str] | None = None) -> tuple[dict[str, str], list[str]]:
     """The one answer to: is this file patched by the edition, and is the patch exact?
 
     Returns ({English path: sha256 of the English file with the declared patch applied}, problems).
@@ -281,7 +286,8 @@ def patched_expectations(root: str, entries: dict[str, str]) -> tuple[dict[str, 
     exp: dict[str, str] = {}
     problems: list[str] = []
     cfg = inv.read_config(root)
-    localizing = localizing_paths(root)
+    if localizing is None:
+        localizing = localizing_paths(root)
     manifest = load_manifest(root)
     for e in parse_patch_registry(text):
         path = e["file"]
@@ -408,7 +414,7 @@ def tree_problems(root: str, entries: dict[str, str]) -> list[str]:
     """Working tree against the manifest. Manifest keys are ENGLISH paths; the content is read where the file lives
     (its Spanish name once the rename is applied)."""
     problems, suspects = [], {}
-    entries = effective_entries(root, entries)
+    entries, patch_problems = _effective_entries_and_patch_problems(root, entries)
     layer = enpath.load(root)
     for path, want in sorted(entries.items()):
         full = layer.full(path)
@@ -424,7 +430,7 @@ def tree_problems(root: str, entries: dict[str, str]) -> list[str]:
         if path in crlf and sha256_bytes(data.replace(b"\r\n", b"\n")) == entries[path]:
             continue
         problems.append(f"CHANGED  {path}")
-    problems += patched_expectations(root, entries)[1]
+    problems += patch_problems
     return sorted(problems, key=lambda x: x.split("  ", 1)[1])
 
 

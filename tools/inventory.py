@@ -46,7 +46,8 @@ OWNED_FILES = {".gitignore", "requirements-es.txt", "lessons/book/book.es.css",
                "AYUDANOS-A-MEJORAR.md",  # the open invitation to review: written in Spanish by the edition, no English source
                ".github/ISSUE_TEMPLATE/revision-del-texto.yml",  # the Spanish issue form of that invitation
                "TRADUCTORIO.md", "TRANSLATING.md",  # the guide pair stays in the root: CONTRIBUTING.md links to it
-               "docs/prit.md"}  # the /prit document: a repository document that the installer puts in docs/
+               "docs/prit.md", "docs/plan-preflight.md",  # repository guides, not book content
+               "tests/test_plan_preflight.py"}  # edition control test, not imported English code
 OWNED_GLOBS = ()
 
 # Tooling: adapted through the locale layer. Everything else non-Markdown is frozen.

@@ -1,6 +1,7 @@
 """Tests for the one place that knows the repository's web address, and for how the book's link rewrite uses it."""
 import os
 import re
+import tempfile
 import unittest
 import uuid
 from pathlib import Path
@@ -20,6 +21,34 @@ spanish_checkout_only = unittest.skipIf(LAY.path("lessons/intro.md") == "lessons
 METADATA = {"book": LESSONS / "book" / "metadata.yaml",
             "study-guides": LESSONS.parent / LAY.path("lessons/study-guides/metadata.yaml"),
             "curriculum": LESSONS.parent / LAY.path("lessons/curriculum/metadata.yaml")}
+
+
+class DocumentIds(unittest.TestCase):
+    def test_ids_are_scanned_once_and_all_findings_are_reported(self):
+        html = '<h1 id="z">Z</h1><h1 id="a">A</h1><i id="z"></i><i id="a"></i><a href="#missing">x</a>'
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp, "book.html")
+            path.write_text(html, encoding="utf-8")
+            with patch.object(build.re, "findall", wraps=re.findall) as findall, \
+                 patch.dict(build.ID_MAPS, {"chapter": {"x": "not-produced"}}, clear=True), \
+                 patch("builtins.print") as out, self.assertRaises(SystemExit) as caught:
+                build.check(path)
+            self.assertEqual(caught.exception.code, 1)
+            scans = [call for call in findall.call_args_list if call.args[0] == r'\bid="([^"]+)"']
+            self.assertEqual(len(scans), 1)
+            lines = [call.args[0] for call in out.call_args_list]
+            self.assertEqual(lines[:4], ["BROKEN internal link: #missing", "ID MISMATCH: expected pandoc to produce #not-produced",
+                                         "DUPLICATE id in the book: #a", "DUPLICATE id in the book: #z"])
+            self.assertIn("1 broken, 1 mismatched, 2 duplicate, 0 foreign", lines)
+
+    def test_unique_ids_and_resolved_links_pass(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp, "book.html")
+            path.write_text('<h1 id="one">One</h1><a href="#one">x</a>', encoding="utf-8")
+            with patch.dict(build.ID_MAPS, {"chapter": {"x": "one"}}, clear=True), \
+                 patch("builtins.print"), self.assertRaises(SystemExit) as caught:
+                build.check(path)
+            self.assertEqual(caught.exception.code, 0)
 
 
 class Resolver(unittest.TestCase):

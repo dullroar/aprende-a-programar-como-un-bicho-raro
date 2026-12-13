@@ -61,7 +61,7 @@ Never add these files to Git:
 | `scripts/` | Scripts for agents and CI: run, test, debug, build. | `scripts/AGENTS.md` (generated) |
 | `translation/`, `tools/`, `loop/`, `review/` | Edition tooling and records. | none |
 
-**Deviation from the template.** In `repo-template`, `docs/` holds documents for humans, and `docs/README.md` is their index. Here `docs/` is book content. Do not add `docs/README.md`. The index for humans is `GUIA-DEL-REPO.md`. One exception: `docs/prit.md` is a repository document. The `/prit` installer of `repo-template` puts it there, and it must keep that path so that a later `--update` finds it. It is not book content and no build reads it.
+**Deviation from the template.** In `repo-template`, `docs/` holds documents for humans, and `docs/README.md` is their index. Here `docs/` is book content. Do not add `docs/README.md`. The index for humans is `GUIA-DEL-REPO.md`. Two exceptions, `docs/prit.md` and `docs/plan-preflight.md`, are repository documents, not book content. The `/prit` installer places its guide at `docs/prit.md`; retain that path for later updates. The preflight guide documents this edition's plan checker.
 
 ### How to load context
 
